@@ -8,11 +8,13 @@ import { FOODS } from './foods.js';
 import { MAX_HP } from './actors.js';
 import { isLegendary } from './utensils.js';
 import { BAL } from './legendary.js';
+import { NavGrid, NAV_JUMP, WALK, JUMP, JUMP2, DROP } from './nav.js';
 
 // (0.54) Where a bot wants to be with a Legendary in hand (min, max metres), and how far it fires it.
 const LEG_RANGE = { 'gold-torch': [3, 9, 11], 'gold-blender': [8, 26, 33], 'gold-mitt': [10, 50, 90] };
 
-const _v = new THREE.Vector3(), _w = new THREE.Vector3(), _aim = new THREE.Vector3(), _q = new THREE.Vector3();
+const STEP_UP = 0.6;
+const _v = new THREE.Vector3(), _w = new THREE.Vector3(), _aim = new THREE.Vector3(), _q = new THREE.Vector3(), _nv = new THREE.Vector3(), _r = new THREE.Vector3();
 
 export const BOT_NAMES = ['Pip', 'Crouton', 'Waffles', 'Nibbles', 'Sprout', 'Mochi', 'Biscuit', 'Pickles', 'Dumpling', 'Truffle', 'Nacho', 'Gnocchi', 'Tofu', 'Pretzel', 'Kiwi', 'Muffin'];
 
@@ -45,6 +47,9 @@ export class BotBrain {
     this.pendingDodge = false; this.pendingAlt = false; this.pendingJump = false;
     this.aimYaw = 0;
     this.detourUntil = 0; this.detourSide = 1; this.doubleJumpAt = 0;
+    // (0.88) the way to the goal over the map (nav.js)
+    this.path = null; this.pathI = 0; this.pathGoal = new THREE.Vector3(); this.planAt = -9; this.pathAt = -9;
+    this.onPath = false; this.navDown = false; this.padGoal = null; this.padUntil = 0;
   }
 
   think() {
@@ -65,13 +70,9 @@ export class BotBrain {
     // goals, most urgent first
     this.goal = null; this.goalKind = null;
     const tide = g.tide;
-    const onFloor = a.pos.y < FLOOR_Y + 5;
     const pg = g.pots.active ? g.pots.botGoal(a, this.target, bestD) : null; // Cooking Pot Wars: raid, guard, carry home
     if (pg) {
-      this.goal = pg.pos.clone(); this.goalKind = pg.kind;
-      // (0.40) the pot is up on a counter or a table and I'm down below: up a spatula pad first (walking in
-      // under it and swinging at the tabletop does nothing)
-      if (pg.pos.y > a.pos.y + 2.5 && a.onGround) this._goPad(pg.pos);
+      this.goal = pg.pos.clone(); this.goalKind = pg.kind; // (0.88: up on a counter: the way there finds the pad)
     }
     else if (tide && Math.hypot(a.pos.x - tide.x, a.pos.z - tide.z) > tide.r - 4) {
       // The safe zone may be up on a counter: then take the spatula pad that lands closest to it.
@@ -83,7 +84,7 @@ export class BotBrain {
       }
       const it = !a.inv.some(Boolean) ? this._nearestItem(40, tide) : null;
       if (it) { this.goal = it.pos; this.goalKind = 'item'; }
-      else if (allHigh) this._goPad(new THREE.Vector3(tide.x, zoneY, tide.z));
+      else if (allHigh) { this.goal = new THREE.Vector3(tide.x, zoneY, tide.z); this.goalKind = 'tideUp'; } // (0.88: the way finds the pad)
       else { this.goal = new THREE.Vector3(tide.x, a.pos.y, tide.z); this.goalKind = 'tide'; } // may mean jumping off a counter
     } else if (g.mode === 'chef' && a.hp < a.maxHp * 0.6 && (!this.target || bestD > 14) && this._nearestItem(90)) {
       this.goal = this._nearestItem(90).pos; this.goalKind = 'item'; // hurt: go get a heal cross
@@ -99,7 +100,7 @@ export class BotBrain {
         const d = Math.hypot(u.pos.x - a.pos.x, u.pos.z - a.pos.z);
         if (d < bd) { bd = d; it = u; }
       }
-      if (it) { this.goal = it.pos.clone(); this.goalKind = 'item'; if (it.pos.y > a.pos.y + 2.5 && a.onGround) this._goPad(it.pos); }
+      if (it) { this.goal = it.pos.clone(); this.goalKind = 'item'; }
     }
     // (0.79) Gone Rotten: the Fresh run from the Rotten and claim the zone; the Rotten hunt the nearest Fresh
     const A = g.arena;
@@ -112,7 +113,7 @@ export class BotBrain {
           const d = o.pos.distanceTo(a.pos) - inZone;
           if (d < pd) { pd = d; prey = o; }
         }
-        if (prey) { this.goal = prey.pos.clone(); this.goalKind = 'hunt'; if (prey.pos.y > a.pos.y + 3 && onFloor && a.onGround) this._goPad(prey.pos); }
+        if (prey) { this.goal = prey.pos.clone(); this.goalKind = 'hunt'; }
       } else {
         let th = null, td = Infinity;
         for (const o of g.actors) { if (!o.alive || !o.rotten) continue; const d = o.pos.distanceTo(a.pos); if (d < td) { td = d; th = o; } }
@@ -126,7 +127,6 @@ export class BotBrain {
           if (td < 5 && Math.random() < 0.5) this.pendingDodge = true;
         } else if (Z) {
           this.goal = Z.clone(); this.goalKind = 'zone';
-          if (Z.y > a.pos.y + 2.5 && a.onGround) this._goPad(Z);
         }
       }
     }
@@ -143,11 +143,11 @@ export class BotBrain {
         const d = o.pos.distanceTo(a.pos);
         if (d < pd) { pd = d; prey = o; }
       }
-      if (prey) {
-        if (prey.pos.y > a.pos.y + 3 && onFloor) this._goPad(); // they're up high: take a spatula pad
-        else { this.goal = prey.pos.clone(); this.goalKind = 'hunt'; }
-      }
+      if (prey) { this.goal = prey.pos.clone(); this.goalKind = 'hunt'; } // (0.88: up high: the way there finds a pad, not just any pad)
     }
+    // (0.88) the way couldn't get up there: the spatula pad picked for it, until it's been taken
+    if (this.padGoal && now < this.padUntil && this.goal && this.goal.y > a.pos.y + 3) { this.goal = this.padGoal; this.goalKind = 'pad'; }
+    else this.padGoal = null;
     const hn = g.world.nearestHoney(a.pos);
     if (!this.goal && a.glaze < 40 && hn && hn.h.cap > 30 && hn.d < 40 && (!this.target || bestD > 18)) {
       this.goal = new THREE.Vector3(hn.h.x, hn.h.y, hn.h.z); this.goalKind = 'honey';
@@ -179,8 +179,23 @@ export class BotBrain {
     else this.stuckT = 0;
     this.lastPos.copy(a.pos);
     if (this.stuckT > 0.75) {
-      this.stuckT = 0; this.unstickUntil = now + 0.8; this.pendingJump = true;
-      this.unstickDir.set(rand(-1, 1), 0, rand(-1, 1)).normalize();
+      this.stuckT = 0;
+      const P = this.path, nx = P && P[this.pathI];
+      if (nx && nx.how === WALK && g.world.nav) { // (0.88) the way is blocked there (a thin wall the map missed): mark it, find another
+        g.world.nav.block(this.pathI > 0 ? P[this.pathI - 1].node : P.start, nx.node);
+        this.path = null; this.planAt = -9;
+      } else {
+        this.unstickUntil = now + 0.8; this.pendingJump = true;
+        // (0.88: toward open space, not just anywhere)
+        let bestD = -1;
+        for (let k = 0; k < 8; k++) {
+          const ang = (k / 8) * Math.PI * 2 + rand(0, 0.4);
+          _q.set(Math.cos(ang), 0, Math.sin(ang)); _w.set(a.pos.x, a.pos.y + 1, a.pos.z);
+          const d = raycastWorld(_w, _q, 8) + rand(0, 1);
+          if (d > bestD) { bestD = d; this.unstickDir.copy(_q); }
+        }
+        this.path = null;
+      }
     }
     // fresh aim error per decision (worse at range, better with skill)
     const err = (1.25 - this.skill) * 2.8 + bestD * 0.03 * (1.1 - this.skill * 0.5);
@@ -226,6 +241,77 @@ export class BotBrain {
     }
   }
 
+  // (0.88) The way to the goal over the map's navigation grid (nav.js), and following it: planned again when
+  // the goal moves on, every few seconds, and after getting stuck; it takes shortcuts where the way ahead is
+  // clear and on one level, jumps (twice for a high one) where it goes up, steps off where it goes down,
+  // and walks onto a spatula pad to fly where that goes. Sets mv; false: no way (steer straight at it).
+  _follow(now, it, mv) {
+    const a = this.a, g = this.game, W = g.world, goal = this.goal;
+    const nav = W.nav || (W.nav = new NavGrid(W));
+    const stale = !this.path || this.pathGoal.distanceToSquared(goal) > 9 || now > this.pathAt + 2.5;
+    if (stale && now > this.planAt + 0.4 && a.onGround && nav.plannedAt !== now) { // (one bot plans a step: no hitch)
+      nav.plannedAt = now;
+      this.planAt = now; this.pathAt = now; this.pathGoal.copy(goal); this.pathI = 0;
+      this.path = nav.find(a.pos, goal, { anyLevel: this.goalKind === 'tide' });
+      // it can't get up there (no way found): the spatula pad that lands nearest it, for a while
+      if (this.path && !this.path.complete && goal.y > a.pos.y + 3 && this.goalKind !== 'pad') {
+        this._goPad(goal);
+        if (this.goalKind === 'pad') { this.padGoal = this.goal; this.padUntil = now + 10; this.path = null; return false; }
+      }
+    }
+    const P = this.path;
+    if (!P || !P.length) return false;
+    if (now < a.padUntil) { this.flown = true; return true; } // (0.88) flying off a spatula pad: hands off till it lands
+    if (this.flown) { this.flown = false; this.path = null; this.planAt = -9; return false; } // (landed: plan from here)
+    // the waypoints already reached (on their level; a spot on a pad isn't "reached": the pad flings you)
+    while (this.pathI < P.length) {
+      const w = P[this.pathI], dx = w.x - a.pos.x, dz = w.z - a.pos.z;
+      if (nav.pad[w.node] < 0 && dx * dx + dz * dz < 2.2 && Math.abs(w.y - a.pos.y) < 1.4) this.pathI++; else break;
+    }
+    if (this.pathI >= P.length) return false; // (there: the last bit straight at it)
+    const nx = P[this.pathI];
+    if (nav.pad[nx.node] >= 0) { // onto the pad: right to its middle (from its rim you'd walk off before it flings you)
+      let pad = null, pd = Infinity;
+      for (const p of W.pads) { const d = Math.hypot(p.x - nx.x, p.z - nx.z); if (d < pd) { pd = d; pad = p; } }
+      if (pad) { mv.set(pad.x - a.pos.x, 0, pad.z - a.pos.z); this.onPath = true; return true; }
+    }
+    // a shortcut: the furthest of the next few waypoints on this level that's in a clear straight line
+    let k = this.pathI;
+    if (this.lookP === P && this.lookK > this.pathI && now < this.lookT) k = this.lookK; // (worked out 5 times a second)
+    else if (a.onGround && nx.how === WALK) {
+      for (let j = this.pathI + 1; j < Math.min(P.length, this.pathI + 7); j++) {
+        const w = P[j];
+        if (w.how !== WALK || Math.abs(w.y - a.pos.y) > 0.7) break;
+        _q.set(w.x - a.pos.x, 0, w.z - a.pos.z);
+        const len = _q.length();
+        if (len < 0.1) { k = j; continue; }
+        _q.divideScalar(len);
+        _r.set(-_q.z * 0.4, 0, _q.x * 0.4); // (both shoulders clear, not just the middle)
+        let clear = true;
+        for (const sd of [-1, 1]) { _w.set(a.pos.x + _r.x * sd, a.pos.y + 1, a.pos.z + _r.z * sd); if (raycastWorld(_w, _q, len) < len) { clear = false; break; } }
+        if (!clear) break;
+        let flat = true; // (and no hole or step in between)
+        for (const f of [0.33, 0.66]) if (Math.abs(groundHeight(a.pos.x + _q.x * len * f, a.pos.z + _q.z * len * f, a.pos.y + 0.6) - a.pos.y) > 0.7) { flat = false; break; }
+        if (!flat) break;
+        k = j;
+      }
+      this.lookP = P; this.lookK = k; this.lookT = now + 0.2;
+    }
+    const w = P[k];
+    mv.set(w.x - a.pos.x, 0, w.z - a.pos.z);
+    this.onPath = true;
+    // up: jump when close (twice for a high one; not without the stamina: wait for it)
+    if ((nx.how === JUMP || nx.how === JUMP2) && nx.y > a.pos.y + STEP_UP) {
+      const d = Math.hypot(nx.x - a.pos.x, nx.z - a.pos.z), high = nx.how === JUMP2 || nx.y > a.pos.y + NAV_JUMP;
+      if (a.onGround && d < 3.4) {
+        if (a.stamina < (high ? 45 : 20)) mv.set(0, 0, 0);
+        else { it.jump = true; if (high) this.doubleJumpAt = now + 0.32; }
+      }
+    }
+    if (nx.how === DROP || nx.y < a.pos.y - 2.5) this.navDown = true;
+    return true;
+  }
+
   _goPad(toward = null) {
     const a = this.a;
     let best = null, bd = Infinity;
@@ -242,7 +328,7 @@ export class BotBrain {
     const a = this.a;
     let best = null, bd = maxD;
     for (const it of this.game.items.pickables()) {
-      if (Math.abs(it.pos.y - a.pos.y) > 3) continue;
+      if (Math.abs(it.pos.y - a.pos.y) > (this.game.world.nav ? 8 : 3)) continue; // (0.88: up a jump or two: the way there jumps)
       if (insideTide && Math.hypot(it.pos.x - insideTide.x, it.pos.z - insideTide.z) > insideTide.r) continue;
       const d = it.pos.distanceTo(a.pos);
       const wants = it.id === 'heal' ? a.hp < a.maxHp : a.inv.some((s) => !s || (s.id === it.id && s.count < FOODS[it.id].maxStack));
@@ -280,9 +366,10 @@ export class BotBrain {
 
     // ---- movement
     const mv = _v.set(0, 0, 0);
+    this.onPath = false; this.navDown = false;
     if (this.goal) {
-      mv.set(this.goal.x - a.pos.x, 0, this.goal.z - a.pos.z);
-      it.sprint = mv.length() > 6;
+      if (!this._follow(now, it, mv)) mv.set(this.goal.x - a.pos.x, 0, this.goal.z - a.pos.z);
+      it.sprint = Math.hypot(this.goal.x - a.pos.x, this.goal.z - a.pos.z) > 6;
     } else if (t) {
       const r = LEG_RANGE[a.utensil] || RANGE[slot?.id] || [8, 20];
       const want = (r[0] + Math.min(r[1], 30)) / 2;
@@ -307,7 +394,7 @@ export class BotBrain {
     else if (this.goalKind === 'zone' && Math.hypot(this.goal.x - a.pos.x, this.goal.z - a.pos.z) < 4) mv.set(0, 0, 0); // (0.79: in the zone: stay put)
 
     // Walls in the way (the island, the fridge, chairs): follow the wall until the way is clear.
-    if (this.goal && mv.lengthSq() > 1e-4) {
+    if (this.goal && !this.onPath && mv.lengthSq() > 1e-4) { // (0.88: only off the planned way)
       _q.copy(mv).setY(0).normalize();
       _w.set(a.pos.x, a.pos.y + 1, a.pos.z);
       if (raycastWorld(_w, _q, 5) < 5) {
@@ -319,7 +406,7 @@ export class BotBrain {
 
     // Don't walk off a counter or the table unless the goal (or the target) is down there.
     if (a.onGround && a.pos.y > FLOOR_Y + 2 && mv.lengthSq() > 1e-4) {
-      const wantDown = this.goalKind === 'tide' || (this.goal && this.goal.y < a.pos.y - 3) || (t && t.pos.y < a.pos.y - 3 && !this.goal);
+      const wantDown = this.navDown || (!this.onPath && (this.goalKind === 'tide' || (this.goal && this.goal.y < a.pos.y - 3))) || (t && t.pos.y < a.pos.y - 3 && !this.goal);
       if (!wantDown) {
         _w.copy(mv).normalize();
         const gh = groundHeight(a.pos.x + _w.x * 3, a.pos.z + _w.z * 3, a.pos.y + 0.6);

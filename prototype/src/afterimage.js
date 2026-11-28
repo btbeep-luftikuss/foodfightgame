@@ -44,13 +44,16 @@ export class Afterimages {
     g.age = 0; g.life = life; g.alpha = alpha;
     this.live.push(g);
   }
-  update(dt) {
+  // `eye`: the camera's position (0.88: a copy right in front of it fades away, so a dash seen from behind
+  // isn't a pale blob over the view)
+  update(dt, eye) {
     for (let i = this.live.length - 1; i >= 0; i--) {
       const g = this.live[i];
       g.age += dt;
       const k = 1 - g.age / g.life;
       if (k <= 0) { g.mesh.visible = false; this.live.splice(i, 1); this.pool.push(g); continue; }
-      g.mesh.material.opacity = g.alpha * k * k;
+      const d = eye ? g.mesh.boundingSphere.center.distanceTo(eye) : 9, near = Math.min(1, Math.max(0, (d - 2.6) / 2.6));
+      g.mesh.material.opacity = g.alpha * k * k * near * near;
     }
   }
   clear() {

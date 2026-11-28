@@ -321,6 +321,7 @@ function boot() {
     $('loadout').hidden = true;
     if (game.online) await game.stopOnline();
     playing = false; input.enabled = false; end.hidden = true; pause.hidden = true; hud.show(false); touch.hidden = true;
+    game.paused = false; // (0.88: left from the pause card, the match behind the menu stood still, frozen in the air)
     menu.hidden = false; input.exitLock();
     showScreen('home');
     game.setMap(mapId); // an online room may have played the other map

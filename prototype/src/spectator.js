@@ -109,7 +109,7 @@ export class Spectator {
     if (this.tPos.y < gy + 1) this.tPos.y = gy + 1;
     if (this.cut) {
       this.pos.copy(this.tPos); this.look.copy(this.tLook); this.cut = false;
-      cam.fov = r.fov; cam.updateProjectionMatrix();
+      cam.fov = r.fov; cam.updateProjectionMatrix(); g.fovBase = r.fov; // (0.88: a cut, not a zoom: the lens's easing waits for it)
     } else {
       this.pos.lerp(this.tPos, 1 - Math.exp(-r.rate * dt));
       this.look.lerp(this.tLook, 1 - Math.exp(-Math.max(r.rate, 5) * dt));

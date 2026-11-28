@@ -145,7 +145,7 @@ export class FX {
   // few white specks flung back
   dashKick(pos, dir) {
     const back = _dk.set(-dir.x, 0.08, -dir.z);
-    this.spray('puffs', pos, 7, { speed: 7, up: 0.2, spread: 0.5, dir: back, colors: PALETTE.foam, size: 0.3, life: 0.34, grav: 0, drag: 6, grow: 1.4 });
+    this.spray('puffs', pos, 7, { speed: 4.5, up: 0.15, spread: 0.5, dir: back, colors: PALETTE.foam, size: 0.28, life: 0.3, grav: 0, drag: 7, grow: 1.3 }); // (0.88: lower and slower: it blew into a third-person camera)
     this.spray('puffs', pos, 8, { speed: 4.5, up: 0.05, spread: 1.4, colors: PALETTE.foam, size: 0.24, life: 0.28, grav: 0, drag: 7, grow: 1.2 });
     this.spray('blobs', pos, 6, { speed: 9, up: 1.2, spread: 0.35, dir: back, colors: PALETTE.foam, size: 0.06, life: 0.35, grav: 0.6, drag: 2 });
   }

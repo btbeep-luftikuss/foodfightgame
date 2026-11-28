@@ -7,13 +7,16 @@
 //    cucumber rocket or a carrot shot snaps it back instead), a hit taken knocks it away from whoever
 //    threw, a hard landing dips it, a blast pushes it, a hit you land thumps the lens and a splat you land
 //    punches it in.
-//  - Leans: a roll into a strafe and into a dash, and the lens opening up when you fly fast.
-//  - (0.87) Speed: the lens widens from a sprint on, and more the faster you go; cartoon speed lines stream
-//    past the edges of the view at high speed (a dash, a long fall, a jump pad, knocked flying), out from
-//    the point you're heading for (in toward it when you fly backwards; up the screen as you fall), the
-//    middle of the view kept clear; at the very fastest the view hums a little.
-//  - (0.87) The dash: the lens punches out and settles, the view lags behind the burst and catches up,
-//    rolls into a sideways dash and tips into a forward one, with a burst of speed lines.
+//  - Speed: the lens widens from a sprint on, and more the faster you go; faint speed lines stream past
+//    the edges of the view when you really fly (knocked flying, a jump pad, a long fall), out from the
+//    point you're heading for (in toward it when you fly backwards; up the screen as you fall), the
+//    middle of the view kept clear.
+//  - The dash: a pop of the lens.
+// (0.88) Calmer: it looked weird. No more tilting of the horizon on everyday moves (strafing, throwing, a
+// dash, a splat), no camera yanked back and sideways on a dash (in third person it could end up inside
+// a wall), no hum; smaller punches of the lens; the speed lines thinner, fainter and only when you
+// really fly; in third person the effects never move the camera, only turn it (so it can't go into
+// walls). What's left is subtle: you feel it more than you see it.
 // Settings: Camera effects Full / Reduced / Off (scales all of it; Off is a still camera).
 import * as THREE from 'three';
 import { clamp, damp } from './core.js';
@@ -73,22 +76,22 @@ class SpeedLines {
           float s = (atan(d.y, d.x) / 6.2831853 + 0.5) * 120.0;  // 120 thin slots around the focus
           float id = floor(s), f = fract(s) - 0.5;
           float r1 = h(id), r2 = h(id + 13.7), r3 = h(id + 29.1), r4 = h(id + 47.3);
-          float on = step(r1, 0.22 + 0.48 * uAmt);              // more slots carry a streak the faster you go
+          float on = step(r1, 0.14 + 0.36 * uAmt);              // more slots carry a streak the faster you go
           float far = length(vec2(uAspect, 1.0)) + length(uFocus) + 0.8;
           float ph = fract(uT * (0.8 + 1.5 * r2) * uDir + r3);    // each streak at its own pace
           float head = mix(0.15, far, ph);
           float len = (0.3 + 0.55 * r4) * (0.55 + 0.65 * uAmt);
           float along = (uDir > 0.0 ? head - r : r - head) / len; // 0 at its head, 1 at its tail
           float body = smoothstep(0.0, 0.06, along) * (1.0 - smoothstep(0.25, 1.0, along));
-          float hw = (0.0016 + 0.0034 * r2) * (0.7 + r) * (1.0 - 0.6 * clamp(along, 0.0, 1.0)); // half width, tapering
+          float hw = (0.0011 + 0.0022 * r2) * (0.7 + r) * (1.0 - 0.6 * clamp(along, 0.0, 1.0)); // half width, tapering
           float across = abs(f) * (6.2831853 / 120.0) * r / hw;
           float aa = min(fwidth(across), 0.6);
           float core = 1.0 - smoothstep(1.0 - aa, 1.0 + aa, across);
           float edge = 1.0 - smoothstep(2.4 - aa, 2.4 + aa, across);
-          float vis = smoothstep(0.32, 0.9, length(p)) * smoothstep(0.05, 0.35, r); // the middle stays clear
+          float vis = smoothstep(0.5, 1.1, length(p)) * smoothstep(0.05, 0.35, r); // the middle stays clear
           float k = on * body * vis * uAmt;
-          float white = core * k * 0.7;
-          float dark = max(edge - core, 0.0) * k * 0.2 + smoothstep(0.8, 1.9, length(p)) * 0.22 * uAmt;
+          float white = core * k * 0.45;
+          float dark = max(edge - core, 0.0) * k * 0.08 + smoothstep(0.9, 1.9, length(p)) * 0.08 * uAmt;
           float a = 1.0 - (1.0 - white) * (1.0 - dark);
           gl_FragColor = vec4(vec3(a > 0.001 ? white / a : 0.0), a);
         }`,
@@ -118,35 +121,29 @@ export class CamFX {
     this.back = new Spring(190, 0.62);  // metres along the view, + backward
     this.dip = new Spring(110, 0.55);   // metres, + down
     this.fov = new Spring(160, 0.6);    // degrees
-    this.side = new Spring(150, 0.6);   // metres across the view, + right (0.87: the dash's lag)
-    this.springs = [this.pitch, this.yaw, this.roll, this.back, this.dip, this.fov, this.side];
-    this.t = 0; this.lean = 0; this.speedFov = 0;
+    this.springs = [this.pitch, this.yaw, this.roll, this.back, this.dip, this.fov];
+    this.t = 0; this.speedFov = 0;
     this.wasGround = true; this.fallV = 0; this.dashing = false;
-    // (0.87) speed: lines (0..1), their clock, where they stream from, which way; the top-speed hum
+    // (0.87) speed: lines (0..1), their clock, where they stream from, which way
     this.lines = new SpeedLines();
-    this.lineAmt = 0; this.lineT = 0; this.focus = new THREE.Vector2(); this.dir = 1; this.hum = 0;
+    this.lineAmt = 0; this.lineT = 0; this.focus = new THREE.Vector2(); this.dir = 1;
   }
   reset() {
     for (const s of this.springs) s.reset();
-    this.lean = 0; this.speedFov = 0; this.wasGround = true; this.fallV = 0; this.dashing = false;
-    this.lineAmt = 0; this.hum = 0; this.focus.set(0, 0); this.dir = 1;
+    this.speedFov = 0; this.wasGround = true; this.fallV = 0; this.dashing = false;
+    this.lineAmt = 0; this.focus.set(0, 0); this.dir = 1;
   }
   // (0.87) The dash: the lens punches out (and settles past where it was), the view lags behind the burst and
   // catches up, rolls into a sideways dash, tips into a forward one; a burst of speed lines; a jolt.
-  dashKick(ahead, side) {
+  dashKick(ahead) {
     const fp = this.g.firstPerson;
-    this.fov.kick(fp ? 10 : 8.5);
-    this.back.kick(ahead * (fp ? 0.36 : 0.55)); // (first person moves the eyes 0.45 of it: 16 cm)
-    this.side.kick(-side * (fp ? 0.12 : 0.45));
-    this.roll.kick(-side * 3.6 * DEG - 0.3 * DEG);
-    this.pitch.kick(-Math.max(0, ahead) * 1.4 * DEG);
-    this.lineAmt = Math.max(this.lineAmt, 0.75);
-    this.g.fx.shake(0.07);
+    // (0.88) just a pop of the lens now (it lunged, lagged, rolled and tipped, with a burst of lines)
+    this.fov.kick((fp ? 5 : 4) * (0.6 + 0.4 * Math.max(0, ahead)));
   }
   // (0.87) Draw the speed lines over the finished frame (main.js, after the scene is drawn).
   drawLines(renderer) {
     const g = this.g, a = this.lineAmt * this.level;
-    if (a < 0.01 || g.state === 'menu' || g.highlights.playing || !g.player?.alive) return;
+    if (a < 0.01 || g.state === 'menu' || g.highlights.playing || !g.player?.alive || g.paused) return;
     this.lines.draw(renderer, Math.min(1, a), this.lineT, this.focus, this.dir);
   }
 
@@ -154,20 +151,19 @@ export class CamFX {
   throwKick(foodId, c, rapid) {
     const h = (HEFT[foodId] ?? 0.5) * (rapid ? 0.25 : 0.45 + 0.55 * clamp(c, 0, 1));
     if (SNAP.has(foodId)) { // a rocket or a shot: knocked back, tipped up
-      this.pitch.kick(2.6 * DEG * h); this.back.kick(0.16 * h); this.fov.kick(1.6 * h);
+      this.pitch.kick(1.6 * DEG * h); this.back.kick(0.12 * h); this.fov.kick(1 * h);
     } else { // a throw: the view follows the food out a little
-      this.pitch.kick(-1.1 * DEG * h); this.back.kick(-0.13 * h); this.fov.kick(2.2 * h);
-      this.roll.kick((Math.random() < 0.5 ? -0.5 : 0.5) * DEG * h);
+      this.pitch.kick(-0.5 * DEG * h); this.fov.kick(1.1 * h);
     }
   }
   hitConfirm(amt, head) { // your hit landed: a thump of the lens
     const k = clamp(amt / 30, 0.25, 1.4) * (head ? 1.5 : 1);
-    this.fov.kick(-1.4 * k); this.pitch.kick(0.35 * DEG * k);
+    this.fov.kick(-0.9 * Math.min(k, 1)); this.pitch.kick(0.2 * DEG * Math.min(k, 1));
   }
   splat(last) { // you splatted someone: a punch in and a roll
     const k = last ? 1.5 : 1;
-    this.fov.kick(-5 * k); this.roll.kick((Math.random() < 0.5 ? -1 : 1) * 1.6 * DEG * k); this.pitch.kick(0.8 * DEG * k);
-    this.g.fx.shake(0.12 * k);
+    this.fov.kick(-3 * k); this.pitch.kick(0.5 * DEG * k);
+    this.g.fx.shake(0.08 * k);
   }
   hurt(amt, from) { // a hit taken: knocked away from where it came from
     const g = this.g, p = g.player, k = clamp(amt / 30, 0.2, 1.3);
@@ -181,11 +177,11 @@ export class CamFX {
         front = _v.dot(_f.set(-Math.sin(yaw), 0, -Math.cos(yaw)));
       }
     }
-    this.roll.kick(side * 3.2 * DEG * k);            // from the right: the head rolls left... and back
-    this.yaw.kick(side * 1.6 * DEG * k);
-    this.pitch.kick((front >= 0 ? 1.4 : -0.9) * DEG * k); // from the front: knocked up a little
-    this.back.kick((front >= 0 ? 0.1 : -0.06) * k);
-    this.fov.kick(2 * k);
+    this.roll.kick(side * 1.1 * DEG * k);            // from the right: the head turns away to the left
+    this.yaw.kick(side * 0.9 * DEG * k);
+    this.pitch.kick((front >= 0 ? 0.9 : -0.6) * DEG * k); // from the front: knocked up a little
+    this.back.kick((front >= 0 ? 0.08 : -0.05) * k);
+    this.fov.kick(1.2 * k);
   }
   blast(point, strength) { // an explosion nearby: pushed away from it
     const g = this.g, cam = g.camera;
@@ -195,52 +191,47 @@ export class CamFX {
     _v.divideScalar(d);
     const yaw = g.input.yaw;
     const side = _v.dot(_r.set(Math.cos(yaw), 0, -Math.sin(yaw))), front = _v.dot(_f.set(-Math.sin(yaw), 0, -Math.cos(yaw)));
-    this.roll.kick(-side * 2.4 * DEG * strength);
-    this.pitch.kick((0.6 + Math.max(0, -front)) * 1.2 * DEG * strength);
-    this.back.kick(-front * 0.18 * strength);
-    this.fov.kick(2.5 * strength);
+    this.roll.kick(-side * 0.9 * DEG * strength);
+    this.pitch.kick((0.6 + Math.max(0, -front)) * 0.8 * DEG * strength);
+    this.back.kick(-front * 0.12 * strength);
+    this.fov.kick(1.5 * strength);
   }
 
-  // ---- every frame: springs, leans, landings; then layered onto the placed camera
+  // ---- every frame: springs, landings, speed; then layered onto the placed camera
   update(dt, live) {
     const g = this.g, p = g.player;
+    if (g.paused) return; // (0.88: behind the pause card it kept shaking)
     this.t += dt;
     for (const s of this.springs) s.step(dt);
-    let leanTo = 0, fast = 0, lineTo = 0, humTo = 0;
+    let fast = 0, lineTo = 0;
     if (live && p && p.alive) {
       // a hard landing dips the view (the further the fall, the deeper)
       if (!p.onGround) this.fallV = Math.min(this.fallV, p.vel.y);
       if (p.onGround && !this.wasGround) {
         const k = clamp((-this.fallV - 10) / 20, 0, 1); // (a jump lands at 14 m/s: a small dip; a drop from the sky: the full one)
-        if (k > 0) { this.dip.kick(0.32 * k); this.pitch.kick(-1.3 * DEG * k); }
+        if (k > 0) { this.dip.kick(0.2 * k); this.pitch.kick(-0.7 * DEG * k); }
         this.fallV = 0;
       }
       if (p.onGround) this.fallV = 0;
       this.wasGround = p.onGround;
-      // a dash: a roll into it and a punch out
-      const yaw = g.input.yaw, right = _r.set(Math.cos(yaw), 0, -Math.sin(yaw));
-      const lat = p.vel.x * right.x + p.vel.z * right.z;
+      // a dash: a pop of the lens (more for a forward one)
       if (p.dashT > 0 && !this.dashing) {
-        const hs = Math.max(1, Math.hypot(p.vel.x, p.vel.z));
-        this.dashKick((p.vel.x * -Math.sin(yaw) + p.vel.z * -Math.cos(yaw)) / hs, lat / hs);
+        const yaw = g.input.yaw, hs = Math.max(1, Math.hypot(p.vel.x, p.vel.z));
+        this.dashKick((p.vel.x * -Math.sin(yaw) + p.vel.z * -Math.cos(yaw)) / hs);
       }
       this.dashing = p.dashT > 0;
-      // leaning into a strafe
-      leanTo = -clamp(lat / 9, -1, 1) * (g.firstPerson ? 1.1 : 0.6) * DEG;
-      // (0.87) speed: the lens widens from a sprint on (5 degrees at a sprint), up to 13 when you really fly
-      // (a dash has its own punch); the lines from about twice a sprint; the hum near the top
+      // (0.88: no lean into a strafe any more: the horizon tilting as you moved looked odd)
+      // (0.87) speed: the lens widens from a sprint on, more when you really fly (a dash has its own pop);
+      // the lines only when you really fly
       if (!g.paused) {
         const hs = Math.hypot(p.vel.x, p.vel.z), s3 = Math.hypot(p.vel.x, p.vel.y, p.vel.z);
-        if (p.dashT <= 0) fast = 5 * smooth(6.2, 8.8, hs) + 8 * smooth(11, 30, s3);
-        lineTo = smooth(12.5, 26, s3);
-        humTo = smooth(17, 34, s3);
+        if (p.dashT <= 0) fast = 3 * smooth(6.5, 8.8, hs) + 5 * smooth(13, 32, s3); // (0.88: 3 at a sprint, 8 at most; it was 5 and 13)
+        lineTo = smooth(20, 34, s3); // (0.88: from 20 m/s: faint on a dash, clear when knocked flying)
         this._focus(p.vel, s3, dt);
       }
-    } else { this.wasGround = true; this.fallV = 0; this.dashing = false; }
-    this.lean = damp(this.lean, leanTo, 7, dt);
+    } else { this.wasGround = true; this.fallV = 0; this.dashing = false; this.speedFov = 0; this.lineAmt = 0; } // (0.88: out or watching: none left over)
     this.speedFov = damp(this.speedFov, fast, fast > this.speedFov ? 4 : 2.5, dt);
     this.lineAmt = damp(this.lineAmt, lineTo, lineTo > this.lineAmt ? 14 : 3.5, dt);
-    this.hum = damp(this.hum, humTo, 5, dt);
     this.lineT += dt * (0.7 + 1.3 * this.lineAmt);
   }
   // Where the speed lines stream from: the point on screen you're heading for; flying backwards, they
@@ -265,15 +256,16 @@ export class CamFX {
     if (L <= 0) return 0;
     const tr = Math.min(1, shakeAmt), s = Math.pow(tr, 1.5) * L, t = this.t;
     const turn = fp ? 1 : 0.8; // (third person: the camera is further back, so turns read bigger)
-    const hum = this.hum * L; // (0.87) at the very fastest the view hums a little
-    const pitch = (this.pitch.x * L + wave(t, 1.3) * 2.4 * DEG * s + wave(t * 0.55, 3.3) * 0.3 * DEG * hum) * turn;
-    const yaw = (this.yaw.x * L + wave(t, 7.9) * 2.4 * DEG * s) * turn;
-    const roll = this.roll.x * L + this.lean * L + wave(t, 4.2) * 3.2 * DEG * s + wave(t * 0.55, 8.8) * 0.45 * DEG * hum;
+    const pitch = (this.pitch.x * L + wave(t, 1.3) * 1.8 * DEG * s) * turn;
+    const yaw = (this.yaw.x * L + wave(t, 7.9) * 1.8 * DEG * s) * turn;
+    const roll = this.roll.x * L + wave(t, 4.2) * 1.6 * DEG * s;
     _e.set(pitch, yaw, roll, 'YXZ');
     cam.quaternion.multiply(_q.setFromEuler(_e));
-    const m = fp ? 0.45 : 1; // (first person: the eyes move less, they're in the head)
-    _v.set(wave(t, 2.7) * 0.12 * s * m + this.side.x * L, (wave(t, 5.6) * 0.12 * s) * m, this.back.x * L * m).applyQuaternion(cam.quaternion);
-    _v.y -= this.dip.x * L * (fp ? 1 : 0.7);
+    // (0.88) the eyes move a little in first person; in third person the camera stays where it was placed
+    // (clear of walls) and only dips a touch on a landing
+    if (fp) _v.set(wave(t, 2.7) * 0.05 * s, wave(t, 5.6) * 0.05 * s, this.back.x * L * 0.45).applyQuaternion(cam.quaternion);
+    else _v.set(0, 0, 0);
+    if (fp) _v.y -= this.dip.x * L;
     cam.position.add(_v);
     return (this.fov.x + this.speedFov) * L;
   }

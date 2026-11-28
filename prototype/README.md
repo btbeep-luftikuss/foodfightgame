@@ -63,6 +63,40 @@ You play one Tiny Titan against 11 bots across the whole Grand Kitchen. You drop
 
 ## Run it
 
+**Version 0.88: a calmer camera, a more crooked Blender, bots that find their way, and glitches fixed** (`src/camfx.js`, `src/afterimage.js`, `src/fx.js`, `src/game.js`, `src/utensils.js`, `src/nav.js` (new), `src/bots.js`, `src/actors.js`, `src/main.js`, `src/spectator.js`, `src/net.js`)
+
+- **The camera effects, calmer** (they looked weird):
+  - No more tilting of the horizon on everyday moves: the lean into a strafe and the roll on a dash, a splat and a throw are gone, and the tilt from a hit or a blast is much smaller.
+  - The dash is a small pop of the lens. It used to lunge, lag behind and roll, and in third person the camera could end up inside a wall or a cereal box.
+  - In third person the effects never move the camera, only turn it a little, so it stays clear of walls.
+  - Smaller punches of the lens. It widens 3 degrees at a sprint (was 5) and 8 at most (was 13), and there's no hum.
+  - Speed lines are thinner, fainter and further out, and only show from 20 m/s (knocked flying, a long fall; faint on a dash).
+  - Afterimages fade as the camera comes close (a dash seen from behind left a pale blob over the view), and the dash's gust stays low.
+  - Measured: every effect is about half what it was or less, and in third person the camera moves 0 m.
+- **The Blender, more crooked:** 3 shots in 4 go crooked, by up to 9 degrees (was 1 in 3, by up to 4). The spread builds faster, to 26 degrees, and settles more slowly. Measured with 10 shots as fast as it goes: about 3 to 4 degrees off at first and 10 to 15 by the end (was 1 and 10), with 4 shots in 5 more than 3 degrees off.
+- **Bots that find their way** (`src/nav.js`):
+  - Each map gets a navigation grid of every spot a Titan can stand on (2 m cells: floor, counters, tables, boxes, can lids), built in about 6 ms. It links spots by walking, jumping up (a single jump to 4.4 m, a double to 8.4 m), dropping off, and spatula pads.
+  - A bot plans its way with A* (about 1 ms) and follows it:
+    - it takes shortcuts where the way ahead is clear;
+    - it jumps where the way goes up (waiting for the stamina) and steps off where it goes down;
+    - it walks to the middle of a pad when it wants to fly.
+  - It plans again when the goal moves, every 2.5 s, after landing from a pad, and when stuck, marking the blocked spot so it finds another way. At most one bot plans in a game step, so there's no hitch.
+  - Bots go straight for what they want at any height: an item on a box, a Legendary on the counter, a player up on the table, the soap circle up high. They used to walk to a random spatula pad when you were up high.
+  - Measured on a course of the same 126 trips across all three maps (one bot each):
+    - Overall: the old bots finished 58 (46%), the new ones 116 to 122 (92 to 97%) in the same 45 s, and 124 with 70 s.
+    - Onto boxes and ledges: 1 of 36 before, 34 to 36 now.
+    - Up onto counters and tables: 4 of 30 before, 27 to 30 now.
+- **Glitches fixed:**
+  - **Spatula pads:** stepping on a pad at the rim nearest a ledge launched you too low over the ledge's edge, so you fell back down. Two pads in the backyard and two in the restaurant did this, for players and bots alike. Every launch now flies the pad's arc from its middle, easing you onto it in the first moment of the flight.
+  - **Main menu from the pause card:** the match behind the menu stayed paused, with bots frozen in the air under their napkins and the camera stopped.
+  - **Highlight reels:** dash afterimages froze or flickered and the dash whoosh played twice. Replays now leave dash effects to the reel's own replay.
+  - **Pausing during a dash:** afterimages and puffs piled up while paused, then burst out all at once on resume.
+  - **Behind the pause card:** the camera kept shaking and speed lines kept streaming.
+  - **Respawning:** a Titan splatted mid-dash skidded with a puff when it came back.
+  - **Spectator camera:** its cuts zoomed instead of cutting (since 0.87).
+  - **Camera effects Off:** abilities still punched the lens (Warp, Mega Jump, Tomato Dash, pads). Now Off is really still.
+- NET_VERSION 79.
+
 **Version 0.87: speed you can feel, and a juicy dash** (`src/camfx.js`, `src/afterimage.js` (new), `src/actors.js`, `src/fx.js`, `src/game.js`, `src/viewmodel.js`, `src/main.js`)
 
 - **Speed:**

@@ -181,8 +181,9 @@ const clone = (o) => ({ ...o, pos: o.pos.clone(), vel: o.vel.clone() });
 const radiusOf = (o) => o.radius ?? FOODS[o.food]?.radius ?? 0.35;
 // (0.83) The Blender's spread: a crooked shot now and then (chance: base, else min), plus a bloom that grows
 // by `step` with each shot in quick succession (up to max), and drains `decay` shots' worth a second.
-// Angles in radians (0.07 is 4 degrees; max 0.3, 17).
-export const BLOOM = { chance: 0.35, base: 0.07, min: 0.012, step: 0.045, max: 0.3, decay: 2.5, auto: 0.3 };
+// Angles in radians (0.15 is 9 degrees; max 0.45, 26). (0.88: more crooked: most shots now, further off,
+// and the bloom builds faster and settles slower; it was 1 in 3 at up to 4 degrees, max 17)
+export const BLOOM = { chance: 0.75, base: 0.15, min: 0.035, step: 0.07, max: 0.45, decay: 2, auto: 0.3 };
 function jitter(v, s) {
   const L = v.length();
   v.x += rand(-s, s) * L; v.y += rand(-s, s) * L * 0.6; v.z += rand(-s, s) * L;

@@ -20,7 +20,8 @@ const COST_JUMP = 18, COST_DOUBLE = 24, COST_DASH = 30, REGEN = 30, REGEN_DELAY 
 export const MAX_HP = 200;
 const RADIUS = 0.45, HEIGHT = 1.95;
 const _v = new THREE.Vector3(), _f = new THREE.Vector3(), _r = new THREE.Vector3();
-const _dd = new THREE.Vector3(), _dc = new THREE.Vector3();
+const _dd = new THREE.Vector3(), _dc = new THREE.Vector3(), _pc = new THREE.Vector3();
+const PAD_EASE = 0.15; // (0.88) seconds to ease a launch from the pad's rim onto its arc from the middle
 const _poseSph = new THREE.Sphere();
 
 function glintTexture() {
@@ -61,7 +62,7 @@ export class Actor {
   reset() {
     this.alive = true; this.maxHp = MAX_HP; this.hp = MAX_HP; this.glaze = 0; this.kills = 0; this.rotten = false;
     this.carry = null; this.respawnAt = 0; this.ladleT = 0; this.waiting = false; this.inTurret = null; this.netTurret = false;
-    this.airJumps = 0; this.airDashes = 0; this.dashT = 0; this.noiseAt = -99; this.fpCam = null;
+    this.airJumps = 0; this.airDashes = 0; this.dashT = 0; this.wasDash = false; this.noiseAt = -99; this.fpCam = null; // (0.88: wasDash: no skid on a respawn)
     this.stamina = STAMINA_MAX; this.staminaUsedAt = -99; this.staminaFlash = 0;
     this.vel.set(0, 0, 0); this.yaw = 0; this.onGround = false; this.gliding = false;
     this.inv = [null, null, null, null, null]; this.sel = 0;
@@ -453,6 +454,11 @@ export class Actor {
     const prevY = this.pos.y;
     this.pos.addScaledVector(this.vel, dt);
     this.pos.addScaledVector(this.extVel, dt); this.extVel.set(0, 0, 0);
+    if (this.padFix) { // (0.88) onto the pad's own arc
+      const F = this.padFix, f = Math.min(dt, F.left) / PAD_EASE;
+      this.pos.x += F.x * f; this.pos.z += F.z * f;
+      if ((F.left -= dt) <= 0 || this.onGround) this.padFix = null;
+    }
     // (0.31) falling fast, a step can pass right through a ledge's top: land on it, don't get shoved off its side
     const n = resolveHorizontal(this.pos, RADIUS, HEIGHT, STEP + Math.max(0, prevY - this.pos.y));
     if (n) {
@@ -475,8 +481,13 @@ export class Actor {
     if (this.onGround && this.pos.y < FLOOR_Y + 1.5) {
       for (const p of W.pads) {
         if (Math.hypot(this.pos.x - p.x, this.pos.z - p.z) < 3.4) {
-          this.vel.copy(W.launchVelocity(p, this.pos));
-          this.padUntil = now + Math.hypot(p.target.x - this.pos.x, p.target.z - this.pos.z) / Math.max(0.5, Math.hypot(this.vel.x, this.vel.z));
+          // (0.88) the arc from the pad's middle, whichever side you step on: from the rim nearest a ledge it
+          // flew too low over the edge and fell back (two pads in the backyard, two in the restaurant). You're
+          // eased onto that arc over the first moment of the flight.
+          _pc.set(p.x, this.pos.y, p.z);
+          this.vel.copy(W.launchVelocity(p, _pc));
+          this.padFix = { x: p.x - this.pos.x, z: p.z - this.pos.z, left: PAD_EASE };
+          this.padUntil = now + Math.hypot(p.target.x - p.x, p.target.z - p.z) / Math.max(0.5, Math.hypot(this.vel.x, this.vel.z));
           this.onGround = false; this.knockUntil = now + 2.5; p.pulse = 1;
           g.sfx.play('boing', this.pos, 1.2);
           g.fx.burst('dust', this.pos);
@@ -573,6 +584,9 @@ export class Actor {
   // lasts; a scuff of dust and a little squash when it brakes on the ground.
   _dashFx(dt, ghosts) {
     const g = this.game, dashing = this.dashT > 0;
+    // (0.88) not while a highlight reel poses the Titans (it replays its own whooshes and puffs; the copies
+    // froze or flickered) or the game is paused (copies and puffs piled up on real time)
+    if (g.highlights.playing || g.paused) return;
     if (dashing !== !!this.wasDash) {
       this.wasDash = dashing;
       if (dashing) {

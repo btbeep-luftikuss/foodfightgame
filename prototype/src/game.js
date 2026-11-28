@@ -1027,7 +1027,7 @@ export class Game {
       }
     }
     if (this.net) this.net.tick(realDt);
-    if (this.highlights.playing?.live) { this.highlights.playing.update(realDt); return; } // (0.38) what's shown is the reel
+    if (this.highlights.playing?.live) { this.ghosts.clear(); this.highlights.playing.update(realDt); return; } // (0.38) what's shown is the reel
     // out of the round (or only watching) while in a game: spectator mode
     const p = this.player;
     this.spectator.setActive(this.input.enabled && !!p && !p.alive && this.state !== 'menu');
@@ -1036,7 +1036,7 @@ export class Game {
     this.poseCull = _frus.setFromProjectionMatrix(_pv.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
     for (const a of this.actors) a.updateVisual(realDt, cam);
     this.poseCull = null;
-    this.ghosts.update(realDt);
+    this.ghosts.update(realDt, cam.position);
     this.utensils.updateVisual(realDt);
     this._camera(realDt);
     this._preview();
@@ -1210,7 +1210,7 @@ export class Game {
     const fxFov = p && this.state !== 'menu' ? this.camfx.apply(cam, this.fx.shakeAmt, fp) : 0;
     if (p) { if (p.alive) p.root.visible = !fp; p.fpCam = fp ? cam : null; if (fp) p.glint.visible = false; }
     this.viewModel.update(dt, p || this.actors[0], fp);
-    fov += this.fovKick; this.fovKick = damp(this.fovKick, 0, 5, dt); // big moves punch the view
+    fov += this.fovKick * this.camfx.level; this.fovKick = damp(this.fovKick, 0, 5, dt); // big moves punch the view (0.88: scaled by Camera effects: Off is still)
     // (0.87) the lens eases to where it should be; the camera effects' kicks go on top unsmoothed (smoothing
     // took the punch out of them)
     this.fovBase = Math.abs((this.fovBase ?? fov) - fov) > 0.05 ? damp(this.fovBase ?? fov, fov, 12, dt) : fov;
