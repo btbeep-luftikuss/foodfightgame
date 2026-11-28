@@ -1,0 +1,60 @@
+// Tips for new players (0.89): one short line at the moment it helps (how to throw when you've landed and
+// haven't, how to dash the first time you're hit, the super move when it's ready and unused, a banana when
+// you're hurt and have one...), each shown twice at most (counted on this device), one at a time, a few
+// seconds apart; never in the Test World. Settings: Tips for new players On / Off.
+const TIPS = {
+  throw: ['<b>Click</b> to throw the food in your hand. <b>Hold</b> first to throw harder and further.', 'Hold the <b>aim stick</b> to aim and charge, let go to throw.'],
+  grab: ['Run over food to pick it up. <b>1-5</b> or the <b>mouse wheel</b> switch what you hold.', 'Run over food to pick it up. Turn or tap the <b>food plate</b> to switch.'],
+  dash: ['Under fire? <b>C</b> dashes out of the way, <b>Space</b> jumps (twice in the air).', 'Under fire? <b>Dash</b> out of the way, or <b>jump</b> (twice in the air).'],
+  ult: ['Your food has a <b>super move</b>: press <b>Q</b>.', 'Your food has a <b>super move</b>: tap <b>Alt</b>.'],
+  heal: ['Hurt? Hold your <b>banana</b> and press <b>Q</b> to eat it: <b>+30 health</b>.', 'Hurt? Hold your <b>banana</b> and tap <b>Alt</b> to eat it: <b>+30 health</b>.'],
+  tide: ['The <b>Soap Tide</b> hurts: get inside the circle (the <b>map</b>, top left, shows where).', 'The <b>Soap Tide</b> hurts: get inside the circle (tap the <b>map</b> to see it).'],
+  utensil: ['A <b>utensil</b> is close: walk over it. It changes how your food flies (<b>6-8</b> switch).', 'A <b>utensil</b> is close: walk over it. It changes how your food flies.'],
+};
+const MAX_SEEN = 2, SHOW = 5.5, GAP = 9;
+
+export class Tips {
+  constructor(game, el, touch) {
+    this.g = game; this.el = el; this.touch = touch;
+    this.on = true; this.t = 0; this.showT = 0; this.nextAt = 0; this.checkT = 0;
+    try { this.seen = JSON.parse(localStorage.getItem('tt-tips') || '{}') || {}; } catch { this.seen = {}; }
+    this.newMatch();
+  }
+  newMatch() { this.m = { threw: false, ulted: false, hurt: false, landedAt: null, hp: null, shown: new Set() }; this.hide(); }
+  note(stat) { if (stat === 'throws') this.m.threw = true; if (stat === 'ults') this.m.ulted = true; if (stat === 'dashes') this.m.dashed = true; }
+  hide() { this.el?.classList.remove('on'); this.showT = 0; }
+  show(id) {
+    if ((this.seen[id] || 0) >= MAX_SEEN || this.m.shown.has(id)) return false; // (twice ever, once a match)
+    this.m.shown.add(id);
+    this.seen[id] = (this.seen[id] || 0) + 1;
+    try { localStorage.setItem('tt-tips', JSON.stringify(this.seen)); } catch { /* storage blocked */ }
+    this.el.innerHTML = TIPS[id][this.touch ? 1 : 0];
+    this.el.classList.add('on');
+    this.showT = SHOW; this.nextAt = this.t + SHOW + GAP;
+    return true;
+  }
+  update(dt, playing) {
+    this.t += dt;
+    if (this.showT > 0 && (this.showT -= dt) <= 0) this.hide();
+    const g = this.g, P = g.player;
+    if (!this.on || !playing || !P || !P.alive || g.paused || g.highlights.playing || g.sandbox.active || g.state !== 'play') { if (this.showT > 0 && (!P?.alive || g.state !== 'play')) this.hide(); return; }
+    if ((this.checkT -= dt) > 0) return;
+    this.checkT = 0.5;
+    const m = this.m, now = this.t;
+    if (m.hp != null && P.hp < m.hp - 3) m.hurt = true;
+    m.hp = P.hp;
+    if (m.landedAt == null && P.onGround) m.landedAt = now;
+    if (this.showT > 0 || now < this.nextAt || m.landedAt == null) return;
+    const since = now - m.landedAt, sel = P.selected();
+    const want = []; // (the most urgent first)
+    const T = g.tide;
+    if (T && T.r < 300 && T.mode === 'shrink' && Math.hypot(P.pos.x - T.x, P.pos.z - T.z) > T.r - 20) want.push('tide');
+    if (P.hp < P.maxHp * 0.5 && P.inv.some((s) => s?.id === 'banana')) want.push('heal');
+    if (m.hurt && !m.dashed) want.push('dash');
+    if (!m.threw && since > 2 && sel) want.push('throw');
+    if (!P.inv.some(Boolean) || (since > 14 && P.inv.filter(Boolean).length < 2)) { if (g.items.pickables().some((it) => it.pos.distanceTo(P.pos) < 14)) want.push('grab'); }
+    if (!m.ulted && since > 20 && sel && g.time >= (P.altReadyAt[sel.id] || 0)) want.push('ult');
+    if (!P.utensil && g.utensils.pickups?.some((u) => u.pos.distanceTo(P.pos) < 12)) want.push('utensil');
+    for (const id of want) if (this.show(id)) break;
+  }
+}

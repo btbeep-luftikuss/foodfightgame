@@ -5,6 +5,9 @@ import { Game } from './game.js';
 import { HUD } from './hud.js';
 import { Input, controlsDetected, controlsPref } from './input.js';
 import { Sfx } from './fx.js';
+import { Music, MUSIC_LEVELS } from './music.js';
+import { Daily } from './challenges.js';
+import { Tips } from './tips.js';
 import { FOODS, FOOD_IDS, makeFoodMesh, setFoodShadows } from './foods.js';
 import { SKINS, SKIN_BY_ID, RARITY, PACKS } from './skins.js';
 import { Wallet, boxOdds, boxOf, matchReward } from './coins.js';
@@ -332,6 +335,8 @@ function boot() {
   const panel = document.querySelector('.menu-panel');
   function showScreen(name) {
     for (const el of document.querySelectorAll('.screen')) el.hidden = el.dataset.screen !== name;
+    if (name === 'home') game.renderDaily?.(); // (0.89: the daily challenges, up to date)
+    const df = document.getElementById('daily-float'); if (df) df.hidden = name !== 'home';
     if (name === 'locker') { $('locker').hidden = false; openStage(); } else { closeStage(); if (tryId) { tryId = null; renderLocker(); } }
     if (name === 'play') placeSettings(false);
     if (name === 'online') { placeSettings(true); onlineHelp(); }
@@ -1080,6 +1085,7 @@ function boot() {
     pay.due = false;
     const r = matchReward({ kills: Math.max(0, game.player.kills - pay.kills), placement, titans: TITANS, won });
     wallet.earn(r.total);
+    game.stat('play'); if (won) game.stat('wins'); if (placement <= 3) game.stat('top3'); // (0.89: the daily challenges)
     $('end-coins').textContent = `+${fmt(r.total)}`;
     $('end-receipt').innerHTML = `${r.lines.map(([k, n]) => `${k} <b>+${n}</b>`).join(' · ')} · you have ${coins(wallet.coins)}`;
     return r;
@@ -1222,6 +1228,7 @@ function boot() {
   // screen used to hide them and a new round (play again) never showed them again.
   const showTouch = () => { if (playing && input.isTouch && victory.hidden && pause.hidden && !game.highlights.playing && !game.spectator.active) touch.hidden = false; };
   game.onMatchEvent = (type, data) => {
+    if (type === 'start' || type === 'joined') tips.newMatch(); // (0.89)
     if (type === 'start') { pay.due = !game.online; pay.kills = game.player?.kills || 0; $('end-coins').textContent = '+0'; $('end-receipt').textContent = ''; hideVictory(); if (game.online) sfx.play('ready', null, 0.7); showTouch(); modeButtons(); }
     if (type === 'joined') { pay.due = true; pay.kills = game.player?.kills || 0; }
     if (type === 'roundOver') { // online: the round ended; coins for it if I played
@@ -1456,6 +1463,8 @@ function boot() {
     <label class="field" for="${presetId}">Preset <select id="${presetId}" data-gfx="preset"><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select></label>
     <label class="field">Ray tracing <select data-gfx="rt">${Object.entries(RT_LABEL).map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select></label>
     <label class="field">Resolution <select data-gfx="res"><option value="auto">Auto (keeps it smooth)</option><option value="50">50%</option><option value="75">75%</option><option value="100">100%</option><option value="125">125% (sharpest)</option></select></label>
+    <label class="field">Tips for new players <select data-tips><option value="on">On</option><option value="off">Off</option></select></label>
+    <label class="field">Music <select data-music><option value="off">Off</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select></label>
     <label class="field">Camera effects <select data-camfx><option value="full">Full (shake, kicks, leans)</option><option value="reduced">Reduced</option><option value="off">Off (a still camera)</option></select></label>
     <label class="field">Particle effects <select data-gfx="particles"><option value="auto">Preset</option><option value="off">Off</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option><option value="ultra">Ultra</option></select></label>
     <p class="gfx-note">Ray tracing is heavy: it traces reflections and soft shadows on screen every frame. Best on a strong computer; on phones, try Reflections with Resolution at 75%.</p>`;
@@ -1466,6 +1475,49 @@ function boot() {
   for (const el of document.querySelectorAll('[data-ctl]')) el.value = controlsPref();
   // Online connection (0.45): takes effect at once, also in a room
   for (const el of document.querySelectorAll('[data-netmode]')) el.value = netPref();
+  // Music (0.89): its loudness (music.js); at once, remembered
+  const music = new Music(sfx);
+  let musicPref = 'medium';
+  try { const v = localStorage.getItem('tt-music'); if (v in MUSIC_LEVELS) musicPref = v; } catch { /* storage blocked */ }
+  const applyMusic = () => { music.setLevel(MUSIC_LEVELS[musicPref]); for (const el of document.querySelectorAll('[data-music]')) el.value = musicPref; };
+  applyMusic();
+  document.addEventListener('change', (e) => {
+    if (!e.target.matches?.('[data-music]') || !(e.target.value in MUSIC_LEVELS)) return;
+    musicPref = e.target.value;
+    try { localStorage.setItem('tt-music', musicPref); } catch { /* storage blocked */ }
+    applyMusic(); sfx.unlock();
+  });
+  game.music = music;
+  // (0.89) Daily challenges (challenges.js) and tips for new players (tips.js)
+  const daily = new Daily(wallet), tips = new Tips(game, $('tip'), input.isTouch);
+  game.onStat = (name, n) => { daily.note(name, n); tips.note(name); };
+  let chalT = 0;
+  daily.onDone = (c, text) => {
+    const el = $('chalpop');
+    el.innerHTML = `<small>Daily challenge done · +${c.coins} coins</small>${text}`;
+    el.classList.add('on'); clearTimeout(chalT); chalT = setTimeout(() => el.classList.remove('on'), 3800);
+    sfx.play('coin', null, 1); sfx.streakN = 3; sfx.play('streak', null, 0.6);
+  };
+  const renderDaily = () => {
+    const all = daily.list.every((c) => c.done);
+    const html = `<h3>Daily challenges <small>${all ? 'All done! ' : ''}New ones in ${daily.hoursLeft()} h</small></h3>`
+      + daily.list.map((c) => `<div class="ch${c.done ? ' done' : ''}"><span>${c.done ? '✓ ' : ''}${daily.text(c)}</span><em>${c.done ? 'Done' : `${fmt(c.have)} / ${fmt(c.goal)} · +${c.coins}`}</em><span class="bar"><i style="width:${Math.round((c.have / c.goal) * 100)}%"></i></span></div>`).join('');
+    for (const id of ['daily', 'daily-float']) { const el = $(id); if (el) el.innerHTML = html; }
+  };
+  daily.onChange = renderDaily; game.renderDaily = renderDaily;
+  renderDaily();
+  let tipsPref = 'on';
+  try { if (localStorage.getItem('tt-tips-on') === 'off') tipsPref = 'off'; } catch { /* storage blocked */ }
+  const applyTips = () => { tips.on = tipsPref === 'on'; if (!tips.on) tips.hide(); for (const el of document.querySelectorAll('[data-tips]')) el.value = tipsPref; };
+  applyTips();
+  document.addEventListener('change', (e) => {
+    if (!e.target.matches?.('[data-tips]')) return;
+    tipsPref = e.target.value === 'off' ? 'off' : 'on';
+    try { localStorage.setItem('tt-tips-on', tipsPref); } catch { /* storage blocked */ }
+    applyTips();
+  });
+  // (browsers only let a page make sound after a tap or a key: the first one anywhere starts the menu's tune)
+  for (const ev of ['pointerdown', 'keydown', 'touchstart']) addEventListener(ev, () => sfx.unlock(), { passive: true });
   // Camera effects (0.86): how much the view shakes, kicks and leans (camfx.js); at once, remembered
   const CAMFX = { full: 1, reduced: 0.4, off: 0 };
   let camPref = 'full';
@@ -1550,6 +1602,14 @@ function boot() {
     last = now;
     if (input.aimEdge && (input.aimEdge.x || input.aimEdge.y)) input.look(input.aimEdge.x * 320 * dt, input.aimEdge.y * 200 * dt, 0.006 * input.zoomSens);
     game.update(dt);
+    // (0.89) the music: the menu's tune, or the match's (as tense as the match is), quieter when paused,
+    // watching a reel, out of the round, or on the winner screen
+    music.update(dt, {
+      tune: playing && game.state !== 'menu' && game.state !== 'lobby' && !game.sandbox.active ? 'match' : 'menu',
+      intensity: game.musicIntensity(),
+      duck: game.paused ? 0.35 : game.highlights.playing ? 0.4 : !victory.hidden ? 0.55 : playing && game.player && !game.player.alive ? 0.7 : 1,
+    });
+    tips.update(dt, playing); // (0.89)
     const spec = playing && game.spectator.active; // watching: free the mouse for the spectator bar, no touch controls
     if (spec !== specOn) {
       specOn = spec;

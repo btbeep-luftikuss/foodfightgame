@@ -443,6 +443,7 @@ export class Actor {
       this.dodgeReadyAt = now + DASH_COOLDOWN; this.knockUntil = now + DASH_TIME; this.dashT = DASH_TIME;
       this.lastDodgeAt = now; this.noiseAt = now;
       for (const e of this.sticky) e.until -= 1; // dashing sheds 1 s of sticky
+      if (this === g.player) g.stat('dashes'); // (0.89: the daily challenges)
     }
     if (this.dashT > 0) this.dashT -= dt; // (0.87: its look and sound: updateVisual, for every Titan's dash, online too)
 
@@ -543,7 +544,7 @@ export class Actor {
     if (it.alt && ready && !g.utensils.panAlt(this, food, slot) && food.alt) { // the Pan fires the alt on its own cooldown
       const readyAt = food.altCd ? this.altReadyAt[slot.id] || 0 : 0;
       if (now < readyAt) { if (!this.isBot) g.hud.toast(`${food.altName || 'Alt'} ready in ${Math.ceil(readyAt - now)} s`); }
-      else if (food.alt(this, g) !== false && food.altCd) this.altReadyAt[slot.id] = now + food.altCd;
+      else if (food.alt(this, g) !== false && food.altCd) { this.altReadyAt[slot.id] = now + food.altCd; if (this === g.player) g.stat('ults'); } // (0.89)
     }
     // (0.54) a Legendary Blow Torch or Blender: held, not thrown (legendary.js)
     const L = g.utensils.legend;
@@ -616,7 +617,7 @@ export class Actor {
     this.spawnShieldUntil = 0; // (0.54: throwing ends your spawn protection)
     const fid = this.inv[this.sel]?.id; // (before it's used up)
     food.release(this, c, this.game);
-    if (this === this.game.player && fid) this.game.camfx.throwKick(fid, c, !!food.auto || U.rapid(this, fid)); // (0.86) the throw moves the view a little
+    if (this === this.game.player && fid) { this.game.camfx.throwKick(fid, c, !!food.auto || U.rapid(this, fid)); this.game.stat('throws'); } // (0.86) the throw moves the view a little (0.89: and the tips know you've thrown)
     this.uLock = 0;
     const rec = U.endRelease(this);
     this.charging = false; this.chargeT = 0; this.releaseQueued = false;

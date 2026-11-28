@@ -336,6 +336,7 @@ export class Items {
         it.count -= got;
         if (net && it.key) net.event('g', game.round.id, it.key, got, it.count <= 0 ? 1 : 0);
         game.sfx.play('pickup', it.pos, a === game.player ? 1 : 0.4);
+        if (a === game.player) game.stat('pickups'); // (0.89: the daily challenges)
         if (a === game.player) game.hud.toast(`+${got} ${FOODS[it.id].name}`);
         if (it.count <= 0) {
           if (it.spawner) this._take(it.spawner, true);

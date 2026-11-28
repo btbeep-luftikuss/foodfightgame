@@ -24,6 +24,7 @@ import { UTENSIL_BY_ID } from './utensils.js';
 import { Arena, ARENA_MODES, ROT, ROT_SIDES } from './arena.js';
 import { Sandbox } from './sandbox.js';
 import { CamFX } from './camfx.js';
+import { foodRoot } from './challenges.js';
 import { Afterimages } from './afterimage.js';
 
 const PLAYER_COLOR = '#ff9a1f';
@@ -137,7 +138,7 @@ export class Game {
     this.highlights.stop(); this.highlights.stopRecording(); // (each round is recorded, from its start)
     this.pots.clear(); this.teamSize = 1; this.autoTeam = null;
     this.surface.reset(); this.projectiles.reset(); this.items.reset(); this.fx.clear(); this.abilities.reset();
-    this.world.resetRound(); this.camfx.reset(); this.ghosts.clear(); this.slowUntil = 0; this.hud.clearFeed(); this.brains.clear(); this.utensils.reset(); this.slickAt = 0;
+    this.world.resetRound(); this.camfx.reset(); this.ghosts.clear(); this.slowUntil = 0; this.streak = null; this.hud.clearFeed(); this.brains.clear(); this.utensils.reset(); this.slickAt = 0;
     for (const a of this.botActors.slice(1)) { a.alive = false; a.hide(); }
     this.actors = [this.botActors[0]];
     this.player = this.botActors[0];
@@ -209,7 +210,7 @@ export class Game {
     this.round = { id, state: 'drop', t: 0, started: 0, winner: '', joined: false, fresh: false, idle: 0, playAt: 0, score: [0, 0] };
     this.arena.start(this.mode); // (first: what the resets share goes out as this round's)
     this.surface.reset(); this.projectiles.reset(); this.items.reset(); this.fx.clear(); this.abilities.reset();
-    this.world.resetRound(); this.camfx.reset(); this.ghosts.clear(); this.slowUntil = 0; this.utensils.reset(); this.slickAt = 0;
+    this.world.resetRound(); this.camfx.reset(); this.ghosts.clear(); this.slowUntil = 0; this.streak = null; this.utensils.reset(); this.slickAt = 0;
     for (const z of this.spikes) this.scene.remove(z.group);
     this.spikes.length = 0;
     this.state = 'drop'; this.stateT = 0; this.winner = null;
@@ -621,6 +622,42 @@ export class Game {
   }
 
   aliveCount() { return this.actors.filter((a) => a.alive).length; }
+  // (0.89) Something the player did, for the daily challenges (not in the Test World).
+  stat(name, n = 1) { if (!this.sandbox.active && n > 0) this.onStat?.(name, n); }
+  // (0.89) A splat by the player: the stats, and splats in a row (each within 5 s of the last: a double, a
+  // triple, a quad, a food frenzy) or the Titan who splatted you splatted back (revenge): a callout across
+  // the screen, a fanfare, bonus coins.
+  _mySplat(victim, foodId) {
+    const P = this.player, now = this.time;
+    this.stat('splats'); this.stat(`food:${foodRoot(foodId)}`);
+    if (victim && P && victim.pos.distanceTo(P.pos) >= 30) this.stat('far');
+    const S = this.streak || (this.streak = { n: 0, at: -99 });
+    S.n = now - S.at < 5 ? S.n + 1 : 1; S.at = now;
+    const CALLS = [null, null, 'DOUBLE SPLAT!', 'TRIPLE SPLAT!', 'QUAD SPLAT!', 'FOOD FRENZY!'];
+    let call = S.n >= 2 ? CALLS[Math.min(S.n, 5)] : null, color = S.n >= 4 ? '#ff7bd5' : '#ffd447', bonus = 10 * (S.n - 1);
+    if (S.n === 2) this.stat('streak');
+    if (P && victim && P.nemesis === victim) { // (the one who got you)
+      P.nemesis = null;
+      if (!call) { call = 'REVENGE!'; color = '#ff6f91'; bonus = 15; }
+    }
+    if (!call) return;
+    this.hud.ultCall?.(call, color);
+    this.sfx.streakN = Math.max(2, S.n); this.sfx.play('streak', null, 0.9);
+    if (!this.sandbox.active && bonus > 0) { this.wallet?.earn(bonus); this.hud.float(victim.headPos(_c).setY(victim.pos.y + 3), `+${bonus} coins`, 'crit'); }
+  }
+  // (0.89) How tense the match is, for the music: 0 dropping in, 1 the fight is on, 2 the end (the last
+  // few Titans, the last of the Soap Tide, the last minute on the clock, the last pots, the last zone)
+  musicIntensity() {
+    if (this.state !== 'play' && this.state !== 'over') return 0;
+    if (this.sandbox.active) return 0;
+    if (this.arena.active) {
+      if (this.arena.rottenMode) return this.arena.rot.claimed >= ROT.zones - 1 || this.arena.freshLeft() <= 2 ? 2 : 1;
+      return this.arena.timeLeft() < 60 ? 2 : 1;
+    }
+    if (this.pots.active) return this.pots.pots.filter((p) => p.alive || p.carried).length <= 2 && !this.pots.setup ? 2 : 1;
+    const T = this.tide;
+    return this.aliveCount() <= 3 || (T.r < 300 && T.phase >= TIDE_PHASES.length - 1) ? 2 : 1;
+  }
   // (0.86) A moment of slow motion: `len` seconds of real time, from `min` of full speed easing back up.
   // Only offline (online the match goes on without you); the hit-stop of a heavy hit still comes first.
   slowMo(len, min) {
@@ -642,7 +679,7 @@ export class Game {
     const chef = this.mode === 'chef';
     this.actors = this.botActors;
     this.surface.reset(); this.projectiles.reset(); this.items.reset(); this.fx.clear(); this.abilities.reset();
-    this.world.resetRound(); this.camfx.reset(); this.ghosts.clear(); this.slowUntil = 0;
+    this.world.resetRound(); this.camfx.reset(); this.ghosts.clear(); this.slowUntil = 0; this.streak = null;
     this.hud.clearFeed();
     this.utensils.reset();
     this.slickAt = 0;
@@ -726,6 +763,7 @@ export class Game {
         this.hud.hitmarker(opts.head, false);
         this.sfx.play(opts.head ? 'headshot' : 'hit', null, 0.9);
         this.camfx.hitConfirm(amount, opts.head);
+        this.stat('damage', amount); if (opts.head) this.stat('direct'); // (0.89)
       }
       return amount;
     }
@@ -752,6 +790,7 @@ export class Game {
       this.sfx.play(opts.head ? 'headshot' : 'hit', null, 0.9);
       if (amt >= 35) this.hitStopUntil = performance.now() + 45;
       if (target.hp > 0) this.camfx.hitConfirm(amt, opts.head); // (a splat gets its own punch: kill())
+      this.stat('damage', amt); if (opts.head) this.stat('direct'); // (0.89)
     }
     if (target === this.player) {
       this.hud.hurt();
@@ -869,7 +908,9 @@ export class Game {
     this.highlights.onKill(victim, killer, foodId);
     // (0.86) a splat you land: the lens punches in, and offline the moment slows down (the last one longest);
     // your own splat slows it too
+    if (victim === this.player && killer) this.player.nemesis = killer; // (0.89: for a revenge)
     if (killer === this.player && victim !== this.player) {
+      this._mySplat(victim, foodId); // (0.89)
       const last = !this.online && !this.sandbox.active && !this.arena.active && !this.pots.active && sidesLeft(this) <= 1; // (the splat that wins it)
       this.camfx.splat(last);
       if (!this.online) this.slowMo(last ? 0.9 : 0.4, last ? 0.2 : 0.35);
@@ -968,6 +1009,7 @@ export class Game {
       this.hud.banner('Splat!', `${esc(victim.name)} is out`, 1.6);
       this.sfx.play('headshot', null, 0.8);
       this.camfx.splat(false); // (0.86; online the match can't slow down for you)
+      this._mySplat(victim, food); // (0.89)
     }
   }
 

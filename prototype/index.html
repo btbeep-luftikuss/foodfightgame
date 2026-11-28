@@ -179,6 +179,27 @@ button { font: inherit; color: inherit; }
 .hint .ub.warn { color: #ff9a8a; }
 .toast { position: absolute; left: 50%; top: calc(56px + env(safe-area-inset-top, 0px)); max-width: calc(100vw - 32px); box-sizing: border-box; text-align: center; background: var(--basil); color: var(--ink); font-weight: 800; font-size: 14px; padding: 5px 12px; border-radius: 10px; opacity: 0; transform: translate(-50%, -6px); transition: 0.2s; }
 .toast.on { opacity: 1; transform: translate(-50%, 0); }
+/* (0.89) a daily challenge done, mid-match; tips for new players */
+.chalpop { position: absolute; left: 50%; top: calc(92px + env(safe-area-inset-top, 0px)); transform: translate(-50%, -10px); max-width: calc(100vw - 32px); box-sizing: border-box; background: rgba(28, 18, 38, 0.92); border: 2px solid var(--butter); color: #fff; border-radius: 14px; padding: 7px 14px; font-weight: 800; font-size: 14px; text-align: center; opacity: 0; pointer-events: none; transition: opacity 0.25s, transform 0.25s; }
+.chalpop small { display: block; color: var(--butter); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; }
+.chalpop.on { opacity: 1; transform: translate(-50%, 0); }
+.tip { position: absolute; left: 50%; bottom: calc(104px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 8px); max-width: min(560px, calc(100vw - 32px)); box-sizing: border-box; background: rgba(28, 18, 38, 0.88); color: #fff; border-radius: 12px; padding: 8px 14px; font-size: 14px; line-height: 1.35; text-align: center; opacity: 0; pointer-events: none; transition: opacity 0.3s, transform 0.3s; }
+.tip b { color: var(--butter); }
+.tip.on { opacity: 1; transform: translate(-50%, 0); }
+.touchui .tip { bottom: calc(190px + env(safe-area-inset-bottom, 0px)); font-size: 13px; }
+.daily { margin-top: 12px; background: rgba(255, 255, 255, 0.06); border-radius: 14px; padding: 10px 12px; }
+.daily h3 { margin: 0 0 6px; font-size: 14px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.daily h3 small { font-weight: 600; opacity: 0.7; font-size: 12px; }
+.daily .ch { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; padding: 4px 0; font-size: 13px; }
+.daily .ch .bar { grid-column: 1 / -1; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.12); overflow: hidden; }
+.daily .ch .bar i { display: block; height: 100%; background: var(--butter); border-radius: 3px; }
+.daily .ch.done { opacity: 0.6; }
+.daily .ch.done .bar i { background: var(--basil); }
+.daily .ch em { font-style: normal; font-weight: 800; color: var(--butter); white-space: nowrap; }
+/* on a wide screen the card floats top right, over the live kitchen; on a narrow one it's in the menu */
+.daily.float { position: absolute; top: calc(16px + env(safe-area-inset-top, 0px)); right: 16px; width: 300px; margin: 0; background: var(--ink-glass); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); color: #fff; }
+@media (min-width: 900px) { .menu-panel .daily { display: none; } }
+@media (max-width: 899px) { .daily.float { display: none; } }
 .banner { position: absolute; left: 0; right: 0; top: 22%; display: grid; justify-items: center; gap: 4px; opacity: 0; transform: scale(0.8); transition: 0.25s cubic-bezier(.2,1.6,.4,1); text-align: center; padding-inline: 16px; }
 .banner.on { opacity: 1; transform: none; }
 .banner strong { font-family: var(--display); font-weight: 400; font-size: clamp(34px, 7vw, 64px); color: var(--butter); text-shadow: 3px 4px 0 var(--tomato), 0 0 24px rgba(34,20,42,0.6); line-height: 1; }
@@ -933,6 +954,8 @@ body.reeling #hud, body.reeling #touch, body.reeling #end, body.reeling #pause {
   </div>
   <div id="teamBar" class="pots" hidden></div>
   <div id="toast" class="toast"></div>
+  <div id="chalpop" class="chalpop"></div>
+  <div id="tip" class="tip"></div>
   <div id="banner" class="banner"></div>
   <div id="fps" class="fps"></div>
   <button id="hud-menu" class="hudbtn" type="button" aria-label="Menu">Menu</button>
@@ -953,10 +976,11 @@ body.reeling #hud, body.reeling #touch, body.reeling #end, body.reeling #pause {
 </div>
 
 <section id="menu" class="menu" aria-label="Main menu">
+  <section id="daily-float" class="daily float" aria-label="Daily challenges"></section>
   <div class="menu-panel">
     <!-- home -->
     <div class="screen" data-screen="home">
-      <p class="eyebrow">Prototype 0.88 · Smarter bots, calmer camera</p>
+      <p class="eyebrow">Prototype 0.89 · Music, streaks, daily challenges</p>
       <h1 class="title"><span class="big">Tiny Titans</span><span class="small">Food Fight</span></h1>
       <p class="lede">You're frog-sized, and the whole kitchen is the arena. <b>Food is the only weapon.</b> Fight 11 bots or your friends online, alone or in teams of 2, 3 or 4, until the Soap Tide closes in; smash the other teams' pots in Cooking Pot Wars; outsplat the other team in Squads; or fight over two Legendary utensils in King of the Utensil.</p>
       <nav class="homenav" aria-label="Main menu">
@@ -967,6 +991,7 @@ body.reeling #hud, body.reeling #touch, body.reeling #end, body.reeling #pause {
         <button id="test-open" class="navbtn" type="button"><b>Test World</b><span>A huge white box: spawn dummies, walls, any food or utensil</span></button>
         <button id="help-open" class="navbtn" type="button" data-go="help"><b>How to play</b><span>Controls, foods, utensils, the kitchen</span></button>
       </nav>
+      <section id="daily" class="daily" aria-label="Daily challenges"></section>
       <p id="menu-error" hidden></p>
       <p class="foot">Prototype of the Tiny Titans design document: 13 foods with ultimate alts, 18 utensils and 6 Legendary ones, three maps, 12 Titans.</p>
     </div>

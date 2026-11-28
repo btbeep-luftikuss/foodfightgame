@@ -63,6 +63,30 @@ You play one Tiny Titan against 11 bots across the whole Grand Kitchen. You drop
 
 ## Run it
 
+**Version 0.89: music, splat streaks, daily challenges and tips for new players** (`src/music.js` (new), `src/challenges.js` (new), `src/tips.js` (new), `src/game.js`, `src/main.js`, `src/fx.js`, `src/actors.js`, `src/items.js`, `index.html`)
+
+- **Music** (`src/music.js`): a cheerful, bouncy soundtrack, played live on the Web Audio clock with no sound files (marimba, a plucky bass, bouncy drums, chord stabs and a whistly lead, scheduled a moment ahead so a slow frame never trips the beat).
+  - The menu has a laid-back tune, and it starts at your first click or key.
+  - A match tune builds with the match: drums, bass and marimba as you drop in; a backbeat, chord stabs and a bigger bass once the fight is on; then, at the end, the lead over a busier beat, a step higher. The end is the last 3 Titans, the last of the Soap Tide, the last minute in Squads and King of the Utensil, the last 2 pots, or the last zone or last Fresh in Gone Rotten.
+  - It's quieter while paused, watching a reel, out of the round or on the winner screen, with a moment of quiet between tunes.
+  - Settings, Music: Off, Low, Medium (the default) or High. Measured: no clipping, about −26 dB (menu) to −23 dB (the end of a match) at Medium, well under the sound effects.
+- **Splat streaks:** splats in a row, each within 5 s of the last, get a callout across the screen with a rising fanfare (higher for a longer streak) and bonus coins: DOUBLE SPLAT! (+10), TRIPLE SPLAT! (+20), QUAD SPLAT! (+30), FOOD FRENZY! (+40). Splatting the Titan who last splatted you is REVENGE! (+15). It works online too.
+- **Daily challenges** (`src/challenges.js`):
+  - Three a day, the same all day on this device: one easy, one medium, one harder, picked from 15 kinds. Examples: splat 5 Titans, win a match, splat Titans with tomatoes, land direct hits, splat from 30 m away, get a double splat, dash, use super moves, deal damage, pick up food.
+  - Each pays 35 to 180 coins the moment it's done, with a pop-up mid-match.
+  - They count in matches vs bots and online, not in the Test World.
+  - The card is on the main menu: top right over the live kitchen on a wide screen, in the menu on a phone. It shows progress bars and the hours until a new three.
+- **Tips for new players** (`src/tips.js`): one short line at the moment it helps, each tip shown twice at most on this device and once a match, at least 9 s apart, never in the Test World. The most urgent come first:
+  - the Soap Tide closing on you;
+  - eat your banana when you're hurt;
+  - dash when you're under fire;
+  - how to throw, if you've landed and haven't;
+  - how to pick up and switch food;
+  - grab the utensil next to you;
+  - your food's super move, if you haven't used one.
+
+  The wording follows your controls (keyboard and mouse, or touch). Settings, Tips for new players: On or Off.
+
 **Version 0.88: a calmer camera, a more crooked Blender, bots that find their way, and glitches fixed** (`src/camfx.js`, `src/afterimage.js`, `src/fx.js`, `src/game.js`, `src/utensils.js`, `src/nav.js` (new), `src/bots.js`, `src/actors.js`, `src/main.js`, `src/spectator.js`, `src/net.js`)
 
 - **The camera effects, calmer** (they looked weird):

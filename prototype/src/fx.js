@@ -501,6 +501,13 @@ export class Sfx {
       case 'tide':
         this._noise(o, t, 1.4, { f0: 500, f1: 900, vol: 0.4 });
         break;
+      case 'streak': { // (0.89) splats in a row: a rising fanfare (higher for a longer streak) and a sparkle
+        const base = 523.25 * Math.pow(2, ((this.streakN || 2) - 2) * 2 / 12);
+        [0, 4, 7, 12].forEach((st, i) => this._tone(o, t + i * 0.075, i === 3 ? 0.42 : 0.16, { type: 'square', f0: base * Math.pow(2, st / 12), vol: i === 3 ? 0.2 : 0.16 }));
+        this._tone(o, t + 0.225, 0.42, { type: 'triangle', f0: base * 2, vol: 0.18 });
+        this._noise(o, t + 0.25, 0.35, { type: 'highpass', f0: 7000, f1: 3500, vol: 0.12 });
+        break;
+      }
       case 'dodge': // (0.87) a kick-off thump under a whoosh that sweeps past, and a little swish on top
         this._tone(o, t, 0.11, { type: 'sine', f0: 150, f1: 52, vol: 0.45 });
         this._noise(o, t, 0.24, { type: 'bandpass', f0: 2600, f1: 420, q: 1.1, vol: 0.62 });
