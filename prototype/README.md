@@ -63,6 +63,24 @@ You play one Tiny Titan against 11 bots across the whole Grand Kitchen. You drop
 
 ## Run it
 
+**Version 0.90: super moves acted out, juicier splats** (`src/ultanim.js` (new), `src/splatart.js` (new), `src/viewmodel.js`, `src/human.js`, `src/actors.js`, `src/abilities.js`, `src/stains.js`, `src/fx.js`, `src/net.js`, `index.html`)
+
+- **Super moves, acted out** (`src/ultanim.js`): press Q and your hands do it, in first person (both hands), and your Titan's arms do it for everyone else, online too.
+  - **Clap** (Juice Ball, Berry Spiral, Ice Storm, Sugar Rush): your other hand swoops in and claps the food flat between your palms. Juice, seeds, ice chips or crumbs burst out between them, there's a wet smack and a jolt of the view, the hands grind it once and spring apart, and the food wobbles back into shape.
+  - **Thrust** (Tomato Dash, Flamethrower): both palms shove the food forward hard. The tomato squashes against them; the chili is held out bucking for as long as it burns.
+  - **Slam** (Melon Smash, Spike Line, Jump Pad): both hands heave it up high and slam it down with a whump.
+  - **Lift** (Teleport): the carrot is held up high, trembling more as it charges, with your other hand reaching to it. It ends when the teleport goes or a hit stops it.
+  - **Shake** (Mega Jump): both hands shake the can like mad, then drive it down as you take off.
+  - In first person, each forearm runs back to a point low behind you, so the arms always leave the view from below and never show their ends. A utensil in your left hand is put away for the moment.
+  - Online, it's one small message (which food), so everyone sees it. NET_VERSION is 80.
+- **Juicier splats** (`src/splatart.js`, `src/stains.js`):
+  - Every food's splat picture is goo now, not a stack of flat ovals: a core with lobes, splash fingers that taper to a drop at the tip, and loose droplets, melted together.
+  - It's thick and dark in the middle and see-through at the thin edges, with a darker rim. Each food adds its own bits: tomato seeds and pulp, watermelon pips, blueberry and cucumber seeds, carrot chunks, banana mush, soda froth, and a chili's scorch with embers.
+  - Each blob and drop has a glossy highlight painted in, toward the light, plus a bump map, so a splat looks wet. It's glossy by food (a tomato shines, a chili's scorch doesn't) and dries dull over about half a minute.
+  - A new splat spreads out where it lands: it starts at a quarter of its size and splashes out to full size (and a touch over) in about 0.17 s.
+  - The pictures are painted once at start-up (about 0.8 s on a slow machine) and kept for every map.
+- **Juicier impacts** (`src/fx.js`): juice drops are smooth and round now, stretched along their flight (the faster, the longer). Liquid hits (tomato, watermelon, grapes, blueberry, jelly, soda, cucumber, the Juice Ball) also throw a crown of drops out sideways with a fine mist.
+
 **Version 0.89: music, splat streaks, daily challenges and tips for new players** (`src/music.js` (new), `src/challenges.js` (new), `src/tips.js` (new), `src/game.js`, `src/main.js`, `src/fx.js`, `src/actors.js`, `src/items.js`, `index.html`)
 
 - **Music** (`src/music.js`): a cheerful, bouncy soundtrack, played live on the Web Audio clock with no sound files (marimba, a plucky bass, bouncy drums, chord stabs and a whistly lead, scheduled a moment ahead so a slow frame never trips the beat).

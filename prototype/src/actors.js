@@ -10,6 +10,7 @@ import { dress } from './skins.js';
 import { Utensils } from './utensils.js';
 import { makeUtensilMesh, utensilHold } from './utensil-models.js';
 import { HumanRig, SKIN_TONES, HAIR_COLORS, HAIR_STYLES, IRIS_COLORS, SHOE_COLORS, BEARDS, pick } from './human.js';
+import { newUltAnim, ultWeight, ultSquash, ULT_BURST } from './ultanim.js';
 
 const JUMP_V = Math.sqrt(2 * G * 5);   // 5 m jump: clears a sugar-cube step
 const JUMP2_V = Math.sqrt(2 * G * 4.5); // double jump adds another 4.5 m (about 9.5 m in all)
@@ -22,7 +23,7 @@ const RADIUS = 0.45, HEIGHT = 1.95;
 const _v = new THREE.Vector3(), _f = new THREE.Vector3(), _r = new THREE.Vector3();
 const _dd = new THREE.Vector3(), _dc = new THREE.Vector3(), _pc = new THREE.Vector3();
 const PAD_EASE = 0.15; // (0.88) seconds to ease a launch from the pad's rim onto its arc from the middle
-const _poseSph = new THREE.Sphere();
+const _poseSph = new THREE.Sphere(), _us = new THREE.Vector3();
 
 function glintTexture() {
   const c = document.createElement('canvas');
@@ -171,7 +172,7 @@ export class Actor {
       // held in the right palm, pushed out so the food sits in the hand instead of around it
       this.heldMesh = makeFoodMesh(id);
       const s = { cheese: 0.55, carrot: 0.7, banana: 0.75, watermelon: 0.55, pineapple: 0.6, cucumber: 0.65 }[id] || 0.7;
-      this.heldMesh.scale.setScalar(s);
+      this.heldMesh.scale.setScalar(s); this.heldS = s;
       if (id === 'carrot') this.heldMesh.rotation.x = Math.PI / 2;
       const r = new THREE.Box3().setFromObject(this.heldMesh).getBoundingSphere(new THREE.Sphere()).radius;
       this.heldMesh.position.set(r * 0.55, -r * 0.35, r * 0.35);
@@ -544,7 +545,7 @@ export class Actor {
     if (it.alt && ready && !g.utensils.panAlt(this, food, slot) && food.alt) { // the Pan fires the alt on its own cooldown
       const readyAt = food.altCd ? this.altReadyAt[slot.id] || 0 : 0;
       if (now < readyAt) { if (!this.isBot) g.hud.toast(`${food.altName || 'Alt'} ready in ${Math.ceil(readyAt - now)} s`); }
-      else if (food.alt(this, g) !== false && food.altCd) { this.altReadyAt[slot.id] = now + food.altCd; if (this === g.player) g.stat('ults'); } // (0.89)
+      else if (food.alt(this, g) !== false && food.altCd) { this.altReadyAt[slot.id] = now + food.altCd; if (this === g.player) g.stat('ults'); this.startUlt(slot.id, true); } // (0.89; 0.90: acted out)
     }
     // (0.54) a Legendary Blow Torch or Blender: held, not thrown (legendary.js)
     const L = g.utensils.legend;
@@ -626,10 +627,42 @@ export class Actor {
     this.armT = 0.3;
   }
 
+  // (0.90) A super move, acted out (ultanim.js): your hands in first person, your Titan's arms for everyone else
+  // (online too: `send`, one small message with the food)
+  startUlt(id, send = false) {
+    const A = newUltAnim(id);
+    if (!A) return;
+    this.ultA = A;
+    if (send) this.game.abilities?.send(this, 'aa', [id]);
+  }
+  _ultStep(dt) {
+    const A = this.ultA;
+    A.t += dt;
+    if (A.kind === 'lift' && !this.isRemote && !this.channel && A.t > 0.3 && A.t < A.dur - 0.18) A.t = A.dur - 0.18; // (the teleport went, or was stopped)
+    if (!A.hit && A.hitAt > 0 && A.t >= A.hitAt) { A.hit = true; this._ultSmack(A); }
+    if (A.t >= A.dur || !this.alive) this.ultA = null;
+  }
+  // the smack: a wet clap, a whump; the food bursting out of the Titan's hands (your own show it in first person)
+  _ultSmack(A) {
+    const g = this.game, me = this === g.player;
+    const snd = { clap: 'squish', slam: 'slam', thrust: 'thud', shake: 'fizz' }[A.kind];
+    if (snd) g.sfx.play(snd, me ? null : this.pos, 1);
+    if (me && g.firstPerson) return;
+    const B = ULT_BURST[A.id];
+    if (!B) return;
+    const p = _us.copy(this.pos).addScaledVector(forwardOf(this.yaw, _f), A.kind === 'thrust' ? 1.1 : 0.6);
+    p.y += A.kind === 'slam' ? 0.5 : 1.35;
+    // (juice and bits, not the big splat's mist: it's food bursting out of two hands)
+    g.fx.spray('blobs', p, A.kind === 'clap' ? 16 : 12, { speed: 4, up: 3.5, colors: B[1], size: 0.07, life: 0.55 });
+    if (A.id === 'ice' || A.id === 'cookie' || A.id === 'pineapple') g.fx.spray('chunks', p, 6, { speed: 3.5, up: 3, colors: B[1], size: 0.07, life: 0.6 });
+    if (A.kind === 'clap') g.fx.crown(p, B[1], 12, { speed: 3.5, up: 2.5, size: 0.06, life: 0.45 });
+  }
+
   // ------------------------------------------------------------------ visuals
   updateVisual(dt, camera) {
     const t = this.game.time;
     if (this.batT > 0) this.batT = Math.max(0, this.batT - dt); // (0.85) a bat swing in progress
+    if (this.ultA) this._ultStep(dt);
     const r = this.root;
     r.position.copy(this.pos);
     r.rotation.y = angleLerp(r.rotation.y, this.yaw + Math.PI, 1 - Math.exp(-18 * dt));
@@ -676,6 +709,7 @@ export class Actor {
         gliding: this.gliding, dashing: this.dashT > 0, tripped: this.isTripped(), frozen: this.isFrozen(),
         charging: this.charging, charge: this.charging && food ? clamp(this.chargeT / Math.max(0.2, food.charge || 1), 0, 1) : 0,
         bat: this.batT > 0 ? 1 - this.batT / BAT_T : null, // (0.85: a Cucumber bat swing)
+        ult: this.ultA, // (0.90: a super move)
         throwK: this.armT / 0.3, auto: !!(food && food.auto && this.armT > 0), eating: !!this.eat, shield: this.shieldUp,
         heavy: this.heavy() && !this.shieldUp, holding: !!this.heldMesh, tool: !!this.uMesh && this.uHold === 'grip', toolPalm: !!this.uMesh && this.uHold !== 'grip', pitch: clamp(pitch, -1, 1), hit: this.hitFlash,
       }, pdt);
@@ -686,7 +720,11 @@ export class Actor {
     const rooted = this.isRooted();
     this.iceBlock.visible = this.isFrozen() || rooted;
     if (this.iceBlock.visible) this.iceBlock.material.color.set(rooted && !this.isFrozen() ? '#7be07a' : '#d4f1ff');
-    if (this.heldMesh) this.heldMesh.visible = !this.shieldUp;
+    if (this.heldMesh) {
+      this.heldMesh.visible = !this.shieldUp;
+      const k = this.ultA ? 1 + (ultSquash(this.ultA) - 1) * ultWeight(this.ultA) * 0.5 : 1, s = this.heldS || 0.7; // (0.90: squashed in a clap; half as much as in your own hands, it's big)
+      this.heldMesh.scale.set(s / Math.sqrt(k), s * k, s / Math.sqrt(k));
+    }
     this.shieldMesh.visible = this.shieldUp;
 
     this.hitFlash = Math.max(0, this.hitFlash - dt * 6);

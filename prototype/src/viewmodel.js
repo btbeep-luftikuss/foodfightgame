@@ -1,9 +1,11 @@
 // First-person viewmodel: your arm and the food you're holding, attached to the camera.
 import * as THREE from 'three';
-import { clamp, damp } from './core.js';
+import { clamp, damp, lerp as mix } from './core.js';
 import { makeFoodMesh, BAT_T } from './foods.js';
 import { fpArmGeometry, FP_ARM_UP, FP_PALM_N, GRIP } from './human.js';
 import { makeUtensilMesh, utensilHold } from './utensil-models.js';
+import { fpPlace, ultWeight, ultSquash, ULT_BURST, PALMS, SHOULDER_R, SHOULDER_L, basisInto } from './ultanim.js';
+import { PALETTE } from './fx.js';
 
 const HELD_SCALE = { cheese: 0.55, watermelon: 0.5, carrot: 0.75, banana: 0.8, grapes: 0.7, blueberry: 0.8, pineapple: 0.7, cucumber: 0.65 };
 
@@ -24,6 +26,10 @@ export class ViewModel {
     this.hand = new THREE.Group();
     this.hand.position.set(0, 0, -0.05);
     this.sway.add(this.hand);
+    // (0.90) the food sits in a squash: flattened along the palm's normal when your hands clap it
+    this.squashG = new THREE.Group(); this.squashG.matrixAutoUpdate = false;
+    this.hand.add(this.squashG);
+    this.bp = new THREE.Vector3(); this.br = new THREE.Euler(); // the arm's own (smoothed) pose, before a super move takes over
     // grip frame of fpArmGeometry: palm normal and the direction back up the arm
     this.palmN = FP_PALM_N;
     this.armUp = FP_ARM_UP;
@@ -55,6 +61,10 @@ export class ViewModel {
     this.fistAxis = Zp.clone().setX(-Zp.x).normalize(); // along the knuckles, out past the thumb
     this.armL.position.copy(this.fistPos);
     this.toolId = null; this.tool = null; this.kickL = 0; this.toolIn = 0;
+    this.bpL = new THREE.Vector3(); this.brL = new THREE.Euler();
+    // (0.90) the arms' own frames (palm, arm), undone: a super move's hand turns from these to its own
+    this.srcR = basisInto(new THREE.Matrix4(), this.palmN, this.armUp).transpose(); this.srcL = basisInto(new THREE.Matrix4(), this.palmNL, this.armUpL).transpose();
+    this.heldR = 0.06; this.foodR = 0.05; this.ultOn = false;
     this.root.traverse((o) => { if (o.isMesh) { o.castShadow = false; o.receiveShadow = false; } });
   }
 
@@ -62,26 +72,33 @@ export class ViewModel {
   // Put the palm under the food: wrist = food centre - palm normal * reach, back up the arm to the palm's middle.
   _grip(r) {
     const s = this.arm.scale.x;
+    this.heldR = r;
     this.arm.position.copy(this.hand.position).addScaledVector(this.palmN, -(r * 1.0 + 0.012 * s)).addScaledVector(this.armUp, 0.07 * s);
+    this.gripPos = this.arm.position.clone();
+    // (0.90) how far the food's surface really is from its centre (a hand clapping it meets it there): the
+    // mean half-size of its box, in the hand's frame
+    if (this.held) { const b = new THREE.Box3().setFromObject(this.held), z = b.getSize(new THREE.Vector3()); this.foodR = (z.x + z.y + z.z) / 6 * 0.9; }
+    else this.foodR = 0.05;
   }
 
   update(dt, player, visible) {
     this.root.visible = visible;
-    this.rootL.visible = visible && !!this.tool && this.toolIn > 0.02;
-    if (!visible) return;
+    const A = player.ultA && player.ultA.t < player.ultA.dur ? player.ultA : null, uw = A ? ultWeight(A) : 0;
+    this.rootL.visible = visible && ((!!this.tool && this.toolIn > 0.02) || uw > 0.01);
+    if (!visible) { if (this.ultOn) this._ultEnd(); return; }
     if (player.rig && this.arm.material !== player.rig.material) this.arm.material = this.armL.material = player.rig.material; // your skin's colours
     this._left(dt, player);
     const slot = player.selected();
     const id = slot ? slot.id : null;
     if (id !== this.heldId) {
-      if (this.held) this.hand.remove(this.held);
+      if (this.held) this.held.parent?.remove(this.held);
       this.held = id ? makeFoodMesh(id) : null;
       if (this.held) {
         this.held.scale.setScalar((HELD_SCALE[id] || 0.9) * 0.42);
         if (id === 'carrot') this.held.rotation.y = 0.2;
         if (id === 'cucumber') this.held.rotation.set(0.5, 0.35, 0); // (0.85: held like a bat handle, tip up and out)
         this.held.traverse((o) => { if (o.isMesh) o.castShadow = false; });
-        this.hand.add(this.held);
+        this.squashG.add(this.held);
       }
       this._grip(this.held ? new THREE.Box3().setFromObject(this.held).getBoundingSphere(new THREE.Sphere()).radius / Math.max(1e-3, this.root.matrixWorld.getMaxScaleOnAxis()) : 0.06);
       this.heldId = id;
@@ -104,16 +121,19 @@ export class ViewModel {
     if (player.eat) { x -= 0.25; y += 0.12; z += 0.1; rx += 0.6; }
     if (player.shieldUp) { x -= 0.3; y += 0.05; z -= 0.1; }
     if (player.dashT > 0) { rz -= 0.3; z += 0.1; y -= 0.07; rx += 0.3; } // (0.87: the arm pumps back and down with the burst)
-    this.sway.position.set(damp(this.sway.position.x, x, 16, dt), damp(this.sway.position.y, y, 16, dt), damp(this.sway.position.z, z, 16, dt));
-    this.sway.rotation.x = damp(this.sway.rotation.x, rx, 16, dt);
-    this.sway.rotation.z = damp(this.sway.rotation.z, rz, 10, dt);
-    this.sway.rotation.y = damp(this.sway.rotation.y, 0, 12, dt);
+    const bp = this.bp, br = this.br;
+    bp.set(damp(bp.x, x, 16, dt), damp(bp.y, y, 16, dt), damp(bp.z, z, 16, dt));
+    br.x = damp(br.x, rx, 16, dt);
+    br.z = damp(br.z, rz, 10, dt);
+    br.y = damp(br.y, 0, 12, dt);
     if (player.batT > 0) { // (0.85) a bat swing: wound up to the right and raised, sweeping across to the left and round (not smoothed: it's quick)
       const k = 1 - player.batT / BAT_T, w = k < 0.18 ? -k / 0.18 : k < 0.5 ? -1 + 2 * ((k - 0.18) / 0.32) : 1 - (k - 0.5) / 0.5;
       const wound = Math.max(0, -w), through = Math.max(0, w);
-      this.sway.position.set(0.12 * wound - 0.62 * through, 0.2 * wound + 0.06 * through, -0.05 * wound - 0.3 * through); // (right and up, then across to the left, out in front)
-      this.sway.rotation.set(-0.35 * wound, -0.5 * wound + 0.9 * through, -0.6 * wound + 0.45 * through);
+      bp.set(0.12 * wound - 0.62 * through, 0.2 * wound + 0.06 * through, -0.05 * wound - 0.3 * through); // (right and up, then across to the left, out in front)
+      br.set(-0.35 * wound, -0.5 * wound + 0.9 * through, -0.6 * wound + 0.45 * through);
     }
+    this.sway.position.copy(bp); this.sway.rotation.copy(br);
+    this._ult(A, uw, player);
     if (this.held) {
       if (id === 'cucumber') { // the bat: upright when wound up, swung level across the view through the hit
         const k = player.batT > 0 ? 1 - player.batT / BAT_T : 0, w = k < 0.18 ? -k / 0.18 : k < 0.5 ? -1 + 2 * ((k - 0.18) / 0.32) : 1 - (k - 0.5) / 0.5;
@@ -150,6 +170,8 @@ export class ViewModel {
       const r = sph.radius / Math.max(1e-3, t.parent.matrixWorld.getMaxScaleOnAxis());
       this.armL.position.copy(this.handL.position).addScaledVector(this.palmNL, -(r + 0.012 * 1.3)).addScaledVector(this.armUpL, 0.07 * 1.3);
     }
+    this.toolArm = { geo: this.armL.geometry, pos: this.armL.position.clone() }; // (0.90: how it holds this one, after a super move)
+    if (this.ultOn) { t.visible = false; this.armL.geometry = this.palmGeo; } // (picked up mid-move: away until it's done)
   }
 
   // (0.56) the utensil's business end: of all its points, the one furthest out in front of you (where a
@@ -194,8 +216,85 @@ export class ViewModel {
     const bob = player.onGround && speed > 0.5 ? Math.sin(player.walkPhase + Math.PI) * 0.02 * Math.min(1.5, speed / 6) : Math.sin(this.t * 1.5 + 1) * 0.004;
     const y = bob - (1 - this.toolIn) * 0.45 + (player.charging ? -0.03 : 0);
     const z = -0.16 * this.kickL;
-    this.swayL.position.set(damp(this.swayL.position.x, 0, 16, dt), damp(this.swayL.position.y, y, 16, dt), damp(this.swayL.position.z, z, 16, dt));
-    this.swayL.rotation.x = damp(this.swayL.rotation.x, -0.5 * this.kickL, 16, dt);
-    this.swayL.rotation.z = damp(this.swayL.rotation.z, player.dashT > 0 ? 0.25 : 0, 10, dt);
+    const bp = this.bpL, br = this.brL;
+    bp.set(damp(bp.x, 0, 16, dt), damp(bp.y, y, 16, dt), damp(bp.z, z, 16, dt));
+    br.x = damp(br.x, -0.5 * this.kickL, 16, dt);
+    br.z = damp(br.z, player.dashT > 0 ? 0.25 : 0, 10, dt);
+    this.swayL.position.copy(bp); this.swayL.rotation.copy(br);
+  }
+
+  // (0.90) A super move: both hands act it out (see ultanim.js), blended over the arms' own pose by `w`.
+  _ult(A, w, player) {
+    if (!A || w <= 0.001) { if (this.ultOn) this._ultEnd(); this._squash(1); this.arm.position.copy(this.gripPos); return; }
+    if (!this.ultOn) { // the left hand comes in as an open palm (a utensil in it is put away for the moment)
+      this.ultOn = true;
+      this.savedL = { geo: this.armL.geometry, pos: this.armL.position.clone() };
+      this.armL.geometry = this.palmGeo;
+      this.armL.position.copy(this.handL.position).addScaledVector(this.palmNL, -0.012 * 1.3).addScaledVector(this.armUpL, 0.07 * 1.3);
+      if (this.tool) this.tool.visible = false;
+    }
+    const [nR, nL] = PALMS[A.kind], k = ultSquash(A), r = this.foodR;
+    const tw = fpPlace(A, r, k, _C, _L);
+    _e.set(tw.x, 0, tw.y);
+    _qx.setFromEuler(_e);
+    // right: the palm turned the move's way, the arm back to the shoulder; placed so the food's centre is at C
+    _q.setFromRotationMatrix(basisInto(_m, _n.copy(nR).applyQuaternion(_qx), _u.subVectors(SHOULDER_R, _C)).multiply(this.srcR));
+    _w.copy(this.hand.position).applyQuaternion(_q);
+    _v.subVectors(_C, this.root.position).sub(_w);
+    this.sway.position.lerp(_v, w);
+    this.sway.quaternion.slerp(_q, w);
+    // and the palm closes in on the food (it's held loosely from below the rest of the time)
+    this.arm.position.lerpVectors(this.gripPos, _v.copy(this.hand.position).addScaledVector(this.palmN, -(r + 0.012 * 1.3)).addScaledVector(this.armUp, 0.07 * 1.3), w);
+    // left: the palm at L (from the left arm's own pose: out of view below, if it has no utensil)
+    if (!this.tool) { this.bpL.set(0, -0.55, 0.1); this.brL.set(0, 0, 0); }
+    this.swayL.position.copy(this.bpL); this.swayL.rotation.copy(this.brL);
+    _q.setFromRotationMatrix(basisInto(_m, _n.copy(nL).applyQuaternion(_qx), _u.subVectors(SHOULDER_L, _L)).multiply(this.srcL));
+    _v.subVectors(_L, this.rootL.position);
+    this.swayL.position.lerp(_v, w);
+    this.swayL.quaternion.slerp(_q, w);
+    this._squash(mix(1, k, w));
+    if (A.hitAt > 0 && A.t >= A.hitAt && !A.fpHit) { A.fpHit = true; this._smack(A, r, k, player); }
+  }
+  _ultEnd() {
+    this.ultOn = false;
+    const s = this.tool && this.toolArm ? this.toolArm : this.savedL;
+    if (s) { this.armL.geometry = s.geo; this.armL.position.copy(s.pos); }
+    this.savedL = null;
+    if (this.tool) this.tool.visible = true;
+  }
+  // flatten the food along the palm's normal by k (and out the other ways, keeping its size)
+  _squash(k) {
+    const M = this.squashG.matrix, n = this.palmN, a = 1 / Math.sqrt(k), d = k - a;
+    M.set(a + d * n.x * n.x, d * n.x * n.y, d * n.x * n.z, 0, d * n.y * n.x, a + d * n.y * n.y, d * n.y * n.z, 0, d * n.z * n.x, d * n.z * n.y, a + d * n.z * n.z, 0, 0, 0, 0, 1);
+    this.squashG.matrixWorldNeedsUpdate = true;
+  }
+  // the smack: juice and bits burst out between your hands (flung away from you), the view jolts
+  _smack(A, r, k, player) {
+    const g = player.game, fx = g?.fx;
+    if (!fx) return;
+    const cam = this.camera, kind = A.kind, B = ULT_BURST[A.id], cols = B ? B[1] : PALETTE.tomato;
+    cam.updateMatrixWorld();
+    const at = _w.copy(_C);
+    if (kind === 'clap') at.x -= r * k; else if (kind === 'thrust') at.z -= r; else if (kind === 'slam') at.y -= r;
+    cam.localToWorld(at);
+    const ax = _ax.setFromMatrixColumn(cam.matrixWorld, 0), up = _up.setFromMatrixColumn(cam.matrixWorld, 1), fw = _fw.setFromMatrixColumn(cam.matrixWorld, 2).negate();
+    const n = fx.n(kind === 'clap' ? 44 : 28), a0 = Math.random() * 6.28;
+    for (let i = 0; i < n; i++) {
+      const a = a0 + (i / n) * 6.28 + (Math.random() - 0.5) * 0.4, sp = 1.8 + Math.random() * 2.4;
+      let dx, dy, dz;
+      if (kind === 'clap') { // a ring round the line between the palms, thrown off away from you
+        dx = up.x * Math.cos(a) + fw.x * Math.sin(a); dy = up.y * Math.cos(a) + fw.y * Math.sin(a); dz = up.z * Math.cos(a) + fw.z * Math.sin(a);
+        dx += fw.x * 0.9; dy += fw.y * 0.9 + 0.3; dz += fw.z * 0.9;
+      } else if (kind === 'thrust') { dx = fw.x * 2 + ax.x * Math.cos(a) + up.x * Math.sin(a); dy = fw.y * 2 + ax.y * Math.cos(a) + up.y * Math.sin(a) + 0.4; dz = fw.z * 2 + ax.z * Math.cos(a) + up.z * Math.sin(a); }
+      else { dx = ax.x * Math.cos(a) + fw.x * (Math.sin(a) + 1.2); dy = 0.6 + Math.random(); dz = ax.z * Math.cos(a) + fw.z * (Math.sin(a) + 1.2); }
+      const big = i % 4 === 0; // (a few fat drops among the spray)
+      fx.blobs.spawn(at.x, at.y, at.z, dx * sp * (big ? 0.7 : 1), dy * sp * (big ? 0.7 : 1), dz * sp * (big ? 0.7 : 1), 0.45 + Math.random() * 0.35, big ? 0.032 + Math.random() * 0.018 : 0.011 + Math.random() * 0.017, cols[(Math.random() * cols.length) | 0], 1.2, 1.2);
+    }
+    if (A.id === 'ice' || A.id === 'cookie' || A.id === 'pineapple') for (let i = 0; i < fx.n(8); i++) fx.chunks.spawn(at.x, at.y, at.z, (fw.x + (Math.random() - 0.5) * 1.6) * 3, 1 + Math.random() * 2, (fw.z + (Math.random() - 0.5) * 1.6) * 3, 0.6, 0.015 + Math.random() * 0.015, cols[(Math.random() * cols.length) | 0], 1, 0.8);
+    for (let i = 0; i < fx.n(2); i++) fx.puffs.spawn(at.x, at.y, at.z, fw.x * 1.2, 0.3, fw.z * 1.2, 0.22, 0.022, cols[(i + 1) % cols.length], 0, 3, 1.6); // (a misty puff of it)
+    fx.shake(kind === 'slam' ? 0.22 : kind === 'clap' ? 0.14 : 0.1);
   }
 }
+
+const _C = new THREE.Vector3(), _L = new THREE.Vector3(), _v = new THREE.Vector3(), _w = new THREE.Vector3(), _q = new THREE.Quaternion(), _qx = new THREE.Quaternion(), _e = new THREE.Euler();
+const _ax = new THREE.Vector3(), _up = new THREE.Vector3(), _fw = new THREE.Vector3(), _n = new THREE.Vector3(), _u = new THREE.Vector3(), _m = new THREE.Matrix4();

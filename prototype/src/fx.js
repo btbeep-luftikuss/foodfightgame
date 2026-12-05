@@ -7,8 +7,8 @@ const _dk = new THREE.Vector3();
 // ---------------------------------------------------------------------------
 // Particles: one InstancedMesh per look, structure-of-arrays storage, swap-remove.
 class ParticlePool {
-  constructor(scene, geometry, material, capacity) {
-    this.cap = capacity;
+  constructor(scene, geometry, material, capacity, stretch = false) {
+    this.cap = capacity; this.stretch = stretch;
     this.mesh = new THREE.InstancedMesh(geometry, material, capacity);
     this.mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
     this.mesh.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(capacity * 3), 3);
@@ -51,8 +51,24 @@ class ParticlePool {
     for (let i = 0; i < this.count; i++) {
       const t = this.life[i] / this.max[i];
       const s = this.size[i] * (this.grow[i] ? 1 + this.grow[i] * (1 - t) : Math.min(1, t * 3));
-      const a = this.rot[i], ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(a * 0.7), sb = Math.sin(a * 0.7);
       const o = i * 16;
+      if (this.stretch) { // (0.90) a drop in flight: drawn out along where it's going, the faster the longer (as thin as it's long)
+        const vx = v[i * 3], vy = v[i * 3 + 1], vz = v[i * 3 + 2], sp = Math.sqrt(vx * vx + vy * vy + vz * vz);
+        if (sp > 0.5) {
+          const yx = vx / sp, yy = vy / sp, yz = vz / sp, f = 1 + Math.min(2.2, sp * 0.075), sl = s * f, sw = s / Math.sqrt(f);
+          // x: across (y x world-up, or world-x when going straight up or down), z: the third
+          let xx = yz, xy = 0, xz = -yx; let l = Math.sqrt(xx * xx + xz * xz);
+          if (l < 1e-3) { xx = 0; xy = -yz; xz = yy; l = Math.sqrt(xy * xy + xz * xz); }
+          xx /= l; xy /= l; xz /= l;
+          const zx = xy * yz - xz * yy, zy = xz * yx - xx * yz, zz = xx * yy - xy * yx;
+          M[o] = xx * sw; M[o + 1] = xy * sw; M[o + 2] = xz * sw; M[o + 3] = 0;
+          M[o + 4] = yx * sl; M[o + 5] = yy * sl; M[o + 6] = yz * sl; M[o + 7] = 0;
+          M[o + 8] = zx * sw; M[o + 9] = zy * sw; M[o + 10] = zz * sw; M[o + 11] = 0;
+          M[o + 12] = p[i * 3]; M[o + 13] = p[i * 3 + 1]; M[o + 14] = p[i * 3 + 2]; M[o + 15] = 1;
+          continue;
+        }
+      }
+      const a = this.rot[i], ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(a * 0.7), sb = Math.sin(a * 0.7);
       M[o] = cb * s; M[o + 1] = sa * sb * s; M[o + 2] = -ca * sb * s; M[o + 3] = 0;
       M[o + 4] = 0; M[o + 5] = ca * s; M[o + 6] = sa * s; M[o + 7] = 0;
       M[o + 8] = sb * s; M[o + 9] = -sa * cb * s; M[o + 10] = ca * cb * s; M[o + 11] = 0;
@@ -106,11 +122,12 @@ export const PALETTE = { // (also the highlight reels' knockout splash)
 export class FX {
   constructor(scene, quality) {
     this.scale = quality.particles;
-    const glossy = new THREE.MeshStandardMaterial({ roughness: 0.25, metalness: 0 });
+    const glossy = new THREE.MeshStandardMaterial({ roughness: 0.16, metalness: 0, envMapIntensity: 1.3 }); // (0.90: wetter)
     const matte = new THREE.MeshStandardMaterial({ roughness: 0.7, metalness: 0 });
     const puff = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.45, depthWrite: false });
     const cap = 2400; // pools sized for High; lower settings just spawn fewer particles
-    this.blobs = new ParticlePool(scene, new THREE.IcosahedronGeometry(1, 0), glossy, cap);
+    // (0.90) round, smooth drops (not 20-sided gems), stretched along their flight
+    this.blobs = new ParticlePool(scene, new THREE.IcosahedronGeometry(1, 1), glossy, cap, true);
     this.chunks = new ParticlePool(scene, new THREE.BoxGeometry(1, 1, 1), matte, Math.round(cap * 0.6));
     this.puffs = new ParticlePool(scene, new THREE.IcosahedronGeometry(1, 1), puff, Math.round(cap * 0.5));
     // (0.56) tongues of fire (the Legendary Blow Torch): bright, not lit, see-through enough to layer, and not
@@ -164,6 +181,20 @@ export class FX {
     }
   }
 
+  // (0.90) A crown: the ring of drops a liquid throws out sideways where it hits (evenly round, a little uneven),
+  // with a fine mist of smaller ones under it
+  crown(pos, colors, count = 16, { speed = 7, up = 5, size = 0.13, life = 0.7, mist = 0.5 } = {}) {
+    const n = this.n(count), a0 = Math.random() * 6.283;
+    for (let i = 0; i < n; i++) {
+      const a = a0 + (i / n) * 6.283 + rand(-0.12, 0.12), sp = speed * rand(0.75, 1.2);
+      this.blobs.spawn(pos.x, pos.y + 0.05, pos.z, Math.cos(a) * sp, up * rand(0.7, 1.25), Math.sin(a) * sp, life * rand(0.7, 1.1), size * rand(0.7, 1.25), colors[(Math.random() * colors.length) | 0], 1.4, 0.6);
+    }
+    for (let i = 0, m = this.n(count * mist); i < m; i++) {
+      const a = Math.random() * 6.283, sp = speed * rand(0.9, 1.7);
+      this.blobs.spawn(pos.x, pos.y + 0.05, pos.z, Math.cos(a) * sp, up * rand(0.2, 0.6), Math.sin(a) * sp, life * rand(0.4, 0.7), size * rand(0.25, 0.45), colors[(Math.random() * colors.length) | 0], 1.2, 1.5);
+    }
+  }
+
   // (0.56) A jet at a steady rate (particles a second, at this quality), however long the frame was:
   // `swirl` (a vector) is added to every particle's velocity (the Legendary torch's spiral).
   jet(pool, pos, dir, rate, dt, { speed = 12, spread = 0.2, life = 0.5, size = 0.15, colors, grav = 0, drag = 0.5, grow = 0, jitter = 0.1, swirl = null, min = 0 }) {
@@ -198,6 +229,7 @@ export class FX {
         this.spray('blobs', pos, 34 * power, { speed: 9 * power, up: 7, colors: P.tomato, size: 0.2, life: 0.9 });
         this.spray('blobs', pos, 14 * power, { speed: 6, up: 5, colors: P.seed, size: 0.07, life: 1.1 });
         this.spray('puffs', pos, 6, { speed: 2, up: 1.5, colors: [P.tomato[1]], size: 0.6, life: 0.4, grav: 0, grow: 1.5 });
+        this.crown(pos, P.tomato, 18 * power, { speed: 7 * Math.sqrt(power), up: 4.5, size: 0.13 });
         break;
       case 'ice':
         this.spray('chunks', pos, 26 * power, { speed: 8, up: 6, colors: P.ice, size: 0.18, life: 1.0 });
@@ -206,6 +238,7 @@ export class FX {
       case 'soda':
         this.spray('puffs', pos, 30 * power, { speed: 7 * power, up: 9, colors: P.foam, size: 0.55, life: 0.9, grav: 0.3, grow: 0.8 });
         this.spray('blobs', pos, 30 * power, { speed: 10 * power, up: 8, colors: P.soda, size: 0.16, life: 0.8 });
+        this.crown(pos, [P.soda[0], P.soda[1], P.soda[2]], 20 * power, { speed: 8, up: 4, size: 0.11 });
         break;
       case 'geyser':
         this.spray('puffs', pos, 30, { speed: 2, up: 16, spread: 0.3, colors: P.foam, size: 0.5, life: 0.9, grav: 0.8, grow: 0.8 });
@@ -246,10 +279,12 @@ export class FX {
       }
       case 'grape':
         this.spray('blobs', pos, 14 * power, { speed: 5, up: 4, colors: P.grape, size: 0.12, life: 0.6 });
+        this.crown(pos, P.grape, 10 * power + 4, { speed: 4.5, up: 3, size: 0.08, life: 0.5 });
         break;
       case 'melon':
         this.spray('blobs', pos, 40 * power, { speed: 10 * power, up: 8, colors: P.melon, size: 0.22, life: 1 });
         this.spray('chunks', pos, 10 * power, { speed: 8, up: 7, colors: [P.melon[2]], size: 0.25, life: 1.2 });
+        this.crown(pos, [P.melon[0], P.melon[1]], 22 * power, { speed: 8 * Math.sqrt(power), up: 5, size: 0.15 });
         break;
       case 'pine':
         this.spray('chunks', pos, 40, { speed: 12, up: 8, colors: P.pine, size: 0.2, life: 1 });
@@ -257,11 +292,13 @@ export class FX {
         break;
       case 'jelly':
         this.spray('blobs', pos, 22, { speed: 6, up: 6, colors: P.jelly, size: 0.18, life: 0.8 });
+        this.crown(pos, P.jelly, 12, { speed: 4, up: 4, size: 0.16, life: 0.6, mist: 0.2 });
         break;
       case 'cucumber': // (0.84) the Cucumber's blast: pickle juice everywhere, slices of rind and flesh, seeds, a pale green mist
         this.spray('blobs', pos, 60 * power, { speed: 11 * power, up: 8, colors: [P.cuke[0], P.cuke[0], P.cuke[1]], size: 0.27, life: 1.1 });
         this.spray('chunks', pos, 18 * power, { speed: 9, up: 8, colors: [P.cuke[2], P.cuke[3], P.cuke[2]], size: 0.26, life: 1.2 });
         this.spray('blobs', pos, 24 * power, { speed: 7, up: 6, colors: [P.cuke[4]], size: 0.06, life: 0.9 });
+        this.crown(pos, [P.cuke[0], P.cuke[1]], 22 * power, { speed: 9, up: 5, size: 0.15 });
         this.spray('puffs', pos, 9 * power, { speed: 5 * power, up: 2.5, colors: [P.cuke[5], P.cuke[2], P.cuke[1]], size: 1.0, life: 0.7, grav: -0.2, drag: 2.5, grow: 2 });
         this.spray('puffs', pos, 4, { speed: 0.5, up: 0.5, colors: [P.cuke[1], P.cuke[5]], size: 1.6 * power, life: 0.25, grav: 0, drag: 6, grow: 1.5 }); // (a bright pop at the heart of it)
         break;
@@ -275,6 +312,7 @@ export class FX {
         break;
       case 'berry':
         this.spray('blobs', pos, 8 * power, { speed: 5, up: 3, colors: P.berry, size: 0.09, life: 0.45 });
+        this.crown(pos, P.berry, 8 * power + 3, { speed: 4, up: 2.5, size: 0.07, life: 0.45 });
         break;
       case 'leaf':
         this.spray('chunks', pos, 3, { speed: 3, up: 3, colors: [C('#4f9a3a'), C('#6fbf4a')], size: 0.14, life: 0.5 });
@@ -294,6 +332,7 @@ export class FX {
       case 'juice': // the Juice Ball bursting
         this.spray('blobs', pos, 40 * power, { speed: 9 * power, up: 7, colors: P.juice, size: 0.22, life: 0.9 });
         this.spray('puffs', pos, 8, { speed: 3, up: 1.5, colors: [P.juice[1]], size: 0.8, life: 0.5, grav: 0, grow: 1.6 });
+        this.crown(pos, P.juice, 22 * power, { speed: 8, up: 5, size: 0.14 });
         break;
       case 'tele': // a teleport: sparks and a soft flash
         this.spray('blobs', pos, 30 * power, { speed: 7, up: 4, colors: P.tele, size: 0.12, life: 0.7, grav: -0.25 });
@@ -422,6 +461,15 @@ export class Sfx {
         break;
       case 'boing':
         this._tone(o, t, 0.4, { type: 'sine', f0: 160, f1: 520, vol: 0.5 });
+        break;
+      case 'squish': // (0.90) food clapped flat between two hands: a wet smack, a squelch, a low thump
+        this._noise(o, t, 0.07, { type: 'bandpass', f0: 1800, f1: 900, q: 0.8, vol: 1.1 });
+        this._noise(o, t + 0.012, 0.22, { type: 'bandpass', f0: 500, f1: 2600, q: 3, vol: 0.55 });
+        this._tone(o, t, 0.14, { f0: 150, f1: 55, vol: 0.55 });
+        break;
+      case 'slam': // (0.90) slammed down: a deep whump with a splatty top
+        this._tone(o, t, 0.3, { f0: 90, f1: 32, vol: 0.9 });
+        this._noise(o, t, 0.25, { f0: 1600, f1: 120, vol: 0.75 });
         break;
       case 'thud':
         this._tone(o, t, 0.2, { f0: 110, f1: 45, vol: 0.7 });

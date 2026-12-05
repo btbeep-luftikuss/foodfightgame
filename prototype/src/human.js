@@ -13,6 +13,7 @@
 //    wind-up and throw, eat, shield, look up/down with the aim, blink).
 //  - Two levels of detail share the skeleton: about 13k vertices up close, about 2k further away.
 import * as THREE from 'three';
+import { ultWeight, tpPose } from './ultanim.js';
 
 export const SKIN_TONES = ['#f6d3b3', '#eab893', '#d49a6a', '#b07346', '#8a5530', '#6b3f22', '#f2c6a0', '#c98b5e'];
 export const HAIR_COLORS = ['#2a1c14', '#4a2f1c', '#7a4a26', '#c8923a', '#e6cf8a', '#161616', '#a3402a', '#8a8f99'];
@@ -1006,6 +1007,7 @@ export class HumanRig {
       T.upperArmL[0] = -1.25 - 0.25 * Math.max(0, -w); T.upperArmL[2] = -0.65 + 0.55 * w; T.foreArmL[0] = -0.9 - 0.5 * Math.max(0, -w);
       T.handR[0] = -0.4 * Math.max(0, -w);
     }
+    if (s.ult) { const w = ultWeight(s.ult); if (w > 0) tpPose(T, s.ult, w); } // (0.90) a super move, acted out (ultanim.js)
     if (s.eating) { T.upperArmR[0] = -1.95; T.upperArmR[2] = 0.3; T.foreArmR[0] = -2.15; T.handR[0] = -0.3; T.head[0] += 0.12; }
     if (s.shield) { T.upperArmL[0] = -1.25; T.upperArmL[2] = -0.2; T.upperArmR[0] = -1.25; T.upperArmR[2] = 0.2; T.foreArmL[0] = T.foreArmR[0] = -0.6; }
     else if (s.heavy) { T.upperArmL[0] = -0.85; T.upperArmL[2] = -0.1; T.upperArmR[0] = -0.85; T.upperArmR[2] = 0.1; T.foreArmL[0] = T.foreArmR[0] = -1.0; }

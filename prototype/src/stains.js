@@ -13,24 +13,13 @@
 // - The pictures are drawn once into one atlas (two looks per kind), and every splat's triangles go
 //   into one ring buffer, so all the stains in the kitchen are a single draw call. When the buffer is
 //   full the oldest stains are painted over.
+// (0.90) The pictures are goo now (see splatart.js: splash fingers, drops, seeds and pulp, thick and dark in the
+// middle, see-through at the edges), with a bump map so the light catches them, glossy like the food (a tomato
+// shines, a chili's scorch doesn't) and drying to dull over the next half minute. A new splat spreads out
+// where it lands: it starts at a quarter of its size and splashes out to full (and a touch over) in a moment.
 import * as THREE from 'three';
-import { groundHeight, rand } from './core.js';
-
-const LOOKS = {
-  tomato: ['rgba(196,22,14,0.85)', 'rgba(230,50,30,0.7)', 'rgba(150,10,8,0.8)'],
-  drip: ['rgba(200,30,20,0.55)'],
-  soda: ['rgba(80,34,12,0.55)', 'rgba(110,55,20,0.45)'],
-  cheese: ['rgba(255,196,40,0.75)', 'rgba(240,170,20,0.7)'],
-  carrot: ['rgba(255,138,28,0.8)'],
-  banana: ['rgba(250,220,60,0.6)'],
-  grape: ['rgba(110,30,120,0.7)', 'rgba(140,50,150,0.55)'],
-  melon: ['rgba(240,70,90,0.8)', 'rgba(255,110,120,0.65)'],
-  jelly: ['rgba(90,200,90,0.5)'],
-  berry: ['rgba(45,55,140,0.7)', 'rgba(80,60,150,0.55)'],
-  chili: ['rgba(40,20,10,0.35)'],
-  cucumber: ['rgba(120,190,70,0.62)', 'rgba(165,215,105,0.5)'], // (0.84: pickle juice)
-};
-const KINDS = Object.keys(LOOKS);
+import { groundHeight } from './core.js';
+import { STYLE, KINDS, VARIANTS, GRID, REACH, splatAtlas } from './splatart.js';
 
 // (0.86) The Soap Tide washes food off where it covers it, to the pixel: the part of a stain (or a puddle)
 // outside the safe circle isn't drawn, so a splat half under the soap is half gone, cut along the soap's
@@ -55,56 +44,9 @@ export function soapClip(mat, key = 'soap') {
   mat.customProgramCacheKey = () => key;
   return mat;
 }
-const VARIANTS = 2;
-const GRID = 5;          // atlas cells per side (25 >= 11 kinds x 2 looks)
-const REACH = 1.9;       // a splat of radius r reaches 1.9 r with its streaks
 const CELL = 6;          // floor-plan grid cell for the triangle lookup, metres
 const CAP = 210000;      // ring buffer size in vertices (70k triangles of stain)
-
-// A splat as shapes around its centre, in units of its radius: ellipses, seeds and streaks.
-function makeSplat(kind) {
-  const looks = LOOKS[kind], shapes = [];
-  const blobs = kind === 'drip' ? 1 : 7;
-  for (let i = 0; i < blobs; i++) {
-    const a = Math.random() * Math.PI * 2, d = Math.random() * 0.8;
-    const rr = i === 0 ? 0.7 : rand(0.15, 0.45);
-    shapes.push({ t: 'e', x: Math.cos(a) * d, y: Math.sin(a) * d, rx: rr, ry: rr * rand(0.7, 1), rot: a, c: looks[i % looks.length] });
-  }
-  if (kind === 'tomato' || kind === 'melon') {
-    const seed = kind === 'melon' ? 'rgba(30,20,20,0.85)' : 'rgba(245,225,150,0.9)';
-    for (let i = 0; i < 10; i++) {
-      const a = Math.random() * Math.PI * 2, d = Math.random();
-      shapes.push({ t: 'e', x: Math.cos(a) * d, y: Math.sin(a) * d, rx: 0.05, ry: 0.03, rot: a, c: seed });
-    }
-    for (let i = 0; i < 6; i++) {
-      const a = Math.random() * Math.PI * 2, l = rand(1.1, 1.8);
-      shapes.push({ t: 'l', x: Math.cos(a) * l, y: Math.sin(a) * l, w: 0.08, c: looks[0] });
-    }
-  }
-  return shapes;
-}
-
-function buildAtlas(size) {
-  const c = document.createElement('canvas');
-  c.width = c.height = size;
-  const x = c.getContext('2d'), cell = size / GRID, s = (cell / 2) / REACH * 0.94;
-  KINDS.forEach((kind, k) => {
-    for (let v = 0; v < VARIANTS; v++) {
-      const i = k * VARIANTS + v, cx = (i % GRID + 0.5) * cell, cy = (Math.floor(i / GRID) + 0.5) * cell;
-      x.save(); x.beginPath(); x.rect(cx - cell / 2 + 2, cy - cell / 2 + 2, cell - 4, cell - 4); x.clip(); // keep a clear border
-      x.lineCap = 'round';
-      for (const sh of makeSplat(kind)) {
-        if (sh.t === 'e') { x.fillStyle = sh.c; x.beginPath(); x.ellipse(cx + sh.x * s, cy + sh.y * s, sh.rx * s, sh.ry * s, sh.rot, 0, Math.PI * 2); x.fill(); }
-        else { x.strokeStyle = sh.c; x.lineWidth = Math.max(1, sh.w * s); x.beginPath(); x.moveTo(cx, cy); x.lineTo(cx + sh.x * s, cy + sh.y * s); x.stroke(); }
-      }
-      x.restore();
-    }
-  });
-  const tex = new THREE.CanvasTexture(c);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 4;
-  return tex;
-}
+const ATTRS = [['position', 3], ['normal', 3], ['uv', 2], ['splat', 4]];
 
 // closest point on triangle (a, b, c) to p (Ericson, Real-Time Collision Detection 5.1.5)
 const _ab = new THREE.Vector3(), _ac = new THREE.Vector3(), _ap = new THREE.Vector3(), _bp = new THREE.Vector3(), _cp = new THREE.Vector3();
@@ -136,12 +78,34 @@ export class Stains {
     // one ring buffer of stain triangles, one material, one draw call
     const g = new THREE.BufferGeometry();
     const attr = (n) => new THREE.BufferAttribute(new Float32Array(CAP * n), n).setUsage(THREE.DynamicDrawUsage);
-    g.setAttribute('position', attr(3)); g.setAttribute('normal', attr(3)); g.setAttribute('uv', attr(2));
+    for (const [name, n] of ATTRS) g.setAttribute(name, attr(n)); // (splat: when it landed, its picture's centre, how glossy)
     g.setDrawRange(0, 0);
     this.geo = g;
-    this.atlas = buildAtlas((quality.splatRes || 1536) <= 1024 ? 1024 : 2048);
-    const mat = soapClip(new THREE.MeshStandardMaterial({ map: this.atlas, transparent: true, roughness: 0.5, envMapIntensity: 0.35, depthWrite: false,
-      polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 }), 'soap-stains');
+    const art = splatAtlas(THREE, (quality.splatRes || 1536) <= 1024 ? 1024 : 2048);
+    this.atlas = art.map;
+    this.time = 0; this.timeU = { value: 0 };
+    const mat = new THREE.MeshStandardMaterial({ map: art.map, normalMap: art.normal, normalScale: new THREE.Vector2(1, 1), transparent: true, roughness: 0.3,
+      envMapIntensity: 0.6, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
+    soapClip(mat, 'soap-stains2');
+    const soap = mat.onBeforeCompile, timeU = this.timeU, half = (0.5 / GRID) * 0.985;
+    mat.onBeforeCompile = (sh, r) => {
+      soap(sh, r);
+      sh.uniforms.uSplatTime = timeU;
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 splat;\nvarying vec4 vSplat;')
+        .replace('#include <uv_vertex>', '#include <uv_vertex>\n  vSplat = splat;');
+      // the picture, grown from its centre: a new splat spreads out where it lands (and a little over)
+      const grow = `uniform float uSplatTime;\nvarying vec4 vSplat;`;
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>\n${grow}`)
+        .replace('#include <map_fragment>', `float sAge = uSplatTime - vSplat.x;
+  float sK = clamp(sAge / 0.17, 0.0, 1.0);
+  float sGrow = 0.22 + 0.78 * (1.0 - pow(1.0 - sK, 3.0)) + 0.07 * sin(sK * 3.14159);
+  vec2 sUv = vSplat.yz + (vMapUv - vSplat.yz) / sGrow;
+  if (max(abs(sUv.x - vSplat.y), abs(sUv.y - vSplat.z)) > ${half.toFixed(5)}) discard;
+  ${THREE.ShaderChunk.map_fragment.replaceAll('vMapUv', 'sUv')}`)
+        .replace('#include <normal_fragment_maps>', THREE.ShaderChunk.normal_fragment_maps.replaceAll('vNormalMapUv', 'sUv'))
+        // glossy while it's wet, by the food; dull once it's dried (half a minute)
+        .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n  roughnessFactor = mix(vSplat.w, max(vSplat.w, 0.62), smoothstep(5.0, 35.0, sAge));');
+    };
     this.mesh = new THREE.Mesh(g, mat);
     this.mesh.frustumCulled = false; this.mesh.renderOrder = 1; this.mesh.receiveShadow = true;
     this.mesh.matrixAutoUpdate = false;
@@ -242,7 +206,7 @@ export class Stains {
   // (a grape volley, a blender jet) is spread over the next frames, a little time each (`budget` ms)
   // instead of all at once in one long frame.
   paint(x, y, z, r, kind) {
-    if (!LOOKS[kind] || r <= 0) return;
+    if (!STYLE[kind] || r <= 0) return;
     if (this.queue.length >= 40) this.queue.shift(); // (a flood: the oldest waiting ones go)
     this.queue.push([x, y, z, r, kind]);
   }
@@ -288,15 +252,15 @@ export class Stains {
       for (let k = 1; k < poly.length - 1; k++) split(poly[0], poly[k], poly[k + 1], S * 0.32, verts, 10);
     }
     if (!verts.length) return;
-    this._write(verts, c, t1, t2, n, S, cu, cv);
+    this._write(verts, c, t1, t2, n, S, cu, cv, STYLE[kind].rough);
   }
 
-  _write(verts, c, t1, t2, n, S, cu, cv) {
+  _write(verts, c, t1, t2, n, S, cu, cv, rough) {
     const count = verts.length;
     if (count > CAP) return;
     if (this.head + count > CAP) { this.head = 0; this.wrapped = true; }
-    const pos = this.geo.attributes.position.array, nor = this.geo.attributes.normal.array, uv = this.geo.attributes.uv.array;
-    const g = 1 / GRID, m = 0.5 / GRID * 0.985;
+    const pos = this.geo.attributes.position.array, nor = this.geo.attributes.normal.array, uv = this.geo.attributes.uv.array, sp = this.geo.attributes.splat.array;
+    const g = 1 / GRID, m = 0.5 / GRID * 0.985, mu = cu + g / 2, mv = 1 - (cv + g / 2);
     for (let i = 0; i < count; i++) {
       const [x, y, z, nx, ny, nz] = verts[i], j = this.head + i;
       // unfold: points below/above the splat's plane sit further out in the picture
@@ -307,7 +271,8 @@ export class Stains {
       pos[j * 3 + 1] = c.y + t1.y * x + t2.y * y + n.y * z + ny * lift;
       pos[j * 3 + 2] = c.z + t1.z * x + t2.z * y + n.z * z + nz * lift;
       nor[j * 3] = nx; nor[j * 3 + 1] = ny; nor[j * 3 + 2] = nz;
-      uv[j * 2] = cu + g / 2 + u * m; uv[j * 2 + 1] = 1 - (cv + g / 2 + v * m);
+      uv[j * 2] = mu + u * m; uv[j * 2 + 1] = mv - v * m;
+      sp[j * 4] = this.time; sp[j * 4 + 1] = mu; sp[j * 4 + 2] = mv; sp[j * 4 + 3] = rough;
     }
     this.dirtyFrom = Math.min(this.dirtyFrom, this.head); this.dirtyTo = Math.max(this.dirtyTo, this.head + count);
     this.head += count;
@@ -316,13 +281,14 @@ export class Stains {
   }
 
   update(dt) {
+    this.time += dt; this.timeU.value = this.time;
     if (this.queue.length) { // at least one a frame, then more while there's time
       const end = performance.now() + this.budget;
       do { this._paintNow(...this.queue.shift()); } while (this.queue.length && performance.now() < end);
     }
     this.flushT += dt;
     if (this.dirtyTo < 0 || this.flushT < 0.05) return;
-    for (const [name, n] of [['position', 3], ['normal', 3], ['uv', 2]]) {
+    for (const [name, n] of ATTRS) {
       const a = this.geo.attributes[name], R = a.updateRanges;
       // (0.86) added to what's waiting to go up, not instead of it (three.js clears the list once it has
       // uploaded): a slow device runs up to 3 steps a drawn frame, and a second flush before the draw used
@@ -339,7 +305,7 @@ export class Stains {
   }
   clear() {
     this.queue.length = 0;
-    for (const name of ['position', 'normal', 'uv']) this.geo.attributes[name].clearUpdateRanges();
+    for (const [name] of ATTRS) this.geo.attributes[name].clearUpdateRanges();
     this.head = 0; this.used = 0; this.wrapped = false;
     this.geo.setDrawRange(0, 0);
     this.dirtyFrom = Infinity; this.dirtyTo = -1;
