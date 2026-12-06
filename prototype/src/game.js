@@ -782,6 +782,7 @@ export class Game {
     target.takeDamage(amt);
     if (this.sandbox.active) this.sandbox.onDamage(target, amt);
     if (attacker && attacker !== target) { target.lastHitBy = attacker; target.lastHitFood = foodId; target.lastHitAt = this.time; }
+    if (!ENV.has(foodId)) target.bodySplat?.(foodId, attacker, amt >= 30); // (0.92) and it splats on them
     this.highlights.onDamage(target, attacker, amt, foodId, opts);
     const byPlayer = this.player && attacker === this.player && target !== attacker;
     if (byPlayer) {

@@ -1136,6 +1136,7 @@ export class World {
     stem.position.y = r * 0.95;
     group.add(stem);
     group.position.set(x, r * 0.88, z);
+    group.userData.noStain = true; // (0.92: it's smashed and grows back: stains on it would hang in the air)
     this.scene.add(group);
     const collider = addCyl(x, z, r * 0.9, 0, r * 1.7, { surface: 'tomato' });
     this.landmark = { x, z, r, y: r * 0.88, group, body, collider, hp: 120, maxHp: 120, alive: true, regrowAt: 0, flash: 0, growT: 1 };

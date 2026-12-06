@@ -1,31 +1,29 @@
-// Splat pictures (0.90): every kind of food's splat painted once at start-up into an atlas (two looks each),
-// with a matching bump map so the light plays on it like wet food.
+// Splat pictures (0.90): every kind of food's splat painted once at start-up into an atlas (two looks each).
+// (0.92: flat: no bump map and no painted shading any more, just the food's colours.)
 // - The shape is goo: a "metaball" field (a sum of soft circles: a core, lobes round it, a few thick splash
 //   arms with a round bulb at the end, and droplets) cut at one level, so neighbouring blobs melt into one
 //   another with smooth necks. (0.90b) It splashes out more to one side, like food thrown at a surface, its
 //   outline wobbled by a slow noise, so splats are irregular blobs, not stars.
 // - How thick it is (the shape blurred) colours it: deep where it's thick, lighter and a little see-through at
-//   the thin edges. A soft sheen on the thick middle, never a hard line at the edge (they piled up into
-//   crumpled-looking white lines where splats overlapped).
+//   the thin edges.
 // - Each food adds its own bits: tomato seeds and pulp, watermelon pips, blueberry and cucumber seeds,
 //   carrot chunks, banana mush, soda froth, a chili's scorch with embers.
-// - The bump map is the thickness turned into gentle slopes (the edges round off in the light).
 import { hashStr, seededRandom } from './core.js';
 
-// thick / thin colour, opacity in the middle / at the edge, glossiness (roughness), bumpiness, and the shape
+// thick / thin colour, opacity in the middle / at the edge, glossiness (roughness), and the shape
 export const STYLE = {
-  tomato: { thick: [168, 16, 10], thin: [232, 56, 34], a: [0.97, 0.84], rough: 0.16, depth: 1, arms: [5, 8], drops: [8, 14], lobes: [4, 7], seeds: 'tomato', pulp: 0.18 },
-  drip: { thick: [170, 20, 12], thin: [225, 56, 36], a: [0.92, 0.7], rough: 0.14, depth: 0.8, arms: [0, 1], drops: [1, 3], lobes: [1, 2], small: true },
-  soda: { thick: [84, 38, 14], thin: [140, 78, 36], a: [0.7, 0.38], rough: 0.08, depth: 0.4, arms: [6, 9], drops: [10, 16], lobes: [5, 8], foam: true, wide: true },
-  cheese: { thick: [232, 152, 12], thin: [255, 212, 88], a: [1, 0.95], rough: 0.32, depth: 1.4, arms: [2, 4], drops: [3, 6], lobes: [5, 8], goo: true },
-  carrot: { thick: [214, 92, 10], thin: [255, 156, 58], a: [0.96, 0.8], rough: 0.28, depth: 1, arms: [4, 6], drops: [6, 11], lobes: [4, 7], chunks: [196, 74, 6] },
-  banana: { thick: [226, 186, 44], thin: [255, 238, 160], a: [0.97, 0.86], rough: 0.42, depth: 1.2, arms: [2, 4], drops: [3, 7], lobes: [5, 8], mush: true },
-  grape: { thick: [78, 16, 104], thin: [150, 72, 190], a: [0.94, 0.7], rough: 0.12, depth: 0.8, arms: [5, 8], drops: [9, 15], lobes: [4, 7], skins: [92, 44, 120] },
-  melon: { thick: [212, 34, 58], thin: [252, 118, 130], a: [0.96, 0.78], rough: 0.14, depth: 0.9, arms: [5, 8], drops: [8, 13], lobes: [4, 7], seeds: 'melon', pulp: 0.16 },
-  jelly: { thick: [44, 156, 48], thin: [146, 232, 136], a: [0.86, 0.58], rough: 0.05, depth: 1.5, arms: [2, 3], drops: [2, 5], lobes: [4, 7], goo: true },
-  berry: { thick: [30, 34, 118], thin: [96, 102, 200], a: [0.95, 0.72], rough: 0.14, depth: 0.8, arms: [5, 8], drops: [8, 13], lobes: [4, 7], seeds: 'berry' },
-  chili: { thick: [38, 16, 8], thin: [96, 46, 20], a: [0.72, 0.34], rough: 0.95, depth: 0.25, arms: [6, 9], drops: [6, 11], lobes: [5, 8], scorch: true },
-  cucumber: { thick: [86, 152, 42], thin: [178, 222, 120], a: [0.9, 0.62], rough: 0.12, depth: 0.7, arms: [5, 8], drops: [7, 12], lobes: [4, 7], seeds: 'cuke' },
+  tomato: { thick: [168, 16, 10], thin: [232, 56, 34], a: [0.97, 0.84], rough: 0.16, arms: [5, 8], drops: [8, 14], lobes: [4, 7], seeds: 'tomato', pulp: 0.18 },
+  drip: { thick: [170, 20, 12], thin: [225, 56, 36], a: [0.92, 0.7], rough: 0.14, arms: [0, 1], drops: [1, 3], lobes: [1, 2], small: true },
+  soda: { thick: [84, 38, 14], thin: [140, 78, 36], a: [0.7, 0.38], rough: 0.08, arms: [6, 9], drops: [10, 16], lobes: [5, 8], foam: true, wide: true },
+  cheese: { thick: [232, 152, 12], thin: [255, 212, 88], a: [1, 0.95], rough: 0.32, arms: [2, 4], drops: [3, 6], lobes: [5, 8], goo: true },
+  carrot: { thick: [214, 92, 10], thin: [255, 156, 58], a: [0.96, 0.8], rough: 0.28, arms: [4, 6], drops: [6, 11], lobes: [4, 7], chunks: [196, 74, 6] },
+  banana: { thick: [226, 186, 44], thin: [255, 238, 160], a: [0.97, 0.86], rough: 0.42, arms: [2, 4], drops: [3, 7], lobes: [5, 8], mush: true },
+  grape: { thick: [78, 16, 104], thin: [150, 72, 190], a: [0.94, 0.7], rough: 0.12, arms: [5, 8], drops: [9, 15], lobes: [4, 7], skins: [92, 44, 120] },
+  melon: { thick: [212, 34, 58], thin: [252, 118, 130], a: [0.96, 0.78], rough: 0.14, arms: [5, 8], drops: [8, 13], lobes: [4, 7], seeds: 'melon', pulp: 0.16 },
+  jelly: { thick: [44, 156, 48], thin: [146, 232, 136], a: [0.86, 0.58], rough: 0.05, arms: [2, 3], drops: [2, 5], lobes: [4, 7], goo: true },
+  berry: { thick: [30, 34, 118], thin: [96, 102, 200], a: [0.95, 0.72], rough: 0.14, arms: [5, 8], drops: [8, 13], lobes: [4, 7], seeds: 'berry' },
+  chili: { thick: [38, 16, 8], thin: [96, 46, 20], a: [0.72, 0.34], rough: 0.95, arms: [6, 9], drops: [6, 11], lobes: [5, 8], scorch: true },
+  cucumber: { thick: [86, 152, 42], thin: [178, 222, 120], a: [0.9, 0.62], rough: 0.12, arms: [5, 8], drops: [7, 12], lobes: [4, 7], seeds: 'cuke' },
 };
 export const KINDS = Object.keys(STYLE);
 export const VARIANTS = 2;
@@ -138,20 +136,19 @@ export function paintSplat(kind, variant, W = WD) {
     }
   }
   // colour, opacity and height, pixel by pixel
-  const rgba = new Uint8ClampedArray(W * W * 4), nrm = new Uint8ClampedArray(W * W * 4), hgt = new Float32Array(W * W);
+  const rgba = new Uint8ClampedArray(W * W * 4);
   for (let y = 0; y < W; y++) for (let x = 0; x < W; x++) {
     const i = y * W + x, m = M[i], h = H[i];
     let t = smooth(0.0, 0.75, h), r = mix(S.thin[0], S.thick[0], t), g = mix(S.thin[1], S.thick[1], t), b = mix(S.thin[2], S.thick[2], t);
-    const a = m * mix(S.a[1], S.a[0], smooth(0, 0.6, h)), hh = h;
+    const a = m * mix(S.a[1], S.a[0], smooth(0, 0.6, h));
     const rim = E[i]; // the darker edge of the liquid (where it dried first)
     const dk = 1 - rim * (S.goo || S.mush ? 0.06 : 0.12);
     r *= dk; g *= dk; b *= dk;
     const o = i * 4;
     rgba[o] = r; rgba[o + 1] = g; rgba[o + 2] = b; rgba[o + 3] = a * 255;
-    hgt[i] = hh;
   }
   // the bits on top
-  for (const [bx, by, rx, ry, ang, col, al, bh, soft] of bits) {
+  for (const [bx, by, rx, ry, ang, col, al, , soft] of bits) {
     const cx = px(bx), cy = px(by), Rx = rx * 0.48 * W, Ry = ry * 0.48 * W, ca = Math.cos(ang), sa = Math.sin(ang), ext = Math.max(Rx, Ry) + 2;
     for (let y = Math.max(0, Math.floor(cy - ext)); y <= Math.min(W - 1, Math.ceil(cy + ext)); y++) for (let x = Math.max(0, Math.floor(cx - ext)); x <= Math.min(W - 1, Math.ceil(cx + ext)); x++) {
       const dx = x + 0.5 - cx, dy = y + 0.5 - cy, lx = (dx * ca + dy * sa) / Rx, ly = (-dx * sa + dy * ca) / Ry, d = lx * lx + ly * ly;
@@ -159,32 +156,9 @@ export function paintSplat(kind, variant, W = WD) {
       const k = (soft ? smooth(1.1, 0, d) : smooth(1.15, 0.75, d)) * al * (M[y * W + x] > 0.02 || !soft ? 1 : 0), i = y * W + x, o = i * 4;
       rgba[o] = mix(rgba[o], col[0], k); rgba[o + 1] = mix(rgba[o + 1], col[1], k); rgba[o + 2] = mix(rgba[o + 2], col[2], k);
       rgba[o + 3] = Math.max(rgba[o + 3], k * 255);
-      hgt[i] += bh * k * (1 - d * 0.5);
     }
   }
-  // a soft sheen (it reads as wet in any light): the thick middle a touch lighter toward the light (up and to
-  // the left) and darker away from it, with a gentle glossy glow inside it; nothing at the thin edges (no lines)
-  const Lx = -0.6, Ly = -0.8, gloss = 1 - S.rough;
-  for (let y = 1; y < W - 1; y++) for (let x = 1; x < W - 1; x++) {
-    const i = y * W + x, m = M[i];
-    if (m <= 0) continue;
-    const gx = (H[i + 1] - H[i - 1]) / 2, gy = (H[i + W] - H[i - W]) / 2;
-    const face = (-(gx * Lx + gy * Ly) * 14) / px1, inner = smooth(0.35, 0.8, H[i]); // (face > 0: toward the light)
-    const o = i * 4, lit = 1 + Math.max(-0.1, Math.min(0.1, face * 0.25)) * inner;
-    const hi = smooth(0.15, 0.7, face) * gloss * 0.28 * inner;
-    for (let c = 0; c < 3; c++) rgba[o + c] = mix(rgba[o + c] * lit, 255, hi);
-  }
-  // the bump map: slopes of the height, steeper for a thicker food
-  const k = (3.5 * S.depth) / px1; // (gentle: a stronger bump looked embossed)
-  for (let y = 0; y < W; y++) for (let x = 0; x < W; x++) {
-    const i = y * W + x, o = i * 4;
-    const gx = (hgt[y * W + Math.min(W - 1, x + 1)] - hgt[y * W + Math.max(0, x - 1)]) / 2;
-    const gy = (hgt[Math.min(W - 1, y + 1) * W + x] - hgt[Math.max(0, y - 1) * W + x]) / 2;
-    // tangent space: x along u (right), y along v (up the picture: canvas y runs down)
-    let nx = -gx * k, ny = gy * k, nz = 1; const l = Math.hypot(nx, ny, nz); nx /= l; ny /= l; nz /= l;
-    nrm[o] = (nx * 0.5 + 0.5) * 255; nrm[o + 1] = (ny * 0.5 + 0.5) * 255; nrm[o + 2] = (nz * 0.5 + 0.5) * 255; nrm[o + 3] = 255;
-  }
-  return { rgba, nrm };
+  return { rgba };
 }
 
 // Both atlases, straight from the pixels (0.90b: no canvas in between: copying pictures through a canvas is
@@ -193,15 +167,13 @@ export function paintSplat(kind, variant, W = WD) {
 const cache = new Map();
 export function splatAtlas(THREE, W) {
   if (cache.has(W)) return cache.get(W);
-  const N = GRID * W, map = new Uint8Array(N * N * 4), nrm = new Uint8Array(N * N * 4);
-  for (let i = 0; i < N * N; i++) { nrm[i * 4] = 128; nrm[i * 4 + 1] = 128; nrm[i * 4 + 2] = 255; nrm[i * 4 + 3] = 255; } // (flat everywhere else)
+  const N = GRID * W, map = new Uint8Array(N * N * 4);
   KINDS.forEach((kind, ki) => {
     for (let v = 0; v < VARIANTS; v++) {
       const i = ki * VARIANTS + v, gx = i % GRID, gy = Math.floor(i / GRID), cell = paintSplat(kind, v, W);
       for (let y = 0; y < W; y++) {
         const at = ((N - 1 - (gy * W + y)) * N + gx * W) * 4;
         map.set(cell.rgba.subarray(y * W * 4, (y + 1) * W * 4), at);
-        nrm.set(cell.nrm.subarray(y * W * 4, (y + 1) * W * 4), at);
       }
     }
   });
@@ -211,7 +183,7 @@ export function splatAtlas(THREE, W) {
     t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; t.anisotropy = 4; t.needsUpdate = true;
     return t;
   };
-  const out = { map: tex(map, THREE.SRGBColorSpace), normal: tex(nrm, THREE.NoColorSpace) };
+  const out = { map: tex(map, THREE.SRGBColorSpace) };
   cache.set(W, out);
   return out;
 }

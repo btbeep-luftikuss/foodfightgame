@@ -11,6 +11,7 @@ import { Utensils } from './utensils.js';
 import { makeUtensilMesh, utensilHold } from './utensil-models.js';
 import { HumanRig, SKIN_TONES, HAIR_COLORS, HAIR_STYLES, IRIS_COLORS, SHOE_COLORS, BEARDS, pick } from './human.js';
 import { newUltAnim, ultWeight, ultSquash, ULT_BURST, STRIKE } from './ultanim.js';
+import { STYLE } from './splatart.js';
 
 const JUMP_V = Math.sqrt(2 * G * 5);   // 5 m jump: clears a sugar-cube step
 const JUMP2_V = Math.sqrt(2 * G * 4.5); // double jump adds another 4.5 m (about 9.5 m in all)
@@ -24,6 +25,10 @@ const _v = new THREE.Vector3(), _f = new THREE.Vector3(), _r = new THREE.Vector3
 const _dd = new THREE.Vector3(), _dc = new THREE.Vector3(), _pc = new THREE.Vector3();
 const PAD_EASE = 0.15; // (0.88) seconds to ease a launch from the pad's rim onto its arc from the middle
 const _poseSph = new THREE.Sphere(), _us = new THREE.Vector3();
+const _bsd = new THREE.Vector3(), _bsp = new THREE.Vector3(), _bsv = new THREE.Vector3();
+let _bsc = null;
+// (0.92) which splat each food leaves on a Titan
+const BODY_STAIN = { tomato: 'tomato', banana: 'banana', carrot: 'carrot', soda: 'soda', cheese: 'cheese', blueberry: 'berry', berry: 'berry', grapes: 'grape', grape: 'grape', chili: 'chili', watermelon: 'melon', melon: 'melon', cucumber: 'cucumber', cuke: 'cucumber', jelly: 'jelly', cookie: 'banana', pineapple: 'banana', juiceball: 'grape', ice: null };
 
 function glintTexture() {
   const c = document.createElement('canvas');
@@ -61,6 +66,7 @@ export class Actor {
   }
 
   reset() {
+    this.rig?.clearSplats?.(); this.bodySplatAt = 0; // (0.92: a fresh Titan, clean)
     this.alive = true; this.maxHp = MAX_HP; this.hp = MAX_HP; this.glaze = 0; this.kills = 0; this.rotten = false;
     this.carry = null; this.respawnAt = 0; this.ladleT = 0; this.waiting = false; this.inTurret = null; this.netTurret = false;
     this.airJumps = 0; this.airDashes = 0; this.dashT = 0; this.wasDash = false; this.noiseAt = -99; this.fpCam = null; // (0.88: wasDash: no skid on a respawn)
@@ -660,9 +666,25 @@ export class Actor {
     if (A.kind === 'clap') g.fx.crown(p, B[1], 12, { speed: 3.5, up: 2.5, size: 0.06, life: 0.45 });
   }
 
+  // (0.92) Food that hits a Titan splats on them too, on the side it came from (see HumanRig.splat).
+  bodySplat(foodId, from, big = false) {
+    const kind = BODY_STAIN[foodId] || BODY_STAIN[foodId?.replace?.(/chunk|slice$/, '')];
+    const g = this.game;
+    if (!kind || !this.alive || !this.rig || g.time < (this.bodySplatAt || 0)) return;
+    this.bodySplatAt = g.time + 0.12;
+    const f = from && from !== this && from.pos ? _bsd.set(from.pos.x - this.pos.x, 0, from.pos.z - this.pos.z) : _bsd.set(rand(-1, 1), 0, rand(-1, 1));
+    if (f.lengthSq() < 1e-4) f.set(0, 0, 1);
+    f.normalize();
+    const p = _bsp.copy(this.pos).addScaledVector(f, 0.5).add(_bsv.set(-f.z, 0, f.x).multiplyScalar(rand(-0.3, 0.3)));
+    p.y += Math.random() < 0.12 ? rand(1.55, 1.75) : rand(0.5, 1.45); // (now and then the face)
+    const S = STYLE[kind], c = (_bsc ||= new THREE.Color()).setRGB(S.thick[0] / 255, S.thick[1] / 255, S.thick[2] / 255, THREE.SRGBColorSpace);
+    this.rig.splat(p, c, (big ? 0.2 : 0.12) * rand(0.85, 1.25));
+  }
+
   // ------------------------------------------------------------------ visuals
   updateVisual(dt, camera) {
     const t = this.game.time;
+    this.rig?.stepSplats?.(dt);
     if (this.batT > 0) this.batT = Math.max(0, this.batT - dt); // (0.85) a bat swing in progress
     if (this.ultA) this._ultStep(dt);
     const r = this.root;

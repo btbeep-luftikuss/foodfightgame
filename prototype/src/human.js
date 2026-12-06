@@ -544,6 +544,8 @@ export function bodyGeometry(hi) {
 
 // First-person arm: the right forearm and a hand cupped around the food, wrist at the origin.
 // The forearm runs back toward the lower right of the screen; the palm faces up and left, under the food.
+const _bs = new THREE.Vector3();
+const BODY_SPLATS = 6; // (0.92) splats a Titan can wear at once (the oldest is replaced)
 export const FP_ARM_UP = V(0.32, -0.5, 0.8).normalize();
 export const FP_PALM_N = (() => { const n = V(-0.3, 1, 0.05); return n.addScaledVector(FP_ARM_UP, -n.dot(FP_ARM_UP)).normalize(); })();
 export function fpArmGeometry(curl = 0.62, thumbCurl = 0.35) { // (a fist around a handle: curl about 1.2)
@@ -758,6 +760,10 @@ export function makeHumanMaterial() {
     uPalR: { value: new Array(PAL_N).fill(0.6) },
     uPalM: { value: new Array(PAL_N).fill(0) },
     uPalE: { value: Array.from({ length: PAL_N }, () => new THREE.Color(0, 0, 0)) },
+    // (0.92) food splatted on this Titan: where (in the body's rest pose, so it stays put as they move) and how big,
+    // and its colour and how strong (fading). See HumanRig.splat().
+    uSplP: { value: Array.from({ length: BODY_SPLATS }, () => new THREE.Vector4(0, 0, 0, 0)) },
+    uSplC: { value: Array.from({ length: BODY_SPLATS }, () => new THREE.Vector4(0, 0, 0, 0)) },
   };
   mat.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, u);
@@ -773,23 +779,52 @@ uniform float uPalM[${PAL_N}];
 uniform vec3 uPalE[${PAL_N}];
 varying vec3 vPalC;
 varying vec3 vPalE;
-varying vec2 vPalRM;`)
+varying vec2 vPalRM;
+varying vec3 vRest;
+varying float vSkin;`)
       .replace('#include <begin_vertex>', `#include <begin_vertex>
+#ifdef USE_SKINNING
+vRest = position; vSkin = 1.0;
+#else
+vRest = vec3(0.0); vSkin = 0.0;
+#endif
 int pIdx = int(part + 0.5);
 vPalC = uPal[pIdx] * ao;
 vPalE = uPalE[pIdx];
 vPalRM = vec2(uPalR[pIdx], uPalM[pIdx]);`);
     sh.fragmentShader = sh.fragmentShader
-      .replace('#include <common>', '#include <common>\nvarying vec3 vPalC;\nvarying vec3 vPalE;\nvarying vec2 vPalRM;')
-      .replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb *= vPalC;')
-      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = vPalRM.x;')
+      .replace('#include <common>', `#include <common>
+varying vec3 vPalC;
+varying vec3 vPalE;
+varying vec2 vPalRM;
+varying vec3 vRest;
+varying float vSkin;
+uniform vec4 uSplP[${BODY_SPLATS}];
+uniform vec4 uSplC[${BODY_SPLATS}];`)
+      // (0.92) the splats on the body: lumpy blobs round each one's centre, running down a little (drips),
+      // glossy while they're there (only on the skinned body: the first-person arm shares this material; the
+      // fragment shader can't see USE_SKINNING, so the vertex shader says so)
+      .replace('#include <color_fragment>', `#include <color_fragment>
+diffuseColor.rgb *= vPalC;
+float sWet = 0.0;
+if (vSkin > 0.5) for (int i = 0; i < ${BODY_SPLATS}; i++) {
+  vec4 sp = uSplP[i];
+  if (sp.w <= 0.0 || uSplC[i].a <= 0.0) continue;
+  vec3 d = (vRest - sp.xyz) / sp.w;
+  d.y *= d.y < 0.0 ? 0.75 : 1.2;
+  float lump = sin(d.x * 7.3 + sin(d.y * 5.1 + sp.x * 9.0)) * sin(d.y * 6.1 + sin(d.z * 4.7)) * sin(d.z * 8.9 + sin(d.x * 5.9 + sp.z * 7.0));
+  float a = smoothstep(1.0, 0.9, length(d) + 0.3 * lump) * uSplC[i].a;
+  diffuseColor.rgb = mix(diffuseColor.rgb, uSplC[i].rgb, a);
+  sWet = max(sWet, a);
+}`)
+      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(vPalRM.x, 0.3, sWet);')
       .replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\nmetalnessFactor = vPalRM.y;')
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
 totalEmissiveRadiance += vPalE;
 float rimF = 1.0 - clamp(dot(normalize(vViewPosition), normal), 0.0, 1.0);
 totalEmissiveRadiance += (vec3(1.0, 0.92, 0.8) * 0.18 + diffuseColor.rgb * 0.35) * pow(rimF, 2.8);`);
   };
-  mat.customProgramCacheKey = () => 'human-palette-2';
+  mat.customProgramCacheKey = () => 'human-palette-3';
   return mat;
 }
 
@@ -917,6 +952,35 @@ export class HumanRig {
     this.chefHat.traverse((o) => { if (o.isMesh) o.castShadow = this.shadows; });
     for (const g of this.outfit) g.traverse((o) => { if (o.isMesh) o.castShadow = this.shadows && !o.material.transparent; });
   }
+  // (0.92) Food splatted on the body where it hit (`at`, in the world): found on the body as it stands now (the
+  // nearest of its points, worked out through the bones), kept in its rest pose so it moves with them. `col` is
+  // a colour (in the working space), `r` its size (m). The oldest of BODY_SPLATS goes for a new one.
+  splat(at, col, r) {
+    const m = this.lo || this.hi, pos = m.geometry.attributes.position, v = _bs;
+    let top = this.object; while (top.parent && !top.parent.isScene) top = top.parent;
+    top.updateMatrixWorld(true); // (where it stands right now, bones and all)
+    let best = -1, bd = Infinity;
+    for (let i = 0, step = Math.max(1, Math.floor(pos.count / 700)); i < pos.count; i += step) {
+      m.getVertexPosition(i, v).applyMatrix4(m.matrixWorld);
+      const d = v.distanceToSquared(at);
+      if (d < bd) { bd = d; best = i; }
+    }
+    if (best < 0 || bd > 1.5 * 1.5) return false;
+    const P = this.material.userData.pal, k = (this.splatN = ((this.splatN || 0) + 1) % P.uSplP.value.length);
+    P.uSplP.value[k].set(pos.getX(best), pos.getY(best), pos.getZ(best), r);
+    P.uSplC.value[k].set(col.r, col.g, col.b, 0.95);
+    (this.splatAge ||= new Float32Array(P.uSplP.value.length))[k] = 0;
+    return true;
+  }
+  // they dry and fade after a while (and come off at once with clearSplats: a fresh Titan)
+  stepSplats(dt) {
+    const A = this.splatAge;
+    if (!A) return;
+    const C = this.material.userData.pal.uSplC.value;
+    for (let i = 0; i < A.length; i++) if (C[i].w > 0) { A[i] += dt; C[i].w = A[i] < 16 ? 0.95 : Math.max(0, 0.95 * (1 - (A[i] - 16) / 5)); }
+  }
+  clearSplats() { for (const c of this.material.userData.pal.uSplC.value) c.w = 0; }
+
   setNear(near) {
     if (!this.lo || near === this.near) return;
     this.near = near;

@@ -13,6 +13,8 @@
 // - The pictures are drawn once into one atlas (two looks per kind), and every splat's triangles go
 //   into one ring buffer, so all the stains in the kitchen are a single draw call. When the buffer is
 //   full the oldest stains are painted over.
+// (0.92) On every surface (several materials, glass, props built as groups, repeated decorations), flat (no bump
+// map), and fading out round curves instead of being cut off or squeezed (see _write).
 // (0.90) The pictures are goo now (see splatart.js: splash fingers, drops, seeds and pulp, thick and dark in the
 // middle, see-through at the edges), with a bump map so the light catches them, glossy like the food (a tomato
 // shines, a chili's scorch doesn't) and drying to dull over the next half minute. A new splat spreads out
@@ -46,7 +48,7 @@ export function soapClip(mat, key = 'soap') {
 }
 const CELL = 6;          // floor-plan grid cell for the triangle lookup, metres
 const CAP = 210000;      // ring buffer size in vertices (70k triangles of stain)
-const ATTRS = [['position', 3], ['normal', 3], ['uv', 2], ['splat', 4]];
+const ATTRS = [['position', 3], ['normal', 3], ['uv', 2], ['splat', 4], ['sfade', 1]];
 
 // closest point on triangle (a, b, c) to p (Ericson, Real-Time Collision Detection 5.1.5)
 const _ab = new THREE.Vector3(), _ac = new THREE.Vector3(), _ap = new THREE.Vector3(), _bp = new THREE.Vector3(), _cp = new THREE.Vector3();
@@ -84,17 +86,17 @@ export class Stains {
     const art = splatAtlas(THREE, (quality.splatRes || 1536) <= 1024 ? 192 : 256);
     this.atlas = art.map;
     this.time = 0; this.timeU = { value: 0 };
-    const mat = new THREE.MeshStandardMaterial({ map: art.map, normalMap: art.normal, normalScale: new THREE.Vector2(1, 1), transparent: true, roughness: 0.3,
+    const mat = new THREE.MeshStandardMaterial({ map: art.map, transparent: true, roughness: 0.3, // (0.92: flat: no bump map)
       envMapIntensity: 0.35, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
-    soapClip(mat, 'soap-stains2');
+    soapClip(mat, 'soap-stains3');
     const soap = mat.onBeforeCompile, timeU = this.timeU, half = (0.5 / GRID) * 0.985;
     mat.onBeforeCompile = (sh, r) => {
       soap(sh, r);
       sh.uniforms.uSplatTime = timeU;
-      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 splat;\nvarying vec4 vSplat;')
-        .replace('#include <uv_vertex>', '#include <uv_vertex>\n  vSplat = splat;');
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 splat;\nattribute float sfade;\nvarying vec4 vSplat;\nvarying float vSFade;')
+        .replace('#include <uv_vertex>', '#include <uv_vertex>\n  vSplat = splat; vSFade = sfade;');
       // the picture, grown from its centre: a new splat spreads out where it lands (and a little over)
-      const grow = `uniform float uSplatTime;\nvarying vec4 vSplat;`;
+      const grow = `uniform float uSplatTime;\nvarying vec4 vSplat;\nvarying float vSFade;`;
       sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>\n${grow}`)
         // (0.90b) sampled with its own gradients, nothing cut away before it (a discard ahead of a texture read
         // leaves some GPUs guessing the blur level: whole tiles of the atlas showed as coloured squares), and
@@ -110,8 +112,7 @@ export class Stains {
   float sCap = min(1.0, ${(1 / GRID / 16).toFixed(6)} / sFoot);
   sDx *= sCap; sDy *= sCap;
   ${THREE.ShaderChunk.map_fragment.replaceAll('texture2D( map, vMapUv )', 'textureGrad( map, sUv, sDx, sDy )')}
-  diffuseColor.a *= sIn;`)
-        .replace('#include <normal_fragment_maps>', THREE.ShaderChunk.normal_fragment_maps.replaceAll('texture2D( normalMap, vNormalMapUv )', 'textureGrad( normalMap, sUv, sDx, sDy )'))
+  diffuseColor.a *= sIn * vSFade; // (0.92: fading out where it wraps round a curve, or runs too deep)`)
         // glossy while it's wet, by the food; dull once it's dried (half a minute)
         .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n  roughnessFactor = mix(vSplat.w, max(vSplat.w, 0.62), smoothstep(5.0, 35.0, sAge));');
     };
@@ -123,23 +124,39 @@ export class Stains {
     this.queue = []; this.budget = 1.5;
   }
 
-  // Every static, opaque scenery triangle in world space, with vertex normals, in a floor-plan grid.
+  // Every static scenery triangle in world space, with vertex normals, in a floor-plan grid. (0.92) Every
+  // surface now: not only the merged scenery but boxes printed on every side (several materials), glass,
+  // the props built as groups, and every copy of a repeated decoration (the spice jars, the plate rims).
+  // Left out: what moves or goes (the jump pads, water, a smashable landmark: flagged noStain or dyn), and
+  // what isn't a surface (unlit see-through glows).
   _collect(scene) {
     scene.updateMatrixWorld(true);
-    const P = [], N = [], v = new THREE.Vector3(), nm = new THREE.Matrix3();
-    for (const o of scene.children) {
-      if (!o.isMesh || o.isInstancedMesh || !(o.userData.world || o.userData.merged) || o.userData.dyn) continue;
-      if (Array.isArray(o.material) || o.material.transparent || !o.visible) continue;
-      const g = o.geometry, pos = g.attributes.position, nor = g.attributes.normal, idx = g.index;
-      if (!nor) continue;
-      nm.getNormalMatrix(o.matrixWorld);
+    const P = [], N = [], v = new THREE.Vector3(), nm = new THREE.Matrix3(), M = new THREE.Matrix4(), IM = new THREE.Matrix4();
+    const out = (o) => { for (let p = o; p && p !== scene; p = p.parent) if (p.userData.dyn || p.userData.noStain || !p.visible) return true; return false; };
+    const add = (o, mw) => {
+      const g = o.geometry, pos = g?.attributes.position, nor = g?.attributes.normal, idx = g?.index;
+      if (!pos?.array || !nor?.array) return;
+      nm.getNormalMatrix(mw);
       const n = idx ? idx.count : pos.count;
       for (let i = 0; i < n; i++) {
         const k = idx ? idx.getX(i) : i;
-        v.fromBufferAttribute(pos, k).applyMatrix4(o.matrixWorld); P.push(v.x, v.y, v.z);
+        v.fromBufferAttribute(pos, k).applyMatrix4(mw); P.push(v.x, v.y, v.z);
         v.fromBufferAttribute(nor, k).applyMatrix3(nm).normalize(); N.push(v.x, v.y, v.z);
       }
-    }
+    };
+    let copies = 0;
+    scene.traverse((o) => {
+      if (!o.isMesh || o.isSkinnedMesh || out(o)) return;
+      const mats = Array.isArray(o.material) ? o.material : [o.material];
+      if (mats.every((m) => !m || (m.transparent && m.isMeshBasicMaterial))) return; // (unlit see-through glows and signs: not surfaces; glass is)
+      if (o.isInstancedMesh) {
+        if (o.instanceMatrix.usage === THREE.DynamicDrawUsage) return; // (moving)
+        const tris = (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3;
+        for (let i = 0; i < o.count && (copies += tris) < 80000; i++) { o.getMatrixAt(i, IM); add(o, M.multiplyMatrices(o.matrixWorld, IM)); }
+        return;
+      }
+      add(o, o.matrixWorld);
+    });
     this.P = new Float32Array(P); this.N = new Float32Array(N);
     this.count = P.length / 9;
     this.F = new Float32Array(this.count * 3); // face normals
@@ -242,11 +259,17 @@ export class Stains {
       const fx = this.F[tt * 3], fy = this.F[tt * 3 + 1], fz = this.F[tt * 3 + 2];
       if (fx * n.x + fy * n.y + fz * n.z < -0.15) continue; // facing away from the splat
       // to the splat's frame: x, y across the picture, z along the normal
+      // (0.92) a curved surface (its corners' normals not its face's: a can, a leg, a fruit): there the splat
+      // fades out as the surface turns away, instead of being cut off where it does (a flat face's edge still
+      // folds it over, down a counter's side)
+      let curve = 0;
+      for (let k = 0; k < 3; k++) { const o = tt * 9 + k * 3; curve = Math.max(curve, 1 - (this.N[o] * fx + this.N[o + 1] * fy + this.N[o + 2] * fz)); }
+      curve = curve > 0.01 ? 1 : 0;
       let poly = [];
       for (let k = 0; k < 3; k++) {
         const o = tt * 9 + k * 3, on = o;
         _v.set(this.P[o] - c.x, this.P[o + 1] - c.y, this.P[o + 2] - c.z);
-        poly.push([_v.dot(t1), _v.dot(t2), _v.dot(n), this.N[on], this.N[on + 1], this.N[on + 2]]);
+        poly.push([_v.dot(t1), _v.dot(t2), _v.dot(n), this.N[on], this.N[on + 1], this.N[on + 2], curve]);
       }
       if (poly.every((q) => q[0] > S) || poly.every((q) => q[0] < -S) || poly.every((q) => q[1] > S) || poly.every((q) => q[1] < -S) || poly.every((q) => q[2] > D) || poly.every((q) => q[2] < -D)) continue;
       for (const [axis, sign, lim] of CLIP(S, D)) { poly = clip(poly, axis, sign, lim); if (poly.length < 3) break; }
@@ -261,20 +284,34 @@ export class Stains {
       for (let k = 1; k < poly.length - 1; k++) split(poly[0], poly[k], poly[k + 1], S * 0.32, verts, 10);
     }
     if (!verts.length) return;
-    this._write(verts, c, t1, t2, n, S, cu, cv, STYLE[kind].rough);
+    this._write(verts, c, t1, t2, n, S, D, cu, cv, STYLE[kind].rough);
   }
 
-  _write(verts, c, t1, t2, n, S, cu, cv, rough) {
+  _write(verts, c, t1, t2, n, S, D, cu, cv, rough) {
     const count = verts.length;
     if (count > CAP) return;
     if (this.head + count > CAP) { this.head = 0; this.wrapped = true; }
-    const pos = this.geo.attributes.position.array, nor = this.geo.attributes.normal.array, uv = this.geo.attributes.uv.array, sp = this.geo.attributes.splat.array;
+    const pos = this.geo.attributes.position.array, nor = this.geo.attributes.normal.array, uv = this.geo.attributes.uv.array, sp = this.geo.attributes.splat.array, fa = this.geo.attributes.sfade.array;
     const g = 1 / GRID, m = 0.5 / GRID * 0.985, mu = cu + g / 2, mv = 1 - (cv + g / 2);
     for (let i = 0; i < count; i++) {
-      const [x, y, z, nx, ny, nz] = verts[i], j = this.head + i;
-      // unfold: points below/above the splat's plane sit further out in the picture
-      const d = Math.hypot(x, y), k = d > 1e-5 ? (d + Math.abs(z) * 0.9) / d : 1;
-      const u = Math.max(-1, Math.min(1, (x * k) / S)), v = Math.max(-1, Math.min(1, (y * k) / S));
+      const [x, y, z, nx, ny, nz, curve] = verts[i], j = this.head + i;
+      // unfold: points below/above the splat's plane sit further out in the picture. (0.92) As far out as the
+      // way round the surface to them, measured along the way the surface turns there (where its normal leans):
+      // round a curve, its arc (from how far it has turned); past an edge, the drop beyond what a curve would
+      // explain, folded out. Across the turn nothing changes (a can curves round, not up). (Adding all of the
+      // depth in every direction, as before, squeezed a splat on a can or a leg into a narrow strip.)
+      const nl = Math.hypot(nx, ny, nz) || 1, ct = Math.max(-1, Math.min(1, (nx * n.x + ny * n.y + nz * n.z) / nl)), az = Math.abs(z);
+      const vx = (nx * t1.x + ny * t1.y + nz * t1.z) / nl, vy = (nx * t2.x + ny * t2.y + nz * t2.z) / nl, vl = Math.hypot(vx, vy);
+      const th = Math.acos(ct), d = Math.hypot(x, y);
+      let px = x, py = y;
+      if (curve > 0.5 && vl > 0.02 && th > 0.02) { // (round a curve; a flat face past an edge is folded out as before)
+        const dx = vx / vl, dy = vy / vl, q = x * dx + y * dy, st = Math.max(0.2, Math.sin(th));
+        const arc = (Math.abs(q) * th) / st, deep = (Math.abs(q) * (1 - ct)) / st, q2 = (q >= 0 ? 1 : -1) * (arc + Math.max(0, az - deep) * 0.9);
+        px = x + (q2 - q) * dx; py = y + (q2 - q) * dy;
+      } else if (d > 1e-5) { const k = (d + az * 0.9) / d; px = x * k; py = y * k; }
+      const u = Math.max(-1, Math.min(1, px / S)), v = Math.max(-1, Math.min(1, py / S));
+      // how much of it shows: fading out round a curve as the surface turns away, and near the box's depth
+      fa[j] = (curve > 0.5 ? smooth(0.05, 0.45, ct) : 1) * (1 - smooth(0.6 * D, D, az));
       const lift = 0.02;
       pos[j * 3] = c.x + t1.x * x + t2.x * y + n.x * z + nx * lift;
       pos[j * 3 + 1] = c.y + t1.y * x + t2.y * y + n.y * z + ny * lift;
@@ -356,3 +393,4 @@ const _t1 = new THREE.Vector3(), _t2 = new THREE.Vector3(), _t3 = new THREE.Vect
 const _a = new THREE.Vector3(), _b = new THREE.Vector3(), _c = new THREE.Vector3();
 const _e1 = new THREE.Vector3(), _e2 = new THREE.Vector3(), _h = new THREE.Vector3(), _s = new THREE.Vector3(), _qq = new THREE.Vector3();
 const _list = [], _list2 = [], _list3 = [];
+const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };

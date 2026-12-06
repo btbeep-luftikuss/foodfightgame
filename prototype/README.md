@@ -63,6 +63,25 @@ You play one Tiny Titan against 11 bots across the whole Grand Kitchen. You drop
 
 ## Run it
 
+**Version 0.92: flat splats on every surface, and on the Titans** (`src/splatart.js`, `src/stains.js`, `src/human.js`, `src/actors.js`, `src/game.js`, `src/world.js`, `index.html`)
+
+- **No bumps:** splats are flat colour now. The bump map and the painted-in shading are gone; they still look wet, glossy by food, drying dull.
+- **On every surface.** Before, splats only landed on the merged scenery. Now they also land on:
+  - boxes printed on every side, such as the cereal boxes (they have several materials);
+  - glass jars and cups;
+  - props built as groups;
+  - every copy of a repeated decoration (spice jars, plate rims).
+
+  Rays fired across the kitchen land on something that takes a splat 99.8% of the time (98.5% before). Left out on purpose: the jump pads (they move), water, and the giant tomato that's smashed and grows back (a stain would hang in the air).
+- **On the Titans.** Food that hits a Titan now splats on them too, on the side it came from: tomato on a shirt, grape on a shoulder, now and then a blueberry in the face. The splats are lumpy, with little drips running down and a wet shine.
+  - They're held in the body's rest pose, so they stay put as the Titan runs and jumps.
+  - Up to 6 at a time; they fade after about 16 s, and a fresh Titan is clean.
+  - This is done in the Titan's own shader, with no extra geometry.
+- **Round surfaces.** A splat on a can, a table leg or a fruit used to be squeezed into a narrow strip and cut off by a hard straight line where the surface turned away. Now:
+  - It's measured round the curve, only in the direction the surface bends (a can curves round, not up), so it keeps its shape.
+  - It fades out softly as the surface turns away, and near the edge of its reach.
+  - Flat faces still fold a splat over an edge, down a counter's side.
+
 **Version 0.91: much better animations** (`src/ultanim.js`, `src/viewmodel.js`, `src/human.js`, `src/actors.js`, `src/camfx.js`, `index.html`)
 
 - **Super moves are animated like a cartoon now:**
