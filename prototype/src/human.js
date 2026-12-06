@@ -1007,14 +1007,14 @@ export class HumanRig {
       T.upperArmL[0] = -1.25 - 0.25 * Math.max(0, -w); T.upperArmL[2] = -0.65 + 0.55 * w; T.foreArmL[0] = -0.9 - 0.5 * Math.max(0, -w);
       T.handR[0] = -0.4 * Math.max(0, -w);
     }
-    if (s.ult) { const w = ultWeight(s.ult); if (w > 0) tpPose(T, s.ult, w); } // (0.90) a super move, acted out (ultanim.js)
+    if (s.ult) { const w = ultWeight(s.ult); if (w > 0) bob -= tpPose(T, s.ult, w); } // (0.90) a super move, acted out (ultanim.js; 0.91: the whole body, crouching into it)
     if (s.eating) { T.upperArmR[0] = -1.95; T.upperArmR[2] = 0.3; T.foreArmR[0] = -2.15; T.handR[0] = -0.3; T.head[0] += 0.12; }
     if (s.shield) { T.upperArmL[0] = -1.25; T.upperArmL[2] = -0.2; T.upperArmR[0] = -1.25; T.upperArmR[2] = 0.2; T.foreArmL[0] = T.foreArmR[0] = -0.6; }
     else if (s.heavy) { T.upperArmL[0] = -0.85; T.upperArmL[2] = -0.1; T.upperArmR[0] = -0.85; T.upperArmR[2] = 0.1; T.foreArmL[0] = T.foreArmR[0] = -1.0; }
     if (s.wave) { const w = Math.sin(t * 9); T.upperArmR[0] = -0.35; T.upperArmR[2] = -2.55; T.foreArmR[0] = -0.2; T.foreArmR[2] = w * 0.45; T.head[2] = 0.08; }
     if (s.hit) { T.head[0] -= 0.3 * s.hit; T.chest[0] -= 0.08 * s.hit; }
     // --- apply, smoothed so poses blend instead of snapping
-    const k = 1 - Math.exp(-(s.snap ? 1e3 : 22) * dt);
+    const k = 1 - Math.exp(-(s.snap ? 1e3 : s.ult ? 50 : 22) * dt); // (0.91: snappier through a super move, or its quick moves blur)
     for (const n of BONE_NAMES) {
       const r = this.bones[n].rotation, g = T[n];
       r.x += (g[0] - r.x) * k; r.y += (g[1] - r.y) * k; r.z += (g[2] - r.z) * k;

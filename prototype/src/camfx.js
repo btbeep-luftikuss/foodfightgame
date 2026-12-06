@@ -156,6 +156,19 @@ export class CamFX {
       this.pitch.kick(-0.5 * DEG * h); this.fov.kick(1.1 * h);
     }
   }
+  // (0.91) your super move's smack: a clap punches the lens in, a slam nods the view down hard, a shove lunges
+  // it forward, the can's blast-off pops it out
+  ultKick(kind) {
+    if (kind === 'clap') { this.fov.kick(-3); this.pitch.kick(0.4 * DEG); this.roll.kick((Math.random() - 0.5) * 1.4 * DEG); }
+    else if (kind === 'slam') { this.pitch.kick(-1.6 * DEG); this.dip.kick(0.08); this.fov.kick(-2.2); }
+    else if (kind === 'thrust') { this.back.kick(-0.12); this.fov.kick(2.4); this.pitch.kick(-0.4 * DEG); }
+    else if (kind === 'shake') this.fov.kick(3);
+  }
+  ultWind(kind) { // ... and the wind-up before it: leaning back into it
+    if (kind === 'clap') this.pitch.kick(0.3 * DEG);
+    else if (kind === 'slam') { this.pitch.kick(0.9 * DEG); this.dip.kick(-0.03); }
+    else if (kind === 'thrust') this.back.kick(0.05);
+  }
   hitConfirm(amt, head) { // your hit landed: a thump of the lens
     const k = clamp(amt / 30, 0.25, 1.4) * (head ? 1.5 : 1);
     this.fov.kick(-0.9 * Math.min(k, 1)); this.pitch.kick(0.2 * DEG * Math.min(k, 1));

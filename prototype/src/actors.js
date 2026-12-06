@@ -10,7 +10,7 @@ import { dress } from './skins.js';
 import { Utensils } from './utensils.js';
 import { makeUtensilMesh, utensilHold } from './utensil-models.js';
 import { HumanRig, SKIN_TONES, HAIR_COLORS, HAIR_STYLES, IRIS_COLORS, SHOE_COLORS, BEARDS, pick } from './human.js';
-import { newUltAnim, ultWeight, ultSquash, ULT_BURST } from './ultanim.js';
+import { newUltAnim, ultWeight, ultSquash, ULT_BURST, STRIKE } from './ultanim.js';
 
 const JUMP_V = Math.sqrt(2 * G * 5);   // 5 m jump: clears a sugar-cube step
 const JUMP2_V = Math.sqrt(2 * G * 4.5); // double jump adds another 4.5 m (about 9.5 m in all)
@@ -634,11 +634,13 @@ export class Actor {
     if (!A) return;
     this.ultA = A;
     if (send) this.game.abilities?.send(this, 'aa', [id]);
+    if (this === this.game.player) this.game.camfx?.ultWind?.(A.kind); // (0.91: leaning back into it)
   }
   _ultStep(dt) {
     const A = this.ultA;
     A.t += dt;
     if (A.kind === 'lift' && !this.isRemote && !this.channel && A.t > 0.3 && A.t < A.dur - 0.18) A.t = A.dur - 0.18; // (the teleport went, or was stopped)
+    if (!A.whoosh && STRIKE[A.kind] >= 0 && A.t >= STRIKE[A.kind]) { A.whoosh = true; this.game.sfx.play('whoosh', this === this.game.player ? null : this.pos, A.kind === 'slam' ? 0.8 : 0.55); } // (0.91: the hands rushing in)
     if (!A.hit && A.hitAt > 0 && A.t >= A.hitAt) { A.hit = true; this._ultSmack(A); }
     if (A.t >= A.dur || !this.alive) this.ultA = null;
   }

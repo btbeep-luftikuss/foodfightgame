@@ -63,6 +63,29 @@ You play one Tiny Titan against 11 bots across the whole Grand Kitchen. You drop
 
 ## Run it
 
+**Version 0.91: much better animations** (`src/ultanim.js`, `src/viewmodel.js`, `src/human.js`, `src/actors.js`, `src/camfx.js`, `index.html`)
+
+- **Super moves are animated like a cartoon now:**
+  - each has a wind-up (both hands spread wide, fingers splayed, before a clap; a dip before a heave; pulled back to the chest before a shove);
+  - a strike that speeds up into the hit;
+  - a moment frozen on the impact (hit-stop) with a shudder through it;
+  - an overshoot and a settle afterwards.
+- **Fingers move:** each hand blends between the grip, splayed wide open and a fist. They open flat to clap, splay out as they reach for the carrot, curl round the can, flick open as a throw leaves the hand, and close again.
+- **Wrists lag** behind fast moves and swing through as they stop. Both hands also lag a little behind a fast turn of the view and roll into it.
+- **The impact:**
+  - a flash and a ring of air at the smack;
+  - a punch of the view (in for a clap, a hard nod down for a slam, a lunge for a shove), and a lean back into the wind-up;
+  - a whoosh as the hands rush in;
+  - juice dripping off both hands after a clap or shove;
+  - drops of it splashing on the lens and running down (not with Camera effects: Off).
+- **The food squashes and bulges** a little less than before, and the palm presses in as it squashes.
+- **Third person, the whole body moves:** a crouch into the clap, a lunge into the shove, a dip, up on its toes and a deep crouch for the slam, the body shaking with the can. It's blended faster so the quick moves don't blur.
+- **Everyday hand moves:**
+  - a throw drives forward and down with a wrist snap, then swings back past where it was and settles;
+  - a fully charged throw trembles;
+  - switching food brings the hand up from below with a little overshoot, tosses the new food off the palm with a spin, and catches it with a squash;
+  - the hand now cups the food's real underside (in view), not a loose box's size further down.
+
 **Version 0.90: super moves acted out, juicier splats** (`src/ultanim.js` (new), `src/splatart.js` (new), `src/viewmodel.js`, `src/human.js`, `src/actors.js`, `src/abilities.js`, `src/stains.js`, `src/fx.js`, `src/net.js`, `index.html`)
 
 - **Super moves, acted out** (`src/ultanim.js`): press Q and your hands do it, in first person (both hands), and your Titan's arms do it for everyone else, online too.
