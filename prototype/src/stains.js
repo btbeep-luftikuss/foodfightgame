@@ -81,11 +81,11 @@ export class Stains {
     for (const [name, n] of ATTRS) g.setAttribute(name, attr(n)); // (splat: when it landed, its picture's centre, how glossy)
     g.setDrawRange(0, 0);
     this.geo = g;
-    const art = splatAtlas(THREE, (quality.splatRes || 1536) <= 1024 ? 1024 : 2048);
+    const art = splatAtlas(THREE, (quality.splatRes || 1536) <= 1024 ? 192 : 256);
     this.atlas = art.map;
     this.time = 0; this.timeU = { value: 0 };
     const mat = new THREE.MeshStandardMaterial({ map: art.map, normalMap: art.normal, normalScale: new THREE.Vector2(1, 1), transparent: true, roughness: 0.3,
-      envMapIntensity: 0.6, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
+      envMapIntensity: 0.35, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
     soapClip(mat, 'soap-stains2');
     const soap = mat.onBeforeCompile, timeU = this.timeU, half = (0.5 / GRID) * 0.985;
     mat.onBeforeCompile = (sh, r) => {
@@ -96,13 +96,22 @@ export class Stains {
       // the picture, grown from its centre: a new splat spreads out where it lands (and a little over)
       const grow = `uniform float uSplatTime;\nvarying vec4 vSplat;`;
       sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>\n${grow}`)
+        // (0.90b) sampled with its own gradients, nothing cut away before it (a discard ahead of a texture read
+        // leaves some GPUs guessing the blur level: whole tiles of the atlas showed as coloured squares), and
+        // never blurrier than a sixteenth of its tile (further mips mix the tile's background in)
         .replace('#include <map_fragment>', `float sAge = uSplatTime - vSplat.x;
   float sK = clamp(sAge / 0.17, 0.0, 1.0);
   float sGrow = 0.22 + 0.78 * (1.0 - pow(1.0 - sK, 3.0)) + 0.07 * sin(sK * 3.14159);
-  vec2 sUv = vSplat.yz + (vMapUv - vSplat.yz) / sGrow;
-  if (max(abs(sUv.x - vSplat.y), abs(sUv.y - vSplat.z)) > ${half.toFixed(5)}) discard;
-  ${THREE.ShaderChunk.map_fragment.replaceAll('vMapUv', 'sUv')}`)
-        .replace('#include <normal_fragment_maps>', THREE.ShaderChunk.normal_fragment_maps.replaceAll('vNormalMapUv', 'sUv'))
+  vec2 sOff = (vMapUv - vSplat.yz) / sGrow;
+  float sIn = step(max(abs(sOff.x), abs(sOff.y)), ${half.toFixed(5)});
+  vec2 sUv = vSplat.yz + clamp(sOff, vec2(-${half.toFixed(5)}), vec2(${half.toFixed(5)}));
+  vec2 sDx = dFdx(vMapUv) / sGrow, sDy = dFdy(vMapUv) / sGrow;
+  float sFoot = max(max(length(sDx), length(sDy)), 1e-7);
+  float sCap = min(1.0, ${(1 / GRID / 16).toFixed(6)} / sFoot);
+  sDx *= sCap; sDy *= sCap;
+  ${THREE.ShaderChunk.map_fragment.replaceAll('texture2D( map, vMapUv )', 'textureGrad( map, sUv, sDx, sDy )')}
+  diffuseColor.a *= sIn;`)
+        .replace('#include <normal_fragment_maps>', THREE.ShaderChunk.normal_fragment_maps.replaceAll('texture2D( normalMap, vNormalMapUv )', 'textureGrad( normalMap, sUv, sDx, sDy )'))
         // glossy while it's wet, by the food; dull once it's dried (half a minute)
         .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n  roughnessFactor = mix(vSplat.w, max(vSplat.w, 0.62), smoothstep(5.0, 35.0, sAge));');
     };
@@ -272,7 +281,7 @@ export class Stains {
       pos[j * 3 + 2] = c.z + t1.z * x + t2.z * y + n.z * z + nz * lift;
       nor[j * 3] = nx; nor[j * 3 + 1] = ny; nor[j * 3 + 2] = nz;
       uv[j * 2] = mu + u * m; uv[j * 2 + 1] = mv - v * m;
-      sp[j * 4] = this.time; sp[j * 4 + 1] = mu; sp[j * 4 + 2] = mv; sp[j * 4 + 3] = rough;
+      sp[j * 4] = this.time; sp[j * 4 + 1] = mu; sp[j * 4 + 2] = mv; sp[j * 4 + 3] = Math.max(0.26, rough); // (0.90b: never mirror-like: it washed out pale)
     }
     this.dirtyFrom = Math.min(this.dirtyFrom, this.head); this.dirtyTo = Math.max(this.dirtyTo, this.head + count);
     this.head += count;
