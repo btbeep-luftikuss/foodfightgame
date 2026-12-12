@@ -40,7 +40,7 @@ export class ViewModel {
   constructor(camera) {
     this.camera = camera;
     this.root = new THREE.Group();
-    this.root.position.set(0.48, -0.42, -0.95);
+    this.root.position.set(0.46, -0.35, -0.92); // (0.93: a little higher: the hand cups the food now and sat mostly out of view)
     camera.add(this.root);
     this.sway = new THREE.Group();
     this.root.add(this.sway);
@@ -98,6 +98,7 @@ export class ViewModel {
     this.lag = new THREE.Vector2(); this.lagL = new THREE.Vector2(); this.prevH = new THREE.Vector3(); this.prevHL = new THREE.Vector3();
     this.look = new THREE.Vector2(); this.prevYaw = null; this.prevPitch = 0;
     this.fxT = 9; this.dripT = 0; this.dripAcc = 0; this.dripCols = null;
+    this.cn = new THREE.Vector3(); this.cr = new THREE.Vector3(); // (0.93: what both hands do together this frame)
     this.root.traverse((o) => { if (o.isMesh) { o.castShadow = false; o.receiveShadow = false; } });
   }
 
@@ -134,8 +135,19 @@ export class ViewModel {
     return lo < Infinity ? Math.max(0.03, -lo + 0.006) : 0.06;
   }
 
+  // (0.93) What both hands do together: lift and tip back as you jump, float up a touch as you fall, drop
+  // with the knees on a landing and come back up, jolt when you're hit. Shaped curves (not smoothed).
+  _common(player) {
+    const n = this.cn.set(0, 0, 0), r = this.cr.set(0, 0, 0);
+    if (player.jumpT < 0.3) { const e = Math.sin(Math.min(1, player.jumpT / 0.3) * Math.PI); n.y += 0.05 * e; r.x -= 0.22 * e; }
+    if (!player.onGround) { const f = clamp(-player.vel.y / 16, 0, 1); n.y += 0.02 * f; r.x -= 0.08 * f; }
+    if (player.landT < 0.42 && player.onGround) { const lk = player.landK * Math.pow(Math.sin((player.landT / 0.42) * Math.PI), 0.7); n.y -= 0.085 * lk; n.z += 0.03 * lk; r.x += 0.3 * lk; r.z += 0.05 * lk; }
+    if (player.hitT < 0.4) { const e = player.hitK * Math.exp(-player.hitT * 8) * Math.min(1, player.hitT / 0.03) * Math.cos(player.hitT * 20); n.y += 0.04 * e; n.x -= 0.03 * e * player.hitSide; n.z += 0.03 * e; r.x -= 0.2 * e; r.z += 0.15 * e * player.hitSide; }
+  }
+
   update(dt, player, visible) {
     this.dtNow = dt;
+    this._common(player);
     this.root.visible = visible;
     const A = player.ultA && player.ultA.t < player.ultA.dur ? player.ultA : null, uw = A ? ultWeight(A) : 0;
     this.rootL.visible = visible && ((!!this.tool && this.toolIn > 0.02) || uw > 0.01);
@@ -148,7 +160,7 @@ export class ViewModel {
       if (this.held) this.held.parent?.remove(this.held);
       this.held = id ? makeFoodMesh(id) : null;
       if (this.held) {
-        this.held.scale.setScalar((HELD_SCALE[id] || 0.9) * 0.42);
+        this.held.scale.setScalar((HELD_SCALE[id] || 0.9) * 0.42); this.bites = 1;
         if (id === 'carrot') this.held.rotation.y = 0.2;
         if (id === 'cucumber') this.held.rotation.set(0.5, 0.35, 0); // (0.85: held like a bat handle, tip up and out)
         this.held.traverse((o) => { if (o.isMesh) o.castShadow = false; });
@@ -166,14 +178,17 @@ export class ViewModel {
     this.thrT += dt; this.swapT += dt;
     const speed = Math.hypot(player.vel.x, player.vel.z);
     const walking = player.onGround && speed > 0.5;
-    const bob = walking ? Math.sin(player.walkPhase) * 0.02 * Math.min(1.5, speed / 6) : Math.sin(this.t * 1.5) * 0.004;
-    let x = 0, y = bob, z = 0, rx = 0, rz = 0, fing = this.held ? 0 : 0.3;
+    // (0.93) the gait: the hands trace a figure of eight (down with each step, side to side once a stride) and
+    // roll a little with it; still, they drift with your breathing
+    const gait = walking ? Math.min(1.5, speed / 6) : 0, ph = player.walkPhase;
+    const bob = -Math.abs(Math.sin(ph + 0.6)) * 0.016 * gait + (walking ? 0 : Math.sin(this.t * 1.5) * 0.004);
+    let x = Math.sin(ph) * 0.014 * gait, y = bob, z = 0, rx = -0.16, rz = -Math.sin(ph) * 0.035 * gait, fing = this.held ? 0 : 0.3; // (rx: tipped back a touch, so the fingers show round the food)
     if (player.charging) { // wind up: pull back and down, squeezing it; a tremble once it's fully charged
       const c = clamp(player.chargeT / Math.max(0.2, player.selectedFood()?.charge || 1), 0, 1), tr = c > 0.9 ? 0.0035 * Math.sin(this.t * 70) : 0;
       z += 0.16 * c; y -= 0.07 * c + tr; x += 0.03 * c + tr; rx += 0.42 * c; rz -= 0.12 * c; fing += 0.3 * c;
     }
     // (the quick moves: shaped curves, not smoothed like the rest, or they'd lose their snap)
-    const an = _an.set(0, 0, 0), ar = _ar.set(0, 0, 0);
+    const an = _an.copy(this.cn), ar = _ar.copy(this.cr);
     if (this.thrT < 0.42) {
       const u = this.thrT / 0.42, a = (u < 0.24 ? outCubic(u / 0.24) : 1 - outBack((u - 0.24) / 0.76, 1.5)) * this.thrK;
       an.set(-0.05 * a, -0.07 * a, -0.3 * a); ar.set(-0.6 * a, 0, 0.18 * a);
@@ -195,7 +210,12 @@ export class ViewModel {
     }
     this.prevYaw = player.yaw;
     x += this.look.x; y -= this.look.y; rz += this.look.x * 2.2;
-    if (player.eat) { x -= 0.25; y += 0.12; z += 0.1; rx += 0.6; }
+    let bites = 1;
+    if (player.eat) { // (0.93) to the mouth, with a chew (a nod of the hand) each bite, and less of it each time
+      const E = player.eat, k = clamp((player.game.time - E.t0) / Math.max(0.1, E.end - E.t0), 0, 1), chew = Math.sin(k * Math.PI * 7);
+      x -= 0.25; y += 0.12 + 0.012 * chew; z += 0.1 - 0.01 * Math.abs(chew); rx += 0.6 + 0.1 * chew;
+      bites = 1 - 0.55 * Math.floor(k * 3.5) / 3.5;
+    }
     if (player.shieldUp) { x -= 0.3; y += 0.05; z -= 0.1; }
     if (player.dashT > 0) { rz -= 0.3; z += 0.1; y -= 0.07; rx += 0.3; } // (0.87: the arm pumps back and down with the burst)
     const bp = this.bp, br = this.br;
@@ -221,6 +241,7 @@ export class ViewModel {
       }
       else this.held.rotation.y += dt * (id === 'blueberry' ? 0 : 0.3) + (this.toss > 0.002 ? dt * 7 : 0); // (spun a little as it's tossed)
       this.held.position.copy(this.palmN).multiplyScalar(this.toss || 0);
+      if (bites !== (this.bites || 1)) { this.bites = bites; this.held.scale.setScalar((HELD_SCALE[id] || 0.9) * 0.42 * bites); } // (eaten down, bite by bite)
     }
   }
 
@@ -295,14 +316,16 @@ export class ViewModel {
     if (player.armT > 0.25 && player.uRel?.used !== false) this.kickL = Math.min(1, this.kickL + 0.7);
     this.kickL = damp(this.kickL, 0, 9, dt);
     const speed = Math.hypot(player.vel.x, player.vel.z);
-    const bob = player.onGround && speed > 0.5 ? Math.sin(player.walkPhase + Math.PI) * 0.02 * Math.min(1.5, speed / 6) : Math.sin(this.t * 1.5 + 1) * 0.004;
+    const gait = player.onGround && speed > 0.5 ? Math.min(1.5, speed / 6) : 0, ph = player.walkPhase;
+    const bob = -Math.abs(Math.sin(ph + 0.6 + Math.PI)) * 0.016 * gait + (gait ? 0 : Math.sin(this.t * 1.5 + 1) * 0.004);
     const y = bob - (1 - this.toolIn) * 0.45 + (player.charging ? -0.03 : 0);
     const z = -0.16 * this.kickL;
     const bp = this.bpL, br = this.brL;
-    bp.set(damp(bp.x, 0, 16, dt), damp(bp.y, y, 16, dt), damp(bp.z, z, 16, dt));
+    bp.set(damp(bp.x, Math.sin(ph) * 0.014 * gait, 16, dt), damp(bp.y, y, 16, dt), damp(bp.z, z, 16, dt));
     br.x = damp(br.x, -0.5 * this.kickL, 16, dt);
-    br.z = damp(br.z, player.dashT > 0 ? 0.25 : 0, 10, dt);
-    this.swayL.position.copy(bp); this.swayL.rotation.copy(br);
+    br.z = damp(br.z, (player.dashT > 0 ? 0.25 : 0) - Math.sin(ph) * 0.035 * gait, 10, dt);
+    const cn = this.cn, cr = this.cr; // (0.93: the jump, landing and flinch, with the right hand)
+    this.swayL.position.set(bp.x - cn.x, bp.y + cn.y, bp.z + cn.z); this.swayL.rotation.set(br.x + cr.x, br.y, br.z - cr.z);
   }
 
   // (0.90) A super move: both hands act it out (see ultanim.js), blended over the arms' own pose by `w`.
@@ -402,6 +425,7 @@ export class ViewModel {
     this.flash.position.copy(_w); this.ring.position.copy(_w);
     this.ring.rotation.set(kind === 'slam' ? -Math.PI / 2.6 : 0, 0, 0); // (facing you; a slam's lying down, toward you)
     g.camfx?.ultKick?.(kind);
+    fx.star?.(at, c, kind === 'slam' ? 0.75 : 0.55); // (0.93: a cartoon's spiky flash)
     if (kind === 'clap' || kind === 'thrust') { this.dripT = kind === 'clap' ? 0.75 : 0.4; this.dripCols = cols; }
     const lv = g.camfx ? g.camfx.level : 1;
     if (lv > 0 && (kind === 'clap' || kind === 'slam')) this._lens(cols, Math.round((kind === 'clap' ? 6 : 3) * Math.min(1, lv)));

@@ -63,6 +63,21 @@ You play one Tiny Titan against 11 bots across the whole Grand Kitchen. You drop
 
 ## Run it
 
+**Version 0.93: the animation pass** (`src/human.js`, `src/actors.js`, `src/viewmodel.js`, `src/ultanim.js`, `src/fx.js`, `src/camfx.js`, `src/game.js`, `index.html`)
+
+Everything a Titan does is animated now, not only the super moves.
+- **Gait:** a walk swings loose arms with a little elbow; a run leans in, pumps bent arms, lifts the knees higher and pushes off the toes; the shoulders turn against the hips and the head stays level. In first person the hands trace a figure of eight with each step and roll a little with it, and the view sways side to side.
+- **Jump:** going up the knees come up and the arms throw up with it; at the top the legs trail; coming down the arms go up and out to balance and the legs reach for the ground, toes up. The view pops a little on take-off; the hands lift and tip back, and float up a touch while falling.
+- **Landing:** the knees give, the body folds forward and the arms swing out ahead, then it springs back up: harder from higher. The hands drop with the knees and come back up.
+- **Throw:** the wind-up coils the body round to the right with the arm back and up, weight on the back foot, eyes on the target; the throw snaps the arm out straight, the body uncoils past square, the front foot steps in; then the arm sweeps down across the body and settles.
+- **A hit:** a flinch away from where it came from, arms up to guard, a knee buckling, a rebound (stronger for a bigger hit). In first person the hands jolt.
+- **Splatted:** flung up and away from whoever did it, tumbling head over heels and flailing, shrinking to a pop (0.6 s) instead of vanishing on the spot. The splat-out burst is a quick pop now, not a cloud.
+- **Idle:** Titans breathe, shift their weight and look about, each to their own clock, and now and then toss what's in hand or roll their shoulders.
+- **Eating:** a chew on each bite, and the banana gets shorter, bite by bite.
+- **Dash:** arms trailing straight back, head forward, the back leg kicked up.
+- **Super moves:** a cartoon impact star at the smack (first and third person); the hands shake the juice off after a clap; a twist into the shove; a touch more anticipation and a shudder through the body in third person; the first-person hand sits higher in view and tipped back a little, so the fingers show round the food.
+- Quick moves (a landing, a flinch, a throw) blend faster, so they keep their snap.
+
 **Version 0.92: flat splats on every surface, and on the Titans** (`src/splatart.js`, `src/stains.js`, `src/human.js`, `src/actors.js`, `src/game.js`, `src/world.js`, `index.html`)
 
 - **No bumps:** splats are flat colour now. The bump map and the painted-in shading are gone; they still look wet, glossy by food, drying dull.

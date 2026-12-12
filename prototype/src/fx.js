@@ -93,6 +93,22 @@ class ParticlePool {
 }
 
 const C = (hex) => new THREE.Color(hex);
+const _white = new THREE.Color(1, 1, 1);
+// an 8-point spiky star, soft in the middle (made from numbers: no canvas)
+let _starTex = null;
+function starTexture() {
+  if (_starTex) return _starTex;
+  const N = 96, d = new Uint8Array(N * N * 4);
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    const dx = (x + 0.5) / N - 0.5, dy = (y + 0.5) / N - 0.5, r = Math.hypot(dx, dy) * 2, a = Math.atan2(dy, dx);
+    const spikes = Math.pow(Math.abs(Math.cos(a * 4)), 3) * 0.7 + Math.pow(Math.abs(Math.cos(a * 4 + Math.PI / 4)), 9) * 0.45; // (8 points: 4 long, 4 short)
+    const edge = 0.22 + 0.78 * spikes, v = Math.max(0, 1 - r / edge), core = Math.max(0, 1 - r / 0.25);
+    const al = Math.min(1, Math.pow(v, 0.8) + core), o = (y * N + x) * 4;
+    d[o] = d[o + 1] = d[o + 2] = 255; d[o + 3] = al * 255;
+  }
+  _starTex = new THREE.DataTexture(d, N, N); _starTex.magFilter = _starTex.minFilter = THREE.LinearFilter; _starTex.needsUpdate = true;
+  return _starTex;
+}
 export const PALETTE = { // (also the highlight reels' knockout splash)
   tomato: [C('#d8231b'), C('#ff4a2e'), C('#b3120f')],
   seed: [C('#f3e3a0'), C('#e9d27a')],
@@ -151,10 +167,31 @@ export class FX {
     });
     this.flames = new ParticlePool(scene, new THREE.IcosahedronGeometry(1, 1), flame, Math.round(cap * 0.4));
     this.shakeAmt = 0;
+    // (0.93) impact stars: a cartoon's spiky flash at a smack, a few at a time, each gone in a tenth of a second
+    this.stars = []; this.scene = scene;
+  }
+  star(pos, color, size = 0.6) {
+    let S = this.stars.find((x) => x.life <= 0);
+    if (!S) {
+      if (this.stars.length >= 8) S = this.stars[0];
+      else {
+        const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: starTexture(), transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, toneMapped: false }));
+        m.renderOrder = 998; m.frustumCulled = false; m.visible = false; this.scene.add(m);
+        this.stars.push(S = { m, life: 0, size });
+      }
+    }
+    S.life = 0.11; S.size = size; S.m.position.copy(pos); S.m.material.color.copy(color).lerp(_white, 0.5); S.m.material.rotation = Math.random() * 6.28; S.m.visible = true;
   }
   update(dt) {
     this.blobs.update(dt); this.chunks.update(dt); this.puffs.update(dt); this.flames.update(dt);
     this.shakeAmt = Math.max(0, this.shakeAmt - dt * 2.5);
+    for (const S of this.stars) {
+      if (S.life <= 0) continue;
+      S.life -= dt;
+      const u = 1 - Math.max(0, S.life) / 0.11, sc = S.size * (0.35 + 0.65 * (1 - (1 - u) ** 3));
+      S.m.scale.set(sc, sc, 1); S.m.material.opacity = (1 - u) ** 1.2;
+      if (S.life <= 0) S.m.visible = false;
+    }
   }
   clear() { this.blobs.clear(); this.chunks.clear(); this.puffs.clear(); this.flames.clear(); }
   shake(a) { if (a > 0) this.shakeAmt = Math.min(1.2, this.shakeAmt + a); } // (0.86: never a non-number)
@@ -274,7 +311,7 @@ export class FX {
       case 'splat-out': {
         const cols = [C('#ffffff'), C('#ffd447'), C('#8fd8f0'), C('#f0503a'), C('#6ed3b0')];
         this.spray('chunks', pos, 60, { speed: 12, up: 12, colors: cols, size: 0.22, life: 1.8, grav: 0.6, drag: 1.2 });
-        this.spray('puffs', pos, 12, { speed: 4, up: 3, colors: P.foam, size: 0.9, life: 0.8, grav: 0, grow: 1.5 });
+        this.spray('puffs', pos, 5, { speed: 4, up: 3, colors: P.foam, size: 0.45, life: 0.35, grav: 0, grow: 1.4 }); // (0.93: a quick pop, not a cloud: the Titan tumbles off through it)
         break;
       }
       case 'grape':

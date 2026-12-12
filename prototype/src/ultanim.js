@@ -131,7 +131,7 @@ export function fpPlace(A, r, k, C, L) {
       if (t < 0.065) { const u = outCubic(seg(0, 0.065, t)); g = mix(0.42, 0.7, u); py = mix(-0.24, -0.13, u); tw = -0.2 * u; }
       else if (t < h) { const u = inQuad(seg(0.065, h, t)); g = mix(0.7, 0, u); py = mix(-0.13, -0.21, u); tw = mix(-0.2, 0.1, u); }
       else if (t < 0.3) { const u = t - h; g = 0; py = -0.21 - 0.02 * Math.sin(seg(h, 0.3, t) * Math.PI); tw = 0.1 * wobble(u, 14, 4) + 0.12 * Math.sin(u * 40) * (1 - seg(h, 0.3, t)); roll = 0.05 * Math.sin(u * 33); }
-      else { const u = seg(0.3, 0.46, t); g = 0.3 * outBack(u, 2.2); py = -0.21 + 0.04 * outBack(u); tw = 0.1 * (1 - u); }
+      else { const u = seg(0.3, 0.46, t), u2 = t - 0.3; g = 0.3 * outBack(u, 2.2); py = -0.21 + 0.04 * outBack(u); tw = 0.1 * (1 - u); roll = 0.28 * wobble(u2, 42, 7); } // (0.93: shaking the juice off)
       C.set(0.02 + g / 2, py, pz);
       L.set(0.02 - r * k - g / 2 - 0.008, py - 0.012, pz + 0.012);
       break;
@@ -139,7 +139,7 @@ export function fpPlace(A, r, k, C, L) {
     case 'thrust': {
       let z, y;
       if (t < 0.08) { const u = outCubic(seg(0, 0.08, t)); z = mix(-0.62, -0.56, u); y = mix(-0.27, -0.32, u); tw = 0.15 * u; } // (pulled back to the chest)
-      else if (t < h) { const u = inCubic(seg(0.08, h, t)); z = mix(-0.56, -0.92, u); y = mix(-0.32, -0.16, u); tw = mix(0.15, -0.08, u); }
+      else if (t < h) { const u = inCubic(seg(0.08, h, t)); z = mix(-0.56, -0.92, u); y = mix(-0.32, -0.16, u); tw = mix(0.15, -0.08, u); roll = 0.14 * Math.sin(u * Math.PI); } // (0.93: a twist into the shove)
       else { const u = t - h; z = -0.86 - 0.06 * wobble(u, 22, 8); y = -0.16; tw = -0.08 * wobble(u, 22, 8); }
       C.set(0.02, y, z);
       if (A.id === 'chili' && t > h) { C.x += 0.007 * Math.sin(t * 90); C.y += 0.007 * Math.sin(t * 77); roll = 0.04 * Math.sin(t * 61); } // (it bucks as it burns)
@@ -149,8 +149,8 @@ export function fpPlace(A, r, k, C, L) {
     case 'slam': {
       let y, z;
       if (t < 0.05) { const u = sstep(0, 0.05, t); y = mix(-0.3, -0.37, u); z = -0.66; } // (a dip to lift from)
-      else if (t < 0.2) { const u = outBack(seg(0.05, 0.2, t), 1.4); y = mix(-0.37, -0.02, u); z = mix(-0.66, -0.7, u); tw = -0.55 * u; }
-      else if (t < h) { const u = inCubic(seg(0.2, h, t)); y = mix(-0.02, -0.52, u); z = mix(-0.7, -0.7, u); tw = mix(-0.55, 0.65, u); }
+      else if (t < 0.2) { const u = outBack(seg(0.05, 0.2, t), 1.4); y = mix(-0.37, -0.05, u); z = mix(-0.66, -0.74, u); tw = -0.7 * u; } // (heaved up to eye level: any higher and the forearms cross the view)
+      else if (t < h) { const u = inCubic(seg(0.2, h, t)); y = mix(-0.05, -0.52, u); z = mix(-0.74, -0.7, u); tw = mix(-0.7, 0.65, u); }
       else { const u = t - h; y = -0.52 + 0.07 * (1 - wobble(u, 18, 7)); z = -0.7; tw = 0.65 * wobble(u, 18, 6); }
       C.set(0, y, z);
       L.set(C.x - 0.78 * r - 0.01, C.y - 0.62 * r, C.z);
@@ -190,7 +190,7 @@ export function tpPose(T, A, w) {
       B('upperArmL', 0, -1.3); B('upperArmL', 2, mix(-0.55, 0.45, Math.min(1, a))); B('upperArmR', 0, -1.3); B('upperArmR', 2, mix(0.55, -0.45, Math.min(1, a)));
       B('foreArmL', 0, mix(-0.45, -1.0, Math.min(1, a))); B('foreArmR', 0, mix(-0.45, -1.0, Math.min(1, a)));
       const hit = t >= h && t < 0.3 ? 1 : 0;
-      B('chest', 0, -0.14 * Math.max(0, a - 0.5) + 0.2 * hit + jit); B('spine', 0, 0.08 * hit); B('head', 0, 0.12 * hit);
+      B('chest', 0, -0.18 * Math.max(0, a - 0.5) + 0.2 * hit + jit); B('spine', 0, 0.08 * hit - 0.05 * Math.max(0, a - 0.5)); B('head', 0, 0.12 * hit - 0.1 * Math.max(0, a - 0.5)); B('hips', 1, 0.08 * Math.sin(t * 40) * hit);
       crouch = 0.1 * hit; knees(0.25 * hit);
       break;
     }

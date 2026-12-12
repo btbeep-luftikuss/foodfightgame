@@ -233,6 +233,8 @@ export class CamFX {
         this.dashKick((p.vel.x * -Math.sin(yaw) + p.vel.z * -Math.cos(yaw)) / hs);
       }
       this.dashing = p.dashT > 0;
+      if (p.jumpT < (this.lastJumpT ?? 9)) { this.fov.kick(1.3); this.pitch.kick(-0.6 * DEG); } // (0.93) a jump: a little pop up
+      this.lastJumpT = p.jumpT;
       // (0.88: no lean into a strafe any more: the horizon tilting as you moved looked odd)
       // (0.87) speed: the lens widens from a sprint on, more when you really fly (a dash has its own pop);
       // the lines only when you really fly

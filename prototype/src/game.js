@@ -782,7 +782,7 @@ export class Game {
     target.takeDamage(amt);
     if (this.sandbox.active) this.sandbox.onDamage(target, amt);
     if (attacker && attacker !== target) { target.lastHitBy = attacker; target.lastHitFood = foodId; target.lastHitAt = this.time; }
-    if (!ENV.has(foodId)) target.bodySplat?.(foodId, attacker, amt >= 30); // (0.92) and it splats on them
+    if (!ENV.has(foodId)) { target.bodySplat?.(foodId, attacker, amt >= 30); target.flinch?.(attacker, amt); } // (0.92) and it splats on them (0.93: and they flinch)
     this.highlights.onDamage(target, attacker, amt, foodId, opts);
     const byPlayer = this.player && attacker === this.player && target !== attacker;
     if (byPlayer) {
@@ -924,7 +924,7 @@ export class Game {
     this.sfx.play('splatout', c);
     this.world.paintSplat(c.x, victim.pos.y, c.z, 3, 'tomato');
     if (this.sandbox.active) { // (0.55) the Test World: back in 2 s, with what you had
-      victim.hide();
+      victim.splatOut(killer);
       this._feed(victim, killer, foodId === 'burning' ? 'burner' : foodId);
       this.sandbox.onKill(victim);
       return;
@@ -936,7 +936,7 @@ export class Game {
     });
     victim.inv = [null, null, null, null, null];
     this.utensils.dropFrom(victim);
-    victim.hide();
+    victim.splatOut(killer); // (0.93: flung, tumbling, to a pop)
 
     const food = foodId === 'burning' ? 'burner' : foodId;
     this._feed(victim, killer, food);
@@ -999,7 +999,7 @@ export class Game {
 
   // Another player's game says they were knocked out (online).
   remoteKnockout(victim, killer, food) {
-    if (victim.alive) { victim.alive = false; victim.hide(); }
+    if (victim.alive) { victim.alive = false; victim.splatOut(killer); }
     if (killer && killer !== this.player && killer.isBot && !killer.isRemote && this.net?.isHost) killer.kills++; // (0.44) one of my bots did it
     this.highlights.onKill(victim, killer, food, 1.5); // (it comes a moment after the hit showed here)
     victim.koBy = killer;
@@ -1219,9 +1219,10 @@ export class Game {
       this.input.zoomSens = lerp(1, 0.4, zoom);
       this.camPivotY = damp(this.camPivotY, p.pos.y, 20, dt);
       const speed = Math.hypot(p.vel.x, p.vel.z);
-      const bob = p.onGround && speed > 0.5 ? Math.abs(Math.sin(p.walkPhase)) * 0.06 * Math.min(1.5, speed / 6) : 0;
+      const gait = p.onGround && speed > 0.5 ? Math.min(1.5, speed / 6) : 0, bob = Math.abs(Math.sin(p.walkPhase)) * 0.06 * gait;
+      const sway = Math.sin(p.walkPhase) * 0.018 * gait; // (0.93: a little side to side with each step)
       const eyeY = p.isTripped() ? 0.5 : 1.72; // the Titan's eyes
-      cam.position.set(p.pos.x, this.camPivotY + eyeY + bob, p.pos.z);
+      cam.position.set(p.pos.x + Math.cos(this.input.yaw) * sway, this.camPivotY + eyeY + bob, p.pos.z - Math.sin(this.input.yaw) * sway);
       cam.rotation.set(this.input.pitch, this.input.yaw, 0, 'YXZ'); // (0.86: the dash's roll is a kick now: camfx.js)
     } else if (p.alive) {
       const zf = p.charging ? p.selectedFood() : null, zoom = zf?.zoom ? clamp(p.chargeT / zf.charge, 0, 1) * zf.zoom : 0;

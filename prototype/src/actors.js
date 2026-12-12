@@ -82,6 +82,7 @@ export class Actor {
     this.lastHitBy = null; this.lastHitFood = null; this.lastHitAt = -99;
     this.envAcc = 0; this.burnAcc = 0; this.tideAcc = 0; this.nextDrip = 0; this.honeySfxAt = 0;
     this.fallTop = 0; this.armT = 0; this.squash = 0; this.walkPhase = 0; this.hitFlash = 0;
+    this.landT = 9; this.landK = 0; this.hitT = 9; this.hitK = 0; this.hitSide = 0; this.hitFront = 1; this.jumpT = 9; this.koT = 0; // (0.93: landings, flinches, jumps, the KO tumble)
     this.placement = 0; this.altReadyAt = {}; this.speedBoostUntil = 0; this.shieldBrokenUntil = 0;
     Utensils.emptyKit(this); this.uRel = null; this.chargeLen = 0; this.releaseQueued = false;
     this.tdash = null; this.smash = null; this.channel = null; this.extVel.set(0, 0, 0); this.tpAim = null; // ultimate alts (abilities.js)
@@ -361,7 +362,7 @@ export class Actor {
       if (!this.isBot) this.game.hud.toast("No snacking in Chef's Choice: grab a green heal cross");
       return;
     }
-    this.eat = { end: this.game.time + dur, done, dmg: 0 };
+    this.eat = { end: this.game.time + dur, done, dmg: 0, t0: this.game.time }; // (0.93: t0, for the bites)
   }
 
   // ------------------------------------------------------------------ simulation
@@ -431,7 +432,7 @@ export class Actor {
     const spend = (n) => this.spendStamina(n);
     if (control && it.jump && !this.gliding) {
       if (this.onGround) {
-        if (spend(COST_JUMP)) { this.vel.y = JUMP_V; this.onGround = false; }
+        if (spend(COST_JUMP)) { this.vel.y = JUMP_V; this.onGround = false; this.jumpT = 0; }
       } else if (this.airJumps < 1 && spend(COST_DOUBLE)) { // double jump
         this.vel.y = Math.max(this.vel.y, JUMP2_V);
         this.airJumps++;
@@ -517,6 +518,7 @@ export class Actor {
   _land(fall, gy) {
     const g = this.game;
     this.gliding = false;
+    this.landT = 0; this.landK = clamp(0.3 + fall / 14, 0.3, 1); // (0.93) the knees give (more from higher)
     if (this.smash) { g.abilities.smashLand(this, gy); return; } // Melon Smash: no stun, just the shockwave
     if (fall > 6) { this.squash = Math.min(1, fall / 25); g.fx.burst('dust', this.pos, Math.min(2, fall / 15)); }
     if (fall > 40) { this.stunUntil = g.time + 0.6; g.sfx.play('thud', this.pos); } // splat landing (no fall damage)
@@ -664,6 +666,47 @@ export class Actor {
     g.fx.spray('blobs', p, A.kind === 'clap' ? 16 : 12, { speed: 4, up: 3.5, colors: B[1], size: 0.07, life: 0.55 });
     if (A.id === 'ice' || A.id === 'cookie' || A.id === 'pineapple') g.fx.spray('chunks', p, 6, { speed: 3.5, up: 3, colors: B[1], size: 0.07, life: 0.6 });
     if (A.kind === 'clap') g.fx.crown(p, B[1], 12, { speed: 3.5, up: 2.5, size: 0.06, life: 0.45 });
+    g.fx.star?.(p, B[1][0], A.kind === 'slam' ? 1.1 : 0.8); // (0.93)
+  }
+
+  // (0.93) A hit: a flinch away from where it came from (human.js pose), stronger for a bigger one.
+  flinch(from, amt) {
+    this.hitT = 0; this.hitK = clamp(0.35 + amt / 40, 0.35, 1);
+    if (from && from !== this && from.pos) {
+      const f = forwardOf(this.yaw, _f), r = rightOf(this.yaw, _r);
+      _bsd.set(from.pos.x - this.pos.x, 0, from.pos.z - this.pos.z);
+      if (_bsd.lengthSq() > 1e-4) { _bsd.normalize(); this.hitSide = clamp(_bsd.dot(r), -1, 1); this.hitFront = _bsd.dot(f) >= -0.2 ? 1 : -1; return; }
+    }
+    this.hitSide = rand(-0.6, 0.6); this.hitFront = 1;
+  }
+  // (0.93) Splatted: flung up and away from whoever did it, tumbling head over heels, flailing, shrinking to a
+  // pop (actors.js _koStep); hidden when it's done. (Resets and round starts still hide at once.)
+  splatOut(from) {
+    this.koT = 0.001; this.koDur = 0.6;
+    (this.koPos ||= new THREE.Vector3()).copy(this.pos);
+    const d = (this.koDir ||= new THREE.Vector3());
+    if (from && from !== this && from.pos) d.set(this.pos.x - from.pos.x, 0, this.pos.z - from.pos.z); else forwardOf(this.yaw, d).negate();
+    if (d.lengthSq() < 1e-4) forwardOf(this.yaw, d).negate();
+    d.normalize();
+    this.koSpin = rand(-1.4, 1.4); this.koYaw = this.root.rotation.y;
+    this.root.visible = true; this.glint.visible = false; this.shieldMesh.visible = false; this.iceBlock.visible = false;
+  }
+  _koStep(dt) {
+    this.koT += dt;
+    const u = Math.min(1, this.koT / this.koDur), r = this.root, b = this.body;
+    r.position.copy(this.koPos).addScaledVector(this.koDir, 3.4 * u).setY(this.koPos.y + 6.5 * u - 6 * u * u);
+    r.rotation.y = this.koYaw;
+    b.rotation.x = -u * Math.PI * 2.2; b.rotation.z = this.koSpin * u * 2;
+    const sc = u < 0.72 ? 1 + 0.12 * Math.sin((u / 0.72) * Math.PI) : Math.max(0.001, 1 - ((u - 0.72) / 0.28) ** 2);
+    b.scale.setScalar(sc);
+    this.rig.pose({ t: this.game.time, onGround: true, ko: u, snap: this.koT < 0.03 }, dt);
+    if (this.heldMesh) this.heldMesh.visible = u < 0.5;
+    if (u >= 1) { // the pop
+      const g = this.game, c = r.position;
+      g.fx.spray('puffs', c, 6, { speed: 2.5, up: 1.5, colors: [new THREE.Color('#ffffff')], size: 0.35, life: 0.3, grav: 0, drag: 5, grow: 1.8 });
+      this.koT = 0; this.hide();
+      b.rotation.set(0, 0, 0); b.scale.setScalar(1);
+    }
   }
 
   // (0.92) Food that hits a Titan splats on them too, on the side it came from (see HumanRig.splat).
@@ -691,7 +734,9 @@ export class Actor {
     r.position.copy(this.pos);
     r.rotation.y = angleLerp(r.rotation.y, this.yaw + Math.PI, 1 - Math.exp(-18 * dt));
     this._refreshUtensil();
-    if (!this.alive) return;
+    if (!this.alive) { if (this.koT > 0) this._koStep(dt); return; }
+    if (this.koT > 0) { this.koT = 0; this.body.rotation.set(0, 0, 0); this.body.scale.setScalar(1); } // (back before the tumble was done)
+    this.landT += dt; this.hitT += dt; this.jumpT += dt;
     const speed = Math.hypot(this.vel.x, this.vel.z);
     const moving = this.onGround && speed > 0.5 && !this.isFrozen();
     if (!this.isFrozen()) this.walkPhase += dt * speed * 1.7;
@@ -734,6 +779,7 @@ export class Actor {
         charging: this.charging, charge: this.charging && food ? clamp(this.chargeT / Math.max(0.2, food.charge || 1), 0, 1) : 0,
         bat: this.batT > 0 ? 1 - this.batT / BAT_T : null, // (0.85: a Cucumber bat swing)
         ult: this.ultA, // (0.90: a super move)
+        landT: this.landT, landK: this.landT < 0.45 ? this.landK : 0, hitT: this.hitT, hitK: this.hitK, hitSide: this.hitSide, hitFront: this.hitFront, seed: this.id * 1.73, // (0.93)
         throwK: this.armT / 0.3, auto: !!(food && food.auto && this.armT > 0), eating: !!this.eat, shield: this.shieldUp,
         heavy: this.heavy() && !this.shieldUp, holding: !!this.heldMesh, tool: !!this.uMesh && this.uHold === 'grip', toolPalm: !!this.uMesh && this.uHold !== 'grip', pitch: clamp(pitch, -1, 1), hit: this.hitFlash,
       }, pdt);

@@ -870,6 +870,9 @@ function fillPalette(mat, s) {
 
 // ---------------------------------------------------------------- the rig
 const _tg = {};
+const mix = (a, b, t) => a + (b - a) * t;
+const seg = (a, b, x) => clamp01((x - a) / (b - a));
+const outBack = (t, s = 1.7) => 1 + (s + 1) * (t - 1) ** 3 + s * (t - 1) ** 2;
 for (const n of BONE_NAMES) _tg[n] = [0, 0, 0];
 
 export class HumanRig {
@@ -995,23 +998,35 @@ export class HumanRig {
     const t = s.t, a = s.stride || 0, ph = s.phase || 0, sn = Math.sin(ph), cs = Math.cos(ph);
     const idle = 1 - Math.min(1, a * 2.5), br = Math.sin(t * 2.2), pitch = s.pitch || 0;
     let bob = (Math.abs(cs) - 1) * 0.04 * a;
-    // --- walk / run / idle
-    T.hips[1] = sn * 0.12 * a; T.hips[2] = sn * 0.035 * a + idle * 0.018 * Math.sin(t * 0.7);
-    T.spine[0] = 0.05 * a + (s.sprint ? 0.08 : 0); T.spine[1] = -sn * 0.06 * a;
-    T.chest[0] = -pitch * 0.18 + br * 0.012 * idle; T.chest[1] = -sn * 0.14 * a; T.chest[2] = -sn * 0.02 * a;
+    // --- walk / run / idle (0.93: a proper gait: a walk swings loose arms with a little elbow; a run leans in,
+    // pumps bent arms, lifts the knees higher and pushes off the toes; the shoulders turn against the hips and
+    // the head stays level; idle Titans breathe, shift their weight and look about, each to their own clock)
+    const run = clamp01((a - 0.4) / 0.6), seed = s.seed || 0, ti = t + seed;
+    const lean = 0.05 * a + 0.13 * run + (s.sprint ? 0.05 : 0);
+    T.hips[1] = sn * (0.12 + 0.05 * run) * a; T.hips[2] = sn * 0.05 * a + idle * 0.03 * Math.sin(ti * 0.5);
+    T.spine[0] = lean * 0.5; T.spine[1] = -sn * 0.06 * a; T.spine[2] = -idle * 0.02 * Math.sin(ti * 0.5);
+    T.chest[0] = -pitch * 0.18 + lean * 0.5 + br * 0.012 * idle; T.chest[1] = -sn * (0.14 + 0.08 * run) * a; T.chest[2] = -sn * 0.02 * a;
     T.neck[0] = -pitch * 0.2; T.neck[1] = sn * 0.04 * a;
-    T.head[0] = -pitch * 0.32 - 0.04 * a; T.head[1] = sn * 0.06 * a + idle * (s.lookAround ? 0.25 : 0.08) * Math.sin(t * 0.37);
-    T.upperArmL[0] = sn * 0.55 * a - 0.04; T.upperArmL[2] = 0.09 + 0.06 * a;
-    T.upperArmR[0] = -sn * 0.55 * a - 0.04; T.upperArmR[2] = -(0.09 + 0.06 * a);
-    T.foreArmL[0] = -(0.2 + 0.5 * a) - Math.max(0, -sn) * 0.4 * a;
-    T.foreArmR[0] = -(0.2 + 0.5 * a) - Math.max(0, sn) * 0.4 * a;
-    T.handL[0] = -0.08; T.handR[0] = -0.08;
-    const tL = -sn * 0.62 * a, tR = sn * 0.62 * a;
-    const kL = 0.08 + a * (0.15 + 1.1 * Math.max(0, cs)), kR = 0.08 + a * (0.15 + 1.1 * Math.max(0, -cs));
+    T.head[0] = -pitch * 0.32 - 0.04 * a - lean * 0.6 + 0.02 * a * Math.abs(cs); T.head[1] = -T.chest[1] * 0.55 + idle * (s.lookAround ? 0.25 : 0.14) * Math.sin(ti * 0.37);
+    const swing = (0.5 + 0.3 * run) * a, fwdArm = -0.04 - 0.2 * run;
+    T.upperArmL[0] = sn * swing + fwdArm; T.upperArmL[2] = 0.09 + 0.06 * a + 0.04 * run;
+    T.upperArmR[0] = -sn * swing + fwdArm; T.upperArmR[2] = -(0.09 + 0.06 * a + 0.04 * run);
+    T.foreArmL[0] = -(0.2 + 0.45 * a) - Math.max(0, -sn) * 0.45 * a - 0.85 * run;
+    T.foreArmR[0] = -(0.2 + 0.45 * a) - Math.max(0, sn) * 0.45 * a - 0.85 * run;
+    T.handL[0] = -0.08 - 0.25 * run; T.handR[0] = -0.08 - 0.25 * run;
+    const tL = -sn * (0.62 + 0.22 * run) * a, tR = sn * (0.62 + 0.22 * run) * a;
+    const kL = 0.08 + a * (0.15 + (1.1 + 0.35 * run) * Math.max(0, cs)), kR = 0.08 + a * (0.15 + (1.1 + 0.35 * run) * Math.max(0, -cs));
     T.thighL[0] = tL - 0.03; T.thighL[2] = 0.015; T.shinL[0] = kL;
     T.thighR[0] = tR - 0.03; T.thighR[2] = -0.015; T.shinR[0] = kR;
-    T.footL[0] = -(tL + kL) * 0.85 + (sn < 0 ? -sn * 0.35 * a : 0);
-    T.footR[0] = -(tR + kR) * 0.85 + (sn > 0 ? sn * 0.35 * a : 0);
+    T.footL[0] = -(tL + kL) * 0.85 + (sn < 0 ? -sn * (0.35 + 0.3 * run) * a : 0);
+    T.footR[0] = -(tR + kR) * 0.85 + (sn > 0 ? sn * (0.35 + 0.3 * run) * a : 0);
+    bob = (Math.abs(cs) - 1) * (0.04 + 0.03 * run) * a;
+    // idle fidgets, now and then: a toss of what's in hand (a flick of the forearm) or a roll of the shoulders
+    if (idle > 0.5 && !s.charging && !s.ult && !s.eating) {
+      const cyc = (ti % 9 + 9) % 9, which = Math.floor(ti / 9 + 0.5) % 2;
+      if (cyc < 0.55 && which === 0 && s.holding) { const f = Math.sin((cyc / 0.55) * Math.PI); T.foreArmR[0] -= 0.75 * f; T.upperArmR[0] -= 0.15 * f; T.head[0] -= 0.12 * f; }
+      else if (cyc < 1.2 && which === 1) { const f = Math.sin((cyc / 1.2) * Math.PI); T.upperArmL[2] += 0.2 * f; T.upperArmR[2] -= 0.2 * f; T.chest[0] -= 0.06 * f; T.head[1] += 0.3 * f * (seed % 2 ? 1 : -1); }
+    }
     // --- a utensil in the left hand: forearm raised so it's held out in front, swinging a little less
     if (s.tool) {
       T.upperArmL[0] = sn * 0.2 * a - 0.32; T.upperArmL[2] = 0.18;
@@ -1020,15 +1035,26 @@ export class HumanRig {
       T.upperArmL[0] = sn * 0.15 * a - 0.45; T.upperArmL[2] = 0.22;
       T.foreArmL[0] = -1.2; T.foreArmL[1] = Math.PI / 2; T.handL[0] = 0; T.handL[2] = 0;
     }
-    // --- airborne
+    // --- airborne (0.93): going up, the knees come up and the arms throw up with the jump; at the top the legs
+    // trail; coming down, the arms go up and out to balance and the legs reach for the ground, toes up
     if (!s.onGround && !s.gliding && !s.tripped) {
-      const up = (s.vy || 0) > 1;
-      T.thighL[0] = up ? -0.8 : -0.35; T.shinL[0] = up ? 1.25 : 0.55; T.footL[0] = 0.25;
-      T.thighR[0] = up ? -0.25 : 0.05; T.shinR[0] = up ? 0.7 : 0.4; T.footR[0] = 0.15;
-      T.upperArmL[0] = up ? -0.55 : -0.25; T.upperArmL[2] = 0.5;
-      T.upperArmR[0] = up ? -0.55 : -0.25; T.upperArmR[2] = -0.5;
-      T.foreArmL[0] = T.foreArmR[0] = -0.55;
+      const vy = s.vy || 0, rise = clamp01(vy / 11), fall = clamp01(-vy / 14);
+      T.thighL[0] = mix(mix(-0.4, -0.15, fall), -1.0, rise); T.shinL[0] = mix(mix(0.6, 0.35, fall), 1.5, rise); T.footL[0] = 0.2 - 0.45 * fall;
+      T.thighR[0] = mix(mix(0.0, 0.1, fall), -0.4, rise); T.shinR[0] = mix(mix(0.4, 0.3, fall), 0.9, rise); T.footR[0] = 0.15 - 0.4 * fall;
+      T.upperArmL[0] = mix(-0.3, -1.7, rise) - 0.5 * fall; T.upperArmL[2] = 0.45 + 0.5 * fall;
+      T.upperArmR[0] = mix(-0.3, -1.7, rise) - 0.5 * fall; T.upperArmR[2] = -(0.45 + 0.5 * fall);
+      T.foreArmL[0] = T.foreArmR[0] = -0.5 - 0.5 * rise + 0.2 * fall;
+      T.spine[0] = 0.1 * rise; T.chest[0] += 0.08 * rise - 0.1 * fall; T.head[0] += 0.1 * fall;
       bob = 0;
+    }
+    // --- landing (0.93): the knees give, the body folds forward and the arms swing out ahead, then it all
+    // springs back up (harder from higher)
+    if (s.landK > 0 && s.onGround) {
+      const u = s.landT || 0, lk = s.landK * Math.pow(Math.sin(Math.min(1, u / 0.42) * Math.PI), 0.7) * (u < 0.42 ? 1 : 0);
+      bob -= 0.27 * lk;
+      T.thighL[0] -= 0.65 * lk; T.thighR[0] -= 0.65 * lk; T.shinL[0] += 1.4 * lk; T.shinR[0] += 1.4 * lk; T.footL[0] -= 0.6 * lk; T.footR[0] -= 0.6 * lk;
+      T.spine[0] += 0.18 * lk; T.chest[0] += 0.12 * lk; T.head[0] += 0.1 * lk;
+      T.upperArmL[0] -= 0.7 * lk; T.upperArmR[0] -= 0.7 * lk; T.upperArmL[2] += 0.25 * lk; T.upperArmR[2] -= 0.25 * lk; T.foreArmL[0] -= 0.3 * lk; T.foreArmR[0] -= 0.3 * lk;
     }
     if (s.gliding) {
       const sw = Math.sin(t * 2.3) * 0.12;
@@ -1037,11 +1063,11 @@ export class HumanRig {
       T.thighL[0] = -0.25 + sw; T.shinL[0] = 0.45; T.thighR[0] = 0.05 - sw; T.shinR[0] = 0.55; T.footL[0] = T.footR[0] = 0.3;
       T.chest[0] -= 0.08; T.head[0] -= 0.15; bob = 0;
     }
-    if (s.dashing) {
-      T.spine[0] = 0.2; T.chest[0] += 0.1;
-      T.upperArmL[0] = 1.0; T.upperArmL[2] = 0.35; T.upperArmR[0] = 1.0; T.upperArmR[2] = -0.35;
-      T.foreArmL[0] = T.foreArmR[0] = -0.3;
-      T.thighL[0] = -0.85; T.shinL[0] = 0.6; T.thighR[0] = 0.55; T.shinR[0] = 0.9;
+    if (s.dashing) { // (0.93: arms trailing straight back, head pushed forward, the back leg kicked up)
+      T.spine[0] = 0.25; T.chest[0] += 0.12; T.head[0] -= 0.3;
+      T.upperArmL[0] = 1.25; T.upperArmL[2] = 0.3; T.upperArmR[0] = 1.25; T.upperArmR[2] = -0.3;
+      T.foreArmL[0] = T.foreArmR[0] = -0.15;
+      T.thighL[0] = -0.95; T.shinL[0] = 0.5; T.thighR[0] = 0.65; T.shinR[0] = 1.3; T.footR[0] = 0.4;
     }
     if (s.tripped) {
       T.upperArmL[0] = 0; T.upperArmL[2] = 1.3; T.upperArmR[0] = 0; T.upperArmR[2] = -1.3;
@@ -1050,19 +1076,26 @@ export class HumanRig {
     }
     // --- hands and arms: food actions (right hand throws)
     if (s.holding && !s.charging) T.foreArmR[0] -= 0.35;
-    if (s.charging) {
-      const c = s.charge || 0;
+    if (s.charging) { // the wind-up: the arm back and up, the body coiled round to the right, weight on the back foot
+      const c = s.charge || 0, w = Math.min(1, a * 1.5); // (less of the stance while running)
       T.upperArmR[0] = 0.35 + 2.1 * c; T.upperArmR[2] = -0.35 - 0.2 * c; T.foreArmR[0] = -0.8 - 0.7 * c; T.handR[0] = -0.3 * c;
-      T.chest[1] -= 0.4 * c; T.spine[1] -= 0.15 * c;
+      T.chest[1] -= 0.45 * c; T.spine[1] -= 0.2 * c; T.hips[1] -= 0.12 * c * (1 - w); T.chest[0] -= 0.06 * c;
       T.upperArmL[0] = -1.2 * c - 0.1; T.upperArmL[2] = 0.15; T.foreArmL[0] = -0.3;
+      T.head[1] += 0.25 * c; // (eyes on the target as the body turns away)
+      if (w < 1) { const st = c * (1 - w); T.thighL[0] -= 0.25 * st; T.thighR[0] += 0.15 * st; T.shinR[0] += 0.25 * st; T.footR[0] += 0.15 * st; }
     }
     if (s.auto) { // rapid fire: arm straight out at the target, the other hand steadying it
       T.upperArmR[0] = -1.42 - pitch * 0.8 + Math.sin(t * 60) * 0.03; T.upperArmR[2] = 0.05; T.foreArmR[0] = -0.12;
       T.upperArmL[0] = -1.22 - pitch * 0.8; T.upperArmL[2] = -0.32; T.foreArmL[0] = -0.55;
-    } else if ((s.throwK || 0) > 0 && !s.charging) {
-      const k = s.throwK;
-      T.upperArmR[0] = -1.5 * k - 0.3 * (1 - k); T.upperArmR[2] = -0.25; T.foreArmR[0] = -0.25;
-      T.chest[1] += 0.3 * k; T.upperArmL[0] += 0.3 * k;
+    } else if ((s.throwK || 0) > 0 && !s.charging) { // (0.93) the throw: the arm snaps out straight, the body uncoils
+      // past square, the front foot steps in; then the arm sweeps down across the body and everything settles
+      const u = 1 - s.throwK, w = Math.min(1, a * 1.5), snapK = u < 0.22 ? 1 : 1 - outBack(seg(0.22, 1, u), 1.6);
+      T.upperArmR[0] = mix(-0.25, -1.6, snapK); T.upperArmR[2] = mix(-0.15, 0.3, snapK) - 0.35 * Math.sin(seg(0.22, 1, u) * Math.PI); T.foreArmR[0] = mix(-0.45, -0.08, snapK);
+      T.handR[0] = 0.3 * snapK;
+      T.chest[1] += 0.6 * snapK; T.spine[1] += 0.2 * snapK; T.hips[1] += 0.2 * snapK * (1 - w); T.spine[0] += 0.12 * snapK;
+      T.head[1] -= 0.3 * snapK;
+      T.upperArmL[0] += 0.4 * snapK; T.upperArmL[2] += 0.2 * snapK;
+      if (w < 1) { const st = snapK * (1 - w); T.thighL[0] -= 0.45 * st; T.shinL[0] += 0.4 * st; T.thighR[0] += 0.3 * st; T.footR[0] += 0.3 * st; bob -= 0.03 * st; }
     }
     if (s.bat != null) { // (0.85) a two-handed bat swing: wound up over the right shoulder, round through the front, follow round
       const k = s.bat, w = k < 0.18 ? -k / 0.18 : k < 0.5 ? -1 + 2 * ((k - 0.18) / 0.32) : 1 - (k - 0.5) / 0.5; // -1 wound .. +1 followed through
@@ -1072,13 +1105,28 @@ export class HumanRig {
       T.handR[0] = -0.4 * Math.max(0, -w);
     }
     if (s.ult) { const w = ultWeight(s.ult); if (w > 0) bob -= tpPose(T, s.ult, w); } // (0.90) a super move, acted out (ultanim.js; 0.91: the whole body, crouching into it)
-    if (s.eating) { T.upperArmR[0] = -1.95; T.upperArmR[2] = 0.3; T.foreArmR[0] = -2.15; T.handR[0] = -0.3; T.head[0] += 0.12; }
+    if (s.eating) { const ch = Math.sin(t * 22); T.upperArmR[0] = -1.95; T.upperArmR[2] = 0.3; T.foreArmR[0] = -2.15 + 0.06 * ch; T.handR[0] = -0.3; T.head[0] += 0.14 + 0.04 * ch; } // (0.93: chewing)
     if (s.shield) { T.upperArmL[0] = -1.25; T.upperArmL[2] = -0.2; T.upperArmR[0] = -1.25; T.upperArmR[2] = 0.2; T.foreArmL[0] = T.foreArmR[0] = -0.6; }
     else if (s.heavy) { T.upperArmL[0] = -0.85; T.upperArmL[2] = -0.1; T.upperArmR[0] = -0.85; T.upperArmR[2] = 0.1; T.foreArmL[0] = T.foreArmR[0] = -1.0; }
     if (s.wave) { const w = Math.sin(t * 9); T.upperArmR[0] = -0.35; T.upperArmR[2] = -2.55; T.foreArmR[0] = -0.2; T.foreArmR[2] = w * 0.45; T.head[2] = 0.08; }
-    if (s.hit) { T.head[0] -= 0.3 * s.hit; T.chest[0] -= 0.08 * s.hit; }
+    if (s.hitT != null && s.hitT < 0.6 && s.hitK > 0) { // (0.93) a hit: a flinch away from it, arms up to guard, a knee buckles, a rebound
+      const u = s.hitT, env = s.hitK * Math.exp(-u * 6.5) * Math.min(1, u / 0.04), fl = env * Math.cos(u * 18), side = s.hitSide || 0, front = s.hitFront ?? 1;
+      T.chest[0] -= 0.35 * fl * front; T.chest[2] += 0.3 * fl * side; T.hips[2] += 0.1 * fl * side; T.spine[0] -= 0.1 * fl * front;
+      T.head[0] -= 0.3 * fl * front; T.head[1] += 0.35 * fl * side; T.head[2] += 0.15 * fl * side;
+      T.upperArmL[0] -= 0.8 * env; T.upperArmR[0] -= 0.8 * env; T.upperArmL[2] += 0.35 * env; T.upperArmR[2] -= 0.35 * env;
+      T.foreArmL[0] -= 0.9 * env; T.foreArmR[0] -= 0.9 * env;
+      if (side >= 0) { T.shinR[0] += 0.6 * env; T.thighR[0] -= 0.25 * env; } else { T.shinL[0] += 0.6 * env; T.thighL[0] -= 0.25 * env; }
+      bob -= 0.08 * env;
+    } else if (s.hit) { T.head[0] -= 0.3 * s.hit; T.chest[0] -= 0.08 * s.hit; }
+    if (s.ko != null) { // (0.93) splatted: flung head over heels (the body tumbles, actors.js), arms and legs flailing
+      const u = s.ko, fl = Math.sin(u * 28);
+      T.upperArmL[0] = -2.3 + 0.3 * fl; T.upperArmL[2] = 0.7; T.upperArmR[0] = -2.3 - 0.3 * fl; T.upperArmR[2] = -0.7;
+      T.foreArmL[0] = -0.5 + 0.2 * fl; T.foreArmR[0] = -0.5 - 0.2 * fl;
+      T.thighL[0] = -0.5 + 0.3 * fl; T.thighL[2] = 0.35; T.thighR[0] = 0.2 - 0.3 * fl; T.thighR[2] = -0.35; T.shinL[0] = 0.4; T.shinR[0] = 0.6;
+      T.head[0] = -0.35; T.chest[0] = -0.15; T.spine[0] = -0.1;
+    }
     // --- apply, smoothed so poses blend instead of snapping
-    const k = 1 - Math.exp(-(s.snap ? 1e3 : s.ult ? 50 : 22) * dt); // (0.91: snappier through a super move, or its quick moves blur)
+    const k = 1 - Math.exp(-(s.snap ? 1e3 : s.ult ? 50 : s.landK > 0 || (s.hitT != null && s.hitT < 0.3) || (s.throwK || 0) > 0 ? 40 : 22) * dt); // (0.91: snappier through a super move, or its quick moves blur; 0.93: and through a landing, a flinch, a throw)
     for (const n of BONE_NAMES) {
       const r = this.bones[n].rotation, g = T[n];
       r.x += (g[0] - r.x) * k; r.y += (g[1] - r.y) * k; r.z += (g[2] - r.z) * k;
