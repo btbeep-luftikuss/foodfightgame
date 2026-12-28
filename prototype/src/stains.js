@@ -297,10 +297,11 @@ export class Stains {
       for (const [axis, sign, lim] of lims) if (poly.some((v) => v[axis] * sign > lim)) { poly = clip(poly, axis, sign, lim); if (poly.length < 3) break; }
       if (poly.length < 3) continue;
       if (curve) { // which way does it lean, seen from the splat's middle: away from it (a can, a leg) or back towards it?
-        const lx = fx * t1.x + fy * t1.y + fz * t1.z, ly = fx * t2.x + fy * t2.y + fz * t2.z; let x = 0, y = 0, w = 0;
+        const lx = fx * t1.x + fy * t1.y + fz * t1.z, ly = fx * t2.x + fy * t2.y + fz * t2.z; let x = 0, y = 0, z = 0, w = 0;
         for (let k = 1; k < poly.length - 1; k++) w += Math.abs((poly[k][0] - poly[0][0]) * (poly[k + 1][1] - poly[0][1]) - (poly[k][1] - poly[0][1]) * (poly[k + 1][0] - poly[0][0]));
-        for (const v of poly) { x += v[0]; y += v[1]; }
-        w *= Math.hypot(lx, ly); leanAll += w; if (x * lx + y * ly < 0) leanIn += w;
+        for (const v of poly) { x += v[0]; y += v[1]; z += v[2] / poly.length; }
+        w *= Math.hypot(lx, ly); leanAll += w;
+        if (x * lx + y * ly < 0 && Math.abs(z) < S * 0.3 && fx * n.x + fy * n.y + fz * n.z > 0.25) leanIn += w; // (a fold is shallow: a dome or mug standing beside the splat is none)
       }
       const from = verts.length;
       for (let k = 1; k < poly.length - 1; k++) split(poly[0], poly[k], poly[k + 1], S * 0.32, verts, 10);
@@ -338,18 +339,23 @@ export class Stains {
       const nl = Math.hypot(nx, ny, nz) || 1, ct = Math.max(-1, Math.min(1, (nx * n.x + ny * n.y + nz * n.z) / nl)), az = Math.abs(z);
       const vx = (nx * t1.x + ny * t1.y + nz * t1.z) / nl, vy = (nx * t2.x + ny * t2.y + nz * t2.z) / nl, vl = Math.hypot(vx, vy);
       const th = Math.acos(ct), d = Math.hypot(x, y);
-      let px = x, py = y;
-      if (folds && curve) { /* straight on */ } else if (curve === 1 && vl > 0.02 && th > 0.02) { // (round a curve; a flat face past an edge is folded out)
+      let px = x, py = y, faces = 0;
+      if (folds && curve) { /* straight on */ } else if (curve === 1 && vl > 0.02 && x * vx + y * vy < -0.02 * d * vl && z > 0) {
+        // something round standing on what was hit (a dome, a mug): the splat runs up it as up a wall. (Laid out as an
+        // arc, it was the same strip of picture all the way up: a pale smear with straight sides.)
+        faces = smooth(0.02, 0.35, -(x * vx + y * vy) / (d * vl)); // (how squarely it faces the splat's middle)
+        const k = (0.9 * z) / d; px = x * (1 + k); py = y * (1 + k);
+      } else if (curve === 1 && vl > 0.02 && th > 0.02) { // (round a curve; a flat face past an edge is folded out)
         const dx = vx / vl, dy = vy / vl, q = x * dx + y * dy, st = Math.max(0.2, Math.sin(th));
         const arc = (Math.abs(q) * th) / st, deep = (Math.abs(q) * (1 - ct)) / st, q2 = (q >= 0 ? 1 : -1) * (arc + Math.max(0, az - deep) * 0.9);
         px = x + (q2 - q) * dx; py = y + (q2 - q) * dy;
       } else if (vl > 0.3) { // (0.94: folded out square to the edge, the softened edge and the side beyond it alike, so they meet)
         const dx = vx / vl, dy = vy / vl, k = (x * dx + y * dy >= 0 ? 0.9 : -0.9) * az; px = x + dx * k; py = y + dy * k;
       } else if (d > 1e-5) { const k = (d + az * 0.9) / d; px = x * k; py = y * k; }
-      const u = Math.max(-1, Math.min(1, px / S)), v = Math.max(-1, Math.min(1, py / S));
+      const u = Math.max(-3, Math.min(3, px / S)), v = Math.max(-3, Math.min(3, py / S)); // (past the picture's edge nothing is drawn: sIn. Held at the edge, its last bit was stretched into bars)
       // how much of it shows: fading out round a curve as the surface turns away (over a softened edge only as it
       // turns under), and near the box's depth
-      fa[j] = (curve === 1 ? smooth(0.05, 0.45, ct) : curve === 2 ? smooth(-0.15, -0.02, ct) : 1) * (1 - smooth(0.6 * D, D, az));
+      fa[j] = (curve === 1 ? Math.max(faces, smooth(0.05, 0.45, ct)) : curve === 2 ? smooth(-0.15, -0.02, ct) : 1) * (1 - smooth(0.6 * D, D, az));
       const lift = 0.02;
       pos[j * 3] = c.x + t1.x * x + t2.x * y + n.x * z + nx * lift;
       pos[j * 3 + 1] = c.y + t1.y * x + t2.y * y + n.y * z + ny * lift;
