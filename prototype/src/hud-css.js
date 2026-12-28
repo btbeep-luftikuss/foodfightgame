@@ -1,0 +1,116 @@
+// The looks of the HUD's newer layers (0.96), in one style tag after the page's own: who hit you (the arcs, the
+// glowing edge), the splat chips, the pointers. All new class names start with 'fx-'.
+const bubbles = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='%23c9f1ff' fill-opacity='.28' stroke='%23e4f8ff' stroke-width='2'%3E%3Ccircle cx='24' cy='28' r='16'/%3E%3Ccircle cx='70' cy='18' r='9'/%3E%3Ccircle cx='98' cy='54' r='14'/%3E%3Ccircle cx='46' cy='74' r='11'/%3E%3Ccircle cx='16' cy='100' r='8'/%3E%3Ccircle cx='82' cy='98' r='16'/%3E%3Ccircle cx='58' cy='46' r='5'/%3E%3C/g%3E%3C/svg%3E")`;
+const edge = (c) => `linear-gradient(to right, ${c}, transparent 15%), linear-gradient(to left, ${c}, transparent 15%), linear-gradient(to bottom, ${c}, transparent 15%), linear-gradient(to top, ${c}, transparent 15%)`;
+
+const CSS = `
+.floater { -webkit-text-stroke: 4px #22142a; paint-order: stroke fill; text-shadow: none; }
+.floater.burn { color: #ff9a3c; font-size: 20px; }
+.plate .tell { display: none; font-size: 30px; line-height: 0.9; font-weight: 900; color: #ffd447; -webkit-text-stroke: 5px #22142a; paint-order: stroke fill; }
+.plate .tell.on { display: block; animation: tell-in 0.22s cubic-bezier(0.2, 1.8, 0.5, 1); } .plate .tell.lost { color: #fff4e2; font-size: 26px; }
+@keyframes tell-in { from { transform: translateY(8px) scale(0.3); } }
+
+/* name plates: a bar in the Titan's own colour, a dark outline, white for what it just lost */
+.plate:not(.potplate) .mini { width: 56px; height: 7px; border-radius: 4px; background: rgba(34, 20, 42, 0.9); box-shadow: 0 0 0 1.5px #22142a; }
+.plate .fx-was { background: #fff; transition: width 0.18s; }
+
+/* the edge of the screen: a hit, soap, fire (its strength is set as it fades), and when you're low */
+.fx-edge, .fx-low { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+.fx-edge { background: ${edge('rgba(232, 44, 30, 0.8)')}; will-change: opacity; }
+.fx-edge.soap { background: ${edge('rgba(150, 220, 255, 0.85)')}; }
+.fx-edge.fire { background: ${edge('rgba(255, 128, 16, 0.85)')}; }
+.fx-edge i { display: none; }
+.fx-edge.soap i { display: block; position: absolute; inset: 0; background: ${bubbles} 0 0 / 120px; -webkit-mask: ${edge('#000')}; mask: ${edge('#000')}; }
+.fx-low.on { background: ${edge('rgba(214, 24, 24, 0.75)')}; opacity: 0.45; animation: fx-breathe 1.8s ease-in-out infinite; }
+@keyframes fx-breathe { 0%, 100% { opacity: 0.3; } 50% { opacity: 0.62; } }
+.fx-overlay.burning { animation-duration: 0.9s; }
+
+/* your own health bar */
+.bar.hp > .fx-lost { background: #ffe9c9; transition: transform 0.22s ease-out; }
+.fx-eat { font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: #d8281c; color: #fff; }
+
+/* who hit you: a thick wedge in the food's colour, turned toward them */
+.fx-arcs, .fx-marks { position: absolute; left: 50%; top: 50%; width: 0; height: 0; }
+.fx-arc { position: absolute; left: 0; top: 0; width: 0; height: 0; will-change: transform, opacity; }
+.fx-arc svg { position: absolute; left: -80px; top: calc(-24px - var(--r)); width: 160px; height: 48px; overflow: visible; }
+.fx-arc path { stroke: #22142a; stroke-width: 4px; stroke-linejoin: round; paint-order: stroke fill; }
+.fx-arc span { position: absolute; left: -16px; top: calc(-16px - var(--r)); width: 32px; height: 32px; box-sizing: border-box; border-radius: 50%; background: #fff8ec; border: 3px solid var(--c); box-shadow: 0 0 0 2px #22142a; display: grid; place-items: center; }
+.fx-arc img { width: 30px; height: 30px; margin: -2px; object-fit: contain; }
+#radar .noise i, #radar .noise span { transition: scale 0.15s; }
+#radar.fx-dim { opacity: 0.5; transform: scale(0.75); }
+
+/* a splat of yours: one block under the crosshair (a title, up to 3 chips, the health it gave) */
+.fx-call { position: absolute; left: 50%; top: calc(50% + 90px); width: 0; display: grid; justify-items: center; justify-content: center; gap: 4px; }
+.fx-title { position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%); white-space: nowrap; font-family: var(--display); font-size: 46px; line-height: 1; color: var(--c, #ffd447); -webkit-text-stroke: 6px #22142a; paint-order: stroke fill; opacity: 0; transition: opacity 0.15s; }
+.fx-title.name { font-size: 32px; }
+.fx-title.on { opacity: 1; animation: fx-pop 0.16s cubic-bezier(0.2, 1.7, 0.5, 1); }
+.fx-chip { max-width: calc(100vw - 24px); box-sizing: border-box; display: flex; align-items: center; gap: 8px; white-space: nowrap; font-size: 16px; font-weight: 800; padding: 3px 14px 3px 5px; border-radius: 999px; background: rgba(34, 20, 42, 0.92); box-shadow: 0 0 0 2px #ffd447; opacity: 1; transition: opacity 0.18s; animation: fx-pop 0.16s cubic-bezier(0.2, 1.7, 0.5, 1); }
+.fx-chip.help { box-shadow: 0 0 0 2px #8fd8f0; padding-left: 14px; }
+.fx-chip.out { opacity: 0; }
+.fx-chip img { width: 28px; height: 28px; object-fit: contain; scale: 1.45; }
+.fx-chip b { text-transform: uppercase; } .fx-chip i { font-style: normal; }
+.fx-chip .who { overflow: hidden; text-overflow: ellipsis; } .fx-chip > :not(.who) { flex: none; }
+.fx-chip em { font-style: normal; color: #d9c9d6; }
+.fx-chip u { text-decoration: none; color: #ffd447; display: inline-flex; align-items: center; gap: 4px; }
+.fx-chip u::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: radial-gradient(circle at 38% 34%, #fff0a8, #ffc62e 45%, #d18a00); }
+.fx-yum { font-family: var(--display); font-size: 20px; line-height: 1.1; color: #5dff8a; -webkit-text-stroke: 4px #22142a; paint-order: stroke fill; white-space: nowrap; opacity: 0; }
+@keyframes fx-pop { from { scale: 0.4; } }
+
+/* pointers: the soap's safe side, the Golden Lunchbox, food homing in on you */
+.fx-mark { position: absolute; left: 0; top: 0; width: 0; height: 0; will-change: transform; color: #fff4e2; font-size: 13px; font-weight: 800; }
+.fx-mark .disc { position: absolute; left: -17px; top: -17px; width: 34px; height: 34px; box-sizing: border-box; border-radius: 50%; background: #fff8ec; border: 3px solid var(--c); box-shadow: 0 0 0 2px #22142a; display: grid; place-items: center; }
+.fx-mark .disc img { width: 30px; height: 30px; margin: -2px; object-fit: contain; }
+.fx-mark .tip-out { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.fx-mark .tip-out::before, .fx-mark .tip-out::after { content: ""; position: absolute; left: -14px; top: -39px; width: 28px; height: 20px; background: #22142a; clip-path: polygon(50% 0, 100% 100%, 50% 80%, 0 100%); }
+.fx-mark .tip-out::after { left: -9px; top: -35px; width: 18px; height: 13px; background: var(--c); }
+.fx-mark span.txt { position: absolute; left: -90px; top: 19px; width: 180px; text-align: center; line-height: 1.15; text-shadow: 0 1px 2px #22142a, 0 0 4px #22142a, 0 0 4px #22142a; }
+.fx-mark span.txt i { display: block; font-style: normal; font-size: 11px; color: var(--c); }
+.fx-mark.pulse .disc { animation: fx-pulse 0.9s ease-in-out infinite alternate; }
+@keyframes fx-pulse { to { transform: scale(1.16); } }
+.fx-mark.soap .disc { background: radial-gradient(circle at 34% 30%, #fff 0 9%, rgba(214, 245, 255, 0.95) 12%, #7fd0f2 58%, #2f8fc0); border-color: #e6f9ff; }
+.fx-mark.soap .disc::after { content: ""; position: absolute; right: -9px; bottom: -5px; width: 10px; height: 10px; border-radius: 50%; border: 2px solid #c9f1ff; background: rgba(143, 216, 240, 0.6); }
+.fx-mark.soap .tip-out::before { left: -18px; top: -44px; width: 36px; height: 26px; } .fx-mark.soap .tip-out::after { left: -13px; top: -39px; width: 26px; height: 18px; }
+.fx-mark.soap span.txt { font-size: 15px; color: #dff6ff; }
+.fx-mark.danger .disc { background: #ffd9cf; }
+
+/* one thing at a time: the big banner sits higher, clear of the crosshair and the arcs; the toast over it (measured in
+   hud.js _place: so where they are never slides) */
+.banner, .toast { transition-property: opacity, transform; } .toast.fx-cut { transition: none; }
+.banner { top: max(calc(92px + env(safe-area-inset-top, 0px)), 13%, var(--fx-team, 0px)); }
+.chalpop { left: auto; right: calc(14px + env(safe-area-inset-right, 0px)); top: calc(134px + env(safe-area-inset-top, 0px)); transform: translate(0, -10px); max-width: 260px; } .chalpop.on { transform: none; }
+
+@media (max-width: 560px) {
+  .pill.fx-getin .seg:last-child { display: none; }
+  #hud.fx-teams #feed li:nth-child(n+2) { display: none; } /* (the teams' bar is there) */
+  .touchui .pots { left: auto; right: 8px; transform: none; } .touchui .pots ul { max-width: 190px; }
+  .toast, .touchui .toast { top: max(calc(96px + env(safe-area-inset-top, 0px)), var(--fx-team, 0px)); }
+  .banner { top: max(calc(126px + env(safe-area-inset-top, 0px)), calc(var(--fx-team, 0px) + 30px)); gap: 3px; } .banner strong { font-size: 30px; } .banner span { font-size: 14px; border-radius: 14px; }
+  .fx-title { font-size: 34px; } .fx-title.name { font-size: 27px; }
+}
+@media (max-height: 500px) {
+  .banner { top: max(calc(58px + env(safe-area-inset-top, 0px)), var(--fx-team, 0px)); gap: 2px; }
+  .banner strong { font-size: clamp(22px, 5vw, 34px); text-shadow: 2px 3px 0 var(--tomato), 0 0 18px rgba(34, 20, 42, 0.7); }
+  .banner span { font-size: 12px; padding: 2px 10px; max-width: calc(100vw - 370px); border-radius: 12px; }
+  .toast { top: max(calc(56px + env(safe-area-inset-top, 0px)), var(--fx-team, 0px)); }
+  .pots { top: calc(50px + env(safe-area-inset-top, 0px)); }
+  .fx-title { font-size: 30px; -webkit-text-stroke-width: 5px; } .fx-title.name { font-size: 24px; }
+}
+.touchui .fx-call { top: calc(50% + 70px); gap: 3px; }
+.touchui .fx-chip { font-size: 13px; gap: 6px; padding: 2px 11px 2px 4px; } .touchui .fx-chip img { width: 22px; height: 22px; }
+.touchui .fx-chip.help { padding-left: 11px; }
+.touchui .fx-yum { font-size: 16px; }
+@media (max-height: 500px) { .touchui .fx-chip { max-width: max(220px, calc(100vw - 604px)); font-size: 12px; gap: 5px; } .touchui .fx-chip .who i { display: none; } } /* (clear of the Dash button; the name before the word 'Splatted') */
+
+.touchui .chalpop { left: calc(14px + env(safe-area-inset-left, 0px)); right: auto; top: calc(76px + env(safe-area-inset-top, 0px)); max-width: 210px; font-size: 12px; padding: 5px 10px; }
+@media (max-height: 500px) { #hud.spectating .chalpop { left: auto; right: calc(14px + env(safe-area-inset-right, 0px)); top: calc(130px + env(safe-area-inset-top, 0px)) !important; } } /* (under the feed: the map and the watching card are on the left) */
+@media (max-width: 560px) { .touchui .chalpop { top: max(calc(192px + env(safe-area-inset-top, 0px)), calc(var(--fx-team, 0px) + 118px)); } } /* (below the banner) */
+
+#hud.spectating .fx-arcs, #hud.spectating .fx-marks, #hud.spectating .fx-call, #hud.spectating .fx-edge, #hud.spectating .fx-low, #hud.spectating .fx-eat { display: none !important; }
+`;
+
+export function hudCss() {
+  if (document.getElementById('fx-css')) return;
+  const el = document.createElement('style');
+  el.id = 'fx-css'; el.textContent = CSS;
+  document.head.append(el);
+}

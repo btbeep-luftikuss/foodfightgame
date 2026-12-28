@@ -18,7 +18,7 @@ const POOL = [
   ['far', (n) => (n > 1 ? `Splat ${n} Titans from 30 m or more` : 'Splat a Titan from 30 m or more'), [1, 3], [70, 130]],
   ['streak', (n) => (n > 1 ? `Get ${n} double splats` : 'Get a double splat'), [1, 2], [90, 160]],
   ['dashes', (n) => `Dash ${n} times`, [25, 60], [35, 60]],
-  ['ults', (n) => `Use ${n} super moves (Q)`, [5, 12], [45, 80]],
+  ['ults', (n) => `Use ${n} super moves`, [5, 12], [45, 80]],
   ['damage', (n) => `Deal ${n} damage`, [1200, 3000], [50, 90]],
   ['pickups', (n) => `Pick up food ${n} times`, [15, 35], [35, 60]],
 ];
@@ -59,6 +59,13 @@ export class Daily {
       if (c.have >= c.goal) { c.done = true; this.wallet?.earn(c.coins); this.onDone?.(c, this.text(c)); }
     }
     if (changed) { write({ day: this.day, list: this.list }); this.onChange?.(); }
+  }
+  // (0.96) The one closest to done (not done yet), with how far it is (0..1); null when all three are.
+  closest() {
+    if (today() !== this.day) this._load();
+    let best = null;
+    for (const c of this.list) { const k = c.have / c.goal; if (!c.done && (!best || k > best.k)) best = { c, k }; }
+    return best;
   }
   hoursLeft() { const d = new Date(), end = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1); return Math.max(1, Math.ceil((end - d) / 3.6e6)); }
 }

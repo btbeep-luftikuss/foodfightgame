@@ -204,6 +204,17 @@ button { font: inherit; color: inherit; }
 .banner.on { opacity: 1; transform: none; }
 .banner strong { font-family: var(--display); font-weight: 400; font-size: clamp(34px, 7vw, 64px); color: var(--butter); text-shadow: 3px 4px 0 var(--tomato), 0 0 24px rgba(34,20,42,0.6); line-height: 1; }
 .banner span { font-weight: 700; background: var(--ink-glass); padding: 4px 12px; border-radius: 999px; }
+@media (max-height: 500px) { .banner { top: 58px; } .banner strong { font-size: clamp(22px, 5vw, 34px); } .banner span { font-size: 12px; } } /* (0.96: clear of the crosshair on a phone on its side) */
+.banner .d-vs { display: block; font-style: normal; font-size: 0.62em; margin-top: 4px; color: var(--paper); text-shadow: 2px 2px 0 var(--ink), 0 0 6px var(--ink); } .banner .d-vs b { font-weight: 400; } /* (0.96) the last two: who against whom */
+/* (0.96) the countdown as you glide in (3, 2, 1), and the last ten seconds on the clock (faint) */
+.bignum { position: absolute; left: 0; right: 0; top: 17%; text-align: center; font-family: var(--display); font-size: clamp(64px, 20vh, 150px); line-height: 1; color: var(--butter); text-shadow: 4px 5px 0 var(--tomato), 0 0 24px rgba(34,20,42,0.6); opacity: 0; pointer-events: none; }
+.bignum.low { top: calc(50% + 48px); font-size: clamp(54px, 15vh, 110px); }
+.bignum.count.on { animation: bn-count 0.95s ease-out forwards; }
+.bignum.clock { color: var(--paper); text-shadow: 0 2px 10px rgba(34,20,42,0.8); }
+.bignum.clock.on { animation: bn-clock 1s ease-out forwards; }
+@media (max-height: 500px) { .bignum.clock { top: 116px; font-size: 46px; } } /* (between the team scores and the crosshair) */
+@keyframes bn-count { 0% { opacity: 0; transform: scale(1.7); } 16% { opacity: 1; transform: scale(1); } 70% { opacity: 1; } 100% { opacity: 0; transform: scale(0.85); } }
+@keyframes bn-clock { 0% { opacity: 0.55; transform: scale(1.12); } 25% { opacity: 0.4; transform: scale(1); } 80% { opacity: 0.35; } 100% { opacity: 0; } }
 .plate { position: absolute; left: 0; top: 0; display: grid; justify-items: center; gap: 2px; will-change: transform; }
 .plate.locked::before { content: ""; position: absolute; left: 50%; top: 100%; width: 34px; height: 34px; margin: 4px 0 0 -17px; border: 3px solid var(--tomato); border-radius: 8px; transform: rotate(45deg); animation: lock 0.6s ease-in-out infinite alternate; }
 @keyframes lock { to { transform: rotate(45deg) scale(0.8); } }
@@ -270,13 +281,6 @@ button { font: inherit; color: inherit; }
 .navbtn .coinpill { justify-self: start; margin-top: 4px; font-size: 13px; }
 .locker-buy { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; background: #00000030; border-radius: 12px; padding: 10px 12px; }
 .locker-buy p { flex: 1 1 180px; }
-.pack { display: grid; gap: 8px; margin-top: 6px; padding: 12px; border-radius: 14px; border: 2px solid #ffd44755;
-  background: linear-gradient(135deg, #ff6fae33, #ffd44722 50%, #4fd1ff22); }
-.pack-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
-.pack-head h3 { margin: 0; font-size: 18px; color: var(--paper); }
-.pack-head p { flex: 1 1 100%; margin: 0; }
-.pack-head .btn { margin-left: auto; }
-.pack-head s { opacity: 0.7; }
 .coin-help { font-size: 12px !important; }
 /* (0.76) skin boxes, Blooket style */
 .box { display: grid; gap: 10px; margin-top: 8px; padding: 12px; border-radius: 16px; border: 2px solid var(--b1); background: #2a1c33;
@@ -607,10 +611,10 @@ button { font: inherit; color: inherit; }
 /* (0.70) the winner screen */
 .victory { position: fixed; inset: 0; z-index: 66; display: grid; place-items: center; padding: 16px; box-sizing: border-box; overflow-y: auto; background: radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--vc, #ffd447) 28%, rgba(34,20,42,0.55)), rgba(20,10,26,0.82) 70%); animation: vicBg 0.5s ease-out; }
 @keyframes vicBg { from { opacity: 0; } }
-.vic-card { position: relative; display: grid; justify-items: center; gap: 8px; width: min(560px, 100%); padding: 18px 20px 16px; border-radius: 24px; background: var(--ink); border: 3px solid var(--vc, var(--butter)); box-shadow: 0 0 0 6px color-mix(in srgb, var(--vc, #ffd447) 25%, transparent), 0 20px 60px rgba(0,0,0,0.5); color: var(--paper); text-align: center; animation: vicIn 0.55s cubic-bezier(.2,1.4,.4,1); }
+.vic-card { box-sizing: border-box; position: relative; display: grid; justify-items: center; gap: 8px; width: min(560px, 100%); padding: 18px 20px 16px; border-radius: 24px; background: var(--ink); border: 3px solid var(--vc, var(--butter)); box-shadow: 0 0 0 6px color-mix(in srgb, var(--vc, #ffd447) 25%, transparent), 0 20px 60px rgba(0,0,0,0.5); color: var(--paper); text-align: center; animation: vicIn 0.55s cubic-bezier(.2,1.4,.4,1); }
 @keyframes vicIn { from { transform: scale(0.6); opacity: 0; } }
 .vic-mode { font-size: 12px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--paper-dim); }
-.vic-trophy { font-size: 64px; line-height: 1; filter: drop-shadow(0 4px 0 rgba(0,0,0,0.35)); animation: vicTro 1.2s ease-in-out infinite alternate; }
+.vic-trophy { font-size: 64px; line-height: 1; margin-top: 0.12em; filter: drop-shadow(0 4px 0 rgba(0,0,0,0.35)); animation: vicTro 1.2s ease-in-out infinite alternate; }
 @keyframes vicTro { to { transform: translateY(-6px) rotate(-6deg) scale(1.06); } }
 .victory.draw .vic-trophy { filter: grayscale(0.6); }
 .vic-title { margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(34px, 7vw, 58px); line-height: 1; color: var(--vc, var(--butter)); text-shadow: 3px 4px 0 rgba(0,0,0,0.45); overflow-wrap: anywhere; }
@@ -632,13 +636,46 @@ button { font: inherit; color: inherit; }
 .vic-vote > b { font-family: var(--display); font-weight: 400; font-size: 22px; color: var(--butter); }
 .vic-vote small { font-size: 12px; color: var(--paper-dim); font-weight: 700; }
 .vic-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; transition: opacity 0.3s; }
-.vic-acts.wait { opacity: 0; pointer-events: none; }
+.vic-acts.wait { opacity: 0.45; pointer-events: none; }
+.vic-l, .vic-r { display: grid; justify-items: center; align-content: center; gap: 8px; width: 100%; min-width: 0; }
+/* (0.96) why to go again: your number, your coins, the challenge closest to done */
+.vic-rows { list-style: none; margin: 2px 0; padding: 0; display: grid; gap: 5px; width: min(420px, 100%); }
+.vic-rows:empty { display: none; }
+.vic-rows li { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 10px; padding: 6px 12px; border-radius: 10px; background: rgba(255,255,255,0.06); font-weight: 700; font-size: 14px; text-align: left; }
+.vic-rows li b { color: var(--butter); } .vic-rows small { color: var(--paper-dim); font-size: 12px; font-weight: 700; text-align: right; }
+.vic-rows .bar { grid-column: 1 / -1; display: block; height: 6px; border-radius: 3px; background: rgba(255,255,255,0.12); box-shadow: none; }
+.vic-rows .bar i { display: block; height: 100%; border-radius: 3px; background: var(--butter); }
+.vic-r .vic-acts { width: min(420px, 100%); }
+@media (max-width: 560px) { .vic-top li { min-width: 74px; } .vic-top li b { max-width: 84px; } }
+#vic-play { flex: 1 1 100%; font-size: 21px; padding: 14px 26px; }
+.vic-acts .ghost { padding: 9px 16px; font-size: 15px; }
+/* a win: gold, light and a big cup. A loss: quiet, dusky, a small cup and the winner's name */
+.victory.won { background: radial-gradient(ellipse at 50% 40%, rgba(255,226,120,0.75), rgba(255,150,40,0.55) 45%, rgba(120,40,20,0.7)); }
+.victory.won .vic-card { border-color: var(--butter); box-shadow: 0 0 0 8px rgba(255,212,71,0.35), 0 20px 60px rgba(0,0,0,0.5); }
+.victory.won .vic-title { color: var(--butter); text-shadow: 3px 4px 0 var(--tomato); }
+.victory.won .vic-trophy { font-size: 92px; }
+.victory.lost { background: rgba(16, 14, 34, 0.8); }
+.victory.lost .vic-card { border: 2px solid rgba(205,185,201,0.35); box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+.victory.lost .vic-trophy { font-size: 38px; animation: none; filter: grayscale(0.75) brightness(0.8); }
+.victory.lost .vic-title { font-size: clamp(26px, 4.4vw, 38px); }
+.victory.lost .vic-sub { color: var(--paper-dim); font-size: 14px; }
+.victory.lost .vic-you { font-family: var(--display); font-weight: 400; font-size: 26px; color: var(--paper); }
 .vic-acts kbd, .vic-vote kbd { margin-left: 6px; font-size: 11px; padding: 0 5px; border-radius: 5px; background: rgba(0,0,0,0.2); color: inherit; }
 .touchui .vic-acts kbd { display: none; }
 .vic-confetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 .vic-confetti i { position: absolute; top: -5%; width: 10px; height: 16px; border-radius: 2px; animation: vicFall linear forwards; }
 @keyframes vicFall { to { transform: translate(var(--dx), 115vh) rotate(var(--r)); } }
-@media (max-height: 640px) { .vic-trophy { font-size: 40px; } .vic-card { gap: 5px; padding: 12px 14px; } }
+@media (max-height: 800px) { .vic-card { gap: 5px; padding: 12px 16px; } .vic-l, .vic-r { gap: 5px; } .vic-trophy, .victory.won .vic-trophy { font-size: 60px; } }
+@media (max-height: 700px) { .vic-toph { display: none; } .vic-trophy, .victory.won .vic-trophy { font-size: 46px; } .victory.lost .vic-trophy { font-size: 28px; } }
+@media (max-height: 500px) { /* a phone on its side: two columns */
+  .victory { padding: 8px; }
+  .vic-card { grid-template-columns: 1fr 1.1fr; align-items: center; width: min(800px, 100%); gap: 14px; padding: 10px 14px; border-radius: 18px; }
+  .vic-title { font-size: 34px; } .victory.lost .vic-title { font-size: 26px; } .victory.lost .vic-you { font-size: 21px; } .vic-sub { font-size: 13px; }
+  .vic-top li { min-width: 74px; padding: 4px 6px 5px; font-size: 12px; } .vic-top li:first-child { padding-bottom: 9px; } .vic-top li b { max-width: 86px; }
+  .vic-members li { padding: 2px 8px; font-size: 12px; }
+  .vic-rows li { padding: 5px 10px; font-size: 13px; }
+  #vic-play { font-size: 19px; padding: 11px 20px; } .vic-acts .ghost, .vic-vote .btn { padding: 8px 14px; font-size: 14px; }
+}
 .chatbar { position: absolute; left: 16px; bottom: 120px; width: min(460px, calc(100vw - 32px)); display: flex; pointer-events: auto; z-index: 40; }
 .chatbar input { background: var(--ink-glass); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); border-color: var(--butter); }
 .card.loadout h3 { font-size: 34px; }
@@ -660,13 +697,16 @@ button { font: inherit; color: inherit; }
 .scr-head h2 { font-family: var(--display); font-weight: 400; font-size: 30px; letter-spacing: 0; text-transform: none; color: var(--butter); text-shadow: 2px 3px 0 var(--tomato); }
 .back { border: 0; border-radius: 999px; padding: 8px 14px; font-weight: 800; font-size: 14px; cursor: pointer; background: transparent; color: var(--paper); box-shadow: inset 0 0 0 2px var(--paper-dim); }
 .homenav { display: grid; gap: 10px; }
-.navbtn { display: grid; gap: 2px; text-align: left; padding: 14px 18px; border: 0; border-radius: 16px; cursor: pointer; background: var(--ink-2); color: var(--paper); box-shadow: inset 0 0 0 2px rgba(255,244,226,0.14); transition: transform 0.1s, box-shadow 0.1s; }
+.mode-rules { margin: 10px 0 16px; padding: 10px 12px; border-radius: 12px; background: var(--ink-2); font-size: 13.5px; line-height: 1.45; }
+/* (0.96) one tap and you're in */
+.navbtn.quick { justify-items: center; text-align: center; padding: 16px 18px 18px; } .navbtn.quick b { font-family: var(--display); font-weight: 400; font-size: 44px; line-height: 1; letter-spacing: 0.02em; } .navbtn.quick span { font-weight: 800; font-size: 14px; }
+.navbtn { display: grid; align-content: start; gap: 2px; text-align: left; padding: 14px 18px; border: 0; border-radius: 16px; cursor: pointer; background: var(--ink-2); color: var(--paper); box-shadow: inset 0 0 0 2px rgba(255,244,226,0.14); transition: transform 0.1s, box-shadow 0.1s; }
 .navbtn b { font-size: 19px; }
 .navbtn span { font-size: 13px; color: var(--paper-dim); }
 .navbtn:hover { transform: translateX(3px); box-shadow: inset 0 0 0 2px var(--butter); }
 .navbtn.main { background: var(--butter); color: var(--ink); box-shadow: 0 4px 0 #b8901a; }
 .navbtn.main span { color: #5a4630; }
-.step { margin: 6px 0 0; font-size: 12px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--glaze); }
+.step { margin: 6px 0 8px; font-size: 12px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--glaze); }
 .step-sub { margin: 0; font-size: 14px; } .step-sub span { color: var(--paper-dim); font-size: 13px; }
 .modes { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)) !important; }
 .mode[aria-pressed="true"] { border-color: var(--butter); box-shadow: 0 0 0 2px var(--butter); background: #3a3020; }
@@ -806,10 +846,6 @@ kbd { font-family: var(--body); font-weight: 700; font-size: 11px; background: v
 .foot { font-size: 11.5px; color: var(--paper-dim); margin: 0; line-height: 1.5; }
 .touch-only { display: none; }
 .touchui .touch-only { display: grid; } .touchui .desk-only { display: none; }
-.live { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); font-size: 12px; font-weight: 700; background: var(--ink-glass); padding: 6px 12px; border-radius: 999px; }
-.live::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--tomato); margin-right: 8px; animation: blink 1.2s infinite; }
-@keyframes blink { 50% { opacity: 0.3; } }
-@media (max-width: 640px) { .live { display: none; } }
 .overlay { position: fixed; inset: 0; display: grid; background: rgba(34, 20, 42, 0.55); padding: 16px; box-sizing: border-box; overflow-y: auto; touch-action: pan-y; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
 .overlay > .card { margin: auto; } /* centred, but scrolls instead of clipping on short screens */
 .card { background: var(--ink); border-radius: 22px; padding: 26px 26px 22px; width: min(420px, 100%); box-sizing: border-box; display: grid; gap: 14px; box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
@@ -877,8 +913,40 @@ kbd { font-family: var(--body); font-weight: 700; font-size: 11px; background: v
 .reel-prog i { display: block; height: 100%; width: 0; background: var(--butter); }
 .reel-ui .btn { padding: 6px 14px; font-size: 14px; }
 body.reeling #hud, body.reeling #touch, body.reeling #end, body.reeling #pause { display: none !important; }
-#end .row.reels { margin-top: -4px; }
-#end .row.reels .btn { padding: 8px 14px; font-size: 15px; }
+/* (0.96) the splatted card: who got you, with what, and what to do about it */
+.end-by { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 14px; background: var(--ink-2); }
+.eb-ico { flex: none; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 30px; background: radial-gradient(circle, #fffaf2 0 60%, #e9dccb 61%); }
+.eb-ico img { width: 84%; height: 84%; object-fit: contain; }
+.eb-who { font-size: 19px; line-height: 1.2; font-weight: 700; } .eb-who b { font-family: var(--display); font-weight: 400; font-size: 23px; } .eb-who span { color: var(--paper-dim); }
+.eb-what { font-weight: 700; } .end-top { display: grid; gap: 14px; }
+.eb-what em { white-space: nowrap; font-style: normal; color: var(--glaze); } .eb-what em.low { color: var(--butter); }
+.eb-help { margin-top: 2px; font-size: 13px; color: var(--paper-dim); }
+.card p.end-tip { padding: 8px 12px; border-radius: 12px; border: 2px dashed color-mix(in srgb, var(--butter) 55%, transparent); color: var(--paper); font-size: 14.5px; }
+.end-tip b { color: var(--butter); }
+.newbest { font-style: normal; font-weight: 800; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--butter); color: var(--ink); white-space: nowrap; }
+#end-acts { transition: opacity 0.2s; } #end-acts.wait { opacity: 0.45; pointer-events: none; }
+#again { flex: 1 1 100%; font-size: 20px; }
+#end-acts kbd { margin-left: 6px; font-size: 11px; padding: 0 5px; border-radius: 5px; background: rgba(0,0,0,0.2); color: inherit; box-shadow: none; } .touchui #end-acts kbd { display: none; }
+@media (max-height: 500px) {
+  #end { padding: 8px; }
+  #end .card { width: min(720px, 100%); padding: 12px 16px; gap: 8px; }
+  #end .card h3 { font-size: 30px; }
+  #end .end-top { display: grid; grid-template-columns: 1.25fr 1fr; gap: 8px 12px; align-items: center; }
+  #end .end-top > * { min-width: 0; } #end .end-by { padding: 7px 10px; } #end .stats div { padding: 6px 8px; } #end .stats b { font-size: 24px; }
+  #end .btn { padding: 9px 16px; font-size: 15px; } #end #again { flex: 9 1 auto; font-size: 18px; }
+}
+#end .reels { display: contents; } /* (0.96: the reels in the same row) */
+#end-acts .btn.ghost { flex: 1 1 auto; padding: 10px 14px; font-size: 15px; white-space: nowrap; }
+@media (min-width: 480px) { .homenav { grid-template-columns: 1fr 1fr; } .homenav .quick { grid-column: 1 / -1; } }
+@media (max-height: 500px) { /* a phone on its side */
+  .menu-panel { width: min(600px, 100%); padding-top: calc(14px + env(safe-area-inset-top, 0px)); }
+  .screen[data-screen="home"] { gap: 8px; }
+  .screen[data-screen="home"] .eyebrow { display: none; }
+  .title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; } .title .big { font-size: 44px; } .title .small { font-size: 24px; margin: 0; }
+  .homenav { gap: 8px; } .navbtn.quick { padding: 9px 18px 11px; }
+  .homenav .navbtn:not(.quick) { padding: 8px 14px; } .homenav .navbtn b { font-size: 17px; } .homenav .navbtn.quick b { font-size: 36px; }
+  .navbtn .coinpill { grid-area: 1 / 2 / 3 / 3; margin: 0; align-self: center; } 
+}
 </style>
 <script type="importmap">
 { "imports": {
@@ -956,6 +1024,7 @@ body.reeling #hud, body.reeling #touch, body.reeling #end, body.reeling #pause {
   <div id="toast" class="toast"></div>
   <div id="chalpop" class="chalpop"></div>
   <div id="tip" class="tip"></div>
+  <div id="bignum" class="bignum" aria-hidden="true"></div>
   <div id="banner" class="banner"></div>
   <div id="fps" class="fps"></div>
   <button id="hud-menu" class="hudbtn" type="button" aria-label="Menu">Menu</button>
@@ -980,35 +1049,36 @@ body.reeling #hud, body.reeling #touch, body.reeling #end, body.reeling #pause {
   <div class="menu-panel">
     <!-- home -->
     <div class="screen" data-screen="home">
-      <p class="eyebrow">Prototype 0.95 · Better fights</p>
+      <p class="eyebrow">Prototype 0.96 · Clearer hits, better endings</p>
       <h1 class="title"><span class="big">Tiny Titans</span><span class="small">Food Fight</span></h1>
-      <p class="lede">You're frog-sized, and the whole kitchen is the arena. <b>Food is the only weapon.</b> Fight 11 bots or your friends online, alone or in teams of 2, 3 or 4, until the Soap Tide closes in; smash the other teams' pots in Cooking Pot Wars; outsplat the other team in Squads; or fight over two Legendary utensils in King of the Utensil.</p>
+      <p class="lede">You're frog-sized. <b>Food is the only weapon.</b></p>
       <nav class="homenav" aria-label="Main menu">
-        <button id="play" class="navbtn main" type="button" data-go="play"><b>Play vs bots</b><span>Classic, Chef's Choice, Cooking Pot Wars, Squads or King of the Utensil · Solo, Duos, Trios or Quads</span></button>
-        <button id="online-open" class="navbtn" type="button" data-go="online"><b>Play online</b><span>Your friends, a room code, every mode and team size</span></button>
+        <button id="quick" class="navbtn main quick" type="button"><b>PLAY</b><span id="quick-what">Classic · Kitchen · Solo</span></button>
+        <button id="play" class="navbtn" type="button" data-go="play"><b>Choose mode</b><span>6 modes, 3 maps, teams, bots</span></button>
+        <button id="online-open" class="navbtn" type="button" data-go="online"><b>Play online</b><span>With friends, by code</span></button>
         <button id="locker-open" class="navbtn" type="button" data-go="locker"><b>Locker</b><span>Pick your skin</span><em id="home-coins" class="coinpill"></em></button>
-        <button id="gfx-open" class="navbtn" type="button" data-go="settings"><b>Settings</b><span>Controls, online connection, graphics</span></button>
-        <button id="test-open" class="navbtn" type="button"><b>Test World</b><span>A huge white box: spawn dummies, walls, any food or utensil</span></button>
-        <button id="help-open" class="navbtn" type="button" data-go="help"><b>How to play</b><span>Controls, foods, utensils, the kitchen</span></button>
+        <button id="gfx-open" class="navbtn" type="button" data-go="settings"><b>Settings</b><span>Controls, graphics, music</span></button>
+        <button id="test-open" class="navbtn" type="button"><b>Test World</b><span>Try any food or utensil</span></button>
+        <button id="help-open" class="navbtn" type="button" data-go="help"><b>How to play</b><span>Controls, foods, utensils</span></button>
       </nav>
       <section id="daily" class="daily" aria-label="Daily challenges"></section>
       <p id="menu-error" hidden></p>
-      <p class="foot">Prototype of the Tiny Titans design document: 13 foods with ultimate alts, 18 utensils and 6 Legendary ones, three maps, 12 Titans.</p>
     </div>
 
     <!-- play vs bots -->
     <div class="screen" data-screen="play" hidden>
-      <header class="scr-head"><button class="back" type="button" data-go="home" aria-label="Back to the main menu">‹ Back</button><h2>Play vs bots</h2></header>
+      <header class="scr-head"><button class="back" type="button" data-go="home" aria-label="Back to the main menu">‹ Back</button><h2>Choose mode</h2></header>
       <div id="modes">
         <p class="step">1 · Mode</p>
         <div class="modes" role="group" aria-label="Mode">
-          <button id="mode-classic" class="mode" type="button" data-mode="classic" aria-pressed="true"><b>Classic</b><span>Grab food as you go. Food floats all over the map and bananas heal. The Soap Tide closes in.</span></button>
-          <button id="mode-chef" class="mode" type="button" data-mode="chef" aria-pressed="false"><b>Chef's Choice</b><span>Pick 3 foods that never run out. No food spawns and food doesn't heal: grab green heal crosses instead.</span></button>
-          <button id="mode-pots" class="mode" type="button" data-mode="pots" aria-pressed="false"><b>Cooking Pot Wars</b><span>Like Bed Wars: hide your team's pot, smash theirs with your ladle (G), carry them home. You respawn at your pot while it stands.</span></button>
-          <button id="mode-squads" class="mode" type="button" data-mode="squads" aria-pressed="false"><b>Squads</b><span>Two equal teams, 4 minutes. Every splat scores for your team; splatted Titans are back in 4 s. Most team splats wins.</span></button>
-          <button id="mode-king" class="mode" type="button" data-mode="king" aria-pressed="false"><b>King of the Utensil</b><span>Two Legendary utensils land in the middle. Fight over them: steal one, keep it, splat everyone. Most splats in 4 minutes wins; you respawn.</span></button>
-          <button id="mode-rotten" class="mode" type="button" data-mode="rotten" aria-pressed="false"><b>Gone Rotten</b><span>An imposter turns Rotten and can't be splatted. Everyone else runs and claims 5 zones under the beam of light. Splatted? You turn Rotten too. The Fresh win with 5 zones, the Rotten when nobody Fresh is left.</span></button>
+          <button id="mode-classic" class="mode" type="button" data-mode="classic" aria-pressed="true"><b>Classic</b><span>Last one standing. Find food as you go.</span></button>
+          <button id="mode-chef" class="mode" type="button" data-mode="chef" aria-pressed="false"><b>Chef's Choice</b><span>Pick 3 foods that never run out.</span></button>
+          <button id="mode-pots" class="mode" type="button" data-mode="pots" aria-pressed="false"><b>Cooking Pot Wars</b><span>Guard your team's pot. Smash theirs.</span></button>
+          <button id="mode-squads" class="mode" type="button" data-mode="squads" aria-pressed="false"><b>Squads</b><span>Two teams, 4 minutes. Most splats wins.</span></button>
+          <button id="mode-king" class="mode" type="button" data-mode="king" aria-pressed="false"><b>King of the Utensil</b><span>Fight over two Legendary utensils.</span></button>
+          <button id="mode-rotten" class="mode" type="button" data-mode="rotten" aria-pressed="false"><b>Gone Rotten</b><span>Run from the Rotten and claim 5 zones.</span></button>
         </div>
+        <p id="mode-rules" class="mode-rules" aria-live="polite"></p>
         <p class="step">2 · Teams and arena</p>
         <div id="play-settings"><div id="match-settings" class="match-settings">
             <div class="botlevel-row online-only"><b>Mode</b>
@@ -1142,7 +1212,6 @@ body.reeling #hud, body.reeling #touch, body.reeling #end, body.reeling #pause {
       <p class="foot">Every mode plays Solo (every Titan for themselves) or in Duos, Trios or Squads: 6 teams of 2, 4 of 3 or 3 of 4, 12 Titans in all. Teammates can't hurt each other and start together; the last team with anyone standing wins. In Cooking Pot Wars each team sets its pot down in the first 30 s (press G) and respawns beside it while it stands. Smash the others' pots with the ladle (G) and carry them home for a stronger pot; if the carrier is splatted, the pot goes back to its spot. While your pot is being carried you watch its carrier: back in if they fall, out if they get it home. Press T at your pot to climb into its turret and fire your food from it.</p>
     </div>
   </div>
-  <p class="live">Bots are fighting live behind this menu</p>
 </section>
 
 <section id="loadout" class="overlay" hidden aria-label="Room lobby">
@@ -1208,21 +1277,25 @@ body.reeling #hud, body.reeling #touch, body.reeling #end, body.reeling #pause {
 <section id="end" class="overlay" hidden>
   <div class="card">
     <h3 id="end-title">Splatted!</h3>
-    <p id="end-sub"></p>
+    <div class="end-top">
+    <div id="end-by" class="end-by" hidden></div>
     <div class="stats">
-      <div><b id="end-place">#8</b><small>Placement</small></div>
+      <div><b id="end-place">#8</b><small>Place</small></div>
       <div><b id="end-kills">0</b><small>Splats</small></div>
       <div><b id="end-coins" class="gold">+0</b><small>Coins</small></div>
     </div>
+    </div>
+    <p id="end-tip" class="end-tip" hidden></p>
+    <p id="end-sub"></p>
     <p id="end-receipt" class="receipt"></p>
-    <div class="row">
-      <button id="again" class="btn" type="button">Play again</button>
+    <div class="row" id="end-acts">
+      <button id="again" class="btn" type="button">Play again <kbd>Enter</kbd></button>
       <button id="spectate" class="btn ghost" type="button">Keep watching</button>
       <button id="end-menu" class="btn ghost" type="button">Menu</button>
-    </div>
-    <div class="row reels" id="end-reels" hidden>
-      <button id="reel-all" class="btn ghost" type="button">▶ Match highlights</button>
-      <button id="reel-me" class="btn ghost" type="button">▶ Your highlights</button>
+      <div class="reels" id="end-reels" hidden>
+        <button id="reel-all" class="btn ghost" type="button">▶ Highlights</button>
+        <button id="reel-me" class="btn ghost" type="button">▶ Yours</button>
+      </div>
     </div>
   </div>
 </section>
@@ -1232,23 +1305,30 @@ body.reeling #hud, body.reeling #touch, body.reeling #end, body.reeling #pause {
 <section id="victory" class="victory" hidden aria-label="Match result">
   <div id="vic-confetti" class="vic-confetti" aria-hidden="true"></div>
   <div class="vic-card">
+    <div class="vic-l">
     <small id="vic-mode" class="vic-mode"></small>
     <div class="vic-trophy" aria-hidden="true">🏆</div>
     <h2 id="vic-title" class="vic-title"></h2>
     <p id="vic-sub" class="vic-sub"></p>
-    <ul id="vic-members" class="vic-members"></ul>
-    <div class="vic-toph">Top splatters</div>
-    <ol id="vic-top" class="vic-top"></ol>
     <p id="vic-you" class="vic-you"></p>
+    <ul id="vic-members" class="vic-members"></ul>
+    <div id="vic-toph" class="vic-toph">Top splatters</div>
+    <ol id="vic-top" class="vic-top"></ol>
+    </div>
+    <div class="vic-r">
+    <ul id="vic-rows" class="vic-rows"></ul>
     <div id="vic-vote" class="vic-vote" hidden>
       <b>Play again?</b>
       <div class="rm-btns"><button id="vic-again" class="btn" type="button">🔁 Play again <kbd>Y</kbd><i id="vic-again-n"></i></button><button id="vic-new" class="btn ghost" type="button">🗳️ New vote <kbd>N</kbd><i id="vic-new-n"></i></button><button id="vic-gg" class="btn ghost small" type="button">GG</button></div>
       <small id="vic-note"></small>
     </div>
     <div id="vic-acts" class="vic-acts">
-      <button id="vic-reel" class="btn" type="button">▶ Watch highlights <kbd>H</kbd></button>
-      <button id="vic-reel-me" class="btn ghost" type="button">▶ Your highlights</button>
-      <button id="vic-go" class="btn ghost" type="button">Continue</button>
+      <button id="vic-play" class="btn" type="button">Play again <kbd>Enter</kbd></button>
+      <button id="vic-reel" class="btn ghost" type="button">▶ Highlights <kbd>H</kbd></button>
+      <button id="vic-reel-me" class="btn ghost" type="button">▶ Yours</button>
+      <button id="vic-menu" class="btn ghost" type="button">Menu <kbd>Esc</kbd></button>
+      <button id="vic-go" class="btn ghost" type="button">Hide</button>
+    </div>
     </div>
   </div>
 </section>

@@ -37,13 +37,27 @@ export class Music {
     this.sfx = sfx;
     this.level = MUSIC_LEVELS.medium;
     this.track = null; this.want = 'menu'; this.intensity = 0; this.lift = 0;
-    this.step = 0; this.nextTime = 0; this.bus = null; this.duck = 1; this.gap = 0;
+    this.step = 0; this.nextTime = 0; this.bus = null; this.quiet = 1; this.gap = 0; this.dull = false;
   }
   setLevel(v) { this.level = v; this._gain(); }
   _gain() {
     if (!this.bus) return;
-    const ctx = this.sfx.ctx, g = this.level * this.duck * (this.gap > 0 ? 0 : 1);
+    const ctx = this.sfx.ctx, g = this.level * this.quiet * (this.gap > 0 ? 0 : 1);
     this.bus.gain.setTargetAtTime(g, ctx.currentTime, this.gap > 0 ? 0.25 : 0.4);
+  }
+  // (0.96) Out of the way for a moment (a splat, a fanfare): down to `level` of its loudness for `seconds`, then back.
+  duck(level = 0.3, seconds = 0.3) {
+    if (!this.bus) return;
+    const t = this.sfx.ctx.currentTime, g = this.dip.gain;
+    if (t < this.duckTo && level > this.duckAt) return; // (a deeper one is on)
+    this.duckTo = t + seconds; this.duckAt = level;
+    g.cancelScheduledValues(t); g.setTargetAtTime(level, t, 0.02); g.setTargetAtTime(1, t + seconds, 0.12);
+  }
+  // Muffled, as if from the next room (you're low on health).
+  muffle(on) {
+    if (on === this.dull) return;
+    this.dull = on;
+    if (this.bus) this.tone.frequency.setTargetAtTime(on ? 620 : 20000, this.sfx.ctx.currentTime, on ? 0.15 : 0.4);
   }
   // Every frame: which tune (and how intense), how loud; then the notes for the next moment.
   update(dt, { tune = 'menu', intensity = 0, duck = 1 } = {}) {
@@ -52,14 +66,16 @@ export class Music {
     if (!this.bus) {
       this.bus = ctx.createGain(); this.bus.gain.value = 0;
       const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 3;
-      this.bus.connect(comp).connect(ctx.destination);
+      this.dip = ctx.createGain(); this.tone = ctx.createBiquadFilter(); // (0.96: duck() and muffle())
+      this.tone.type = 'lowpass'; this.tone.Q.value = 0.4; this.tone.frequency.value = this.dull ? 620 : 20000;
+      this.bus.connect(comp).connect(this.tone).connect(this.dip).connect(ctx.destination);
       this.noise = this.sfx.noise;
     }
     if (this.level <= 0) { this._gain(); return; }
     if (tune !== this.want) { this.want = tune; this.gap = 1.2; } // (a moment of quiet, then the new tune)
     if (this.gap > 0) { this.gap -= dt; if (this.gap <= 0) { this.track = this.want; this.step = 0; this.nextTime = ctx.currentTime + 0.05; } }
     if (!this.track) { this.track = this.want; this.nextTime = ctx.currentTime + 0.05; }
-    this.intensity = intensity; this.duck = duck;
+    this.intensity = intensity; this.quiet = duck;
     this._gain();
     if (this.gap > 0) return;
     const T = TRACKS[this.track], sd = 60 / T.bpm / 4;

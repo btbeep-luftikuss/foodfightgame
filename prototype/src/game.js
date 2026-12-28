@@ -25,6 +25,7 @@ import { Arena, ARENA_MODES, ROT, ROT_SIDES } from './arena.js';
 import { Sandbox } from './sandbox.js';
 import { CamFX } from './camfx.js';
 import { Feel } from './feel.js';
+import { Drama } from './drama.js';
 import { modify, launched, logHit, dealtBy } from './combat.js';
 import { foodRoot } from './challenges.js';
 import { Afterimages } from './afterimage.js';
@@ -99,6 +100,7 @@ export class Game {
     this.camfx = new CamFX(this); // (0.86) camera feel: shake, kicks (camfx.js)
     this.maxSides = 0; this.finalBite = false; // (0.95) the most sides seen this match; the last two fight it out
     this.feel = new Feel(this); // (0.95) what hits, splats and blasts look, sound and feel like (feel.js)
+    this.drama = new Drama(this); // (0.96) the countdown, the last few, winning and losing (drama.js)
     this.ghosts = new Afterimages(scene); // (0.87) a dash's trail of afterimages (afterimage.js)
     this.camBase = { position: new THREE.Vector3(), quaternion: new THREE.Quaternion() }; // the camera before them: the aim
     this.camYaw = 0; this.camPivotY = 0; this.camDist = 5.6;
@@ -148,7 +150,7 @@ export class Game {
     this.highlights.stop(); this.highlights.stopRecording(); // (each round is recorded, from its start)
     this.pots.clear(); this.teamSize = 1; this.autoTeam = null;
     this.surface.reset(); this.projectiles.reset(); this.items.reset(); this.fx.clear(); this.abilities.reset();
-    this.world.resetRound(); this.camfx.reset(); this.ghosts.clear(); this.feel.reset(); this.streak = null; this.hud.clearFeed(); this.brains.clear(); this.utensils.reset(); this.slickAt = 0;
+    this.world.resetRound(); this.camfx.reset(); this.ghosts.clear(); this.feel.reset(); this.drama.reset(); this.streak = null; this.hud.clearFeed(); this.brains.clear(); this.utensils.reset(); this.slickAt = 0;
     for (const a of this.botActors.slice(1)) { a.alive = false; a.hide(); }
     this.actors = [this.botActors[0]];
     this.player = this.botActors[0];
@@ -214,6 +216,7 @@ export class Game {
   beginRound(id, rs) {
     this.highlights.stop(); // (a reel still playing ends: a new round, maybe a new map)
     if (this.net.isHost) this.net.matchSettings = { ...rs }; // (0.68: this round's, whatever the votes say meanwhile)
+    if (!this.player.nemesis?.isRemote || this.player.nemesis.isBotProxy) this.player.nemesis = null; // (0.96: a bot is someone else each round)
     this.net.rematch = null; // (0.86) my vote was for the round before
     if (rs.map) this.setMap(rs.map);
     this.mode = cleanMode(rs.mode);
@@ -223,7 +226,7 @@ export class Game {
     this.arena.start(this.mode); // (first: what the resets share goes out as this round's)
     this._newTide();
     this.surface.reset(); this.projectiles.reset(); this.items.reset(); this.fx.clear(); this.abilities.reset();
-    this.world.resetRound(); this.camfx.reset(); this.ghosts.clear(); this.feel.reset(); this.streak = null; this.utensils.reset(); this.slickAt = 0;
+    this.world.resetRound(); this.camfx.reset(); this.ghosts.clear(); this.feel.reset(); this.drama.reset(); this.streak = null; this.utensils.reset(); this.slickAt = 0;
     for (const z of this.spikes) this.scene.remove(z.group);
     this.spikes.length = 0;
     this.state = 'drop'; this.stateT = 0; this.winner = null;
@@ -357,7 +360,7 @@ export class Game {
     const alive = this.actors.filter((a) => a.alive).length;
     if (R.state !== 'over' && R.t < (this.pots.active ? POT_SETUP + LATE_JOIN : LATE_JOIN)) this._balanceTeams(); // players drop in early on
     if (R.state === 'drop') {
-      if (this.actors.every((a) => !a.alive || a.onGround) || R.t > 12) { R.state = 'play'; R.started = sidesLeft(this); this.state = 'play'; R.playAt = R.t; }
+      if (this.drama.dropDone() || R.t > 12) { R.state = 'play'; R.started = sidesLeft(this); this.state = 'play'; R.playAt = R.t; }
     } else if (R.state === 'play' && this.arena.active) { // (0.54) Squads, King: on the clock
       if (this.arena.decided()) this._roundOver();
     } else if (R.state === 'play') {
@@ -433,10 +436,10 @@ export class Game {
     }
     if (fresh) this.hud.banner('New round', 'Everyone who plays drops in · 3 s', 2.6);
     else if (tName) {
-      if (this.player?.team != null && TEAMS[this.player.team]?.name === tName) { this.sfx.play('win'); this.hud.banner("Chef's Kiss!", `${tName} wins · next round in ${OVER_FOR} s`, 4); }
+      if (this.player?.team != null && TEAMS[this.player.team]?.name === tName) this.hud.banner("Chef's Kiss!", `${tName} wins · next round in ${OVER_FOR} s`, 4);
       else this.hud.banner('Round over', `${tName} wins · next round in ${OVER_FOR} s`, 4);
     }
-    else if (w && w === this.player) { this.sfx.play('win'); this.hud.banner("Chef's Kiss!", `Last Bite Standing · next round in ${OVER_FOR} s`, 4); }
+    else if (w && w === this.player) this.hud.banner("Chef's Kiss!", `Last Bite Standing · next round in ${OVER_FOR} s`, 4);
     else this.hud.banner('Round over', `${w ? esc(w.name) : 'Nobody'} took the Last Bite · next round in ${OVER_FOR} s`, 4);
   }
   // Seconds until the next round (online, between rounds), or null.
@@ -463,7 +466,7 @@ export class Game {
     this._setFinal(!!fin);
     if (prevMode === 'wait' && mode === 'shrink' && toR !== undefined) {
       this.sfx.play('tide', null, 0.7);
-      if (this.player?.alive) this.hud.banner('The Soap Tide is rising', 'Get inside the circle', 2);
+      if (this.player?.alive) this.hud.banner('The Soap Tide is rising', 'Follow the blue bubble', 2);
     }
     this.world.setTide(tx, tz, tr);
     const R = this.round;
@@ -486,7 +489,7 @@ export class Game {
       const won = !!P && win === ROT_SIDES[P.rotten ? 1 : 0];
       this.onMatchEvent?.('roundOver', { won, placement: won ? 1 : 2, winner: null, team: win, draw: false });
       const what = win === ROT_SIDES[0] ? `The Fresh claimed all ${ROT.zones} zones` : 'Everyone has gone Rotten';
-      if (won) { this.sfx.play('win'); this.hud.banner("Chef's Kiss!", `${what} · next round in ${OVER_FOR} s`, 4); }
+      if (won) this.hud.banner("Chef's Kiss!", `${what} · next round in ${OVER_FOR} s`, 4);
       else this.hud.banner('Round over', `${what} · next round in ${OVER_FOR} s`, 4);
       return;
     }
@@ -500,7 +503,7 @@ export class Game {
     const place = Math.max(1, rank.findIndex((r) => (this.arena.squads ? r.team === P?.team : r.actor === P)) + 1);
     this.onMatchEvent?.('roundOver', { won, placement: won ? 1 : this.arena.squads ? 2 : place, winner: this.arena.squads ? null : top?.actor || null, team: this.arena.squads && win ? win : null, draw: !win }); // (0.70: for the winner screen)
     const sc = this.arena.squads ? `${rank[0].score}–${rank[1].score}` : `${top?.score ?? 0} splats`;
-    if (won) { this.sfx.play('win'); this.hud.banner("Chef's Kiss!", `${this.arena.squads ? `${esc(win)} wins ${sc}` : `You're King of the Utensil · ${sc}`} · next round in ${OVER_FOR} s`, 4); }
+    if (won) this.hud.banner("Chef's Kiss!", `${this.arena.squads ? `${esc(win)} wins ${sc}` : `You're King of the Utensil · ${sc}`} · next round in ${OVER_FOR} s`, 4);
     else this.hud.banner(win ? 'Round over' : "Time's up", `${win ? `${esc(win)} ${this.arena.squads ? `wins ${sc}` : `is King of the Utensil · ${sc}`}` : 'A draw'} · next round in ${OVER_FOR} s`, 4);
   }
 
@@ -693,7 +696,8 @@ export class Game {
     const chef = this.mode === 'chef';
     this.actors = this.botActors;
     this.surface.reset(); this.projectiles.reset(); this.items.reset(); this.fx.clear(); this.abilities.reset();
-    this.world.resetRound(); this.camfx.reset(); this.ghosts.clear(); this.feel.reset(); this.streak = null;
+    this.world.resetRound(); this.camfx.reset(); this.ghosts.clear(); this.feel.reset(); this.drama.reset(); this.streak = null;
+    this.actors[0].nemesis = null; // (0.96: last match's; the bots have new names)
     this.hud.clearFeed();
     this.utensils.reset();
     this.slickAt = 0;
@@ -747,7 +751,7 @@ export class Game {
     else if (withPlayer && this.mode === 'king') this.hud.banner('King of the Utensil', 'Two Legendary utensils land in the middle. Most splats in 4 minutes wins. You respawn', 3.4);
     else if (withPlayer && this.mode === 'rotten') this.hud.banner('Gone Rotten', 'Once everyone lands, an imposter turns Rotten. Fresh: run and claim 5 zones. Splatted? You turn Rotten too', 4);
     else if (withPlayer && nT && this.mode !== 'pots') this.hud.banner(`${TEAMS[this.player.team].name}`, `${{ 2: 'Duos', 3: 'Trios', 4: 'Quads' }[this.teamSize]}: stick with your team. Last team standing wins`, 3.4);
-    else if (withPlayer && this.mode !== 'pots') this.hud.banner(chef ? "Chef's Choice" : 'Drop in!', chef ? 'Your 3 foods never run out. Food doesn\'t heal: grab the green crosses' : 'Steer your napkin glider onto the counter');
+    else if (withPlayer && this.mode !== 'pots') this.hud.banner(chef ? "Chef's Choice" : 'Drop in!', chef ? 'Your 3 foods never run out. Food doesn\'t heal: grab the green crosses' : 'Steer your napkin glider onto the counter', chef ? 2.4 : 1.8);
   }
 
   // ------------------------------------------------------------------ combat API used by foods
@@ -784,6 +788,7 @@ export class Game {
       if (attacker === this.player) {
         this.feel.hit({ target, amt: amount, foodId, head: !!opts.head, killed: false, dot: !!opts.dot });
         this.stat('damage', amount); if (opts.head) this.stat('direct'); // (0.89)
+        this.drama.dealt(target, amount, foodId, opts);
       }
       return amount;
     }
@@ -808,6 +813,7 @@ export class Game {
     if (byPlayer) {
       this.feel.hit({ target, amt, foodId, head: !!opts.head, killed: target.hp <= 0, dot: !!opts.dot }); // (a splat gets its own punch: kill())
       this.stat('damage', amt); if (opts.head) this.stat('direct'); // (0.89)
+      this.drama.dealt(target, amt, foodId, opts);
     }
     if (target === this.player) this.feel.hurt({ attacker, amt, foodId });
     if (target.hp <= 0) this.kill(target, attacker, foodId);
@@ -921,6 +927,7 @@ export class Game {
     if (foodId === 'burning') foodId = victim.burnFood === 'burner' ? 'burner' : 'roast'; // (0.95: set alight, or standing on the stove)
     victim.alive = false; victim.hp = 0;
     let killer = attacker && attacker !== victim ? attacker : null;
+    const own = !killer && !ENV.has(foodId); // (0.96) nobody else threw what finished them: their own blast (whoever hit them last still gets the splat)
     if (!killer && this.time - victim.lastHitAt < 6 && victim.lastHitBy !== victim) killer = victim.lastHitBy;
     if (killer) killer.kills++;
     this.highlights.onKill(victim, killer, foodId);
@@ -930,6 +937,7 @@ export class Game {
       mine = this._mySplat(victim, foodId); // (0.89)
       mine.last = !this.online && !this.sandbox.active && !this.arena.active && !this.pots.active && sidesLeft(this) <= 1; // (the splat that wins it)
     } else if (victim === this.player) this.feel.down({ killer, foodId });
+    this.drama.onSplat(victim, killer, foodId, own); // (0.96)
     if (killer) this._reward(killer, victim);
     victim.koBy = killer; // the spectator camera moves on to them
     victim.placement = this.aliveCount() + 1;
@@ -971,7 +979,7 @@ export class Game {
       if (victim === this.player) {
         this.net.event('d', killer ? this.net._peerOf(killer) : '', food || '');
         this.spectator.focusNext = killer && killer.alive ? killer : null;
-        this.feel.event('splatted', { title: 'Splatted!', sub: back === 'back' ? 'Back at your pot in 5 s' : back === 'wait' ? 'Your pot is being carried: you\'re back if its carrier goes down' : `${killer ? `by ${esc(killer.name)} · ` : ''}you're back next round`, dur: 2.8 });
+        this.feel.event('splatted', { title: 'Splatted!', sub: `${this.drama.loss?.how || ''} · ${back === 'back' ? 'back at your pot in 5 s' : back === 'wait' ? 'you\'re back if your pot\'s carrier goes down' : 'you\'re back next round'}`, dur: 2.8 });
       } else if (victim.isBot && this.net.isHost) {
         this.net.event('bd', victim.id, killer ? this.net._peerOf(killer) : '', food || '');
       }
@@ -982,9 +990,10 @@ export class Game {
       if (mine) this.feel.splat({ ...mine, note: `${esc(victim.name)} ${back === 'back' ? 'is back at their pot soon' : 'is out'}` });
       if (victim === this.player) {
         this.spectator.focusNext = killer && killer.alive ? killer : null;
-        if (back === 'back') this.feel.event('splatted', { title: 'Splatted!', sub: 'Back at your pot in 5 s', dur: 2.4 });
-        else if (back === 'wait') this.feel.event('splatted', { title: 'Splatted!', sub: 'Your pot is being carried: you\'re back if its carrier goes down', dur: 3 });
-        else this.onMatchEvent?.('playerDown', { killer, placement: victim.placement, food, note: 'Your pot is gone, so no more respawns.' });
+        if (back === 'back') this.feel.event('splatted', { title: 'Splatted!', sub: `${this.drama.loss?.how || ''} · back at your pot in 5 s`, dur: 2.4 });
+        else if (back === 'wait') this.feel.event('splatted', { title: 'Splatted!', sub: `${this.drama.loss?.how || ''} · you're back if your pot's carrier goes down`, dur: 3 });
+        else this.feel.event('splatted', { title: 'Splatted!', sub: this.drama.loss?.how || '', dur: 1.6 });
+        if (!back) this.onMatchEvent?.('playerDown', { killer, placement: victim.placement, food, note: 'Your pot is gone, so no more respawns.' });
       }
       this.pots._checkWin();
       return;
@@ -993,6 +1002,7 @@ export class Game {
     if (victim === this.player) {
       this.spectator.focusNext = killer && killer.alive ? killer : null;
       const mates = this.teamSize > 1 && this.actors.some((a) => a.alive && a.team === victim.team);
+      this.feel.event('splatted', { title: 'Splatted!', sub: this.drama.loss?.how || '', dur: 1.6 });
       this.onMatchEvent?.('playerDown', { killer, placement: victim.placement, food, note: mates ? 'Your team is still in: keep watching them.' : '' });
     }
     if (sidesLeft(this) <= 1) { if (this.teamSize > 1) this.teamWins(winningTeam(this)); else this._finish(); }
@@ -1008,7 +1018,7 @@ export class Game {
     if (w) w.placement = 1;
     this.highlights.onOver();
     const won = team != null && team === this.player?.team;
-    if (won) { this.sfx.play('win'); this.hud.banner("Chef's Kiss!", `${T.name} wins`, 4); }
+    if (won) this.hud.banner("Chef's Kiss!", `${T.name} wins`, 4);
     else if (this.player) this.hud.banner('Match over', `${T ? T.name : 'Nobody'} wins`, 4);
     this.onMatchEvent?.('over', { winner: w, team: T?.name, won });
   }
@@ -1042,9 +1052,11 @@ export class Game {
     this._feed(victim, killer, food);
     this.arena.onRemoteKill(victim, killer);
     if (killer) this._reward(killer, victim); // (0.95)
-    if (killer === this.player) {
+    const mine = killer === this.player ? this._mySplat(victim, food) : null;
+    this.drama.onSplat(victim, killer, food); // (0.96)
+    if (mine) {
       this.player.kills++;
-      this.feel.splat({ ...this._mySplat(victim, food), note: `${esc(victim.name)} is out` });
+      this.feel.splat({ ...mine, note: `${esc(victim.name)} is out` });
     }
   }
 
@@ -1073,7 +1085,7 @@ export class Game {
     if (w) w.placement = 1;
     this.endAt = this.time;
     this.highlights.onOver();
-    if (w && w === this.player) { this.sfx.play('win'); this.hud.banner("Chef's Kiss!", 'Last Bite Standing', 4); }
+    if (w && w === this.player) this.hud.banner("Chef's Kiss!", 'Last Bite Standing', 4);
     this.onMatchEvent?.('over', { winner: w });
   }
 
@@ -1141,14 +1153,12 @@ export class Game {
       this._lateJoin();
     } else if (this.state === 'drop') {
       this.stateT += dt;
-      if (this.actors.every((a) => !a.alive || a.onGround) || this.stateT > 12) {
-        this.state = 'play';
-        if (this.player && !this.arena.active) this.hud.banner('Last Bite Standing', 'Food is the only weapon. Good luck.', 2.2);
-      }
+      if (this.drama.dropDone() || this.stateT > 12) this.state = 'play';
     } else if (this.state === 'play') {
       if (!this.arena.active && !this.sandbox.active) this._tideUpdate(dt); // (no Soap Tide in Squads, King of the Utensil or the Test World)
     }
     if (this.state === 'play') this._sides();
+    this.drama.update(dt); // (0.96)
     this.arena.update(dt);
     if (this.sandbox.active) this.sandbox.update(dt);
     this.projectiles.update(dt);
@@ -1181,7 +1191,7 @@ export class Game {
         T.from = { x: T.x, z: T.z, r: T.r };
         T.dps = P.dps;
         this.sfx.play('tide', null, 0.7);
-        if (this.player) this.hud.banner('The Soap Tide is rising', 'Get inside the circle', 2);
+        if (this.player) this.hud.banner('The Soap Tide is rising', 'Follow the blue bubble', 2);
       }
     } else {
       const k = 1 - clamp(T.t / P.shrink, 0, 1);
@@ -1223,7 +1233,7 @@ export class Game {
     if (on === this.finalBite) return;
     this.finalBite = on;
     if (!on) return;
-    if (this.player) this.feel.event('final', { title: 'Final Bite!', sub: `${this.teamSize > 1 ? 'Two teams' : 'Two'} left · every hit does 20% more`, dur: 2.4 });
+    // (0.96: drama.js says so)
     if (this.mode === 'chef' || (this.online && !this.net?.isHost)) return;
     // three foods come down between the two sides
     const one = this.actors.find((a) => a.alive);
@@ -1249,7 +1259,7 @@ export class Game {
     }
     this._groceryNotice();
   }
-  _groceryNotice() { if (this.player && this.mode !== 'chef') this.hud.toast('Grocery drop inside the circle'); }
+  _groceryNotice() { if (this.player && this.mode !== 'chef') this.hud.toast('Grocery drop inside the next circle'); }
   // One food falls from the ceiling at a spot (not onto something tall, unless it may). False: not there.
   _dropFood(x, z, anywhere = false) {
     const top = groundHeight(x, z, 500, 0, 1);

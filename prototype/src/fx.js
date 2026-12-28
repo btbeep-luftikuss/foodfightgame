@@ -135,6 +135,9 @@ export const PALETTE = { // (also the highlight reels' knockout splash)
   tele: [C('#c77dff'), C('#9d4edd'), C('#f3c4ff'), C('#ffffff')],
 };
 
+const KIND = { grapes: 'grape', blueberry: 'berry', watermelon: 'melon', pineapple: 'pine', cucumber: 'cuke', chili: 'fire', cookie: 'crumb' };
+const _pale = C('#fff6dc');
+
 export class FX {
   constructor(scene, quality) {
     this.scale = quality.particles;
@@ -246,6 +249,16 @@ export class FX {
       P.spawn(pos.x + rand(-jitter, jitter) + vx * dt * f, pos.y + rand(-jitter, jitter) + vy * dt * f, pos.z + rand(-jitter, jitter) + vz * dt * f,
         vx, vy, vz, life * rand(0.75, 1.2), size * rand(0.7, 1.3), colors[(Math.random() * colors.length) | 0], grav, drag, grow);
     }
+  }
+
+  // (0.96) The trail of food that's coming at you: wider than any other, in its colour, with a pale core. From the
+  // pools that are already drawn. back: seconds along its flight (so a slow frame leaves no gaps).
+  comet(pos, vel, food, radius = 0.3, back = 0) {
+    if (this.scale <= 0) return;
+    const c = PALETTE[KIND[food] || food] || PALETTE.tomato, w = Math.min(0.34, 0.12 + radius * 0.4) * 1.3;
+    const x = pos.x - vel.x * back, y = pos.y - vel.y * back, z = pos.z - vel.z * back, k = 0.12;
+    this.puffs.spawn(x, y, z, vel.x * k, vel.y * k, vel.z * k, 0.34, w, c[0], 0, 2, -0.7);
+    this.blobs.spawn(x, y, z, vel.x * k, vel.y * k, vel.z * k, 0.26, w * 0.34, _pale, 0, 2);
   }
 
   // A jet of particles along `dir` (the flamethrower).
@@ -381,9 +394,20 @@ export class FX {
 
 // ---------------------------------------------------------------------------
 // Sound: everything is synthesized with WebAudio, no files needed.
+// (0.96) How long each sound sounds (s): its voice is free again after that. The rest: 0.6.
+const LEN = { berry: 0.1, hit: 0.15, headshot: 0.3, tick: 0.05, coin: 0.18, throw: 0.25, crunch: 0.15, thud: 0.2, squish: 0.24, slam: 0.32, shield: 0.14, dodge: 0.26, skid: 0.14, charge: 0.14,
+  splat: 0.45, splatout: 0.55, shatter: 0.4, freeze: 0.55, boom: 0.8, fizz: 0.95, sniff: 0.9, slip: 0.65, whirr: 0.4, spike: 0.22, storm: 1, slosh: 0.45, flame: 0.45, tide: 1.45, tpcharge: 1.4, win: 0.9, streak: 0.7,
+  boxrise: 1.1, boxburst: 0.7, fan1: 1, fan2: 1.1, fan3: 1.6, fan4: 2.1, fan5: 2.6, pickup: 0.15, ouch: 0.35, whizz: 0.24, beep: 0.09, heart: 0.42, splatme: 0.6, combo: 0.5, yum: 0.4, count: 0.35, go: 0.75, final: 1.5, lose: 1.3, lunch: 1.1, crumble: 0.75 };
+// Tunes: always at their pitch (every other sound comes out a little different each time).
+const TUNE = new Set(['streak', 'win', 'coin', 'ready', 'headshot', 'boxrise', 'boxburst', 'fan1', 'fan2', 'fan3', 'fan4', 'fan5', 'splatme', 'combo', 'yum', 'count', 'go', 'final', 'lose', 'lunch', 'beep', 'heart', 'tick', 'charge', 'tpcharge', 'pickup']);
+// Once in a moment, whoever asks (the match and the feel of it may both).
+const ONCE = new Set(['final', 'lose', 'lunch', 'go', 'win', 'crumble']);
+// What a food sounds like when it lands.
+const SPLAT = { tomato: 'wet', watermelon: 'wet', blueberry: 'wet', cucumber: 'crunchy', carrot: 'crunchy', cookie: 'crunchy', pineapple: 'crunchy', ice: 'icy', banana: 'soft', cheese: 'soft', jelly: 'soft', soda: 'fizzy', grapes: 'wet', chili: 'fizzy' };
+
 export class Sfx {
   constructor() {
-    this.ctx = null; this.master = null; this.active = 0;
+    this.ctx = null; this.master = null; this.voices = []; this.low = false; this.first = false; this.food = null; this.game = null; this.vary = 1; this.lastAt = {}; // (0.96)
     this.listener = new THREE.Vector3(); this.listenerRight = new THREE.Vector3(1, 0, 0);
     this.volume = 0.7;
   }
@@ -403,24 +427,51 @@ export class Sfx {
   }
   setListener(pos, right) { this.listener.copy(pos); this.listenerRight.copy(right); }
 
-  // Returns an output node positioned in stereo space, or null if culled.
+  // (0.96) Who gets a voice when a lot goes on. Yours always do: a sound with no place, one within 1.5 m of you or your
+  // ears, or one the feel of the match asks for (first). Then what's near (25 m) or beside a Titan that's after you;
+  // the rest quieter and muffled with distance, and only while there's room.
+  _rank(pos) {
+    if (!pos || this.first) return 0;
+    const L = this.listener, g = this.game, me = g?.player?.alive ? g.player.pos : null, d2 = pos.distanceToSquared(L);
+    if (d2 < 2.25 || (me && pos.distanceToSquared(me) < 2.25)) return 0;
+    if (d2 < 625) return 1;
+    if (me) for (const a of g.actors) if (a.alive && a.botTarget === g.player && a.pos.distanceToSquared(pos) < 9) return 1;
+    return 2;
+  }
+  // How many voices are still sounding.
+  _busy(now) {
+    const V = this.voices;
+    let n = 0;
+    for (let i = 0; i < V.length; i++) if (V[i] > now) V[n++] = V[i];
+    V.length = n;
+    return n;
+  }
+  // Returns an output node positioned in stereo space, or null if it's too far off or there's no voice for it.
   _out(pos, gain = 1, dur = 0.6) {
-    if (!this.ctx || this.active > 28) return null;
-    let g = gain, pan = 0;
+    if (!this.ctx) return null;
+    const now = this.ctx.currentTime, rank = this._rank(pos), n = this._busy(now);
+    if (rank && n >= (rank === 1 ? (this.low ? 18 : 24) : (this.low ? 10 : 16))) return null;
+    let g = gain, pan = 0, d = 0;
     if (pos) {
       const dx = pos.x - this.listener.x, dy = pos.y - this.listener.y, dz = pos.z - this.listener.z;
-      const d = Math.sqrt(dx * dx + dy * dy + dz * dz);
+      d = Math.sqrt(dx * dx + dy * dy + dz * dz);
       g *= 1 / (1 + d / 14);
       if (g < 0.02) return null;
       pan = clamp((dx * this.listenerRight.x + dz * this.listenerRight.z) / (d + 1), -0.9, 0.9);
     }
     const out = this.ctx.createGain();
-    out.gain.value = g;
+    out.gain.value = rank === 2 ? g * 0.6 : g;
     const panner = this.ctx.createStereoPanner();
     panner.pan.value = pan;
-    out.connect(panner).connect(this.master);
-    this.active++;
-    setTimeout(() => { this.active--; out.disconnect(); }, (dur + 0.1) * 1000);
+    let last = out;
+    if (rank === 2) { // (far off: dull)
+      const f = this.ctx.createBiquadFilter();
+      f.type = 'lowpass'; f.frequency.value = clamp(9000 - d * 90, 900, 7000);
+      last = out.connect(f);
+    }
+    last.connect(panner).connect(this.master);
+    this.voices.push(now + dur);
+    setTimeout(() => { out.disconnect(); panner.disconnect(); }, (dur + 0.25) * 1000);
     return out;
   }
   _noise(out, t0, dur, { type = 'lowpass', f0 = 1200, f1 = 300, q = 1, vol = 1 } = {}) {
@@ -429,8 +480,8 @@ export class Sfx {
     src.playbackRate.value = rand(0.8, 1.2);
     const f = this.ctx.createBiquadFilter();
     f.type = type; f.Q.value = q;
-    f.frequency.setValueAtTime(f0, t0);
-    f.frequency.exponentialRampToValueAtTime(Math.max(40, f1), t0 + dur);
+    f.frequency.setValueAtTime(f0 * this.vary, t0);
+    f.frequency.exponentialRampToValueAtTime(Math.max(40, f1 * this.vary), t0 + dur);
     const g = this.ctx.createGain();
     g.gain.setValueAtTime(vol, t0);
     g.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
@@ -440,8 +491,8 @@ export class Sfx {
   _tone(out, t0, dur, { type = 'sine', f0 = 440, f1 = f0, vol = 0.5, attack = 0.005 } = {}) {
     const o = this.ctx.createOscillator();
     o.type = type;
-    o.frequency.setValueAtTime(f0, t0);
-    o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t0 + dur);
+    o.frequency.setValueAtTime(f0 * this.vary, t0);
+    o.frequency.exponentialRampToValueAtTime(Math.max(20, f1 * this.vary), t0 + dur);
     const g = this.ctx.createGain();
     g.gain.setValueAtTime(0.0001, t0);
     g.gain.exponentialRampToValueAtTime(vol, t0 + attack);
@@ -450,16 +501,47 @@ export class Sfx {
     o.start(t0); o.stop(t0 + dur + 0.05);
   }
 
+  // (0.96) A landing splat, by food: wet (tomato, melon), crunchy (carrot, cookie), icy, soft (banana, cheese), fizzy (soda).
+  _splat(o, t, food, vol = 1) {
+    switch (SPLAT[food] || 'wet') {
+      case 'crunchy':
+        for (let i = 0; i < 4; i++) this._noise(o, t + i * 0.032, 0.05, { type: 'bandpass', f0: 1500 + (i % 2) * 500, f1: 900, q: 1.6, vol: 2 * vol });
+        this._tone(o, t, 0.09, { type: 'triangle', f0: 420, f1: 170, vol: 0.35 * vol });
+        break;
+      case 'icy':
+        for (let i = 0; i < 4; i++) this._tone(o, t + i * 0.026, 0.2, { type: 'sine', f0: 4200 + i * 900, f1: 3700 + i * 900, vol: 0.13 * vol });
+        this._noise(o, t, 0.14, { type: 'highpass', f0: 7500, f1: 5500, vol: 0.55 * vol });
+        break;
+      case 'soft':
+        this._noise(o, t, 0.24, { f0: 480, f1: 110, vol: 1.5 * vol });
+        this._tone(o, t, 0.2, { f0: 210, f1: 70, vol: 0.75 * vol, attack: 0.012 });
+        break;
+      case 'fizzy':
+        this._tone(o, t, 0.05, { f0: 500, f1: 1200, vol: 0.22 * vol });
+        this._noise(o, t, 0.42, { type: 'bandpass', f0: 3600, f1: 5600, q: 0.9, vol: 0.95 * vol });
+        break;
+      default:
+        this._noise(o, t, 0.28, { f0: 2400, f1: 250, vol: 0.9 * vol });
+        this._tone(o, t, 0.16, { f0: 180, f1: 60, vol: 0.6 * vol });
+    }
+  }
+  // A wooden note.
+  _wood(o, t, f, vol = 0.4, dur = 0.34) {
+    this._tone(o, t, dur, { type: 'sine', f0: f, vol });
+    this._tone(o, t, 0.07, { type: 'sine', f0: f * 4, vol: vol * 0.35, attack: 0.002 });
+  }
+
+  // name: what; after a colon, how: 'splat:ice' (its food), 'hit:35' (how hard), 'splatme:2' (in a row), 'ouch:soda'.
   play(name, pos = null, gain = 1) {
     if (!this.ctx) return;
-    const t = this.ctx.currentTime;
-    const o = this._out(pos, gain, 1.6);
+    const t = this.ctx.currentTime, cut = name.indexOf(':'), arg = cut < 0 ? '' : name.slice(cut + 1);
+    if (cut >= 0) name = name.slice(0, cut);
+    if (ONCE.has(name)) { if (t - (this.lastAt[name] ?? -9) < 0.4) return; this.lastAt[name] = t; }
+    const o = this._out(pos, gain, LEN[name] || 0.6);
     if (!o) return;
+    this.vary = TUNE.has(name) ? 1 : rand(0.93, 1.07);
     switch (name) {
-      case 'splat':
-        this._noise(o, t, 0.28, { f0: 2400, f1: 250, vol: 0.9 });
-        this._tone(o, t, 0.16, { f0: 180, f1: 60, vol: 0.6 });
-        break;
+      case 'splat': this._splat(o, t, arg); break;
       case 'throw':
         this._noise(o, t, 0.22, { type: 'bandpass', f0: 500, f1: 2400, q: 1.4, vol: 0.5 });
         break;
@@ -515,8 +597,70 @@ export class Sfx {
       case 'whirr':
         this._noise(o, t, 0.35, { type: 'bandpass', f0: 900, f1: 700, q: 6, vol: 0.4 });
         break;
-      case 'hit':
-        this._tone(o, t, 0.07, { type: 'square', f0: 1300, f1: 1100, vol: 0.12 });
+      case 'hit': { // (0.96) the harder, the deeper, with a thump under it
+        const k = clamp((+arg || 8) / 60, 0, 1), f = 1350 - 850 * Math.sqrt(k);
+        this._tone(o, t, 0.06 + 0.05 * k, { type: 'square', f0: f, f1: f * 0.82, vol: 0.12 + 0.05 * k });
+        if (k > 0.25) this._tone(o, t, 0.13, { f0: 260 - 90 * k, f1: 70, vol: 0.55 * k + 0.1 });
+        break;
+      }
+      // ---- (0.96) what happens to you, and what you did
+      case 'ouch': // a wet thud, and the food's own splat on top
+        this._tone(o, t, 0.16, { f0: 150, f1: 48, vol: 0.85 });
+        this._noise(o, t, 0.12, { f0: 700, f1: 120, vol: 0.8 });
+        this._splat(o, t + 0.01, arg, 0.55);
+        break;
+      case 'splatme': { // your splat: a wet pop, a low thump, two rising wooden notes (higher for a streak)
+        const base = 523.25 * Math.pow(2, ((+arg || 1) - 1) * 2 / 12);
+        this._tone(o, t, 0.06, { f0: 260, f1: 1100, vol: 0.5, attack: 0.003 });
+        this._noise(o, t + 0.02, 0.2, { f0: 2600, f1: 260, vol: 0.75 });
+        this._tone(o, t, 0.2, { f0: 120, f1: 42, vol: 0.8 });
+        this._wood(o, t + 0.05, base, 0.42); this._wood(o, t + 0.16, base * 1.5, 0.48, 0.4);
+        break;
+      }
+      case 'whizz': // food just past your ear: a rush that drops as it goes by
+        this._noise(o, t, 0.2, { type: 'bandpass', f0: 3400, f1: 700, q: 2.2, vol: 3 });
+        this._tone(o, t, 0.16, { type: 'triangle', f0: 1100, f1: 480, vol: 0.12 });
+        break;
+      case 'beep': // food homing in on you
+        this._tone(o, t, 0.07, { type: 'square', f0: 1480, vol: 0.24, attack: 0.002 });
+        break;
+      case 'heart':
+        this._tone(o, t, 0.15, { f0: 72, f1: 44, vol: 0.75, attack: 0.02 });
+        this._tone(o, t + 0.2, 0.18, { f0: 62, f1: 40, vol: 0.55, attack: 0.02 });
+        break;
+      case 'yum':
+        this._tone(o, t, 0.12, { f0: 440, f1: 660, vol: 0.28, attack: 0.02 });
+        this._tone(o, t + 0.13, 0.22, { f0: 660, f1: 990, vol: 0.28, attack: 0.02 });
+        break;
+      case 'combo':
+        this._wood(o, t, 784, 0.35, 0.2); this._wood(o, t + 0.07, 1174.7, 0.4, 0.3);
+        this._noise(o, t + 0.07, 0.3, { type: 'highpass', f0: 5000, f1: 8000, vol: 0.16 });
+        break;
+      case 'count': { // 3, 2, 1 (countN): a step higher each
+        const f = [0, 587.33, 523.25, 440][+arg || this.countN] || 440;
+        this._wood(o, t, f, 0.5, 0.3); this._tone(o, t, 0.14, { type: 'triangle', f0: f / 2, vol: 0.25 });
+        break;
+      }
+      case 'go':
+        for (const [f, d] of [[440, 0], [587.33, 0], [880, 0.02], [1174.7, 0.06]]) this._wood(o, t + d, f, 0.28, 0.6);
+        this._tone(o, t, 0.25, { f0: 130, f1: 45, vol: 0.7 });
+        this._noise(o, t, 0.35, { type: 'highpass', f0: 4000, f1: 7000, vol: 0.2 });
+        break;
+      case 'final': // two drum strokes, then a dark chord that swells
+        this._tone(o, t, 0.3, { f0: 110, f1: 40, vol: 0.85 }); this._tone(o, t + 0.24, 0.4, { f0: 110, f1: 38, vol: 0.85 });
+        this._noise(o, t + 0.24, 0.25, { f0: 900, f1: 100, vol: 0.4 });
+        for (const f of [146.8, 220, 349.2, 440]) this._tone(o, t + 0.26, 1.15, { type: 'triangle', f0: f, vol: 0.15, attack: 0.12 });
+        break;
+      case 'lose': // a soft step down
+        [[440, 0, 0.3], [392, 0.22, 0.3], [349.2, 0.44, 0.3], [293.7, 0.68, 0.55]].forEach(([f, d, l]) => { this._tone(o, t + d, l, { type: 'triangle', f0: f, vol: 0.28, attack: 0.02 }); this._tone(o, t + d, l, { f0: f / 2, vol: 0.2, attack: 0.02 }); });
+        break;
+      case 'lunch': // the Golden Lunchbox is on its way
+        [784, 987.8, 1174.7, 1568].forEach((f, i) => this._wood(o, t + i * 0.09, f, 0.28, 0.5));
+        this._noise(o, t + 0.27, 0.6, { type: 'highpass', f0: 6000, f1: 9000, vol: 0.1 });
+        break;
+      case 'crumble': // something precious falls to bits
+        for (let i = 0; i < 6; i++) this._noise(o, t + i * 0.075 + rand(0, 0.02), 0.09, { type: 'bandpass', f0: 2600 - i * 320, f1: 900 - i * 90, q: 1.2, vol: 0.9 - i * 0.1 });
+        this._tone(o, t, 0.6, { type: 'triangle', f0: 520, f1: 130, vol: 0.18 });
         break;
       case 'headshot':
         this._tone(o, t, 0.12, { type: 'triangle', f0: 1760, f1: 1760, vol: 0.3 });
@@ -543,6 +687,7 @@ export class Sfx {
         this._tone(o, t, 0.12, { type: 'sine', f0: 1500, f1: 1500, vol: 0.12 });
         break;
       case 'splatout':
+        if (arg) this._splat(o, t, arg, 0.6);
         this._tone(o, t, 0.5, { type: 'sawtooth', f0: 600, f1: 90, vol: 0.25 });
         this._noise(o, t, 0.5, { f0: 3000, f1: 200, vol: 0.8 });
         break;

@@ -159,7 +159,6 @@ export class Lunchbox {
     if (!landed && g.state !== 'menu') {
       const say = { title: 'Golden Lunchbox!', sub: 'A Legendary utensil is on its way down: stand in the ring to open it', dur: 3.2 };
       if (g.feel?.event) g.feel.event('lunchbox', say); else if (g.player) g.hud.banner(say.title, say.sub, say.dur);
-      g.sfx.play('whirr', null, 0.7);
     }
     return this.box;
   }
@@ -267,7 +266,7 @@ export class Lunchbox {
   _dust(at) {
     const g = this.game;
     g.fx.spray('chunks', _v.copy(at).setY(at.y + 1.2), 16, { speed: 4, up: 3, colors: BITS, size: 0.16, life: 0.8 });
-    g.sfx.play('crunch', at, 0.9);
+    g.sfx.play('crumble', at, 0.9);
   }
   _clock() {
     const g = this.game, now = g.time;

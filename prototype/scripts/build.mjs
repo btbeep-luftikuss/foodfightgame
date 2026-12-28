@@ -3,20 +3,28 @@
 //   ../docs/play/index.html - the full page again, for the public game site (GitHub Pages)
 //   dist/artifact.html     - the same content without the <html>/<head>/<body> wrapper,
 //                            for hosts that supply their own document skeleton
-import { build } from 'esbuild';
+import { build, transform } from 'esbuild';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 
 const root = new URL('..', import.meta.url);
 // TT_PROFILE=1: an unminified copy only, dist/profile.html, so a CPU profile shows the real function names
 const PROFILE = !!process.env.TT_PROFILE;
+// (0.96) The HUD's extra styles are text in a module (hud-css.js), which minifying leaves as it is: without its comments and spaces
+const slim = (css) => css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').replace(/ ?([{};,]) ?/g, '$1').replace(/: /g, ':').replace(/;}/g, '}').trim();
+const slimCss = { name: 'slim-css', setup(b) { b.onLoad({ filter: /hud-css\.js$/ }, async (a) => ({ contents: (await readFile(a.path, 'utf8')).replace(/(const CSS = `)([\s\S]*?)(`;)/, (_, x, css, y) => x + slim(css) + y), loader: 'js' })); } };
 const out = await build({
   entryPoints: [new URL('src/main.js', root).pathname],
   bundle: true, minify: !PROFILE, format: 'iife', target: 'es2020', write: false,
-  legalComments: 'none',
+  legalComments: 'none', plugins: PROFILE ? [] : [slimCss],
 });
 let js = out.outputFiles[0].text.replace(/<\/script/gi, '<\\/script');
 
-const html = await readFile(new URL('index.html', root), 'utf8');
+let html = await readFile(new URL('index.html', root), 'utf8');
+if (!PROFILE) { // (0.96: the page's own styles too)
+  const css = html.match(/<style>([\s\S]*?)<\/style>/);
+  const thin = `<style>${(await transform(css[1], { loader: 'css', minifyWhitespace: true })).code.trim()}</style>`;
+  html = html.replace(/<!--[\s\S]*?-->\n?/g, '').replace(/\n[ \t]+/g, '\n').replace(/<style>[\s\S]*?<\/style>/, () => thin);
+}
 const full = html
   .replace(/<script type="importmap">[\s\S]*?<\/script>\n?/, '')
   .replace('<script type="module" src="src/main.js"></script>', () => `<script>${js}</script>`);

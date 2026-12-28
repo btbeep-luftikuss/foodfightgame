@@ -429,8 +429,9 @@ export class Spectator {
   }
   // When you're back in.
   _status() {
-    const g = this.game;
-    if (!g.online || !g.net) return g.state === 'over' ? 'Match over' : `Splatted · you placed #${g.player?.placement || '?'}`;
+    const g = this.game, P = g.player;
+    if (P && !P.alive && P.respawnAt > 0 && g.state !== 'over' && (!g.online || g.net?.ready)) return `Back in ${Math.max(1, Math.ceil(P.respawnAt - g.time))} s`; // (0.96: Squads, King, Rotten, Pots: nobody has placed yet)
+    if (!g.online || !g.net) return g.state === 'over' ? 'Match over' : `Splatted · you placed #${P?.placement || '?'}`;
     const R = g.round, next = g.nextRoundIn();
     if (!R || R.id < 0) return 'Finding the room…';
     if (!g.net.ready) return 'Only watching · press Play to join in';

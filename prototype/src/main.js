@@ -10,7 +10,7 @@ import { Daily } from './challenges.js';
 import { Tips } from './tips.js';
 import { FOODS, FOOD_IDS, makeFoodMesh, setFoodShadows } from './foods.js';
 import { SKINS, SKIN_BY_ID, RARITY, PACKS } from './skins.js';
-import { Wallet, boxOdds, boxOf, matchReward } from './coins.js';
+import { Wallet, Records, nextBox, boxOdds, boxOf, matchReward } from './coins.js';
 import { ROT, ROT_SIDES } from './arena.js';
 import { titanPreview } from './actors.js';
 import { readable as okColor } from './feel.js';
@@ -188,7 +188,7 @@ function boot() {
   }).join('');
 
   // ... and the support utensils, with the same art as the design sheet
-  $('ulegend').innerHTML = UTENSILS.map((u) => `<li><img src="${utensilIcon(u.id)}" alt=""><div><b>${u.name} · ${u.role}${u.legendary ? ' · King of the Utensil only' : ''}</b><span>${u.buff}</span><em>${u.trade}</em></div></li>`).join('');
+  $('ulegend').innerHTML = UTENSILS.map((u) => `<li><img src="${utensilIcon(u.id)}" alt=""><div><b>${u.name} · ${u.role}${u.legendary ? ' · Golden Lunchbox and King of the Utensil' : ''}</b><span>${u.buff}</span><em>${u.trade}</em></div></li>`).join('');
 
   const menu = $('menu'), pause = $('pause'), end = $('end'), touch = $('touch');
   let playing = false;
@@ -224,6 +224,7 @@ function boot() {
     $('pause-lobby').hidden = !game.online; $('chatbar').hidden = true; // (0.68: the room lobby and chat, online)
     if (lock && !input.isTouch) input.requestLock(true);
   }
+  const MODE_NAME = { classic: 'Classic', chef: "Chef's Choice", pots: 'Cooking Pot Wars', squads: 'Squads', king: 'King of the Utensil', rotten: 'Gone Rotten' };
   let matchOpts = {}; // what "Play again" repeats
   // Match settings, remembered between visits and shared by Play vs bots and Play online: mode, team
   // size, map, bot difficulty (online rooms can also have no bots: onlineBots 'off'), your team.
@@ -247,6 +248,15 @@ function boot() {
     4: '3 teams of 4. Teammates can\'t hurt each other; the last team standing wins.',
     6: 'Squads: everyone is put into two equal teams (bots make up the numbers).',
   };
+  // (0.96) The rules of the picked mode, under the cards.
+  const MODE_RULES = {
+    classic: 'Grab food as you go: it lies all over the map, and bananas heal. The Soap Tide closes in from the edges. The last one standing wins.',
+    chef: 'Pick 3 foods that never run out. No food lies around, and food doesn\'t heal: grab the green crosses instead. The last one standing wins.',
+    pots: 'Hide your team\'s pot, smash theirs with your ladle and carry them home. You come back at your pot while it stands. The last pot wins.',
+    squads: 'Two equal teams, 4 minutes. Every splat scores for your team, and splatted Titans are back in 4 s. The most team splats wins.',
+    king: 'Two Legendary utensils land in the middle. Fight over them: steal one, keep it, splat everyone. You come back when splatted. The most splats in 4 minutes wins.',
+    rotten: 'One of you turns Rotten and can\'t be splatted. Everyone else runs and claims 5 zones under the beam of light. Splatted? You turn Rotten too. The Fresh win with 5 zones, the Rotten when nobody Fresh is left.',
+  };
   const syncLevel = () => {
     const lv = forOnline() ? onlineBots : botLevel;
     teamSize = cleanSize(pickedSize, selMode); // (0.54: Squads always two teams, King always solo; the pick stays for the other modes)
@@ -261,9 +271,10 @@ function boot() {
     $('team-note').textContent = selMode === 'rotten' ? 'Gone Rotten: the Fresh against the Rotten imposters (and everyone they splat).' : selMode === 'king' ? 'King of the Utensil: every Titan for themselves.' : TEAM_NOTE[teamSize] + (selMode === 'pots' ? ' Cooking Pot Wars needs teams.' : '');
     $('map-note').textContent = MAPS[mapId].blurb;
     renderTeamPick();
+    $('mode-rules').textContent = MODE_RULES[selMode]; // (0.96: the cards say it in a few words, this says it all)
     $('chef').hidden = selMode !== 'chef';
     $('potmenu-row').hidden = selMode !== 'pots';
-    renderStart();
+    renderStart(); renderQuick();
   };
   // Your team (Play vs bots): a team, or "Any" (the emptiest one, with bots for teammates).
   function renderTeamPick() {
@@ -343,7 +354,7 @@ function boot() {
     if (name === 'play') placeSettings(false);
     if (name === 'online') { placeSettings(true); onlineHelp(); }
     panel.scrollTop = 0;
-    const focus = name === 'online' ? $('nick') : document.querySelector(`.screen[data-screen="${name}"] .back`) || $('play');
+    const focus = name === 'online' ? $('nick') : document.querySelector(`.screen[data-screen="${name}"] .back`) || $('quick');
     requestAnimationFrame(() => focus?.focus({ preventScroll: true }));
   }
   for (const b of document.querySelectorAll('[data-go]')) b.addEventListener('click', () => showScreen(b.dataset.go));
@@ -351,11 +362,19 @@ function boot() {
   // The Start button says what it starts (Chef's Choice needs 3 foods first).
   function renderStart() {
     const btn = $('play-start'), left = 3 - chefPick.length;
-    const name = { classic: 'Classic', chef: "Chef's Choice", pots: 'Cooking Pot Wars', squads: 'Squads', king: 'King of the Utensil', rotten: 'Gone Rotten' }[selMode];
+    const name = MODE_NAME[selMode];
     const potLeft = selMode === 'pots' ? 5 - potPick.length : 0;
     btn.disabled = (selMode === 'chef' && left > 0) || potLeft > 0;
     btn.textContent = potLeft > 0 ? `Pick ${potLeft} more food${potLeft > 1 ? 's' : ''} for your pot` : btn.disabled ? `Pick ${left} more food${left > 1 ? 's' : ''}` : `Start ${name}${teamSize > 1 && teamSize < 6 ? ` · ${TEAM_LABEL[teamSize]}` : ''}`;
   }
+  // (0.96) PLAY on the first screen: one tap, and you're gliding in with the mode, map and teams you had last
+  // time (foods still to pick are picked for you).
+  const MAP_SHORT = { kitchen: 'Kitchen', backyard: 'Backyard', restaurant: 'Restaurant' };
+  function renderQuick() {
+    $('quick-what').textContent = `${MODE_NAME[selMode]} · ${MAP_SHORT[mapId] || MAPS[mapId].name}${selMode === 'rotten' ? '' : ` · ${TEAM_LABEL[teamSize]}`}`;
+  }
+  const fillUp = (have, n) => [...have, ...[...FOOD_IDS].filter((id) => !have.includes(id)).sort(() => Math.random() - 0.5)].slice(0, n);
+  $('quick').addEventListener('click', () => start({ mode: selMode, team: teamSize, myTeam: myTeamPick, potMenu: fillUp(potPick, 5), ...(selMode === 'chef' ? { loadout: fillUp(chefPick, 3), utensil: chefUtensil || null } : {}) }));
   $('play-start').addEventListener('click', () => {
     if (selMode === 'chef' && chefPick.length !== 3) return;
     if (selMode === 'pots' && potPick.length !== 5) return;
@@ -441,7 +460,7 @@ function boot() {
     } else { buyEl.hidden = true; buyEl.innerHTML = ''; }
     $('locker-coins').innerHTML = coins(wallet.coins);
     $('home-coins').innerHTML = coins(wallet.coins);
-    $('locker-open').querySelector('span').textContent = `Wearing ${SKIN_BY_ID[skinId].name} · skins and skin boxes`;
+    $('locker-open').querySelector('span').textContent = `Skins · wearing ${SKIN_BY_ID[skinId].name}`;
   }
   const wear = (id) => {
     skinId = id; tryId = null; game.playerSkin = id;
@@ -1081,7 +1100,8 @@ function boot() {
   });
 
   // Coins: paid once per match (vs bots) or per round played (online), when you're out or it ends.
-  const pay = { due: false, kills: 0 };
+  const pay = { due: false, kills: 0, last: null, rows: [] }; // (last, rows: 0.96: this match's coins and the winner card's lines)
+  const records = new Records();
   const payOut = (placement, won) => {
     if (!pay.due || !game.player) return null;
     pay.due = false;
@@ -1089,20 +1109,62 @@ function boot() {
     wallet.earn(r.total);
     game.stat('play'); if (won) game.stat('wins'); if (placement <= 3) game.stat('top3'); // (0.89: the daily challenges)
     $('end-coins').textContent = `+${fmt(r.total)}`;
-    $('end-receipt').innerHTML = `${r.lines.map(([k, n]) => `${k} <b>+${n}</b>`).join(' · ')} · you have ${coins(wallet.coins)}`;
+    pay.last = r; pay.rows = matchRows(r, placement);
+    const best = pay.rows[0]?.best ? pay.rows[0] : null; // (one line of it on the splatted card: a new best, or the next box)
+    $('end-receipt').innerHTML = best ? `<em class="newbest">New best!</em> ${best.text}` : (({ html, right }) => `${html} · ${right}`)(pay.rows.find((w) => w.id === 'coins'));
     return r;
   };
+  // (0.96) Why to play again, in at most 3 short lines: the number to be proud of (with "New best!"), the coins
+  // and the next box, the daily challenge closest to done.
+  function matchRows(r, placement) {
+    const run = game.drama.run, rows = [], solo = game.teamSize === 1 && !game.arena.active && !game.pots.active;
+    const m = Math.round(run.hit), d = Math.round(run.damage), all = [];
+    const add = (k, v, least, icon, text, lower = false) => { if (lower ? v <= least : v >= least) { const was = records.best[k]; all.push({ k, icon, text, best: records.note(k, v, lower), was, ratio: Number.isFinite(was) && was > 0 && v > 0 ? (lower ? was / v : v / was) : 1 }); } };
+    add('hit', m, 15, '🎯', `Longest hit: ${m} m`);
+    add('streak', run.streak, 2, '🔥', `${run.streak} splats in a row`);
+    add('splats', run.splats, 2, '🍅', `${run.splats} splats`);
+    add('damage', d, 100, '💥', `${fmt(d)} damage`);
+    if (solo) add('place', placement, 6, '🏁', `Place: #${placement}`, true);
+    const pick = all.find((x) => x.best) || all.filter((x) => x.k !== 'place').sort((a, b) => b.ratio - a.ratio)[0]; // (the place is up there already)
+    if (pick) rows.push({ id: 'best', best: pick.best, text: pick.text, html: `${pick.icon} ${pick.text}`, right: pick.best ? '<em class="newbest">New best!</em>' : `<small>best: ${fmt(pick.was)}${pick.k === 'hit' ? ' m' : ''}</small>` });
+    const nb = nextBox(wallet);
+    rows.push({ id: 'coins', html: `${coins(wallet.coins)}`, right: nb ? `<small>${`${nb.box.name}: ${nb.need > 0 ? `${fmt(nb.need)} to go` : 'you can open one!'}`}</small>` : '', gain: r.total });
+    const c = daily?.closest();
+    if (c) rows.push({ id: 'chal', html: daily.text(c.c), right: `<small>${fmt(c.c.have)} / ${fmt(c.c.goal)} · +${c.c.coins}</small>`, bar: c.k });
+    return rows;
+  }
   // (0.36) Highlight reels: the match's best plays (it plays by itself when a match ends) and yours.
   const showEndCard = () => {
     const all = game.highlights.has('all'), me = game.highlights.has('me');
     $('reel-all').hidden = !all; $('reel-me').hidden = !me; $('end-reels').hidden = !all && !me;
     end.hidden = false; touch.hidden = true; input.exitLock();
+    lockButtons($('end-acts'));
   };
+  // (0.96) A card's buttons can be seen at once, and pressed after 0.6 s (no click goes through by accident).
+  const locks = new Map();
+  function lockButtons(el) { el.classList.add('wait'); clearTimeout(locks.get(el)); locks.set(el, setTimeout(() => el.classList.remove('wait'), 600)); }
+  // How you were splatted (game.drama.loss): who, with what, from how far, what they had left, who helped, a tip.
+  function renderLoss(L) {
+    const icon = L && (L.env === 'tide' ? '🫧' : L.env === 'burner' ? '🔥' : icons[L.food] ? `<img src="${icons[L.food]}" alt="">` : '🍽️');
+    const el = $('end-by');
+    el.hidden = !L;
+    $('end-tip').hidden = !L;
+    if (!L) return;
+    const who = L.name ? `<b style="color:${L.color}">${esc(L.name)}</b>${L.trait ? ` <span>the ${L.trait}</span>` : ''}` : `<b>${{ tide: 'The Soap Tide', burner: 'The burner', roast: 'The fire' }[L.env] || (L.what ? 'Your own food' : 'The kitchen')}</b>`;
+    const facts = [L.env === 'tide' && L.name ? 'then the Soap Tide' : L.env === 'burner' && L.name ? 'then the burner' : L.env === 'roast' ? (L.own ? 'then the fire' : 'set you on fire') : L.own ? `then your own ${L.what || 'food'}` : L.what, L.dist != null ? (L.dist >= 3 ? `from ${L.dist} m` : 'up close') : ''].filter(Boolean).join(' ');
+    const left = L.left == null ? '' : `<em${L.left < L.full * 0.26 ? ' class="low"' : ''}>${L.left < L.full * 0.26 ? `only ${L.left} left!` : `${L.left} health left`}</em>`;
+    el.innerHTML = `<i class="eb-ico">${icon}</i><div><div class="eb-who">${who}</div><div class="eb-what">${facts}${facts && left ? ' · ' : ''}${left}</div>${L.help ? `<div class="eb-help"><b style="color:${L.help.color}">${esc(L.help.name)}</b> did ${L.help.n}${L.own || L.env === 'tide' || L.env === 'burner' ? ' too' : `, <b style="color:${L.color}">${esc(L.name)}</b> finished you`}</div>` : ''}</div>`;
+    $('end-tip').innerHTML = `<b>${L.tipFor}:</b> ${L.tip}.`;
+  }
   const playReel = (mode, after = showEndCard, opts = {}) => {
     if (!game.highlights.play(mode, after, opts)) return false;
     end.hidden = true; input.exitLock();
     return true;
   };
+  addEventListener('keydown', (e) => { // (0.96) Enter on the splatted card: play again
+    if (e.code !== 'Enter' || e.repeat || !playing || end.hidden || game.highlights.playing || $('end-acts').classList.contains('wait') || e.target?.closest?.('#end button')) return;
+    start(); e.preventDefault();
+  });
   $('reel-all').addEventListener('click', () => playReel('all'));
   $('reel-me').addEventListener('click', () => playReel('me'));
   $('reel-next').addEventListener('click', () => game.highlights.playing?.next());
@@ -1116,7 +1178,6 @@ function boot() {
   // team's Titans, the top 3 splatters, your result; online the vote (play again or a new vote) is on it too.
   // The highlight reel only if you choose it.
   const victory = $('victory');
-  const MODE_NAME = { classic: 'Classic', chef: "Chef's Choice", pots: 'Cooking Pot Wars', squads: 'Squads', king: 'King of the Utensil', rotten: 'Gone Rotten' };
   function victoryInfo(data) {
     const g = game, A = g.arena, P = g.player, mode = g.mode;
     const titans = g.actors.filter((a) => a === P || a.isBot || a.isRemote);
@@ -1149,8 +1210,11 @@ function boot() {
       title = w ? `${w.name} wins!` : 'Nobody survived!'; color = w ? okColor(w.ownColor || w.color) : '#cdb9c9'; draw = !w;
       sub = w ? 'The Last Bite Standing' : 'The kitchen won this one';
     }
-    if (won && !A.rottenMode) title = members.length ? `${title.replace(/ wins!$/, '')} wins!` : 'You win!'; // (0.79: Gone Rotten: "The Fresh win!" as it is)
-    const top = [...titans].sort((a, b) => (b.kills || 0) - (a.kills || 0)).slice(0, 3);
+    if (won) { // (0.96: in every mode; your team's or side's name moves to the line under it)
+      if (members.length && !A.rottenMode) sub = `${title.replace(/!$/, '')} · ${sub}`;
+      title = 'You win!';
+    }
+    const top = [...titans].sort((a, b) => (b.kills || 0) - (a.kills || 0)).filter((a) => a.kills > 0).slice(0, 3); // (0.96: nobody is a top splatter with none)
     return { title, sub, color, members, top, draw, won, mode: MODE_NAME[mode] || 'Match' };
   }
   function confetti(color) {
@@ -1172,6 +1236,8 @@ function boot() {
     const v = victoryInfo(data), P = game.player;
     victory.style.setProperty('--vc', v.color);
     victory.classList.toggle('draw', v.draw);
+    const lost = !v.won && !v.draw && !!coinsR; // (who only watched has neither won nor lost)
+    victory.classList.toggle('won', v.won); victory.classList.toggle('lost', lost); // (0.96: they look nothing alike)
     const round = game.online && game.round?.id >= 0 ? ` · round ${game.round.id + 1}` : '';
     $('vic-mode').textContent = `${v.mode}${round}`;
     $('vic-title').textContent = v.title;
@@ -1179,44 +1245,52 @@ function boot() {
     const who = (a) => esc(a.name) + (a === P && a.name !== 'You' ? ' (you)' : '');
     $('vic-members').innerHTML = v.members.map((a) => `<li${a === P ? ' class="me"' : ''}>${who(a)} · ${a.kills || 0}</li>`).join('');
     $('vic-top').innerHTML = v.top.map((a, i) => `<li${a === P ? ' class="me"' : ''}><em>${['🥇', '🥈', '🥉'][i]}</em><b style="color:${okColor(a.ownColor || a.color)}">${who(a)}</b><small>${a.kills || 0} splat${a.kills === 1 ? '' : 's'}</small></li>`).join('');
-    const you = P ? `${v.won ? '🎉 You won!' : `You: ${P.kills || 0} splat${P.kills === 1 ? '' : 's'}`}${coinsR ? ` · +${coinsR.total} coins` : ''}` : '';
-    $('vic-you').textContent = you;
+    const played = !!coinsR, splats = `${P?.kills || 0} splat${P?.kills === 1 ? '' : 's'}`, A = game.arena;
+    const place = !lost || game.pots.active || (A.active && !A.king) ? 0 : game.teamSize > 1 ? game.drama.run.teamPlace || 2 : data.placement || P?.placement || 2;
+    $('vic-you').textContent = !P ? '' : !played ? 'You watched this one' : place ? `${game.teamSize > 1 ? 'Your team' : 'You'} came #${place} · ${splats}` : !v.won ? `You: ${splats}` : P.kills && !A.king ? splats : '';
+    $('vic-toph').hidden = !v.top.length;
+    $('vic-rows').innerHTML = (played ? pay.rows : []).map((w) => `<li class="${w.id}"><span>${w.html}${w.gain ? ` <b>+${fmt(w.gain)}</b>` : ''}</span>${w.right}${w.bar != null ? `<i class="bar"><i style="width:${Math.round(w.bar * 100)}%"></i></i>` : ''}</li>`).join('');
     const has = game.highlights.has('all'), hasMe = !game.online && game.highlights.has('me');
     $('vic-reel').hidden = !has; $('vic-reel-me').hidden = !hasMe;
-    $('vic-reel').firstChild.textContent = game.online ? '▶ Watch the round highlights ' : '▶ Watch the highlights ';
-    $('vic-go').textContent = game.online ? 'Hide' : 'Continue';
+    // (0.96) offline: play again, the highlights, the menu; online the vote's buttons, the highlights, hide
+    $('vic-play').hidden = $('vic-menu').hidden = game.online;
+    $('vic-go').hidden = !game.online;
     $('vic-vote').hidden = !game.online;
     victory.hidden = false; touch.hidden = true; input.exitLock();
+    victory.scrollTop = 0;
     if (!again) {
-      confetti(v.color);
-      const acts = $('vic-acts');
-      acts.classList.add('wait'); setTimeout(() => acts.classList.remove('wait'), 1300); // (no click goes through by accident)
-      if (v.won) sfx.play('win', null, 0.8);
+      if (v.won) confetti(v.color); else $('vic-confetti').textContent = '';
+      lockButtons($('vic-acts'));
+      game.drama.clear();
     }
     renderRematch();
   }
   function hideVictory() { victory.hidden = true; $('vic-confetti').textContent = ''; }
   const afterVictory = () => { // off the winner screen: offline the end card, online back to the room (the vote bar stays up)
     hideVictory();
-    if (!game.online) showEndCard();
+    if (!game.online) { if (playing) showEndCard(); }
     else if (playing && input.isTouch) touch.hidden = false;
   };
   const watchHighlights = (mode = 'all') => {
     if (victory.hidden || !game.highlights.has(mode)) return;
     hideVictory();
     if (game.online) playReel(mode, () => { if (playing && game.online && game.round?.state === 'over' && vicData) showVictory(vicData, vicCoins, true); }, { live: true, max: 4, mine: true, title: 'Round highlights' });
-    else playReel(mode);
+    else playReel(mode, () => { if (playing && !game.online && game.state === 'over' && vicData) showVictory(vicData, vicCoins, true); }); // (0.96: back to this card)
   };
   $('vic-reel').addEventListener('click', () => watchHighlights('all'));
   $('vic-reel-me').addEventListener('click', () => watchHighlights('me'));
   $('vic-go').addEventListener('click', afterVictory);
+  $('vic-play').addEventListener('click', () => start());
+  $('vic-menu').addEventListener('click', toMenu);
   $('vic-again').addEventListener('click', () => voteRematch(1));
   $('vic-new').addEventListener('click', () => voteRematch(2));
   $('vic-gg').addEventListener('click', () => game.net?.say('GG! 🍅'));
   addEventListener('keydown', (e) => {
-    if (victory.hidden || e.target?.closest?.('input, textarea') || $('vic-acts').classList.contains('wait')) return;
+    if (e.repeat || e.defaultPrevented || e.target?.closest?.('input, textarea')) return; // (0.96: the key that ended the highlights is used up)
+    if (!playing || victory.hidden || $('vic-acts').classList.contains('wait')) return;
     if (e.code === 'KeyH') { watchHighlights('all'); e.preventDefault(); }
-    else if (!game.online && (e.code === 'Enter' || e.code === 'Escape')) { afterVictory(); e.preventDefault(); }
+    else if (!game.online && e.code === 'Enter' && !e.target?.closest?.('.vic-card button')) { start(); e.preventDefault(); } // (0.96: Enter on a button picked with Tab is that button's)
+    else if (!game.online && e.code === 'Escape') { toMenu(); e.preventDefault(); }
   });
 
   // (0.82) The touch controls back on a touch screen, once nothing is in front of them: online, the winner
@@ -1224,15 +1298,16 @@ function boot() {
   const showTouch = () => { if (playing && input.isTouch && victory.hidden && pause.hidden && !game.highlights.playing && !game.spectator.active) touch.hidden = false; };
   game.onMatchEvent = (type, data) => {
     if (type === 'start' || type === 'joined') tips.newMatch(); // (0.89)
-    if (type === 'start') { pay.due = !game.online; pay.kills = game.player?.kills || 0; $('end-coins').textContent = '+0'; $('end-receipt').textContent = ''; hideVictory(); if (game.online) sfx.play('ready', null, 0.7); showTouch(); modeButtons(); }
-    if (type === 'joined') { pay.due = true; pay.kills = game.player?.kills || 0; }
+    if (type === 'start') { pay.last = null; pay.rows = []; pay.due = !game.online; pay.kills = game.player?.kills || 0; $('end-coins').textContent = '+0'; $('end-receipt').textContent = ''; hideVictory(); if (game.online) sfx.play('ready', null, 0.7); showTouch(); modeButtons(); }
+    if (type === 'joined') { pay.last = null; pay.rows = []; pay.due = true; pay.kills = game.player?.kills || 0; }
     if (type === 'roundOver') { // online: the round ended; coins for it if I played
       if (!input.isTouch) input.exitLock(); // (0.69: the mouse is free for the vote: play again or a new vote)
       const r = playing ? payOut(data.placement, data.won) : null;
+      if (playing) { data.won = data.won && !!r; game.drama.onOver(data.won, !!r); } // (0.96: somebody who only watched didn't win it)
       // (0.70) the winner screen (with the vote: play again or a new vote); the round's highlights only if you
       // choose to watch them (the next round waits for whoever does)
       const id = game.round?.id;
-      setTimeout(() => { if (playing && game.online && game.round?.state === 'over' && game.round.id === id && !game.round.fresh) showVictory(data, r); }, 900);
+      setTimeout(() => { if (playing && game.online && game.round?.state === 'over' && game.round.id === id && !game.round.fresh) showVictory(data, r); }, data.won ? 1800 : 900);
       return;
     }
     if (type === 'joined') { loadout.hidden = true; showTouch(); return; } // online: dropped into a round (0.82: the touch controls back, whatever hid them)
@@ -1242,28 +1317,30 @@ function boot() {
       return;
     }
     if (type === 'playerDown') {
-      const k = data.killer ? `${data.killer.name} got you` : 'The kitchen got you';
+      renderLoss(game.drama.loss);
       $('end-title').textContent = 'Splatted!';
-      $('end-sub').textContent = data.note ? `${k}. ${data.note}` : `${k}. You placed #${data.placement} of ${TITANS}.`;
+      $('end-sub').textContent = data.note || ''; $('end-sub').hidden = !data.note;
       $('end-kills').textContent = game.player.kills;
       $('end-place').textContent = `#${data.placement}`;
       payOut(data.placement, false);
       $('spectate').hidden = false;
       const n = game.matchNo; // (0.86) only if it's still that match (Play again in the spectator bar starts another)
-      setTimeout(() => { if (game.matchNo === n && playing && !game.highlights.playing) showEndCard(); }, 1400);
+      setTimeout(() => { if (game.matchNo === n && playing && !game.highlights.playing && game.state !== 'over') showEndCard(); }, 900); // (0.96: it was 1.4 s)
     }
     if (type === 'over') {
       const won = data.won ?? (data.winner && data.winner === game.player);
+      renderLoss(null); $('end-sub').hidden = false;
       $('end-title').textContent = won ? "Chef's Kiss!" : 'Match over';
       $('end-sub').textContent = data.team ? `${data.team} wins${game.mode === 'pots' ? ' Cooking Pot Wars' : ''}${won ? '! Your team took it.' : '.'}`
         : won ? 'Last Bite Standing. The whole kitchen is yours.' : `${data.winner ? data.winner.name : 'Nobody'} took the Last Bite.`;
       $('end-kills').textContent = game.player.kills;
       $('end-place').textContent = `#${game.player.placement || 1}`;
-      const r = payOut(won ? 1 : game.player.placement || 2, !!won);
+      const r = payOut(won ? 1 : game.player.placement || 2, !!won) || pay.last;
+      game.drama.onOver(!!won); // (0.96)
       $('spectate').hidden = true;
       // (0.70) the winner screen first; then you choose: the match's highlights, or straight to the card
       const n = game.matchNo;
-      setTimeout(() => { if (game.matchNo === n && playing && !game.highlights.playing) { end.hidden = true; showVictory({ ...data, won: !!won }, r); } }, 1400);
+      setTimeout(() => { if (game.matchNo === n && playing && !game.highlights.playing) { end.hidden = true; showVictory({ ...data, won: !!won }, r); } }, won ? 2000 : 1000); // (0.96: a win gets its sprinkles first)
     }
   };
 
@@ -1515,12 +1592,15 @@ function boot() {
   daily.onDone = (c, text) => {
     const el = $('chalpop');
     el.innerHTML = `<small>Daily challenge done · +${c.coins} coins</small>${text}`;
+    el.style.top = ''; // (0.96) below the scoreboard, where they'd meet (a phone on its side)
+    const b = el.getBoundingClientRect(), s = $('scores').getBoundingClientRect();
+    if (s.height && b.left < s.right && b.right > s.left && b.top < s.bottom && b.bottom > s.top) el.style.top = `${Math.round(s.bottom + 6)}px`;
     el.classList.add('on'); clearTimeout(chalT); chalT = setTimeout(() => el.classList.remove('on'), 3800);
     sfx.play('coin', null, 1); sfx.streakN = 3; sfx.play('streak', null, 0.6);
   };
   const renderDaily = () => {
     const all = daily.list.every((c) => c.done);
-    const html = `<h3>Daily challenges <small>${all ? 'All done! ' : ''}New ones in ${daily.hoursLeft()} h</small></h3>`
+    const html = `<h3>Daily challenges <small>${all ? `All done! New ones in ${daily.hoursLeft()} h` : `${daily.hoursLeft()} h left`}</small></h3>`
       + daily.list.map((c) => `<div class="ch${c.done ? ' done' : ''}"><span>${c.done ? '✓ ' : ''}${daily.text(c)}</span><em>${c.done ? 'Done' : `${fmt(c.have)} / ${fmt(c.goal)} · +${c.coins}`}</em><span class="bar"><i style="width:${Math.round((c.have / c.goal) * 100)}%"></i></span></div>`).join('');
     for (const id of ['daily', 'daily-float']) { const el = $(id); if (el) el.innerHTML = html; }
   };

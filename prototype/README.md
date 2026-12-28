@@ -63,6 +63,17 @@ You play one Tiny Titan against 11 bots across the whole Grand Kitchen. You drop
 
 ## Run it
 
+**Version 0.96: you can tell what's happening**
+
+- **Who hit you:** a curved mark in the food's colour, with its icon, turns toward whoever threw it. The red flash over the whole screen is now a glow at the edges. Food flying at you gets a brighter trail, a near miss whizzes past, and homing food beeps faster as it closes in.
+- **One clear splat moment:** a small chip under the crosshair says who you splatted, how many are left and what you earned, with one title above it ("LONG LOB 31 m", "REVENGE!", "BANK SHOT"). Messages wait their turn instead of printing over each other, and damage numbers stand beside the name plate.
+- **Finding your way:** a blue bubble arrow with metres points to the nearest spot that's safe from the Soap Tide, and markers show the Golden Lunchbox and whoever carries its Legendary.
+- **Sounds:** five splat sounds chosen by the food that lands, deeper hits for bigger damage, and your own sounds are never cut off by a busy fight. All of them are still made in code.
+- **A match with a shape:** 3, 2, 1, "FOOD FIGHT!" as you land, "Top 3!", then "FINAL BITE: You vs …" with the last rival marked. The fight starts when the countdown ends, even if someone is still gliding, so the drop takes about 5 s (it was up to 10).
+- **Winning and losing:** a gold card with a big cup and confetti, or a quiet dark card with your place. When you're splatted, the card says who did it, with which food, from how far, how much health they had left, and gives one tip against it.
+- **Play again:** one tap (or Enter) on the last card. The front door has one big PLAY that starts your last mode, map and team size; "Choose mode" opens the rest, with shorter descriptions.
+- **Code:** `src/drama.js` runs the countdown, milestones and end cards; `src/hud-css.js` holds the HUD's styles; the build now squeezes the page's styles.
+
 **Version 0.95: better fights** (`src/combat.js`, `src/feel.js`, `src/lunchbox.js`, `src/bots.js`, `src/game.js`, `src/actors.js`, `src/utensils.js`, `src/foods.js`, `src/legendary.js`, `src/camfx.js`)
 
 - **Food combos** (`combat.js`): SHATTER (hit a frozen Titan: +60%, 5 to 40), FLAMBÉ (chili on a Titan dripping with juice: +15) and POPPED (hit a Titan a blast sent flying, while they are in the air: +35%, 5 to 30). One per hit, and one on the same Titan every 3 s.

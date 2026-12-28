@@ -5,9 +5,12 @@ import {
   G, FLOOR_BOUNDS, clamp, solidAt, groundHeight, resolveHorizontal, segSegDist2, segPointDist2, forwardOf,
 } from './core.js';
 import { FOODS, makeFoodMesh, SHOOTER_SHOTS } from './foods.js';
+import { foodRoot } from './challenges.js';
 
 const _a = new THREE.Vector3(), _b = new THREE.Vector3(), _h = new THREE.Vector3(), _c = new THREE.Vector3();
 const _prev = new THREE.Vector3(), _f = new THREE.Vector3(), _t = new THREE.Vector3();
+
+const MISS = 2.2, HOMES = 25, AIMED = 2.2; // (0.96) m: food this close to your head is a near miss; how far off homing food is told; a throw that would pass this close is meant for you
 
 export class Projectiles {
   constructor(game) {
@@ -87,6 +90,7 @@ export class Projectiles {
 
   update(dt) {
     for (const p of this.list) this._step(p, dt);
+    this._warn(dt);
     for (let i = this.list.length - 1; i >= 0; i--) {
       const p = this.list[i];
       if (!p.done) continue;
@@ -94,6 +98,45 @@ export class Projectiles {
       if (p.u) this.game.utensils.end(p);
       this.list.splice(i, 1);
     }
+  }
+
+  // (0.96) What's coming at you: food homing in on you (the nearest: feel.js points at it), a throw that would hit you
+  // (its trail), and food that just went past your head.
+  _warn(dt) {
+    const g = this.game, P = g.player;
+    this.homing = null;
+    if (!P || !P.alive) return;
+    let near = HOMES;
+    const hx = P.pos.x, hy = P.pos.y + 1.72, hz = P.pos.z;
+    for (const p of this.list) {
+      if (p.done || p.attached || p.stuck || p.owner === P || g.teammates(P, p.owner)) continue;
+      const dx = hx - p.pos.x, dy = hy - p.pos.y, dz = hz - p.pos.z, d = Math.sqrt(dx * dx + dy * dy + dz * dz);
+      if (p.seek === P && d < near) { near = d; this.homing = p; }
+      // past its closest: how close was it? (worked back along its flight, so a fast one isn't missed between two steps)
+      const v = p.vel.length();
+      if (!p.missed && v > 6 && d < MISS + v * dt * 1.5 && !p.hitSet.has(P)) {
+        const along = (dx * p.vel.x + dy * p.vel.y + dz * p.vel.z) / v;
+        if (along < 0 && -along <= Math.min(p.life * v, v * dt * 1.5) + 0.01) {
+          p.missed = true; // (told once, or not at all)
+          if (d * d - along * along < MISS * MISS) { _c.copy(p.pos).addScaledVector(p.vel, along / v); g.feel.whizz?.(_c); }
+        }
+      }
+      if ((p.aimT = (p.aimT || 0) - dt) <= 0) { p.aimT = 0.1; p.aimedAtPlayer = p.seek === P || this._aimed(p, P); }
+      if (p.aimedAtPlayer && v > 6) {
+        const gap = 0.75 / Math.max(0.35, g.fx.scale);
+        for (p.trail = (p.trail || 0) + v * dt; p.trail > gap; p.trail -= gap) g.fx.comet(p.pos, p.vel, foodRoot(p.food), p.radius, p.trail / v);
+      }
+    }
+  }
+  // Would it pass within reach of you, as it flies now?
+  _aimed(p, P) {
+    const v = p.vel, h2 = v.x * v.x + v.z * v.z;
+    if (h2 < 16) return false;
+    const dx = P.pos.x - p.pos.x, dz = P.pos.z - p.pos.z, t = (dx * v.x + dz * v.z) / h2;
+    if (t <= 0 || t > 3) return false;
+    const mx = dx - v.x * t, mz = dz - v.z * t;
+    if (mx * mx + mz * mz > AIMED * AIMED) return false;
+    return Math.abs((p.roll ? p.pos.y : p.pos.y + v.y * t - 0.5 * G * p.gravity * t * t) - P.pos.y - 1) < 3;
   }
 
   _end(p) { p.done = true; }
@@ -181,7 +224,7 @@ export class Projectiles {
     m.position.copy(p.pos);
     const s = 1 + Math.max(0, 0.6 - p.fuse) * 0.6 + Math.sin(game.time * (30 - p.fuse * 10)) * 0.06;
     m.scale.setScalar(s);
-    if (p.fuse <= 0) { m.scale.setScalar(1); this._scaled(p, () => food.detonate(p, game)); this._end(p); }
+    if (p.fuse <= 0) { m.scale.setScalar(1); game.sfx.food = foodRoot(p.food); this._scaled(p, () => food.detonate(p, game)); game.sfx.food = null; this._end(p); }
   }
 
   // Banana: curve outward, then home back to the thrower's hand.
@@ -258,6 +301,11 @@ export class Projectiles {
   // A food's impact, with the thrower's utensil before and after it. Damage dealt inside is
   // scaled by the projectile's utensil multiplier (and crits / peel layers).
   _impact(p, food, hit) {
+    const s = this.game.sfx, was = s.food; // (0.96) its splat sounds like it
+    s.food = foodRoot(p.food);
+    try { return this._impact1(p, food, hit); } finally { s.food = was; }
+  }
+  _impact1(p, food, hit) {
     // (0.48) someone else's carrot, berry or grape hitting one of my Titans: just the splash here (their
     // game decides the hit, its damage and what it does to them: see SHOOTER_DECIDES)
     const inert = p.remote && SHOOTER_SHOTS.has(p.food) && hit.actor && !hit.actor.isRemote;

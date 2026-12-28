@@ -6,9 +6,9 @@ const TIPS = {
   throw: ['<b>Click</b> to throw the food in your hand. <b>Hold</b> first to throw harder and further.', 'Hold the <b>aim stick</b> to aim and charge, let go to throw.'],
   grab: ['Run over food to pick it up. <b>1-5</b> or the <b>mouse wheel</b> switch what you hold.', 'Run over food to pick it up. Turn or tap the <b>food plate</b> to switch.'],
   dash: ['Under fire? <b>C</b> dashes out of the way, <b>Space</b> jumps (twice in the air).', 'Under fire? <b>Dash</b> out of the way, or <b>jump</b> (twice in the air).'],
-  ult: ['Your food has a <b>super move</b>: press <b>Q</b>.', 'Your food has a <b>super move</b>: tap <b>Alt</b>.'],
-  heal: ['Hurt? Hold your <b>banana</b> and press <b>Q</b> to eat it: <b>+30 health</b>.', 'Hurt? Hold your <b>banana</b> and tap <b>Alt</b> to eat it: <b>+30 health</b>.'],
-  tide: ['The <b>Soap Tide</b> hurts: get inside the circle (the <b>map</b>, top left, shows where).', 'The <b>Soap Tide</b> hurts: get inside the circle (tap the <b>map</b> to see it).'],
+  ult: ['Your food has a <b>super move</b>: press <b>Q</b>.', 'Your food has a <b>super move</b>: tap the button with your food\'s move.'],
+  heal: ['Hurt? Hold your <b>banana</b> and press <b>Q</b> to eat it: <b>+30 health</b>.', 'Hurt? Hold your <b>banana</b> and tap <b>Eat</b>: <b>+30 health</b>.'],
+  tide: ['The <b>Soap Tide</b> hurts. Follow the <b>blue bubble arrow</b> to safety.', 'The <b>Soap Tide</b> hurts. Follow the <b>blue bubble arrow</b> to safety.'],
   utensil: ['A <b>utensil</b> is close: walk over it. It changes how your food flies (<b>6-8</b> switch).', 'A <b>utensil</b> is close: walk over it. It changes how your food flies.'],
 };
 const MAX_SEEN = 2, SHOW = 5.5, GAP = 9;

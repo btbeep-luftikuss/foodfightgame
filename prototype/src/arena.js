@@ -144,7 +144,7 @@ export class Arena {
     const sudden = this.clock() >= MATCH_LEN;
     if (victim === g.player) {
       g.spectator.focusNext = killer && killer.alive ? killer : null;
-      g.feel.event('splatted', { title: 'Splatted!', sub: `${killer && killer !== victim ? `by ${esc(killer.name)} · ` : ''}back in ${RESPAWN} s`, dur: 2.4 });
+      g.feel.event('splatted', { title: 'Splatted!', sub: `${g.drama?.loss ? `${g.drama.loss.how} · ` : killer && killer !== victim ? `by ${esc(killer.name)} · ` : ''}back in ${RESPAWN} s`, dur: 2.4 });
     } else if (mine) g.feel.splat({ ...mine, note: `${esc(victim.name)}${this.squads ? ` · ${TEAMS[g.player.team]?.short || ''} +1` : ''}` });
     if (sudden && !g.online && this.decided()) this.finish();
   }

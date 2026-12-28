@@ -40,6 +40,22 @@ export function matchReward({ kills = 0, placement = 12, titans = 12, won = fals
   return { lines, total: lines.reduce((t, l) => t + l[1], 0) };
 }
 
+// (0.96) Your best numbers so far, on this device: { hit: metres, streak, damage, splats, place (lower is better) }.
+// note() says whether v beats the best (the first one counts too) and remembers it.
+export class Records {
+  constructor() { try { this.best = JSON.parse(read('tt-best') || '{}') || {}; } catch { this.best = {}; } if (typeof this.best !== 'object') this.best = {}; }
+  note(k, v, lower = false) {
+    const b = this.best[k], ok = !Number.isFinite(b) || (lower ? v < b : v > b);
+    if (ok) { this.best[k] = v; write('tt-best', JSON.stringify(this.best)); }
+    return ok;
+  }
+}
+// The next box worth saving for: { box, need } (need 0: you can open it now), or null when every box is complete.
+export function nextBox(wallet) {
+  const open = PACKS.filter((B) => !wallet.boxDone(B.id)).sort((a, b) => a.price - b.price);
+  return open.length ? { box: open[0], need: Math.max(0, open[0].price - wallet.coins) } : null;
+}
+
 const read = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
 const write = (k, v) => { try { localStorage.setItem(k, v); } catch { /* storage blocked: this visit only */ } };
 
