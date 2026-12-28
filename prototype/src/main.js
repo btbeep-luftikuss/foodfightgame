@@ -81,7 +81,7 @@ function renderIcons() {
   } catch { return icons; }
   r.setSize(128, 128, false);
   r.outputColorSpace = THREE.SRGBColorSpace;
-  r.toneMapping = THREE.ACESFilmicToneMapping;
+  r.toneMapping = THREE.NeutralToneMapping;
   const scene = new THREE.Scene();
   const pm = new THREE.PMREMGenerator(r);
   scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
@@ -154,8 +154,8 @@ function boot() {
   renderer.setPixelRatio(quality.pixelRatio);
   renderer.setSize(innerWidth, innerHeight, false);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  renderer.toneMapping = THREE.NeutralToneMapping;
+  renderer.toneMappingExposure = 1.0;
   renderer.shadowMap.enabled = !!quality.shadows;
   renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.shadowMap.autoUpdate = false; // Medium bakes the static scenery once; High refreshes at 30 Hz
@@ -634,7 +634,7 @@ function boot() {
     try { r = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch { box.hidden = true; return; }
     r.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
     r.outputColorSpace = THREE.SRGBColorSpace;
-    r.toneMapping = THREE.ACESFilmicToneMapping;
+    r.toneMapping = THREE.NeutralToneMapping;
     box.appendChild(r.domElement);
     const scene = new THREE.Scene();
     const pm = new THREE.PMREMGenerator(r);
@@ -1391,6 +1391,7 @@ function boot() {
   // is remembered per preset. A fixed Resolution setting turns it off.
   const _dbs = new THREE.Vector2();
   const lite = new LiteShading();
+  window.__lite = lite; // (for brightness checks)
   const render0 = renderer.render.bind(renderer);
   renderer.render = (s, c) => { // (the match's scene drawn in lite shading when the tier says so, tiny things skipped)
     if (s !== scene) return render0(s, c);

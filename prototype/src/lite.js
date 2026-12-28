@@ -44,10 +44,10 @@ export class LiteShading {
     if (!lite && !cull) return;
     const env = scene.environment ? (scene.environmentIntensity ?? 1) : 0;
     if (lite) {
-      this.fill.intensity = 2.9 * env; // the light the environment map gave: an even fill ...
+      this.fill.intensity = 1.15 * env; // the light the environment map gave: an even fill ...
       scene.add(this.fill);
     }
-    const boost = 1.1 * env; // ... and a brighter sky/ground light
+    const boost = 0.42 * env; // ... and a brighter sky/ground light
     const sw = this.swapped, lights = this.lights, hid = this.hidden;
     // pixels across per metre of size at a metre away: half the drawing height over tan(half the field of view)
     const k = cull ? heightPx / Math.tan((camera.fov * Math.PI) / 360) / (this.cullPx * (camera.zoom || 1)) : 0, cp = camera?.position;
@@ -113,7 +113,7 @@ export class LiteShading {
     }
     for (const p of LIVE) l[p] = m[p];
     l.color.copy(m.color);
-    if (m.metalness > 0.5) l.color.multiplyScalar(k ? 0.85 : 0.6); // (a metal was mostly its reflection)
+    if (m.metalness > 0.5) l.color.multiplyScalar(k ? 0.62 : 0.42); // (a metal was mostly its reflection)
     l.emissive.copy(m.emissive);
     l.map = m.map;
     return l;

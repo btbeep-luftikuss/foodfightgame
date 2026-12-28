@@ -1,10 +1,10 @@
 // The Grand Kitchen at 1:40 scale (GDD 2.2, 9): the island, the back counter with sink,
 // stove and fridge, the dining table and the whole floor are playable.
 import * as THREE from 'three';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { G, COUNTER, FLOOR_Y, addBox, addCyl, clearColliders, groundHeight, rand, clamp, withSeed } from './core.js';
 import { Stains, setSoap } from './stains.js';
+import { makeEnv, cloneMat, bakeAO, contactShadows } from './look.js';
 import { buildBackyard, BACKYARD_REGIONS } from './map-backyard.js';
 import { buildTestWorld, TEST_REGIONS } from './map-test.js';
 import { buildRestaurant, RESTAURANT_REGIONS } from './map-restaurant.js';
@@ -242,6 +242,9 @@ export class World {
     // timings (they used to be random per computer, so obstacles stood in different places)
     withSeed(`map:${this.mapId}`, () => this._build(renderer));
     this.drawCallsBefore = this._countMeshes();
+    this.scene.updateMatrixWorld(true);
+    bakeAO(this.scene); // (0.94, look.js: scenery darkens towards its foot, and sits in a soft shadow)
+    contactShadows(this.scene);
     this._mergeStatic();
     // food stains on every surface (built after all colliders exist)
     this.stains = new Stains(this.scene, this.quality, { minX: -245, maxX: 245, minZ: -178, maxZ: 170, floorY: F, wallTop: F + 110 });
@@ -285,13 +288,11 @@ export class World {
     const R = this.real;
     R.background = new THREE.Color('#e8d6bd');
     R.fog = new THREE.Fog('#e8d6bd', 240, 720);
-    const pmrem = new THREE.PMREMGenerator(renderer);
     R.environment?.dispose();
-    R.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-    R.environmentIntensity = 0.55;
-    pmrem.dispose();
-    s.add(new THREE.HemisphereLight('#fff3e0', '#6b4a2e', 0.9));
-    const sun = new THREE.DirectionalLight('#ffe0b0', 2.6);
+    R.environment = makeEnv(renderer, 'kitchen');
+    R.environmentIntensity = 0.85;
+    s.add(new THREE.HemisphereLight('#fff8ee', '#9a8794', 1.25));
+    const sun = new THREE.DirectionalLight('#ffeed6', 2.6);
     sun.position.set(-110, 190, -120); // pouring in through the window over the sink
     sun.target.position.set(0, -20, 0);
     s.add(sun, sun.target);
@@ -323,7 +324,7 @@ export class World {
     m.glass = new THREE.MeshPhysicalMaterial({ color: '#d8ecff', roughness: 0.05, transparent: true, opacity: 0.68, clearcoat: 1, depthWrite: false, side: THREE.DoubleSide }); // (0.40) mostly solid, from both sides (it was 0.36: you saw straight through)
     m.jam = new THREE.MeshPhysicalMaterial({ color: '#8e0f2c', roughness: 0.2, clearcoat: 1, sheen: 0.4 });
     m.dark = new THREE.MeshStandardMaterial({ color: '#2b2a2e', roughness: 0.6 });
-    m.ceiling = new THREE.MeshStandardMaterial({ color: '#f4ede2', roughness: 0.9 });
+    m.ceiling = new THREE.MeshStandardMaterial({ color: '#f6f0e6', roughness: 0.9, emissive: '#fff1dc', emissiveIntensity: 0.28 }); // (light bounced up from the floor)
     m.lamp = new THREE.MeshBasicMaterial({ color: '#fff7e0' });
     m.walnut = new THREE.MeshStandardMaterial({ color: '#7a4a2a', roughness: 0.45 });
     m.walnutTop = new THREE.MeshPhysicalMaterial({ color: '#8a5530', roughness: 0.3, clearcoat: 0.6, clearcoatRoughness: 0.2 });
@@ -1254,7 +1255,7 @@ export class World {
       for (const m of [].concat(o.material || [])) {
         if (seen.has(m)) continue;
         seen.add(m);
-        for (const k of ['map', 'emissiveMap', 'normalMap', 'roughnessMap']) if (m[k] && !seen.has(m[k])) { seen.add(m[k]); m[k].dispose(); }
+        for (const k of ['map', 'emissiveMap', 'normalMap', 'roughnessMap']) if (m[k] && !m[k].userData?.shared && !seen.has(m[k])) { seen.add(m[k]); m[k].dispose(); }
         m.dispose();
       }
     });
@@ -1287,7 +1288,7 @@ export class World {
       if (!o.isMesh || o.isInstancedMesh || Array.isArray(o.material)) return;
       const m = o.material;
       if (m.side !== THREE.FrontSide || m.transparent || !open(o.geometry)) return;
-      if (!swap.has(m)) { const c = m.clone(); c.side = THREE.DoubleSide; swap.set(m, c); }
+      if (!swap.has(m)) { const c = cloneMat(m); c.side = THREE.DoubleSide; swap.set(m, c); }
       o.material = swap.get(m);
     });
   }
@@ -1366,7 +1367,7 @@ export class World {
     for (const o of this.scene.children) {
       if (!o.isMesh || o.isInstancedMesh || !(o.userData.world || o.userData.merged) || o.userData.dyn || !o.visible) continue;
       const m = o.material;
-      if (Array.isArray(m) || !m.isMeshStandardMaterial || m.transparent || m.map || m.alphaMap || m.onBeforeCompile !== THREE.Material.prototype.onBeforeCompile) continue;
+      if (Array.isArray(m) || !m.isMeshStandardMaterial || m.transparent || m.map || m.alphaMap || (m.onBeforeCompile !== THREE.Material.prototype.onBeforeCompile && !m.userData.look)) continue; // (0.94: fine surface detail is dropped there)
       if (m.emissiveIntensity > 0 && m.emissive.r + m.emissive.g + m.emissive.b > 0.004) continue; // (glows, and may change)
       const g = o.geometry;
       if (!g.attributes.position || !g.attributes.normal) continue;
@@ -1386,7 +1387,7 @@ export class World {
       for (const [o, g] of parts) {
         const m = o.material, pos = g.attributes.position, nor = g.attributes.normal, vc = m.vertexColors && g.attributes.color;
         nm.getNormalMatrix(o.matrixWorld);
-        col.copy(m.color); if (m.metalness > 0.5) col.multiplyScalar(0.85); // (as lite.js draws it)
+        col.copy(m.color); if (m.metalness > 0.5) col.multiplyScalar(0.62); // (as lite.js draws it)
         for (let i = 0; i < pos.count; i++, at++) {
           v.fromBufferAttribute(pos, i).applyMatrix4(o.matrixWorld); P[at * 3] = v.x; P[at * 3 + 1] = v.y; P[at * 3 + 2] = v.z;
           v.fromBufferAttribute(nor, i).applyMatrix3(nm).normalize(); N[at * 3] = v.x; N[at * 3 + 1] = v.y; N[at * 3 + 2] = v.z;

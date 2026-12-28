@@ -12,7 +12,7 @@
 //     wine (slippery), a tipped-over mop bucket (wet), a fork, a dinner roll.
 // It uses the kitchen's frame (floor at FLOOR_Y, the same footprint), so everything else just works.
 import * as THREE from 'three';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { makeEnv } from './look.js';
 import { addBox, addCyl, rand } from './core.js';
 import { canvasTex, paint, mixHex, lumpy, closedTube, F } from './world.js';
 
@@ -126,13 +126,11 @@ export function buildRestaurant(W) {
   // ---------------------------------------------------------------- evening light
   R.background = new THREE.Color('#2b1d16');
   R.fog = new THREE.Fog('#3a281d', 260, 780);
-  const pmrem = new THREE.PMREMGenerator(W.renderer);
   R.environment?.dispose();
-  R.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  R.environmentIntensity = 0.5;
-  pmrem.dispose();
-  S.add(new THREE.HemisphereLight('#ffe2b8', '#4a2e1e', 0.85));
-  const sun = new THREE.DirectionalLight('#ffd6a0', 2.3); // the warm glow of the chandeliers, as one light
+  R.environment = makeEnv(W.renderer, 'restaurant');
+  R.environmentIntensity = 1.15;
+  S.add(new THREE.HemisphereLight('#ffeedb', '#7a5c68', 1.5));
+  const sun = new THREE.DirectionalLight('#fff0de', 2.5); // the warm glow of the chandeliers, as one light
   sun.position.set(90, 210, 150);
   sun.target.position.set(0, -20, 0);
   S.add(sun, sun.target);

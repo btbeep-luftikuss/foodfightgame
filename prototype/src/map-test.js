@@ -3,7 +3,7 @@
 // white block at the back with two launch pads up to it, and the giant tomato on top as a target.
 // It uses the kitchen's frame (the floor at FLOOR_Y, the same footprint), so everything else just works.
 import * as THREE from 'three';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { makeEnv } from './look.js';
 import { addBox } from './core.js';
 import { canvasTex, F } from './world.js';
 
@@ -25,11 +25,9 @@ export function buildTestWorld(W) {
   const S = W.scene, R = W.real, m = W.mats;
   R.background = new THREE.Color('#eef1f5');
   R.fog = new THREE.Fog('#eef1f5', 320, 900);
-  const pmrem = new THREE.PMREMGenerator(W.renderer);
   R.environment?.dispose();
-  R.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  R.environment = makeEnv(W.renderer, 'studio');
   R.environmentIntensity = 0.3;
-  pmrem.dispose();
   S.add(new THREE.HemisphereLight('#ffffff', '#b9c4d4', 0.75));
   const sun = new THREE.DirectionalLight('#ffffff', 1.5);
   sun.position.set(-120, 200, 90);

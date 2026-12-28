@@ -4,7 +4,7 @@
 // gets you Wet, a picnic blanket spread with giant food, two trees and a hedge for cover.
 // It uses the kitchen's frame (lawn at FLOOR_Y, the same footprint), so everything else just works.
 import * as THREE from 'three';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { makeEnv } from './look.js';
 import { addBox, addCyl, rand } from './core.js';
 import { canvasTex, paint, mixHex, lumpy, F } from './world.js';
 
@@ -61,12 +61,10 @@ export function buildBackyard(W) {
   // ---------------------------------------------------------------- sky and sun
   R.background = new THREE.Color('#9fd3f2');
   R.fog = new THREE.Fog('#cde8f6', 260, 820);
-  const pmrem = new THREE.PMREMGenerator(W.renderer);
   R.environment?.dispose();
-  R.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  R.environmentIntensity = 0.6;
-  pmrem.dispose();
-  S.add(new THREE.HemisphereLight('#e3f3ff', '#5d8a3a', 1.05));
+  R.environment = makeEnv(W.renderer, 'backyard');
+  R.environmentIntensity = 0.75;
+  S.add(new THREE.HemisphereLight('#e8f4ff', '#7fa05a', 1.25));
   const sun = new THREE.DirectionalLight('#fff0d2', 3.0);
   sun.position.set(140, 230, 110);
   sun.target.position.set(0, -20, 0);
