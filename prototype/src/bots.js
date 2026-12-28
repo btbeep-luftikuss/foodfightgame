@@ -167,36 +167,9 @@ export class BotBrain {
       }
       if (it) { this.goal = it.pos.clone(); this.goalKind = 'item'; }
     }
-    // (0.79) Gone Rotten: the Fresh run from the Rotten and claim the zone; the Rotten hunt the nearest Fresh
-    const A = g.arena;
-    if (A?.rottenMode && g.state === 'play' && A.rot.roles && !(this.goalKind === 'item' && !food)) {
-      if (a.rotten) {
-        let prey = null, pd = Infinity;
-        for (const o of g.actors) {
-          if (o === a || !o.alive || o.rotten) continue;
-          const Z = A.zonePos(), inZone = Z && Math.hypot(o.pos.x - Z.x, o.pos.z - Z.z) < 9 ? 25 : 0; // (whoever is claiming the zone first)
-          const d = o.pos.distanceTo(a.pos) - inZone;
-          if (d < pd) { pd = d; prey = o; }
-        }
-        if (prey) { this.goal = prey.pos.clone(); this.goalKind = 'hunt'; }
-      } else {
-        let th = null, td = Infinity;
-        for (const o of g.actors) { if (!o.alive || !o.rotten) continue; const d = o.pos.distanceTo(a.pos); if (d < td) { td = d; th = o; } }
-        const Z = A.zonePos(), inZone = Z && Math.hypot(a.pos.x - Z.x, a.pos.z - Z.z) < 6;
-        // run when one is close (braver bots hold the zone a little longer)
-        if (th && td < (inZone ? 6 + (1 - this.skill) * 4 : 12 + this.skill * 3)) {
-          _w.set(a.pos.x - th.pos.x, 0, a.pos.z - th.pos.z).normalize();
-          if (Z) { _q.set(Z.x - a.pos.x, 0, Z.z - a.pos.z).normalize(); if (_q.dot(_w) > -0.2) _w.addScaledVector(_q, 0.4).normalize(); } // (away, and round toward the zone if that's not toward them)
-          const B = FLOOR_BOUNDS;
-          this.goal = new THREE.Vector3(clamp(a.pos.x + _w.x * 16, B.minX + 4, B.maxX - 4), a.pos.y, clamp(a.pos.z + _w.z * 16, B.minZ + 4, B.maxZ - 4)); this.goalKind = 'flee';
-          if (td < 5 && Math.random() < 0.5) this.pendingDodge = true;
-        } else if (Z) {
-          this.goal = Z.clone(); this.goalKind = 'zone';
-        }
-      }
-    }
+    if (g.arena?.rottenMode) g.arena.rot.think(this, now, food); // (0.97) Gone Rotten: hunt, or claim, fight and run (rotten.js)
     // No utensil yet: go open a delivery box (or grab a utensil lying on the floor).
-    if (!this.goal && !a.utensil && food && (!threat || bestD > (scav ? 9 : 16))) {
+    if (!this.goal && !a.utensil && food && !a.rotten && (!threat || bestD > (scav ? 9 : 16))) {
       const u = g.utensils.nearestFor(a, threat ? (scav ? 45 : 30) : 70);
       if (u) { this.goal = u.pos.clone(); this.goalKind = 'item'; }
     }
@@ -814,6 +787,7 @@ export class BotBrain {
     }
     if (it.ladle) a.yaw = yawOf(this.goal.x - a.pos.x, this.goal.z - a.pos.z); // face the pot
 
+    if (this.pendingDodge && a.rotten && !this.dodgeX && !this.dodgeZ) this.pendingDodge = false; // (0.97: Gone Rotten: a pounce is only for catching someone)
     if (this.pendingDodge) {
       it.dodge = true;
       if (this.dodgeX || this.dodgeZ) { it.moveX = this.dodgeX; it.moveZ = this.dodgeZ; this.dodgeX = this.dodgeZ = 0; } // (0.95: this way)

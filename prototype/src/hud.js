@@ -163,7 +163,7 @@ export class HUD {
     else if (game.state === 'lobby') { const c = game.net?.countdown?.(); ico = 'online'; tt = c != null ? `Starting ${Math.ceil(c)}` : 'Lobby'; tip = `Room ${game.net?.roomName || ''}`; } // (0.68)
     else if (game.mode === 'pots' && game.pots.active && game.state !== 'over') { tt = game.pots.pill(); ico = 'titan'; tip = 'Cooking Pot Wars'; }
     else if (game.sandbox?.active) { tt = 'Test World'; tip = 'T: the test tools'; ico = 'titan'; }
-    else if (game.arena?.rottenMode && game.state !== 'over') { tt = game.arena.pill(); urgent = game.arena.rot.state === 2 || (game.state === 'play' && game.arena.freshLeft() <= 2 && game.arena.rot.roles); tip = 'Gone Rotten: the Fresh win with 5 zones, the Rotten when nobody Fresh is left'; ico = 'titan'; } // (0.79)
+    else if (game.arena?.rottenMode && game.state !== 'over') { tt = game.arena.pill(); urgent = game.arena.rot.state === 2 || (game.state === 'play' && game.arena.freshLeft() <= 2 && game.arena.rot.roles); tip = 'Gone Rotten: the Fresh win in the fridge, the Rotten when nobody Fresh is left'; ico = 'titan'; } // (0.79)
     else if (game.arena?.active && game.state !== 'over') { tt = game.arena.pill(); urgent = game.state === 'play' && game.arena.timeLeft() < 30; tip = 'Time left: most splats wins'; ico = 'titan'; }
     else if (game.state === 'over' && game.arena?.active && !game.online) { tt = 'Full time'; tip = 'The match is over'; }
     else if (game.state === 'over' && !game.online) { tt = 'Match over'; tip = 'The match is over'; }
@@ -579,6 +579,11 @@ export class HUD {
     if (L.at && this.clock >= L.at) { L.v = k; L.at = 0; }
     const v = `scaleX(${L.v.toFixed(3)})`;
     if (L.w !== v) { L.w = v; L.el.style.transform = v; }
+  }
+  // (0.97) Gone Rotten: mould creeping in at the edge of the screen, the nearer one of them is (k: 0 to 1).
+  mould(k) {
+    if (!this.mouldEl) { if (!k) return; const el = this.mouldEl = document.createElement('div'); el.className = 'fx-mould'; el.setAttribute('aria-hidden', 'true'); this.edgeEl.before(el); }
+    this.mouldEl.style.opacity = (k * k * 0.95).toFixed(2);
   }
   low(on, hint = '') {
     tog(this.lowEl, 'on', on);

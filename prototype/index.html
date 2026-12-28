@@ -631,6 +631,12 @@ button { font: inherit; color: inherit; }
 .vic-top li b { max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .vic-top li small { color: var(--paper-dim); font-weight: 700; }
 .vic-top li.me { box-shadow: 0 0 0 2px var(--butter); }
+.vic-awards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(116px, 1fr)); gap: 8px; }
+.vic-awards:empty { display: none; }
+.vic-awards li { display: grid; justify-items: center; gap: 1px; padding: 8px 6px; border-radius: 12px; background: rgba(255,255,255,0.07); font-size: 13px; font-weight: 800; }
+.vic-awards li.me { box-shadow: 0 0 0 2px var(--butter); }
+.vic-awards em { font-style: normal; font-size: 22px; line-height: 1.1; } .vic-awards span, .vic-awards small { color: var(--paper-dim); font-size: 12px; font-weight: 700; }
+.vic-awards b { max-width: 116px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .vic-you { margin: 2px 0 0; font-weight: 800; color: var(--butter); }
 .vic-vote { display: grid; justify-items: center; gap: 6px; padding: 8px 12px; border-radius: 14px; background: rgba(255,255,255,0.05); }
 .vic-vote > b { font-family: var(--display); font-weight: 400; font-size: 22px; color: var(--butter); }
@@ -1049,7 +1055,7 @@ body.reeling #hud, body.reeling #touch, body.reeling #end, body.reeling #pause {
   <div class="menu-panel">
     <!-- home -->
     <div class="screen" data-screen="home">
-      <p class="eyebrow">Prototype 0.96 · Clearer hits, better endings</p>
+      <p class="eyebrow">Prototype 0.97 · Gone Rotten, made over</p>
       <h1 class="title"><span class="big">Tiny Titans</span><span class="small">Food Fight</span></h1>
       <p class="lede">You're frog-sized. <b>Food is the only weapon.</b></p>
       <nav class="homenav" aria-label="Main menu">
@@ -1076,7 +1082,7 @@ body.reeling #hud, body.reeling #touch, body.reeling #end, body.reeling #pause {
           <button id="mode-pots" class="mode" type="button" data-mode="pots" aria-pressed="false"><b>Cooking Pot Wars</b><span>Guard your team's pot. Smash theirs.</span></button>
           <button id="mode-squads" class="mode" type="button" data-mode="squads" aria-pressed="false"><b>Squads</b><span>Two teams, 4 minutes. Most splats wins.</span></button>
           <button id="mode-king" class="mode" type="button" data-mode="king" aria-pressed="false"><b>King of the Utensil</b><span>Fight over two Legendary utensils.</span></button>
-          <button id="mode-rotten" class="mode" type="button" data-mode="rotten" aria-pressed="false"><b>Gone Rotten</b><span>Run from the Rotten and claim 5 zones.</span></button>
+          <button id="mode-rotten" class="mode" type="button" data-mode="rotten" aria-pressed="false"><b>Gone Rotten</b><span>Escape the Rotten, or join the hunt.</span></button>
         </div>
         <p id="mode-rules" class="mode-rules" aria-live="polite"></p>
         <p class="step">2 · Teams and arena</p>
@@ -1314,6 +1320,7 @@ body.reeling #hud, body.reeling #touch, body.reeling #end, body.reeling #pause {
     <ul id="vic-members" class="vic-members"></ul>
     <div id="vic-toph" class="vic-toph">Top splatters</div>
     <ol id="vic-top" class="vic-top"></ol>
+    <ul id="vic-awards" class="vic-awards"></ul>
     </div>
     <div class="vic-r">
     <ul id="vic-rows" class="vic-rows"></ul>

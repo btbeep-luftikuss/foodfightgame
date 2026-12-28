@@ -68,7 +68,7 @@ export class Actor {
 
   reset() {
     this.rig?.clearSplats?.(); this.bodySplatAt = 0; // (0.92: a fresh Titan, clean)
-    this.alive = true; this.maxHp = MAX_HP; this.hp = MAX_HP; this.glaze = 0; this.kills = 0; this.rotten = false;
+    this.alive = true; this.maxHp = MAX_HP; this.hp = MAX_HP; this.glaze = 0; this.kills = 0; this.rotten = false; this.rotKind = 0;
     this.carry = null; this.respawnAt = 0; this.ladleT = 0; this.waiting = false; this.inTurret = null; this.netTurret = false;
     this.airJumps = 0; this.airDashes = 0; this.dashT = 0; this.wasDash = false; this.noiseAt = -99; this.fpCam = null; // (0.88: wasDash: no skid on a respawn)
     this.stamina = STAMINA_MAX; this.staminaUsedAt = -99; this.staminaFlash = 0;
@@ -171,6 +171,7 @@ export class Actor {
   // Dress this Titan in a skin (see skins.js). 'chef' keeps the Titan's own colour.
   applySkin(id) {
     this.skinId = id;
+    if (this.rotLook) { this.rotLook = -1; } // (0.97: Rotten: it's put on again over the new skin)
     this.color = dress(this.rig, id, this.who);
     this.rig.setShadows(!!this.game.quality.dynamicShadows);
   }
@@ -434,7 +435,7 @@ export class Actor {
     const slow = this.slowAmount();
     let speed = (it.sprint && !this.heavy() ? 8.5 : 5.6) * (1 - slow); // walk 5.6 m/s, sprint 8.5 m/s
     if (now < this.speedBoostUntil) speed *= 1.35; // Hot Feet
-    if (this.rotten) speed *= 1.15; // (0.79: Gone Rotten: the imposters are quicker)
+    if (g.arena.rottenMode) speed *= g.arena.rot.speed(this); // (0.79: Gone Rotten: the Rotten are quicker; 0.97: each kind its own)
     if (this.shieldUp) speed *= 0.75;
     else if (this.heavy()) speed *= 0.85; // lugging a watermelon
     if (this.eat || this.channel) speed *= 0.5; // eating, or winding up a teleport
@@ -471,11 +472,16 @@ export class Actor {
     // Dash: a quick burst in the move direction on a short cooldown; one per jump in the air.
     if (control && it.dodge && now >= this.dodgeReadyAt && !this.gliding && (this.onGround || this.airDashes < 1) && spend(COST_DASH)) {
       const d = _v.set(it.moveX, 0, it.moveZ);
-      if (d.lengthSq() < 0.01) forwardOf(this.yaw, d);
+      const leap = this.rotten && g.arena.rottenMode; // (0.97) Gone Rotten: a Rotten Titan's Dash is a pounce, where it looks
+      if (d.lengthSq() < 0.01 || (leap && !this.isBot)) forwardOf(this.yaw, d);
       d.normalize();
-      this.vel.x = d.x * DASH_SPEED; this.vel.z = d.z * DASH_SPEED;
-      if (!this.onGround) { this.vel.y = Math.max(this.vel.y, 2); this.airDashes++; }
-      this.dodgeReadyAt = now + DASH_COOLDOWN; this.knockUntil = now + DASH_TIME; this.dashT = DASH_TIME;
+      if (!this.onGround) this.airDashes++;
+      if (leap) g.arena.rot.pounce(this, d);
+      else {
+        this.vel.x = d.x * DASH_SPEED; this.vel.z = d.z * DASH_SPEED;
+        if (!this.onGround) this.vel.y = Math.max(this.vel.y, 2);
+        this.dodgeReadyAt = now + DASH_COOLDOWN; this.knockUntil = now + DASH_TIME; this.dashT = DASH_TIME;
+      }
       this.lastDodgeAt = now; this.noiseAt = now;
       for (const e of this.sticky) e.until -= 1; // dashing sheds 1 s of sticky
       if (this === g.player) g.stat('dashes'); // (0.89: the daily challenges)
@@ -635,7 +641,7 @@ export class Actor {
       if (dashing) {
         const hs = Math.hypot(this.vel.x, this.vel.z);
         if (hs > 1) _dd.set(this.vel.x / hs, 0, this.vel.z / hs); else forwardOf(this.yaw, _dd);
-        g.fx.dashKick(this.pos, _dd);
+        if (!this.rotten) g.fx.dashKick(this.pos, _dd); // (0.97: a pounce: rotten.js)
         g.sfx.play('dodge', this.pos, this === g.player ? 1 : 0.8);
         this.squash = Math.max(this.squash, 0.5);
         this.ghostT = 0; this.dashPuffT = 0;
@@ -646,7 +652,7 @@ export class Actor {
       }
     }
     if (!dashing) return;
-    if ((this.dashPuffT -= dt) <= 0) { this.dashPuffT = 0.03; g.fx.burst('dash', this.center(_dc)); }
+    if ((this.dashPuffT -= dt) <= 0) { this.dashPuffT = 0.03; if (this.rotten) g.arena.rot.trail(this.center(_dc)); else g.fx.burst('dash', this.center(_dc)); }
     if ((this.ghostT -= dt) <= 0 && ghosts && this.root.visible && this.alive) {
       this.ghostT = g.quality.name === 'Low' ? 0.08 : 0.04;
       g.ghosts.spawn(this);
@@ -787,7 +793,7 @@ export class Actor {
     if (this.isTripped()) tiltX = -1.45;
     if (this.dashT > 0) { // lean hard into a dash (0.87: whichever way it goes, sideways too)
       const hs = Math.hypot(this.vel.x, this.vel.z);
-      if (hs > 3) { tiltX = 0.45 * (this.vel.x * fwd.x + this.vel.z * fwd.z) / hs; tiltZ = -0.45 * (this.vel.x * right.x + this.vel.z * right.z) / hs; }
+      if (hs > 3) { tiltX = (this.rotten ? 0.85 : 0.45) * (this.vel.x * fwd.x + this.vel.z * fwd.z) / hs; tiltZ = -0.45 * (this.vel.x * right.x + this.vel.z * right.z) / hs; }
       else tiltX = 0.35;
     } else if (this.airJumps > 0 && !this.onGround && this.vel.y > 0) tiltX = -0.6 + (JUMP2_V - this.vel.y) * 0.05; // flip-ish tuck
     this.body.rotation.x = damp(this.body.rotation.x, tiltX, this.dashT > 0 ? 30 : 12, dt);
@@ -815,6 +821,7 @@ export class Actor {
         bat: this.batT > 0 ? 1 - this.batT / BAT_T : null, // (0.85: a Cucumber bat swing)
         ult: this.ultA, // (0.90: a super move)
         landT: this.landT, landK: this.landT < 0.45 ? this.landK : 0, hitT: this.hitT, hitK: this.hitK, hitSide: this.hitSide, hitFront: this.hitFront, seed: this.id * 1.73, // (0.93)
+        rot: !!this.rotten, // (0.97: Gone Rotten: how the Rotten carry themselves)
         throwK: this.armT / 0.3, auto: !!(food && food.auto && this.armT > 0), eating: !!this.eat, shield: this.shieldUp,
         heavy: this.heavy() && !this.shieldUp, holding: !!this.heldMesh, tool: !!this.uMesh && this.uHold === 'grip', toolPalm: !!this.uMesh && this.uHold !== 'grip', pitch: clamp(pitch, -1, 1), hit: this.hitFlash,
       }, pdt);
@@ -834,7 +841,7 @@ export class Actor {
 
     this.hitFlash = Math.max(0, this.hitFlash - dt * 6);
     const burnGlow = this.isBurning() ? 0.25 + 0.15 * Math.sin(t * 20) : 0;
-    const rot = this.rotten ? 0.3 + Math.sin(t * 3 + this.id) * 0.08 : 0; // (0.79: Gone Rotten: a mouldy green glow)
+    const rot = this.rotten ? 0.1 + Math.sin(t * 3 + this.id) * 0.04 : 0; // (0.79: Gone Rotten: a mouldy green glow; 0.97: fainter, now their skin is green)
     this.rig.material.emissive.setRGB(this.hitFlash * 0.9 + burnGlow + rot * 0.45, this.hitFlash * 0.9 + burnGlow * 0.3 + rot, this.hitFlash * 0.9);
 
     // carrot glint while charging

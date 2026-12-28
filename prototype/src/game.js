@@ -294,7 +294,7 @@ export class Game {
     this.camPivotY = p.pos.y;
     R.joined = true;
     const chef = this.mode === 'chef';
-    const what = this.mode === 'rotten' ? 'Gone Rotten: run from the Rotten, claim the zones' : this.mode === 'king' ? 'King of the Utensil: grab a Legendary in the middle' : this.mode === 'squads' ? `Squads: ${TEAMS[p.team]?.name || ''}, splat the other team` : chef ? "Chef's Choice: your 3 foods never run out" : 'Drop in and grab food';
+    const what = this.mode === 'rotten' ? 'Gone Rotten: claim the zones, get to the fridge' : this.mode === 'king' ? 'King of the Utensil: grab a Legendary in the middle' : this.mode === 'squads' ? `Squads: ${TEAMS[p.team]?.name || ''}, splat the other team` : chef ? "Chef's Choice: your 3 foods never run out" : 'Drop in and grab food';
     this.hud.banner(`Round ${R.id + 1}`, R.state === 'drop' ? what : this.arena.active ? `Joining: ${what}` : 'Dropping in late: watch out below', 2.4);
     this.onMatchEvent?.('joined');
   }
@@ -488,7 +488,7 @@ export class Game {
       this.highlights.onOver();
       const won = !!P && win === ROT_SIDES[P.rotten ? 1 : 0];
       this.onMatchEvent?.('roundOver', { won, placement: won ? 1 : 2, winner: null, team: win, draw: false });
-      const what = win === ROT_SIDES[0] ? `The Fresh claimed all ${ROT.zones} zones` : 'Everyone has gone Rotten';
+      const what = win === ROT_SIDES[0] ? 'The Fresh are safe in the fridge' : 'Everyone has gone Rotten';
       if (won) this.hud.banner("Chef's Kiss!", `${what} · next round in ${OVER_FOR} s`, 4);
       else this.hud.banner('Round over', `${what} · next round in ${OVER_FOR} s`, 4);
       return;
@@ -749,7 +749,7 @@ export class Game {
     if (this.mode === 'sandbox' && withPlayer) { this.sandbox.start(); return; }
     if (withPlayer && this.mode === 'squads') this.hud.banner(`Squads · ${TEAMS[this.player.team].name}`, 'Two teams, 4 minutes: the team with the most splats wins. You respawn', 3.4);
     else if (withPlayer && this.mode === 'king') this.hud.banner('King of the Utensil', 'Two Legendary utensils land in the middle. Most splats in 4 minutes wins. You respawn', 3.4);
-    else if (withPlayer && this.mode === 'rotten') this.hud.banner('Gone Rotten', 'Once everyone lands, an imposter turns Rotten. Fresh: run and claim 5 zones. Splatted? You turn Rotten too', 4);
+    else if (withPlayer && this.mode === 'rotten') this.hud.banner('Gone Rotten', 'Someone turns Rotten soon. Stay Fresh, claim 4 zones, then get into the fridge. Caught? You hunt with them', 4);
     else if (withPlayer && nT && this.mode !== 'pots') this.hud.banner(`${TEAMS[this.player.team].name}`, `${{ 2: 'Duos', 3: 'Trios', 4: 'Quads' }[this.teamSize]}: stick with your team. Last team standing wins`, 3.4);
     else if (withPlayer && this.mode !== 'pots') this.hud.banner(chef ? "Chef's Choice" : 'Drop in!', chef ? 'Your 3 foods never run out. Food doesn\'t heal: grab the green crosses' : 'Steer your napkin glider onto the counter', chef ? 2.4 : 1.8);
   }
@@ -760,16 +760,14 @@ export class Game {
   damage(target, amount, attacker, foodId, opts = {}) {
     if (!target.alive || amount <= 0 || this.state === 'over') return 0;
     if (this.teammates(target, attacker) || (this.pots.active && this.pots.setup)) return 0; // never your own team; nobody before the pots are down
-    if (this.arena.rottenMode && target.rotten) { // (0.79) Gone Rotten: the imposters can't be splatted; food knocks them back and slows them
-      if (attacker && attacker !== target && !opts.claimed && !opts.dot && this.time > (target.bonkAt || 0)) {
+    if (this.arena.rottenMode && target.rotten) { // (0.79) Gone Rotten: food knocks the Rotten back and slows them (0.97: and it hurts them)
+      if (attacker && attacker !== target && !opts.claimed && !opts.dot && amount >= 8 && this.time > (target.bonkAt || 0)) {
         target.bonkAt = this.time + 0.35;
         _v.set(target.pos.x - attacker.pos.x, 0, target.pos.z - attacker.pos.z).normalize().multiplyScalar(Math.min(6, 2 + amount * 0.15)).setY(1.8); // (0.80: a smaller shove, a shorter slow)
         target.knock(_v); target.addSticky(0.2, 0.7);
-        if (attacker === this.player) this.feel.bonk({ target });
       }
-      return 0;
     }
-    if (this.arena.rottenMode && attacker?.rotten && !opts.dot) amount *= ROT.dmg;
+    if (this.arena.rottenMode && !opts.claimed) amount = this.arena.rot.hit(target, attacker, foodId, amount);
     if (!opts.claimed) amount *= this.dmgScale;
     // (0.48) a carrot, a berry, a grape online: the thrower's game decides the hit (see SHOOTER_DECIDES)
     if (this.online && attacker && !opts.claimed && opts.shot && SHOOTER_DECIDES.has(foodId)) { // (the food itself hitting: a zone or blast from it is decided as usual)
@@ -793,6 +791,7 @@ export class Game {
       return amount;
     }
     let amt = amount * fin;
+    if (this.arena.rottenMode && target === this.arena.rot.last) amt *= 0.6; // (0.97: the last one Fresh is tougher)
     if (this.time < (target.spawnShieldUntil || 0) && attacker && attacker !== target) { if (!opts.dot) this.floatText(target, 'PROTECTED', 'immune'); return 0; } // (0.54: just respawned)
     if (attacker && attacker !== target && !opts.dot) this.arena.onHit(target, attacker); // (King of the Utensil: a hit on a helpless holder knocks the Legendary loose)
     if (target.channel && !ENV.has(foodId)) this.abilities.cancelChannel(target, true); // a hit stops a teleport wind-up
@@ -1024,9 +1023,9 @@ export class Game {
   }
 
   // (0.95) A splat pays, for a Titan this game decides about: a snack and all its stamina. Whoever wore the
-  // victim down for them gets an assist. (Not in Gone Rotten or the Test World.)
+  // victim down for them gets an assist. (Not in the Test World.)
   _reward(killer, victim) {
-    if (this.arena.rottenMode || this.sandbox.active) return;
+    if (this.sandbox.active) return;
     if (killer.alive && this.authFor(killer)) {
       const n = killer.snack(killer.maxHp * (killer === this.player ? SNACK : SNACK_BOT));
       if (killer === this.player && n > 0) this.feel.yum(n);
@@ -1036,7 +1035,7 @@ export class Game {
   // (mine only, worked out here from the hits I saw land)
   _assist(victim, killer) {
     const P = this.player;
-    if (!P || !killer || killer === P || victim === P || this.arena.rottenMode || this.sandbox.active) return;
+    if (!P || !killer || killer === P || victim === P || this.sandbox.active) return;
     if (this.teammates(P, victim) || dealtBy(victim, P, this.time) < victim.maxHp * ASSIST) return;
     this.wallet?.earn(ASSIST_COINS);
     if (P.alive) P.heal(ASSIST_HP);
@@ -1067,6 +1066,7 @@ export class Game {
       const kName = `<b style="color:${killer.color}">${esc(killer.name)}</b>`;
       if (food === 'burner') html = `${kName} cooked ${vName} on the burner`;
       else if (food === 'tide') html = `${kName} sent ${vName} into the Soap Tide`;
+      else if (this.arena.rottenMode && this.arena.rot.wasRotten(victim)) html = `${kName} <em>burst</em> ${vName}`; // (0.97)
       else html = `${kName} <em>${Object.hasOwn(FEED_VERB, food) ? FEED_VERB[food] : 'splatted'}</em> ${vName}`;
     } else {
       html = food === 'burner' ? `${vName} got cooked on the burner`

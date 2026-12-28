@@ -47,6 +47,8 @@ export const TIPS = {
   burner: 'step off as soon as it glows red',
   tide: 'follow the blue bubble arrow before the soap moves',
   roast: 'run through water to put it out',
+  bite: 'hear a growl? Dash to the side: a pounce goes straight',
+  stink: 'get out of the green cloud. It slows you down',
   other: 'keep moving, and dash when you hear a throw',
 };
 // ... and for the super moves that need a different answer
@@ -231,6 +233,7 @@ export class Drama {
       : id === 'burner' ? (killer ? `on the burner, after ${nm} hit you` : 'on the hot burner')
       : own ? `${id === 'roast' ? 'by the fire' : what ? `by your own ${what}` : 'by your own food'}, after ${nm} hit you`
       : id === 'roast' ? (killer ? `by ${nm}'s fire` : 'by the fire')
+      : id === 'bite' && killer ? `bitten by ${nm}` : id === 'stink' && killer ? `by ${nm}'s stink`
       : killer ? `by ${nm}${what ? `'s ${what}` : ''}${dist >= 3 ? ` from ${dist} m` : ', up close'}`
       : what ? `by your own ${what}` : 'by the kitchen';
     let help = null;

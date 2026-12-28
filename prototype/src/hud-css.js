@@ -22,6 +22,18 @@ const CSS = `
 .fx-edge i { display: none; }
 .fx-edge.soap i { display: block; position: absolute; inset: 0; background: ${bubbles} 0 0 / 120px; -webkit-mask: ${edge('#000')}; mask: ${edge('#000')}; }
 .fx-low.on { background: ${edge('rgba(214, 24, 24, 0.75)')}; opacity: 0.45; animation: fx-breathe 1.8s ease-in-out infinite; }
+
+/* Gone Rotten: mould at the edge of the screen; the cards to pick what to come back as */
+.fx-mould { position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity 0.25s linear; background: radial-gradient(closest-side at 0 0, rgba(74, 104, 22, 0.95), rgba(110, 150, 36, 0.55) 55%, transparent) 0 0 / 56% 46% no-repeat, radial-gradient(closest-side at 100% 0, rgba(74, 104, 22, 0.95), rgba(110, 150, 36, 0.55) 55%, transparent) 100% 0 / 60% 40% no-repeat, radial-gradient(closest-side at 0 100%, rgba(74, 104, 22, 0.95), rgba(110, 150, 36, 0.55) 55%, transparent) 0 100% / 62% 42% no-repeat, radial-gradient(closest-side at 100% 100%, rgba(74, 104, 22, 0.95), rgba(110, 150, 36, 0.55) 55%, transparent) 100% 100% / 54% 48% no-repeat; }
+.fx-kinds { position: fixed; z-index: 60; left: 50%; top: 46%; transform: translate(-50%, -50%); display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; width: max-content; max-width: calc(100vw - 20px); font-family: inherit; }
+.fx-kinds[hidden] { display: none; }
+.fx-kinds p { flex: 0 0 100%; margin: 0; text-align: center; font-family: var(--display); font-size: 24px; color: #d9f59a; -webkit-text-stroke: 5px #22142a; paint-order: stroke fill; }
+.fx-kinds button { position: relative; width: 148px; box-sizing: border-box; padding: 12px 10px; display: grid; justify-items: center; gap: 4px; border: 3px solid #6d8f2a; border-radius: 16px; background: rgba(34, 20, 42, 0.94); color: #fff4e2; font: 700 13px/1.25 inherit; font-family: inherit; cursor: pointer; }
+.fx-kinds button.on { border-color: #ffd447; background: #4a5e1c; transform: translateY(-4px); }
+.fx-kinds i { font-style: normal; font-size: 34px; line-height: 1; } .fx-kinds b { font-family: var(--display); font-weight: 400; font-size: 21px; line-height: 1.1; } .fx-kinds span { color: #dcd0dc; text-align: center; }
+.fx-kinds kbd { position: absolute; left: 8px; top: 8px; min-width: 20px; padding: 1px 4px; border-radius: 6px; background: #fff4e2; color: #22142a; font: 800 13px/1.3 inherit; font-family: inherit; text-align: center; }
+.touchui .fx-kinds kbd { display: none; }
+@media (max-width: 560px), (max-height: 500px) { .fx-kinds { gap: 7px; top: 48%; } .fx-kinds p { font-size: 18px; } .fx-kinds button { width: min(112px, 30vw); padding: 7px 6px; font-size: 11px; border-radius: 13px; } .fx-kinds i { font-size: 24px; } .fx-kinds b { font-size: 16px; } }
 @keyframes fx-breathe { 0%, 100% { opacity: 0.3; } 50% { opacity: 0.62; } }
 .fx-overlay.burning { animation-duration: 0.9s; }
 
@@ -105,7 +117,7 @@ const CSS = `
 @media (max-height: 500px) { #hud.spectating .chalpop { left: auto; right: calc(14px + env(safe-area-inset-right, 0px)); top: calc(130px + env(safe-area-inset-top, 0px)) !important; } } /* (under the feed: the map and the watching card are on the left) */
 @media (max-width: 560px) { .touchui .chalpop { top: max(calc(192px + env(safe-area-inset-top, 0px)), calc(var(--fx-team, 0px) + 118px)); } } /* (below the banner) */
 
-#hud.spectating .fx-arcs, #hud.spectating .fx-marks, #hud.spectating .fx-call, #hud.spectating .fx-edge, #hud.spectating .fx-low, #hud.spectating .fx-eat { display: none !important; }
+#hud.spectating .fx-arcs, #hud.spectating .fx-marks, #hud.spectating .fx-call, #hud.spectating .fx-mould, #hud.spectating .fx-edge, #hud.spectating .fx-low, #hud.spectating .fx-eat { display: none !important; }
 `;
 
 export function hudCss() {

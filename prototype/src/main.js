@@ -255,7 +255,7 @@ function boot() {
     pots: 'Hide your team\'s pot, smash theirs with your ladle and carry them home. You come back at your pot while it stands. The last pot wins.',
     squads: 'Two equal teams, 4 minutes. Every splat scores for your team, and splatted Titans are back in 4 s. The most team splats wins.',
     king: 'Two Legendary utensils land in the middle. Fight over them: steal one, keep it, splat everyone. You come back when splatted. The most splats in 4 minutes wins.',
-    rotten: 'One of you turns Rotten and can\'t be splatted. Everyone else runs and claims 5 zones under the beam of light. Splatted? You turn Rotten too. The Fresh win with 5 zones, the Rotten when nobody Fresh is left.',
+    rotten: 'Two of you turn Rotten and hunt the rest. Stay Fresh: claim 4 zones, then get into the fridge. Caught? You get up Rotten: pick a kind, pounce, and hunt your old friends. Food bursts the Rotten, but they come back.',
   };
   const syncLevel = () => {
     const lv = forOnline() ? onlineBots : botLevel;
@@ -268,7 +268,7 @@ function boot() {
       b.setAttribute('aria-pressed', String(+b.dataset.team === teamSize));
       b.disabled = (selMode === 'pots' && b.dataset.team === '1') || fixed; // Cooking Pot Wars is a team game
     });
-    $('team-note').textContent = selMode === 'rotten' ? 'Gone Rotten: the Fresh against the Rotten imposters (and everyone they splat).' : selMode === 'king' ? 'King of the Utensil: every Titan for themselves.' : TEAM_NOTE[teamSize] + (selMode === 'pots' ? ' Cooking Pot Wars needs teams.' : '');
+    $('team-note').textContent = selMode === 'rotten' ? 'Gone Rotten: the Fresh against the Rotten (and everyone they catch).' : selMode === 'king' ? 'King of the Utensil: every Titan for themselves.' : TEAM_NOTE[teamSize] + (selMode === 'pots' ? ' Cooking Pot Wars needs teams.' : '');
     $('map-note').textContent = MAPS[mapId].blurb;
     renderTeamPick();
     $('mode-rules').textContent = MODE_RULES[selMode]; // (0.96: the cards say it in a few words, this says it all)
@@ -809,7 +809,7 @@ function boot() {
     const mode = rs.mode === 'chef' ? "Chef's Choice: your 3 foods never run out" : rs.mode === 'pots' ? 'Cooking Pot Wars: you start with a stack of each; guard your pot, smash theirs'
       : rs.mode === 'squads' ? 'Squads: two teams, the most team splats in 4 minutes wins; you respawn'
       : rs.mode === 'king' ? 'King of the Utensil: two Legendary utensils in the middle, no other utensils; the most splats in 4 minutes wins; you respawn'
-      : rs.mode === 'rotten' ? 'Gone Rotten: an imposter turns Rotten and hunts everyone; the Fresh run and claim 5 zones; splatted Fresh turn Rotten'
+      : rs.mode === 'rotten' ? 'Gone Rotten: the Rotten hunt everyone and whoever they catch joins them; the Fresh claim 4 zones and get into the fridge'
       : 'Classic: you start with a stack of each, and find more';
     const size = cleanSize(rs.team, rs.mode), lobby = net.inLobby();
     const room = rs.mode === '?' || rs.map === '?'
@@ -1186,7 +1186,7 @@ function boot() {
     if (A.active && A.rottenMode) { // (0.79) Gone Rotten: a side wins
       const side = data.team === ROT_SIDES[1] || (!data.team && A.rot.winner === 'rotten') ? 1 : 0;
       title = `${ROT_SIDES[side]} win!`; color = side ? ROT.color : '#7fd6ff';
-      sub = side ? 'Nobody Fresh is left: the imposters took the kitchen' : `All ${ROT.zones} zones claimed: the Fresh got away`;
+      sub = side ? 'Nobody Fresh is left: the mould took the kitchen' : A.rot.inside.length ? `Into the fridge: ${A.rot.inside.map((a) => a.name).join(', ')}` : 'The Fresh are safe in the fridge';
       members = titans.filter((a) => (side ? !!a.rotten : !a.rotten));
     } else if (A.active && A.squads) {
       const r = A.ranking();
@@ -1248,7 +1248,10 @@ function boot() {
     const played = !!coinsR, splats = `${P?.kills || 0} splat${P?.kills === 1 ? '' : 's'}`, A = game.arena;
     const place = !lost || game.pots.active || (A.active && !A.king) ? 0 : game.teamSize > 1 ? game.drama.run.teamPlace || 2 : data.placement || P?.placement || 2;
     $('vic-you').textContent = !P ? '' : !played ? 'You watched this one' : place ? `${game.teamSize > 1 ? 'Your team' : 'You'} came #${place} · ${splats}` : !v.won ? `You: ${splats}` : P.kills && !A.king ? splats : '';
-    $('vic-toph').hidden = !v.top.length;
+    const aw = A.active && A.rottenMode ? A.rot.awards() : []; // (0.97: Gone Rotten: who did what, instead of the top splatters)
+    if (aw.length) $('vic-top').innerHTML = '';
+    $('vic-awards').innerHTML = aw.map((w) => `<li${w.actor === P ? ' class="me"' : ''}><em>${w.icon}</em><span>${w.what}</span><b>${who(w.actor)}</b><small>${w.n}</small></li>`).join('');
+    $('vic-toph').hidden = !v.top.length || !!aw.length;
     $('vic-rows').innerHTML = (played ? pay.rows : []).map((w) => `<li class="${w.id}"><span>${w.html}${w.gain ? ` <b>+${fmt(w.gain)}</b>` : ''}</span>${w.right}${w.bar != null ? `<i class="bar"><i style="width:${Math.round(w.bar * 100)}%"></i></i>` : ''}</li>`).join('');
     const has = game.highlights.has('all'), hasMe = !game.online && game.highlights.has('me');
     $('vic-reel').hidden = !has; $('vic-reel-me').hidden = !hasMe;

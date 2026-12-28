@@ -217,7 +217,8 @@ export class ViewModel {
       bites = 1 - 0.55 * Math.floor(k * 3.5) / 3.5;
     }
     if (player.shieldUp) { x -= 0.3; y += 0.05; z -= 0.1; }
-    if (player.dashT > 0) { rz -= 0.3; z += 0.1; y -= 0.07; rx += 0.3; } // (0.87: the arm pumps back and down with the burst)
+    if (player.dashT > 0 && player.rotten) { z -= 0.34; y += 0.13; x -= 0.12; rx -= 0.55; fing = Math.min(fing, -0.9); } // (0.97: Gone Rotten: a pounce: reaching out)
+    else if (player.dashT > 0) { rz -= 0.3; z += 0.1; y -= 0.07; rx += 0.3; } // (0.87: the arm pumps back and down with the burst)
     const bp = this.bp, br = this.br;
     bp.set(damp(bp.x, x, 16, dt), damp(bp.y, y, 16, dt), damp(bp.z, z, 16, dt));
     br.x = damp(br.x, rx, 16, dt);

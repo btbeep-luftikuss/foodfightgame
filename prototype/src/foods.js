@@ -780,6 +780,7 @@ export function randomFoodId() {
 }
 
 export const FEED_VERB = {
+  bite: 'caught', stink: 'stank out', // (0.97: Gone Rotten)
   tomato: "tomato'd", banana: 'boomeranged', peel: 'slipped up', carrot: 'sniped', ice: 'iced',
   soda: 'fizzed', cheese: 'rolled over', landmark: 'buried', grapes: 'grape-shot', chili: 'torched',
   cookie: 'cookied', watermelon: 'flattened', pineapple: 'spiked', jelly: 'jellied', blueberry: 'berry-blasted', cucumber: 'rocketed', bat: 'home-run batted',

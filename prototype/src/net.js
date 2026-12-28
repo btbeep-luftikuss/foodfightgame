@@ -73,12 +73,13 @@ import { Actor } from './actors.js';
 import { UTENSIL_BY_ID, UTENSIL_IDS } from './utensils.js';
 import { TEAMS, cleanSize } from './teams.js';
 import { ROT } from './arena.js';
+import { KINDS } from './rotten.js';
 import { p2pLobby } from './p2p.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 const COLORS = ['#ff9a1f', '#6fc2ff', '#9be15d', '#c38bff', '#ff6f91', '#4fd1c5', '#ffcf3a', '#ff7b54', '#8fa8ff', '#e0a0ff', '#63e6a5', '#f2f2f2'];
-const FLAG = { charging: 1, shield: 2, frozen: 4, rooted: 8, tripped: 16, burning: 32, wet: 64, gliding: 128, eating: 256, dashing: 512, juiced: 1024, ground: 2048, ladle: 4096, turret: 8192, stream: 16384, guard: 32768, rotten: 65536 }; // (0.79: rotten: Gone Rotten, an imposter) // (0.54: stream: a Legendary torch or blender in use; guard: spawn protection)
+const FLAG = { charging: 1, shield: 2, frozen: 4, rooted: 8, tripped: 16, burning: 32, wet: 64, gliding: 128, eating: 256, dashing: 512, juiced: 1024, ground: 2048, ladle: 4096, turret: 8192, stream: 16384, guard: 32768, rotten: 65536, kind1: 131072, kind2: 262144 }; // (0.79: rotten: Gone Rotten, an imposter) // (0.54: stream: a Legendary torch or blender in use; guard: spawn protection)
 const SEND_EVERY = 1 / 30, SEND_LOW = 1 / 10; // (0.45: Low internet)
 // The Online connection setting (0.45), remembered: 'auto', 'normal' or 'low'.
 export function netPref() {
@@ -94,7 +95,7 @@ const MIN_SENT = 6;     // an event leaves the log once it went out this often a
 const BUDGET = 3900;    // bytes of one player's presence (the claude.ai room refuses over 4096)
 // (0.51) The game's version, in every update: players on different copies of the game (one browser still
 // showing an older one) play by different rules, so each is told to reload. Bump it with every release.
-export const NET_VERSION = 83; // (0.96: the countdown fixes when the fight starts) (0.95: combos, fire that is someone's, the soap's next circle, the Golden Lunchbox) (0.94: the maps built again) (0.90: super moves acted out, 'aa') (0.88: a more crooked Blender) (0.83: the Cucumber; 0.84: cut into slices; 0.85: charged, the swing)
+export const NET_VERSION = 84; // (0.97: Gone Rotten made over) (0.96: the countdown fixes when the fight starts) (0.95: combos, fire that is someone's, the soap's next circle, the Golden Lunchbox) (0.94: the maps built again) (0.90: super moves acted out, 'aa') (0.88: a more crooked Blender) (0.83: the Cucumber; 0.84: cut into slices; 0.85: charged, the swing)
 // What a hit did besides its damage, merged into the claim for it (freezes add up to 3, shoves add up)
 function mergeStatus(a, s) {
   for (const [k, v] of Object.entries(s)) {
@@ -581,7 +582,7 @@ export class Net {
     if (p.inTurret) f |= FLAG.turret;
     if (p.streamOn) f |= FLAG.stream;
     if (t < (p.spawnShieldUntil || 0)) f |= FLAG.guard;
-    if (p.rotten) f |= FLAG.rotten;
+    if (p.rotten) f |= FLAG.rotten | (p.rotKind & 1 ? FLAG.kind1 : 0) | (p.rotKind & 2 ? FLAG.kind2 : 0); // (0.97: and which kind)
     return [r2(p.pos.x), r2(p.pos.y), r2(p.pos.z), r1(p.vel.x), r1(p.vel.y), r1(p.vel.z), r2(p.yaw), r2(pitch),
       Math.round(fin(p.hp)), Math.round(fin(p.glaze)), p.alive ? 1 : 0, p.selected()?.id || '', f, fin(p.kills), r1(Math.min(99, t - p.noiseAt)), p.utensil || '', invCode(p), kitCode(p), p.team ?? -1, p.carry ?? -1];
   }
@@ -836,7 +837,7 @@ export class Net {
     pr.netVel.set(num(s[3], -80, 80), num(s[4], -80, 80), num(s[5], -80, 80));
     a.yaw = num(s[6], -1e3, 1e3);
     a.lookPitch = num(s[7], -1.6, 1.6); // their Titan looks up and down where they aim
-    const hp = num(s[8], 0, 200, 200);
+    const hp = num(s[8], 0, 400, 200);
     if (a.alive && hp < a.hp - 0.5) a.hitFlash = 1; // (0.48: hit: a flash, as on their own screen)
     a.hp = hp;
     a.glaze = num(s[9], 0, 100);
@@ -858,7 +859,7 @@ export class Net {
     }
     const held = FOOD_IDS.includes(s[11]) && !FOODS[s[11]].hidden ? s[11] : null;
     if ((a.inv[0]?.id || null) !== held) { a.inv[0] = held ? { id: held, count: 1 } : null; a.sel = 0; a._refreshHeld(); }
-    const f = num(s[12], 0, 1 << 17) | 0;
+    const f = num(s[12], 0, (1 << 19) - 1) | 0;
     const soon = now + 0.3;
     a.charging = !!(f & FLAG.charging); if (a.charging) a.chargeT += 1 / 30; else a.chargeT = 0;
     a.shieldUp = !!(f & FLAG.shield);
@@ -880,9 +881,9 @@ export class Net {
     // teams: their team (its colour on the HUD), and a smashed pot on their back (Cooking Pot Wars)
     const tm = num(s[18], -1, TEAMS.length - 1, -1) | 0;
     a.team = game.teamSize > 1 && tm >= 0 ? tm : null;
-    if (f & FLAG.rotten && game.state === 'play' && game.arena.rottenMode) a.rotten = true; // (0.79: once Rotten, Rotten for the round)
+    if (f & FLAG.rotten && game.state === 'play' && game.arena.rottenMode) { if (!a.rotten) a.rotAt = now; a.rotten = true; a.rotKind = (f & FLAG.kind1 ? 1 : 0) | (f & FLAG.kind2 ? 2 : 0); } // (0.79: once Rotten, Rotten for the round)
     a.color = a.rotten ? ROT.color : a.team != null ? TEAMS[a.team].color : a.ownColor || a.color;
-    a.maxHp = game.pots.active ? 75 : 200;
+    a.maxHp = game.pots.active ? 75 : a.rotten ? KINDS[a.rotKind].hp : 200;
     const carry = num(s[19], -1, TEAMS.length - 1, -1) | 0;
     game.pots.setCarry(a, game.pots.active && a.alive && carry >= 0 ? carry : null);
     if (f & FLAG.ladle && !(a.ladleT > 0)) a.ladleT = 0.3;
