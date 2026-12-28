@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { FOODS_A } from './food-models-a.js';
 import { FOODS_B } from './food-models-b.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { weld } from './food-kit.js';
 import { G, groundHeight, rand, forwardOf, raycastWorld, solidAt } from './core.js';
 
 // The models themselves (0.94: food-models-a.js, food-models-b.js), one Object3D per use.
@@ -743,7 +744,7 @@ function bakeFood(id) {
     if (!byMat.has(o.material)) byMat.set(o.material, []);
     byMat.get(o.material).push(g);
   });
-  for (const [m, gs] of byMat) parts.push([gs.length > 1 ? mergeGeometries(gs) : gs[0], m]);
+  for (const [m, gs] of byMat) parts.push([weld(gs.length > 1 ? mergeGeometries(gs) : gs[0]), m]);
   return parts;
 }
 // The merged [geometry, material] parts of a food, for instanced drawing.

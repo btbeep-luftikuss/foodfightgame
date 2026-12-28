@@ -158,7 +158,7 @@ export const FOODS_A = {
       const prof = [[0, 0], [0.004, 0.05], [0.03, 0.054], [0.08, 0.04], [0.14, 0.046], [0.22, 0.092], [0.32, 0.133], [0.46, 0.15], [0.62, 0.146], [0.76, 0.124], [0.87, 0.085], [0.935, 0.05], [0.965, 0.038], [0.99, 0.034], [1, 0]];
       const five = (a) => { const q = ((a / TAU) * 5 % 1 + 1) % 1 - 0.5; return 0.9 / Math.cos(q * TAU / 5); }, four = (a) => { const q = ((a / TAU) * 4 % 1 + 1) % 1 - 0.5; return 0.9 / Math.cos(q * TAU / 4); }; // (corners at 0)
       const T = tube([[-0.57, 0.36, 0], [-0.5, 0.19, 0], [-0.3, 0.0, 0], [0, -0.09, 0], [0.31, -0.01, 0], [0.52, 0.2, 0], [0.57, 0.3, 0]], [0, 0, 1], prof, (a, u) => { const k = ease(0.1, 0.22, u); return (1 - k) * four(a) + k * five(a) * (1 + 0.02 * Math.cos(a * 5)); });
-      const L = [hull(T, steps(14, [4.5, 5.5, 6.5, 7.5, 8.5, 9.5]), 20, (s, a, v, c) => {
+      const L = [hull(T, [0, 1, 2, 3, 4, 5, 5.5, 6, 6.35, 6.7, 7, 7.33, 7.67, 8, 8.33, 8.67, 9, 9.6, 11, 12, 13, 14], 20, (s, a, v, c) => {
         const u = s / 14, ridge = Math.max(0, Math.cos(a * 5)) ** 2;
         ramp(['#a9bd36', '#d8d234', '#fbdc2c', '#ffdd26', '#ffd61e', '#f3b81c'], (s - 3) / 8, c);
         if (s > 4 && s < 12) c.lerp(_c.set('#d98f10'), 0.5 * ridge); // a deeper line down each ridge
@@ -184,13 +184,13 @@ export const FOODS_A = {
           v.set(P.x + Q.y * (sag + th), Math.max(under ? 0.004 : 0.02, P.y - Q.x * (sag + th)), P.z + x * w);
         }, (i, c, v, col) => {
           const u = i / (rows - 1);
-          if (c > 4) { ramp(['#e9cf86', '#f6e6b4', '#fbeec4', '#f3dc9c'], u, col); if (c === 7) col.lerp(_c.set('#d9b45e'), 0.45); return; }
+          if (c > 4) { ramp(['#e9cf86', '#f6e6b4', '#fbeec4', '#f3dc9c'], u, col); if (c === 5 || c === 9) col.set('#ffdf92'); if (c === 7) col.lerp(_c.set('#d9b45e'), 0.45); return; }
           ramp(['#dfcf30', '#ffdc26', '#ffd81f', '#fbc41c', '#cf8f20'], u, col);
           if (c === 2) col.lerp(_c.set('#dc9210'), 0.55);
           if (i === rows - 1) col.set('#6b4720');
         }, { solid: true });
-        const n = g.attributes.normal; // (its cut edge faces up, not under: a cream line, not a dark one)
-        for (let i = 0; i < rows; i++) for (const [e, t] of [[5, 4], [9, 0]]) { const w = ease(-0.5, 0.7, n.getY(i * 10 + t)); P.fromBufferAttribute(n, i * 10 + (e === 5 ? 6 : 8)).multiplyScalar(1 - w).addScaledVector(Q.fromBufferAttribute(n, i * 10 + t), w).normalize(); n.setXYZ(i * 10 + e, P.x, P.y, P.z); }
+        const n = g.attributes.normal; // (its cut edge faces out and a little up all along: one even cream line)
+        for (let i = 0; i < rows; i++) for (const [e, b, out] of [[5, 6, 1], [9, 8, -1]]) { P.fromBufferAttribute(n, i * 10 + b).multiplyScalar(0.3); P.y += 0.6; P.z += out; P.normalize(); n.setXYZ(i * 10 + e, P.x, P.y, P.z); }
         L.push(g.rotateY(-a));
       }
       // the crown it all hangs from, up to the squared stem
@@ -202,15 +202,15 @@ export const FOODS_A = {
   bananaslice() { // (0.94) a coin of banana: a yellow rim, cream flesh with faint rays, a three-part heart and its dark seeds
     return part(once(geo, 'bananaSlice', () => {
       const T = tube([[0, -0.05, 0], [0, 0.05, 0]], [0, 0, 1], [[0.03, 0], [0.03, 0.05], [0.015, 0.13], [0, 0.198], [0, 0.202], [0.02, 0.222], [0.22, 0.24], [0.78, 0.24], [0.98, 0.222], [1, 0.202], [1, 0.198], [0.985, 0.13], [0.97, 0.05], [0.97, 0]], (a) => 1 + 0.018 * Math.cos(a * 5));
-      const L = [hull(T, steps(13), 20, (s, a, v, c) => {
-        const r = Math.hypot(v.x, v.z), k = Math.round((a / TAU) * 20);
+      const L = [hull(T, steps(13).filter((s) => s !== 1 && s !== 12), 26, (s, a, v, c) => {
+        const r = Math.hypot(v.x, v.z), k = Math.round((a / TAU) * 26);
         if (s > 3.5 && s < 9.5) { c.set(s > 5.5 && s < 7.5 ? '#ffd21e' : '#ffe04a'); return; }
         ramp(['#efcf70', '#f6e196', '#faecb4', '#f7e4a0'], r / 0.2, c);
         if (r > 0.1 && r < 0.17 && k % 2) c.lerp(_c.set('#efcf84'), 0.55);
       })];
       for (const top of [2.1, 10.9]) for (let i = 0; i < 3; i++) { // the heart: three soft lobes, two seeds in each
         const a = (i / 3) * TAU + 0.3, S = top < 5 ? 1.35 : 11.65;
-        L.push(patch(T, S, a, 0.03, 0.052, [[1, 0.001], [0.55, 0.004], [0, 0.005]], (k, c) => ramp(['#d39a40', '#e6b862', '#f6dc98'], k, c), 9));
+        L.push(patch(T, S, a, 0.03, 0.052, [[1, 0.001], [0.55, 0.004], [0, 0.005]], (k, c) => ramp(['#d39a40', '#e6b862', '#f6dc98'], k, c), 7));
         for (const d of [-0.2, 0.2]) L.push(patch(T, S + (top < 5 ? 0.12 : -0.12), a + d, 0.008, 0.014, [[1, 0.004], [0, 0.009]], (k, c) => c.set('#5b3a1e'), 6));
       }
       return mergeGeometries(L);
@@ -234,7 +234,7 @@ export const FOODS_A = {
     const g = new THREE.Group();
     const T = once(geo, 'chiliT', () => tube([[0, -0.03, 0.36], [0, -0.075, 0.18], [0, -0.085, -0.04], [0, -0.02, -0.26], [0, 0.12, -0.44]], [1, 0, 0],
       [[0.03, 0], [0.012, 0.05], [0, 0.1], [0.03, 0.14], [0.1, 0.158], [0.22, 0.154], [0.36, 0.136], [0.52, 0.108], [0.68, 0.077], [0.82, 0.048], [0.93, 0.026], [0.985, 0.013], [1, 0]], (a, u) => 1 + 0.045 * Math.cos(a * 3 + 0.6 + u * 1.5) * (1 - u)));
-    g.add(part(once(geo, 'chili', () => hull(T, steps(12, [4.5, 5.5]), 18, (s, a, v, c) => {
+    g.add(part(once(geo, 'chili', () => hull(T, steps(12, [4.5, 5.5]).filter((s) => s !== 1), 18, (s, a, v, c) => {
       ramp(['#ff5a1c', '#ef2412', '#e01410', '#d10f16', '#b30a1e'], s / 12, c);
       c.multiplyScalar(0.95 + 0.05 * Math.cos(a * 3 + 0.6 + s * 0.12));
     })), 'wet'));
@@ -244,7 +244,7 @@ export const FOODS_A = {
         const a = (k / N) * TAU, lobe = 0.5 + 0.5 * Math.cos(a * 6 + 0.4 * Math.sin(a * 2)), reach = 2.6 + 1.9 * lobe ** 1.4 + 0.25 * Math.sin(a * 2 + 1), t = [0.02, 0.35, 0.62, 0.84, 1][i];
         T.at(reach * t, a, v, 0.02 - 0.008 * t + 0.02 * lobe * Math.max(0, t - 0.7) / 0.3);
       }, (i, k, v, c) => { const lobe = 0.5 + 0.5 * Math.cos((k / N) * TAU * 6); ramp(['#7fbf3e', '#56a838', '#3f9434', '#2f8436'], i / 4, c); c.lerp(_c.set('#9ad052'), 0.35 * lobe ** 4 * (i > 0 ? 1 : 0)); }, { cap0: true, flip: true }));
-      L.push(stalk([[0, -0.03, 0.33], [0, -0.01, 0.42], [0, 0.05, 0.49], [0, 0.14, 0.5], [0, 0.19, 0.45], [0, 0.17, 0.4]], [1, 0, 0], [[0, 0], [0.02, 0.05], [0.16, 0.036], [0.34, 0.027], [0.52, 0.025], [0.7, 0.026], [0.86, 0.03], [0.97, 0.036], [1, 0]], 8, (s, a, v, c) => ramp(['#4c9c36', '#6ab23c', '#86c046', '#a9c960', '#b9a668'], s / 8, c)));
+      L.push(hull(tube([[0, -0.03, 0.33], [0, -0.01, 0.42], [0, 0.05, 0.49], [0, 0.14, 0.5], [0, 0.19, 0.45], [0, 0.17, 0.4]], [1, 0, 0], [[0, 0], [0.02, 0.05], [0.16, 0.036], [0.34, 0.027], [0.52, 0.025], [0.7, 0.026], [0.86, 0.03], [0.97, 0.036], [1, 0]]), steps(8, [3.5, 4.5, 5.5]), 7, (s, a, v, c) => ramp(['#4c9c36', '#6ab23c', '#86c046', '#a9c960', '#b9a668'], s / 8, c)));
       return mergeGeometries(L);
     }), 'leaf'));
     return g;
@@ -256,11 +256,11 @@ export const FOODS_A = {
       return 0.02 + 0.072 * (1 - r ** 3 * 0.7) + 0.013 * Math.sin(x * 21 + 1) * Math.cos(z * 19 + 0.6) * (1 - r * r * 0.6);
     };
     const edge = (a) => 1 + 0.02 * Math.sin(a * 3 + 1) + 0.022 * Math.sin(a * 8 + 2) + 0.012 * Math.sin(a * 5);
-    const N = 30, R = [[0, 1], [0.08, 1], [0.16, 1], [0.24, 1], [0.31, 1], [0.37, 1], [0.412, 1], [0.438, 0.55], [0.445, -0.1], [0.43, -0.75], [0.38, -1], [0, -1]]; // [how far out, 1 the top .. -1 the underside]
+    const N = 30, R = [[0, 1], [0.16, 1], [0.24, 1], [0.31, 1], [0.37, 1], [0.412, 1], [0.438, 0.55], [0.445, -0.1], [0.43, -0.75], [0.38, -1], [0.2, -1], [0, -1]]; // [how far out, 1 the top .. -1 the underside]
     const corner = (i, k, v) => { const a = (k / N) * TAU, r = R[i][0] * (R[i][0] > 0.12 ? edge(a) : 1), x = Math.cos(a) * r, z = Math.sin(a) * r; return v.set(x, top(x, z), z); };
     const lay = (x, z) => { // the same, of the flat facets it is drawn with (what lies on it neither sinks nor floats)
       const a = ((Math.atan2(z, x) / TAU + 1) % 1) * N, k = Math.floor(a), f = a - k, e = edge((a / N) * TAU), r = Math.hypot(x, z); let i = 0;
-      const at = (j) => R[j][0] * (R[j][0] > 0.12 ? e : 1); while (i < 5 && at(i + 1) < r) i++;
+      const at = (j) => R[j][0] * (R[j][0] > 0.12 ? e : 1); while (i < 4 && at(i + 1) < r) i++;
       const g = (r - at(i)) / (at(i + 1) - at(i)), h = (j) => corner(j, k, _p).y * (1 - f) + corner(j, k + 1, _p).y * f;
       return h(i) * (1 - g) + h(i + 1) * g;
     };
@@ -269,21 +269,23 @@ export const FOODS_A = {
     g.add(part(once(geo, 'cookie', () => {
       const L = [sheet(R.length, N, (i, k, v) => {
         const h = R[i][1], t = corner(i, k, v).y; if (h < 1) v.y = h > 0 ? -0.07 + (t + 0.07) * (0.5 + 0.5 * h) : 0.07 * h - 0.02 * (1 + h);
-      }, (i, k, v, c) => { if (R[i][1] === 1) dough(v.x, v.z, c); else ramp(['#6a3614', '#7e4319', '#8a4a1c'], (R[i][1] + 1) / 1.7, c); if (i === R.length - 1) c.set('#b87a40'); }, { cap0: true, cap1: true })];
-      // cracks: thin dark lines that wander between the chips
-      for (const pts of [[[-0.3, -0.2], [-0.22, -0.02], [-0.1, 0.03], [-0.02, 0.1], [0.06, 0.13], [0.13, 0.2]], [[-0.02, -0.38], [0.0, -0.25], [-0.07, -0.16], [-0.1, -0.03]], [[0.38, 0.06], [0.29, 0.02], [0.22, -0.06], [0.2, -0.17], [0.27, -0.27]], [[-0.3, 0.2], [-0.24, 0.23], [-0.1, 0.22], [-0.04, 0.31], [0.0, 0.38]]]) {
-        const cv = new THREE.CatmullRomCurve3(pts.map(([x, z], i) => V(x, 0, z))), n = Math.round(pts.length * 2.4), p = V(), t = V();
-        L.push(sheet(n + 1, 3, (i, k, v) => { const u = i / n; cv.getPoint(u, p); cv.getTangent(u, t); const w = (k - 1) * 0.026 * Math.sin(Math.PI * (0.06 + 0.88 * u)) * (1 + 0.45 * Math.sin(i * 2.1)); v.set(p.x - t.z * w, 0, p.z + t.x * w); v.y = lay(v.x, v.z) + (k === 1 ? 0.0055 : 0.004); }, (i, k, v, c) => { dough(v.x, v.z, c); if (k === 1) c.set('#6f3812'); else c.lerp(_c.set('#f6dcaa'), 0.6); }, { round: false }));
+      }, (i, k, v, c) => { if (R[i][1] === 1) dough(v.x, v.z, c); else if (R[i][1] > -1) ramp(['#b87236', '#a05a26', '#8a4a1c'], (R[i][1] + 1) / 1.7, c); else { ramp(['#ffdca4', '#f8c884', '#cf8c48'], R[i][0] / 0.38, c); } }, { cap0: true, cap1: true })];
+      // cracks: a few short ones, brown inside, pale where the dough has lifted
+      for (const pts of [[[-0.29, -0.2], [-0.23, -0.02], [-0.11, 0.03], [-0.02, 0.09]], [[0.37, 0.05], [0.29, 0.02], [0.22, -0.06], [0.2, -0.17]], [[-0.3, 0.2], [-0.24, 0.23], [-0.11, 0.22], [-0.04, 0.32]]]) {
+        const cv = new THREE.CatmullRomCurve3(pts.map(([x, z]) => V(x, 0, z))), n = 7, p = V(), t = V();
+        L.push(sheet(n + 1, 4, (i, k, v) => { const u = i / n; cv.getPoint(u, p); cv.getTangent(u, t); const w = [-1, -0.5, 0.5, 1][k] * 0.03 * Math.sin(Math.PI * (0.06 + 0.88 * u)) * (1 + 0.2 * Math.sin(i * 2.1)); v.set(p.x - t.z * w, 0, p.z + t.x * w); v.y = lay(v.x, v.z) + (k % 3 ? 0.006 : 0.004); }, (i, k, v, c) => { dough(v.x, v.z, c); if (k % 3) c.set('#7a3d14'); else c.lerp(_c.set('#f6dcaa'), 0.6); }, { round: false }));
       }
-      for (const [x, z, r] of CHIPS) L.push(sheet(2, 7, (i, k, v) => { const a = -(k / 7) * TAU + 0.4, q = r * (i ? 0.85 : 1.45); v.set(x + Math.cos(a) * q, 0, z + Math.sin(a) * q); v.y = lay(v.x, v.z) + (i ? 0.007 : 0.0015); }, (i, k, v, c) => { dough(v.x, v.z, c); if (i) c.lerp(_c.set('#8a4a1a'), 0.75); })); // a baked dip round each chip
-      for (const [x, z, r] of [[0.12, 0.13, 0.017], [-0.25, 0.22, 0.02], [-0.04, -0.13, 0.014], [0.3, 0.08, 0.018], [-0.13, -0.21, 0.018], [0.22, -0.23, 0.016], [-0.09, 0.4, 0.016]]) { const o = new THREE.OctahedronGeometry(r).toNonIndexed(); o.deleteAttribute('uv'); o.rotateX(x * 9).rotateY(z * 9).translate(x, lay(x, z) + r * 0.35, z); o.computeVertexNormals(); const i = Array.from({ length: 24 }, (_, j) => j); o.setIndex(i); L.push(paintBy(o, (X, Y, Z, nx, ny, nz, c) => c.set('#f0c070'))); }
+      for (const [x, z, r] of CHIPS) if (r > 0.045) L.push(sheet(2, 7, (i, k, v) => { const a = -(k / 7) * TAU + 0.4, q = r * (i ? 0.85 : 1.45); v.set(x + Math.cos(a) * q, 0, z + Math.sin(a) * q); v.y = lay(v.x, v.z) + (i ? 0.007 : 0.0015); }, (i, k, v, c) => { dough(v.x, v.z, c); if (i) c.lerp(_c.set('#8a4a1a'), 0.75); })); // a baked dip round each big chip
+      for (const [x, z, r] of [[-0.04, 0.27, 0.07], [0.28, 0.02, 0.055], [-0.02, -0.16, 0.05], [-0.31, -0.08, 0.06]]) L.push(sheet(2, 7, (i, k, v) => { const a = (k / 7) * TAU, q = i ? 0 : r * (1 + 0.2 * Math.sin(k * 2)); v.set(x + Math.cos(a) * q, i ? -0.092 : -0.0905, z + Math.sin(a) * q); }, (i, k, v, c) => c.set(i ? '#b8743a' : '#e2a45e'), { cap1: true })); // darker spots on its underside
+      for (const [x, z, r] of [[0.12, 0.13, 0.017], [-0.34, -0.15, 0.02], [0.3, 0.1, 0.018], [-0.13, -0.21, 0.018], [0.22, -0.23, 0.016]]) { const o = new THREE.OctahedronGeometry(r); o.deleteAttribute('uv'); o.rotateX(x * 9).rotateY(z * 9).translate(x, lay(x, z) + r * 0.35, z); o.computeVertexNormals(); const i = Array.from({ length: 24 }, (_, j) => j); o.setIndex(i); L.push(paintBy(o, (X, Y, Z, nx, ny, nz, c) => c.set('#f0c070'))); }
       return mergeGeometries(L);
     }), 'crust'));
-    g.add(part(once(geo, 'chip', () => mergeGeometries(CHIPS.map(([x, z, r], j) => sheet(r > 0.045 ? 4 : 3, 7, (i, k, v) => { // a squat drop with a soft point
+    const under = [[0.05, -0.04, 0.058], [-0.2, 0.12, 0.064], [0.2, 0.16, 0.054], [-0.13, -0.22, 0.056], [0.24, -0.16, 0.06]]; // (its underside, seen in a Titan's hand: chips baked in flat)
+    g.add(part(once(geo, 'chip', () => mergeGeometries([...under.map(([x, z, r], j) => sheet(3, 7, (i, k, v) => { const a = (k / 7) * TAU + j, q = r * [1, 0.7, 0][i]; v.set(x + Math.cos(a) * q * (1 + 0.12 * Math.sin(j * 2)), -0.089 - r * [0, 0.2, 0.26][i], z + Math.sin(a) * q); }, (i, k, v, c) => ramp(['#5a2c14', '#7a4020', '#925230'], i / 2, c), { cap1: true })), ...CHIPS.map(([x, z, r], j) => sheet(r > 0.045 ? 4 : 3, 7, (i, k, v) => { // a squat drop with a soft point
       if (r <= 0.045 && i) i++;
       const a = -(k / 7) * TAU + j, q = r * [1, 0.86, 0.42, 0][i], lean = r * 0.18 * i;
       v.set(x + Math.cos(a) * q * (1 + 0.1 * Math.sin(j * 2)) + Math.cos(j * 2.1) * lean, top(x, z) + r * [-0.35, 0.42, 0.78, 0.92][i], z + Math.sin(a) * q + Math.sin(j * 2.1) * lean);
-    }, (i, k, v, c) => ramp(['#3a1c10', '#54290f', '#6f3a1a'], i / 3, c), { cap1: true })))), 'wax'));
+    }, (i, k, v, c) => ramp(['#3a1c10', '#54290f', '#6f3a1a'], i / 3, c), { cap1: true }))])), 'wax'));
     return g;
   },
   cucumber() { // (0.94) dark glossy ridges, pale streaks running up from a paler tip, small bumps, a leafy stalk (-z) and a yellow flower (+z)
@@ -311,14 +313,14 @@ export const FOODS_A = {
   cukeslice() { // (0.94) a coin of cucumber: dark striped rind, a pale ring, wet green flesh and a wheel of seeds
     return part(once(geo, 'cukeSlice', () => {
       const T = tube([[0, -0.035, 0], [0, 0.035, 0]], [0, 0, 1], [[0.06, 0], [0.05, 0.05], [0.03, 0.11], [0, 0.158], [0, 0.178], [0, 0.182], [0.06, 0.192], [0.25, 0.2], [0.75, 0.2], [0.94, 0.192], [1, 0.182], [1, 0.178], [1, 0.158], [0.97, 0.11], [0.95, 0.05], [0.94, 0]]);
-      const L = [hull(T, steps(15), 20, (s, a, v, c) => {
-        const k = Math.round((a / TAU) * 20), m = Math.min(s, 15 - s);
+      const L = [hull(T, steps(15).filter((s) => s !== 1 && s !== 14), 26, (s, a, v, c) => {
+        const k = Math.round((a / TAU) * 26), m = Math.min(s, 15 - s);
         if (m > 4.5) { c.set(k % 4 === 1 ? '#5aa83e' : '#20732e'); if (m < 5.5) c.lerp(_c.set('#7dbb44'), 0.35); return; }
         ramp(['#dff0b0', '#c9e694', '#b2dc78', '#d6ecA0', '#a9d468'], m / 4, c);
       })];
       for (const side of [0, 1]) for (let i = 0; i < 9; i++) { // seeds, each in its own wet pocket
         const a = ((i + (side ? 0.5 : 0)) / 9) * TAU, S = (q) => (side ? 15 - q : q);
-        L.push(patch(T, S(1.75), a, 0.026, 0.042, [[1, 0.0006], [0, 0.0012]], (k, c) => c.set(k ? '#b6de80' : '#93c95a'), 6));
+        L.push(patch(T, S(1.75), a, 0.026, 0.042, [[1, 0.0006], [0, 0.0012]], (k, c) => c.set(k ? '#b6de80' : '#93c95a'), 5));
         L.push(patch(T, S(1.75), a, 0.012, 0.027, [[1, 0.002], [0, 0.008]], (k, c) => c.set(k ? '#c4d084' : '#ecf2bc'), 6));
       }
       return mergeGeometries(L);

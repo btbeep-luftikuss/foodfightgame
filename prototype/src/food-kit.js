@@ -20,3 +20,31 @@ export const SKIN = {
 };
 // One painted piece: geometry (already painted) + skin name.
 export const part = (g, s) => new THREE.Mesh(g, SKIN[s]());
+
+// Join corners that are the same in every way (bit for bit), so the GPU works each out once: the same picture, a third
+// of the corners or fewer. Leaves it alone where there is little to join.
+export function weld(g) {
+  if (g.index) return g;
+  const names = Object.keys(g.attributes), A = names.map((k) => g.attributes[k]), n = A[0].count;
+  if (A.some((a) => !(a.array instanceof Float32Array))) return g;
+  const S = A.reduce((s, a) => s + a.itemSize, 0), V = new Int32Array(n * S); let off = 0; // every corner's numbers side by side, as bits
+  for (const a of A) {
+    const b = new Int32Array(a.array.buffer, a.array.byteOffset, a.array.length), z = a.itemSize;
+    for (let i = 0; i < n; i++) for (let c = 0; c < z; c++) { const v = b[i * z + c]; V[i * S + off + c] = v === -2147483648 ? 0 : v; } // (-0 is 0)
+    off += z;
+  }
+  let cap = 1; while (cap < n * 2) cap <<= 1;
+  const T = new Int32Array(cap).fill(-1), idx = new Uint32Array(n), keep = new Uint32Array(n); let m = 0;
+  for (let i = 0; i < n; i++) {
+    const p = i * S; let h = 17; for (let c = 0; c < S; c++) { h = Math.imul(h ^ V[p + c], 0x5bd1e995); h ^= h >>> 15; }
+    for (h &= cap - 1; ; h = (h + 1) & (cap - 1)) {
+      const j = T[h]; if (j < 0) { T[h] = m; keep[m] = i; idx[i] = m++; break; }
+      const q = keep[j] * S; let c = 0; while (c < S && V[p + c] === V[q + c]) c++;
+      if (c === S) { idx[i] = j; break; }
+    }
+  }
+  if (m > n * 0.9) return g;
+  A.forEach((a, k) => { const z = a.itemSize, o = new Float32Array(m * z); for (let i = 0; i < m; i++) for (let c = 0; c < z; c++) o[i * z + c] = a.array[keep[i] * z + c]; g.setAttribute(names[k], new THREE.BufferAttribute(o, z)); });
+  g.setIndex(new THREE.BufferAttribute(m > 65535 ? idx : new Uint16Array(idx), 1));
+  return g;
+}

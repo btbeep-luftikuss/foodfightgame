@@ -35,8 +35,9 @@ export function makeEnv(renderer, kind = 'kitchen') {
     const pg = new THREE.PlaneGeometry(w, h), pm = new THREE.MeshBasicMaterial({ color: new THREE.Color(col).multiplyScalar(k), side: THREE.DoubleSide });
     const m = new THREE.Mesh(pg, pm); m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m); trash.push(pg, pm);
   }
-  const pmrem = new THREE.PMREMGenerator(renderer), tex = pmrem.fromScene(s, 0.03).texture;
+  const pmrem = new THREE.PMREMGenerator(renderer), rt = pmrem.fromScene(s, 0.03), tex = rt.texture;
   pmrem.dispose(); trash.forEach((o) => o.dispose());
+  tex.addEventListener('dispose', () => rt.dispose()); // (the picture lives in its render target: throwing away the texture alone left it on the graphics card)
   tex.userData.fill = E.fill;
   return tex;
 }
@@ -75,7 +76,7 @@ function detailMap() {
   detailTex = new THREE.DataTexture(d, N, N, THREE.RGBAFormat);
   detailTex.wrapS = detailTex.wrapT = THREE.RepeatWrapping;
   detailTex.magFilter = THREE.LinearFilter; detailTex.minFilter = THREE.LinearMipmapLinearFilter;
-  detailTex.generateMipmaps = true; detailTex.anisotropy = 4; detailTex.needsUpdate = true;
+  detailTex.generateMipmaps = true; detailTex.anisotropy = 1; detailTex.needsUpdate = true;
   detailTex.userData = { shared: true };
   return detailTex;
 }
@@ -84,13 +85,12 @@ const CHANNEL = { grain: 'r', weave: 'g', speckle: 'b', grass: 'a' };
 // a book. size: metres one repeat covers. amount: how strong (0.1 subtle, 0.25 clear). macro: slow, wide variation
 // (keeps big floors from looking stamped). along: the way wood grain runs, 'x' | 'y' | 'z'; stretch: how much longer
 // than wide it is. Works on Standard, Physical, Phong and Lambert materials (lite.js copies it to its stand-ins).
+// Every one of them is the same shader program (0.94): what differs is handed over as numbers.
 export function detailed(mat, { kind = 'speckle', size = 6, amount = 0.14, macro = 0.05, along = 'x', stretch = kind === 'grain' ? 5 : 1 } = {}) {
-  const c = CHANNEL[kind] || 'b', f = (n) => Number(n).toFixed(5), k = 1 / size, l = k / stretch;
-  const key = `look-${kind}-${size}-${amount}-${macro}-${along}-${stretch}`;
-  // across, along the grain: for a face looking up, along z, along x
-  const uv = along === 'z' ? ['vec2(p.x, p.z)', 'vec2(p.x, p.y)', 'vec2(p.y, p.z)'] : along === 'y' ? ['vec2(p.x, p.z)', 'vec2(p.x, p.y)', 'vec2(p.z, p.y)'] : ['vec2(p.z, p.x)', 'vec2(p.y, p.x)', 'vec2(p.y, p.z)'];
+  const K = new THREE.Vector4(1 / size, 1 / size / stretch, amount * 2.6, macro), C = new THREE.Vector4(...['r', 'g', 'b', 'a'].map((c) => +(c === (CHANNEL[kind] || 'b'))));
+  const A = new THREE.Vector2(along === 'x' ? 1 : 0, along === 'y' ? 1 : 0);
   mat.onBeforeCompile = (sh) => {
-    sh.uniforms.uLook = { value: detailMap() };
+    Object.assign(sh.uniforms, { uLook: { value: detailMap() }, uLookK: { value: K }, uLookC: { value: C }, uLookA: { value: A } });
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vLookP;\nvarying vec3 vLookN;')
       .replace('#include <project_vertex>', `#include <project_vertex>
   { vec4 lkP = vec4(transformed, 1.0); vec3 lkN = objectNormal;
@@ -98,16 +98,17 @@ export function detailed(mat, { kind = 'speckle', size = 6, amount = 0.14, macro
     lkP = instanceMatrix * lkP; lkN = mat3(instanceMatrix) * lkN;
   #endif
     vLookP = (modelMatrix * lkP).xyz; vLookN = mat3(modelMatrix) * lkN; }`);
-    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D uLook;\nvarying vec3 vLookP;\nvarying vec3 vLookN;')
+    // across, then along the grain: for a face looking up, along z, along x
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D uLook;\nuniform vec4 uLookK;\nuniform vec4 uLookC;\nuniform vec2 uLookA;\nvarying vec3 vLookP;\nvarying vec3 vLookN;')
       .replace('#include <map_fragment>', `#include <map_fragment>
   { vec3 p = vLookP, n = abs(vLookN);
-    vec2 u = n.y >= n.x && n.y >= n.z ? ${uv[0]} : n.z >= n.x ? ${uv[1]} : ${uv[2]};
-    u *= vec2(${f(k)}, ${f(l)});
-    float d = texture2D(uLook, u).${c} * 0.68 + texture2D(uLook, u * 0.317 + 0.37).${c} * 0.32 - 0.5;
+    vec2 u = n.y >= n.x && n.y >= n.z ? mix(p.xz, p.zx, uLookA.x) : n.z >= n.x ? mix(p.xy, p.yx, uLookA.x) : mix(p.yz, p.zy, uLookA.y);
+    u *= uLookK.xy;
+    float d = dot(texture2D(uLook, u), uLookC) - 0.5; // (one look-up: this runs for nearly every pixel, and a second one could not be seen)
     float w = sin(p.x * 0.17 + 1.7 * sin(p.z * 0.071)) * sin(p.z * 0.139 + 1.3 * sin(p.x * 0.053 + p.y * 0.09));
-    diffuseColor.rgb *= max(0.0, 1.0 + d * ${f(amount * 2.6)} + w * ${f(macro)}); }`);
+    diffuseColor.rgb *= max(0.0, 1.0 + d * uLookK.z + w * uLookK.w); }`);
   };
-  mat.customProgramCacheKey = () => key;
+  mat.customProgramCacheKey = () => 'look';
   mat.userData.look = true; // (world.js: the lowest tiers may drop it)
   return mat;
 }
@@ -116,9 +117,10 @@ export function detailed(mat, { kind = 'speckle', size = 6, amount = 0.14, macro
 // glow: how much light seems to come through (0.15 a crust, 0.5 a grape, 0.8 jelly). rim: a soft light on the upper
 // edge, which keeps food readable against any floor. Low's cheapest (matte) shading leaves both out.
 export function juicy(mat, { glow = 0.35, rim = 0.4 } = {}) {
-  const f = (n) => Number(n).toFixed(4);
+  const K = new THREE.Vector2(glow, rim); // (numbers, not text: every juicy material is one shader program)
   mat.onBeforeCompile = (sh) => {
-    sh.fragmentShader = sh.fragmentShader.replace('#include <opaque_fragment>', `
+    sh.uniforms.uJuicy = { value: K };
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec2 uJuicy;').replace('#include <opaque_fragment>', `
   #ifndef LAMBERT
   { vec3 jN = normalize(normal), jV = normalize(vViewPosition), jA = diffuseColor.rgb;
     vec3 jS = jA * jA / max(max(jA.r, max(jA.g, jA.b)), 0.05); // (its own colour, deeper)
@@ -126,15 +128,15 @@ export function juicy(mat, { glow = 0.35, rim = 0.4 } = {}) {
     float up = dot(jN, jUp);
     #if NUM_DIR_LIGHTS > 0
       vec3 jL = directionalLights[0].direction; float nl = dot(jN, jL);
-      outgoingLight += jS * ${f(glow)} * (0.85 * smoothstep(-0.65, 0.0, nl) * (1.0 - smoothstep(0.0, 0.6, nl)) + 1.1 * pow(max(0.0, dot(jV, -normalize(jL + jN * 0.25))), 3.0));
+      outgoingLight += jS * uJuicy.x * (0.85 * smoothstep(-0.65, 0.0, nl) * (1.0 - smoothstep(0.0, 0.6, nl)) + 1.1 * pow(max(0.0, dot(jV, -normalize(jL + jN * 0.25))), 3.0));
     #endif
     outgoingLight *= mix(vec3(1.0), vec3(0.86, 0.79, 0.9), smoothstep(0.1, 0.9, -up));
     float jR = pow(1.0 - clamp(dot(jN, jV), 0.0, 1.0), 3.0);
-    outgoingLight += mix(jA, vec3(1.0), 0.35) * jR * smoothstep(-0.2, 0.8, up) * ${f(rim)}; }
+    outgoingLight += mix(jA, vec3(1.0), 0.35) * jR * smoothstep(-0.2, 0.8, up) * uJuicy.y; }
   #endif
   #include <opaque_fragment>`);
   };
-  mat.customProgramCacheKey = () => `juicy-${glow}-${rim}`;
+  mat.customProgramCacheKey = () => 'juicy';
   return mat;
 }
 // Keep a shader patch (either of the above) when a material is cloned: three.js leaves it behind.
@@ -295,10 +297,10 @@ export function contactShadows(root, { color = '#2a1830', strength = 0.5 } = {})
   for (const o of items) {
     const F = o.userData.footing || footing(o);
     if (F.ground === null || F.hi - F.lo < 0.15) continue;
-    let H = hull(F.pts, 14); if (H.length < 3) continue;
+    let H = hull(F.pts, 10); if (H.length < 3) continue;
     let w = 0; for (const a of H) for (const b of H) w = Math.max(w, Math.hypot(a[0] - b[0], a[1] - b[1]));
     if (w < 1 || w > 700) continue;
-    const small = w < 7; if (small) H = hull(H, 8); // (a small thing's shadow: fewer corners, fewer rings)
+    const small = w < 7; if (small) H = hull(H, 6); // (a small thing's shadow: fewer corners, fewer rings)
     const spread = Math.min(5, Math.max(0.5, 0.35 * Math.min(w, (F.hi - F.lo) * 1.6))), A = strength * Math.min(1, 0.45 + (F.hi - F.lo) * 0.12);
     const S = groundCollider(F.cx, F.cz, F.ground);
     const clampTo = (x, z) => { // never past the edge of what it stands on
@@ -328,4 +330,32 @@ export function contactShadows(root, { color = '#2a1830', strength = 0.5 } = {})
   m.renderOrder = 0.5; m.name = 'contact'; m.userData.noStain = true; m.matrixAutoUpdate = false;
   root.add(m);
   return m;
+}
+
+// ---------------------------------------------------------------- corners shared
+// A shape with an index: corners that are the same in every way (bit for bit) become one, so the graphics card works
+// each out once. (A shape that has an index already keeps it.)
+export function weld(g) {
+  if (g.index) return g;
+  const names = Object.keys(g.attributes), A = names.map((k) => g.attributes[k]), n = g.attributes.position.count;
+  if (A.some((a) => !(a.array instanceof Float32Array) || a.isInterleavedBufferAttribute)) { g.setIndex(new THREE.BufferAttribute(Uint32Array.from({ length: n }, (_, i) => i), 1)); return g; }
+  const S = A.reduce((q, a) => q + a.itemSize, 0), V = new Int32Array(n * S); let off = 0;
+  for (const a of A) {
+    const b = new Int32Array(a.array.buffer, a.array.byteOffset, a.array.length), z = a.itemSize;
+    for (let i = 0; i < n; i++) for (let c = 0; c < z; c++) { const v = b[i * z + c]; V[i * S + off + c] = v === -2147483648 ? 0 : v; } // (minus nought is nought)
+    off += z;
+  }
+  let cap = 1; while (cap < n * 2) cap <<= 1;
+  const T = new Int32Array(cap).fill(-1), I = new Uint32Array(n), keep = new Uint32Array(n); let m = 0;
+  for (let i = 0; i < n; i++) {
+    let h = 17; const p = i * S; for (let c = 0; c < S; c++) { h = Math.imul(h ^ V[p + c], 0x5bd1e995); h ^= h >>> 15; }
+    for (h &= cap - 1; ; h = (h + 1) & (cap - 1)) {
+      const j = T[h]; if (j < 0) { T[h] = m; keep[m] = i; I[i] = m++; break; }
+      const q = keep[j] * S; let c = 0; while (c < S && V[p + c] === V[q + c]) c++;
+      if (c === S) { I[i] = j; break; }
+    }
+  }
+  A.forEach((a, k) => { const z = a.itemSize, o = new Float32Array(m * z); for (let i = 0; i < m; i++) for (let c = 0; c < z; c++) o[i * z + c] = a.array[keep[i] * z + c]; g.setAttribute(names[k], new THREE.BufferAttribute(o, z)); });
+  g.setIndex(new THREE.BufferAttribute(I, 1));
+  return g;
 }

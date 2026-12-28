@@ -25,13 +25,14 @@ const FALL_STEP = 1 / 60; // (0.44) tossed food flies in fixed steps: the same t
 const PAD_USES = 6, PAD_LIFE = 45, PAD_BOOST = 30; // Jelly jump pads (0.31): 6 bounces, about 22 m up
 // (0.94) Floor food you can find from afar: how big each lies there (thin ones bigger) and the colour of its ring.
 const LIE = { tomato: 1.45, banana: 1.6, carrot: 1.9, ice: 1.6, soda: 1.5, cheese: 1.05, grapes: 1.45, chili: 1.9, cookie: 1.6, watermelon: 1.2, pineapple: 1.35, jelly: 1.6, blueberry: 1.5, cucumber: 1.8, heal: 1.35 };
-const RING = { tomato: '#ff4a32', banana: '#ffd83a', carrot: '#ff8f1f', ice: '#7fd8ff', soda: '#ff3b55', cheese: '#ffc02e', grapes: '#c062ea', chili: '#ff5320', cookie: '#e8a45a', watermelon: '#5fd84a', pineapple: '#ffd02a', jelly: '#7cf04e', blueberry: '#7d97ff', cucumber: '#86dc4a', heal: '#3dfc7a' };
+const RING = { tomato: '#ff7452', banana: '#ffd83a', carrot: '#ff8f1f', ice: '#7fd8ff', soda: '#ff6478', cheese: '#ffc02e', grapes: '#c062ea', chili: '#ff7d2e', cookie: '#e8a45a', watermelon: '#5fd84a', pineapple: '#ffd02a', jelly: '#7cf04e', blueberry: '#7d97ff', cucumber: '#86dc4a', heal: '#3dfc7a' };
 const NO_LEAN = [0, 0], TILT = 0.61; // (35 degrees) long and flat foods lean, so they show their length or their face as they turn
-const LEAN = { carrot: [-TILT, 0], chili: [-TILT, 0], cucumber: [-TILT, 0], banana: [0, TILT], cookie: [TILT, 0], cheese: [TILT, 0], soda: [0.25, 0] }; // [over x, over z]
+const LEAN = { carrot: [-TILT, 0], chili: [-TILT, 0], cucumber: [-TILT, 0], banana: [0, TILT], soda: [0.25, 0] }; // [over x, over z]
+const FACE = { cookie: 0.85, cheese: 0.7 }; // flat round ones always lean towards you and turn like a wheel, so you never see their underside
 // The ring on the floor under it: light in its food's colour, with a dark edge, so pale and dark floors both show it.
 // A low glow stands up from it, higher the further off it is: from there a flat ring is only a line.
 function ringShape() {
-  const rows = [[0.2, 1, 0], [0.84, 1, 0.22], [0.88, 1, 0.95], [1.08, 1, 0.95], [1.1, 0.1, 0.8], [1.24, 0.1, 0.7], [1.32, 0.1, 0]], n = 28, P = [], C = [], I = []; // [radius, brightness, opacity]
+  const rows = [[0.2, 1, 0], [0.84, 1, 0.22], [0.88, 1, 0.95], [1.08, 1, 0.95], [1.1, 0.1, 0.68], [1.22, 0.1, 0.58], [1.32, 0.1, 0]], n = 28, P = [], C = [], I = []; // [radius, brightness, opacity]
   for (const [r, b, a] of rows) for (let i = 0; i < n; i++) { const t = (i / n) * Math.PI * 2; P.push(Math.cos(t) * r, 0, Math.sin(t) * r); C.push(b, b, b, a); }
   for (let j = 0; j + 1 < rows.length; j++) for (let i = 0; i < n; i++) { const a = j * n + i, b = j * n + (i + 1) % n; I.push(a, b, a + n, b, b + n, a + n); }
   const w = rows.length * n; for (const [y, a] of [[0, 0.6], [0.28, 0.26], [0.85, 0]]) for (let i = 0; i < n; i++) { const t = (i / n) * Math.PI * 2; P.push(Math.cos(t) * (0.98 + y * 0.22), y, Math.sin(t) * (0.98 + y * 0.22)); C.push(1, 1, 1, a); }
@@ -42,7 +43,7 @@ function ringShape() {
 }
 const r2 = (v) => Math.round(v * 100) / 100;
 const rr = (x, a, b, w, h, r) => (x.roundRect ? x.roundRect(a, b, w, h, r) : x.rect(a, b, w, h));
-const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _s = new THREE.Vector3(), _p = new THREE.Vector3(), _e = new THREE.Euler();
+const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _s = new THREE.Vector3(), _p = new THREE.Vector3(), _e = new THREE.Euler(), _spin = new THREE.Quaternion(), _up = new THREE.Vector3(0, 1, 0);
 
 export class Items {
   constructor(game) {
@@ -420,7 +421,11 @@ export class Items {
       const lean = LEAN[id] || NO_LEAN;
       const n = fill[id];
       if (n >= CAP) return;
-      _e.set(lean[0], ry, lean[1], 'YXZ'); _q.setFromEuler(_e); _s.set(s, s, s); _p.set(x, y, z);
+      if (FACE[id]) { // (flatter again right over it, where which way you are says nothing)
+        const dx = cam.x - x, dz = cam.z - z;
+        _q.setFromEuler(_e.set(FACE[id] * Math.min(1, Math.hypot(dx, dz) / 2), Math.atan2(dx, dz), 0, 'YXZ')).multiply(_spin.setFromAxisAngle(_up, ry));
+      } else _q.setFromEuler(_e.set(lean[0], ry, lean[1], 'YXZ'));
+      _s.set(s, s, s); _p.set(x, y, z);
       _m.compose(_p, _q, _s);
       for (const im of this.inst[id]) im.setMatrixAt(n, _m);
       fill[id] = n + 1;

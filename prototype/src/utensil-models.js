@@ -230,7 +230,7 @@ function swirl(R0, y0, y1, fat, turns, n0, n1) {
   return g;
 }
 // A heap of popcorn: every kernel five round puffs grown out of one middle. What is buried (in another puff, or
-// under the bed: below(x, z)) is left out. c.t: 0 deep in the folds, 1 on the crest of a puff; c.i: which kernel
+// under the bed: below(x, z)) is left out. The one in front is the roundest. c.t: 0 deep in the folds, 1 on the crest of a puff; c.i: which kernel
 function popcorn(kernels, below) {
   const PUFFS = [[0, 1, 0, 0.6], [0.92, 0.25, 0.1, 0.55], [-0.3, 0.3, 0.88, 0.58], [-0.72, 0.36, -0.5, 0.52], [0.36, 0.12, -0.86, 0.5]], balls = [], pos = [], nor = [], aux = [], id = [];
   kernels.forEach(([x, y, z, s, turn, lean], i) => {
@@ -238,7 +238,7 @@ function popcorn(kernels, below) {
     PUFFS.forEach(([a, b, c, r], j) => { const o = new THREE.Vector3(a, b, c).normalize().applyQuaternion(_q); balls.push({ i, o, r: s * r * (1 + 0.12 * Math.sin(i * 5 + j * 3)), k: new THREE.Vector3(x, y, z), c: new THREE.Vector3(x, y, z).addScaledVector(o, s * 0.5), s }); });
   });
   for (const b of balls) {
-    const g = new THREE.SphereGeometry(b.r, 8, 4).toNonIndexed(), P = g.attributes.position, N = g.attributes.normal, up = new THREE.Vector3(0, 1, 0);
+    const g = new THREE.SphereGeometry(b.r, ...(b.i === 1 ? [10, 5] : b.i > 3 ? [7, 4] : [8, 4])).toNonIndexed(), P = g.attributes.position, N = g.attributes.normal, up = new THREE.Vector3(0, 1, 0);
     _q.setFromUnitVectors(up, b.o);
     for (let i = 0; i < P.count; i += 3) {
       const v = [0, 1, 2].map((j) => new THREE.Vector3().fromBufferAttribute(P, i + j).applyQuaternion(_q).add(b.c));
@@ -359,7 +359,7 @@ const MAKERS = {
     }
   },
   blender(k) { // motor base, a clear jug with fruit and smoothie in it (rests on the palm)
-    k.add(loft([rsq(0.106, 0.106, 0.034, 0), rsq(0.109, 0.109, 0.034, 0.026), rsq(0.104, 0.104, 0.036, 0.075), rsq(0.092, 0.092, 0.04, 0.122), rsq(0.08, 0.08, 0.045, 0.138)]), (x, y, z, n, c) => (c.y < 0.026 ? INK : mix(RED, (y - 0.01) * 7.5)), 'gloss');
+    k.add(loft([rsq(0.08, 0.08, 0.045, 0.138), rsq(0.092, 0.092, 0.04, 0.122), rsq(0.104, 0.104, 0.036, 0.075), rsq(0.109, 0.109, 0.034, 0.026), rsq(0.106, 0.106, 0.034, 0)], { caps: 'far' }), (x, y, z, n, c) => (c.y < 0.026 ? INK : mix(RED, (y - 0.01) * 7.5)), 'gloss');
     k.add(button(0.03, 0.016, 12), (x, y, z, n, c) => (c.y > 0.0155 ? CREAM[2] : CREAM[0]), 'gloss', { p: [0, 0.074, 0.103], r: [PI / 2 - 0.12, 0, 0], L: 'pale' });
     k.add(new THREE.BoxGeometry(0.007, 0.024, 0.006), RED[1], 'gloss', { p: [0, 0.084, 0.121], r: [-0.12, 0, 0] });
     if (!k.legend) for (const x of [-0.062, 0.062]) k.add(button(0.012, 0.01, 7), x < 0 ? '#ffd23c' : '#5fe08a', 'gloss', { p: [x, 0.074, 0.103], r: [PI / 2 - 0.12, 0, 0] });
@@ -377,8 +377,7 @@ const MAKERS = {
     for (const [a, y0, y1, w] of [[0.72, 0.176, 0.315, 0.075], [0.92, 0.2, 0.27, 0.045], [-2.3, 0.176, 0.315, 0.075]]) k.add(streak((y) => 0.0888 + (y - 0.154) * 0.0874, a, y0, y1, w), k.legend ? '#c9fff2' : '#ffd3de', 'gloss', { L: 'keep' }); // (light on the glass)
     for (let i = 0; i < 3; i++) k.add(new THREE.PlaneGeometry(i % 2 ? 0.018 : 0.03, 0.006), '#ffffff', 'gloss', { p: [-0.034 + (i % 2 ? -0.006 : 0), 0.21 + i * 0.05, 0.0855 + i * 0.0043], r: [-0.087, -0.36, 0], L: 'pale' }); // (how full)
     k.add(lathe([[0, 0.438], [0.112, 0.438], [0.12, 0.446], [0.12, 0.466], [0.108, 0.48], [0.062, 0.484], [0.045, 0.485], [0.042, 0.505], [0.034, 0.518], [0, 0.52]], 20), (x, y, z, n, c) => (c.y > 0.486 ? CREAM[2] : c.y > 0.446 && c.y < 0.466 ? RED[0] : c.j === 5 ? '#c4142f' : mix(RED, 0.3 + n.y * 0.25)), 'gloss');
-    k.add(wire([[0.098, 0.405, 0], [0.128, 0.408, 0], [0.137, 0.375, 0], [0.133, 0.27, 0], [0.115, 0.232, 0], [0.09, 0.235, 0]], 0.0125, 10, 6), RED, 'gloss');
-    for (const [x, y] of [[0.0975, 0.405], [0.0895, 0.235]]) k.add(new THREE.CircleGeometry(0.014, 6), RED[1], 'gloss', { p: [x, y, 0], r: [0, -PI / 2, 0] }); // (its ends, seen through the glass)
+    k.add(wire([[0.1, 0.447, 0], [0.124, 0.43, 0], [0.139, 0.37, 0], [0.134, 0.25, 0], [0.118, 0.185, 0], [0.086, 0.145, 0]], 0.0125, 10, 6), RED, 'gloss'); // (from under the lid down into the collar: no end shows through the glass)
     if (k.legend) { badge(k, [0, 0.262, 0.1], 0.03, [-0.09, 0, 0]); k.add(ring(0.114, 0.0085, 20, 4), neon, 'glow', { p: [0, 0.438, 0], r: [PI / 2, 0, 0], L: 'keep' }); k.add(ring(0.09, 0.009, 16, 4), neon, 'glow', { p: [0, 0.146, 0], r: [PI / 2, 0, 0], L: 'keep' }); }
   },
   'rolling-pin'(k) {
@@ -451,12 +450,12 @@ const MAKERS = {
     k.add(lathe([[0.05, -0.146], [0.034, -0.11], [0.025, -0.05], [0.024, 0.05], [0.028, 0.09], [0.034, 0.096], [0.034, 0.112], [0.028, 0.118], [0.034, 0.134], [0.037, 0.149], [0.034, 0.167], [0.023, 0.181], [0, 0.187]], 14), (x, y, z, nn, c) => (c.y > 0.094 && c.y < 0.112 ? '#4f74d8' : mix(['#b7a78e', '#f4e8d2', '#fffaf0'], 0.35 + (y + 0.2) * 1.6)), 'gloss', { p: [0.06, 0.3, 0.02], r: [0, 0, -0.45] });
   },
   toaster(k) { // two golden slices standing in the slots
-    k.add(loft([rsq(0.15, 0.08, 0.04, 0), rsq(0.166, 0.096, 0.05, 0.01), rsq(0.166, 0.096, 0.05, 0.034), rsq(0.158, 0.09, 0.05, 0.044)]), ORANGE, 'gloss');
-    k.add(loft([rsq(0.155, 0.087, 0.05, 0.04), rsq(0.161, 0.092, 0.052, 0.07), rsq(0.161, 0.092, 0.052, 0.15), rsq(0.155, 0.088, 0.055, 0.195), rsq(0.14, 0.076, 0.055, 0.224), rsq(0.118, 0.06, 0.05, 0.238)]), (x, y, z, n) => mix(['#5f7196', '#c9d4e4', '#93a4c0', '#ffffff'], (y - 0.04) / 0.19), 'metal');
+    k.add(loft([rsq(0.158, 0.09, 0.05, 0.044), rsq(0.166, 0.096, 0.05, 0.034), rsq(0.166, 0.096, 0.05, 0.01), rsq(0.15, 0.08, 0.04, 0)], { caps: 'far' }), ORANGE, 'gloss');
+    k.add(loft([rsq(0.155, 0.087, 0.05, 0.04), rsq(0.161, 0.092, 0.052, 0.07), rsq(0.161, 0.092, 0.052, 0.15), rsq(0.155, 0.088, 0.055, 0.195), rsq(0.14, 0.076, 0.055, 0.224), rsq(0.118, 0.06, 0.05, 0.238)], { caps: 'far' }), (x, y, z, n) => mix(['#5f7196', '#c9d4e4', '#93a4c0', '#ffffff'], (y - 0.04) / 0.19), 'metal');
     k.add(loft([rsq(0.1632, 0.0942, 0.052, 0.096), rsq(0.1648, 0.0958, 0.052, 0.1), rsq(0.1648, 0.0958, 0.052, 0.112), rsq(0.1632, 0.0942, 0.052, 0.116)], { caps: false }), ORANGE[1], 'gloss');
     for (const z of [-0.036, 0.036]) {
-      k.add(loft([rsq(0.108, 0.022, 0.02, 0.234, 2), rsq(0.106, 0.02, 0.018, 0.2415, 2)]), INK, 'gloss', { p: [0, 0, z] });
-      k.add(plate(bread(0.185, 0.17), [[0.93, -0.0145], [1, -0.009], [1, 0.009], [0.93, 0.0145], [0.86, 0.0135], [0.5, 0.0145]]), (x, y, zz, n, c) => (c.i >= 0 && c.i < 4 ? mix(['#8a4312', '#b8641f'], y * 6 + 0.5) : c.i === 5 || c.i === -1 ? mix(['#e89c3a', '#f7c266'], 0.6) : mix(['#ffe0a0', '#f7bd5e'], y > 0.05 || Math.abs(x) > 0.06 ? 0 : 0.5)), 'matte', { p: [z * 0.25, 0.258, z], r: [0, 0, z < 0 ? 0.05 : -0.04] });
+      k.add(loft([rsq(0.108, 0.022, 0.02, 0.234, 2), rsq(0.106, 0.02, 0.018, 0.2415, 2)], { caps: 'far' }), INK, 'gloss', { p: [0, 0, z] });
+      k.add(plate(bread(0.185, 0.17), [[0.93, -0.0145], [1, -0.009], [1, 0.009], [0.93, 0.0145], [0.86, 0.0135], [0.5, 0.0145]]), (x, y, zz, n, c) => (c.i >= 0 && c.i < 4 ? mix(['#8a4312', '#b8641f'], y * 6 + 0.5) : c.i === 5 || c.i === -1 ? mix(['#e89c3a', '#f7c266'], 0.6) : mix(['#ffe0a0', '#f7bd5e'], y > 0.05 || Math.abs(x) > 0.06 ? 0 : 0.5)), 'matte', { p: [z * 0.25, 0.258, z], r: [0, z < 0 ? PI : 0, z < 0 ? 0.05 : -0.04] }); // (each shows its toasted face outwards)
     }
     k.add(new THREE.BoxGeometry(0.012, 0.09, 0.016), INK, 'gloss', { p: [0.158, 0.155, 0] });
     k.add(rbox(0.034, 0.024, 0.056, 0.01), ORANGE, 'gloss', { p: [0.178, 0.178, 0] });
@@ -480,9 +479,11 @@ const MAKERS = {
     }, 'matte');
   },
   'popcorn-popper'(k) {
-    k.add(lathe([[0, 0], [0.104, 0], [0.11, 0.006], [0.1285, 0.135], [0.147, 0.268]], 24), (x, y, z, n, c) => (stripe(12, c) ? mix(['#e9cfae', '#fdf0dc', '#fffaf0'], y * 4) : mix(RED, 0.08 + y * 2.4)), 'gloss');
-    k.add(ring(0.146, 0.0095, 24, 4), k.legend ? neon : CREAM[2], k.legend ? 'glow' : 'gloss', { p: [0, 0.27, 0], r: [PI / 2, 0, 0], L: 'keep' });
-    k.add(lathe([[0.143, 0.262], [0.12, 0.29], [0.06, 0.31], [0, 0.315]], 14), ['#e09a30', '#ffd070'], 'matte', { L: 'lime' });
+    k.add(lathe([[0, 0], [0.104, 0], [0.11, 0.006], [0.147, 0.268]], 24), (x, y, z, n, c) => (stripe(12, c) ? mix(['#e9cfae', '#fdf0dc', '#fffaf0'], y * 4) : mix(RED, 0.08 + y * 2.4)), 'gloss');
+    k.add(lathe([[0.1452, 0.2605], [0.1565, 0.269], [0.1475, 0.28], [0.1365, 0.268]], 24), k.legend ? neon : CREAM[2], k.legend ? 'glow' : 'gloss', { L: 'keep' }); // (its rolled rim)
+    k.add(lathe([[0.143, 0.262], [0.12, 0.29], [0.06, 0.31], [0, 0.315]], k.legend ? 10 : 12), ['#e09a30', '#ffd070'], 'matte', { L: 'lime' });
+    for (const [a, r, q, t] of [[0.68, 0.112, 0.036, 0], [-0.52, 0.114, 0.035, 0], [1.92, 0.112, 0.037, 1], [-1.85, 0.112, 0.037, 0], [3.1, 0.112, 0.036, 1], [0.1, 0.122, 0.026, 0], [-1.05, 0.124, 0.025, 1]].slice(0, k.legend ? 5 : 7)) // loose puffs in the gaps, so the tub is full to its rim
+      k.add(dome(q, 7, 2), (x, y, z) => mix(k.legend ? ['#5cb80e', '#c4f23a', '#fdffe2'] : t ? ['#d97f10', '#ffc23a', '#fff0a0'] : ['#e0962a', '#ffdf9c', '#fffaf0'], y / q), 'matte', { p: [Math.sin(a) * r, 0.283, Math.cos(a) * r], r: [Math.cos(a) * 0.3, 0, -Math.sin(a) * 0.3], s: [1, 0.95, 1], L: 'keep' });
     const heap = [[0.0, 0.35, 0.004, 0.064, 0.3, 0.1], [0.012, 0.312, 0.093, 0.058, 2.6, 0.4], [0.087, 0.314, 0.026, 0.06, 1.4, -0.35], [-0.083, 0.316, 0.034, 0.062, 0.9, 0.3], [-0.056, 0.314, -0.073, 0.06, 2.0, -0.3], [0.048, 0.314, -0.078, 0.062, 3.3, -0.4]];
     k.add(popcorn(heap, (x, z) => 0.313 - 0.9 * sq(Math.hypot(x, z)) - 40 * Math.hypot(x, z) ** 5), (x, y, z, n, c) => mix(k.legend ? (c.i % 2 ? ['#1fa8a0', '#9af0dc', '#e6fff4', '#fbfff0'] : ['#5cb80e', '#c4f23a', '#f2ffac', '#fdffe2']) : c.i % 3 === 1 ? ['#c25c04', '#ffa81a', '#ffd84e', '#fff0a0'] : ['#d07a10', '#ffca5a', '#fff3d6', '#fffdf6'], c.t * 0.82 + n.y * 0.18), 'matte', { L: 'keep' });
     if (k.legend) { badge(k, [0, 0.15, 0.134], 0.042, [-0.12, 0, 0]); }

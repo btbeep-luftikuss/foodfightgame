@@ -16,8 +16,12 @@
 // Detail culling, in the same pass (any level): a mesh that would be drawn smaller than `cullPx` pixels
 // across (a far Titan's hair and buttons, a far crumb) is skipped for that frame. Each costs a draw call and
 // its triangles for nothing you can see. (Not the merged scenery, nor what's drawn wherever it is.)
+// (0.94) The merged scenery is tested against the view by its box: three.js goes by a ball round it, and the ball
+// round a wide flat square of the map pokes into the picture long after the square itself is behind you. Things drawn
+// in one go but spread over the map (the food on the floor, the launch pads; flagged userData.each) are tested one by
+// one: those in view are moved to the front of the list, and only they are drawn.
 import * as THREE from 'three';
-const _sph = new THREE.Vector3();
+const _sph = new THREE.Vector3(), _fr = new THREE.Frustum(), _pv = new THREE.Matrix4(), _im = new THREE.Matrix4(), _ball = new THREE.Sphere();
 
 // what a stand-in copies from its material: every frame (cheap) / when the material changes (its version)
 const LIVE = ['opacity', 'transparent', 'visible', 'emissiveIntensity', 'alphaTest', 'depthWrite', 'side'];
@@ -25,6 +29,25 @@ const ONCE = ['depthTest', 'blending', 'vertexColors', 'fog', 'toneMapped', 'col
   'polygonOffsetUnits', 'flatShading', 'wireframe', 'premultipliedAlpha', 'alphaToCoverage', 'dithering', 'name'];
 const MAPS = ['map', 'alphaMap', 'emissiveMap', 'aoMap', 'aoMapIntensity', 'lightMap', 'lightMapIntensity', 'normalMap', 'normalScale', 'bumpMap', 'bumpScale'];
 const baseCompile = THREE.Material.prototype.onBeforeCompile;
+const SHINE_ONLY = /^(juicy|look$|utensil-glass)/; // (0.94) shader patches that do nothing to matte shading, or that it does without (the fine grain of a surface): there they all share the plain program (fewer to compile as the tier changes)
+
+// The copies of an instanced mesh that the camera can see, to the front of its list: returns how many.
+function packSeen(o) {
+  const g = o.geometry, A = o.instanceMatrix.array, C = o.instanceColor?.array; let n = 0, moved = false;
+  if (!g.boundingSphere) g.computeBoundingSphere();
+  for (let i = 0; i < o.count; i++) {
+    _ball.copy(g.boundingSphere).applyMatrix4(_im.fromArray(A, i * 16)); _ball.applyMatrix4(o.matrixWorld);
+    if (!_fr.intersectsSphere(_ball)) continue;
+    if (i !== n) {
+      for (let k = 0; k < 16; k++) { const t = A[n * 16 + k]; A[n * 16 + k] = A[i * 16 + k]; A[i * 16 + k] = t; }
+      if (C) for (let k = 0; k < 3; k++) { const t = C[n * 3 + k]; C[n * 3 + k] = C[i * 3 + k]; C[i * 3 + k] = t; }
+      moved = true;
+    }
+    n++;
+  }
+  if (moved) { o.instanceMatrix.needsUpdate = true; if (C) o.instanceColor.needsUpdate = true; }
+  return n;
+}
 
 export class LiteShading {
   constructor() {
@@ -32,26 +55,38 @@ export class LiteShading {
     this.stand = new WeakMap(); // material -> [Phong, Lambert] (forgotten with the material: a map taken down)
     this.swapped = [];
     this.lights = [];
+    this.packed = []; // instanced meshes drawing fewer copies than they have, and how many they have
     this.fill = new THREE.AmbientLight('#fff4e8', 0); // added to the scene while it draws
     this.cullPx = 0; this.hidden = []; this.culled = 0;
   }
   setLevel(level) { this.level = level; }
 
   // Around a draw of `scene`: in (swap), out (swap back).
-  begin(scene, camera, heightPx) {
-    if (this.swapped.length || this.hidden.length) return;
+  begin(scene, camera, heightPx, casting = false) { // casting: this draw also redraws the shadows, which need what's behind you too
+    if (this.swapped.length || this.hidden.length || this.packed.length) return;
     const lite = this.level > 0, cull = this.cullPx > 0 && camera?.isPerspectiveCamera;
     if (!lite && !cull) return;
     const env = scene.environment ? (scene.environmentIntensity ?? 1) * (scene.environment.userData.fill ?? 1) : 0;
     if (lite) {
-      this.fill.intensity = 1.15 * env; // the light the environment map gave: an even fill ...
+      this.fill.intensity = 0.95 * env; // the light the environment map gave: an even fill ...
       scene.add(this.fill);
     }
     const boost = 0.42 * env; // ... and a brighter sky/ground light
     const sw = this.swapped, lights = this.lights, hid = this.hidden;
     // pixels across per metre of size at a metre away: half the drawing height over tan(half the field of view)
     const k = cull ? heightPx / Math.tan((camera.fov * Math.PI) / 360) / (this.cullPx * (camera.zoom || 1)) : 0, cp = camera?.position;
+    const boxes = cull && !casting;
+    if (boxes) { camera.updateWorldMatrix(true, false); _fr.setFromProjectionMatrix(_pv.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse)); }
     scene.traverseVisible((o) => {
+      if (boxes && o.isMesh && !o.matrixAutoUpdate && (o.userData.merged || o.userData.liteBatch || (o.userData.world && !o.userData.dyn))) { // (scenery, frozen in place: world.js)
+        let q = o.userData.box;
+        if (!q) { if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); q = o.userData.box = o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld); }
+        if (!_fr.intersectsBox(q)) { o.visible = false; hid.push(o); return; }
+      }
+      if (boxes && o.isInstancedMesh && o.userData.each && o.count) {
+        const n = packSeen(o); if (!n) { o.visible = false; hid.push(o); return; }
+        if (n < o.count) { this.packed.push(o, o.count); o.count = n; }
+      }
       if (cull && o.isMesh && !o.isInstancedMesh && o.frustumCulled && !o.userData.merged) {
         const g = o.geometry;
         if (!g.boundingSphere) g.computeBoundingSphere();
@@ -78,6 +113,9 @@ export class LiteShading {
     const sw = this.swapped;
     for (let i = 0; i < sw.length; i += 2) sw[i].material = sw[i + 1];
     sw.length = 0;
+    const pk = this.packed;
+    for (let i = 0; i < pk.length; i += 2) pk[i].count = pk[i + 1];
+    pk.length = 0;
     const L = this.lights;
     for (let i = 0; i < L.length; i += 2) L[i].intensity = L[i + 1];
     L.length = 0;
@@ -93,8 +131,8 @@ export class LiteShading {
       l = pair[k] = k ? new THREE.MeshLambertMaterial() : new THREE.MeshPhongMaterial();
       l.userData.src = -1;
       l.forceSinglePass = true; // (see-through glass in one pass, not two)
-      if (m.onBeforeCompile !== baseCompile) { // (the Titans' palette shader patch works on these too)
-        const key = m.customProgramCacheKey();
+      const key = m.onBeforeCompile === baseCompile ? null : m.customProgramCacheKey();
+      if (key !== null && !(k && SHINE_ONLY.test(key))) { // (the Titans' palette shader patch works on these too)
         l.onBeforeCompile = m.onBeforeCompile;
         l.customProgramCacheKey = () => `${key}|lite${k}`;
       }
@@ -113,7 +151,7 @@ export class LiteShading {
     }
     for (const p of LIVE) l[p] = m[p];
     l.color.copy(m.color);
-    if (m.metalness > 0.5) l.color.multiplyScalar(k ? 0.62 : 0.42); // (a metal was mostly its reflection)
+    if (m.metalness > 0.5) l.color.multiplyScalar(k ? 0.45 : 0.42); // (a metal was mostly its reflection; 0.94: 0.62 made china of it)
     l.emissive.copy(m.emissive);
     l.map = m.map;
     return l;

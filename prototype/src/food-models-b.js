@@ -173,7 +173,7 @@ function without(g, inside) {
 // The food stays opaque; its colour is worked out along the line of sight inside it. shape: 'box' or 'ball', of half
 // sizes `half`; the further the way through, the more of `tint` it takes on (dense: how fast). core: a cloudy white
 // heart. bits: things caught inside, [x, y, z, r] (bubbles), or [x, y, z, r, colour] (solid, a grape or a berry).
-// Low's matte shading leaves it out and shows the painted corners alone.
+// Low's matte shading leaves it out: the painted corners, tinted, stand in for it.
 function deep(m, key, { shape = 'ball', half, tint, dense = 2, core = 0, edge = 0, bits = [], calm = 0 }) {
   const j = m.onBeforeCompile, jk = m.customProgramCacheKey, f = (n) => Number(n).toFixed(4), v3 = (a) => `vec3(${a.map(f).join(', ')})`, col = (h) => { _c.set(h); return v3([_c.r, _c.g, _c.b]); };
   m.onBeforeCompile = (sh) => {
@@ -200,6 +200,8 @@ function deep(m, key, { shape = 'ball', half, tint, dense = 2, core = 0, edge = 
       if (s > 0.0 && s < dL + ${f(r)}) ${c ? `{ float k = sqrt(max(0.0, 1.0 - d * d)); dC = mix(dC, mix(${col(c)} * (0.4 + 0.75 * k), dC, 0.2 + 0.6 * (1.0 - exp(-s * ${f(dense)}))), smoothstep(1.0, 0.82, d)); }`
     : `{ dC = mix(dC, vec3(0.9, 0.97, 1.0), smoothstep(1.0, 0.8, d) * (0.16 + 0.44 * smoothstep(0.3, 0.9, d))); }`} }`).join('\n    ')}
     diffuseColor.rgb = dC; }
+  #else
+    diffuseColor.rgb *= mix(vec3(1.0), ${col(tint)}, 0.45);
   #endif`);
   };
   m.customProgramCacheKey = () => `${jk.call(m)}|deep-${key}`;
@@ -412,16 +414,28 @@ export const FOODS_B = {
       return fuse(M).translate(-0.1, 0, -0.2);
     }), 'flesh');
   },
-  pinechunk() { // a piece of a pineapple ring: fibres running out from the core
+  pinechunk() { // a piece of a pineapple ring: darker fibres running out from the core, a strip of brown rind left on
     return part(once(geo, 'pineChunk', () => {
-      const a = 1.25, pts = [], n = 4; // (a ring of 0.5, its hole 0.2)
-      for (let i = 0; i <= n; i++) { const t = (i / n) * a; pts.push([Math.cos(t) * (i % 2 ? 0.478 : 0.5), Math.sin(t) * (i % 2 ? 0.478 : 0.5), i === 0 || i === n]); }
-      for (let i = 2; i >= 0; i--) { const t = (i / 2) * a; pts.push([Math.cos(t) * 0.19, Math.sin(t) * 0.19, i === 0 || i === 2]); }
-      const [body] = slab(outline(pts, 0.035), 0.24, 0.03), ang = (x, y, z) => Math.atan2(z, x);
-      return bands(body, ang, Array.from({ length: 4 }, (_, i) => ((i + 0.5) / 4.5) * a), (f, x, y, z, nx, ny, nz, c) => {
-        ramp(['#fff2a4', '#ffe545', '#fac81e'], (Math.hypot(x, z) - 0.17) / 0.34, c);
-        if (Math.round((f / a) * 4.5) % 2) c.multiply(_c.set('#fff0b4'));
-      }).translate(-0.27, 0, -0.2);
+      const a = 1.25, e = 0.09, w = 0.024, P = [], N = [], C = [], A = new THREE.Vector3(), B = new THREE.Vector3(), M = new THREE.Vector3();
+      const ring = [[0.22, -0.12, 0, -1], [0.45, -0.12, 0, -1], [0.468, -0.12, 0, -1], [0.5, -0.088, 1, 0], [0.5, 0.088, 1, 0], [0.468, 0.12, 0, 1], [0.45, 0.12, 0, 1], [0.22, 0.12, 0, 1], [0.19, 0.09, -1, 0], [0.19, -0.09, -1, 0]]; // [how far out, up, and which way it faces]: 1 to 6 is rind
+      const turn = (r, y, t, nr, ny, nt) => [r * Math.cos(t), y, r * Math.sin(t), nr * Math.cos(t) - nt * Math.sin(t), ny, nr * Math.sin(t) + nt * Math.cos(t), r];
+      const at = (i, t) => { const [r, y, nr, ny] = ring[i]; return turn(r === 0.5 ? 0.5 - 0.02 * Math.cos(t * 10) ** 2 : r, y, t, nr, ny, 0); };
+      const cut = (i, s) => { const [r, y] = ring[i]; return turn(0.345 + (r - 0.345) * 0.86 + (r === 0.45 ? 0.0147 : 0), y * 0.78, s > 0 ? a : 0, 0, 0, s); }; // (a cut end, its edges rounded)
+      const tri = (p, q, r, paint) => {
+        A.set(q[0] - p[0], q[1] - p[1], q[2] - p[2]).cross(B.set(r[0] - p[0], r[1] - p[1], r[2] - p[2])); M.set(p[3] + q[3] + r[3], p[4] + q[4] + r[4], p[5] + q[5] + r[5]);
+        for (const v of A.dot(M) < 0 ? [p, r, q] : [p, q, r]) { P.push(v[0], v[1], v[2]); N.push(v[3], v[4], v[5]); paint(v, _d); C.push(_d.r, _d.g, _d.b); }
+      };
+      const quad = (p, q, r, s, paint) => { tri(p, q, r, paint); tri(p, r, s, paint); };
+      const rind = (v, c) => ramp(['#6e4416', '#a8691c', '#a88430'], 0.5 + v[1] * 3.6, c), flesh = (v, c) => ramp(['#fff2a4', '#ffe545', '#fac81e'], (v[6] - 0.17) / 0.34, c), fibre = (v, c) => flesh(v, c).lerp(_c.set('#e08e10'), 0.5);
+      const T = [e, ...[0.2, 0.41, 0.61, 0.81].flatMap((k) => [k * a - w, k * a + w]), a - e];
+      for (let k = 0; k < 10; k++) {
+        const j = (k + 1) % 10, skin = k > 0 && k < 6;
+        for (let i = 0; i + 1 < T.length; i++) quad(at(k, T[i]), at(j, T[i]), at(j, T[i + 1]), at(k, T[i + 1]), skin ? rind : i % 2 ? fibre : flesh);
+        for (const s of [-1, 1]) { const t = s > 0 ? a - e : e; quad(at(k, t), at(j, t), cut(j, s), cut(k, s), skin ? rind : flesh); }
+      }
+      for (const s of [-1, 1]) for (const [F, paint] of [[[1, 2, 3, 4, 5, 6], rind], [[6, 7, 8, 9, 0, 1], flesh]]) for (let k = 1; k < 5; k++) tri(cut(F[0], s), cut(F[k], s), cut(F[k + 1], s), paint);
+      const g = mesh(P, null, N); g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3));
+      return g.translate(-0.27, 0, -0.2);
     }), 'flesh');
   },
   pineapple() { // rows of plump diamond eyes winding round it, each with a dry brown point; a crown of curved leaves

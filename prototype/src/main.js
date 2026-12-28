@@ -172,6 +172,7 @@ function boot() {
   try { const v = localStorage.getItem('tt-map'); if (MAPS[v]) mapId = v; } catch { /* storage blocked */ }
   const game = new Game({ renderer, scene, camera, quality, hud, input, sfx, map: mapId });
   window.__game = game; // handy for debugging in the console
+  for (const im of [...Object.values(game.items.inst).flat(), game.items.rings]) im.userData.each = true; // (0.94: of the food on the floor only what's in view is drawn: lite.js)
   // (0.42) started: errors from here on go to the console; 15 s later this start counts as one that didn't crash
   window.__ttUp = true; document.getElementById('tt-fail')?.remove();
   setTimeout(() => { try { sessionStorage.removeItem('tt-booting'); } catch { /* storage blocked */ } }, 15000);
@@ -1374,6 +1375,13 @@ function boot() {
       const ao = new GTAOPass(scene, camera, innerWidth, innerHeight);
       ao.updateGtaoMaterial({ radius: 1.6, distanceExponent: 1, thickness: 1.5, scale: 1, samples: 12 });
       ao.blendIntensity = 0.9;
+      // (0.94) it draws everything as solid, see-through glows and soft shadows too, which then stood there as black
+      // slabs: what leaves no depth behind is left out of it
+      const hide = ao._overrideVisibility.bind(ao);
+      ao._overrideVisibility = () => {
+        hide();
+        scene.traverse((o) => { const m = o.material; if (o.isMesh && o.visible && m && !Array.isArray(m) && m.transparent && !m.depthWrite) { o.visible = false; ao._visibilityCache.push(o); } });
+      };
       c.addPass(ao);
     }
     if (rt) c.addPass(new ShaderPass(SanitizeShader));
@@ -1397,7 +1405,7 @@ function boot() {
     if (s !== scene) return render0(s, c);
     game.world.liteBatch?.(lite.level === 2); // (the plain scenery as one shape a square at the matte tiers: world.js)
     if (!lite.level && !lite.cullPx) return render0(s, c);
-    lite.begin(s, c, renderer.getDrawingBufferSize(_dbs).y);
+    lite.begin(s, c, renderer.getDrawingBufferSize(_dbs).y, renderer.shadowMap.enabled && (renderer.shadowMap.needsUpdate || renderer.shadowMap.autoUpdate));
     try { render0(s, c); } finally { lite.end(s); }
   };
   const tierKey = (k) => `tt-tier-${k}`;
@@ -1436,6 +1444,19 @@ function boot() {
     for (const el of document.querySelectorAll('[data-gfx="preset"]')) el.value = key;
     try { localStorage.setItem('tt-quality', key); } catch { /* storage blocked */ }
   }
+  // (0.94) Hand the graphics card every shader the next frames need in one go: after a map change and as the lite level
+  // changes too, food and tools nobody holds yet included, instead of a hitch at each one's first use.
+  let warm = null;
+  function prepare(all) {
+    if (!warm) return;
+    const px = lite.cullPx, rt = renderer.getRenderTarget();
+    scene.add(warm); warm.updateMatrixWorld(true);
+    lite.cullPx = 0; lite.begin(scene, camera, 1, true);
+    try {
+      if (composer) renderer.setRenderTarget(composer.readBuffer); // (a picture that goes through the effects first is written differently)
+      if (all && !lite.level) renderer.compile(scene, camera); else renderer.compile(warm, camera, scene);
+    } catch { /* the first frame will do it */ } finally { renderer.setRenderTarget(rt); lite.end(scene); lite.cullPx = px; scene.remove(warm); }
+  }
   // The governor's tier on top of the preset: only what changed is redone (a full re-apply recompiles every shader).
   function applyTier(force = false) {
     const T = TIERS[gov.tier], was = TIERS[Math.max(0, tierShown)];
@@ -1445,8 +1466,11 @@ function boot() {
     lite.cullPx = T.cull;
     game.items.drawDist = 110 * T.view;
     game.fx.scale = (gfx.particles === 'auto' ? quality.particles : PARTICLES[gfx.particles]) * T.fx;
-    camera.far = quality.far * T.view; camera.updateProjectionMatrix();
-    scene.fog.near = quality.fog[0] * T.view; scene.fog.far = quality.fog[1] * T.view;
+    // (0.94) the backyard keeps Medium's view on every tier: against its deep blue sky a shorter one cut the house and
+    // the trees into white ghosts, and out there it saves next to nothing
+    const open = game.world.mapId === 'backyard', fog = open ? QUALITY.medium.fog : quality.fog.map((v) => v * T.view);
+    camera.far = open ? QUALITY.medium.far : quality.far * T.view; camera.updateProjectionMatrix();
+    [scene.fog.near, scene.fog.far] = fog;
     game.world.setAtmosphere(quality.name !== 'Low' && T.extras);
     const shadows = !!quality.shadows && T.shadows;
     if (first || shadows !== renderer.shadowMap.enabled) {
@@ -1455,6 +1479,7 @@ function boot() {
     }
     if (first || T.extras !== was.extras) { extrasOn = T.extras; composer = makeComposer(); }
     applyScale();
+    if (first || T.lite !== was.lite || T.shadows !== was.shadows || T.extras !== was.extras) prepare(first);
     tierShown = gov.tier;
   }
   // One settings panel is rendered into the menu and into the pause card; every copy stays in sync.
@@ -1466,7 +1491,7 @@ function boot() {
     <label class="field">Resolution <select data-gfx="res"><option value="auto">Auto (keeps it smooth)</option><option value="50">50%</option><option value="75">75%</option><option value="100">100%</option><option value="125">125% (sharpest)</option></select></label>
     <label class="field">Tips for new players <select data-tips><option value="on">On</option><option value="off">Off</option></select></label>
     <label class="field">Music <select data-music><option value="off">Off</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select></label>
-    <label class="field">Camera effects <select data-camfx><option value="full">Full (shake, kicks, leans)</option><option value="reduced">Reduced</option><option value="off">Off (a still camera)</option></select></label>
+    <label class="field">Camera effects <select data-camfx><option value="full">Full (shake, kicks)</option><option value="reduced">Reduced</option><option value="off">Off (a still camera)</option></select></label>
     <label class="field">Particle effects <select data-gfx="particles"><option value="auto">Preset</option><option value="off">Off</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option><option value="ultra">Ultra</option></select></label>
     <p class="gfx-note">Ray tracing is heavy: it traces reflections and soft shadows on screen every frame. Best on a strong computer; on phones, try Reflections with Resolution at 75%.</p>`;
   $('gfx-menu').innerHTML = gfxPanel('quality');
@@ -1519,7 +1544,7 @@ function boot() {
   });
   // (browsers only let a page make sound after a tap or a key: the first one anywhere starts the menu's tune)
   for (const ev of ['pointerdown', 'keydown', 'touchstart']) addEventListener(ev, () => sfx.unlock(), { passive: true });
-  // Camera effects (0.86): how much the view shakes, kicks and leans (camfx.js); at once, remembered
+  // Camera effects (0.86): how much the view shakes and kicks (camfx.js); at once, remembered
   const CAMFX = { full: 1, reduced: 0.4, off: 0 };
   let camPref = 'full';
   try { const v = localStorage.getItem('tt-camfx'); if (v in CAMFX) camPref = v; } catch { /* storage blocked */ }
@@ -1572,11 +1597,12 @@ function boot() {
 
   // Compile every shader up front (in parallel where the browser supports it) so the first
   // throw of each food doesn't stutter.
-  const warm = new THREE.Group();
-  for (const id of [...FOOD_IDS, 'peel', 'grape', 'melonchunk']) warm.add(makeFoodMesh(id));
-  warm.position.set(0, -30, 0);
-  scene.add(warm);
-  renderer.compileAsync(scene, camera).catch(() => {}).finally(() => scene.remove(warm));
+  // (0.94: one of each kind of thing that shows up later: the Warp Carrot, the Juice Ball, a steel tool, a glass
+  // one and a glowing one hitched the game the first time; and done again for each new map and lite level: prepare)
+  warm = new THREE.Group();
+  for (const id of [...FOOD_IDS, 'peel', 'grape', 'melonchunk', 'tpcarrot', 'juiceball']) warm.add(makeFoodMesh(id));
+  for (const id of ['knife', 'blender', 'gold-torch']) warm.add(makeUtensilMesh(id));
+  prepare(true);
   let last = performance.now(), lastRaw = last, frameNo = 0, specOn = false, loadoutT = 0;
   // (0.53) Frame pacing: the GPU works behind the page, and a slow one falls further and further behind
   // (frames queue up: the picture lags, then the browser stalls for seconds). Each drawn frame gets a fence

@@ -4,7 +4,7 @@
 // It uses the kitchen's frame (the floor at FLOOR_Y, the same footprint), so everything else just works.
 import * as THREE from 'three';
 import { makeEnv } from './look.js';
-import { addBox } from './core.js';
+import { addBox, withSeed } from './core.js';
 import { canvasTex, F } from './world.js';
 
 export const TEST_REGIONS = {
@@ -69,7 +69,10 @@ export function buildTestWorld(W) {
 
   // food spots all over the floor, a few on the block
   const pts = [];
-  for (let i = 0; i < 6; i++) pts.push(W.randomOpenSpot('block', 4));
-  for (let i = 0; i < 40; i++) pts.push(W.randomOpenSpot('floor', 6));
+  withSeed('map:test', () => { // (0.94) where 0.93 had them: 504 numbers into the map's seed, whatever else the map draws from it
+    for (let i = 0; i < 504; i++) Math.random();
+    for (let i = 0; i < 6; i++) pts.push(W.randomOpenSpot('block', 4));
+    for (let i = 0; i < 40; i++) pts.push(W.randomOpenSpot('floor', 6));
+  });
   W.spawnPoints = pts;
 }

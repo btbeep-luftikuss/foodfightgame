@@ -2,7 +2,7 @@
 // placed. None of it moves your aim: shots go where the camera pointed before any of this (the game keeps
 // that pose in Game.camBase, and Game._playerAim reads it).
 //  - Shake: hits, blasts and big moves add "trauma" (fx.shake), which drains away; the view shakes with
-//    it smoothly (a few layered waves: a little turn, a little roll, a little move), not in random jumps.
+//    it smoothly (a few layered waves: a little turn, a little move), not in random jumps.
 //  - Kicks, on springs that overshoot a touch and settle: a throw lunges the view after the food (a
 //    cucumber rocket or a carrot shot snaps it back instead), a hit taken knocks it away from whoever
 //    threw, a hard landing dips it, a blast pushes it, a hit you land thumps the lens and a splat you land
@@ -17,6 +17,7 @@
 // a wall), no hum; smaller punches of the lens; the speed lines thinner, fainter and only when you
 // really fly; in third person the effects never move the camera, only turn it (so it can't go into
 // walls). What's left is subtle: you feel it more than you see it.
+// (0.94) The horizon stays level, always: the last little rolls (a hit taken, a blast, the shake, a clap) are gone too.
 // Settings: Camera effects Full / Reduced / Off (scales all of it; Off is a still camera).
 import * as THREE from 'three';
 import { clamp, damp } from './core.js';
@@ -117,11 +118,10 @@ export class CamFX {
     this.level = 1;
     this.pitch = new Spring(170, 0.55); // radians, + tips the view up
     this.yaw = new Spring(170, 0.6);    // radians, + turns it left
-    this.roll = new Spring(140, 0.5);   // radians, + rolls it left (counter-clockwise)
     this.back = new Spring(190, 0.62);  // metres along the view, + backward
     this.dip = new Spring(110, 0.55);   // metres, + down
     this.fov = new Spring(160, 0.6);    // degrees
-    this.springs = [this.pitch, this.yaw, this.roll, this.back, this.dip, this.fov];
+    this.springs = [this.pitch, this.yaw, this.back, this.dip, this.fov];
     this.t = 0; this.speedFov = 0;
     this.wasGround = true; this.fallV = 0; this.dashing = false;
     // (0.87) speed: lines (0..1), their clock, where they stream from, which way
@@ -159,7 +159,7 @@ export class CamFX {
   // (0.91) your super move's smack: a clap punches the lens in, a slam nods the view down hard, a shove lunges
   // it forward, the can's blast-off pops it out
   ultKick(kind) {
-    if (kind === 'clap') { this.fov.kick(-3); this.pitch.kick(0.4 * DEG); this.roll.kick((Math.random() - 0.5) * 1.4 * DEG); }
+    if (kind === 'clap') { this.fov.kick(-3); this.pitch.kick(0.4 * DEG); }
     else if (kind === 'slam') { this.pitch.kick(-1.6 * DEG); this.dip.kick(0.08); this.fov.kick(-2.2); }
     else if (kind === 'thrust') { this.back.kick(-0.12); this.fov.kick(2.4); this.pitch.kick(-0.4 * DEG); }
     else if (kind === 'shake') this.fov.kick(3);
@@ -173,7 +173,7 @@ export class CamFX {
     const k = clamp(amt / 30, 0.25, 1.4) * (head ? 1.5 : 1);
     this.fov.kick(-0.9 * Math.min(k, 1)); this.pitch.kick(0.2 * DEG * Math.min(k, 1));
   }
-  splat(last) { // you splatted someone: a punch in and a roll
+  splat(last) { // you splatted someone: a punch in
     const k = last ? 1.5 : 1;
     this.fov.kick(-3 * k); this.pitch.kick(0.5 * DEG * k);
     this.g.fx.shake(0.08 * k);
@@ -190,8 +190,7 @@ export class CamFX {
         front = _v.dot(_f.set(-Math.sin(yaw), 0, -Math.cos(yaw)));
       }
     }
-    this.roll.kick(side * 1.1 * DEG * k);            // from the right: the head turns away to the left
-    this.yaw.kick(side * 0.9 * DEG * k);
+    this.yaw.kick(side * 0.9 * DEG * k);                  // from the right: the head turns away to the left
     this.pitch.kick((front >= 0 ? 0.9 : -0.6) * DEG * k); // from the front: knocked up a little
     this.back.kick((front >= 0 ? 0.08 : -0.05) * k);
     this.fov.kick(1.2 * k);
@@ -203,8 +202,7 @@ export class CamFX {
     if (d < 1e-3 || strength <= 0) return;
     _v.divideScalar(d);
     const yaw = g.input.yaw;
-    const side = _v.dot(_r.set(Math.cos(yaw), 0, -Math.sin(yaw))), front = _v.dot(_f.set(-Math.sin(yaw), 0, -Math.cos(yaw)));
-    this.roll.kick(-side * 0.9 * DEG * strength);
+    const front = _v.dot(_f.set(-Math.sin(yaw), 0, -Math.cos(yaw)));
     this.pitch.kick((0.6 + Math.max(0, -front)) * 0.8 * DEG * strength);
     this.back.kick(-front * 0.12 * strength);
     this.fov.kick(1.5 * strength);
@@ -273,8 +271,7 @@ export class CamFX {
     const turn = fp ? 1 : 0.8; // (third person: the camera is further back, so turns read bigger)
     const pitch = (this.pitch.x * L + wave(t, 1.3) * 1.8 * DEG * s) * turn;
     const yaw = (this.yaw.x * L + wave(t, 7.9) * 1.8 * DEG * s) * turn;
-    const roll = this.roll.x * L + wave(t, 4.2) * 1.6 * DEG * s;
-    _e.set(pitch, yaw, roll, 'YXZ');
+    _e.set(pitch, yaw, 0, 'YXZ');
     cam.quaternion.multiply(_q.setFromEuler(_e));
     // (0.88) the eyes move a little in first person; in third person the camera stays where it was placed
     // (clear of walls) and only dips a touch on a landing

@@ -63,6 +63,21 @@ You play one Tiny Titan against 11 bots across the whole Grand Kitchen. You drop
 
 ## Run it
 
+**Version 0.94: a new look** (`src/look.js`, `src/food-kit.js`, `src/food-models-a.js`, `src/food-models-b.js`, `src/utensil-models.js`, `src/world.js`, `src/map-backyard.js`, `src/map-restaurant.js`, `src/items.js`, `src/lite.js`, `src/main.js`)
+
+Every food, every utensil and all three maps were built again. The rules have not changed: solid shapes, damage and speeds are the same. A few things moved: the kitchen's food spots, crumbs and stove timers, and the restaurant's kitchen pass now gets its four foods (they used to land inside each other in the middle of the buffet). On Low, the backyard is now seen as far as on Medium.
+- **Light and colour:** the old picture was washed out: a film-style colour curve bleached reds and yellows. Colours now stay what they are, each map has its own painted reflections, scenery darkens softly towards its foot (`bakeAO`) and props sit in a soft shadow (`contactShadows`), on every graphics level.
+- **Close up:** wood has grain, cloth has weave, stone and paint have speckle and lawns have blades (`detailed`), sharp under your feet and gone in the distance. It is one small shared picture, laid by position, so nothing stretches.
+- **Food:** each food is one smooth closed shape with painted shading instead of a ball or tube with bits stuck on: a tomato with lobes and a stalk, a ridged banana, a carrot with rings and leafy greens, a can with a pull tab, cheese with real holes, a cookie with sunk chips, a pineapple with diamond scales, jelly you can see into. The slices and chunks show rind, flesh and seeds. Fruit glows a little at the edge of its shade (`juicy`).
+- **Utensils:** all 18 and the six Legendary ones, rounded, with trims, end caps and something going on: fruit in the blender, an egg in the pan, toast in the toaster, fries in the basket.
+- **Kitchen:** panelled cupboards with brass handles, a range hood and oven, a window over the sink with a garden outside, curtains, shelves of jars and mugs, turned table legs, a woven rug, a softer floor.
+- **Backyard:** a deep blue sky with hills and neighbours, a house with roof tiles, shutters and window boxes, a picket fence, mown stripes, leafy trees, a grown-up picnic.
+- **Restaurant:** green wallpaper with paintings and lamps, a panelled ceiling, lit bar shelves, folded cloths with a gold edge, an iced cake, city lights in the windows.
+- **Splats:** a splat over a rounded edge is one patch from top to side (`stains.js`), runs off a board onto the counter below, and lies straight on folded cloth. The slowest one takes about 10 ms to cut out on the test machine instead of 400 to 850.
+- **Speed:** scenery is cut into squares and only what is in view is drawn, so most views have about as many triangles as 0.93. The new shading costs more per pixel: a full-quality frame takes longer than in 0.93 (measured on a software graphics card only), and the frame-rate governor steps in on slow devices. Materials share shader programs, so changing maps compiles far fewer of them, and first uses (the Blender, the Warp Carrot) no longer hitch.
+- **Camera:** the last bit of roll when you are hit is gone.
+- **Weak devices:** the simple shading now matches the full picture's brightness on each map, so the look does not jump when the frame-rate governor steps in.
+
 **Version 0.93: the animation pass** (`src/human.js`, `src/actors.js`, `src/viewmodel.js`, `src/ultanim.js`, `src/fx.js`, `src/camfx.js`, `src/game.js`, `index.html`)
 
 Everything a Titan does is animated now, not only the super moves.
