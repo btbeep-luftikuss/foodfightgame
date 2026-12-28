@@ -121,7 +121,7 @@ export class Rot {
       g.sfx.play('boom', null, 0.6);
       g.hud.banner("You're the Big Mould!", 'Catch the Fresh before they reach the fridge. Your Dash is a pounce: look at someone and leap', 4.2);
     }
-    g.hud.feed(`<b style="color:${ROT.color}">${esc(a.name)}</b> <em>${caught ? 'has gone Rotten' : 'turned into the Big Mould'}</em>`, a === g.player);
+    if (!caught) g.hud.feed(`<b style="color:${ROT.color}">${esc(a.name)}</b> <em>turned into the Big Mould</em>`, a === g.player);
   }
   arm(a) { const K = kindOf(a); a.maxHp = a.hp = K.hp; a.eat = null; }
   _pickKind(a) {
@@ -520,7 +520,7 @@ export class Rot {
       const d = flat(prey.pos, a.pos), K = kindOf(a), lead = Math.min(1, d / 16) * b.skill;
       b.goal = _q.copy(prey.pos).addScaledVector(prey.vel, lead).clone(); b.goal.y = prey.pos.y; b.goalKind = 'hunt';
       const far = K.leap * K.time * 1.25;
-      if (now >= a.dodgeReadyAt && a.stamina >= 30 && d > 1.5 && d < far && Math.abs(prey.pos.y - a.pos.y) < 2 && Math.random() < 0.25 + b.skill * 0.5 && hasLineOfSight(a.headPos(_v), prey.headPos(_w))) {
+      if (now >= a.dodgeReadyAt && a.stamina >= 30 && d > 1.5 && d < far && Math.abs(prey.pos.y - a.pos.y) < 2 && Math.random() < 0.42 + b.skill * 0.16 && hasLineOfSight(a.headPos(_v), prey.headPos(_w))) {
         const t = d / K.leap;
         b.dodgeX = prey.pos.x + prey.vel.x * t * b.skill - a.pos.x; b.dodgeZ = prey.pos.z + prey.vel.z * t * b.skill - a.pos.z; b.pendingDodge = true;
       }
@@ -542,7 +542,7 @@ export class Rot {
       if (Z) { _q.set(Z.x - a.pos.x, 0, Z.z - a.pos.z).normalize(); if (_q.dot(_w) > -0.2) _w.addScaledVector(_q, 0.4).normalize(); } // (away, and round toward the zone if that's not toward them)
       const B = FLOOR_BOUNDS;
       b.goal = new THREE.Vector3(clamp(a.pos.x + _w.x * 16, B.minX + 4, B.maxX - 4), a.pos.y, clamp(a.pos.z + _w.z * 16, B.minZ + 4, B.maxZ - 4)); b.goalKind = 'flee';
-      if (td < 7 && now >= a.dodgeReadyAt && Math.random() < 0.35 + b.skill * 0.3) { b.dodgeX = _w.x + rand(-0.6, 0.6); b.dodgeZ = _w.z + rand(-0.6, 0.6); b.pendingDodge = true; }
+      if (td < 7 && now >= a.dodgeReadyAt && Math.random() < 0.15 + b.skill * 0.7) { b.dodgeX = _w.x + rand(-0.6, 0.6); b.dodgeZ = _w.z + rand(-0.6, 0.6); b.pendingDodge = true; }
     } else if (Z && !(brave && this.state === 2 && inZone)) { b.goal = Z.clone(); b.goalKind = 'zone'; } // (a Rotten Titan in our zone: fight it out)
     else if (Z) { b.goal = null; b.goalKind = null; }
   }

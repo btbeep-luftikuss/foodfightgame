@@ -63,6 +63,21 @@ You play one Tiny Titan against 11 bots across the whole Grand Kitchen. You drop
 
 ## Run it
 
+**Version 0.97: Gone Rotten, made over** (`src/rotten.js`, new; `src/arena.js`, `src/bots.js`, `src/human.js`, `src/net.js`, and small hooks elsewhere)
+
+- **Why:** the Fresh could only run (nothing hurt the Rotten), and the Rotten played like everyone else. Games with a similar hunt give the hunted a way to fight back, give the hunters moves of their own, and end on a last stand or an escape.
+- **Turning:** six seconds after everyone lands, two Titans (one in a small match) turn into the **Big Mould**. Only they get a warning first ("You feel funny...").
+- **The Rotten can be burst:** they have health now. A burst one is back after about 5 s (a Big Mould 7 s), 28 m or more from the nearest Fresh.
+- **Pounce:** a Rotten Titan's Dash is a leap where it looks, and landing on someone bites. A growl warns you; a pounce goes straight, so a dash to the side beats it.
+- **Caught?** You get up Rotten where you fell, and pick what to come back as (1, 2, 3, a click or a tap): the **Leaper** (pounces twice as far), the **Stinker** (leaves a slowing stink cloud) or the **Lump** (slow, tough, hits hardest). You can change it every time you're burst.
+- **Finding each other:** the Rotten see a pink scent trail behind the Fresh and get a pointer to the nearest one now and then. The Fresh hear a heartbeat, see mould creep in at the edge of the screen, and get an arrow to a Rotten Titan close by. A marker always points to the zone.
+- **Zones pay:** a claimed zone lets out a cold breeze that throws back and slows the Rotten near it, and heals the Fresh inside and gives them 2 tomatoes. One Titan claims a zone in 10 s (was 13).
+- **The fridge:** the fifth zone. It comes down out of the sky, and the Fresh win when they claim it.
+- **The last one Fresh** gets full health, takes 40% less, hits 50% harder, runs a little faster, claims faster and never runs out of food. A golden light shows everyone where they are.
+- **Looks and sounds:** green skin, yellow eyes, mushrooms on head and back, a hunched run with the arms out, a flat-out leap; a growl, a chomp and a gurgle, all made in code.
+- **The last card** names who stayed Fresh the longest, the zone hero, the mould buster and the best hunter.
+- **Measured** with bot matches on all three maps: 40 on Medium, 20 won by each side; 14 on Easy, 8 to the Fresh; 10 on Hard, 4 to the Fresh. A match takes 2:07 on average (0.96: 2:04, 28 matches, 8 won by the Fresh).
+
 **Version 0.96: you can tell what's happening**
 
 - **Who hit you:** a curved mark in the food's colour, with its icon, turns toward whoever threw it. The red flash over the whole screen is now a glow at the edges. Food flying at you gets a brighter trail, a near miss whizzes past, and homing food beeps faster as it closes in.
