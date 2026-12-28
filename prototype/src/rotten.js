@@ -41,6 +41,7 @@ const CLOUD = { r: 4.2, life: 5.5, dmg: 6, every: 0.5 }; // the Stinker's cloud
 const BREEZE = 18;           // m: how far the cold breeze of a claimed zone reaches
 const NEAR = 30;             // m: a Rotten Titan this close makes your heart beat
 export const LAST = { resist: 0.6, hit: 1.5, claim: 1.6, speed: 1.08 }; // the last stand
+const HANG = 8;              // m: how high the fridge hangs over its zone
 const PING = [2.5, 6];       // s: the pointer to the nearest Fresh is on, then off
 
 const PUFF = [new THREE.Color('#7fae2a'), new THREE.Color('#9ac94a'), new THREE.Color('#5a7a1a')];
@@ -186,7 +187,7 @@ export class Rot {
     this._stinkStep(dt);
     for (const a of g.actors) {
       this.look(a);
-      if (a.alive && a.rotten && Math.random() < dt * 4) g.fx.spray('puffs', _v.set(a.pos.x + rand(-0.3, 0.3), a.pos.y + rand(0.6, 1.9), a.pos.z + rand(-0.3, 0.3)), 1, { speed: 0.7, up: 0.9, colors: PUFF, size: 0.24, life: 1.1, grav: -0.15, drag: 1.2, grow: 0.35 });
+      if (a.alive && a.rotten && (a !== g.player || !g.firstPerson) && Math.random() < dt * 9) g.fx.spray('blobs', _v.set(a.pos.x + rand(-0.4, 0.4), a.pos.y + rand(0.5, 1.9), a.pos.z + rand(-0.4, 0.4)), 1, { speed: 0.5, up: 0.5, colors: PUFF, size: 0.035, life: 1.5, grav: -0.04, drag: 1.2 }); // (spores)
     }
     this._mine(dt, now, F);
     this._mesh(true); this._lastMesh(g.state === 'play' ? this.last : null);
@@ -377,7 +378,7 @@ export class Rot {
       c.disc.visible = true; c.disc.scale.setScalar(0.4 + 0.6 * k); c.disc.material.opacity = 0.3 * k;
       for (c.acc += dt * 13; c.acc >= 1; c.acc--) {
         const an = rand(0, Math.PI * 2), r = Math.sqrt(Math.random()) * CLOUD.r * 0.9;
-        g.fx.spray('puffs', _v.set(c.pos.x + Math.cos(an) * r, c.pos.y + rand(0.2, 1.6), c.pos.z + Math.sin(an) * r), 1, { speed: 0.5, up: 0.6, colors: STINK, size: 0.75, life: 1.3, grav: -0.05, drag: 1, grow: 0.5 });
+        g.fx.spray('puffs', _v.set(c.pos.x + Math.cos(an) * r, c.pos.y + rand(0.2, 1.6), c.pos.z + Math.sin(an) * r), 1, { speed: 0.5, up: 0.6, colors: STINK, size: 0.5, life: 1.2, grav: -0.05, drag: 1, grow: 0.3 });
       }
       if ((c.tick -= dt) > 0) continue;
       c.tick += CLOUD.every;
@@ -418,7 +419,7 @@ export class Rot {
     }
     if (!this.lastLight.parent) g.scene.add(this.lastLight);
     this.lastLight.visible = true; this.lastLight.position.copy(a.pos);
-    this.lastLight.material.opacity = 0.36 + Math.sin(g.time * 4) * 0.08;
+    this.lastLight.material.opacity = (0.36 + Math.sin(g.time * 4) * 0.08) * clamp((flat(g.camera.position, a.pos) - 2) / 4, 0.1, 1);
   }
 
   // ---------------------------------------------------------------- what only I see and hear
@@ -439,7 +440,7 @@ export class Rot {
       // the scent they leave behind
       if ((this.scentT -= dt) <= 0) {
         this.scentT = 0.4;
-        for (const a of F) if (a.onGround && Math.hypot(a.vel.x, a.vel.z) > 1.5 && flat(a.pos, P.pos) < 55) g.fx.spray('puffs', _v.set(a.pos.x, a.pos.y + 0.45, a.pos.z), 1, { speed: 0.15, up: 0.12, colors: SCENT, size: 0.2, life: 4.5, grav: 0, drag: 1, grow: 0.12 });
+        for (const a of F) if (a.onGround && Math.hypot(a.vel.x, a.vel.z) > 1.5 && flat(a.pos, P.pos) < 55) g.fx.spray('puffs', _v.set(a.pos.x, a.pos.y + 0.45, a.pos.z), 1, { speed: 0.15, up: 0.12, colors: SCENT, size: 0.12, life: 4.5, grav: 0, drag: 1, grow: 0.02 });
       }
     } else {
       let foe = null, fd = NEAR;
@@ -481,8 +482,8 @@ export class Rot {
   }
 
   // ---------------------------------------------------------------- how they look
-  trail(pos) { this.game.fx.spray('puffs', pos, 2, { speed: 1.2, up: 0.6, colors: PUFF, size: 0.34, life: 0.5, grav: 0, drag: 3, grow: 0.8 }); } // (behind a pounce)
-  _puff(pos, n) { this.game.fx.spray('puffs', _v.copy(pos).setY(pos.y + 0.8), n, { speed: 3.5, up: 2.2, colors: PUFF, size: 0.5, life: 0.7, grav: -0.05, drag: 3, grow: 1 }); }
+  trail(pos) { this.game.fx.spray('puffs', pos, 2, { speed: 1.2, up: 0.6, colors: PUFF, size: 0.2, life: 0.45, grav: 0, drag: 3, grow: 0.3 }); } // (behind a pounce)
+  _puff(pos, n) { this.game.fx.spray('puffs', _v.copy(pos).setY(pos.y + 0.8), n, { speed: 3.5, up: 2.2, colors: PUFF, size: 0.3, life: 0.6, grav: -0.05, drag: 3, grow: 0.5 }); this.game.fx.spray('blobs', _v, n * 2, { speed: 4, up: 3.5, colors: PUFF, size: 0.06, life: 0.8, grav: 0.25, drag: 1.5 }); }
   // Green skin, yellow eyes, mushrooms growing out of them, and their kind's size; or back to who they were.
   look(a) {
     const want = a.rotten ? 1 + (a.rotKind | 0) : 0;
@@ -569,7 +570,17 @@ export class Rot {
   _mesh(on) {
     const g = this.game;
     let m = this.zoneMesh;
-    if (!on || !this.zone || (g.state === 'over' && this.winner)) { if (m) m.visible = false; if (this.fridge) this.fridge.visible = false; return; }
+    const over = g.state === 'over' && this.winner;
+    if (!on || !this.zone || over) {
+      if (m) m.visible = false;
+      const F = this.fridge;
+      if (!F) return;
+      if (on && this.zone && over && this.winner === 'fresh' && F.visible && g.time - (this.fridgeAt ?? 0) < 4) { // (won: the door shuts, and off it goes)
+        const u = g.time - this.fridgeAt;
+        F.userData.door.rotation.y = -2.1 * Math.max(0, 1 - u / 0.4); F.position.y = this.zone.y + HANG + Math.max(0, u - 0.5) ** 2 * 7;
+      } else F.visible = false;
+      return;
+    }
     if (!m) {
       // (solid colours, not added light: the kitchen floor is white, where added light can't be seen)
       const mat = (c, o) => new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: o, depthWrite: false, side: THREE.DoubleSide, forceSinglePass: true, fog: false });
@@ -594,7 +605,9 @@ export class Rot {
     fill.scale.setScalar(Math.max(0.001, k));
     ring.material.opacity = 0.75 + Math.sin(t * 5) * 0.2;
     wall.material.opacity = 0.22 + Math.sin(t * 3) * 0.08;
-    beam.material.opacity = 0.32 + Math.sin(t * 2.5) * 0.06 + (this.state ? 0.1 : 0);
+    const away = clamp((flat(g.camera.position, m.position) - 2.5) / 4, 0, 1); // (standing in the light: it doesn't tint everything)
+    beam.material.opacity = (0.32 + Math.sin(t * 2.5) * 0.06 + (this.state ? 0.1 : 0)) * (0.12 + 0.88 * away); core.material.opacity = 0.7 * away;
+    beam.scale.set(1, last ? HANG / 120 : 1, 1); core.visible = !last; // (the fridge: only under it)
     if (!last) { if (this.fridge) this.fridge.visible = false; return; }
     const F = (this.fridge ||= makeFridge());
     if (!F.parent) g.scene.add(F);
@@ -602,7 +615,7 @@ export class Rot {
     if (!g.paused) this.fridgeT += Math.min(0.05, Math.max(0, t - (this.fridgeAt ?? t))); this.fridgeAt = t;
     const u = Math.min(1, this.fridgeT / 1.3), e = 1 - (1 - u) ** 3; // (it comes down out of the sky, then hangs there, bobbing)
     F.visible = true;
-    F.position.set(this.zone.x, this.zone.y + 7 + (1 - e) * 60 + Math.sin(t * 1.4) * 0.35 * e, this.zone.z);
+    F.position.set(this.zone.x, this.zone.y + HANG + (1 - e) * 60 + Math.sin(t * 1.4) * 0.35 * e, this.zone.z);
     F.rotation.y = t * 0.5;
     F.userData.door.rotation.y = -2.1 * Math.min(1, Math.max(0, (this.fridgeT - 1.2) / 0.5));
   }
@@ -656,7 +669,7 @@ function makeFridge() {
   const shell = [
     box(T, H, D, -W / 2 + T / 2, H / 2, 0, '#f7efdc'), box(T, H, D, W / 2 - T / 2, H / 2, 0, '#f7efdc'),
     box(W, T, D, 0, T / 2, 0, '#e9dfc6'), box(W, T, D, 0, H - T / 2, 0, '#fff8e8'), box(W, H, T, 0, H / 2, -D / 2 + T / 2, '#f0e6cf'),
-    box(W * 0.8, 0.25, D * 0.7, 0, -0.12, 0, '#4a5560'),
+    box(W * 0.8, 0.25, D * 0.7, 0, -0.12, 0, '#a9dcee'),
   ];
   const food = [['#e8352c', -1.3, 0.6], ['#ff9a1f', 0.1, 0.5], ['#7cc33a', 1.3, 0.55], ['#f5d04a', -0.9, 0.5], ['#8a4fc0', 0.8, 0.6], ['#e8352c', -1.2, 0.45], ['#f3f3f3', 0.3, 0.55], ['#ff9a1f', 1.4, 0.45]];
   food.forEach(([c, x, r], i) => { const y = [1, 1, 1, 3.4, 3.4, 5.8, 5.8, 5.8][i]; shell.push(paint(new THREE.SphereGeometry(r, 14, 10).translate(x, y + r - 0.35, -0.2), c, 0.7)); });
@@ -668,6 +681,6 @@ function makeFridge() {
   const slab = [box(W, H, 0.4, W / 2, H / 2, 0.2, '#fff8e8'), box(W * 0.92, 0.09, 0.44, W / 2, H * 0.68, 0.2, '#cbbf9f'), box(W - 0.8, H - 0.9, 0.06, W / 2, H / 2, -0.02, '#dcecf2')];
   for (const [y, h] of [[H * 0.78, 1.1], [H * 0.5, 1.8]]) slab.push(paint(new THREE.CylinderGeometry(0.11, 0.11, h, 10).translate(W - 0.55, y, 0.62), '#c4ccd4', 0.8), box(0.16, 0.16, 0.3, W - 0.55, y + h / 2 - 0.1, 0.48, '#9aa4ae'), box(0.16, 0.16, 0.3, W - 0.55, y - h / 2 + 0.1, 0.48, '#9aa4ae'));
   door.add(new THREE.Mesh(mergeGeometries(slab), enamel));
-  g.add(body, glow, door); g.userData.door = door;
+  g.add(body, glow, door); g.userData.door = door; g.scale.setScalar(1.5);
   return g;
 }

@@ -1081,9 +1081,9 @@ export class HumanRig {
         T.thighL[0] = 0.35; T.shinL[0] = 0.5; T.thighR[0] = 0.55; T.shinR[0] = 0.9;
       } else {
         const lo = Math.sin(ti * 1.9), hi = Math.sin(ti * 1.3 + 1);
-        T.spine[0] += 0.14; T.chest[0] += 0.12; T.chest[2] += 0.07 * lo; T.head[0] -= 0.12; T.head[2] += 0.2 + 0.1 * hi; T.head[1] += 0.12 * lo;
-        if (!s.tool && !s.toolPalm) { T.upperArmL[0] = -1.3 + 0.12 * lo + sn * 0.12 * a; T.upperArmL[2] = -0.06; T.foreArmL[0] = -0.3 - 0.1 * hi; T.handL[0] = 0.6; }
-        T.upperArmR[0] = -1.12 - 0.12 * lo - sn * 0.12 * a; T.upperArmR[2] = 0.08; T.foreArmR[0] = (s.holding ? 0.05 : -0.3) + 0.1 * hi; T.handR[0] = s.holding ? 0 : 0.6;
+        T.spine[0] += 0.26; T.chest[0] += 0.22; T.chest[2] += 0.07 * lo; T.head[0] -= 0.34; T.head[2] += 0.2 + 0.1 * hi; T.head[1] += 0.12 * lo;
+        if (!s.tool && !s.toolPalm) { T.upperArmL[0] = -1.85 + 0.12 * lo + sn * 0.12 * a; T.upperArmL[2] = -0.06; T.foreArmL[0] = -0.3 - 0.1 * hi; T.handL[0] = 0.6; }
+        T.upperArmR[0] = (s.holding ? -1.4 : -1.65) - 0.12 * lo - sn * 0.12 * a; T.upperArmR[2] = 0.08; T.foreArmR[0] = (s.holding ? 0.05 : -0.3) + 0.1 * hi; T.handR[0] = s.holding ? 0 : 0.6;
       }
     }
     // --- hands and arms: food actions (right hand throws)
