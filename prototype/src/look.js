@@ -13,11 +13,11 @@ function lcg(seed) { let s = seed >>> 0; return () => ((s = (Math.imul(s, 166452
 
 // ---------------------------------------------------------------- reflections
 const ENVS = {
-  // sky, horizon, ground (as painted), then glowing panels [x, y, z, width, height, colour, strength]
-  kitchen: { sky: '#f2ebe0', mid: '#a2968c', low: '#5e5354', panels: [[-7, 3.5, -6, 7, 5, '#fff6e2', 9], [5, 8, 2, 5, 2.4, '#fff1d6', 6], [8, 2, 5, 2.4, 5, '#cfe2f2', 2.2]] },
-  backyard: { sky: '#6fb2e6', mid: '#dcebf2', low: '#6d9150', panels: [[6, 9, 5, 2.6, 2.6, '#fff4d8', 26], [-6, 6, -5, 7, 2.4, '#ffffff', 2.2]] },
-  restaurant: { sky: '#7a6052', mid: '#a5836a', low: '#4e3a3a', panels: [[-6, 6, -3, 1.2, 1.2, '#ffc772', 22], [5, 7, -5, 1.2, 1.2, '#ffc772', 22], [2, 7, 6, 1.2, 1.2, '#ffc772', 22], [-3, 7.5, 5, 1.2, 1.2, '#ffd08a', 20], [7, 5, 2, 1.0, 1.0, '#ffc06a', 18], [-8, 3, 6, 3, 4, '#7f93d8', 2.4], [0, 8.5, 0, 6, 3, '#ffe2b4', 3.2]] },
-  studio: { sky: '#eef1f5', mid: '#c4ccd6', low: '#8d97a6', panels: [[-5, 7, 5, 5, 4, '#ffffff', 7], [7, 3, 4, 2.4, 6, '#ffffff', 4], [0, 4, -8, 8, 2, '#dfeaff', 3]] },
+  // fill: how much plain light lite.js puts in its place; sky, horizon, ground (as painted), then glowing panels [x, y, z, width, height, colour, strength]
+  kitchen: { fill: 0.72, sky: '#f2ebe0', mid: '#a2968c', low: '#5e5354', panels: [[-7, 3.5, -6, 7, 5, '#fff6e2', 9], [5, 8, 2, 5, 2.4, '#fff1d6', 6], [8, 2, 5, 2.4, 5, '#cfe2f2', 2.2]] },
+  backyard: { fill: 0.8, sky: '#6fb2e6', mid: '#dcebf2', low: '#6d9150', panels: [[6, 9, 5, 2.6, 2.6, '#fff4d8', 26], [-6, 6, -5, 7, 2.4, '#ffffff', 2.2]] },
+  restaurant: { fill: 0.4, sky: '#7a6052', mid: '#a5836a', low: '#4e3a3a', panels: [[-6, 6, -3, 1.2, 1.2, '#ffc772', 22], [5, 7, -5, 1.2, 1.2, '#ffc772', 22], [2, 7, 6, 1.2, 1.2, '#ffc772', 22], [-3, 7.5, 5, 1.2, 1.2, '#ffd08a', 20], [7, 5, 2, 1.0, 1.0, '#ffc06a', 18], [-8, 3, 6, 3, 4, '#7f93d8', 2.4], [0, 8.5, 0, 6, 3, '#ffe2b4', 3.2]] },
+  studio: { fill: 0.8, sky: '#eef1f5', mid: '#c4ccd6', low: '#8d97a6', panels: [[-5, 7, 5, 5, 4, '#ffffff', 7], [7, 3, 4, 2.4, 6, '#ffffff', 4], [0, 4, -8, 8, 2, '#dfeaff', 3]] },
 };
 export function makeEnv(renderer, kind = 'kitchen') {
   const E = ENVS[kind] || ENVS.kitchen, s = new THREE.Scene(), trash = [];
@@ -37,6 +37,7 @@ export function makeEnv(renderer, kind = 'kitchen') {
   }
   const pmrem = new THREE.PMREMGenerator(renderer), tex = pmrem.fromScene(s, 0.03).texture;
   pmrem.dispose(); trash.forEach((o) => o.dispose());
+  tex.userData.fill = E.fill;
   return tex;
 }
 
@@ -254,7 +255,7 @@ export function bakeAO(root) {
     if (H) {
       // only shapes with long upright edges need cutting; fine meshes already have corners enough
       const tris = (g.index ? g.index.count : g.attributes.position.count) / 3;
-      g = tris < 400 ? slice(g, o.matrixWorld, [F.ground + H * 0.3, F.ground + H]) : g.clone();
+      g = tris < 260 && tall > 2.5 ? slice(g, o.matrixWorld, tall > 9 ? [F.ground + H * 0.3, F.ground + H] : [F.ground + H * 0.5]) : g.clone(); // (small things: their own corners do)
     } else g = g.clone();
     const p = g.attributes.position, n = g.attributes.normal, had = o.material.vertexColors && g.attributes.color;
     const c = had ? g.attributes.color : new THREE.BufferAttribute(new Float32Array(p.count * 3).fill(1), 3);
@@ -275,12 +276,12 @@ export function bakeAO(root) {
   }
 }
 
-function hull(pts) {
+function hull(pts, most) {
   const P = pts.map((p) => [Math.round(p[0] * 20) / 20, Math.round(p[1] * 20) / 20]).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
   const X = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
   const half = (L) => { const h = []; for (const p of L) { while (h.length > 1 && X(h[h.length - 2], h[h.length - 1], p) <= 1e-6) h.pop(); h.push(p); } h.pop(); return h; };
   let H = [...half(P), ...half(P.slice().reverse())];
-  while (H.length > 14) { // drop the corner that says least
+  while (H.length > most) { // drop the corner that says least
     let bi = 0, bv = Infinity;
     for (let i = 0; i < H.length; i++) { const v = Math.abs(X(H[(i + H.length - 1) % H.length], H[i], H[(i + 1) % H.length])); if (v < bv) { bv = v; bi = i; } }
     H.splice(bi, 1);
@@ -294,9 +295,10 @@ export function contactShadows(root, { color = '#2a1830', strength = 0.5 } = {})
   for (const o of items) {
     const F = o.userData.footing || footing(o);
     if (F.ground === null || F.hi - F.lo < 0.15) continue;
-    const H = hull(F.pts); if (H.length < 3) continue;
+    let H = hull(F.pts, 14); if (H.length < 3) continue;
     let w = 0; for (const a of H) for (const b of H) w = Math.max(w, Math.hypot(a[0] - b[0], a[1] - b[1]));
-    if (w < 0.9 || w > 700) continue;
+    if (w < 1 || w > 700) continue;
+    const small = w < 7; if (small) H = hull(H, 8); // (a small thing's shadow: fewer corners, fewer rings)
     const spread = Math.min(5, Math.max(0.5, 0.35 * Math.min(w, (F.hi - F.lo) * 1.6))), A = strength * Math.min(1, 0.45 + (F.hi - F.lo) * 0.12);
     const S = groundCollider(F.cx, F.cz, F.ground);
     const clampTo = (x, z) => { // never past the edge of what it stands on
@@ -310,7 +312,7 @@ export function contactShadows(root, { color = '#2a1830', strength = 0.5 } = {})
       const l1 = Math.hypot(...e1) || 1, l2 = Math.hypot(...e2) || 1; let x = e1[0] / l1 + e2[0] / l2, z = e1[1] / l1 + e2[1] / l2; const l = Math.hypot(x, z) || 1;
       return [x / l, z / l];
     });
-    const y = F.ground + 0.035, rings = [[-0.25, 1], [0.12, 0.72], [0.42, 0.28], [1, 0]].map(([k, a]) => [H.map((p, i) => clampTo(p[0] + dir[i][0] * spread * k, p[1] + dir[i][1] * spread * k)), a * A]);
+    const y = F.ground + 0.035, rings = (small ? [[-0.1, 0.9], [0.4, 0.32], [1, 0]] : [[-0.25, 1], [0.12, 0.72], [0.42, 0.28], [1, 0]]).map(([k, a]) => [H.map((p, i) => clampTo(p[0] + dir[i][0] * spread * k, p[1] + dir[i][1] * spread * k)), a * A]);
     const put = (p, a) => { pos.push(p[0], y, p[1]); col.push(c.r, c.g, c.b, a); };
     const base = rings[0][0]; for (let i = 1; i + 1 < n; i++) { put(base[0], rings[0][1]); put(base[i + 1], rings[0][1]); put(base[i], rings[0][1]); }
     for (let r = 0; r < rings.length - 1; r++) {

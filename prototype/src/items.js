@@ -23,6 +23,23 @@ const DRAW_IDS = [...INST_IDS, 'heal'];
 const HEAL_HP = 60, HEAL_RESPAWN = 20;
 const FALL_STEP = 1 / 60; // (0.44) tossed food flies in fixed steps: the same toss lands on the same spot in every game
 const PAD_USES = 6, PAD_LIFE = 45, PAD_BOOST = 30; // Jelly jump pads (0.31): 6 bounces, about 22 m up
+// (0.94) Floor food you can find from afar: how big each lies there (thin ones bigger) and the colour of its ring.
+const LIE = { tomato: 1.45, banana: 1.6, carrot: 1.9, ice: 1.6, soda: 1.5, cheese: 1.05, grapes: 1.45, chili: 1.9, cookie: 1.6, watermelon: 1.2, pineapple: 1.35, jelly: 1.6, blueberry: 1.5, cucumber: 1.8, heal: 1.35 };
+const RING = { tomato: '#ff4a32', banana: '#ffd83a', carrot: '#ff8f1f', ice: '#7fd8ff', soda: '#ff3b55', cheese: '#ffc02e', grapes: '#c062ea', chili: '#ff5320', cookie: '#e8a45a', watermelon: '#5fd84a', pineapple: '#ffd02a', jelly: '#7cf04e', blueberry: '#7d97ff', cucumber: '#86dc4a', heal: '#3dfc7a' };
+const NO_LEAN = [0, 0], TILT = 0.61; // (35 degrees) long and flat foods lean, so they show their length or their face as they turn
+const LEAN = { carrot: [-TILT, 0], chili: [-TILT, 0], cucumber: [-TILT, 0], banana: [0, TILT], cookie: [TILT, 0], cheese: [TILT, 0], soda: [0.25, 0] }; // [over x, over z]
+// The ring on the floor under it: light in its food's colour, with a dark edge, so pale and dark floors both show it.
+// A low glow stands up from it, higher the further off it is: from there a flat ring is only a line.
+function ringShape() {
+  const rows = [[0.2, 1, 0], [0.84, 1, 0.22], [0.88, 1, 0.95], [1.08, 1, 0.95], [1.1, 0.1, 0.8], [1.24, 0.1, 0.7], [1.32, 0.1, 0]], n = 28, P = [], C = [], I = []; // [radius, brightness, opacity]
+  for (const [r, b, a] of rows) for (let i = 0; i < n; i++) { const t = (i / n) * Math.PI * 2; P.push(Math.cos(t) * r, 0, Math.sin(t) * r); C.push(b, b, b, a); }
+  for (let j = 0; j + 1 < rows.length; j++) for (let i = 0; i < n; i++) { const a = j * n + i, b = j * n + (i + 1) % n; I.push(a, b, a + n, b, b + n, a + n); }
+  const w = rows.length * n; for (const [y, a] of [[0, 0.6], [0.28, 0.26], [0.85, 0]]) for (let i = 0; i < n; i++) { const t = (i / n) * Math.PI * 2; P.push(Math.cos(t) * (0.98 + y * 0.22), y, Math.sin(t) * (0.98 + y * 0.22)); C.push(1, 1, 1, a); }
+  for (let j = 0; j < 2; j++) for (let i = 0; i < n; i++) { const a = w + j * n + i, b = w + j * n + (i + 1) % n; I.push(a, b, a + n, b, b + n, a + n); }
+  const g = new THREE.BufferGeometry(); g.setIndex(I);
+  g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(C, 4));
+  return g;
+}
 const r2 = (v) => Math.round(v * 100) / 100;
 const rr = (x, a, b, w, h, r) => (x.roundRect ? x.roundRect(a, b, w, h, r) : x.rect(a, b, w, h));
 const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _s = new THREE.Vector3(), _p = new THREE.Vector3(), _e = new THREE.Euler();
@@ -59,8 +76,12 @@ export class Items {
       scene.add(im);
       this.inst.heal = [im];
     }
-    this.rings = new THREE.InstancedMesh(new THREE.RingGeometry(0.9, 1.15, 32).rotateX(-Math.PI / 2),
-      new THREE.MeshBasicMaterial({ color: '#ffd447', transparent: true, opacity: 0.85, depthWrite: false }), 200);
+    this.rings = new THREE.InstancedMesh(ringShape(),
+      new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false, side: THREE.DoubleSide, forceSinglePass: true, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 }), 200);
+    this.ringCol = {};
+    for (const id of DRAW_IDS) this.ringCol[id] = new THREE.Color(RING[id] || '#ffd447');
+    this.rings.setColorAt(0, this.ringCol.heal); // (makes room for a colour each)
+    this.rings.instanceColor.setUsage(THREE.DynamicDrawUsage);
     this.rings.frustumCulled = false; this.rings.count = 0;
     scene.add(this.rings);
     this.fill = {};
@@ -396,9 +417,10 @@ export class Items {
     const fill = this.fill;
     for (const id of DRAW_IDS) fill[id] = 0;
     const put = (id, x, y, z, s, ry) => {
+      const lean = LEAN[id] || NO_LEAN;
       const n = fill[id];
       if (n >= CAP) return;
-      _e.set(0, ry, 0); _q.setFromEuler(_e); _s.set(s, s, s); _p.set(x, y, z);
+      _e.set(lean[0], ry, lean[1], 'YXZ'); _q.setFromEuler(_e); _s.set(s, s, s); _p.set(x, y, z);
       _m.compose(_p, _q, _s);
       for (const im of this.inst[id]) im.setMatrixAt(n, _m);
       fill[id] = n + 1;
@@ -406,14 +428,16 @@ export class Items {
     let rings = 0;
     for (const it of this.list) {
       if (!it.visible) continue;
-      put(it.id, it.pos.x, it.pos.y + 1 + Math.sin(now * 3 + it.phase) * 0.18, it.pos.z, it.id === 'cheese' ? 1 : 1.35, now * 1.6 + it.phase);
-      if (!it.vel && rings < 200) { _m.makeTranslation(it.pos.x, it.pos.y + 0.06, it.pos.z); this.rings.setMatrixAt(rings++, _m); }
+      // (0.94) a little bigger the further off it is (from 15 m), so it stays easy to spot; it rises with it, clear of the floor
+      const far = 1 + Math.min(0.6, Math.max(0, (it.pos.distanceTo(cam) - 15) / 60)), s = (LIE[it.id] || 1.35) * far;
+      put(it.id, it.pos.x, it.pos.y + 1 + (far - 1) * 0.9 + Math.sin(now * 3 + it.phase) * 0.18, it.pos.z, s, now * 1.6 + it.phase);
+      if (!it.vel && rings < 200) { _m.makeScale(far, 0.3 + (far - 1) * 2.2, far).setPosition(it.pos.x, it.pos.y + 0.06, it.pos.z); this.rings.setMatrixAt(rings, _m); this.rings.setColorAt(rings++, this.ringCol[it.id] || this.ringCol.peel); }
     }
     for (const id of DRAW_IDS) { // (a food with none on the floor isn't drawn at all: an empty draw still costs)
       for (const im of this.inst[id]) { im.count = fill[id]; im.visible = fill[id] > 0; if (fill[id]) im.instanceMatrix.needsUpdate = true; }
     }
     this.rings.count = rings;
-    this.rings.instanceMatrix.needsUpdate = true;
+    this.rings.instanceMatrix.needsUpdate = this.rings.instanceColor.needsUpdate = true;
   }
 
   reset() {

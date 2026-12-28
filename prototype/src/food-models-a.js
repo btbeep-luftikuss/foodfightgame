@@ -1,10 +1,121 @@
 // Food models, part one: tomato, banana, carrot, chili, cookie, cucumber, and the pieces cut from them.
+//
+// (0.94) Each is one closed skin drawn round a curved line (tube, hull), smooth right over both ends, with its shading
+// painted into its corners and its small marks (freckles, bumps, seeds) laid on that same skin (patch), so nothing
+// floats, gapes or shows an open end. No Math.random here: a food is the same on every screen.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { geo, mat, once, SKIN, part } from './food-kit.js';
-import { paintBy, ramp, rbox, juicy } from './look.js';
+import { paintBy, ramp, juicy } from './look.js';
 
-const _c = new THREE.Color();
+const _c = new THREE.Color(), _p = new THREE.Vector3();
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const TAU = Math.PI * 2;
+const ease = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+
+// A skin round a line. line: the points it runs through; side: the way it never bends; prof: [how far along (0..1),
+// how thick] from one tip to the other, both ends 0 thick; shape(a, u): what the round is multiplied by at angle a.
+// at(s, a, out, lift): the point s steps down prof (2.5 is halfway from the third to the fourth), lifted off the skin.
+function tube(line, side, prof, shape = null, warp = null) {
+  const curve = new THREE.CatmullRomCurve3(line.map((p) => V(...p))), B = V(...side), T = V(), N = V(), P = V();
+  const raw = (s, a, out) => {
+    const n = prof.length - 1, i = Math.min(n - 1, Math.max(0, Math.floor(s))), t = s - i, p1 = prof[i], p2 = prof[i + 1], p0 = prof[i - 1] || p1, p3 = prof[i + 2] || p2;
+    const cr = (k) => { const m1 = (p2[k] - p0[k]) / 2, m2 = (p3[k] - p1[k]) / 2, d = p2[k] - p1[k]; return p1[k] + t * (m1 + t * (3 * d - 2 * m1 - m2 + t * (m1 + m2 - 2 * d))); };
+    const u = Math.min(1, Math.max(0, cr(0))), r = Math.max(0, cr(1)) * (shape ? shape(a, u, s) : 1);
+    curve.getPoint(u, P); curve.getTangent(u, T); N.crossVectors(T, B).normalize();
+    out.copy(P).addScaledVector(N, Math.cos(a) * r).addScaledVector(B, Math.sin(a) * r);
+    return warp ? warp(out, u, a, s) : out;
+  };
+  const e1 = V(), e2 = V(), q = V();
+  const at = (s, a, out = V(), lift = 0) => {
+    raw(s, a, out);
+    if (lift) { // (outwards: square to the skin here)
+      const h = 0.02, s0 = Math.max(h, Math.min(prof.length - 1 - h, s));
+      raw(s0 + h, a, e1).sub(raw(s0 - h, a, q)); raw(s0, a + h, e2).sub(raw(s0, a - h, q));
+      out.addScaledVector(e1.cross(e2).normalize(), lift);
+    }
+    return out;
+  };
+  return { at, n: prof.length - 1 };
+}
+// Any closed or open sheet from a grid of points: at(i, k, v) over rows by cols, with cols closing on itself (round).
+// solid: it encloses something, so it is turned the right way out by itself; flip turns an open one over.
+function sheet(rows, cols, at, paint, { round = true, cap0 = false, cap1 = false, solid = cap0 && cap1, flip = false } = {}) {
+  const pos = [], col = [], idx = [], v = V(), c = new THREE.Color(), id = [];
+  for (let i = 0; i < rows; i++) {
+    id.push([]); const pole = (i === 0 && cap0) || (i === rows - 1 && cap1);
+    for (let k = 0; k < cols; k++) {
+      if (pole && k) { id[i].push(id[i][0]); continue; }
+      at(i, k, v); c.setRGB(1, 1, 1); paint(i, k, v, c);
+      id[i].push(pos.length / 3); pos.push(v.x, v.y, v.z); col.push(c.r, c.g, c.b);
+    }
+  }
+  for (let i = 0; i + 1 < rows; i++) for (let k = 0; k < (round ? cols : cols - 1); k++) {
+    const j = (k + 1) % cols, a = id[i][k], b = id[i][j], d = id[i + 1][k], e = id[i + 1][j];
+    if (a !== b) idx.push(a, b, d); if (d !== e) idx.push(b, e, d);
+  }
+  if (solid) {
+    const o = V(), A = V(), B = V(), C = V(), n = pos.length / 3; let vol = 0;
+    for (let i = 0; i < n; i++) o.add(A.fromArray(pos, i * 3)); o.divideScalar(n);
+    for (let i = 0; i < idx.length; i += 3) vol += A.fromArray(pos, idx[i] * 3).sub(o).dot(B.fromArray(pos, idx[i + 1] * 3).sub(o).cross(C.fromArray(pos, idx[i + 2] * 3).sub(o)));
+    flip = vol < 0;
+  }
+  if (flip) for (let i = 0; i < idx.length; i += 3) { const q = idx[i]; idx[i] = idx[i + 1]; idx[i + 1] = q; }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(pos), 3));
+  g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(col), 3));
+  g.setIndex(idx); g.computeVertexNormals();
+  return g;
+}
+// The whole skin of a tube: a ring of corners at each step of `rings`. paint(s, a, point, colour).
+const hull = (T, rings, sides, paint) => sheet(rings.length, sides, (i, k, v) => T.at(rings[i], (k / sides) * TAU, v), (i, k, v, c) => paint(rings[i], (k / sides) * TAU, v, c), { cap0: true, cap1: true });
+const steps = (n, extra = []) => [...Array.from({ length: n + 1 }, (_, i) => i), ...extra].sort((a, b) => a - b);
+// A small mark laid on a skin at (s, a): w metres round it, l along it. rows: [size 1..0, height] from its edge to its middle.
+function patch(T, s, a, w, l, rows, paint, sides = 7, turn = 0) {
+  const h = 0.05, ds = l / (T.at(s + h, a).distanceTo(T.at(s - h, a)) / (2 * h)), da = w / (T.at(s, a + h).distanceTo(T.at(s, a - h)) / (2 * h));
+  return sheet(rows.length, sides, (i, k, v) => {
+    const q = -(k / sides) * TAU, x = Math.cos(q) * rows[i][0], y = Math.sin(q) * rows[i][0], X = x * Math.cos(turn) - (y * Math.sin(turn) * l) / w, Y = y * Math.cos(turn) + (x * Math.sin(turn) * w) / l;
+    T.at(s + Y * ds, a + X * da, v, rows[i][1]);
+  }, (i, k, v, c) => paint(rows[i][0], c), { cap1: true });
+}
+// A stalk: a thin tube of even thickness, closed at both ends.
+const stalk = (line, side, prof, sides, paint) => hull(tube(line, side, prof), steps(prof.length - 1), sides, paint);
+
+// ---- shapes two foods share
+// The carrot: a full rounded shoulder with a dimple for the greens, a tapering root, uneven rings pressed into it
+const RINGS = [[0.2, 0.4, 0.7], [0.33, 2.7, 1], [0.41, 5.2, 0.7], [0.55, 1.2, 1], [0.66, 3.9, 0.8], [0.76, 0.2, 1], [0.86, 2.4, 0.8]]; // [how far along, which side, how deep]
+function carrotBody(cols, deep, crown) {
+  const prof = [[0, 0], [0.006, 0.013], [0.05, 0.031], [0.2, 0.074], [0.4, 0.116], [0.6, 0.15], [0.76, 0.173], [0.87, 0.184], [0.94, 0.178], [0.98, 0.145], [0.995, 0.095], [0.98, 0.05], [0.965, 0]];
+  const groove = (u, a) => { let g = 0; for (const [at, side, k] of RINGS) g = Math.max(g, k * Math.exp(-(((u - at) / 0.014) ** 2)) * ease(-0.75, 0.5, Math.cos(a - side))); return g; };
+  const T = tube([[0.012, 0.01, -0.65], [-0.012, -0.012, -0.3], [0.008, 0, 0.1], [0, 0, 0.35], [0, 0, 0.62]], [1, 0, 0], prof, (a, u) => (1 + 0.018 * Math.sin(a * 3 + u * 9)) * (1 - 0.15 * groove(u, a)));
+  // (corners where the rings are: each needs a line down its middle and one each side)
+  const S = (u) => { let i = 1; while (prof[i + 1][0] < u) i++; return i + (u - prof[i][0]) / (prof[i + 1][0] - prof[i][0]); };
+  const rows = [0, 1, 2, 3, 6, 7, 8, 9, 10, 11, 12, ...RINGS.flatMap(([u]) => [S(u - 0.018), S(u), S(u + 0.018)])].sort((x, y) => x - y);
+  return hull(T, rows, 14, (s, a, v, c) => {
+    const u = (v.z + 0.65) / 1.27; ramp(cols, u, c);
+    c.lerp(_c.set(deep), groove(u, a));
+    if (s > 9) c.lerp(_c.set(crown), 0.35 * (s - 9));
+  });
+}
+// Its feathery top (a flat fan, so it lies on a palm): arching fronds with pairs of little leaves, all from the dimple
+function carrotTop(cols) {
+  const L = [], up = V(), out = V(), p = V(), t = V();
+  for (let f = 0; f < 6; f++) {
+    const a = (f / 5) * TAU + 0.35 * Math.sin(f * 4), lean = f === 5 ? 0.02 : 0.13 + 0.025 * Math.sin(f * 7), len = 0.33 + 0.035 * Math.sin(f * 5 + 1), dx = Math.cos(a), dy = Math.sin(a);
+    const line = [0, 0.33, 0.66, 1].map((k) => [dx * (0.025 + lean * k ** 1.7), dy * (0.025 + 0.45 * lean * k ** 1.7), 0.57 + len * k * (1 - 0.12 * k)]);
+    const cv = new THREE.CatmullRomCurve3(line.map((q) => V(...q))); out.set(dx, dy, 0); const side = V(-dy, dx, 0);
+    L.push(sheet(4, 3, (i, k, v) => { cv.getPoint(i / 3, v); const q = (k / 3) * TAU, r = 0.015 * (1 - 0.6 * (i / 3)); v.addScaledVector(side, Math.cos(q) * r).addScaledVector(out, Math.sin(q) * r); }, (i, k, v, c) => ramp(cols, i / 5, c), { solid: true }));
+    for (let j = 0; j < 5; j++) for (const sg of j === 4 ? [0] : [-1, 1]) { // (a leaf: a folded diamond)
+      const k = [0.4, 0.58, 0.74, 0.88, 0.97][j], w = [0.095, 0.105, 0.09, 0.068, 0.085][j]; cv.getPoint(k, p); cv.getTangent(k, t);
+      const d = up.copy(t).multiplyScalar(sg ? 0.75 : 1).addScaledVector(side, sg).normalize().clone(), n = V().crossVectors(d, sg ? t : side).normalize(), q = V().crossVectors(d, n).normalize();
+      const pts = [p.clone(), p.clone().addScaledVector(d, w * 0.42).addScaledVector(q, w * 0.31).addScaledVector(out, 0.012), p.clone().addScaledVector(d, w * 0.55).addScaledVector(out, -0.004), p.clone().addScaledVector(d, w * 0.42).addScaledVector(q, -w * 0.31).addScaledVector(out, 0.012), p.clone().addScaledVector(d, w * 1.25).addScaledVector(out, 0.015)];
+      const g = new THREE.BufferGeometry(), I = [0, 1, 2, 0, 2, 3, 1, 4, 2, 2, 4, 3]; g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(pts.flatMap((x) => [x.x, x.y, x.z])), 3));
+      const cc = pts.flatMap((x, i) => { ramp(cols, 0.35 + 0.13 * j + (i === 4 ? 0.2 : i === 0 ? -0.2 : 0), _c); return [_c.r, _c.g, _c.b]; });
+      g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(cc), 3)); g.setIndex(I); g.computeVertexNormals(); L.push(g);
+    }
+  }
+  return mergeGeometries(L);
+}
 
 export const FOODS_A = {
   tomato() { // (0.94, the bar for the others) soft lobes, a dimple for the stalk, blush round it, a curled leafy star
@@ -42,152 +153,175 @@ export const FOODS_A = {
     }), 'leaf'));
     return g;
   },
-  banana() {
-    const g = new THREE.Group();
-    const curve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(-0.55, 0.25, 0), new THREE.Vector3(-0.3, 0.02, 0), new THREE.Vector3(0, -0.06, 0),
-      new THREE.Vector3(0.3, 0.02, 0), new THREE.Vector3(0.55, 0.25, 0),
-    ]);
-    const body = new THREE.Mesh(once(geo, 'banana', () => {
-      const tg = new THREE.TubeGeometry(curve, 24, 0.13, 10, false);
-      const pos = tg.attributes.position;
-      // taper the ends
-      for (let i = 0; i < pos.count; i++) {
-        const u = (i / 11 | 0) / 24;
-        const taper = 0.45 + 0.55 * Math.sin(Math.PI * Math.min(1, Math.max(0, u)));
-        const p = curve.getPointAt(Math.min(1, u));
-        pos.setXYZ(i, p.x + (pos.getX(i) - p.x) * taper, p.y + (pos.getY(i) - p.y) * taper, pos.getZ(i) * taper);
+  banana() { // (0.94) five soft ridges, a squared stem with a dry cut end, a dark blossom tip, green fading to gold, a few freckles
+    return part(once(geo, 'banana', () => {
+      const prof = [[0, 0], [0.004, 0.05], [0.03, 0.054], [0.08, 0.04], [0.14, 0.046], [0.22, 0.092], [0.32, 0.133], [0.46, 0.15], [0.62, 0.146], [0.76, 0.124], [0.87, 0.085], [0.935, 0.05], [0.965, 0.038], [0.99, 0.034], [1, 0]];
+      const five = (a) => { const q = ((a / TAU) * 5 % 1 + 1) % 1 - 0.5; return 0.9 / Math.cos(q * TAU / 5); }, four = (a) => { const q = ((a / TAU) * 4 % 1 + 1) % 1 - 0.5; return 0.9 / Math.cos(q * TAU / 4); }; // (corners at 0)
+      const T = tube([[-0.57, 0.36, 0], [-0.5, 0.19, 0], [-0.3, 0.0, 0], [0, -0.09, 0], [0.31, -0.01, 0], [0.52, 0.2, 0], [0.57, 0.3, 0]], [0, 0, 1], prof, (a, u) => { const k = ease(0.1, 0.22, u); return (1 - k) * four(a) + k * five(a) * (1 + 0.02 * Math.cos(a * 5)); });
+      const L = [hull(T, steps(14, [4.5, 5.5, 6.5, 7.5, 8.5, 9.5]), 20, (s, a, v, c) => {
+        const u = s / 14, ridge = Math.max(0, Math.cos(a * 5)) ** 2;
+        ramp(['#a9bd36', '#d8d234', '#fbdc2c', '#ffdd26', '#ffd61e', '#f3b81c'], (s - 3) / 8, c);
+        if (s > 4 && s < 12) c.lerp(_c.set('#d98f10'), 0.5 * ridge); // a deeper line down each ridge
+        if (s < 5) c.lerp(_c.set('#7fa032'), 0.5 * ease(0, 0.35, (5 - s) / 5));
+        if (s < 2.5) c.lerp(_c.set('#6b4a22'), 1 - ease(1, 2.6, s)); // the cut stem
+        if (s > 10.6) c.lerp(_c.set('#46301c'), ease(10.6, 12, s)); // the blossom end
+      })];
+      for (const [s, a, w, l] of [[6.6, 2.75, 0.013, 0.03], [7.5, 2.2, 0.011, 0.02], [8.3, 3.5, 0.014, 0.034], [7.1, 5.6, 0.012, 0.028], [8.9, 0.6, 0.012, 0.024], [6.3, 0.75, 0.01, 0.02], [9.2, 2.3, 0.009, 0.016], [7.9, 4.6, 0.01, 0.022]]) L.push(patch(T, s, a, w, l, [[1, 0.0015], [0, 0.003]], (k, c) => c.set('#a8691a'), 7));
+      return mergeGeometries(L).scale(0.94, 0.94, 0.94);
+    }), 'wax');
+  },
+  peel() { // (0.94) a star of four curling strips draped from the stem: yellow outside, cream inside, their tips turned up
+    return part(once(geo, 'peel', () => {
+      const L = [], P = V(), Q = V();
+      for (let f = 0; f < 4; f++) {
+        const a = (f / 4) * TAU + 0.16 * Math.sin(f * 3 + 1), k = 1 + 0.08 * Math.sin(f * 5), hi = 0.03 * Math.sin(f * 2.3);
+        const cv = new THREE.CatmullRomCurve3([V(0.03, 0.31, 0), V(0.17 * k, 0.285 + hi, 0), V(0.34 * k, 0.17 + hi, 0.01), V(0.5 * k, 0.05, 0.02), V(0.66 * k, 0.05, 0.01 + 0.02 * Math.sin(f * 4)), V(0.78 * k, 0.14, 0), V(0.79 * k, 0.26 + hi, -0.02), V(0.68 * k, 0.32 + hi, -0.03), V(0.6 * k, 0.27 + hi, -0.03)]);
+        const rows = 15, W = [0.07, 0.13, 0.178, 0.202, 0.213, 0.215, 0.21, 0.2, 0.188, 0.172, 0.152, 0.128, 0.098, 0.062, 0.014];
+        const g = sheet(rows, 10, (i, c, v) => {
+          const u = i / (rows - 1), under = c > 4, x = under ? (7 - c) / 2 : (c - 2) / 2; // (across: -1 .. 1; five corners on top, five beneath)
+          cv.getPoint(u, P); cv.getTangent(u, Q);
+          const w = W[i], sag = w * 0.42 * x * x * (1 - 0.5 * u), th = under ? 0.034 * (1 - 0.3 * Math.abs(x)) * (i === rows - 1 ? 0.3 : 1) : 0;
+          v.set(P.x + Q.y * (sag + th), Math.max(under ? 0.004 : 0.02, P.y - Q.x * (sag + th)), P.z + x * w);
+        }, (i, c, v, col) => {
+          const u = i / (rows - 1);
+          if (c > 4) { ramp(['#e9cf86', '#f6e6b4', '#fbeec4', '#f3dc9c'], u, col); if (c === 7) col.lerp(_c.set('#d9b45e'), 0.45); return; }
+          ramp(['#dfcf30', '#ffdc26', '#ffd81f', '#fbc41c', '#cf8f20'], u, col);
+          if (c === 2) col.lerp(_c.set('#dc9210'), 0.55);
+          if (i === rows - 1) col.set('#6b4720');
+        }, { solid: true });
+        const n = g.attributes.normal; // (its cut edge faces up, not under: a cream line, not a dark one)
+        for (let i = 0; i < rows; i++) for (const [e, t] of [[5, 4], [9, 0]]) { const w = ease(-0.5, 0.7, n.getY(i * 10 + t)); P.fromBufferAttribute(n, i * 10 + (e === 5 ? 6 : 8)).multiplyScalar(1 - w).addScaledVector(Q.fromBufferAttribute(n, i * 10 + t), w).normalize(); n.setXYZ(i * 10 + e, P.x, P.y, P.z); }
+        L.push(g.rotateY(-a));
       }
-      tg.computeVertexNormals();
-      return tg;
-    }), once(mat, 'banana', () => new THREE.MeshStandardMaterial({ color: '#ffd93b', roughness: 0.45 })));
-    const tip = new THREE.Mesh(once(geo, 'bananaTip', () => new THREE.SphereGeometry(0.06, 8, 6)),
-      once(mat, 'bananaTip', () => new THREE.MeshStandardMaterial({ color: '#4a3419', roughness: 0.8 })));
-    tip.position.set(0.55, 0.25, 0);
-    g.add(body, tip);
-    return g;
+      // the crown it all hangs from, up to the squared stem
+      const T = tube([[0, 0.23, 0], [0, 0.36, 0], [0.03, 0.47, 0.01], [0.075, 0.55, 0.02]], [0, 0, 1], [[0, 0], [0.05, 0.12], [0.2, 0.118], [0.38, 0.07], [0.6, 0.045], [0.9, 0.05], [0.99, 0.055], [1, 0]], (a, u) => 1 + 0.12 * Math.cos(a * 4) * ease(0.3, 0.6, u));
+      L.push(hull(T, steps(7), 12, (s, a, v, c) => { ramp(['#ffdc26', '#f2d22a', '#c9c134', '#93a336', '#6b4a22', '#5a3d1c'], (s - 1) / 6, c); }));
+      return mergeGeometries(L).scale(0.84, 0.84, 0.84);
+    }), 'wax');
   },
-  peel() {
+  bananaslice() { // (0.94) a coin of banana: a yellow rim, cream flesh with faint rays, a three-part heart and its dark seeds
+    return part(once(geo, 'bananaSlice', () => {
+      const T = tube([[0, -0.05, 0], [0, 0.05, 0]], [0, 0, 1], [[0.03, 0], [0.03, 0.05], [0.015, 0.13], [0, 0.198], [0, 0.202], [0.02, 0.222], [0.22, 0.24], [0.78, 0.24], [0.98, 0.222], [1, 0.202], [1, 0.198], [0.985, 0.13], [0.97, 0.05], [0.97, 0]], (a) => 1 + 0.018 * Math.cos(a * 5));
+      const L = [hull(T, steps(13), 20, (s, a, v, c) => {
+        const r = Math.hypot(v.x, v.z), k = Math.round((a / TAU) * 20);
+        if (s > 3.5 && s < 9.5) { c.set(s > 5.5 && s < 7.5 ? '#ffd21e' : '#ffe04a'); return; }
+        ramp(['#efcf70', '#f6e196', '#faecb4', '#f7e4a0'], r / 0.2, c);
+        if (r > 0.1 && r < 0.17 && k % 2) c.lerp(_c.set('#efcf84'), 0.55);
+      })];
+      for (const top of [2.1, 10.9]) for (let i = 0; i < 3; i++) { // the heart: three soft lobes, two seeds in each
+        const a = (i / 3) * TAU + 0.3, S = top < 5 ? 1.35 : 11.65;
+        L.push(patch(T, S, a, 0.03, 0.052, [[1, 0.001], [0.55, 0.004], [0, 0.005]], (k, c) => ramp(['#d39a40', '#e6b862', '#f6dc98'], k, c), 9));
+        for (const d of [-0.2, 0.2]) L.push(patch(T, S + (top < 5 ? 0.12 : -0.12), a + d, 0.008, 0.014, [[1, 0.004], [0, 0.009]], (k, c) => c.set('#5b3a1e'), 6));
+      }
+      return mergeGeometries(L);
+    }), 'flesh');
+  },
+  carrot() { // (0.94) a rounded shoulder, uneven rings, feathery greens; its tip points along -z
     const g = new THREE.Group();
-    const m = once(mat, 'peel', () => new THREE.MeshStandardMaterial({ color: '#f5cf2f', roughness: 0.5, side: THREE.DoubleSide }));
-    const pg = once(geo, 'peel', () => new THREE.SphereGeometry(0.5, 12, 6, 0, 0.9, 0, Math.PI / 2).scale(1, 0.25, 1.6));
-    for (let i = 0; i < 4; i++) {
-      const p = new THREE.Mesh(pg, m);
-      p.rotation.y = (i / 4) * Math.PI * 2;
-      g.add(p);
-    }
-    const nub = new THREE.Mesh(once(geo, 'nub', () => new THREE.CylinderGeometry(0.1, 0.14, 0.2, 8)), once(mat, 'bananaTip', () => new THREE.MeshStandardMaterial({ color: '#4a3419' })));
-    nub.position.y = 0.12;
-    g.add(nub);
-    return g;
-  },
-  bananaslice() { // a coin of banana with a yellow rim
-    return new THREE.Mesh(once(geo, 'bananaSlice', () => new THREE.CylinderGeometry(0.24, 0.24, 0.1, 16)), [
-      once(mat, 'banana', () => new THREE.MeshStandardMaterial({ color: '#ffd93b', roughness: 0.45 })),
-      once(mat, 'bananaFlesh', () => new THREE.MeshStandardMaterial({ color: '#fff1bf', roughness: 0.5 })),
-      once(mat, 'bananaFlesh', () => new THREE.MeshStandardMaterial({ color: '#fff1bf', roughness: 0.5 })),
-    ]);
-  },
-  carrot() {
-    const g = new THREE.Group();
-    const body = new THREE.Mesh(once(geo, 'carrot', () => new THREE.ConeGeometry(0.17, 1.3, 14).rotateX(-Math.PI / 2)),
-      once(mat, 'carrot', () => new THREE.MeshStandardMaterial({ color: '#ff7f11', roughness: 0.55 })));
-    const leafMat = once(mat, 'leaf', () => new THREE.MeshStandardMaterial({ color: '#3f8f2f', roughness: 0.6 }));
-    for (let i = 0; i < 3; i++) {
-      const leaf = new THREE.Mesh(once(geo, 'cleaf', () => new THREE.ConeGeometry(0.05, 0.45, 4)), leafMat);
-      leaf.position.set((i - 1) * 0.06, 0, 0.75);
-      leaf.rotation.set(Math.PI / 2 - 0.3 + i * 0.2, 0, (i - 1) * 0.4);
-      g.add(leaf);
-    }
-    g.add(body);
+    g.add(part(once(geo, 'carrot', () => carrotBody(['#d95504', '#e46c06', '#e87a08', '#ea860e'], '#7a2000', '#7d7a20')), 'wax'));
+    g.add(part(once(geo, 'carrotTop', () => carrotTop(['#a8cf4e', '#5fb03a', '#3f9a38', '#2a7a3a'])), 'leaf'));
     return g;
   },
   tpcarrot() { // a glowing purple carrot
     const g = new THREE.Group();
-    g.add(new THREE.Mesh(once(geo, 'carrot', () => new THREE.ConeGeometry(0.17, 1.3, 14).rotateX(-Math.PI / 2)),
-      once(mat, 'tpcarrot', () => new THREE.MeshStandardMaterial({ color: '#b26bff', roughness: 0.35, emissive: '#7a2ad6', emissiveIntensity: 1.1 }))));
-    const leafMat = once(mat, 'tpleaf', () => new THREE.MeshStandardMaterial({ color: '#f3c4ff', roughness: 0.5, emissive: '#c77dff', emissiveIntensity: 0.8 }));
-    for (let i = 0; i < 3; i++) {
-      const leaf = new THREE.Mesh(once(geo, 'cleaf', () => new THREE.ConeGeometry(0.05, 0.45, 4)), leafMat);
-      leaf.position.set((i - 1) * 0.06, 0, 0.75);
-      leaf.rotation.set(Math.PI / 2 - 0.3 + i * 0.2, 0, (i - 1) * 0.4);
-      g.add(leaf);
-    }
+    g.add(new THREE.Mesh(once(geo, 'tpcarrot', () => carrotBody(['#8a3cf0', '#a855ff', '#bd74ff', '#d08cff'], '#5a18b8', '#f3c4ff')),
+      once(mat, 'tpcarrot', () => juicy(new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.1, emissive: '#7a2ad6', emissiveIntensity: 0.8 }), { glow: 0.6, rim: 0.6 }))));
+    g.add(new THREE.Mesh(once(geo, 'tpleaf', () => carrotTop(['#d58cff', '#f0a8ff', '#ffc4f4', '#ffe0ff'])),
+      once(mat, 'tpleaf', () => juicy(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.5, emissive: '#c060ff', emissiveIntensity: 0.55, side: THREE.DoubleSide }), { glow: 0.4, rim: 0.4 }))));
     return g;
   },
-  chili() {
+  chili() { // (0.94) a full shoulder tapering through one long bend to a flicked-up tip; a leafy cap hugging it, a curly stem
     const g = new THREE.Group();
-    const body = new THREE.Mesh(once(geo, 'chili', () => {
-      const c = new THREE.ConeGeometry(0.15, 0.85, 14, 6).rotateX(-Math.PI / 2);
-      const p = c.attributes.position;
-      for (let i = 0; i < p.count; i++) { const z = p.getZ(i); p.setY(i, p.getY(i) - 0.25 * (z + 0.42) ** 2); } // curl the tip
-      c.computeVertexNormals();
-      return c;
-    }), once(mat, 'chili', () => new THREE.MeshPhysicalMaterial({ color: '#d4140e', roughness: 0.22, clearcoat: 1 })));
-    const cap = new THREE.Mesh(once(geo, 'chiliCap', () => new THREE.CylinderGeometry(0.1, 0.16, 0.12, 8).rotateX(Math.PI / 2)), once(mat, 'leaf', () => new THREE.MeshStandardMaterial({ color: '#3f8f2f', roughness: 0.6 })));
-    cap.position.z = 0.45;
-    g.add(body, cap);
+    const T = once(geo, 'chiliT', () => tube([[0, -0.03, 0.36], [0, -0.075, 0.18], [0, -0.085, -0.04], [0, -0.02, -0.26], [0, 0.12, -0.44]], [1, 0, 0],
+      [[0.03, 0], [0.012, 0.05], [0, 0.1], [0.03, 0.14], [0.1, 0.158], [0.22, 0.154], [0.36, 0.136], [0.52, 0.108], [0.68, 0.077], [0.82, 0.048], [0.93, 0.026], [0.985, 0.013], [1, 0]], (a, u) => 1 + 0.045 * Math.cos(a * 3 + 0.6 + u * 1.5) * (1 - u)));
+    g.add(part(once(geo, 'chili', () => hull(T, steps(12, [4.5, 5.5]), 18, (s, a, v, c) => {
+      ramp(['#ff5a1c', '#ef2412', '#e01410', '#d10f16', '#b30a1e'], s / 12, c);
+      c.multiplyScalar(0.95 + 0.05 * Math.cos(a * 3 + 0.6 + s * 0.12));
+    })), 'wet'));
+    g.add(part(once(geo, 'chiliCap', () => {
+      const N = 30, L = [];
+      L.push(sheet(5, N, (i, k, v) => { // six rounded leaves over the shoulder, their points lifting off it
+        const a = (k / N) * TAU, lobe = 0.5 + 0.5 * Math.cos(a * 6 + 0.4 * Math.sin(a * 2)), reach = 2.6 + 1.9 * lobe ** 1.4 + 0.25 * Math.sin(a * 2 + 1), t = [0.02, 0.35, 0.62, 0.84, 1][i];
+        T.at(reach * t, a, v, 0.02 - 0.008 * t + 0.02 * lobe * Math.max(0, t - 0.7) / 0.3);
+      }, (i, k, v, c) => { const lobe = 0.5 + 0.5 * Math.cos((k / N) * TAU * 6); ramp(['#7fbf3e', '#56a838', '#3f9434', '#2f8436'], i / 4, c); c.lerp(_c.set('#9ad052'), 0.35 * lobe ** 4 * (i > 0 ? 1 : 0)); }, { cap0: true, flip: true }));
+      L.push(stalk([[0, -0.03, 0.33], [0, -0.01, 0.42], [0, 0.05, 0.49], [0, 0.14, 0.5], [0, 0.19, 0.45], [0, 0.17, 0.4]], [1, 0, 0], [[0, 0], [0.02, 0.05], [0.16, 0.036], [0.34, 0.027], [0.52, 0.025], [0.7, 0.026], [0.86, 0.03], [0.97, 0.036], [1, 0]], 8, (s, a, v, c) => ramp(['#4c9c36', '#6ab23c', '#86c046', '#a9c960', '#b9a668'], s / 8, c)));
+      return mergeGeometries(L);
+    }), 'leaf'));
     return g;
   },
-  cookie() {
+  cookie() { // (0.94) baked: a dome with a cracked golden top, a dark crisp rim, chocolate chips of three sizes sunk into it
     const g = new THREE.Group();
-    const body = new THREE.Mesh(once(geo, 'cookie', () => new THREE.CylinderGeometry(0.45, 0.42, 0.14, 24)), once(mat, 'cookie', () => new THREE.MeshStandardMaterial({ color: '#c98b45', roughness: 0.85 })));
-    g.add(body);
-    const chipG = once(geo, 'chip', () => new THREE.SphereGeometry(0.06, 6, 5)), chipM = once(mat, 'chip', () => new THREE.MeshStandardMaterial({ color: '#3b2112', roughness: 0.5 }));
-    for (let i = 0; i < 7; i++) {
-      const a = i * 2.4, r = 0.1 + (i % 3) * 0.1;
-      const c = new THREE.Mesh(chipG, chipM);
-      c.position.set(Math.cos(a) * r, 0.07, Math.sin(a) * r);
-      g.add(c);
-    }
-    return g;
-  },
-  cucumber() { // (0.85) like the other foods: a smooth, glossy, gently curved green cucumber (a tapered tube, as the
-    // banana), a few soft bumps, the tomato's and carrot's leaf green at the stalk end, a little yellow flower at the other;
-    // its length along z
-    const g = new THREE.Group();
-    const curve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(0, -0.05, -0.62), new THREE.Vector3(0, 0.02, -0.3), new THREE.Vector3(0, 0.05, 0), new THREE.Vector3(0, 0.02, 0.3), new THREE.Vector3(0, -0.05, 0.62),
-    ]);
-    const body = new THREE.Mesh(once(geo, 'cuke3', () => {
-      const tg = new THREE.TubeGeometry(curve, 24, 0.19, 14, false);
-      const pos = tg.attributes.position;
-      for (let i = 0; i < pos.count; i++) { // round off the ends
-        const u = Math.min(1, ((i / 15) | 0) / 24), taper = Math.pow(Math.sin(Math.PI * u), 0.42) * 0.97 + 0.03;
-        const p = curve.getPointAt(u);
-        pos.setXYZ(i, p.x + (pos.getX(i) - p.x) * taper, p.y + (pos.getY(i) - p.y) * taper, p.z + (pos.getZ(i) - p.z) * taper);
+    const top = (x, z) => { // how high the top is here
+      const r = Math.hypot(x, z) / 0.45;
+      return 0.02 + 0.072 * (1 - r ** 3 * 0.7) + 0.013 * Math.sin(x * 21 + 1) * Math.cos(z * 19 + 0.6) * (1 - r * r * 0.6);
+    };
+    const edge = (a) => 1 + 0.02 * Math.sin(a * 3 + 1) + 0.022 * Math.sin(a * 8 + 2) + 0.012 * Math.sin(a * 5);
+    const N = 30, R = [[0, 1], [0.08, 1], [0.16, 1], [0.24, 1], [0.31, 1], [0.37, 1], [0.412, 1], [0.438, 0.55], [0.445, -0.1], [0.43, -0.75], [0.38, -1], [0, -1]]; // [how far out, 1 the top .. -1 the underside]
+    const corner = (i, k, v) => { const a = (k / N) * TAU, r = R[i][0] * (R[i][0] > 0.12 ? edge(a) : 1), x = Math.cos(a) * r, z = Math.sin(a) * r; return v.set(x, top(x, z), z); };
+    const lay = (x, z) => { // the same, of the flat facets it is drawn with (what lies on it neither sinks nor floats)
+      const a = ((Math.atan2(z, x) / TAU + 1) % 1) * N, k = Math.floor(a), f = a - k, e = edge((a / N) * TAU), r = Math.hypot(x, z); let i = 0;
+      const at = (j) => R[j][0] * (R[j][0] > 0.12 ? e : 1); while (i < 5 && at(i + 1) < r) i++;
+      const g = (r - at(i)) / (at(i + 1) - at(i)), h = (j) => corner(j, k, _p).y * (1 - f) + corner(j, k + 1, _p).y * f;
+      return h(i) * (1 - g) + h(i + 1) * g;
+    };
+    const dough = (x, z, c) => { const r = Math.hypot(x, z) / 0.45; ramp(['#e6b87a', '#e2ae6a', '#d79a50', '#b97434', '#7e4319'], r ** 1.7, c); return c.multiplyScalar(1 + 0.1 * Math.sin(x * 21 + 1) * Math.cos(z * 19 + 0.6)); };
+    const CHIPS = [[0.02, -0.03, 0.062], [0.2, 0.07, 0.07], [-0.16, 0.13, 0.066], [-0.2, -0.1, 0.05], [0.09, -0.22, 0.066], [0.05, 0.25, 0.05], [0.31, -0.1, 0.05], [-0.32, 0.04, 0.056], [-0.09, -0.32, 0.05], [0.25, 0.25, 0.04], [-0.17, 0.31, 0.04], [0.16, -0.06, 0.034], [-0.05, 0.12, 0.034]];
+    g.add(part(once(geo, 'cookie', () => {
+      const L = [sheet(R.length, N, (i, k, v) => {
+        const h = R[i][1], t = corner(i, k, v).y; if (h < 1) v.y = h > 0 ? -0.07 + (t + 0.07) * (0.5 + 0.5 * h) : 0.07 * h - 0.02 * (1 + h);
+      }, (i, k, v, c) => { if (R[i][1] === 1) dough(v.x, v.z, c); else ramp(['#6a3614', '#7e4319', '#8a4a1c'], (R[i][1] + 1) / 1.7, c); if (i === R.length - 1) c.set('#b87a40'); }, { cap0: true, cap1: true })];
+      // cracks: thin dark lines that wander between the chips
+      for (const pts of [[[-0.3, -0.2], [-0.22, -0.02], [-0.1, 0.03], [-0.02, 0.1], [0.06, 0.13], [0.13, 0.2]], [[-0.02, -0.38], [0.0, -0.25], [-0.07, -0.16], [-0.1, -0.03]], [[0.38, 0.06], [0.29, 0.02], [0.22, -0.06], [0.2, -0.17], [0.27, -0.27]], [[-0.3, 0.2], [-0.24, 0.23], [-0.1, 0.22], [-0.04, 0.31], [0.0, 0.38]]]) {
+        const cv = new THREE.CatmullRomCurve3(pts.map(([x, z], i) => V(x, 0, z))), n = Math.round(pts.length * 2.4), p = V(), t = V();
+        L.push(sheet(n + 1, 3, (i, k, v) => { const u = i / n; cv.getPoint(u, p); cv.getTangent(u, t); const w = (k - 1) * 0.026 * Math.sin(Math.PI * (0.06 + 0.88 * u)) * (1 + 0.45 * Math.sin(i * 2.1)); v.set(p.x - t.z * w, 0, p.z + t.x * w); v.y = lay(v.x, v.z) + (k === 1 ? 0.0055 : 0.004); }, (i, k, v, c) => { dough(v.x, v.z, c); if (k === 1) c.set('#6f3812'); else c.lerp(_c.set('#f6dcaa'), 0.6); }, { round: false }));
       }
-      tg.computeVertexNormals();
-      return tg;
-    }), once(mat, 'cuke3', () => new THREE.MeshPhysicalMaterial({ color: '#2f8a2c', roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.15 })));
-    g.add(body);
-    const bump = once(mat, 'cukeBump3', () => new THREE.MeshPhysicalMaterial({ color: '#45a83a', roughness: 0.3, clearcoat: 1 }));
-    const bg = once(geo, 'cukeBump3', () => new THREE.SphereGeometry(0.035, 8, 6));
-    [[0.4, -0.35], [2.2, -0.15], [4.1, 0.05], [1.2, 0.2], [3.2, 0.36], [5.3, -0.42], [0.1, 0.42], [2.8, -0.48]].forEach(([ang, z]) => {
-      const p = curve.getPointAt((z + 0.62) / 1.24), r = 0.19 * Math.pow(Math.sin(Math.PI * ((z + 0.62) / 1.24)), 0.42);
-      const b = new THREE.Mesh(bg, bump); b.position.set(p.x + Math.cos(ang) * r, p.y + Math.sin(ang) * r, z); b.scale.set(1, 1, 1.4); g.add(b);
-    });
-    const leaf = once(mat, 'leaf', () => new THREE.MeshStandardMaterial({ color: '#3f8f2f', roughness: 0.6 })); // (the tomato's and carrot's leaves)
-    const stalk = new THREE.Mesh(once(geo, 'cukeStalk3', () => new THREE.CylinderGeometry(0.035, 0.05, 0.12, 6).rotateX(Math.PI / 2)), leaf);
-    stalk.position.set(0, -0.05, -0.66); g.add(stalk);
-    const calyx = new THREE.Mesh(once(geo, 'cukeCalyx', () => new THREE.ConeGeometry(0.13, 0.08, 5).rotateX(-Math.PI / 2)), leaf);
-    calyx.position.set(0, -0.05, -0.6); g.add(calyx);
-    const flower = new THREE.Mesh(once(geo, 'cukeFlower3', () => new THREE.SphereGeometry(0.05, 10, 8)), once(mat, 'cukeFlower3', () => new THREE.MeshStandardMaterial({ color: '#ffd84a', roughness: 0.5 })));
-    flower.position.set(0, -0.05, 0.63); flower.scale.set(1, 1, 0.6); g.add(flower);
+      for (const [x, z, r] of CHIPS) L.push(sheet(2, 7, (i, k, v) => { const a = -(k / 7) * TAU + 0.4, q = r * (i ? 0.85 : 1.45); v.set(x + Math.cos(a) * q, 0, z + Math.sin(a) * q); v.y = lay(v.x, v.z) + (i ? 0.007 : 0.0015); }, (i, k, v, c) => { dough(v.x, v.z, c); if (i) c.lerp(_c.set('#8a4a1a'), 0.75); })); // a baked dip round each chip
+      for (const [x, z, r] of [[0.12, 0.13, 0.017], [-0.25, 0.22, 0.02], [-0.04, -0.13, 0.014], [0.3, 0.08, 0.018], [-0.13, -0.21, 0.018], [0.22, -0.23, 0.016], [-0.09, 0.4, 0.016]]) { const o = new THREE.OctahedronGeometry(r).toNonIndexed(); o.deleteAttribute('uv'); o.rotateX(x * 9).rotateY(z * 9).translate(x, lay(x, z) + r * 0.35, z); o.computeVertexNormals(); const i = Array.from({ length: 24 }, (_, j) => j); o.setIndex(i); L.push(paintBy(o, (X, Y, Z, nx, ny, nz, c) => c.set('#f0c070'))); }
+      return mergeGeometries(L);
+    }), 'crust'));
+    g.add(part(once(geo, 'chip', () => mergeGeometries(CHIPS.map(([x, z, r], j) => sheet(r > 0.045 ? 4 : 3, 7, (i, k, v) => { // a squat drop with a soft point
+      if (r <= 0.045 && i) i++;
+      const a = -(k / 7) * TAU + j, q = r * [1, 0.86, 0.42, 0][i], lean = r * 0.18 * i;
+      v.set(x + Math.cos(a) * q * (1 + 0.1 * Math.sin(j * 2)) + Math.cos(j * 2.1) * lean, top(x, z) + r * [-0.35, 0.42, 0.78, 0.92][i], z + Math.sin(a) * q + Math.sin(j * 2.1) * lean);
+    }, (i, k, v, c) => ramp(['#3a1c10', '#54290f', '#6f3a1a'], i / 3, c), { cap1: true })))), 'wax'));
     return g;
   },
-  cukeslice() { // (0.84) a coin of cucumber: dark rind round the edge, pale flesh with a ring of seeds
-    const face = once(mat, 'cukeFace', () => {
-      const c = document.createElement('canvas'); c.width = c.height = 64;
-      const x = c.getContext('2d');
-      x.fillStyle = '#cfe8a0'; x.fillRect(0, 0, 64, 64);
-      const gr = x.createRadialGradient(32, 32, 2, 32, 32, 30); gr.addColorStop(0, '#eaf6c8'); gr.addColorStop(0.55, '#d8eda8'); gr.addColorStop(0.85, '#b9dc80'); gr.addColorStop(1, '#3f8a34');
-      x.fillStyle = gr; x.beginPath(); x.arc(32, 32, 31, 0, Math.PI * 2); x.fill();
-      x.fillStyle = '#fbfbe8';
-      for (let i = 0; i < 9; i++) { const a = (i / 9) * Math.PI * 2; x.beginPath(); x.ellipse(32 + Math.cos(a) * 11, 32 + Math.sin(a) * 11, 2.6, 1.4, a, 0, Math.PI * 2); x.fill(); }
-      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
-      return new THREE.MeshStandardMaterial({ map: t, roughness: 0.35 });
-    });
-    return new THREE.Mesh(once(geo, 'cukeSlice', () => new THREE.CylinderGeometry(0.2, 0.2, 0.07, 18)), [once(mat, 'cukeRind', () => new THREE.MeshStandardMaterial({ color: '#2b6e2a', roughness: 0.45 })), face, face]);
+  cucumber() { // (0.94) dark glossy ridges, pale streaks running up from a paler tip, small bumps, a leafy stalk (-z) and a yellow flower (+z)
+    return part(once(geo, 'cuke4', () => {
+      const Z = 1.24, prof = [[0, 0], [0.004, 0.045], [0.022, 0.095], [0.06, 0.142], [0.13, 0.172], [0.25, 0.188], [0.42, 0.195], [0.58, 0.195], [0.75, 0.188], [0.87, 0.172], [0.94, 0.142], [0.978, 0.097], [0.996, 0.046], [1, 0]];
+      const T = tube([[0, -0.055, -0.62], [0, 0.02, -0.3], [0, 0.05, 0], [0, 0.02, 0.3], [0, -0.055, 0.62]], [1, 0, 0], prof, (a, u) => 1 + 0.03 * Math.cos(a * 8) * ease(0, 0.12, u) * ease(1, 0.9, u));
+      const skin = (s, a, v, c) => {
+        const u = v.z / Z + 0.5, valley = 0.5 - 0.5 * Math.cos(a * 8 + 0.35);
+        ramp(['#2c8a34', '#1f7a30', '#1d7430', '#2c8c34', '#6cb648', '#c3dc84'], u, c);
+        c.lerp(_c.set('#a5d660'), valley ** 2 * (0.25 + 0.55 * ease(0.25, 0.95, u))); // the streaks, in the dips between ridges
+      }, L = [hull(T, steps(13), 24, skin)], P = V();
+      for (const [s, a, r] of [[4.0, 0.1, 1], [4.6, 1.0, 1.1], [5.4, 2.05, 1], [6.3, 0, 1.15], [7.3, 1.1, 1], [8.3, 2.15, 0.9], [4.2, 3.2, 1.1], [5.8, 3.1, 0.9], [6.8, 4.2, 1.1], [7.8, 5.2, 1], [5.1, 5.25, 1.1], [9.1, 0.05, 0.9], [8.8, 4.15, 0.9]]) L.push(patch(T, s, a, 0.02 * r, 0.026 * r, [[1, -0.002], [0.55, 0.009 * r], [0, 0.013 * r]], (k, c) => { skin(s, a, T.at(s, a, P), c); if (k < 1) c.lerp(_c.set('#b4dc74'), 0.55 - 0.3 * k); }, 6));
+      const leaf = (s, a, v, c) => ramp(['#3f9434', '#62ac3c', '#86c04a', '#b8c878'], s / 6, c);
+      L.push(stalk([[0, -0.05, -0.59], [0, -0.07, -0.65], [0.01, -0.068, -0.68], [0.025, -0.05, -0.715]], [1, 0, 0], [[0, 0], [0.02, 0.06], [0.3, 0.04], [0.65, 0.032], [0.9, 0.038], [0.98, 0.04], [1, 0]], 8, leaf));
+      L.push(sheet(3, 20, (i, k, v) => { const a = (k / 20) * TAU, q = 0.5 + 0.5 * Math.cos(a * 5); T.at([0.4, 1.5, 2 + 1.7 * q][i], a, v, [0.018, 0.02, 0.008 + 0.018 * q][i]); }, (i, k, v, c) => ramp(['#a6d458', '#7fc046', '#5aa83c'], i / 2, c), { cap0: true, flip: true })); // the calyx
+      for (let f = 0; f < 5; f++) { // the flower: five petals, seen from both sides
+        const a = (f / 5) * TAU + 0.3;
+        for (const back of [0, 1]) L.push(sheet(4, 3, (i, k, v) => { const x = (back ? 1 - k : k - 1) * [0.02, 0.054, 0.05, 0.012][i], r = [0.012, 0.062, 0.108, 0.14][i]; v.set(Math.cos(a) * r - Math.sin(a) * x, -0.055 + Math.sin(a) * r + Math.cos(a) * x, 0.628 + [0, 0.03, 0.032, 0.012][i] + Math.abs(x) * 0.25 - back * 0.002); }, (i, k, v, c) => ramp(['#f5a414', '#ffd020', '#ffe03a', '#ffe85a'], i / 3, c), { round: false }));
+      }
+      const eye = tube([[0, -0.055, 0.62], [0, -0.055, 0.672]], [1, 0, 0], [[0, 0], [0.05, 0.026], [0.6, 0.03], [0.95, 0.018], [1, 0]]);
+      L.push(hull(eye, steps(4), 7, (s, a, v, c) => c.set('#e88a12')));
+      return mergeGeometries(L);
+    }), 'wax');
+  },
+  cukeslice() { // (0.94) a coin of cucumber: dark striped rind, a pale ring, wet green flesh and a wheel of seeds
+    return part(once(geo, 'cukeSlice', () => {
+      const T = tube([[0, -0.035, 0], [0, 0.035, 0]], [0, 0, 1], [[0.06, 0], [0.05, 0.05], [0.03, 0.11], [0, 0.158], [0, 0.178], [0, 0.182], [0.06, 0.192], [0.25, 0.2], [0.75, 0.2], [0.94, 0.192], [1, 0.182], [1, 0.178], [1, 0.158], [0.97, 0.11], [0.95, 0.05], [0.94, 0]]);
+      const L = [hull(T, steps(15), 20, (s, a, v, c) => {
+        const k = Math.round((a / TAU) * 20), m = Math.min(s, 15 - s);
+        if (m > 4.5) { c.set(k % 4 === 1 ? '#5aa83e' : '#20732e'); if (m < 5.5) c.lerp(_c.set('#7dbb44'), 0.35); return; }
+        ramp(['#dff0b0', '#c9e694', '#b2dc78', '#d6ecA0', '#a9d468'], m / 4, c);
+      })];
+      for (const side of [0, 1]) for (let i = 0; i < 9; i++) { // seeds, each in its own wet pocket
+        const a = ((i + (side ? 0.5 : 0)) / 9) * TAU, S = (q) => (side ? 15 - q : q);
+        L.push(patch(T, S(1.75), a, 0.026, 0.042, [[1, 0.0006], [0, 0.0012]], (k, c) => c.set(k ? '#b6de80' : '#93c95a'), 6));
+        L.push(patch(T, S(1.75), a, 0.012, 0.027, [[1, 0.002], [0, 0.008]], (k, c) => c.set(k ? '#c4d084' : '#ecf2bc'), 6));
+      }
+      return mergeGeometries(L);
+    }), 'flesh');
   },
 };

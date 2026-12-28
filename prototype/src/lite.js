@@ -42,7 +42,7 @@ export class LiteShading {
     if (this.swapped.length || this.hidden.length) return;
     const lite = this.level > 0, cull = this.cullPx > 0 && camera?.isPerspectiveCamera;
     if (!lite && !cull) return;
-    const env = scene.environment ? (scene.environmentIntensity ?? 1) : 0;
+    const env = scene.environment ? (scene.environmentIntensity ?? 1) * (scene.environment.userData.fill ?? 1) : 0;
     if (lite) {
       this.fill.intensity = 1.15 * env; // the light the environment map gave: an even fill ...
       scene.add(this.fill);
