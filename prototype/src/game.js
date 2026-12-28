@@ -22,6 +22,7 @@ import { randomSkinId } from './skins.js';
 import { FOODS, FOOD_IDS, FEED_VERB, SHOOTER_DECIDES, lobSpeed, lobDir, randomFoodId, rollAmmo, pickupAmmo } from './foods.js';
 import { UTENSIL_BY_ID } from './utensils.js';
 import { Arena, ARENA_MODES, ROT, ROT_SIDES } from './arena.js';
+import { LAST } from './rotten.js';
 import { Sandbox } from './sandbox.js';
 import { CamFX } from './camfx.js';
 import { Feel } from './feel.js';
@@ -791,7 +792,7 @@ export class Game {
       return amount;
     }
     let amt = amount * fin;
-    if (this.arena.rottenMode && target === this.arena.rot.last) amt *= 0.6; // (0.97: the last one Fresh is tougher)
+    if (this.arena.rottenMode && target === this.arena.rot.last) amt *= LAST.resist; // (0.97: the last one Fresh is tougher)
     if (this.time < (target.spawnShieldUntil || 0) && attacker && attacker !== target) { if (!opts.dot) this.floatText(target, 'PROTECTED', 'immune'); return 0; } // (0.54: just respawned)
     if (attacker && attacker !== target && !opts.dot) this.arena.onHit(target, attacker); // (King of the Utensil: a hit on a helpless holder knocks the Legendary loose)
     if (target.channel && !ENV.has(foodId)) this.abilities.cancelChannel(target, true); // a hit stops a teleport wind-up

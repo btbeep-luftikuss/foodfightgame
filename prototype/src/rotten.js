@@ -25,22 +25,22 @@ import { HEAD_C, BONE_REST, headPoint } from './human.js';
 
 // Zones to win, seconds to claim one alone, its radius, how fast an empty one fades, how fast a Rotten Titan in it
 // undoes it, seconds before a caught Titan gets up (back), before a burst one is back (burst), the Rotten's colour,
-// how much harder their food hits, seconds until an untouched zone moves on.
-export const ROT = { zones: 5, claim: 13, radius: 7, decay: 0.6, drain: 0.4, back: 3, burst: 5, turn: 6, color: '#86c934', dmg: 1.2, move: 45 };
+// how hard their food hits (they'd rather bite), seconds until an untouched zone moves on.
+export const ROT = { zones: 5, claim: 10, radius: 7, decay: 0.6, drain: 0.4, back: 3, burst: 5.5, turn: 6, color: '#86c934', dmg: 0.9, move: 45 };
 export const ROT_SIDES = ['The Fresh', 'The Rotten'];
 // hp: health; speed: how fast they run; leap, up, time: the pounce (m/s forward and up, s); cool: s between two;
 // bite: what it does; shove: how hard it throws them (m/s); size; tone: their skin; cap: their mushrooms.
 export const KINDS = [
-  { id: 'mould', name: 'Big Mould', hp: 320, speed: 1.12, leap: 27, up: 5, time: 0.36, cool: 1.5, bite: 70, shove: 11, size: 1.12, tone: '#7f9a3f', cap: '#c4413a' },
-  { id: 'leaper', name: 'Leaper', hp: 130, speed: 1.18, leap: 33, up: 7.5, time: 0.5, cool: 1.3, bite: 50, shove: 8, size: 0.95, tone: '#a3b84a', cap: '#f0b429', what: 'Pounces twice as far', icon: '🦗' },
-  { id: 'stinker', name: 'Stinker', hp: 170, speed: 1.1, leap: 26, up: 5, time: 0.34, cool: 1.8, bite: 50, shove: 8, size: 1, tone: '#6fa06a', cap: '#3fb8a8', what: 'Leaves a slowing stink cloud', icon: '💨' },
-  { id: 'lump', name: 'Lump', hp: 280, speed: 1, leap: 23, up: 4.5, time: 0.36, cool: 2.2, bite: 85, shove: 16, size: 1.2, tone: '#8a8a46', cap: '#8a5a34', what: 'Slow, tough, hits hardest', icon: '🪨' },
+  { id: 'mould', name: 'Big Mould', hp: 270, speed: 1.12, leap: 27, up: 5, time: 0.36, cool: 2.2, bite: 55, shove: 11, size: 1.12, tone: '#7f9a3f', cap: '#c4413a' },
+  { id: 'leaper', name: 'Leaper', hp: 115, speed: 1.18, leap: 33, up: 7.5, time: 0.5, cool: 2, bite: 40, shove: 8, size: 0.95, tone: '#a3b84a', cap: '#f0b429', what: 'Pounces twice as far', icon: '🦗' },
+  { id: 'stinker', name: 'Stinker', hp: 150, speed: 1.1, leap: 26, up: 5, time: 0.34, cool: 2.4, bite: 40, shove: 8, size: 1, tone: '#6fa06a', cap: '#3fb8a8', what: 'Leaves a slowing stink cloud', icon: '💨' },
+  { id: 'lump', name: 'Lump', hp: 230, speed: 1, leap: 23, up: 4.5, time: 0.36, cool: 2.8, bite: 66, shove: 16, size: 1.2, tone: '#8a8a46', cap: '#8a5a34', what: 'Slow, tough, hits hardest', icon: '🪨' },
 ];
 const REACH = 1.9;           // m: how close a pounce has to come
 const CLOUD = { r: 4.2, life: 5.5, dmg: 6, every: 0.5 }; // the Stinker's cloud
 const BREEZE = 18;           // m: how far the cold breeze of a claimed zone reaches
 const NEAR = 30;             // m: a Rotten Titan this close makes your heart beat
-const LAST = { resist: 0.6, hit: 1.5, claim: 1.6, speed: 1.08 }; // the last stand
+export const LAST = { resist: 0.6, hit: 1.5, claim: 1.6, speed: 1.08 }; // the last stand
 const PING = [2.5, 6];       // s: the pointer to the nearest Fresh is on, then off
 
 const PUFF = [new THREE.Color('#7fae2a'), new THREE.Color('#9ac94a'), new THREE.Color('#5a7a1a')];
@@ -64,6 +64,7 @@ export class Rot {
   constructor(arena) {
     this.arena = arena; this.game = arena.game;
     this.clouds = []; this.cards = null;
+    this.kinds = KINDS; this.rules = ROT; this.lastRules = LAST; // (to try other numbers from the console)
     this.reset();
   }
   // A new match (or the mode is over).
