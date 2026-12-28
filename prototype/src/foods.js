@@ -5,6 +5,7 @@ import { FOODS_A } from './food-models-a.js';
 import { FOODS_B } from './food-models-b.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { weld } from './food-kit.js';
+import { launched } from './combat.js';
 import { G, groundHeight, rand, forwardOf, raycastWorld, solidAt } from './core.js';
 
 // The models themselves (0.94: food-models-a.js, food-models-b.js), one Object3D per use.
@@ -60,8 +61,9 @@ function stampAtGround(game, p, radius, state, dur, opts) {
 
 export const FOODS = {
   tomato: {
-    name: 'Tomato', role: 'Splash · slows', maxStack: 4, give: 2, weight: 42,
-    profile: 'lob', charge: 0.25, speed: 30, recovery: 0.22, radius: 0.4, dmg: 25, verb: "tomato'd",
+    name: 'Tomato', role: 'Splash · slows', maxStack: 4, give: 2, weight: 36, // (0.95: a little rarer, was 42: with armed bots a fifth of all food damage was tomatoes)
+    // (0.95) a little slower to throw again (was 0.22): it beat every rarer food; the cucumber, chili and cookie quicker
+    profile: 'lob', charge: 0.25, speed: 30, recovery: 0.28, radius: 0.4, dmg: 25, verb: "tomato'd",
     hint: 'Hold to power up, release to lob. Victims drip a slick trail.',
     altName: 'Tomato Dash', altLabel: 'Tomato Dash: tackle forward for half a dash\'s stamina; hit a Titan or a wall and a second tomato bursts in a big splat (3 s)', altCd: 3,
     alt(a, game) { return game.abilities.tomatoDash(a); },
@@ -276,7 +278,7 @@ export const FOODS = {
         game.damage(hit.actor, 40, p.owner, 'cheese');
         const s = p.x?.mb ? 0.35 : 1; // a Knife-diced cheese ball
         const k = _v2.copy(p.vel).setY(0).normalize().multiplyScalar(14 * s).setY(6 * s);
-        hit.actor.knock(k);
+        hit.actor.knock(k); if (hit.actor !== p.owner) launched(hit.actor, k.y, game.time, 'cheese'); // (0.95)
         game.fx.burst('cheese', hit.point, 0.6);
         game.sfx.play('thud', hit.point, 1.3);
         return false;
@@ -382,7 +384,7 @@ export const FOODS = {
 
   chili: {
     name: 'Chili Pepper', role: 'Homing · burn', maxStack: 3, give: 2, weight: 9,
-    profile: 'seek', charge: 0, speed: 32, recovery: 1.8, radius: 0.25, dmg: 7, verb: 'torched',
+    profile: 'seek', charge: 0, speed: 32, recovery: 1.32, radius: 0.25, dmg: 7, verb: 'torched',
     hint: 'Locks onto the Titan nearest your crosshair and sets them on fire. Water puts it out. Careful: 3 in 10 are so hot you catch fire too.',
     altName: 'Flamethrower', altLabel: 'Flamethrower: very close range; the flames stay burning on the ground (uses 1, 7 s)', altCd: 7,
     alt(a, game) { return game.abilities.flamethrower(a); },
@@ -397,7 +399,7 @@ export const FOODS = {
     impact(p, hit, game) {
       if (hit.actor) {
         game.damage(hit.actor, 7, p.owner, 'chili'); // (0.83: was 15)
-        hit.actor.burn(4);
+        hit.actor.burn(4, p.owner, 'chili');
         game.sfx.play('sizzle', hit.point);
       }
       game.fx.burst('fire', hit.point);
@@ -408,7 +410,7 @@ export const FOODS = {
 
   cookie: {
     name: 'Cookie', role: 'Auto-seeker', maxStack: 3, give: 2, weight: 9,
-    profile: 'seek', charge: 0, speed: 11, recovery: 1.1, radius: 0.4, dmg: 18, verb: 'cookied',
+    profile: 'seek', charge: 0, speed: 13, recovery: 0.85, radius: 0.4, dmg: 18, verb: 'cookied',
     hint: 'Hunts the nearest enemy on its own. Any food thrown at it knocks it out of the air.',
     altName: 'Sugar Rush', altLabel: 'Sugar Rush: refill your stamina (uses 1, 12 s)', altCd: 12,
     alt(a, game) {
@@ -455,7 +457,7 @@ export const FOODS = {
       const sp = Math.hypot(p.vel.x, p.vel.z);
       game.damage(hit.actor, sp > 6 ? 50 : 25, p.owner, 'watermelon');
       const k = p.x?.mb ? 0.35 : 1; // a Knife-diced mini melon
-      hit.actor.knock(_v2.copy(p.vel).setY(0).normalize().multiplyScalar(16 * k).setY(7 * k));
+      hit.actor.knock(_v2.copy(p.vel).setY(0).normalize().multiplyScalar(16 * k).setY(7 * k)); if (hit.actor !== p.owner) launched(hit.actor, 7 * k, game.time, 'watermelon'); // (0.95)
       this.split(p, game);
       return true;
     },
@@ -623,16 +625,16 @@ export const FOODS = {
   // whoever is right in front of you takes a hit and flies.
   cucumber: {
     name: 'Cucumber', role: 'Rocket launcher · bat', maxStack: 4, give: 2, weight: 7,
-    profile: 'line', charge: 1.2, speed: 44, gravity: 0, recovery: 1.1, radius: 0.28, dmg: 45, verb: 'cucumbered', zoom: 0.4, chargeSlow: 0.75,
+    profile: 'line', charge: 1, speed: 52, gravity: 0, recovery: 0.75, radius: 0.28, dmg: 45, verb: 'cucumbered', zoom: 0.4, chargeSlow: 0.75,
     ammo: () => 2 + Math.floor(Math.random() * 3),
     hint: 'Hold to charge, like the carrot: a full charge flies fast and blasts big. It flies dead straight, and its blast hurts you too if you\'re close.',
     altName: 'Bat Swing', altLabel: 'Bat Swing: swing it like a baseball bat: whoever is right in front of you takes a hit and goes flying (3 s)', altCd: 3,
-    // (0.85) a quick flick is a slow rocket and a small blast; a full charge (1.2 s) a fast one and the full blast
+    // (0.85) a quick flick is a slow rocket and a small blast; a full charge (1 s) a fast one and the full blast
     blast: (c) => ({ r: 3.5 + 2 * c, dmg: 24 + 21 * c, force: 11 + 6 * c, self: 0.5 }),
     release(a, c, game) {
       const from = a.handPos();
       const dir = a.isBot ? a.aimDir.clone() : _v.subVectors(a.aimPoint, from).normalize().clone();
-      const speed = this.speed * (0.35 + 0.65 * c * c); // (15 m/s flicked, 44 m/s fully charged)
+      const speed = this.speed * (0.35 + 0.65 * c * c); // (18 m/s flicked, 52 m/s fully charged)
       game.projectiles.launch({ food: 'cucumber', owner: a, pos: from, vel: dir.multiplyScalar(speed), gravity: 0, radius: 0.28, orient: true, spin: 14, life: 6, charge: c }); // (dead straight)
       a.consume(1);
       game.sfx.play('whirr', a.pos, 0.8 + 0.4 * c); game.sfx.play('fizz', a.pos, 0.35);
@@ -783,5 +785,6 @@ export const FEED_VERB = {
   cookie: 'cookied', watermelon: 'flattened', pineapple: 'spiked', jelly: 'jellied', blueberry: 'berry-blasted', cucumber: 'rocketed', bat: 'home-run batted',
   // the ultimate alts (0.31)
   tslam: 'tomato-slammed', storm: 'blizzarded', smash: 'melon-smashed', megajump: 'fizz-launched', juice: 'juiced',
+  roast: 'roasted', // (0.95: by a fire they lit)
   spikes: 'skewered', flames: 'flame-grilled', warp: 'carrot-warped',
 };

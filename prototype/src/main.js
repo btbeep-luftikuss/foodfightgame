@@ -13,6 +13,7 @@ import { SKINS, SKIN_BY_ID, RARITY, PACKS } from './skins.js';
 import { Wallet, boxOdds, boxOf, matchReward } from './coins.js';
 import { ROT, ROT_SIDES } from './arena.js';
 import { titanPreview } from './actors.js';
+import { readable as okColor } from './feel.js';
 import { TITANS } from './game.js';
 import { BOT_LEVELS } from './bots.js';
 import { MAPS } from './world.js';
@@ -1116,13 +1117,6 @@ function boot() {
   // The highlight reel only if you choose it.
   const victory = $('victory');
   const MODE_NAME = { classic: 'Classic', chef: "Chef's Choice", pots: 'Cooking Pot Wars', squads: 'Squads', king: 'King of the Utensil', rotten: 'Gone Rotten' };
-  const okColor = (c) => { // (a dark colour is lifted toward white: the name must read on the dark card)
-    if (!/^#[0-9a-f]{6}$/i.test(c || '')) return '#ffd447';
-    const n = parseInt(c.slice(1), 16), rgb = [n >> 16, (n >> 8) & 255, n & 255], lum = (0.299 * rgb[0] + 0.587 * rgb[1] + 0.114 * rgb[2]) / 255;
-    if (lum >= 0.5) return c;
-    const k = Math.min(0.75, (0.6 - lum) / (1 - lum));
-    return `#${rgb.map((v) => Math.round(v + (255 - v) * k).toString(16).padStart(2, '0')).join('')}`;
-  };
   function victoryInfo(data) {
     const g = game, A = g.arena, P = g.player, mode = g.mode;
     const titans = g.actors.filter((a) => a === P || a.isBot || a.isRemote);

@@ -63,6 +63,18 @@ You play one Tiny Titan against 11 bots across the whole Grand Kitchen. You drop
 
 ## Run it
 
+**Version 0.95: better fights** (`src/combat.js`, `src/feel.js`, `src/lunchbox.js`, `src/bots.js`, `src/game.js`, `src/actors.js`, `src/utensils.js`, `src/foods.js`, `src/legendary.js`, `src/camfx.js`)
+
+- **Food combos** (`combat.js`): SHATTER (hit a frozen Titan: +60%, 5 to 40), FLAMBÉ (chili on a Titan dripping with juice: +15) and POPPED (hit a Titan a blast sent flying, while they are in the air: +35%, 5 to 30). One per hit, and one on the same Titan every 3 s.
+- **Winning a fight pays:** a splat heals 20% of your health over 2 s (bots 10%; 25 damage stops it) and refills stamina. If you did 40% of a Titan in the last 10 s and someone else finishes them, that is an assist: 8 coins and 20 health.
+- **Fire is yours:** burning counts for whoever lit it (orange numbers, "roasted", a splat).
+- **Weight:** a hit freezes the game for a blink that grows with its damage (offline only) and squashes who it hits. The camera never rolls.
+- **Fairer soap:** the next circle is chosen when the wait starts, the edge never moves faster than 6.5 m/s, and food drops inside the next circle before it closes. Once fully closed it is twice as strong (two bots could out-eat it for ever). **Final Bite:** the last two sides hit 20% harder.
+- **Bots:** without food 5% of the time instead of 40%. They take a moment to aim and get better the longer they see you, at most three go for you at once, each has a habit (keeps close, snipes, and so on), and hurt ones run and heal. A "!" over a bot: it has seen you; "?": it lost you.
+- **The Golden Lunchbox** (`lunchbox.js`): once in every last-one-standing match a Legendary parachutes into the middle. Stand in the ring to open it; the holder glows.
+- **Foods and utensils:** the tomato throws a little slower and is a little rarer; the cucumber, chili and cookie are quicker. The Knife's third slice into one Titan does less and a held trigger charges a carrot before each throw; the Blow Torch lights in 1 s (was 3); the Rolling Pin and Spatula hit harder after a bounce; the Blender splits berries into 3 droplets (still crooked).
+- **Measured** (281 simulated Medium matches against 122 of 0.94): median length 232 s (233), splats on the player 6% fewer, damage taken 23% more, 8% of matches ended by the soap (24%). On Hard the carrot does 19% of all food damage (33%).
+
 **Version 0.94: a new look** (`src/look.js`, `src/food-kit.js`, `src/food-models-a.js`, `src/food-models-b.js`, `src/utensil-models.js`, `src/world.js`, `src/map-backyard.js`, `src/map-restaurant.js`, `src/items.js`, `src/lite.js`, `src/main.js`)
 
 Every food, every utensil and all three maps were built again. The rules have not changed: solid shapes, damage and speeds are the same. A few things moved: the kitchen's food spots, crumbs and stove timers, and the restaurant's kitchen pass now gets its four foods (they used to land inside each other in the middle of the buffet). On Low, the backyard is now seen as far as on Medium.

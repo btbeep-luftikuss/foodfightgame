@@ -168,7 +168,7 @@ export class HUD {
 
       const food = a.selectedFood();
       const slot = a.selected();
-      const ub = a.utensil ? game.utensils.brief(a) : null;
+      const gb = game.utensils.lunch.brief(a), ub = gb || (a.utensil ? game.utensils.brief(a) : null), un = gb ? 'Golden Lunchbox' : ub && UTENSIL_BY_ID[a.utensil].name, uc = gb ? '#ffc21e' : ub && UTENSIL_BY_ID[a.utensil].color; // (0.95: opening the Golden Lunchbox comes first)
       const touch = this.input.isTouch;
       { // one short line over the plates: the food, its alt key, and the utensil only when it needs attention
         let hint = '';
@@ -179,7 +179,7 @@ export class HUD {
         } else hint = 'Walk over food to pick it up';
         if (this.altCd > 0 && cd <= 0 && this.altCdId === slot?.id) this.sfx?.play('ready'); // the alt is back
         this.altCd = cd; this.altCdId = slot?.id;
-        if (ub) hint += `<span class="ub${ub.warn ? ' warn' : ''}" style="--uc:${UTENSIL_BY_ID[a.utensil].color}">${UTENSIL_BY_ID[a.utensil].name}: ${ub.text}</span>`;
+        if (ub) hint += `<span class="ub${ub.warn ? ' warn' : ''}" style="--uc:${uc}">${un}: ${ub.text}</span>`;
         if (hint !== this.lastHint) { $('hint').innerHTML = hint; this.lastHint = hint; }
       }
       if (touch) {
@@ -197,10 +197,10 @@ export class HUD {
         if (tAlt.textContent !== altTxt) tAlt.textContent = altTxt;
         tog(tAlt, 'cd', altCd > 0);
         const br = $('ubrief');
-        const bt = ub ? ub.text : '';
+        const bt = ub ? (gb ? `${un}: ${ub.text}` : ub.text) : '';
         if (br.textContent !== bt) br.textContent = bt;
         if (br.hidden === !!ub) br.hidden = !ub;
-        if (ub) { tog(br, 'warn', !!ub.warn); br.style.setProperty('--uc', UTENSIL_BY_ID[a.utensil].color); }
+        if (ub) { tog(br, 'warn', !!ub.warn); br.style.setProperty('--uc', uc); }
       }
 
       // statuses (short words, no numbers)
@@ -321,7 +321,7 @@ export class HUD {
       if (!el) {
         el = document.createElement('div');
         el.className = 'plate';
-        el.innerHTML = `<span class="name"></span><span class="mini"><i class="g"></i><i class="h"></i></span>`;
+        el.innerHTML = `<span class="tell"></span><span class="name"></span><span class="mini"><i class="g"></i><i class="h"></i></span>`;
         layer.appendChild(el);
         this.plates.set(a, el);
       }
@@ -333,7 +333,7 @@ export class HUD {
         if (d < 55 && hasLineOfSight(cam.position, _e)) pos = this._project(_e, cam);
       }
       // (0.53) only what changed is written (each write makes the browser redo some layout work)
-      const c = (el._c ||= { name: el.querySelector('.name'), h: el.querySelector('.h'), g: el.querySelector('.g') });
+      const c = (el._c ||= { tell: el.querySelector('.tell'), name: el.querySelector('.name'), h: el.querySelector('.h'), g: el.querySelector('.g') });
       const set = (k, v, fn) => { if (c[k] !== v) { c[k] = v; fn(v); } };
       if (!pos) { set('show', false, () => { el.style.display = 'none'; }); continue; }
       set('show', true, () => { el.style.display = ''; });
@@ -342,6 +342,7 @@ export class HUD {
       set('hp', Math.round(Math.max(0, a.hp) / (a.maxHp || MAX_HP) * 200) / 2, (v) => { c.h.style.width = `${v}%`; });
       set('gl', Math.round(Math.max(0, a.glaze)), (v) => { c.g.style.width = `${v}%`; });
       set('col', game.arena?.rottenMode ? '#f0503a' : a.color, (v) => { el.style.setProperty('--c', v); }); // (0.81: Gone Rotten: every health bar the same red)
+      set('tl', a.tell && game.time < a.tell.until ? a.tell.k : '', (v) => { c.tell.textContent = v; c.tell.className = `tell${v ? ' on' : ''}${v === '?' ? ' lost' : ''}`; }); // (0.95: a bot that has just seen you, or lost you)
       set('lk', a === game.lockCandidate, (v) => { tog(el, 'locked', v); });
     }
     // (0.43) a plate whose Titan has left the match (the bots behind the menu when an online room starts with

@@ -465,7 +465,7 @@ export class Spectator {
       ctx.fillStyle = 'rgba(80, 160, 220, 0.38)'; ctx.fill('evenodd');
       ctx.beginPath(); ctx.ellipse(mx(T.x), my(T.z), T.r * sx, T.r * sz, 0, 0, Math.PI * 2);
       ctx.lineWidth = 2 * dpr; ctx.strokeStyle = '#8fd8f0'; ctx.stroke();
-      if (T.mode === 'shrink' && T.to) { // where it's heading
+      if (T.to && T.to.r < T.r) { // where it's heading (0.95: during the wait too)
         ctx.setLineDash([4 * dpr, 4 * dpr]); ctx.lineWidth = 1.5 * dpr; ctx.strokeStyle = '#fff4e2';
         ctx.beginPath(); ctx.ellipse(mx(T.to.x), my(T.to.z), T.to.r * sx, T.to.r * sz, 0, 0, Math.PI * 2); ctx.stroke();
         ctx.setLineDash([]);

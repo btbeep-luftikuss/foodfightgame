@@ -96,7 +96,7 @@ const FLAVOR = {
   soda: (T, d) => { T.addSticky(0.25, 2); T.knock(push(d, 4, 2)); },
   cheese: (T, d) => T.knock(push(d, 7, 2.5)),
   grapes: (T) => T.addSticky(0.15, 1.5),
-  chili: (T) => T.burn(3),
+  chili: (T, d, by) => T.burn(3, by, 'chili'),
   cookie: (T) => T.addSticky(0.2, 2),
   watermelon: (T, d) => T.knock(push(d, 9, 3)),
   pineapple: (T) => T.addSticky(0.2, 2),
@@ -199,7 +199,8 @@ export class Legends {
         a.beamLock = null;
       }
       if (!a.streamOn) { a.hlStream = null; continue; }
-      if (!a.alive || !this.isStream(a) || (!a.isRemote && now - (a.streamAt || 0) > 0.15) || !a.selected()) { a.streamOn = false; if (!a.alive || a.utensil !== 'gold-blender') a.beamLock = null; a.hlStream = null; continue; } // (a blender's ramp outlasts letting go: 3 s)
+      if (!a.alive || !this.isStream(a) || (!a.isRemote && now - (a.streamAt || 0) > 0.15) || !a.selected() || !UTENSIL_WORKS(this.U, a, a.selected().id)) { // (0.95: nor a moment on after switching to a peel: a peel can't be sprayed)
+        a.streamOn = false; if (!a.alive || a.utensil !== 'gold-blender') a.beamLock = null; a.hlStream = null; continue; } // (a blender's ramp outlasts letting go: 3 s)
       const food = rootOf(a.selected().id);
       this.aim(a, _d);
       const from = _from.copy(_o);
@@ -234,7 +235,7 @@ export class Legends {
         const amt = b.torchAcc; b.torchAcc = 0;
         if (b.shieldUp && g._inFront(b, from)) g.damageShield(b, amt, a);
         else g.damage(b, amt, a, food);
-        b.burn(B.burn);
+        b.burn(B.burn, a, food);
       }
     }
     // pieces of the food fly out along the spiral (every game throws its own: they're the same food,
@@ -285,7 +286,7 @@ export class Legends {
       else g.damage(hit, amt, a, food);
     }
     R.drip -= dt;
-    if (R.drip <= 0 && hit.alive && !hit.isRemote) { R.drip = B.dripEvery; FLAVOR[food]?.(hit, dir); }
+    if (R.drip <= 0 && hit.alive && !hit.isRemote) { R.drip = B.dripEvery; FLAVOR[food]?.(hit, dir, a); }
   }
   // how far the Blender's ramp is on its target (0, 1, 2), as this game sees it
   stage(a) {

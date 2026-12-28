@@ -131,12 +131,12 @@ export class Arena {
   }
 
   // A Titan went down (any game: called for Titans this game decides about).
-  onKill(victim, killer) {
+  onKill(victim, killer, mine = null) { // (mine: my splat, for feel.splat)
     const g = this.game;
     if (this.rottenMode) { // (0.79) a splatted Fresh comes back Rotten; a Rotten one (a fall, the burner) just comes back
       if (!victim.isRemote) { victim.respawnAt = g.time + ROT.back; if (!victim.rotten && this.rot.roles) this.turn(victim, killer); }
-      if (victim === g.player) { g.spectator.focusNext = killer && killer.alive ? killer : null; g.hud.banner(victim.rotten ? "You've gone Rotten!" : 'Splatted!', `Back in ${ROT.back} s as an imposter: splat the Fresh`, 2.6); }
-      else if (killer === g.player) g.hud.banner('Splat!', `${esc(victim.name)} goes Rotten`, 1.4);
+      if (victim === g.player) { g.spectator.focusNext = killer && killer.alive ? killer : null; g.feel.event('splatted', { title: victim.rotten ? "You've gone Rotten!" : 'Splatted!', sub: `Back in ${ROT.back} s as an imposter: splat the Fresh`, dur: 2.6 }); }
+      else if (mine) g.feel.splat({ ...mine, note: `${esc(victim.name)} goes Rotten` });
       return;
     }
     if (this.squads && killer && killer !== victim && killer.team != null && (!g.online || g.net?.isHost)) this.score[killer.team] = (this.score[killer.team] || 0) + 1;
@@ -144,8 +144,8 @@ export class Arena {
     const sudden = this.clock() >= MATCH_LEN;
     if (victim === g.player) {
       g.spectator.focusNext = killer && killer.alive ? killer : null;
-      g.hud.banner('Splatted!', `${killer && killer !== victim ? `by ${esc(killer.name)} · ` : ''}back in ${RESPAWN} s`, 2.4);
-    } else if (killer === g.player) g.hud.banner('Splat!', `${esc(victim.name)}${this.squads ? ` · ${TEAMS[g.player.team]?.short || ''} +1` : ''}`, 1.4);
+      g.feel.event('splatted', { title: 'Splatted!', sub: `${killer && killer !== victim ? `by ${esc(killer.name)} · ` : ''}back in ${RESPAWN} s`, dur: 2.4 });
+    } else if (mine) g.feel.splat({ ...mine, note: `${esc(victim.name)}${this.squads ? ` · ${TEAMS[g.player.team]?.short || ''} +1` : ''}` });
     if (sudden && !g.online && this.decided()) this.finish();
   }
   // (host) someone else's Titan went down: the team count

@@ -25,6 +25,7 @@ const r2 = (v) => Math.round(v * 100) / 100;
 import { FOODS, makeFoodMesh } from './foods.js';
 import { UTENSIL_ART } from './utensil-art.js';
 import { makeUtensilMesh } from './utensil-models.js';
+import { Lunchbox } from './lunchbox.js';
 import { Legends, BAL, streamVisuals, rootOf, mittFood } from './legendary.js';
 
 const SINGLE = ['tomato', 'carrot', 'ice', 'soda', 'chili', 'jelly', 'cookie', 'pineapple', 'banana', 'cucumber'];
@@ -45,24 +46,24 @@ const TINT = { cucumber: '#7cc24a', cukeslice: '#7cc24a', tomato: '#e8321f', car
 const MIX_IMPACT = { cucumber: 'cukeslice', tomato: 'tomato', carrot: 'carrot', ice: 'ice', soda: 'soda', chili: 'chili', cookie: 'cookie', jelly: 'jelly', grapes: 'grape', blueberry: 'berry', watermelon: 'melonchunk', cheese: 'cheesechunk', banana: 'bananaslice', pineapple: 'pinechunk' };
 
 export const UTENSILS = [
-  { id: 'knife', tip: '3 slices · hold to rapid-fire · cuts through cheese shields', name: 'Knife', role: 'Rapid-Fire Chopper', color: '#ff5a3c', works: THROWN,
-    buff: 'Slices your food into a fan of 3 that flies far and cuts straight through cheese shields. Firm foods (carrot, cookie, ice, chili, pineapple, cheese) cut clean and hit harder. A cheese wheel or watermelon is diced into 5 mini balls that roll out in a spread (grapes and berries split in two).', trade: 'Uses 1 extra food per throw, and each slice or mini ball hits softer than a whole food.' },
+  { id: 'knife', tip: '3 slices · hold to keep throwing · cuts through cheese shields', name: 'Knife', role: 'Rapid-Fire Chopper', color: '#ff5a3c', works: THROWN,
+    buff: 'Slices your food into a fan of 3 that flies far and cuts straight through cheese shields. Firm foods (carrot, cookie, ice, chili, pineapple, cheese) cut clean and hit harder. A cheese wheel or watermelon is diced into 5 mini balls that roll out in a spread (grapes and berries split in two). Hold to keep throwing: fast with most foods, a full charge each time with a carrot.', trade: 'Uses 1 extra food per throw, each slice hits softer than a whole food, and the third slice into the same Titan hits softest.' },
   { id: 'ice-cream-machine', tip: 'Freezes on hit · leaves an ice patch', peelTip: 'Your peel lands on an ice patch', name: 'Ice Cream Machine', role: 'Cryo Converter', color: '#7fe3cf', works: WITH_PEEL,
     buff: 'Coats your food in soft-serve: it freezes whoever it hits and leaves an ice patch. A dropped peel gets an ice patch too.', trade: 'Takes half a second to churn, and the frozen shot flies slowly.' },
   { id: 'spoon', tip: '5-scoop cone · soft splats slow, firm bonks shove', name: 'Spoon', role: 'Shotgun Burst', color: '#8f9cff', works: THROWN,
     buff: 'Flings a heaped scoop as a tight cone of 5 dollops. Soft foods (tomato, jelly, soda, banana, melon, grapes, berries) splat and stick, slowing whoever they hit; firm foods bonk them and shove them back.', trade: 'Uses 1 extra food, and the dollops only fly a short way.' },
-  { id: 'blow-torch', tip: 'Hold the throw 3 s to ignite', name: 'Blow Torch', role: 'Incendiary Charge', color: '#ff8a2a', works: THROWN,
-    buff: 'Hold the throw for 3 s to set your food ablaze: harder hit plus 3 s of burning. Blueberries catch fire after 3 s of steady fire.', trade: 'You move at half speed while charging, and the torched food burns up 1 extra.' },
+  { id: 'blow-torch', tip: 'Hold the throw 1 s to ignite', name: 'Blow Torch', role: 'Incendiary Charge', color: '#ff8a2a', works: THROWN,
+    buff: 'Hold the throw for 1 s to set your food ablaze: a much harder hit plus 3 s of burning. Blueberries catch fire after 1 s of steady fire.', trade: 'You move at half speed while charging, and the torched food burns up 1 extra.' },
   { id: 'whisk', tip: 'Vortex where it lands', peelTip: 'Your peel gets a vortex that pulls enemies onto it', name: 'Whisk', role: 'Vortex Spinner', color: '#b98cff', works: WITH_PEEL,
     buff: 'Whips your food into a vortex where it lands that pulls enemies in and keeps hitting. Around a dropped peel, it drags them onto it.', trade: 'The throw flies slower and the vortex fades after 3 s.' },
-  { id: 'blender', tip: 'A juicy stream · slows you', name: 'Blender', role: 'Particle Stream', color: '#ff6a78', works: THROWN,
-    buff: 'Purees your food into a stream of 7 droplets that slick the floor; grapes and blueberries fly in a dead-straight jet.', trade: 'You slow down while spraying, and it uses 1 extra food.' },
-  { id: 'rolling-pin', tip: 'Ricochets off walls', name: 'Rolling Pin', role: 'Kinetic Disc Ricochet', color: '#d9a464', works: THROWN,
-    buff: 'Flattens your food into a fast disc that ricochets off 2 walls and knocks back. Wheels and melons roll out faster.', trade: 'Hits a bit softer, and after a bounce the disc can hit you too.' },
+  { id: 'blender', tip: 'A crooked juicy stream · slows you', name: 'Blender', role: 'Particle Stream', color: '#ff6a78', works: THROWN,
+    buff: 'Purees your food into a stream of 7 droplets that slick the floor; every grape and blueberry splits into 3 droplets.', trade: 'It sprays crooked, more so the faster you throw: get close. You slow down while spraying, and it uses 1 extra food.' },
+  { id: 'rolling-pin', tip: 'Bounces off walls · hits harder after a bounce', name: 'Rolling Pin', role: 'Kinetic Disc Ricochet', color: '#d9a464', works: THROWN,
+    buff: 'Flattens your food into a fast disc that bounces off up to 2 walls and knocks back; after a bounce it hits 40% harder. Wheels and melons roll out faster.', trade: 'Hits a touch softer straight on, and after a bounce the disc can hit you too.' },
   { id: 'grater', tip: '8 shreds up close · cheese, ice, chili shreds bite', name: 'Grater', role: 'Flechette Cloud', color: '#ff9d3a', works: THROWN,
     buff: 'Shreds firm food into a fast, dense cloud of 8 shreds up close. Grated cheese sticks and slows, grated ice is a snow blast that chills (slows) on top of its freeze, grated chili burns. Soft food is too squishy to grate: it mushes into 5 blobs that leave slippery splats.', trade: 'Shreds fall apart after a few metres, and it uses 1 extra food.' },
-  { id: 'spatula', tip: 'Every hit crits · banks off a wall', name: 'Spatula', role: 'Ricochet Crit', color: '#3fd0bf', works: THROWN,
-    buff: 'Every hit is a critical hit (x1.75), and thrown food banks off one wall.', trade: 'A smaller hitbox and a slower throw: you have to aim it.' },
+  { id: 'spatula', tip: 'Every hit crits · harder off a wall', name: 'Spatula', role: 'Ricochet Crit', color: '#3fd0bf', works: THROWN,
+    buff: 'Every hit is a critical hit (x1.5), and thrown food banks off one wall: then it hits for x1.75.', trade: 'A smaller hitbox and a slower throw: you have to aim it.' },
   { id: 'deep-fryer', tip: 'Sets targets on fire', peelTip: 'Your peel lands in an oil slick', name: 'Deep Fryer', role: 'Napalm Coater', color: '#ffb12a', works: WITH_PEEL,
     buff: 'Coats your food in hot oil: it sets targets on fire and leaves a burning slick. A dropped peel sits in an oil slick.', trade: 'The slick is slippery for you too, and frying too fast overheats it for 5 s.' },
   { id: 'mortar-and-pestle', tip: 'Lands right on your aim point', peelTip: 'Your peel lands on your aim point', name: 'Mortar & Pestle', role: 'Powder Mortar', color: '#9fc4e6', works: WITH_PEEL.filter((f) => f !== 'banana'),
@@ -244,12 +245,13 @@ function arcTo(from, tgt, grav) {
 //  trap(a, pos, U): a banana peel is being dropped; may return a new spot for it
 //  trapFx(a, pos, U): what the peel leaves where it lands (an ice patch, a vortex...): online it runs on
 //    every game (the peel's 'p' event names the utensil)
+const TORCH_HOLD = 1; // (0.95) the Blow Torch: seconds to set a food ablaze (at 1.6 a tomato still did half of what bare hands do)
 const RULES = {
   // (0.54) The Legendary utensils (legendary.js does the work). lockFor: seconds before the next throw
   // (lockAuto: for rapid fire too); stream: held, not thrown (the torch and the blender).
   'gold-torch': {
     stream: true,
-    post(p, hit) { if (p.x.tf && hit.actor?.alive) hit.actor.burn(1.5); }, // (its flying pieces are on fire too)
+    post(p, hit) { if (p.x.tf && hit.actor?.alive) hit.actor.burn(1.5, p.owner, rootOf(p.food)); }, // (its flying pieces are on fire too)
   },
   'gold-blender': { stream: true },
   'gold-grater': { // (0.57) a rain cloud where the food lands (legendary.js)
@@ -319,6 +321,15 @@ const RULES = {
   },
   knife: {
     cost: 1, rec: 0.8,
+    // (0.95) three slices into one Titan at once: the third does 0.4 (counted on them, so it holds whoever throws)
+    pre(p, hit, U) {
+      const t = hit.actor;
+      if (!t || !p.x.pi) return false;
+      const now = U.game.time, L = t.sliced;
+      if (!L || L.by !== p.owner || now - L.at > 0.15) t.sliced = { by: p.owner, at: now, n: 1 };
+      else if (++L.n >= 3) U.game.dmgScale *= 0.4;
+      return false;
+    },
     launch(o, a, rel, I) {
       if (I.kind === 'pellet') return [0, 1].map(() => ({ ...clone(o), vel: jitter(o.vel.clone(), 0.035), x: { m: 0.6, sc: 0.8 } }));
       if (I.kind === 'roll') { // diced: a spread of mini cheese balls or mini melons rolling out along the floor
@@ -334,7 +345,7 @@ const RULES = {
       // sliced: three pieces fanned out side to side (the Blender fires a straight jet instead); firm food
       // cuts clean and hits harder. Every slice cuts through a cheese shield (see Projectiles._collide).
       const firm = FIRM.has(o.food);
-      return pieces(o, a, 3, { m: firm ? 0.62 : 0.45, sc: 0.62, delay: 0.03 }).map((q, i) => { q.vel.applyAxisAngle(_up, (i - 1) * 0.11); return q; });
+      return pieces(o, a, 3, { m: firm ? 0.5 : 0.36, sc: 0.62, delay: 0.03 }).map((q, i) => { q.vel.applyAxisAngle(_up, (i - 1) * 0.11); return q; });
     },
   },
   'ice-cream-machine': {
@@ -367,14 +378,14 @@ const RULES = {
   },
   'blow-torch': {
     cost: 1,
-    charge: () => ({ need: 3, auto: false, slow: 0.5 }),
+    charge: () => ({ need: TORCH_HOLD, auto: false, slow: 0.5 }), // (0.95: was 3 s for x1.3: a quarter of bare hands)
     launch(o, a, rel) {
-      const lit = rel.auto ? a.uState.fire >= 3 : rel.t >= 3; // blueberries: after 3 s of steady fire
-      return lit ? [{ ...clone(o), x: { m: rel.auto ? 1.1 : 1.3 } }] : null;
+      const lit = rel.auto ? a.uState.fire >= TORCH_HOLD : rel.t >= TORCH_HOLD; // blueberries: after a second of steady fire
+      return lit ? [{ ...clone(o), x: { m: rel.auto ? 1.1 : o.food === 'carrot' ? 1.8 : 2 } }] : null;
     },
     post(p, hit, U) {
       const g = U.game, pel = isPellet(p);
-      if (hit.actor) hit.actor.burn(pel ? 1.5 : 3);
+      if (hit.actor) hit.actor.burn(pel ? 1.5 : 3, p.owner, rootOf(p.food));
       g.fx.burst('fire', hit.point, pel ? 0.4 : 1.4);
       if (pel) return;
       if (!hit.actor) g.world.paintSplat(hit.point.x, hit.point.y, hit.point.z, 1.6, 'chili');
@@ -403,7 +414,10 @@ const RULES = {
       }
       const bend = (list) => { const [yw, pt] = s.crook || [0, 0]; for (const q of list) { q.vel.applyAxisAngle(_up, yw); q.vel.y += Math.hypot(q.vel.x, q.vel.z) * pt; } return list; };
       if (I.kind === 'pellet') { // a juice jet
-        return bend([{ ...clone(o), vel: aimOf(a).setLength(o.vel.length() * 1.1), delay: rel.auto ? 0 : I.k * 0.045, x: { m: 0.9, sc: 0.85, ...(I.lead ? { sl: 1 } : {}) } }]);
+        // (0.95) 3 droplets a berry, a little apart round the same crooked aim (one missed far more often than not;
+        // grapes, 8 at once, half as hard each: at 0.8 a bunch up close took two thirds of a Titan).
+        // Online two of them are drawn here only: this game decides what a berry or a grape hits anyway (SHOOTER_DECIDES)
+        return bend([0, 1, 2].map((i) => ({ ...clone(o), vel: jitter(aimOf(a).setLength(o.vel.length() * 1.1), i ? 0.05 : 0), delay: rel.auto ? 0 : I.k * 0.045, ...(i && a.game.online ? { local: true } : {}), x: { m: rel.auto ? 0.8 : 0.5, sc: 0.75, ...(I.lead && !i ? { sl: 1 } : {}) } })));
       }
       return bend(pieces(o, a, 7, { m: 0.25, sc: 0.45, jit: 0.025, delay: 0.055, speed: 1.15, grav: 0.7, r: 0.6, x: { sl: 1 } }));
     },
@@ -412,9 +426,9 @@ const RULES = {
   },
   'rolling-pin': {
     launch(o, a, rel, I) {
-      if (I.kind === 'roll') return [{ ...clone(o), vel: o.vel.clone().multiplyScalar(1.35), x: { m: 0.75, kb: 1 } }];
-      if (I.kind === 'pellet') return [{ ...clone(o), vel: o.vel.clone().multiplyScalar(1.2), spin: 0, x: { m: 0.85, sc: [1.4, 0.45, 1.4], wb: 1, fl: 1 } }];
-      return [{ ...clone(o), vel: o.vel.clone().multiplyScalar(1.35), gravity: (o.gravity ?? 1) * 0.45, spin: 0, x: { m: 0.75, sc: [1.5, 0.38, 1.5], wb: 2, fl: 1, kb: 1 } }];
+      if (I.kind === 'roll') return [{ ...clone(o), vel: o.vel.clone().multiplyScalar(1.35), x: { m: 0.95, kb: 1 } }];
+      if (I.kind === 'pellet') return [{ ...clone(o), vel: o.vel.clone().multiplyScalar(1.2), spin: 0, x: { m: 0.95, sc: [1.4, 0.45, 1.4], wb: 1, fl: 1 } }];
+      return [{ ...clone(o), vel: o.vel.clone().multiplyScalar(1.35), gravity: (o.gravity ?? 1) * 0.45, spin: 0, x: { m: 0.95, sc: [1.5, 0.38, 1.5], wb: 2, fl: 1, kb: 1 } }];
     },
     post(p, hit) {
       if (hit.actor && p.x.kb) hit.actor.knock(_v.copy(p.vel).setY(0).normalize().multiplyScalar(8).setY(3));
@@ -434,7 +448,7 @@ const RULES = {
       if (!p.x.gr || !t?.alive) return;
       const root = ROOT[p.food] || p.food;
       if (root === 'cheese') t.addSticky(0.07, 2); // grated cheese clings
-      else if (root === 'chili') t.burn(1.2); // spicy dust
+      else if (root === 'chili') t.burn(1.2, p.owner, root); // spicy dust
       else if (root === 'ice') t.addSticky(0.05, 1.5); // a snow blast chills (each shred still freezes, or shatters a freeze, as ice does)
     },
   },
@@ -446,7 +460,7 @@ const RULES = {
     },
     pre(p, hit, U) {
       if (!hit.actor) return false;
-      U.game.dmgScale *= 1.75;
+      U.game.dmgScale *= p.banked ? 1.75 : 1.5;
       if (!isPellet(p) || Math.random() < 0.3) U.game.floatText(hit.actor, 'CRIT!', 'crit');
       return false;
     },
@@ -455,7 +469,7 @@ const RULES = {
     heat: { per: 1, perAuto: 0.15, max: 4, decay: 2.5, lock: 5 },
     launch: (o, a, rel, I) => (a.game.time < a.uState.overUntil ? null : [{ ...clone(o), x: I.kind === 'pellet' && !I.lead ? { ns: 1 } : {} }]),
     post(p, hit, U) {
-      if (hit.actor) { hit.actor.burn(isPellet(p) ? 1.2 : 2); return; }
+      if (hit.actor) { hit.actor.burn(isPellet(p) ? 1.2 : 2, p.owner, rootOf(p.food)); return; }
       if (!p.x.ns) U.once(p, 'fire', () => U.fireSlick(hit.point, p));
     },
     expire(p, U) { if (p.roll) U.once(p, 'fire', () => U.fireSlick(p.pos, p)); },
@@ -502,7 +516,7 @@ const RULES = {
       p.x.m *= 0.85;
       return true; // keeps flying
     },
-    post(p, hit) { if (hit.actor && p.x.tr) hit.actor.burn(1.5); },
+    post(p, hit) { if (hit.actor && p.x.tr) hit.actor.burn(1.5, p.owner, rootOf(p.food)); },
     // (0.63, from the old Colander's recoil) a throw pops you back: a hop backward, away from where you aim.
     // (0.64) It never stacks: a pop only tops your backward speed up to 7 m/s (with a little hop from the
     // ground), at most one every 0.5 s; rapid fire is a gentle drift (up to 2.5 m/s back).
@@ -672,7 +686,11 @@ export class Utensils {
     this.nextDrop = 0;
     this.attachPool = {};
     this.legend = new Legends(this); // (0.54) the Legendary utensils' streams, waves and cascades
+    this.lunch = new Lunchbox(this); // (0.95) the Golden Lunchbox, and the clock on what's in it
   }
+
+  // (0.95) The Golden Lunchbox on the map: { pos, falling, lands, holder, progress }, or null.
+  get goldBox() { return this.lunch.box; }
 
   // ------------------------------------------------------------------ actors
   static freshState() {
@@ -720,8 +738,10 @@ export class Utensils {
     if (free && i < 0) { if (!isLegendary(id)) return false; i = a.uLast ?? 0; }
     const swap = (!free && i < 0) || (free && !!a.utensils[i]);
     if (!free && i < 0) i = a.uSel;
+    if (swap && isLegendary(a.utensils[i]) && this.lunch.timed) i = a.utensils.findIndex((u) => !isLegendary(u)); // (0.95: the Legendary stays: it's on the clock)
     const old = a.utensils[i];
     a.utensils[i] = id; a.uStates[i] = Utensils.freshState();
+    if (isLegendary(id)) this.lunch.lend(a, i, this.unboxing); // (0.95)
     if (i === a.uSel) { a.utensil = id; a.uState = a.uStates[i]; a.charging = false; }
     else if (isLegendary(id)) this.select(a, i); // (0.54) a Legendary goes straight into your hand
     if (a === this.game.player) {
@@ -791,8 +811,10 @@ export class Utensils {
     }
   }
 
-  // (0.83) the Knife: hold to rapid-fire (not a peel)
-  rapid(a, foodId) { return a.utensil === 'knife' && foodId !== 'peel' && this.works(a, foodId); }
+  // (0.83) the Knife: hold to rapid-fire (not a peel; 0.95: nor a carrot, which charges up in full each time)
+  rapid(a, foodId) { return a.utensil === 'knife' && foodId !== 'peel' && !this.autoCharge(a, foodId) && this.works(a, foodId); }
+  // (0.95) Held, it charges in full, throws by itself and charges again (the Knife with a carrot: actors.js)
+  autoCharge(a, foodId) { return a.utensil === 'knife' && foodId === 'carrot'; }
   works(a, foodId) {
     const u = a.utensil && UTENSIL_BY_ID[a.utensil];
     return !!u && u.works.includes(foodId);
@@ -809,9 +831,9 @@ export class Utensils {
     if (!u.works.includes(slot.id)) return `No effect on ${FOODS[slot.id].name}`;
     if (slot.id === 'peel') return u.peelTip || u.tip;
     const food = FOODS[slot.id];
-    if (u.legendary) return this._legendStatus(a, u, food, false) || u.tip;
+    if (u.legendary) { const s = this._legendStatus(a, u, food, false) || u.tip, n = this.lunch.left(a); return n ? `${Math.ceil(n)} s left · ${s}` : s; }
     const firing = t - s.autoAt < 0.3;
-    if (food.auto && u.id === 'blow-torch') return firing && s.fire >= 3 ? 'Berries ablaze!' : firing ? `Keep firing: ${s.fire.toFixed(1)} / 3 s` : 'Keep firing 3 s to ignite';
+    if (food.auto && u.id === 'blow-torch') return firing && s.fire >= TORCH_HOLD ? 'Berries ablaze!' : firing ? `Keep firing: ${s.fire.toFixed(1)} / ${TORCH_HOLD} s` : `Keep firing ${TORCH_HOLD} s to ignite`;
     if (u.id === 'oven-mitt' && !food.auto && t < s.cdUntil) return `Power throw in ${Math.ceil(s.cdUntil - t)} s`;
     if (u.id === 'peeler' && t < s.peel.cdUntil) return `Re-peel in ${Math.ceil(s.peel.cdUntil - t)} s`;
     if (u.id === 'mixer') { const i = this.mixSlot(a); return i < 0 ? 'Carry a second food to mix' : `Mixing in ${FOODS[a.inv[i].id].name}`; }
@@ -835,8 +857,11 @@ export class Utensils {
     if (!slot) return null;
     if (!u.works.includes(slot.id)) return { text: 'No effect', warn: true };
     const food = FOODS[slot.id];
-    if (u.legendary) { const s = this._legendStatus(a, u, food, true); return s ? { text: s } : null; }
-    if (food.auto && u.id === 'blow-torch' && t - s.autoAt < 0.3) return s.fire >= 3 ? { text: 'Ablaze!' } : { text: `Ignite ${'●'.repeat(Math.floor(s.fire))}${'○'.repeat(3 - Math.floor(s.fire))}` };
+    if (u.legendary) { // (0.95: and how long it still has)
+      const s = this._legendStatus(a, u, food, true), n = Math.ceil(this.lunch.left(a));
+      return n ? { text: s ? `${n} s · ${s}` : `${n} s left`, warn: n <= 5 } : s ? { text: s } : null;
+    }
+    if (food.auto && u.id === 'blow-torch' && t - s.autoAt < 0.3) { const k = Math.floor((s.fire / TORCH_HOLD) * 3); return k >= 3 ? { text: 'Ablaze!' } : { text: `Ignite ${'●'.repeat(k)}${'○'.repeat(3 - k)}` }; }
     if (u.id === 'oven-mitt' && !food.auto && t < s.cdUntil) return { text: `Mitt ${Math.ceil(s.cdUntil - t)}` };
     if (u.id === 'peeler' && t < s.peel.cdUntil) return { text: `Re-peel ${Math.ceil(s.peel.cdUntil - t)}` };
     if (u.id === 'mixer' && this.mixSlot(a) < 0) return { text: 'Needs a 2nd food', warn: true };
@@ -878,7 +903,7 @@ export class Utensils {
   botHold(a, food) {
     const c = this.chargeRule(a, food);
     if (!c) return 0;
-    return c.over ? c.need + 0.4 : c.need + 0.15;
+    return c.over ? c.need + 0.4 : c.need + 0.07;
   }
 
   mixSlot(a) {
@@ -1117,6 +1142,8 @@ export class Utensils {
     const g = this.game;
     g.sfx.play('boing', p.pos, isPellet(p) ? 0.2 : 0.5);
     g.fx.spray('blobs', p.pos, isPellet(p) ? 2 : 6, { speed: 4, up: 2, colors: [col('#fff6a8'), col('#ffd23a')], size: 0.08, life: 0.3, grav: 0 });
+    if (p.u === 'rolling-pin' && !p.banked) p.x.m = (p.x.m ?? 1) * 1.4; // (0.95: off a wall it hits harder)
+    p.banked = true;
     if (p.x.fl) { p.selfOk = true; p.selfAfter = p.life + 0.12; } // a ricocheting disc can come back at you
   }
 
@@ -1259,9 +1286,9 @@ export class Utensils {
         } else if (z.kind === 'cloud' && enemy && tick) {
           g.damage(a, 3, z.owner, z.food);
           a.addSticky(z.food === 'ice' ? 0.3 : 0.15, 1);
-          if (z.food === 'chili') a.burn(1.5);
+          if (z.food === 'chili') a.burn(1.5, z.owner, z.food);
         } else if (z.kind === 'fire' && enemy && tick) {
-          a.burn(1.5);
+          a.burn(1.5, z.owner, z.food);
         } else if (z.kind === 'web') {
           if (a.isBurning() || a.isWet()) { // fire or water clears the web
             g.fx.spray('puffs', z.pos, 10, { speed: 3, up: 2, colors: [col('#ff8fc8'), col('#9fd6ff')], size: 0.6, life: 0.5, grav: 0, grow: 1 });
@@ -1324,17 +1351,24 @@ export class Utensils {
   // utensil lies on the floor for whoever gets there first.
   // (0.44) Online the host delivers the boxes and tells the room ('ub'); the others get them from
   // there (given: its key, utensil and spot). Opening one tells the room too ('ug').
-  _deliver(landed, given = null) {
+  // (0.95) A Legendary's box is the Golden Lunchbox (lunchbox.js), wherever it comes from. gold: the host drops one ({ id, pos }).
+  _deliver(landed, given = null, gold = null) {
     const g = this.game;
     if (!given && g.online && !g.net?.isHost) return;
-    let pos = given ? given.pos : null;
+    let pos = (given || gold)?.pos || null;
     for (let k = 0; k < 12 && !pos; k++) {
       const p = g.world.randomOpenSpot(null, 6);
       if (this.boxes.every((b) => Math.hypot(b.pos.x - p.x, b.pos.z - p.z) > 30)) pos = p;
     }
     if (!pos) return;
     if (!given && g.online) pos.set(r2(pos.x), r2(pos.y), r2(pos.z)); // (as the room gets it)
-    const id = given ? given.id : randomUtensilId();
+    const id = (given || gold)?.id || randomUtensilId();
+    if (isLegendary(id)) {
+      const b = this.lunch.make(id, pos, landed, DROP_FROM);
+      b.key = given?.key || null;
+      this.boxes.push(b); this._tellBox(b, given, landed);
+      return;
+    }
     BOX_GEO ||= new THREE.BoxGeometry(BOX_W, BOX_H, BOX_W);
     const side = boxSide(id), top = boxTop();
     const grp = new THREE.Group();
@@ -1365,8 +1399,15 @@ export class Utensils {
     g.scene.add(grp, ring, beam);
     const b = { id, pos, y, grp, box, chute, ring, beam, falling: !landed, sway: rand(0, 6), wob: rand(1.5, 4), wig: 0, key: given?.key || null, born: g.time };
     this.boxes.push(b);
-    if (!given && g.online) { b.key = g.net.newKey(); g.net.event('ub', g.round.id, b.key, id, r2(pos.x), r2(pos.y), r2(pos.z), landed ? 1 : 0); }
+    this._tellBox(b, given, landed);
     if (!landed && g.player?.alive && g.state !== 'menu') g.hud.toast('A utensil delivery is parachuting in');
+  }
+
+  _tellBox(b, given, landed) { // (the host) to the room
+    const g = this.game;
+    if (given || !g.online) return;
+    b.key = g.net.newKey();
+    g.net.event('ub', g.round.id, b.key, b.id, r2(b.pos.x), r2(b.pos.y), r2(b.pos.z), landed ? 1 : 0);
   }
 
   _removeBox(b) {
@@ -1383,12 +1424,15 @@ export class Utensils {
     this.boxes.splice(i, 1);
     this._removeBox(b);
     if (!remote && g.online && b.key) { g.net.event('ug', g.round.id, b.key); this.gone.add(b.key); this.took.add(b.key); } // (gone: a late copy from the room won't bring it back)
-    const c = _c.set(b.pos.x, b.y + BOX_H / 2, b.pos.z);
-    g.fx.spray('chunks', c, 18, { speed: 7, up: 6, colors: [col('#c8955a'), col('#a87240'), col('#e8c48a')], size: 0.35, life: 0.9 });
+    const c = _c.set(b.pos.x, b.y + (b.h || BOX_H) / 2, b.pos.z);
+    if (b.gold) this.lunch.opened(b, a);
+    else g.fx.spray('chunks', c, 18, { speed: 7, up: 6, colors: [col('#c8955a'), col('#a87240'), col('#e8c48a')], size: 0.35, life: 0.9 });
     g.fx.spray('puffs', c, 10, { speed: 4, up: 3, colors: [col(UTENSIL_BY_ID[b.id].color), col('#ffffff')], size: 0.5, life: 0.6, grav: 0.2, grow: 1 });
     g.sfx.play('thud', c, a === g.player ? 1 : 0.5);
     if (remote) return;
+    this.unboxing = !!b.gold;
     const got = a ? this.give(a, b.id) : false;
+    this.unboxing = false;
     if (got === false) this.drop(b.id, c, a); // splatted open, or the opener already carries one
     else {
       if (got) this.drop(got, a.pos, a); // all slots full: leave the one in hand behind
@@ -1401,6 +1445,7 @@ export class Utensils {
   hitBox(from, to, rad, owner = null) {
     if (!this.game.authFor(owner)) return false;
     for (const b of this.boxes) {
+      if (b.gold) continue; // (0.95: not the Golden Lunchbox)
       _w.set(b.pos.x, b.y + BOX_H / 2, b.pos.z);
       if (segPointDist2(from, to, _w) < (1.5 + rad) ** 2) { this.openBox(b, null); return true; }
     }
@@ -1421,15 +1466,16 @@ export class Utensils {
         if (b.y <= b.pos.y) {
           b.y = b.pos.y; b.falling = false;
           b.chute.visible = false; b.grp.rotation.x = b.grp.rotation.z = 0;
-          g.fx.burst('dust', _w.set(b.pos.x, b.pos.y + 0.2, b.pos.z), 1.3);
-          g.sfx.play('thud', _w, 0.8);
+          g.fx.burst('dust', _w.set(b.pos.x, b.pos.y + 0.2, b.pos.z), b.gold ? 2.4 : 1.3);
+          g.sfx.play('thud', _w, b.gold ? 1.4 : 0.8);
         } else { b.grp.rotation.z = sw * 0.14; b.grp.rotation.x = Math.cos(t * 1.3 + b.sway) * 0.1; }
-        b.grp.position.set(b.pos.x + (b.falling ? sw * 0.6 : 0), b.y + BOX_H / 2, b.pos.z);
+        b.grp.position.set(b.pos.x + (b.falling ? sw * 0.6 : 0), b.y + (b.h || BOX_H) / 2, b.pos.z);
       } else { // something inside wiggles now and then
         b.wob -= dt;
         if (b.wob <= 0) { b.wob = rand(2.5, 5); b.wig = 0.6; }
         if (b.wig > 0) { b.wig = Math.max(0, b.wig - dt); b.box.rotation.z = Math.sin(b.wig * 38) * 0.08 * b.wig; b.box.position.y = Math.abs(Math.sin(b.wig * 19)) * 0.15 * b.wig; }
       }
+      if (b.gold) continue; // (0.95: its ring, its beam and its opening: lunchbox.js)
       b.ring.material.opacity = 0.55 + Math.sin(t * 4 + b.sway) * 0.3;
       b.beam.material.opacity = 0.16 + Math.sin(t * 2 + b.sway) * 0.06;
       for (const a of g.actors) { // walk into it to open it
@@ -1447,7 +1493,7 @@ export class Utensils {
   nearestFor(a, maxD) {
     let best = null, bd = maxD;
     for (const b of this.boxes) {
-      if (b.falling || Math.abs(b.pos.y - a.pos.y) > 3) continue;
+      if (b.falling || b.gold || Math.abs(b.pos.y - a.pos.y) > 3) continue;
       const d = Math.hypot(b.pos.x - a.pos.x, b.pos.z - a.pos.z);
       if (d < bd) { bd = d; best = b; }
     }
@@ -1467,8 +1513,9 @@ export class Utensils {
     for (const z of this.zones) this._dropZone(z);
     this.zones.length = 0;
     this.pending.length = 0;
-    for (const b of this.boxes) this._removeBox(b);
+    for (const b of this.boxes) { this._removeBox(b); if (b.gold) { g.scene.remove(b.fill); b.fill.material.dispose(); } }
     this.boxes.length = 0;
+    this.lunch.reset();
     if (g.mode !== 'king' && g.mode !== 'sandbox') for (let i = 0; i < 3; i++) this._deliver(true); // a few boxes are already waiting (0.54: none in King of the Utensil)
     this.nextDrop = g.time + rand(7, 10);
     this.legend.reset();
@@ -1542,7 +1589,7 @@ export class Utensils {
   // A knocked-out Titan drops the utensil they carried.
   dropFrom(a) {
     // (online, other players' kits aren't sent: only the one in their hand is known)
-    const ids = a.utensils && !a.isRemote ? a.utensils.filter(Boolean) : a.utensil ? [a.utensil] : [];
+    const ids = a.utensils && !a.isRemote ? a.utensils.filter((id) => id && (!isLegendary(id) || this.lunch.drops(a, id))) : a.utensil ? [a.utensil] : []; // (0.95: a Legendary with little time left crumbles)
     ids.forEach((id, i) => {
       const ang = (i / ids.length) * Math.PI * 2 + a.yaw;
       this.drop(id, ids.length > 1 ? _v.set(a.pos.x + Math.sin(ang) * 1.6, a.pos.y, a.pos.z + Math.cos(ang) * 1.6) : a.pos);
@@ -1593,6 +1640,7 @@ export class Utensils {
     this.legend.update(dt);
     this._zones(dt);
     this._deliveries(dt);
+    this.lunch.update(dt); // (0.95)
     this._pickups(dt);
     for (const a of this.game.actors) { // heat cools down, in the hand and in the pocket
       if (!a.utensils) continue;

@@ -24,6 +24,8 @@ import { UTENSIL_BY_ID } from './utensils.js';
 import { Arena, ARENA_MODES, ROT, ROT_SIDES } from './arena.js';
 import { Sandbox } from './sandbox.js';
 import { CamFX } from './camfx.js';
+import { Feel } from './feel.js';
+import { modify, launched, logHit, dealtBy } from './combat.js';
 import { foodRoot } from './challenges.js';
 import { Afterimages } from './afterimage.js';
 
@@ -31,14 +33,22 @@ const PLAYER_COLOR = '#ff9a1f';
 const BOT_COLORS = ['#6fc2ff', '#9be15d', '#c38bff', '#ff6f91', '#4fd1c5', '#f2f2f2', '#ffcf3a', '#ff7b54', '#8fa8ff', '#e0a0ff', '#63e6a5'];
 export const TITANS = 12;
 const TIDE_PHASES = [
-  { wait: 45, r: 175, shrink: 25, dps: 2 },
+  { wait: 45, r: 175, shrink: 30, dps: 2 }, // (0.95: 30, was 25: it could outrun a sprint)
   { wait: 35, r: 110, shrink: 22, dps: 4 },
   { wait: 30, r: 65, shrink: 20, dps: 6 },
   { wait: 25, r: 36, shrink: 18, dps: 8 },
   { wait: 20, r: 16, shrink: 16, dps: 11 },
   { wait: 15, r: 0, shrink: 20, dps: 16 },
 ];
+// (0.95) The edge never comes at you faster than this (m/s; a sprint is 8.5); food drops this long before it moves.
+const TIDE_SPEED = 6.5, DROP_BEFORE = 12;
+// (0.95) Final Bite: the last two sides of a last-one-standing match that had at least FINAL_FROM: Titans hit
+// each other this much harder, and the last wait of the soap is this long.
+const FINAL_FROM = 4, FINAL_DMG = 1.2, FINAL_WAIT = 25;
 const ENV = new Set(['burner', 'burning', 'tide']);
+// (0.95) What a splat is worth: a snack (a share of your full health over 2 s, bots half as much; 25 damage
+// taken stops it) and all your stamina; an assist: you did 40% of them in the last 10 s and someone else finished.
+const SNACK = 0.2, SNACK_BOT = 0.1, ASSIST = 0.4, ASSIST_COINS = 8, ASSIST_HP = 20;
 // (0.44) The tide's damage per second at a phase: it goes up as each shrink starts (online followers
 // work it out from the host's phase, as the host's own tide does).
 const tideDps = (phase, mode) => (mode === 'shrink' ? TIDE_PHASES[Math.min(phase, TIDE_PHASES.length - 1)].dps
@@ -86,9 +96,9 @@ export class Game {
     this.potMenu = ['tomato', 'carrot', 'blueberry', 'banana', 'ice']; // my pick for my team's pot (Cooking Pot Wars)
     this.player = null;
     this.tide = { x: 0, z: 0, r: 330, dps: 2, phase: 0, mode: 'wait', t: 99, phases: TIDE_PHASES };
-    this.hitStopUntil = 0;
-    this.slowUntil = 0; this.slowLen = 1; this.slowMin = 1; // (0.86) a moment of slow motion on a splat (offline)
-    this.camfx = new CamFX(this); // (0.86) camera feel: shake, kicks, leans (camfx.js)
+    this.camfx = new CamFX(this); // (0.86) camera feel: shake, kicks (camfx.js)
+    this.maxSides = 0; this.finalBite = false; // (0.95) the most sides seen this match; the last two fight it out
+    this.feel = new Feel(this); // (0.95) what hits, splats and blasts look, sound and feel like (feel.js)
     this.ghosts = new Afterimages(scene); // (0.87) a dash's trail of afterimages (afterimage.js)
     this.camBase = { position: new THREE.Vector3(), quaternion: new THREE.Quaternion() }; // the camera before them: the aim
     this.camYaw = 0; this.camPivotY = 0; this.camDist = 5.6;
@@ -138,7 +148,7 @@ export class Game {
     this.highlights.stop(); this.highlights.stopRecording(); // (each round is recorded, from its start)
     this.pots.clear(); this.teamSize = 1; this.autoTeam = null;
     this.surface.reset(); this.projectiles.reset(); this.items.reset(); this.fx.clear(); this.abilities.reset();
-    this.world.resetRound(); this.camfx.reset(); this.ghosts.clear(); this.slowUntil = 0; this.streak = null; this.hud.clearFeed(); this.brains.clear(); this.utensils.reset(); this.slickAt = 0;
+    this.world.resetRound(); this.camfx.reset(); this.ghosts.clear(); this.feel.reset(); this.streak = null; this.hud.clearFeed(); this.brains.clear(); this.utensils.reset(); this.slickAt = 0;
     for (const a of this.botActors.slice(1)) { a.alive = false; a.hide(); }
     this.actors = [this.botActors[0]];
     this.player = this.botActors[0];
@@ -149,7 +159,8 @@ export class Game {
     this.player.alive = false; this.player.hide(); // until a round starts and you're ready
     const sp = this.world.randomOpenSpot(this.world.playerRegion);
     this.player.pos.set(sp.x, sp.y + 8, sp.z);
-    Object.assign(this.tide, { x: 0, z: 0, r: 330, dps: 2, phase: TIDE_PHASES.length, mode: 'wait', t: 0, to: null });
+    Object.assign(this.tide, { x: 0, z: 0, r: 330, dps: 2, phase: TIDE_PHASES.length, mode: 'wait', t: 0 });
+    this._newTide();
     this.world.setTide(0, 0, 330);
     this.round = { id: -1, state: 'lobby', t: 0, started: 0, winner: '', joined: false };
     this.state = 'lobby'; this.stateT = 0;
@@ -172,6 +183,7 @@ export class Game {
     p.alive = false; p.hide(); p.respawnAt = 0;
     this.round = { id: -1, state: 'lobby', t: 0, started: 0, winner: '', joined: false };
     this.state = 'lobby'; this.stateT = 0;
+    this._newTide();
     net.ready = false; net.lobbyAt = null; net.startReq = false; net.matchSettings = null; net.teamMap = null;
     net.rematch = null; for (const pr of net.proxies.values()) pr.rematch = null; // (0.86) rounds count from 0 again: last match's votes would end the next one's first round
     this.spectator.reset();
@@ -209,8 +221,9 @@ export class Game {
     const nT = teamCount(this.teamSize);
     this.round = { id, state: 'drop', t: 0, started: 0, winner: '', joined: false, fresh: false, idle: 0, playAt: 0, score: [0, 0] };
     this.arena.start(this.mode); // (first: what the resets share goes out as this round's)
+    this._newTide();
     this.surface.reset(); this.projectiles.reset(); this.items.reset(); this.fx.clear(); this.abilities.reset();
-    this.world.resetRound(); this.camfx.reset(); this.ghosts.clear(); this.slowUntil = 0; this.streak = null; this.utensils.reset(); this.slickAt = 0;
+    this.world.resetRound(); this.camfx.reset(); this.ghosts.clear(); this.feel.reset(); this.streak = null; this.utensils.reset(); this.slickAt = 0;
     for (const z of this.spikes) this.scene.remove(z.group);
     this.spikes.length = 0;
     this.state = 'drop'; this.stateT = 0; this.winner = null;
@@ -220,6 +233,7 @@ export class Game {
     const bots = [];
     if (this.net.isHost) {
       Object.assign(this.tide, { x: 0, z: 0, r: 330, dps: 2, phase: 0, mode: 'wait', t: TIDE_PHASES[0].wait });
+      this._nextCircle();
       this.botLevel = BOT_LEVELS_ONLINE.includes(rs.bots) ? rs.bots : 'medium';
       const humans = Math.max(1, this._humans().ready);
       // teams: bots fill every place the players who play haven't taken
@@ -434,14 +448,20 @@ export class Game {
     const net = this.net, rd = net.hostRound, rs = net.hostSettings;
     if (!rd && net.hostLobby?.phase === 0 && this.round.id >= 0) { this.toLobby(); return; } // (0.68) the host took the room back to the lobby
     if (!rd || !rs) return;
-    const [id, st, tx, tz, tr, phase, mode, t, winner, rt, toX, toZ, toR, fresh, playAt, s0, s1] = rd;
+    const [id, st, tx, tz, tr, phase, mode, t, winner, rt, toX, toZ, toR, fresh, playAt, s0, s1, sides, fin] = rd;
     if (id !== this.round.id) this.beginRound(id, rs);
     this.round.playAt = playAt; this.round.score = [s0, s1]; // (0.54: the arena clock and the Squads scores)
     const prevMode = this.tide.mode;
     Object.assign(this.tide, { x: tx, z: tz, r: tr, phase, mode, t, dps: tideDps(phase, mode) }); // (0.44: its damage rate too)
-    if (toR !== undefined) this.tide.to = { x: toX, z: toZ, r: toR }; // (where it's heading: the spectator map)
+    if (!this._hasTide()) this.tide.to = null;
+    else if (toR !== undefined) { // (where it's heading, or where it goes next)
+      const to = (this.tide.to ||= { x: 0, z: 0, r: 0 });
+      to.x = toX; to.z = toZ; to.r = toR;
+      if (st === 'play' && mode === 'wait' && t <= DROP_BEFORE && t > DROP_BEFORE - 3 && this.tide.dropped !== phase) { this.tide.dropped = phase; this._groceryNotice(); } // (the food itself comes from the host)
+    }
+    this.maxSides = Math.max(this.maxSides, sides); // (0.95: as the host has it, for whoever joined late)
+    this._setFinal(!!fin);
     if (prevMode === 'wait' && mode === 'shrink' && toR !== undefined) {
-      this._groceryDrop({ x: toX, z: toZ, r: toR }); // (the host's drops come from the room; this is the notice)
       this.sfx.play('tide', null, 0.7);
       if (this.player?.alive) this.hud.banner('The Soap Tide is rising', 'Get inside the circle', 2);
     }
@@ -625,25 +645,25 @@ export class Game {
   // (0.89) Something the player did, for the daily challenges (not in the Test World).
   stat(name, n = 1) { if (!this.sandbox.active && n > 0) this.onStat?.(name, n); }
   // (0.89) A splat by the player: the stats, and splats in a row (each within 5 s of the last: a double, a
-  // triple, a quad, a food frenzy) or the Titan who splatted you splatted back (revenge): a callout across
-  // the screen, a fanfare, bonus coins.
+  // triple, a quad, a food frenzy) or the Titan who splatted you splatted back (revenge), with bonus coins.
+  // (0.95) Returns it for feel.splat, which shows it.
   _mySplat(victim, foodId) {
     const P = this.player, now = this.time;
-    this.stat('splats'); this.stat(`food:${foodRoot(foodId)}`);
-    if (victim && P && victim.pos.distanceTo(P.pos) >= 30) this.stat('far');
+    this.stat('splats'); this.stat(`food:${foodRoot(foodId === 'roast' ? victim?.burnFood || 'chili' : foodId)}`); // (0.95: roasted: by the food that lit them)
+    const dist = victim && P ? victim.pos.distanceTo(P.pos) : 0, shot = this.highlights.lastHit?.get(victim);
+    if (dist >= 30) this.stat('far');
     const S = this.streak || (this.streak = { n: 0, at: -99 });
     S.n = now - S.at < 5 ? S.n + 1 : 1; S.at = now;
     const CALLS = [null, null, 'DOUBLE SPLAT!', 'TRIPLE SPLAT!', 'QUAD SPLAT!', 'FOOD FRENZY!'];
-    let call = S.n >= 2 ? CALLS[Math.min(S.n, 5)] : null, color = S.n >= 4 ? '#ff7bd5' : '#ffd447', bonus = 10 * (S.n - 1);
+    let call = S.n >= 2 ? CALLS[Math.min(S.n, 5)] : null, bonus = 10 * (S.n - 1), revenge = false;
     if (S.n === 2) this.stat('streak');
     if (P && victim && P.nemesis === victim) { // (the one who got you)
       P.nemesis = null;
-      if (!call) { call = 'REVENGE!'; color = '#ff6f91'; bonus = 15; }
+      if (!call) { call = 'REVENGE!'; revenge = true; bonus = 15; }
     }
-    if (!call) return;
-    this.hud.ultCall?.(call, color);
-    this.sfx.streakN = Math.max(2, S.n); this.sfx.play('streak', null, 0.9);
-    if (!this.sandbox.active && bonus > 0) { this.wallet?.earn(bonus); this.hud.float(victim.headPos(_c).setY(victim.pos.y + 3), `+${bonus} coins`, 'crit'); }
+    if (this.sandbox.active) bonus = 0;
+    if (bonus > 0) this.wallet?.earn(bonus);
+    return { victim, foodId, streak: S.n, call, revenge, bonus, last: false, dist, bank: shot && shot.by === P ? shot.bank || 0 : 0 };
   }
   // (0.89) How tense the match is, for the music: 0 dropping in, 1 the fight is on, 2 the end (the last
   // few Titans, the last of the Soap Tide, the last minute on the clock, the last pots, the last zone)
@@ -658,13 +678,6 @@ export class Game {
     const T = this.tide;
     return this.aliveCount() <= 3 || (T.r < 300 && T.phase >= TIDE_PHASES.length - 1) ? 2 : 1;
   }
-  // (0.86) A moment of slow motion: `len` seconds of real time, from `min` of full speed easing back up.
-  // Only offline (online the match goes on without you); the hit-stop of a heavy hit still comes first.
-  slowMo(len, min) {
-    if (this.online) return;
-    this.slowUntil = performance.now() + len * 1000; this.slowLen = len * 1000; this.slowMin = min;
-  }
-
   // opts.mode 'chef' = Chef's Choice: every Titan brings 3 foods with endless ammo and no food spawns.
   // opts.team: team size (1 Solo, 2 Duos, 3 Trios, 4 Squads); opts.myTeam: the team you picked (-1: any).
   newMatch(withPlayer, opts = {}) {
@@ -673,13 +686,14 @@ export class Game {
     this.mode = cleanMode(opts.mode);
     this.teamSize = withPlayer || ARENA_MODES.has(this.mode) ? cleanSize(opts.team, this.mode) : 1;
     this.arena.start(this.mode);
+    this._newTide();
     this.sandbox.stop();
     if (opts.potMenu?.length) this.potMenu = opts.potMenu;
     const nT = teamCount(this.teamSize);
     const chef = this.mode === 'chef';
     this.actors = this.botActors;
     this.surface.reset(); this.projectiles.reset(); this.items.reset(); this.fx.clear(); this.abilities.reset();
-    this.world.resetRound(); this.camfx.reset(); this.ghosts.clear(); this.slowUntil = 0; this.streak = null;
+    this.world.resetRound(); this.camfx.reset(); this.ghosts.clear(); this.feel.reset(); this.streak = null;
     this.hud.clearFeed();
     this.utensils.reset();
     this.slickAt = 0;
@@ -717,6 +731,7 @@ export class Game {
       this.camPivotY = this.player.pos.y;
     }
     Object.assign(this.tide, { x: 0, z: 0, r: 330, dps: 2, phase: 0, mode: 'wait', t: TIDE_PHASES[0].wait });
+    this._nextCircle();
     this.world.setTide(0, 0, 330);
     for (const z of this.spikes) this.scene.remove(z.group);
     this.spikes.length = 0;
@@ -736,72 +751,75 @@ export class Game {
   }
 
   // ------------------------------------------------------------------ combat API used by foods
+  // opts.dot: (0.95) fire doing its work: whoever lit it did it (the number, the splat), but it's no blow: no
+  // flinch, no sound, nothing knocked loose, no fight for the spectator's camera to turn to.
   damage(target, amount, attacker, foodId, opts = {}) {
     if (!target.alive || amount <= 0 || this.state === 'over') return 0;
     if (this.teammates(target, attacker) || (this.pots.active && this.pots.setup)) return 0; // never your own team; nobody before the pots are down
     if (this.arena.rottenMode && target.rotten) { // (0.79) Gone Rotten: the imposters can't be splatted; food knocks them back and slows them
-      if (attacker && attacker !== target && !opts.claimed && this.time > (target.bonkAt || 0)) {
+      if (attacker && attacker !== target && !opts.claimed && !opts.dot && this.time > (target.bonkAt || 0)) {
         target.bonkAt = this.time + 0.35;
         _v.set(target.pos.x - attacker.pos.x, 0, target.pos.z - attacker.pos.z).normalize().multiplyScalar(Math.min(6, 2 + amount * 0.15)).setY(1.8); // (0.80: a smaller shove, a shorter slow)
         target.knock(_v); target.addSticky(0.2, 0.7);
-        if (attacker === this.player) { this.hud.hitmarker(false, false); this.floatText(target, 'BONK!', 'immune'); this.sfx.play('boing', target.pos, 0.6); }
+        if (attacker === this.player) this.feel.bonk({ target });
       }
       return 0;
     }
-    if (this.arena.rottenMode && attacker?.rotten) amount *= ROT.dmg;
+    if (this.arena.rottenMode && attacker?.rotten && !opts.dot) amount *= ROT.dmg;
     if (!opts.claimed) amount *= this.dmgScale;
     // (0.48) a carrot, a berry, a grape online: the thrower's game decides the hit (see SHOOTER_DECIDES)
     if (this.online && attacker && !opts.claimed && opts.shot && SHOOTER_DECIDES.has(foodId)) { // (the food itself hitting: a zone or blast from it is decided as usual)
       if (attacker.isRemote && !target.isRemote) return 0; // (their copy of it here: their game says if it hit me)
       if (target.isRemote && this.authFor(attacker)) this.net.claimHit(target, attacker, foodId, amount, opts.head);
     }
-    this._action(target, attacker);
+    if (!opts.dot) this._action(target, attacker);
+    if (amount >= 20 && attacker && !opts.dot && foodId !== 'blueberry' && this.time >= (target.spawnShieldUntil || 0)) target.squashAt = this.time; // (0.95) it squashes them for a moment (actors.js)
+    const fin = this.finalBite && attacker && attacker !== target ? FINAL_DMG : 1; // (0.95: the last two sides: every hit counts for more. Theirs to add, online)
     if (target.isRemote) { // online: that player's own game decides; we only show our hit
+      amount *= fin;
+      logHit(target, attacker, amount, foodId, this.time); // (0.95)
       this.highlights.onDamage(target, attacker, amount, foodId, opts); // (as it showed here, for the highlights)
+      const m = attacker && !opts.dot ? modify(target, amount, foodId, { head: !!opts.head, time: this.time }) : null; // (0.95: a combo: only the callout, their game adds the damage)
+      if (m?.combo) this._combo(target, attacker, m.combo);
       if (attacker === this.player) {
-        this.hud.float(target.headPos(_c).setY(target.pos.y + 2.3), Math.round(amount), opts.head ? 'crit' : 'dmg');
-        this.hud.hitmarker(opts.head, false);
-        this.sfx.play(opts.head ? 'headshot' : 'hit', null, 0.9);
-        this.camfx.hitConfirm(amount, opts.head);
+        this.feel.hit({ target, amt: amount, foodId, head: !!opts.head, killed: false, dot: !!opts.dot });
         this.stat('damage', amount); if (opts.head) this.stat('direct'); // (0.89)
       }
       return amount;
     }
-    let amt = amount;
-    if (this.time < (target.spawnShieldUntil || 0) && attacker && attacker !== target) { this.floatText(target, 'PROTECTED', 'immune'); return 0; } // (0.54: just respawned)
-    if (attacker && attacker !== target) this.arena.onHit(target, attacker); // (King of the Utensil: a hit on a helpless holder knocks the Legendary loose)
+    let amt = amount * fin;
+    if (this.time < (target.spawnShieldUntil || 0) && attacker && attacker !== target) { if (!opts.dot) this.floatText(target, 'PROTECTED', 'immune'); return 0; } // (0.54: just respawned)
+    if (attacker && attacker !== target && !opts.dot) this.arena.onHit(target, attacker); // (King of the Utensil: a hit on a helpless holder knocks the Legendary loose)
     if (target.channel && !ENV.has(foodId)) this.abilities.cancelChannel(target, true); // a hit stops a teleport wind-up
-    if (target.isFrozen() && !ENV.has(foodId)) { // any hit shatters the ice for bonus damage
-      target.frozenUntil = 0;
-      amt += 15;
-      this.fx.burst('ice', target.center(_c), 1.4);
-      this.sfx.play('shatter', target.pos, 1.2);
-      this.floatText(target, 'SHATTER +15', 'crit');
-    }
     if (this.sandbox.active && this.sandbox.god && target === this.player) return 0; // (the Test World's god mode)
+    if (attacker && attacker !== target && !opts.dot) { // (0.95) two foods that work together (combat.js)
+      const m = modify(target, amt, foodId, { head: !!opts.head, time: this.time });
+      amt = m.amt;
+      if (m.broke) this._iceBreaks(target);
+      if (m.combo) this._combo(target, attacker, m.combo);
+    } else if (target.isFrozen() && !ENV.has(foodId)) { target.frozenUntil = 0; this._iceBreaks(target); } // (your own: the ice breaks, no more)
     target.takeDamage(amt);
+    logHit(target, attacker, amt, opts.dot ? 'roast' : foodId, this.time); // (0.95)
     if (this.sandbox.active) this.sandbox.onDamage(target, amt);
-    if (attacker && attacker !== target) { target.lastHitBy = attacker; target.lastHitFood = foodId; target.lastHitAt = this.time; }
+    if (attacker && attacker !== target && !opts.dot) { target.lastHitBy = attacker; target.lastHitFood = foodId; target.lastHitAt = this.time; }
     if (!ENV.has(foodId)) { target.bodySplat?.(foodId, attacker, amt >= 30); target.flinch?.(attacker, amt); } // (0.92) and it splats on them (0.93: and they flinch)
-    this.highlights.onDamage(target, attacker, amt, foodId, opts);
+    if (!opts.dot) this.highlights.onDamage(target, attacker, amt, foodId, opts); // (the reels show the throw that lit it)
     const byPlayer = this.player && attacker === this.player && target !== attacker;
     if (byPlayer) {
-      this.hud.float(target.headPos(_c).setY(target.pos.y + 2.3), Math.round(amt), opts.head ? 'crit' : 'dmg');
-      this.hud.hitmarker(opts.head, target.hp <= 0);
-      this.sfx.play(opts.head ? 'headshot' : 'hit', null, 0.9);
-      if (amt >= 35) this.hitStopUntil = performance.now() + 45;
-      if (target.hp > 0) this.camfx.hitConfirm(amt, opts.head); // (a splat gets its own punch: kill())
+      this.feel.hit({ target, amt, foodId, head: !!opts.head, killed: target.hp <= 0, dot: !!opts.dot }); // (a splat gets its own punch: kill())
       this.stat('damage', amt); if (opts.head) this.stat('direct'); // (0.89)
     }
-    if (target === this.player) {
-      this.hud.hurt();
-      if (!ENV.has(foodId) || amt > 4) {
-        this.fx.shake(Math.min(0.45, amt / 70));
-        this.camfx.hurt(amt, attacker && attacker !== target ? attacker.pos : null); // (0.86) knocked away from the thrower
-      }
-    }
+    if (target === this.player) this.feel.hurt({ attacker, amt, foodId });
     if (target.hp <= 0) this.kill(target, attacker, foodId);
     return amt;
+  }
+
+  _iceBreaks(target) { this.fx.burst('ice', target.center(_c), 1.4); this.sfx.play('shatter', target.pos, 1.2); }
+  _combo(target, attacker, c) {
+    const at = target.center(_c);
+    if (c.id === 'flambe') { this.fx.burst('fire', at, 1.6); this.sfx.play('sizzle', target.pos, 1.3); this.sfx.play('flame', target.pos, 1); }
+    else if (c.id === 'popped') { this.fx.burst('jump', at, 1); this.fx.star?.(at, '#ffffff', 1); this.sfx.play('boing', target.pos, 1); }
+    this.feel.combo({ id: c.id, label: `${c.label} +${Math.round(c.bonus)}`, color: c.color, target, byPlayer: attacker === this.player });
   }
 
   damageShield(a, amt, attacker) {
@@ -862,11 +880,9 @@ export class Game {
       _d.subVectors(c, point); _d.y = Math.max(_d.y, 0.1);
       _d.normalize(); _d.y = Math.max(_d.y, 0.45); _d.normalize();
       a.knock(_d.multiplyScalar(force * k * (a === owner ? 0.9 : 1) * Math.min(1, Math.sqrt(this.dmgScale)))); // small utensil pieces push less
+      if (a !== owner) launched(a, _d.y, this.time, foodId); // (0.95: a hit while they fly is a combo)
     }
-    const camD = this.camera.position.distanceTo(point);
-    const own = owner && owner === this.player ? ownShake : 1;
-    this.fx.shake(clamp(0.6 - camD / 60, 0, 0.6) * own);
-    if (this.player?.alive) this.camfx.blast(point, clamp(1 - camD / 22, 0, 1) * Math.min(1, r / 4) * own); // (0.86) pushed away from it
+    this.feel.blast({ point, strength: owner && owner === this.player ? ownShake : 1, r });
   }
 
   _inFront(a, point) {
@@ -893,7 +909,7 @@ export class Game {
     for (let i = 0; i < 9; i++) this.world.paintSplat(L.x + rand(-8, 8), 0, L.z + rand(-8, 8), rand(2, 4), 'tomato');
     this.surface.stamp(L.x, 0, L.z, 7, 'slick', 10, this.time);
     this.sfx.play('boom', c); this.sfx.play('splat', c, 1.5);
-    this.fx.shake(0.3);
+    this.feel.shake(0.3);
     for (let i = 0; i < 4; i++) {
       const a = (i / 4) * Math.PI * 2 + rand(-0.3, 0.3);
       this.items.share(null, 'tomato', rollAmmo(), _o.set(L.x, 3, L.z), _v.set(Math.cos(a) * 8, 10, Math.sin(a) * 8)); // (online: the host's)
@@ -902,20 +918,19 @@ export class Game {
   }
 
   kill(victim, attacker, foodId) {
+    if (foodId === 'burning') foodId = victim.burnFood === 'burner' ? 'burner' : 'roast'; // (0.95: set alight, or standing on the stove)
     victim.alive = false; victim.hp = 0;
     let killer = attacker && attacker !== victim ? attacker : null;
     if (!killer && this.time - victim.lastHitAt < 6 && victim.lastHitBy !== victim) killer = victim.lastHitBy;
     if (killer) killer.kills++;
     this.highlights.onKill(victim, killer, foodId);
-    // (0.86) a splat you land: the lens punches in, and offline the moment slows down (the last one longest);
-    // your own splat slows it too
     if (victim === this.player && killer) this.player.nemesis = killer; // (0.89: for a revenge)
-    if (killer === this.player && victim !== this.player) {
-      this._mySplat(victim, foodId); // (0.89)
-      const last = !this.online && !this.sandbox.active && !this.arena.active && !this.pots.active && sidesLeft(this) <= 1; // (the splat that wins it)
-      this.camfx.splat(last);
-      if (!this.online) this.slowMo(last ? 0.9 : 0.4, last ? 0.2 : 0.35);
-    } else if (victim === this.player && !this.online && !this.sandbox.active) this.slowMo(0.6, 0.3);
+    let mine = null; // (0.95) a splat of mine: shown once it's clear what it means (feel.splat, below)
+    if (killer && killer === this.player && victim !== this.player) {
+      mine = this._mySplat(victim, foodId); // (0.89)
+      mine.last = !this.online && !this.sandbox.active && !this.arena.active && !this.pots.active && sidesLeft(this) <= 1; // (the splat that wins it)
+    } else if (victim === this.player) this.feel.down({ killer, foodId });
+    if (killer) this._reward(killer, victim);
     victim.koBy = killer; // the spectator camera moves on to them
     victim.placement = this.aliveCount() + 1;
     const c = victim.center(_c).clone();
@@ -924,8 +939,9 @@ export class Game {
     this.sfx.play('splatout', c);
     this.world.paintSplat(c.x, victim.pos.y, c.z, 3, 'tomato');
     if (this.sandbox.active) { // (0.55) the Test World: back in 2 s, with what you had
+      if (mine) this.feel.splat(mine);
       victim.splatOut(killer);
-      this._feed(victim, killer, foodId === 'burning' ? 'burner' : foodId);
+      this._feed(victim, killer, foodId);
       this.sandbox.onKill(victim);
       return;
     }
@@ -938,7 +954,7 @@ export class Game {
     this.utensils.dropFrom(victim);
     victim.splatOut(killer); // (0.93: flung, tumbling, to a pop)
 
-    const food = foodId === 'burning' ? 'burner' : foodId;
+    const food = foodId;
     this._feed(victim, killer, food);
 
     if (this.arena.active) { // (0.54) Squads, King of the Utensil: back in a few seconds; splats are the score
@@ -946,7 +962,7 @@ export class Game {
         if (victim === this.player) this.net.event('d', killer ? this.net._peerOf(killer) : '', food || '');
         else if (victim.isBot && this.net.isHost) this.net.event('bd', victim.id, killer ? this.net._peerOf(killer) : '', food || '');
       }
-      this.arena.onKill(victim, killer);
+      this.arena.onKill(victim, killer, mine);
       return;
     }
 
@@ -955,25 +971,25 @@ export class Game {
       if (victim === this.player) {
         this.net.event('d', killer ? this.net._peerOf(killer) : '', food || '');
         this.spectator.focusNext = killer && killer.alive ? killer : null;
-        this.hud.banner('Splatted!', back === 'back' ? 'Back at your pot in 5 s' : back === 'wait' ? 'Your pot is being carried: you\'re back if its carrier goes down' : `${killer ? `by ${esc(killer.name)} · ` : ''}you're back next round`, 2.8);
+        this.feel.event('splatted', { title: 'Splatted!', sub: back === 'back' ? 'Back at your pot in 5 s' : back === 'wait' ? 'Your pot is being carried: you\'re back if its carrier goes down' : `${killer ? `by ${esc(killer.name)} · ` : ''}you're back next round`, dur: 2.8 });
       } else if (victim.isBot && this.net.isHost) {
         this.net.event('bd', victim.id, killer ? this.net._peerOf(killer) : '', food || '');
       }
-      if (killer === this.player && victim !== this.player) this.hud.banner('Splat!', `${esc(victim.name)} ${back === 'back' ? 'is back at their pot soon' : 'is out'}`, 1.6);
+      if (mine) this.feel.splat({ ...mine, note: `${esc(victim.name)} ${back === 'back' ? 'is back at their pot soon' : 'is out'}` });
       return;
     }
     if (this.pots.active) {
-      if (killer === this.player) this.hud.banner('Splat!', `${esc(victim.name)} ${back === 'back' ? 'is back at their pot soon' : 'is out'}`, 1.6);
+      if (mine) this.feel.splat({ ...mine, note: `${esc(victim.name)} ${back === 'back' ? 'is back at their pot soon' : 'is out'}` });
       if (victim === this.player) {
         this.spectator.focusNext = killer && killer.alive ? killer : null;
-        if (back === 'back') this.hud.banner('Splatted!', 'Back at your pot in 5 s', 2.4);
-        else if (back === 'wait') this.hud.banner('Splatted!', 'Your pot is being carried: you\'re back if its carrier goes down', 3);
+        if (back === 'back') this.feel.event('splatted', { title: 'Splatted!', sub: 'Back at your pot in 5 s', dur: 2.4 });
+        else if (back === 'wait') this.feel.event('splatted', { title: 'Splatted!', sub: 'Your pot is being carried: you\'re back if its carrier goes down', dur: 3 });
         else this.onMatchEvent?.('playerDown', { killer, placement: victim.placement, food, note: 'Your pot is gone, so no more respawns.' });
       }
       this.pots._checkWin();
       return;
     }
-    if (killer === this.player) this.hud.banner('Splat!', `${esc(victim.name)} is out · ${this.aliveCount()} left`, 1.6);
+    if (mine) this.feel.splat({ ...mine, note: `${esc(victim.name)} is out`, left: this.aliveCount() });
     if (victim === this.player) {
       this.spectator.focusNext = killer && killer.alive ? killer : null;
       const mates = this.teamSize > 1 && this.actors.some((a) => a.alive && a.team === victim.team);
@@ -997,6 +1013,26 @@ export class Game {
     this.onMatchEvent?.('over', { winner: w, team: T?.name, won });
   }
 
+  // (0.95) A splat pays, for a Titan this game decides about: a snack and all its stamina. Whoever wore the
+  // victim down for them gets an assist. (Not in Gone Rotten or the Test World.)
+  _reward(killer, victim) {
+    if (this.arena.rottenMode || this.sandbox.active) return;
+    if (killer.alive && this.authFor(killer)) {
+      const n = killer.snack(killer.maxHp * (killer === this.player ? SNACK : SNACK_BOT));
+      if (killer === this.player && n > 0) this.feel.yum(n);
+    }
+    this._assist(victim, killer);
+  }
+  // (mine only, worked out here from the hits I saw land)
+  _assist(victim, killer) {
+    const P = this.player;
+    if (!P || !killer || killer === P || victim === P || this.arena.rottenMode || this.sandbox.active) return;
+    if (this.teammates(P, victim) || dealtBy(victim, P, this.time) < victim.maxHp * ASSIST) return;
+    this.wallet?.earn(ASSIST_COINS);
+    if (P.alive) P.heal(ASSIST_HP);
+    this.feel.assist({ victim, coins: ASSIST_COINS });
+  }
+
   // Another player's game says they were knocked out (online).
   remoteKnockout(victim, killer, food) {
     if (victim.alive) { victim.alive = false; victim.splatOut(killer); }
@@ -1005,12 +1041,10 @@ export class Game {
     victim.koBy = killer;
     this._feed(victim, killer, food);
     this.arena.onRemoteKill(victim, killer);
+    if (killer) this._reward(killer, victim); // (0.95)
     if (killer === this.player) {
       this.player.kills++;
-      this.hud.banner('Splat!', `${esc(victim.name)} is out`, 1.6);
-      this.sfx.play('headshot', null, 0.8);
-      this.camfx.splat(false); // (0.86; online the match can't slow down for you)
-      this._mySplat(victim, food); // (0.89)
+      this.feel.splat({ ...this._mySplat(victim, food), note: `${esc(victim.name)} is out` });
     }
   }
 
@@ -1024,6 +1058,7 @@ export class Game {
       else html = `${kName} <em>${Object.hasOwn(FEED_VERB, food) ? FEED_VERB[food] : 'splatted'}</em> ${vName}`;
     } else {
       html = food === 'burner' ? `${vName} got cooked on the burner`
+        : food === 'roast' ? `${vName} got too hot and burned out`
         : food === 'tide' ? `${vName} ${victim === this.player && !this.online ? 'were' : 'was'} washed away by the Soap Tide` : `${vName} splatted out`;
     }
     const mine = victim === this.player || killer === this.player;
@@ -1055,9 +1090,7 @@ export class Game {
     if (reel && !reel.live) { this.ghosts.clear(); reel.update(realDt); return; } // (0.36) a highlight reel: the match waits
     reel?.unpose(); // (0.38) online the match goes on under the reel: its own state back before it steps
     let total = this.paused ? 0 : Math.min(realDt, 0.1);
-    const nowMs = performance.now();
-    if (nowMs < this.hitStopUntil) total *= 0.08; // local hit-stop on heavy hits
-    else if (nowMs < this.slowUntil) { const k = 1 - (this.slowUntil - nowMs) / this.slowLen; total *= lerp(this.slowMin, 1, k * k); } // (0.86) easing back to full speed
+    total *= this.feel.timeScale(performance.now()); // (a hit-stop, slow motion: feel.js)
     // Up to 3 fixed substeps of <= 1/30 s, so a slow device plays at normal speed.
     const steps = Math.min(3, Math.max(1, Math.ceil(total * 30 - 1e-6)));
     const dt = total / steps;
@@ -1086,6 +1119,7 @@ export class Game {
     this._blobShadows();
     const held = this.player?.alive ? this.player.selected()?.id : null;
     this.lockCandidate = held === 'chili' ? this.lockTarget(this.player) : null;
+    this.feel.update(realDt);
     this.hud.update(this, realDt);
     this.pots.updateVisual(realDt, this.camera, this.hud);
     renderTeamBar(this, document.getElementById('teamBar'), this.teamBar);
@@ -1114,6 +1148,7 @@ export class Game {
     } else if (this.state === 'play') {
       if (!this.arena.active && !this.sandbox.active) this._tideUpdate(dt); // (no Soap Tide in Squads, King of the Utensil or the Test World)
     }
+    if (this.state === 'play') this._sides();
     this.arena.update(dt);
     if (this.sandbox.active) this.sandbox.update(dt);
     this.projectiles.update(dt);
@@ -1139,15 +1174,13 @@ export class Game {
     const P = TIDE_PHASES[T.phase];
     T.t -= dt;
     if (T.mode === 'wait') {
+      if (this.finalBite && !T.longer && T.phase === TIDE_PHASES.length - 1) { T.longer = true; T.t += FINAL_WAIT - P.wait; } // (0.95: the last two get a little longer)
+      if (T.t <= DROP_BEFORE && T.dropped !== T.phase) { T.dropped = T.phase; this._groceryDrop(T.to); } // (0.95: before it moves, not as it does)
       if (T.t <= 0) {
         T.mode = 'shrink'; T.t = P.shrink;
         T.from = { x: T.x, z: T.z, r: T.r };
-        const slack = Math.max(0, T.r - P.r);
-        const a = rand(0, Math.PI * 2), d = rand(0, slack * 0.8);
-        T.to = { x: clamp(T.x + Math.cos(a) * d, -170, 170), z: clamp(T.z + Math.sin(a) * d, -110, 130), r: P.r };
         T.dps = P.dps;
         this.sfx.play('tide', null, 0.7);
-        this._groceryDrop(T.to);
         if (this.player) this.hud.banner('The Soap Tide is rising', 'Get inside the circle', 2);
       }
     } else {
@@ -1155,10 +1188,54 @@ export class Game {
       T.x = lerp(T.from.x, T.to.x, k); T.z = lerp(T.from.z, T.to.z, k); T.r = lerp(T.from.r, T.to.r, k);
       if (T.t <= 0) {
         T.phase++;
-        if (T.phase < TIDE_PHASES.length) { T.mode = 'wait'; T.t = TIDE_PHASES[T.phase].wait; }
+        if (T.phase < TIDE_PHASES.length) { T.mode = 'wait'; T.t = TIDE_PHASES[T.phase].wait; this._nextCircle(); }
       }
     }
     this.world.setTide(T.x, T.z, T.r);
+  }
+
+  // (0.95) Does the Soap Tide run in this mode? (Not on the clock, nor in Cooking Pot Wars or the Test World.)
+  _hasTide() { return !this.arena.active && this.mode !== 'pots' && this.mode !== 'sandbox'; }
+  // A fresh match or round: nothing left of the last one's circle, nor of its final.
+  _newTide() {
+    const T = this.tide;
+    T.to = null; T.from = null; T.dropped = -1; T.longer = false;
+    this.maxSides = 0; this.finalBite = false; this.sidesAt = 0;
+  }
+  // (0.95) Where the soap closes in to next: chosen as each wait starts, so you can plan for it. The middle
+  // moves no further than keeps the edge at a run.
+  _nextCircle() {
+    const T = this.tide, P = TIDE_PHASES[T.phase];
+    if (!P || !this._hasTide()) { T.to = null; return; }
+    const slack = Math.max(0, T.r - P.r);
+    const a = rand(0, Math.PI * 2), d = rand(0, Math.min(slack * 0.8, Math.max(0, TIDE_SPEED * P.shrink - slack)));
+    T.to = { x: clamp(T.x + Math.cos(a) * d, -170, 170), z: clamp(T.z + Math.sin(a) * d, -110, 130), r: P.r };
+  }
+  // (0.95) How many sides are left, and the Final Bite when it's down to two (online the host says when).
+  _sides() {
+    if (this.arena.active || this.sandbox.active || this.pots.active || this.time < this.sidesAt) return;
+    this.sidesAt = this.time + 0.1;
+    const n = sidesLeft(this);
+    this.maxSides = Math.max(this.maxSides, n);
+    if (n === 2 && this.maxSides >= FINAL_FROM && (!this.online || this.net?.isHost)) this._setFinal(true);
+  }
+  _setFinal(on) {
+    if (on === this.finalBite) return;
+    this.finalBite = on;
+    if (!on) return;
+    if (this.player) this.feel.event('final', { title: 'Final Bite!', sub: `${this.teamSize > 1 ? 'Two teams' : 'Two'} left · every hit does 20% more`, dur: 2.4 });
+    if (this.mode === 'chef' || (this.online && !this.net?.isHost)) return;
+    // three foods come down between the two sides
+    const one = this.actors.find((a) => a.alive);
+    const two = one && this.actors.find((a) => a.alive && a !== one && !this.teammates(one, a));
+    if (!two) return;
+    const T = this.tide, mid = _t.addVectors(one.pos, two.pos).multiplyScalar(0.5);
+    const d = Math.hypot(mid.x - T.x, mid.z - T.z), in0 = Math.max(0, T.r * 0.8);
+    if (d > in0) { mid.x = T.x + ((mid.x - T.x) / d) * in0; mid.z = T.z + ((mid.z - T.z) / d) * in0; } // (not in the soap)
+    for (let i = 0, k = 0; i < 24 && k < 3; i++) {
+      const s = 2.5 + i * 0.7, ang = i * 2.1;
+      if (this._dropFood(mid.x + Math.cos(ang) * s, mid.z + Math.sin(ang) * s, i > 11)) k++;
+    }
   }
 
   // Grocery drops (GDD 3.2): fresh food falls from the ceiling inside the next safe zone.
@@ -1168,13 +1245,19 @@ export class Game {
     for (let i = 0; i < n; i++) {
       const ang = rand(0, Math.PI * 2), d = Math.sqrt(Math.random()) * Math.max(4, zone.r * 0.85);
       const x = zone.x + Math.cos(ang) * d, z = zone.z + Math.sin(ang) * d;
-      const top = groundHeight(x, z, 500, 0, 1);
-      const floorish = groundHeight(x, z, top + 0.1);
-      if (top > floorish + 1) continue; // landed on something tall: skip this one
-      const id = randomFoodId();
-      this.items.share(null, id, pickupAmmo(id), _o.set(x, top + 45 + rand(0, 15), z), _v.set(0, -6, 0)); // (online: the host's, for everyone)
+      this._dropFood(x, z);
     }
-    if (this.player) this.hud.toast('Grocery drop inside the circle');
+    this._groceryNotice();
+  }
+  _groceryNotice() { if (this.player && this.mode !== 'chef') this.hud.toast('Grocery drop inside the circle'); }
+  // One food falls from the ceiling at a spot (not onto something tall, unless it may). False: not there.
+  _dropFood(x, z, anywhere = false) {
+    const top = groundHeight(x, z, 500, 0, 1);
+    const floorish = groundHeight(x, z, top + 0.1);
+    if (top > floorish + 1 && !anywhere) return false;
+    const id = randomFoodId();
+    this.items.share(null, id, pickupAmmo(id), _o.set(x, top + 45 + rand(0, 15), z), _v.set(0, -6, 0)); // (online: the host's, for everyone)
+    return true;
   }
 
   _tideBubbles() {

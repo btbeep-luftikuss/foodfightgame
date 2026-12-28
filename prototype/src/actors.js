@@ -24,6 +24,7 @@ const RADIUS = 0.45, HEIGHT = 1.95;
 const _v = new THREE.Vector3(), _f = new THREE.Vector3(), _r = new THREE.Vector3();
 const _dd = new THREE.Vector3(), _dc = new THREE.Vector3(), _pc = new THREE.Vector3();
 const PAD_EASE = 0.15; // (0.88) seconds to ease a launch from the pad's rim onto its arc from the middle
+const SQUASH_T = 0.16; // (0.95) seconds a solid hit squashes them for
 const _poseSph = new THREE.Sphere(), _us = new THREE.Vector3();
 const _bsd = new THREE.Vector3(), _bsp = new THREE.Vector3(), _bsv = new THREE.Vector3();
 let _bsc = null;
@@ -87,6 +88,11 @@ export class Actor {
     Utensils.emptyKit(this); this.uRel = null; this.chargeLen = 0; this.releaseQueued = false;
     this.tdash = null; this.smash = null; this.channel = null; this.extVel.set(0, 0, 0); this.tpAim = null; // ultimate alts (abilities.js)
     this.padUntil = 0; // flying a launch pad's arc
+    this.launchedAt = -99; this.launchedUntil = -99; this.launchedFood = null; this.comboAt = -99; // (0.95) sent flying by a blast; the last combo on them (combat.js)
+    this.squashAt = -9; // (0.95) a solid hit squashed them
+    this.burnBy = null; this.burnFood = null; // (0.95) who set them alight, with what ('burner': the stove)
+    this.snackLeft = 0; this.snackRate = 0; this.snackDmg = 0; // (0.95) health still to come for a splat
+    this.hitLog = []; // (0.95) what hit them in the last 10 s
     this.root.visible = true;
     this._refreshHeld();
   }
@@ -257,7 +263,14 @@ export class Actor {
     this.hitFlash = 1;
     this.noiseAt = this.game.time; // getting splatted is loud
     if (this.eat) this.eat.dmg += amount;
+    if (this.snackLeft > 0 && (this.snackDmg += amount) >= 25) this.snackLeft = 0; // (0.95: a real fight ends the snack)
     return amount;
+  }
+  // (0.95) A splat's reward: n health over the next 2 s, and all your stamina. Returns how much of it you can use.
+  snack(n) {
+    this.stamina = STAMINA_MAX;
+    this.snackLeft += n; this.snackRate = this.snackLeft / 2; this.snackDmg = 0;
+    return Math.min(n, Math.max(0, this.maxHp - this.hp));
   }
   heal(n) { this.hp = Math.min(this.maxHp, this.hp + n); }
   addSticky(amt, dur) {
@@ -271,8 +284,18 @@ export class Actor {
     const t = this.game.time;
     this.wetUntil = Math.max(this.wetUntil, t + dur);
     this.sticky.length = 0; this.juicedUntil = 0; this.burnUntil = 0; this.surfaceSlowUntil = 0;
+    this.burnBy = null; this.burnFood = null;
   }
-  burn(dur) { if (this.isRemote) { this.game.net?.noteStatus(this, { b: dur }); return false; } if (this.game.inertHit) return false; if (!this.isWet()) this.burnUntil = Math.max(this.burnUntil, this.game.time + dur); }
+  // On fire. by: whoever lit it (0.95: its damage and the splat are theirs), with which food. Lit again while
+  // still burning by nobody in particular: it stays the first one's fire.
+  burn(dur, by = null, foodId = null) {
+    if (this.isRemote) { this.game.net?.noteStatus(this, { b: dur }); return false; } if (this.game.inertHit) return false;
+    if (this.isWet()) return;
+    if (by && by !== this && this.game.teammates(this, by)) return; // (your own team's fire does nothing, and never takes over an enemy's)
+    if (!this.isBurning()) { this.burnBy = null; this.burnFood = null; }
+    if (by && by !== this) { this.burnBy = by; this.burnFood = foodId || 'chili'; } else if (foodId && !this.burnBy) this.burnFood = foodId;
+    this.burnUntil = Math.max(this.burnUntil, this.game.time + dur);
+  }
   knock(v) {
     if (this.isRemote) { this.game.net?.noteStatus(this, { k: [v.x, v.y, v.z] }); return false; } if (this.game.inertHit) return false; // remote Titans are moved by their own player's game
     this.vel.add(v);
@@ -375,13 +398,17 @@ export class Actor {
     // environment
     if (this.onGround && W.inWater(this.pos)) this.setWet(4);
     if (this.onGround && W.onBurner(this.pos)) {
-      this.envAcc += 20 * dt; this.burn(3);
+      this.envAcc += 20 * dt; this.burn(3); if (this.isBurning()) { this.burnBy = null; this.burnFood = 'burner'; } // (0.95: the stove's fire now)
       if (this.envAcc >= 5) { g.damage(this, this.envAcc, null, 'burner'); this.envAcc = 0; }
     }
     if (this.isBurning()) {
       this.burnAcc += 4 * dt;
-      if (this.burnAcc >= 2) { g.damage(this, this.burnAcc, null, 'burning'); this.burnAcc = 0; }
+      if (this.burnAcc >= 2) { g.damage(this, this.burnAcc, this.burnBy, 'burning', { dot: true }); this.burnAcc = 0; }
       if (Math.random() < dt * 12) g.fx.burst('ember', this.center(_v));
+    }
+    if (this.snackLeft > 0) { // (0.95) a snack for a splat
+      const n = Math.min(this.snackLeft, this.snackRate * dt);
+      this.snackLeft -= n; this.heal(n);
     }
     const honey = this.onGround && this.glaze < 100 ? W.inHoney(this.pos) : null;
     if (honey && honey.cap > 0) {
@@ -392,7 +419,7 @@ export class Actor {
     }
     const tide = g.tide;
     if (tide && Math.hypot(this.pos.x - tide.x, this.pos.z - tide.z) > tide.r) {
-      this.tideAcc += tide.dps * dt; this.setWet(2);
+      this.tideAcc += tide.dps * (tide.phase >= tide.phases.length ? 2 : 1) * dt; this.setWet(2); // (0.95: twice as strong once the circle has closed: eating bananas could keep up with it for ever)
       if (this.tideAcc >= 3) { g.damage(this, this.tideAcc, null, 'tide'); this.tideAcc = 0; }
       if (Math.random() < dt * 8) g.fx.burst('bubbles', this.center(_v));
     }
@@ -517,7 +544,7 @@ export class Actor {
 
   _land(fall, gy) {
     const g = this.game;
-    this.gliding = false;
+    this.gliding = false; this.launchedUntil = -99; // (0.95: back on the ground: no longer sent flying)
     this.landT = 0; this.landK = clamp(0.3 + fall / 14, 0.3, 1); // (0.93) the knees give (more from higher)
     if (this.smash) { g.abilities.smashLand(this, gy); return; } // Melon Smash: no stun, just the shockwave
     if (fall > 6) { this.squash = Math.min(1, fall / 25); g.fx.burst('dust', this.pos, Math.min(2, fall / 15)); }
@@ -568,6 +595,12 @@ export class Actor {
     const chargeLen = this.chargeLen = Math.max(food.charge, rule ? rule.need : 0);
     if (food.auto) { // rapid fire: keeps firing while held
       if (it.primary) this._release(food, 1);
+    } else if (g.utensils.autoCharge?.(this, slot.id)) { // (0.95) the Knife with a carrot: hold, and it charges, lets go by itself when full, and charges again
+      if (it.primary) {
+        if (!this.charging) { this.charging = true; this.chargeT = 0; this.releaseQueued = false; }
+        this.chargeT += dt;
+        if (this.chargeT >= chargeLen) this._release(food, 1);
+      } else if (this.charging) this._release(food, food.charge > 0 ? clamp(this.chargeT / food.charge, 0, 1) : 1); // (let go early: a quick one)
     } else if (g.utensils.rapid(this, slot.id)) { // (0.83) the Knife: hold to rapid-fire (no charging up)
       this.charging = false;
       if (it.primary) { this._release(food, 0.7); this.recoverUntil = Math.max(this.recoverUntil, now + 0.22); }
@@ -743,6 +776,8 @@ export class Actor {
     this.squash = Math.max(0, this.squash - dt * 4);
     const sq = this.squash * 0.35;
     this.body.scale.set(1 + sq * 0.6, 1 - sq + (this.charging && this.selected()?.id === 'soda' ? Math.sin(t * 40) * 0.02 : 0), 1 + sq * 0.6);
+    const hu = (t - this.squashAt) / SQUASH_T; // (0.95) a solid hit: flat and wide, then springing back past straight
+    if (hu >= 0 && hu < 1) { const k = (1 - hu) ** 2 * Math.cos(hu * 4.6), s = this.body.scale; s.y *= 1 - 0.15 * k; s.x *= 1 + 0.12 * k; s.z *= 1 + 0.12 * k; }
     this.body.position.y = 0;
 
     // lean into movement, lie flat when slipped, tumble when dodging

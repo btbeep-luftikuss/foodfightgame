@@ -115,7 +115,7 @@ export class PotWars {
       if (!a.isRemote) this._setHp(a);
     }
     if (this.auth) for (let i = 0; i < 12; i++) g.utensils.drop(randomUtensilId(), g.world.randomOpenSpot(null, 6)); // utensils lie around the map
-    Object.assign(g.tide, { r: 330, phase: g.tide.phases.length, mode: 'wait', t: 0 }); // no Soap Tide
+    Object.assign(g.tide, { r: 330, phase: g.tide.phases.length, mode: 'wait', t: 0, to: null }); // no Soap Tide
     g.world.setTide(0, 0, 330);
     if (g.player?.team != null && (g.player.alive || !g.online)) {
       g.hud.banner('Cooking Pot Wars', `You're on ${TEAMS[g.player.team].name}. Press G where you want your team's pot (30 s)`, 4);

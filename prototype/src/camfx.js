@@ -23,6 +23,7 @@ import * as THREE from 'three';
 import { clamp, damp } from './core.js';
 
 const DEG = Math.PI / 180;
+const MAX_TURN = 1.3 * DEG; // (0.95) however much comes at once, the view never turns further than this
 
 // A damped spring at rest at 0. kick(peak): pushed so its first swing reaches about `peak`.
 class Spring {
@@ -269,10 +270,16 @@ export class CamFX {
     if (L <= 0) return 0;
     const tr = Math.min(1, shakeAmt), s = Math.pow(tr, 1.5) * L, t = this.t;
     const turn = fp ? 1 : 0.8; // (third person: the camera is further back, so turns read bigger)
-    const pitch = (this.pitch.x * L + wave(t, 1.3) * 1.8 * DEG * s) * turn;
-    const yaw = (this.yaw.x * L + wave(t, 7.9) * 1.8 * DEG * s) * turn;
-    _e.set(pitch, yaw, 0, 'YXZ');
-    cam.quaternion.multiply(_q.setFromEuler(_e));
+    const pitch = clamp((this.pitch.x * L + wave(t, 1.3) * 1.8 * DEG * s) * turn, -MAX_TURN, MAX_TURN);
+    const yaw = clamp((this.yaw.x * L + wave(t, 7.9) * 1.8 * DEG * s) * turn, -MAX_TURN, MAX_TURN);
+    // (0.95) added to where the view already points: a turn on top of a view tipped up or down used to tilt the
+    // horizon a little (looking straight up or down there's no saying which way that is: the old way there)
+    _e.setFromQuaternion(cam.quaternion, 'YXZ');
+    if (Math.abs(_e.x) < 1.5) {
+      if (Math.abs(_e.z) < 1e-4) _e.z = 0;
+      _e.x = clamp(_e.x + pitch, -1.55, 1.55); _e.y += yaw;
+      cam.rotation.copy(_e);
+    } else cam.quaternion.multiply(_q.setFromEuler(_e.set(pitch, yaw, 0, 'YXZ')));
     // (0.88) the eyes move a little in first person; in third person the camera stays where it was placed
     // (clear of walls) and only dips a touch on a landing
     if (fp) _v.set(wave(t, 2.7) * 0.05 * s, wave(t, 5.6) * 0.05 * s, this.back.x * L * 0.45).applyQuaternion(cam.quaternion);

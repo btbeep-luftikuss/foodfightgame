@@ -21,6 +21,7 @@
 // other hit ("victim-side"). Thrown ability foods (the storm ball, the juice ball, the teleport
 // carrot) are ordinary throws.
 import * as THREE from 'three';
+import { launched } from './combat.js';
 import { G, clamp, rand, forwardOf, groundHeight, hasLineOfSight, solidAt, resolveHorizontal, solveLob, FLOOR_BOUNDS } from './core.js';
 import { lobDir } from './foods.js';
 
@@ -124,6 +125,7 @@ export class Abilities {
     g.damage(t, 16, a, 'bat');
     if (!t.alive) return;
     t.knock(_v.set(dir.x * 26, 12, dir.z * 26));
+    launched(t, 12, g.time, 'bat'); // (0.95: hit them again in the air: a combo)
     if (!t.isRemote) t.knockUntil = g.time + 1.1; // (a long flight: no braking until they land)
     g.floatText(t, 'HOME RUN!', 'crit');
     g.fx.burst('jump', t.center(_c), 1.4);
@@ -158,15 +160,7 @@ export class Abilities {
     if (e) e.until = this.game.time + dur; else a.sticky.push({ amt, until: this.game.time + dur, key });
   }
   // Feel it: for the player who used the ability (camera kick, shake, hit-stop, a coloured flash).
-  punch(a, { fov = 0, shake = 0, stop = 0, flash = null, call = null } = {}) {
-    const g = this.game;
-    if (a !== g.player) return;
-    if (fov) g.fovKick = clamp((g.fovKick || 0) + fov, -14, 22);
-    if (shake) g.fx.shake(shake);
-    if (stop) g.hitStopUntil = Math.max(g.hitStopUntil, performance.now() + stop);
-    if (flash) g.hud.ultFlash?.(flash);
-    if (call) g.hud.ultCall?.(call, flash);
-  }
+  punch(a, o) { if (a === this.game.player) this.game.feel.punch(o); } // (0.95: feel.js)
   // Everyone near a big hit feels it a little.
   _rumble(pos, amt, range = 40) {
     const d = this.game.camera.position.distanceTo(pos);
@@ -189,6 +183,7 @@ export class Abilities {
       let nx = d > 0.05 ? dx / d : rand(-1, 1), nz = d > 0.05 ? dz / d : rand(-1, 1);
       if (dir) { nx += dir.x * 1.2; nz += dir.z * 1.2; const l = Math.hypot(nx, nz) || 1; nx /= l; nz /= l; }
       b.knock(_v.set(nx * push * k, up * (0.55 + 0.45 * k), nz * push * k));
+      launched(b, up * (0.55 + 0.45 * k), g.time, foodId);
       onHit?.(b, k);
     }
     return hits;
@@ -479,6 +474,7 @@ export class Abilities {
         if (!b.alive) continue;
         const side = Math.sign(L.dir.x * dz - L.dir.z * dx) || 1; // thrown to the side the Titan is on
         b.knock(_v.set(-L.dir.z * side * 9 + L.dir.x * 5, 12, L.dir.x * side * 9 + L.dir.z * 5));
+        launched(b, 12, g.time, 'spikes');
         g.floatText(b, 'SKEWERED!', 'crit');
         this._rumble(sp.p, 0.15);
       }
@@ -669,7 +665,7 @@ export class Abilities {
         const dist = _d.length();
         if (dist > 7.5 || _d.dot(dir) / (dist || 1) < 0.85 || !hasLineOfSight(from, _c)) continue;
         g.damage(b, 4.5, a, 'flames');
-        b.burn(2.5);
+        b.burn(2.5, a, 'flames');
       }
     }
     // flames left burning on the ground along the cone
@@ -712,7 +708,7 @@ export class Abilities {
       if (Math.abs(b.pos.y - f.pos.y) > 1.5 || Math.hypot(b.pos.x - f.pos.x, b.pos.z - f.pos.z) > f.r) continue;
       const acc = (f.acc.get(b) || 0) + 10 * dt;
       if (acc >= 3) { g.damage(b, acc, f.owner, 'flames'); f.acc.set(b, 0); } else f.acc.set(b, acc);
-      b.burn(2);
+      b.burn(2, f.owner, 'flames');
     }
     return true;
   }
@@ -722,7 +718,7 @@ export class Abilities {
   spicy(a) {
     const g = this.game;
     if (Math.random() >= 0.3 || a.isWet()) return;
-    a.burn(3);
+    a.burn(3, null, 'chili');
     g.fx.burst('fire', a.headPos(_c), 0.8);
     g.sfx.play('sizzle', a.pos, 0.9);
     g.floatText(a, 'TOO SPICY!', 'slip');

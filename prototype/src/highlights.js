@@ -87,7 +87,7 @@ const foodName = (id) => (FOODS[id]?.name || '').replace(/ies$/, 'y').replace(/s
 const danger = (food) => FOODS[food]?.dmg ?? 25; // (most foods work out their damage as they land)
 const mult = (n) => ['', '', 'Double', 'Triple', 'Quadruple'][n] || `${n}x`;
 // each food's splash (fx.js bursts), for the knockout's big one
-const BURST = { cucumber: 'cucumber', cukeslice: 'cukeslice', bat: 'jump', tomato: 'tomato', banana: 'banana', carrot: 'carrot', ice: 'ice', soda: 'soda', cheese: 'cheese', grapes: 'grape', grape: 'grape', chili: 'fire', cookie: 'crumb', watermelon: 'melon', melonchunk: 'melon', pineapple: 'pine', jelly: 'jelly', blueberry: 'berry', berry: 'berry' };
+const BURST = { roast: 'fire', cucumber: 'cucumber', cukeslice: 'cukeslice', bat: 'jump', tomato: 'tomato', banana: 'banana', carrot: 'carrot', ice: 'ice', soda: 'soda', cheese: 'cheese', grapes: 'grape', grape: 'grape', chili: 'fire', cookie: 'crumb', watermelon: 'melon', melonchunk: 'melon', pineapple: 'pine', jelly: 'jelly', blueberry: 'berry', berry: 'berry' };
 // (0.50) a splat by an ability (its damage's name): what it's called, its colour, the big word
 const ABILITY = {
   storm: ['Ice Storm', ULT_COLOR.ice, 'Blizzard!'], spikes: ['Spike Line', ULT_COLOR.pineapple, 'Skewered!'],
@@ -677,6 +677,7 @@ class Reel {
     for (const z of g.utensils.zones) if (z.mesh) list.push([z.mesh, z.mesh.visible]);
     for (const z of g.surface.zones) list.push([z.mesh, z.mesh.visible]);
     for (const v of g.abilities.vortices) list.push([v.group, v.group.visible]);
+    for (const m of g.utensils.lunch.meshes()) list.push([m, m.visible]); // (0.95: the Golden Lunchbox, and the beams over who holds a Legendary)
     for (const [m] of list) m.visible = false;
     return list;
   }
@@ -1536,7 +1537,7 @@ class Reel {
     if (cut) { this.cam.shot = si; this.cam.clip = this.ci; this.cam.rt = 0; } else if (this.stage === 'play') this.cam.rt += dt;
     if (!s.init) this._initShot(s);
     const rt = this.cam.rt, pos = _e, look = _f, star = hl.posAt(c.a, t, _a);
-    let fov = 50, from = star, roll = 0;
+    let fov = 50, from = star; // (0.95: and never tilted)
     if (s.type === 'flash') { // (0.46) a lead-up hit: close beside whoever it hits, the food coming in across the shot
       const B = hl.posAt(h.b, t, _c);
       if (h.path) pathAt(h.path, Math.max(h.path.s[0], h.ti - 0.15), _p); else hl.posAt(h.a, h.ti, _p);
@@ -1571,8 +1572,7 @@ class Reel {
       fov = t >= h.ti ? 44 : lerp(64, 46, ku);
       from = _p; // (walls: look from the food)
       if (this.stage === 'play' && !s.whoosh) { s.whoosh = true; this._sfx('whoosh', null, 0.75); }
-      roll = 0.07 * s.sg * (t >= h.ti ? 0.3 : 1);
-    } else if (s.type === 'two') { // from beside them all, drifting round, leaning to the splat after it lands
+    } else if (s.type === 'two') { // from beside them all, drifting round
       const pts = this._pts;
       pts.length = 0; pts.push(star);
       _c.set(0, 0, 0);
@@ -1600,7 +1600,6 @@ class Reel {
       pos.copy(C).addScaledVector(dirOf(s.az + 2.2 * (1 - Math.exp(-rt * 0.35)), 0.16, _w), 5.4); // (slowing as it goes round)
       look.copy(C).addScaledVector(UP, 0.05);
       fov = 48;
-      roll = -0.05;
     } else { // the hero shot: low, in front of whoever made the play, looking up at them, pushing in
       const Fe = hl.posAt(c.a, t, _c, false);
       const side = _g.set(-s.fw.z, 0, s.fw.x).multiplyScalar(s.sg), R = lerp(4.6, 3.9, smooth(rt / 2.2));
@@ -1629,13 +1628,12 @@ class Reel {
     if (pos.y < FLOOR_Y + 0.4) pos.y = FLOOR_Y + 0.4;
     // a cut between shots, smooth within one
     if (cut) {
-      this.cam.pos.copy(pos); this.cam.look.copy(look); this.cam.fov = fov; this.cam.roll = roll;
+      this.cam.pos.copy(pos); this.cam.look.copy(look); this.cam.fov = fov;
     } else {
       const r = s.type === 'bullet' ? 18 : s.type === 'hero' || s.type === 'setup' ? 12 : s.type === 'matrix' || (s.type === 'reveal' && !this.kos.has(h.b)) ? 10 : 6; // (0.47: over the shoulder keeps up with a dashing thrower)
       this.cam.pos.set(damp(this.cam.pos.x, pos.x, r, dt), damp(this.cam.pos.y, pos.y, r, dt), damp(this.cam.pos.z, pos.z, r, dt));
       this.cam.look.set(damp(this.cam.look.x, look.x, r, dt), damp(this.cam.look.y, look.y, r, dt), damp(this.cam.look.z, look.z, r, dt));
       this.cam.fov = damp(this.cam.fov, fov, 4, dt);
-      this.cam.roll = damp(this.cam.roll || 0, roll, 3, dt);
     }
     cam.position.copy(this.cam.pos);
     if (this.shake > 0) {
@@ -1643,7 +1641,6 @@ class Reel {
       cam.position.x += (Math.random() - 0.5) * k; cam.position.y += (Math.random() - 0.5) * k; cam.position.z += (Math.random() - 0.5) * k;
     }
     cam.lookAt(this.cam.look);
-    if (this.cam.roll) cam.rotateZ(this.cam.roll); // (a tilt while riding a throw, or circling a dodge)
     const f = this.cam.fov - this.punch * 9; // (the lens punches in on an impact)
     if (Math.abs(cam.fov - f) > 0.01) { cam.fov = f; cam.updateProjectionMatrix(); }
     _d.subVectors(this.cam.look, cam.position).setY(0).normalize();
