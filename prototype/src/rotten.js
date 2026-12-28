@@ -77,7 +77,7 @@ export class Rot {
     this.pick = -1;                               // what I picked to come back as
     this.book = new Map();                        // Titan -> its numbers for the winner screen
     this.inside = [];                             // who stood in the fridge when it closed
-    this.beatT = 0; this.near = 0; this.pingAt = 0; this.scentT = 0; this.fridgeT = -1;
+    this.beatT = 0; this.near = 0; this.pingAt = 0; this.scentT = 0; this.fridgeT = -1; this.fitFor = -1; this.fit = 1;
     for (const c of this.clouds) c.until = -1;
     this._stinkStep(0);
     this._cards(false); this._marks(null); this._mesh(false); this._lastMesh(null);
@@ -608,8 +608,9 @@ export class Rot {
     wall.material.opacity = 0.22 + Math.sin(t * 3) * 0.08;
     if (last && this.fitFor !== this.idx) { // (how much room there is over the zone: under the table it's a small fridge, hanging lower)
       this.fitFor = this.idx;
-      const up = raycastWorld(_v.copy(this.zone).setY(this.zone.y + 1), _w.set(0, 1, 0), 40);
-      this.fit = clamp(((up ? up.dist ?? up.t ?? 40 : 40) + 1 - 1.5) / (HANG + 14), 0.3, 1);
+      let up = 40;
+      for (const [x, z] of [[0, 0], [4, 4], [4, -4], [-4, 4], [-4, -4]]) up = Math.min(up, raycastWorld(_v.set(this.zone.x + x, this.zone.y + 1.8, this.zone.z + z), _w.set(0, 1, 0), 40) + 1.8);
+      this.fit = clamp((up - 1) / (HANG + 13.5), 0.35, 1);
     }
     const hang = HANG * (last ? this.fit : 1);
     const away = clamp((flat(g.camera.position, m.position) - 2.5) / 4, 0, 1); // (standing in the light: it doesn't tint everything)
