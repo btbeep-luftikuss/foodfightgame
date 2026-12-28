@@ -641,10 +641,11 @@ export function makeOutfit(id) {
 export function dress(rig, id, who) {
   const s = SKIN_BY_ID[id] || SKIN_BY_ID.chef;
   const shirt = s.color || who.baseColor;
+  const rot = who.rotten, own = (c) => (rot && c && c === s.tone ? who.tone : c); // (0.97: gone Rotten: green all over, a skin with a skin colour of its own too)
   rig.setLook({
-    tone: s.tone || who.tone, shirt, accent: s.accent, collar: s.collar, sleeves: s.sleeves || 'short', gloves: s.gloves,
-    pants: s.belly || '#35486e', boots: s.boots, belt: s.belt, buckle: s.buckle, shoes: s.shoes || who.shoes, soles: s.soles, laces: s.laces,
-    hair: who.hairColor, iris: s.iris || who.iris, lips: s.lips, glow: s.glow, eyeGlow: s.eyeGlow, rm: s.rm,
+    tone: rot ? who.tone : s.tone || who.tone, shirt: own(shirt), accent: s.accent, collar: s.collar, sleeves: s.sleeves || 'short', gloves: own(s.gloves),
+    pants: own(s.belly) || '#35486e', boots: s.boots, belt: s.belt, buckle: s.buckle, shoes: s.shoes || who.shoes, soles: s.soles, laces: s.laces,
+    hair: who.hairColor, iris: rot ? who.iris : s.iris || who.iris, lips: s.lips, glow: s.glow, eyeGlow: s.eyeGlow, rm: s.rm,
   });
   let hair = s.hideHair ? null : s.hair || who.hairStyle;
   if (hair === 'afro' && s.parts && s.id !== 'chef' && s.id !== 'galaxy') hair = 'curly'; // headbands, masks and ears need smaller hair

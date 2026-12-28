@@ -76,7 +76,8 @@ You play one Tiny Titan against 11 bots across the whole Grand Kitchen. You drop
 - **The last one Fresh** gets full health, takes 40% less, hits 50% harder, runs a little faster, claims faster and never runs out of food. A golden light shows everyone where they are.
 - **Looks and sounds:** green skin, yellow eyes, mushrooms on head and back, a hunched run with the arms out, a flat-out leap; a growl, a chomp and a gurgle, all made in code.
 - **The last card** names who stayed Fresh the longest, the zone hero, the mould buster and the best hunter.
-- **Measured** with bot matches on all three maps: 40 on Medium, 20 won by each side; 14 on Easy, 8 to the Fresh; 10 on Hard, 4 to the Fresh. A match takes 2:07 on average (0.96: 2:04, 28 matches, 8 won by the Fresh).
+- **No endless matches:** from 1:40 on, zones fill faster and bites hurt more, bit by bit.
+- **Measured** with bot matches: 56 on Medium over all three maps, 33 won by the Fresh and 23 by the Rotten, 2:05 long on average and 3:17 at most (0.96: 28 matches, 8 won by the Fresh, 2:04 and 3:18). On Easy the Fresh won 8 of 14, on Hard 4 of 10 (both just before that last change).
 
 **Version 0.96: you can tell what's happening**
 

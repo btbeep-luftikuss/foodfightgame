@@ -1,8 +1,7 @@
 // Bundles the game into single self-contained HTML files (no CDN needed at runtime):
 //   dist/tiny-titans.html  - a complete page you can open from any static host
 //   ../docs/play/index.html - the full page again, for the public game site (GitHub Pages)
-//   dist/artifact.html     - the same content without the <html>/<head>/<body> wrapper,
-//                            for hosts that supply their own document skeleton
+//   dist/artifact.html     - the page for claude.ai: the same content in the plain wrapper it has always had there
 import { build, transform } from 'esbuild';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 
@@ -40,7 +39,11 @@ const fragment = full
 await mkdir(new URL('dist/', root), { recursive: true });
 if (PROFILE) { await writeFile(new URL('dist/profile.html', root), full); console.log('built dist/profile.html (unminified)'); process.exit(0); }
 await writeFile(new URL('dist/tiny-titans.html', root), full);
-await writeFile(new URL('dist/artifact.html', root), fragment);
+// (0.97: the wrapper is ours to supply now; and a few words on what the page is, for its search)
+const ABOUT = 'A 3D food fight game for the browser: tiny cartoon people throw giant food at each other on a kitchen floor, in a restaurant and in a backyard. Six modes against bots or friends online: last one standing, teams, and Gone Rotten, a zombie-tag chase where whoever is caught joins the hunters. Bright, chunky and silly; plays with mouse and keyboard or touch.';
+const page = `<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+${fragment.replace('</title>', () => `</title>\n<meta name="claude:search" content="${ABOUT}">`)}</body></html>`;
+await writeFile(new URL('dist/artifact.html', root), page);
 // the public game site (GitHub Pages serves the repository's docs/ folder)
 await mkdir(new URL('../docs/play/', root), { recursive: true });
 await writeFile(new URL('../docs/play/index.html', root), full);

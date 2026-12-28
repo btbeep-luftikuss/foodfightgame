@@ -19,7 +19,7 @@
 // the stink, the numbers for the winner screen) every game works out by itself from what it already sees.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { rand, clamp, groundHeight, forwardOf, hasLineOfSight, FLOOR_BOUNDS } from './core.js';
+import { rand, clamp, groundHeight, forwardOf, hasLineOfSight, raycastWorld, FLOOR_BOUNDS } from './core.js';
 import { dress } from './skins.js';
 import { HEAD_C, BONE_REST, headPoint } from './human.js';
 
@@ -88,6 +88,7 @@ export class Rot {
   // ---------------------------------------------------------------- questions
   get finale() { return this.claimed >= ROT.zones - 1; }
   fresh() { return this.game.actors.filter((a) => a.alive && !a.rotten); }
+  late() { return clamp((this.arena.clock() - 100) / 50, 0, 1); } // (a long match: zones fill faster and bites hurt more, so it ends)
   freshLeft() { let n = 0; for (const a of this.game.actors) if (a.alive && !a.rotten) n++; return n; }
   rottenLeft() { return this.game.actors.filter((a) => a.rotten && (a.alive || a.respawnAt || a.isRemote)).length; }
   stats(a) { let s = this.book.get(a); if (!s) this.book.set(a, (s = { fresh: 0, zone: 0, bites: 0, bursts: 0 })); return s; }
@@ -226,10 +227,10 @@ export class Rot {
       let fresh = 0, rot = 0;
       for (const a of g.actors) if (a.alive && this._in(a)) { if (a.rotten) rot++; else fresh++; }
       this.state = fresh && rot ? 2 : fresh ? 1 : 0; // (0 empty, 1 claiming, 2 contested)
-      if (this.state === 1) this.prog += dt * Math.min(2, 1 + 0.35 * (fresh - 1)) * (this.last ? LAST.claim : 1);
+      if (this.state === 1) this.prog += dt * Math.min(2, 1 + 0.35 * (fresh - 1)) * (this.last ? LAST.claim : 1) * (1 + this.late());
       else this.prog = Math.max(0, this.prog - dt * (this.state === 2 ? ROT.drain : ROT.decay));
       if (this.prog > 0) this.workedAt = now;
-      if (now - Math.max(this.zoneAt, this.workedAt) > ROT.move) { this._newZone(); this.moved++; } // (nobody has got anywhere with it: it moves)
+      if (now - Math.max(this.zoneAt, this.workedAt) > ROT.move * (1 - 0.4 * this.late())) { this._newZone(); this.moved++; } // (nobody has got anywhere with it: it moves)
       if (this.prog >= ROT.claim) {
         this.claimed++; this.prog = 0;
         if (this.claimed >= ROT.zones) this.winner = 'fresh'; else this._newZone();
@@ -343,7 +344,7 @@ export class Rot {
     const g = this.game, K = kindOf(a), P = g.player;
     const at = o.center(_w).clone();
     if (g.time < (o.spawnShieldUntil || 0)) return;
-    g.damage(o, K.bite, a, 'bite');
+    g.damage(o, K.bite * (1 + 0.4 * this.late()), a, 'bite');
     g.fx.spray('blobs', at, 14, { speed: 7, up: 4, colors: PUFF, size: 0.12, life: 0.6 });
     g.fx.spray('puffs', at, 5, { speed: 2.5, up: 1.5, colors: PUFF, size: 0.5, life: 0.35, grav: 0, grow: 1.6 });
     g.sfx.play('chomp', o.pos, a === P || o === P ? 1.2 : 0.9);
@@ -491,7 +492,7 @@ export class Rot {
     const was = a.rotLook || 0, rig = a.rig, K = want ? kindOf(a) : null;
     if (!was) a.rotScale = rig.object.scale.x;
     a.rotLook = want;
-    dress(rig, a.skinId, K ? { ...a.who, tone: K.tone, hairColor: '#4f5a26', iris: '#ffe23a' } : a.who);
+    dress(rig, a.skinId, K ? { ...a.who, rotten: true, tone: K.tone, hairColor: '#4f5a26', iris: '#ffe23a' } : a.who);
     rig.object.scale.setScalar((a.rotScale || 1) * (K ? K.size : 1));
     if (a.shrooms) { for (const m of a.shrooms) m.parent?.remove(m); a.shrooms = null; }
     if (K) {
@@ -577,7 +578,7 @@ export class Rot {
       if (!F) return;
       if (on && this.zone && over && this.winner === 'fresh' && F.visible && g.time - (this.fridgeAt ?? 0) < 4) { // (won: the door shuts, and off it goes)
         const u = g.time - this.fridgeAt;
-        F.userData.door.rotation.y = -2.1 * Math.max(0, 1 - u / 0.4); F.position.y = this.zone.y + HANG + Math.max(0, u - 0.5) ** 2 * 7;
+        F.userData.door.rotation.y = -2.1 * Math.max(0, 1 - u / 0.4); F.position.y = this.zone.y + HANG * (this.fit || 1) + Math.max(0, u - 0.5) ** 2 * 7;
       } else F.visible = false;
       return;
     }
@@ -605,9 +606,15 @@ export class Rot {
     fill.scale.setScalar(Math.max(0.001, k));
     ring.material.opacity = 0.75 + Math.sin(t * 5) * 0.2;
     wall.material.opacity = 0.22 + Math.sin(t * 3) * 0.08;
+    if (last && this.fitFor !== this.idx) { // (how much room there is over the zone: under the table it's a small fridge, hanging lower)
+      this.fitFor = this.idx;
+      const up = raycastWorld(_v.copy(this.zone).setY(this.zone.y + 1), _w.set(0, 1, 0), 40);
+      this.fit = clamp(((up ? up.dist ?? up.t ?? 40 : 40) + 1 - 1.5) / (HANG + 14), 0.3, 1);
+    }
+    const hang = HANG * (last ? this.fit : 1);
     const away = clamp((flat(g.camera.position, m.position) - 2.5) / 4, 0, 1); // (standing in the light: it doesn't tint everything)
     beam.material.opacity = (0.32 + Math.sin(t * 2.5) * 0.06 + (this.state ? 0.1 : 0)) * (0.12 + 0.88 * away); core.material.opacity = 0.7 * away;
-    beam.scale.set(1, last ? HANG / 120 : 1, 1); core.visible = !last; // (the fridge: only under it)
+    beam.scale.set(1, last ? hang / 120 : 1, 1); core.visible = !last; // (the fridge: only under it)
     if (!last) { if (this.fridge) this.fridge.visible = false; return; }
     const F = (this.fridge ||= makeFridge());
     if (!F.parent) g.scene.add(F);
@@ -615,8 +622,8 @@ export class Rot {
     if (!g.paused) this.fridgeT += Math.min(0.05, Math.max(0, t - (this.fridgeAt ?? t))); this.fridgeAt = t;
     const u = Math.min(1, this.fridgeT / 1.3), e = 1 - (1 - u) ** 3; // (it comes down out of the sky, then hangs there, bobbing)
     F.visible = true;
-    F.position.set(this.zone.x, this.zone.y + HANG + (1 - e) * 60 + Math.sin(t * 1.4) * 0.35 * e, this.zone.z);
-    F.rotation.y = t * 0.5;
+    F.position.set(this.zone.x, this.zone.y + hang + (1 - e) * 60 + Math.sin(t * 1.4) * 0.35 * e, this.zone.z);
+    F.rotation.y = t * 0.5; F.scale.setScalar(1.5 * this.fit);
     F.userData.door.rotation.y = -2.1 * Math.min(1, Math.max(0, (this.fridgeT - 1.2) / 0.5));
   }
 }

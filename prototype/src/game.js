@@ -484,6 +484,7 @@ export class Game {
     const R = this.round, rank = this.arena.ranking(), P = this.player;
     if (this.arena.rottenMode) { // (0.79) Gone Rotten: a side wins (the host says which)
       const win = name ?? (this.arena.rot.winner === 'fresh' ? ROT_SIDES[0] : ROT_SIDES[1]);
+      this.arena.rot.winner ||= win === ROT_SIDES[0] ? 'fresh' : 'rotten'; // (0.97: a guest's game knows it too)
       if (this.net?.isHost) { R.state = 'over'; R.t = 0; R.winner = win; R.fresh = false; }
       this.state = 'over';
       this.highlights.onOver();
