@@ -95,7 +95,7 @@ const MIN_SENT = 6;     // an event leaves the log once it went out this often a
 const BUDGET = 3900;    // bytes of one player's presence (the claude.ai room refuses over 4096)
 // (0.51) The game's version, in every update: players on different copies of the game (one browser still
 // showing an older one) play by different rules, so each is told to reload. Bump it with every release.
-export const NET_VERSION = 86; // (1.2: the Pan's swing) (0.98: the bots and the moves) (0.97: Gone Rotten made over) (0.96: the countdown fixes when the fight starts) (0.95: combos, fire that is someone's, the soap's next circle, the Golden Lunchbox) (0.94: the maps built again) (0.90: super moves acted out, 'aa') (0.88: a more crooked Blender) (0.83: the Cucumber; 0.84: cut into slices; 0.85: charged, the swing)
+export const NET_VERSION = 87; // (1.3.2: Gone Rotten: several zones at once) (1.2: the Pan's swing) (0.98: the bots and the moves) (0.97: Gone Rotten made over) (0.96: the countdown fixes when the fight starts) (0.95: combos, fire that is someone's, the soap's next circle, the Golden Lunchbox) (0.94: the maps built again) (0.90: super moves acted out, 'aa') (0.88: a more crooked Blender) (0.83: the Cucumber; 0.84: cut into slices; 0.85: charged, the swing)
 // What a hit did besides its damage, merged into the claim for it (freezes add up to 3, shoves add up)
 function mergeStatus(a, s) {
   for (const [k, v] of Object.entries(s)) {
@@ -270,6 +270,7 @@ export class Net {
     this.settings = { map: 'kitchen', mode: 'classic', team: 1, bots: 'medium' }; // what I'd host with
     this.teamPick = -1;           // the team I picked (-1: let the game choose)
     this.loadout = null;          // my 3 foods (picked after joining)
+    this.chefFoods = null;        // (1.3.2) and in Chef's Choice: 1 to 4 that never run out
     this.utensil = null;          // ... and my utensil
     this.ready = false;           // I want to play (false: only watching)
     this.votes = { mode: '', map: '', team: 0, bots: '' }; // (0.68) my votes in the lobby
@@ -375,6 +376,7 @@ export class Net {
   async connect(lobby, roomName, name, settings = {}) {
     this.settings = cleanRS({ ...this.settings, ...settings });
     this.loadout = Array.isArray(settings.loadout) && settings.loadout.length === 3 ? settings.loadout.filter((id) => FOODS[id]) : null;
+    this.chefFoods = Array.isArray(settings.chefFoods) && settings.chefFoods.length ? settings.chefFoods.filter((id) => FOODS[id]).slice(0, 4) : null;
     this.utensil = UTENSIL_BY_ID[settings.utensil] ? settings.utensil : null;
     this.joinedAt = performance.now();
     this.name = cleanName(name);
@@ -495,7 +497,7 @@ export class Net {
     msg.lm = this.isHost ? (g.world.landmark?.alive ? 1 : 0) : null; // (0.44) is the giant tomato standing (the host's says)
     msg.tm = this.isHost && g.mode === 'squads' ? this._squadTeams() : null; // (0.54) Squads: which team each player is on
     const RT = g.arena.rot; // (0.79) Gone Rotten: the zone, its claim, and who the host made an imposter
-    msg.rz = this.isHost && g.arena.rottenMode && g.round.id >= 0 && RT ? [g.round.id, RT.roles ? 1 : 0, RT.zone ? [r2(RT.zone.x), r2(RT.zone.y), r2(RT.zone.z)] : 0, r2(RT.prog), RT.claimed | 0, RT.state | 0, RT.idx | 0, RT.assigned.slice(-6)] : null;
+    msg.rz = this.isHost && g.arena.rottenMode && g.round.id >= 0 && RT ? [g.round.id, RT.roles ? 1 : 0, RT.zones.map((Z) => [Z.id, r2(Z.pos.x), r2(Z.pos.y), r2(Z.pos.z), r2(Z.prog), Z.state | 0]), RT.claimed | 0, RT.idx | 0, RT.doneId | 0, RT.moved | 0, RT.assigned.slice(-6)] : null;
     if (!this.isHost && t > (this.honeyT || 0)) {
       this.honeyT = t + 0.5;
       H.forEach((h, i) => { if (h.owed >= 1) { this.event('hd', i, Math.round(h.owed)); h.sent = (h.sent || 0) + h.owed; h.sentAt = t; h.owed = 0; } });
@@ -668,8 +670,8 @@ export class Net {
       this.hostSettings = top[3];
       this.hostRound = cleanRD(top[2].rd);
       const rz = top[2].rz; // (0.79) Gone Rotten
-      this.hostRot = Array.isArray(rz) ? { id: num(rz[0], 0, 1e6) | 0, roles: rz[1] === 1, zone: Array.isArray(rz[2]) ? { x: num(rz[2][0], -300, 300), y: num(rz[2][1], -40, 120), z: num(rz[2][2], -300, 300) } : null,
-        prog: num(rz[3], 0, ROT.claim), claimed: num(rz[4], 0, ROT.zones) | 0, state: num(rz[5], 0, 2) | 0, idx: num(rz[6], 0, 99) | 0, assigned: Array.isArray(rz[7]) ? rz[7].filter((x) => typeof x === 'string' && x.length < 80).slice(0, 6) : [] } : null;
+      this.hostRot = Array.isArray(rz) ? { id: num(rz[0], 0, 1e6) | 0, roles: rz[1] === 1, zones: (Array.isArray(rz[2]) ? rz[2] : []).filter(Array.isArray).slice(0, 4).map((q) => ({ id: num(q[0], 0, 999) | 0, x: num(q[1], -300, 300), y: num(q[2], -40, 120), z: num(q[3], -300, 300), prog: num(q[4], 0, ROT.claim), state: num(q[5], 0, 2) | 0 })),
+        claimed: num(rz[3], 0, ROT.zones) | 0, idx: num(rz[4], 0, 999) | 0, done: num(rz[5], 0, 999) | 0, moved: num(rz[6], 0, 999) | 0, assigned: Array.isArray(rz[7]) ? rz[7].filter((x) => typeof x === 'string' && x.length < 80).slice(0, 6) : [] } : null;
       this.hostNext = cleanNext(top[2].nx); // (0.68) the votes, as the host counts them
       const lb = top[2].lb;
       this.hostLobby = Array.isArray(lb) ? { phase: lb[0] === 1 ? 1 : 0, count: num(lb[1], -1, 60, -1), why: num(lb[2], 0, 3) | 0 } : null;

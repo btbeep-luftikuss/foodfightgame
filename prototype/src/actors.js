@@ -635,7 +635,7 @@ export class Actor {
   // kicked back from the feet, a whoosh and a squash as it starts; a trail of afterimages and puffs while it
   // lasts; a scuff of dust and a little squash when it brakes on the ground.
   _dashFx(dt, ghosts) {
-    const g = this.game, dashing = this.dashT > 0;
+    const g = this.game, dashing = this.dashT > 0, own = this === g.player && g.firstPerson && this.rotten; // (1.3.2: your own pounce through your own eyes: no smoke round your head)
     // (0.88) not while a highlight reel poses the Titans (it replays its own whooshes and puffs; the copies
     // froze or flickered) or the game is paused (copies and puffs piled up on real time)
     if (g.highlights.playing || g.paused) return;
@@ -649,13 +649,13 @@ export class Actor {
         this.squash = Math.max(this.squash, 0.5);
         this.ghostT = 0; this.dashPuffT = 0;
       } else if (this.onGround && this.alive) {
-        g.fx.burst('skid', this.pos);
+        if (!own) g.fx.burst('skid', this.pos);
         g.sfx.play('skid', this.pos, 0.7);
         this.squash = Math.max(this.squash, 0.3);
       }
     }
     if (!dashing) return;
-    if ((this.dashPuffT -= dt) <= 0) { this.dashPuffT = 0.03; if (this.rotten) g.arena.rot.trail(this.center(_dc)); else g.fx.burst('dash', this.center(_dc)); }
+    if ((this.dashPuffT -= dt) <= 0) { this.dashPuffT = 0.03; if (own) { /* nothing */ } else if (this.rotten) g.arena.rot.trail(this.center(_dc)); else g.fx.burst('dash', this.center(_dc)); }
     if ((this.ghostT -= dt) <= 0 && ghosts && this.root.visible && this.alive) {
       this.ghostT = g.quality.name === 'Low' ? 0.08 : 0.04;
       g.ghosts.spawn(this);

@@ -63,6 +63,15 @@ You play one Tiny Titan against 11 bots across the whole Grand Kitchen. You drop
 
 ## Run it
 
+**Version 1.3.2: pounce like a predator, two zones at once, 1 to 4 endless foods** (`src/pounce.js`, new; `src/rotten.js`, `src/viewmodel.js`, `src/camfx.js`, `src/main.js`, `src/net.js`)
+
+- **The pounce, from your own eyes** (Gone Rotten). Stalking: bare claws beside your food, and claw marks round the crosshair when a leap would reach a Fresh Titan. The leap: both arms reach out, claws spread, teeth at the edges of the view, a growl. The catch: the claws close on them, the world holds its breath for a moment, then they rip apart; your eyes come down level with your prey. A miss is two quick swipes at the air. No camera rolls. The damage and the reach are as they were. With Camera effects off there are no teeth and no dark edges.
+- **Two zones at a time** (`ROT.open`). The Fresh claim 6 zones, with two open at once, then the fridge alone. When one is claimed the next opens somewhere else; the other one keeps what it has. The Fresh split up or stay together, the Rotten have to choose what to guard, and so do the bots of both sides (`_zoneFor`).
+- **Kept even** (`Rotten.pace`): a zone fills more slowly while most of the Fresh are left and faster when few are. Bots against bots on Medium, before: the Fresh won 57% of 221 matches, 138 s on average. Now: 56% of 140, 136 s, and 50% to 59% on each map.
+- **Chef's Choice: 1 to 4 foods.** Pick how many, then which; the bots bring as many as you (online: as many as the host, and everyone picks their own number). A bot never has only foods that hardly hurt (Ice Cube, Cheese Wheel). The 3 stacks you bring online in the other modes are now a pick of their own.
+- **No team buttons where there's nothing to choose**: Squads, King of the Utensil and Gone Rotten, in the menu and in the lobby's votes. Cooking Pot Wars keeps a team size of its own: a look at that mode used to put Classic in Trios as well.
+- Everyone in an online room needs this version (`NET_VERSION` 87).
+
 **Version 1.3.1: a face for every skin, a loading screen, a leaderboard that folds away** (`src/heads.js`, `index.html`, `src/hud.js`, `src/main.js`)
 
 - **Faces.** Still carved and glowing, but every skin has an expression of its own instead of the same eyes and grin: the Head Chef a moustache, the Nori Ninja only two calm slits, the Space Sprout round eyes and an open mouth, Toastbot square lamps and a row of little lights, the Broccoli Bandit a look to the side, the Ice Cream Ace a wink, the Cupcake Cutie heart eyes, the Gingerbread Guard no smile at all. Outlines are darker and thicker, so that a face can be read from across the map. The Pumpkin Patch is as it was.

@@ -6,20 +6,21 @@ import { fpArmGeometry, FP_ARM_UP, FP_PALM_N, GRIP } from './human.js';
 import { makeUtensilMesh, utensilHold } from './utensil-models.js';
 import { fpPlace, ultWeight, ultSquash, ultLeft, newHands, ULT_BURST, SHOULDER_R, SHOULDER_L, basisInto, play, FP_THROW, FP_TOOL, throwStyle, toolUse } from './ultanim.js';
 import { PALETTE } from './fx.js';
+import { Pounce } from './pounce.js';
 
 // (0.91) Fingers that move: the hand is one shape with two others blended into it (morph targets: the same
 // hand with its fingers splayed wide open, and curled into a fist), so the fingers open and close smoothly.
 function withFingers(g) {
-  const open = fpArmGeometry(0.0, 0.02), fist = fpArmGeometry(1.3, 0.95);
-  g.morphAttributes.position = [open.attributes.position, fist.attributes.position];
-  g.morphAttributes.normal = [open.attributes.normal, fist.attributes.normal];
+  const open = fpArmGeometry(0.0, 0.02), fist = fpArmGeometry(1.3, 0.95), claw = fpArmGeometry(0.3, 0.3, 1); // (1.3.2: ... and one with its claws out)
+  g.morphAttributes.position = [open.attributes.position, fist.attributes.position, claw.attributes.position];
+  g.morphAttributes.normal = [open.attributes.normal, fist.attributes.normal, claw.attributes.normal];
   return g;
 }
-// -1 splayed open .. 0 the grip .. 1 a fist
-function setFingers(mesh, c) {
+// -1 splayed open .. 0 the grip .. 1 a fist; claw: 0 .. 1 bared (1.3.2)
+function setFingers(mesh, c, claw = 0) {
   const inf = mesh.morphTargetInfluences;
   if (!inf || inf.length < 2) return;
-  inf[0] = Math.max(0, -c); inf[1] = Math.max(0, c);
+  inf[0] = Math.max(0, -c); inf[1] = Math.max(0, c); if (inf.length > 2) inf[2] = claw;
 }
 const clamp01 = (x) => Math.min(1, Math.max(0, x));
 const outCubic = (t) => 1 - (1 - t) ** 3;
@@ -113,6 +114,7 @@ export class ViewModel {
     this.lag = new THREE.Vector2(); this.lagL = new THREE.Vector2(); this.prevH = new THREE.Vector3(); this.prevHL = new THREE.Vector3();
     this.look = new THREE.Vector2(); this.prevYaw = null; this.prevPitch = 0;
     this.fxT = 9; this.dripT = 0; this.dripAcc = 0; this.dripCols = null;
+    this.pounce = new Pounce(camera); this.clawed = false; // (1.3.2: Gone Rotten: your pounce)
     this.cn = new THREE.Vector3(); this.cr = new THREE.Vector3(); // (0.93: what both hands do together this frame)
     this.root.traverse((o) => { if (o.isMesh) { o.castShadow = false; o.receiveShadow = false; } });
   }
@@ -175,6 +177,7 @@ export class ViewModel {
 
   update(dt, player, visible) {
     this.dtNow = dt;
+    const pn = this.pounce; pn.step(dt, player, visible); // (1.3.2)
     this.root.visible = visible;
     const A = player.ultA && player.ultA.t < player.ultA.dur ? player.ultA : null, uw = A ? ultWeight(A) : 0;
     this.took += dt;
@@ -214,6 +217,7 @@ export class ViewModel {
     const an = _an.copy(this.cn), ar = _ar.copy(this.cr); // (the quick moves: shaped curves, not smoothed like the rest, or they'd lose their snap)
     let toss = 0, catchK = 1, spin = 0;
     if (A && ultLeft(A) <= 0) { const u = clamp01((A.t - A.dur + 0.24) / 0.24); an.y -= 0.36 * u; ar.x += 0.4 * u; this.wasUlt = true; } else if (this.wasUlt && !A) { this.wasUlt = false; this.riseT = 0; } // (0.98: the hand goes down after a super move, and comes up again with the next food)
+    if (pn.off > 0 && pn.on) { if (!this.pounced) { this.pounced = true; this.riseT = 0; if (this.tool) this.toolIn = 0; } } else this.pounced = false; // (1.3.2: after a pounce what you held comes back up from below)
     this.riseT = (this.riseT ?? 9) + dt;
     if (this.riseT < 0.26 && this.swapT > 0.5) { const u = 1 - outBack(clamp01(this.riseT / 0.26), 1.5); an.y -= 0.36 * u; ar.x += 0.4 * u; }
     if (player.charging && this.held) { // wind up, each food its own way; a tremble once it's fully charged
@@ -254,8 +258,7 @@ export class ViewModel {
       bites = 1 - 0.27 * (n + (v > 0.42 ? 1 : 0));
       if (v > 0.42 && this.bit !== n + 1) { this.bit = n + 1; this._crumbs(player, id); an.z += 0.03; }
     } else this.bit = 0;
-    if (player.dashT > 0 && player.rotten) { z -= 0.07; y += 0.035; x -= 0.05; rx -= 0.08; rz += 0.3; fing = Math.min(fing, -0.9); } // (0.97: Gone Rotten: a pounce: reaching out)
-    else if (player.dashT > 0) { rz -= 0.45; z += 0.16; y -= 0.1; x += 0.03; rx += 0.45; } // (0.87: the arm pumps back and down with the burst)
+    if (player.dashT > 0 && !pn.on) { rz -= 0.45; z += 0.16; y -= 0.1; x += 0.03; rx += 0.45; } // (0.87: the arm pumps back and down with the burst)
     const bp = this.bp, br = this.br, q = player.eat || S ? 20 : 16;
     bp.set(damp(bp.x, x, q, dt), damp(bp.y, y, q, dt), damp(bp.z, z, q, dt));
     br.set(damp(br.x, rx, q, dt), damp(br.y, ry, 12, dt), damp(br.z, rz, player.eat ? 16 : 10, dt));
@@ -273,16 +276,20 @@ export class ViewModel {
     this.winW = damp(this.winW, player.winT >= 0 ? 1 : 0, 9, dt); if (this.winW < 0.004) this.winW = 0;
     const heave = S && S.tr.two ? 1 - clamp01((st - S.tr.two) / 0.1) : 0;
     let w = 0, how2 = null;
-    if (uw > 0.001) { w = uw; how2 = 'ult'; } else if (player.batT > 0) { const k = 1 - player.batT / BAT_T; w = clamp01(k / 0.08) * clamp01((1 - k) / 0.2); how2 = 'bat'; } else if (this.shW > 0) { w = this.shW; how2 = 'shield'; } else if (heave > 0) { w = heave; how2 = 'heave'; } else if (this.winW > 0) { w = this.winW; how2 = 'win'; }
+    if (pn.w > 0.001) { w = pn.w; how2 = 'pounce'; } else if (uw > 0.001) { w = uw; how2 = 'ult'; } else if (player.batT > 0) { const k = 1 - player.batT / BAT_T; w = clamp01(k / 0.08) * clamp01((1 - k) / 0.2); how2 = 'bat'; } else if (this.shW > 0) { w = this.shW; how2 = 'shield'; } else if (heave > 0) { w = heave; how2 = 'heave'; } else if (this.winW > 0) { w = this.winW; how2 = 'win'; } else if (pn.stalk > 0 && !this.tool) { w = pn.stalk; how2 = 'prowl'; }
     if (how2) this._two(how2, w, A, player, dt); else { if (this.borrowed) this._giveBack(); this._squash(catchK); this.arm.position.copy(this.gripPos); setFingers(this.arm, this.fR); }
     this.rootL.visible = (!!this.tool && this.toolIn > 0.02 && !this.borrowed) || (this.borrowed && w > 0.01);
     this._lag();
     if (A && A.hitAt > 0 && A.t >= A.hitAt && !A.fpHit) { A.fpHit = true; this._smack(A, this.foodR, ultSquash(A), player); }
+    if (pn.hit) { // (1.3.2) your claws shut on someone: a flash and a ring of air between them
+      pn.hit = false; this._fxInit(); this.fxT = 0; this.fxKind = 'clap'; this.flash.material.color.set('#e6ff9a'); this.ring.material.color.set('#e6ff9a');
+      _w.copy(this.D.C).add(this.D.L).multiplyScalar(0.5); this.flash.position.copy(_w); this.ring.position.copy(_w); this.ring.rotation.set(0, 0, 0);
+    }
     this._fx(dt, player, A && A.kind === 'clap' ? A : null);
     if (this.held) {
       const left = A && A.id === this.heldId ? ultLeft(A) : 1, sz = heldScale(this.heldId) * bites * (how2 === 'shield' ? mix(1, 2.1 * this._slim(), w) : 1) * Math.max(0.001, left > 0 ? 0.4 + 0.6 * left : 0);
       if (sz !== this.held.scale.x) this.held.scale.setScalar(sz);
-      this.held.visible = !away && left > 0;
+      this.held.visible = !away && left > 0 && !(how2 === 'pounce' && w > 0.3); // (1.3.2: a pounce: out of your claws)
       const rot = how(this.heldId)[2];
       this.held.rotation.set(rot[0] + spin * 6.283, rot[1], rot[2]);
       if (this.face) this.held.quaternion.slerp(_q.copy(this.sway.quaternion).invert().multiply(this.face), this.faceW); // (a super move, the shield: turned a certain way to you, whatever the hand does)
@@ -395,7 +402,7 @@ export class ViewModel {
   // (0.90) A move of both hands: where they go (into D), blended over the arms' own pose by `w`. The left hand comes in as
   // an open palm; a utensil in it is put away for the moment.
   _two(kind, w, A, player, dt) {
-    const D = this.D; let k = 1, r = this.foodR, face = null, chase = false;
+    const D = this.D; D.cR = D.cL = 0; let k = 1, r = this.foodR, face = null, chase = false;
     if (kind === 'ult') {
       k = ultSquash(A); fpPlace(A, r, k, D);
       if (A.kind === 'lift') face = _face.setFromEuler(_e.set(1.45 - D.tw * 1.6, 0, 0.12 + D.roll)); // (upright, tip to the ceiling)
@@ -412,6 +419,8 @@ export class ViewModel {
       face = _face.setFromEuler(_e.set(_p[3], _p[4], _p[5], 'YXZ')); D.L.set(0, -0.02, 0.13).applyQuaternion(face).add(D.C); D.L.x -= 0.03;
     } else if (kind === 'heave') { D.keep = 0.85; // a big one: the left hand pushes along with the right, on its other side
       play(HEAVE_L, player.thrT, _p); D.L.set(_p[0], _p[1], _p[2]); D.nL.set(0.8, 0.45, -0.4); D.fl = _p[6]; D.tw = _p[3]; D.roll = 0; chase = true;
+    } else if (kind === 'pounce') { this.pounce.hands(D); r = 0; // (1.3.2) both hands, claws out (pounce.js)
+    } else if (kind === 'prowl') { this.pounce.prowl(D, this.bp.y * 0.6 + this.cn.y); chase = true;
     } else { D.keep = 0.8; // (0.98) you've won: fists pumping
       const t = this.t * 7.2, a = Math.abs(Math.sin(t)); D.nR.set(-0.4, 0.1, 1); D.nL.set(0.4, 0.1, 1); D.C.set(0.27, -0.3 + 0.16 * a, -0.62); D.L.set(-0.3, -0.36 + 0.16 * Math.abs(Math.sin(t + 0.5)), -0.62); D.fr = D.fl = 1; D.tw = -0.35 * a; D.roll = 0; D.side = 0;
     }
@@ -437,7 +446,7 @@ export class ViewModel {
       if (D.side) _v.add(_n.set(D.side, 0, 0).applyQuaternion(_q.invert()));
       this.arm.position.lerpVectors(this.gripPos, _v, w); // (pressing in as it squashes)
       this._squash(mix(1, k, w) * this.catchK);
-      setFingers(this.arm, mix(this.fR, D.fr, w));
+      setFingers(this.arm, mix(this.fR, D.fr, w), D.cR * w);
     } else { this._squash(this.catchK); this.arm.position.copy(this.gripPos); setFingers(this.arm, this.fR); }
     // left: the palm at L (from the left arm's own pose: out of view below, if it has no utensil)
     if (!this.tool) { this.bpL.set(0, -0.55, 0.1); this.brL.set(0, 0, 0); this.swayL.position.copy(this.bpL); this.swayL.rotation.copy(this.brL); }
@@ -445,7 +454,7 @@ export class ViewModel {
     _v.copy(D.L); _v.x *= K; _v.y *= K; _v.sub(this.rootL.position); _v.x /= K; _v.y /= K;
     this.swayL.position.lerp(_v, w);
     this.swayL.quaternion.slerp(_q, w);
-    setFingers(this.armL, D.fl);
+    setFingers(this.armL, D.fl, D.cL);
     this.face = face; this.faceW = w;
   }
   // (0.91) the wrists drag behind fast moves: each hand tips back against the way it's moving, and swings

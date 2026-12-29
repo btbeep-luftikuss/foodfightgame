@@ -126,6 +126,15 @@ export class Feel {
   }
   // (1.2) Your Pan met something: the world stops for a blink.
   clang() { if (performance.now() - this.stopAt >= STOP_GAP) this._stop(70); if (this.g.input.isTouch) navigator.vibrate?.(35); }
+  // (1.3.2) Your own pounce in Gone Rotten: the snarl as you leap; the claws and jaws shutting on someone (the world stops
+  // for a blink, then a moment of slow motion as it's ripped apart); a paw raking through nothing.
+  pounce() { this._say('snarl', null, 1); this.g.camfx.pounce(); if (this.g.input.isTouch) navigator.vibrate?.(18); }
+  bite(prey) {
+    this._say('maul', null, 1.2); this._stop(120); this.slowMo(0.45, 0.3);
+    this.g.camfx.bite(prey); this.shake(0.14);
+    if (this.g.input.isTouch) navigator.vibrate?.([45, 25, 70]);
+  }
+  rake(gain = 1) { this._say('rake', null, 0.8 * gain); }
   // Food on a Rotten Titan (Gone Rotten): it can't be splatted.
   bonk({ target }) {
     const g = this.g;

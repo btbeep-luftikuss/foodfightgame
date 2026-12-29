@@ -9,6 +9,8 @@
 //  - Kinds (KINDS): whoever is caught or burst picks what to come back as: the Leaper, the Stinker or the Lump.
 //  - Finding each other: the Rotten see the scent the Fresh leave behind and get a pointer now and then; the Fresh
 //    hear their own heart, and mould creeps in at the edge of the screen, as one comes near.
+//  - (1.3.2) Two zones are open at a time, far apart: the Fresh choose, split up or stay together; the Rotten can't guard both.
+//    One is claimed: another opens. Then the fridge, on its own.
 //  - A claimed zone pays: a cold breeze throws the Rotten back, and heals and feeds the Fresh who stood in it.
 //  - The last zone is the fridge: it comes down out of the sky. The Fresh win when they claim it.
 //  - The last Fresh Titan makes a stand: full health, tougher, stronger, food that never runs out. But a golden
@@ -23,10 +25,11 @@ import { rand, clamp, groundHeight, forwardOf, hasLineOfSight, raycastWorld, FLO
 import { dress } from './skins.js';
 import { HEAD_C, BONE_REST } from './human.js';
 
-// Zones to win, seconds to claim one alone, its radius, how fast an empty one fades, how fast a Rotten Titan in it
+// Zones to win (the last is the fridge), how many are open at once (1.3.2), seconds to claim one alone (even: how much that
+// goes by how many Fresh are left: pace()), its radius, how fast an empty one fades, how fast a Rotten Titan in it
 // undoes it, seconds before a caught Titan gets up (back), before a burst one is back (burst), the Rotten's colour,
 // how hard their food hits (they'd rather bite), seconds until an untouched zone moves on.
-export const ROT = { zones: 5, claim: 10, radius: 7, decay: 0.6, drain: 0.4, back: 3, burst: 5.5, turn: 6, color: '#86c934', dmg: 0.9, move: 45 };
+export const ROT = { zones: 7, open: 2, claim: 10, even: 0.8, radius: 7, decay: 0.6, drain: 0.4, back: 3, burst: 5.5, turn: 6, color: '#86c934', dmg: 0.9, move: 45 };
 export const ROT_SIDES = ['The Fresh', 'The Rotten'];
 // hp: health; speed: how fast they run; leap, up, time: the pounce (m/s forward and up, s); cool: s between two;
 // bite: what it does; shove: how hard it throws them (m/s); size; tone: their skin; cap: their mushrooms.
@@ -59,7 +62,7 @@ const ICON = {
 const _v = new THREE.Vector3(), _w = new THREE.Vector3(), _q = new THREE.Vector3();
 const flat = (p, q) => Math.hypot(p.x - q.x, p.z - q.z);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const kindOf = (a) => KINDS[a.rotKind] || KINDS[1];
+export const kindOf = (a) => KINDS[a.rotKind] || KINDS[1];
 
 export class Rot {
   constructor(arena) {
@@ -70,8 +73,10 @@ export class Rot {
   }
   // A new match (or the mode is over).
   reset() {
-    this.roles = false; this.zone = null; this.lastZone = null; this.prog = 0; this.claimed = 0; this.idx = 0; this.winner = null;
-    this.assigned = []; this.state = 0; this.moved = 0; this.tickAt = 0; this.seenClaimed = 0; this.seenIdx = 0; this.pickAt = 0; this.zoneAt = 0; this.workedAt = 0;
+    this.roles = false; this.claimed = 0; this.winner = null;
+    this.zones = [];                              // (1.3.2) the open ones: { id, pos, prog, state, at, worked } (state: 0 empty, 1 being claimed, 2 a Rotten Titan's in it)
+    this.idx = 0; this.doneId = 0; this.lastZone = null; // how many have opened; which was claimed last, and where it was
+    this.assigned = []; this.moved = 0; this.seenMoved = 0; this.tickAt = 0; this.seenClaimed = 0; this.seenIdx = 0; this.pickAt = 0;
     this.sick = []; this.told = false;            // who's about to turn (the host's game); have I been told it's me
     this.last = null; this.lastT = 0; this.most = 0; // the last Fresh Titan; how many Fresh there were
     this.pick = -1;                               // what I picked to come back as
@@ -87,14 +92,18 @@ export class Rot {
 
   // ---------------------------------------------------------------- questions
   get finale() { return this.claimed >= ROT.zones - 1; }
+  get state() { let k = 0; for (const Z of this.zones) k = Math.max(k, Z.state); return k; }
+  zoneOf(a, r = ROT.radius) { return this.zones.find((Z) => Math.hypot(a.pos.x - Z.pos.x, a.pos.z - Z.pos.z) <= r && Math.abs(a.pos.y - Z.pos.y) <= 3) || null; } // the open zone it's in
   fresh() { return this.game.actors.filter((a) => a.alive && !a.rotten); }
   late() { return clamp((this.arena.clock() - 100) / 50, 0, 1); } // (a long match: zones fill faster and bites hurt more, so it ends)
+  // (1.3.2) The more Fresh are left, the slower a zone fills; the fewer, the faster: it keeps the two sides even.
+  pace() { const n = this.game.actors.length; if (n < 6) return 1.3; /* (a few friends: nobody to split up with) */ const f = Math.min(1, this.freshLeft() / (n - 2)); return 1 / (1 + ROT.even * (f - 0.5)); }
   freshLeft() { let n = 0; for (const a of this.game.actors) if (a.alive && !a.rotten) n++; return n; }
   rottenLeft() { return this.game.actors.filter((a) => a.rotten && (a.alive || a.respawnAt || a.isRemote)).length; }
   stats(a) { let s = this.book.get(a); if (!s) this.book.set(a, (s = { fresh: 0, zone: 0, bites: 0, bursts: 0 })); return s; }
   turningIn() { return Math.max(0, ROT.turn - this.arena.clock()); }
   pill() {
-    const fresh = this.freshLeft(), pct = this.prog > 0.2 ? ` · ${Math.round((this.prog / ROT.claim) * 100)}%` : '';
+    const fresh = this.freshLeft(), prog = this.zones.reduce((m, Z) => Math.max(m, Z.prog), 0), pct = prog > 0.2 ? ` · ${Math.round((prog / ROT.claim) * 100)}%` : ''; // (the furthest of the open ones)
     if (!this.roles) return `Turning in ${Math.max(1, Math.ceil(this.turningIn()))}`;
     return `${this.finale ? 'The fridge' : `Zones ${this.claimed}/${ROT.zones}`} · ${fresh} fresh${pct}`;
   }
@@ -182,7 +191,7 @@ export class Rot {
     const F = this.fresh();
     this._lastStand(F, dt, auth);
     if (g.state === 'play') {
-      for (const a of F) { const s = this.stats(a); s.fresh += dt; if (this.roles && this.zone && this._in(a)) s.zone += dt; }
+      for (const a of F) { const s = this.stats(a); s.fresh += dt; if (this.roles && this.zoneOf(a)) s.zone += dt; }
       this._pounces(now);
     }
     this._stinkStep(dt);
@@ -193,7 +202,6 @@ export class Rot {
     this._mine(dt, now, F);
     this._mesh(true); this._lastMesh(g.state === 'play' ? this.last : null);
   }
-  _in(a, r = ROT.radius) { const Z = this.zone; return Math.hypot(a.pos.x - Z.x, a.pos.z - Z.z) <= r && Math.abs(a.pos.y - Z.y) <= 3; }
 
   // The host's game (offline: mine): who turns, the zones, who has won.
   _host(dt, now) {
@@ -212,7 +220,6 @@ export class Rot {
         for (const a of this.sick) this._assign(a);
         this.assigned = this.assigned.slice(-6);
         this.roles = true; this.pickAt = now + 3;
-        this._newZone();
       }
     } else if (this.rottenLeft() === 0 && now > this.pickAt) { // (every Rotten Titan has left the room)
       const pool = g.actors.filter((a) => a.alive && !a.rotten);
@@ -222,18 +229,22 @@ export class Rot {
         this._assign(a); this.pickAt = now + 3;
       }
     }
-    // the zone: Fresh inside claim it; Rotten inside undo it; empty, it fades
-    if (this.zone) {
+    if (this.roles && !this.winner) while (this.zones.length < (this.finale ? 1 : ROT.open)) this._open(this.lastZone);
+    // the zones: Fresh inside claim one; Rotten inside undo it; empty, it fades
+    for (const Z of [...this.zones]) {
       let fresh = 0, rot = 0;
-      for (const a of g.actors) if (a.alive && this._in(a)) { if (a.rotten) rot++; else fresh++; }
-      this.state = fresh && rot ? 2 : fresh ? 1 : 0; // (0 empty, 1 claiming, 2 contested)
-      if (this.state === 1) this.prog += dt * Math.min(2, 1 + 0.35 * (fresh - 1)) * (this.last ? LAST.claim : 1) * (1 + this.late());
-      else this.prog = Math.max(0, this.prog - dt * (this.state === 2 ? ROT.drain : ROT.decay));
-      if (this.prog > 0) this.workedAt = now;
-      if (now - Math.max(this.zoneAt, this.workedAt) > ROT.move * (1 - 0.4 * this.late())) { this._newZone(); this.moved++; } // (nobody has got anywhere with it: it moves)
-      if (this.prog >= ROT.claim) {
-        this.claimed++; this.prog = 0;
-        if (this.claimed >= ROT.zones) this.winner = 'fresh'; else this._newZone();
+      for (const a of g.actors) if (a.alive && this.zoneOf(a) === Z) { if (a.rotten) rot++; else fresh++; }
+      Z.state = fresh && rot ? 2 : fresh ? 1 : 0;
+      if (Z.state === 1) Z.prog += dt * Math.min(2, 1 + 0.35 * (fresh - 1)) * (this.last ? LAST.claim : 1) * (1 + this.late()) * this.pace();
+      else Z.prog = Math.max(0, Z.prog - dt * (Z.state === 2 ? ROT.drain : ROT.decay));
+      if (Z.prog > 0) Z.worked = now;
+      if (now - Math.max(Z.at, Z.worked) > ROT.move * (1 - 0.4 * this.late())) { this._close(Z); this._open(Z.pos); this.moved++; } // (nobody has got anywhere with it: it moves)
+      else if (Z.prog >= ROT.claim) {
+        this.claimed++; this.doneId = Z.id; this.lastZone = Z.pos.clone();
+        if (this.claimed >= ROT.zones) { this.winner = 'fresh'; break; }
+        this._close(Z);
+        if (this.finale) { this.zones = []; this._open(Z.pos); break; } // (the fridge: only that)
+        this._open(Z.pos);
       }
     }
     if (this.roles && !this.winner && this.freshLeft() === 0 && !g.actors.some((a) => !a.rotten && a.respawnAt && !a.isRemote)) this.winner = 'rotten';
@@ -243,24 +254,23 @@ export class Rot {
   _guest() {
     const g = this.game, z = g.net?.hostRot;
     if (!z || z.id !== g.round.id) return;
-    if (z.idx !== this.idx && this.zone) this.lastZone = this.zone.clone(); // (where the last one was claimed: the cheer there)
-    if (z.claimed > this.claimed && this.zone && z.claimed >= ROT.zones) this.lastZone = this.zone.clone();
-    this.roles = z.roles; this.prog = z.prog; this.claimed = z.claimed; this.state = z.state; this.idx = z.idx;
-    this.zone = z.zone ? (this.zone && this.zone.x === z.zone.x && this.zone.z === z.zone.z ? this.zone : new THREE.Vector3(z.zone.x, z.zone.y, z.zone.z)) : null;
+    if (z.done !== this.doneId) { const Z = this.zones.find((k) => k.id === z.done); if (Z) this.lastZone = Z.pos.clone(); this.doneId = z.done; } // (where the last one was claimed: the cheer there)
+    this.roles = z.roles; this.claimed = z.claimed; this.idx = z.idx; this.moved = z.moved;
+    this.zones = z.zones.map((q) => { const Z = this.zones.find((k) => k.id === q.id) || { id: q.id, pos: new THREE.Vector3(q.x, q.y, q.z), at: g.time, worked: 0 }; Z.prog = q.prog; Z.state = q.state; return Z; });
     const me = g.player;
     if (me?.alive && !me.rotten && z.assigned.includes(g.net.myPeer)) { if (z.roles) this.turn(me); else this.sick = [me]; }
   }
-  _newZone() {
-    const g = this.game, W = g.world;
-    this.lastZone = this.zone ? this.zone.clone() : null;
+  _close(Z) { this.zones = this.zones.filter((k) => k !== Z); }
+  // Another one opens, somewhere new: well away from the open ones and from the one that just closed (from).
+  _open(from = null) {
+    const g = this.game, W = g.world, not = this.zones.map((Z) => Z.pos); if (from) not.push(from);
     let best = null, bd = -1;
-    for (let i = 0; i < 16; i++) { // somewhere new: well away from the last one
-      const p = W.randomOpenSpot('floor', ROT.radius + 1);
-      const d = this.lastZone ? flat(p, this.lastZone) : 999;
+    for (let i = 0; i < 24; i++) {
+      const p = W.randomOpenSpot('floor', ROT.radius + 1), d = not.reduce((m, q) => Math.min(m, flat(p, q)), 999);
       if (d > bd) { bd = d; best = p; }
-      if (d > 90) break;
+      if (d > 85) break;
     }
-    this.zone = new THREE.Vector3(best.x, best.y, best.z); this.idx++; this.prog = 0; this.zoneAt = g.time; this.workedAt = 0;
+    this.zones.push({ id: ++this.idx, pos: new THREE.Vector3(best.x, best.y, best.z), prog: 0, state: 0, at: g.time, worked: 0 });
   }
 
   // What has just happened, told to whoever plays here.
@@ -272,23 +282,22 @@ export class Rot {
     }
     if (this.claimed > this.seenClaimed) { // a zone claimed: the breeze, a cheer (or a groan)
       this.seenClaimed = this.claimed;
-      const at = this.claimed >= ROT.zones ? this.zone || this.lastZone : this.lastZone;
-      if (at) this._breeze(at);
+      if (this.lastZone) this._breeze(this.lastZone);
       g.sfx.play(P && !P.rotten ? 'win' : 'thud', null, 0.7);
-      if (P && this.claimed < ROT.zones - 1) g.hud.banner(`Zone ${this.claimed} of ${ROT.zones} claimed`, P.rotten ? 'The Fresh are getting away: stop the next one!' : 'A cold breeze throws the Rotten back. On to the next one!', 2.2);
+      if (P && this.claimed < ROT.zones - 1) g.hud.banner(`Zone ${this.claimed} of ${ROT.zones} claimed`, P.rotten ? 'The Fresh are getting away: guard the others!' : 'A cold breeze throws the Rotten back. On to another light!', 2.2);
     }
     if (this.idx > this.seenIdx) {
-      const first = this.seenIdx === 0, moved = !first && this.idx - this.seenIdx > this.claimed - (this.idxClaimed ?? 0);
-      this.seenIdx = this.idx; this.idxClaimed = this.claimed;
+      const first = this.seenIdx === 0, moved = !first && this.moved > this.seenMoved;
+      this.seenIdx = this.idx; this.seenMoved = this.moved;
       if (this.finale) { // the fridge
         this.fridgeT = 0;
         g.sfx.play('final', null, 0.9);
         if (P) g.hud.banner(moved ? 'The fridge has moved!' : 'The fridge is open!', P.rotten ? 'Their last chance: keep the Fresh out of it' : 'Get in and hold it: this one wins it', 3.4);
-      } else if (first) { if (P && !P.rotten) g.hud.banner("You're Fresh!", 'Claim the zones under the light. Food can burst the Rotten: they come back, but it buys time', 4.2); }
-      else if (moved && P) { g.hud.banner('The zone moved!', 'Nobody claimed it: find the light', 2); g.sfx.play('whirr', null, 0.6); }
+      } else if (first) { if (P && !P.rotten) g.hud.banner("You're Fresh!", 'Two zones are open at a time: claim them under the lights. Food can burst the Rotten: they come back, but it buys time', 4.2); }
+      else if (moved && P) { g.hud.banner('A zone moved!', 'Nobody claimed it: find its light', 2); g.sfx.play('whirr', null, 0.6); }
     }
     // in a zone: a tick every second while it fills
-    if (P?.alive && !P.rotten && this.zone && this.state === 1 && this._in(P) && now > this.tickAt) { this.tickAt = now + 1; g.sfx.play('tick', null, 0.8); }
+    if (P?.alive && !P.rotten && now > this.tickAt && this.zoneOf(P)?.state === 1) { this.tickAt = now + 1; g.sfx.play('tick', null, 0.8); }
   }
   // A claimed zone: the Rotten are blown back and chilled, the Fresh in it are healed and fed.
   _breeze(at) {
@@ -318,12 +327,13 @@ export class Rot {
     const K = kindOf(a), now = this.game.time;
     a.vel.x = dir.x * K.leap; a.vel.z = dir.z * K.leap; a.vel.y = Math.max(a.vel.y, K.up); a.onGround = false;
     a.dodgeReadyAt = now + K.cool; a.knockUntil = now + K.time; a.dashT = K.time;
+    if (a === this.game.player) this.game.feel.pounce(); // (1.3.2)
   }
   _pounces(now) {
     const g = this.game;
     for (const a of g.actors) {
       const on = a.alive && a.rotten && a.dashT > 0;
-      if (on && !a.wasPounce) { a.wasPounce = true; g.sfx.play('growl', a.pos, a === g.player ? 0.8 : 1.2); }
+      if (on && !a.wasPounce) { a.wasPounce = true; if (a !== g.player) g.sfx.play('growl', a.pos, 1.2); } // (1.3.2: your own: feel.js)
       else if (!on && a.wasPounce) {
         a.wasPounce = false;
         if (a.alive && a.rotKind === 2 && this.game.actors.some((o) => o.alive && !o.rotten && flat(o.pos, a.pos) < 9)) this.stink(a.pos, a);
@@ -345,12 +355,13 @@ export class Rot {
     const at = o.center(_w).clone();
     if (g.time < (o.spawnShieldUntil || 0)) return;
     g.damage(o, K.bite * (1 + 0.4 * this.late()), a, 'bite');
-    g.fx.spray('blobs', at, 14, { speed: 7, up: 4, colors: PUFF, size: 0.12, life: 0.6 });
-    g.fx.spray('puffs', at, 5, { speed: 2.5, up: 1.5, colors: PUFF, size: 0.5, life: 0.35, grav: 0, grow: 1.6 });
-    g.sfx.play('chomp', o.pos, a === P || o === P ? 1.2 : 0.9);
+    const close = a === P && g.firstPerson; // (1.3.2: an arm's length from your own eyes: small bits, no smoke in the way)
+    g.fx.spray('blobs', at, close ? 22 : 14, { speed: 7, up: 4, colors: PUFF, size: close ? 0.04 : 0.12, life: 0.6 });
+    if (!close) g.fx.spray('puffs', at, 5, { speed: 2.5, up: 1.5, colors: PUFF, size: 0.5, life: 0.35, grav: 0, grow: 1.6 });
+    if (a !== P) g.sfx.play('chomp', o.pos, o === P ? 1.2 : 0.9);
     if (o.alive && !o.isRemote) o.knock(_v.set(x * K.shove, 5, z * K.shove));
-    if (!a.isRemote) { a.vel.x *= 0.25; a.vel.z *= 0.25; a.dashT = Math.min(a.dashT, 0.06); a.knockUntil = g.time; }
-    if (a === P) g.feel.shake(0.18);
+    if (!a.isRemote) { const s = a === P ? 0.12 : 0.25; a.vel.x *= s; a.vel.z *= s; /* (1.3.2: you stay where you caught it, and see it fly) */ a.dashT = Math.min(a.dashT, 0.06); a.knockUntil = g.time; }
+    if (a === P) { a.bitN = (a.bitN || 0) + 1; a.bitWho = o; g.feel.bite(o); } // (1.3.2: your claws and jaws shut on it: pounce.js)
   }
 
   // ---------------------------------------------------------------- the Stinker's clouds
@@ -428,7 +439,8 @@ export class Rot {
     const g = this.game, P = g.player, on = !!P && g.state === 'play' && this.roles && !this.winner;
     this._cards(on && !P.alive && P.rotten && P.rotKind !== 0 && P.respawnAt > now);
     if (!on || !P.alive) { this._marks(null); if (this.near) { this.near = 0; g.hud.mould?.(0); } return; }
-    const M = { zone: this.zone ? this._zoneMark(P) : null, prey: null, rot: null };
+    const M = { prey: null, rot: null };
+    this.zones.forEach((Z, i) => { M['zone' + i] = this._zoneMark(P, Z, i); });
     let k = 0;
     if (P.rotten) {
       let prey = this.last, bd = Infinity;
@@ -453,14 +465,14 @@ export class Rot {
     if (Math.abs(k - this.near) > 0.02 || (!k && this.near)) { this.near = k; g.hud.mould?.(k); }
     this._marks(M);
   }
-  _zoneMark(P) {
-    const f = this.finale, m = (this.zoneM ||= { up: 5, near: ROT.radius, pos: null });
-    m.pos = this.zone; m.icon = f ? ICON.fridge : ICON.zone;
-    m.color = this.state === 2 ? '#ff5a4a' : this.state === 1 ? '#3fd23a' : f ? '#7fd6ff' : '#ffb800';
-    m.label = P.rotten ? (this.state ? 'Stop them!' : 'Guard it') : f ? 'Get in!' : 'Claim it'; m.pulse = this.state > 0 || f;
+  _zoneMark(P, Z, i) {
+    const f = this.finale, m = ((this.zoneM ||= [])[i] ||= { up: 5, near: ROT.radius, pos: null });
+    m.pos = Z.pos; m.icon = f ? ICON.fridge : ICON.zone;
+    m.color = Z.state === 2 ? '#ff5a4a' : Z.state === 1 ? '#3fd23a' : f ? '#7fd6ff' : '#ffb800';
+    m.label = P.rotten ? (Z.state ? 'Stop them!' : 'Guard it') : f ? 'Get in!' : 'Claim it'; m.pulse = Z.state > 0 || f;
     return m;
   }
-  _marks(M) { const f = this.game.feel; for (const id of ['zone', 'prey', 'rot']) f?.marker?.(id, M?.[id] || null); }
+  _marks(M) { const f = this.game.feel; for (const id of ['zone0', 'zone1', 'zone2', 'prey', 'rot']) f?.marker?.(id, M?.[id] || null); }
 
   // Down: three cards to pick what to come back as (1, 2, 3, a click or a tap).
   _cards(on) {
@@ -505,13 +517,13 @@ export class Rot {
   // ---------------------------------------------------------------- bots
   // Where a bot goes in this mode. Sets b.goal and b.goalKind, or leaves them alone.
   think(b, now, armed) {
-    const g = this.game, a = b.a, Z = this.zone;
+    const g = this.game, a = b.a;
     if (g.state !== 'play') return;
     if (a.rotten) {
       let prey = null, pd = Infinity;
       for (const o of g.actors) {
         if (!o.alive || o.rotten) continue;
-        let d = o.pos.distanceTo(a.pos) - (Z && this._in(o, 9) ? 25 : 0) - (o.hp < 80 ? 6 : 0); // (whoever is claiming the zone first, then the weak)
+        let d = o.pos.distanceTo(a.pos) - (this.zoneOf(o, 9) ? 25 : 0) - (o.hp < 80 ? 6 : 0); // (whoever is claiming the zone first, then the weak)
         for (const x of g.brains.values()) if (x !== b && x.prey === o && x.a.alive) d += 8; // (not all after the same one)
         if (d < pd) { pd = d; prey = o; }
       }
@@ -527,24 +539,46 @@ export class Rot {
       return;
     }
     if (!this.roles) return;
+    const Z = this._zoneFor(b);
     let th = null, td = Infinity, close = 0, mates = 0;
     for (const o of g.actors) {
       if (!o.alive || o === a) continue;
       const d = o.pos.distanceTo(a.pos);
       if (o.rotten) { if (d < 15) close++; if (d < td) { td = d; th = o; } } else if (d < 12) mates++;
     }
-    const inZone = Z && this._in(a, 6), last = a === this.last;
+    const inZone = !!Z && this.zoneOf(a, 6) === Z, last = a === this.last;
     const brave = armed && a.hp > a.maxHp * (last ? 0.3 : 0.45) && close <= 1 + mates * 0.6 + (last ? 1 : 0); // (food in hand, healthy, not outnumbered: stand and fight)
     const run = inZone ? (brave ? 3.5 : 8 + (1 - b.skill) * 3) : brave ? 6 : 12 + b.skill * 3;
     if (!armed && b.goalKind === 'item' && td > 9) return; // (nothing to throw: food first)
     if (th && td < run) {
       _w.set(a.pos.x - th.pos.x, 0, a.pos.z - th.pos.z).normalize();
-      if (Z) { _q.set(Z.x - a.pos.x, 0, Z.z - a.pos.z).normalize(); if (_q.dot(_w) > -0.2) _w.addScaledVector(_q, 0.4).normalize(); } // (away, and round toward the zone if that's not toward them)
+      if (Z) { _q.set(Z.pos.x - a.pos.x, 0, Z.pos.z - a.pos.z).normalize(); if (_q.dot(_w) > -0.2) _w.addScaledVector(_q, 0.4).normalize(); } // (away, and round toward the zone if that's not toward them)
       const B = FLOOR_BOUNDS;
       b.goal = new THREE.Vector3(clamp(a.pos.x + _w.x * 16, B.minX + 4, B.maxX - 4), a.pos.y, clamp(a.pos.z + _w.z * 16, B.minZ + 4, B.maxZ - 4)); b.goalKind = 'flee';
       if (td < 7 && now >= a.dodgeReadyAt && Math.random() < 0.15 + b.skill * 0.7) { b.dodgeX = _w.x + rand(-0.6, 0.6); b.dodgeZ = _w.z + rand(-0.6, 0.6); b.pendingDodge = true; }
-    } else if (Z && !(brave && this.state === 2 && inZone)) { b.goal = Z.clone(); b.goalKind = 'zone'; } // (a Rotten Titan in our zone: fight it out)
+    } else if (Z && !(brave && Z.state === 2 && inZone)) { b.goal = Z.pos.clone(); b.goalKind = 'zone'; } // (a Rotten Titan in our zone: fight it out)
     else if (Z) { b.goal = null; b.goalKind = null; }
+  }
+
+  // (1.3.2) Which of the open zones a Fresh bot goes for: a near one, one that's well on its way, not one with the Rotten round
+  // it, not all of them the same one; and it doesn't change its mind for little.
+  _zoneFor(b) {
+    const a = b.a, all = this.zones;
+    if (all.length < 2) { b.zid = all[0]?.id; return all[0] || null; }
+    let best = null, bs = Infinity, fresh = 0;
+    for (const o of this.game.actors) if (o.alive && !o.rotten) fresh++;
+    for (const Z of all) {
+      let s = flat(Z.pos, a.pos) - Z.prog * 3 - (b.zid === Z.id ? 15 : 0), n = 0;
+      for (const o of this.game.actors) {
+        if (!o.alive || o === a) continue;
+        const d = flat(o.pos, Z.pos);
+        if (o.rotten) { if (d < 18) s += 12; } else if (d < 9 || this.game.brains.get(o)?.zid === Z.id) n++;
+      }
+      if (n >= Math.max(1, Math.ceil(fresh / all.length))) s += 25; // (enough of them there)
+      if (s < bs) { bs = s; best = Z; }
+    }
+    b.zid = best.id;
+    return best;
   }
 
   // ---------------------------------------------------------------- the winner screen
@@ -568,61 +602,63 @@ export class Rot {
   // A ring on the floor that fills as it's claimed, and a tall beam of light to find it by; the last one has the
   // fridge hanging over it.
   _mesh(on) {
+    const g = this.game, pool = (this.zoneMeshes ||= []), F = this.fridge, over = g.state === 'over' && this.winner, live = on && !over ? this.zones : [];
+    for (let i = live.length; i < pool.length; i++) pool[i].visible = false;
+    live.forEach((Z, i) => this._ring(Z, (pool[i] ||= this._makeRing())));
+    if (live.length && this.finale) { this._hang(live[0]); return; }
+    if (!F) return;
+    const at = this.zones[0]?.pos;
+    if (on && at && over && this.winner === 'fresh' && F.visible && g.time - (this.fridgeAt ?? 0) < 4) { // (won: the door shuts, and off it goes)
+      const u = g.time - this.fridgeAt;
+      F.userData.door.rotation.y = -2.1 * Math.max(0, 1 - u / 0.4); F.position.y = at.y + HANG * (this.fit || 1) + Math.max(0, u - 0.5) ** 2 * 7;
+    } else F.visible = false;
+  }
+  _makeRing() {
+    // (solid colours, not added light: the kitchen floor is white, where added light can't be seen)
+    const mat = (c, o) => new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: o, depthWrite: false, side: THREE.DoubleSide, forceSinglePass: true, fog: false });
+    const m = new THREE.Group(), S = (this.ringShapes ||= {
+      ring: new THREE.RingGeometry(ROT.radius - 0.9, ROT.radius, 64).rotateX(-Math.PI / 2), disc: new THREE.CircleGeometry(ROT.radius - 0.9, 64).rotateX(-Math.PI / 2),
+      wall: new THREE.CylinderGeometry(ROT.radius, ROT.radius, 1.6, 64, 1, true).translate(0, 0.8, 0), // (a low glowing fence: where it starts)
+      beam: new THREE.CylinderGeometry(1.6, 2.8, 120, 20, 1, true).translate(0, 60, 0), core: new THREE.CylinderGeometry(0.5, 0.9, 120, 12, 1, true).translate(0, 60, 0),
+    });
+    const ring = new THREE.Mesh(S.ring, mat('#ffb800', 0.95)), fill = new THREE.Mesh(S.disc, mat('#3fd23a', 0.55)), floor = new THREE.Mesh(S.disc, mat('#ffb800', 0.16));
+    const wall = new THREE.Mesh(S.wall, mat('#ffb800', 0.28)), beam = new THREE.Mesh(S.beam, mat('#ffb800', 0.38)), core = new THREE.Mesh(S.core, mat('#fff6c8', 0.7));
+    ring.position.y = 0.09; fill.position.y = 0.11; floor.position.y = 0.08;
+    ring.renderOrder = 4; fill.renderOrder = 5; wall.renderOrder = 6; beam.renderOrder = 6; core.renderOrder = 7;
+    m.add(ring, fill, floor, wall, beam, core);
+    m.userData = { ring, fill, floor, beam, wall, core };
+    return m;
+  }
+  _ring(Z, m) {
     const g = this.game;
-    let m = this.zoneMesh;
-    const over = g.state === 'over' && this.winner;
-    if (!on || !this.zone || over) {
-      if (m) m.visible = false;
-      const F = this.fridge;
-      if (!F) return;
-      if (on && this.zone && over && this.winner === 'fresh' && F.visible && g.time - (this.fridgeAt ?? 0) < 4) { // (won: the door shuts, and off it goes)
-        const u = g.time - this.fridgeAt;
-        F.userData.door.rotation.y = -2.1 * Math.max(0, 1 - u / 0.4); F.position.y = this.zone.y + HANG * (this.fit || 1) + Math.max(0, u - 0.5) ** 2 * 7;
-      } else F.visible = false;
-      return;
-    }
-    if (!m) {
-      // (solid colours, not added light: the kitchen floor is white, where added light can't be seen)
-      const mat = (c, o) => new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: o, depthWrite: false, side: THREE.DoubleSide, forceSinglePass: true, fog: false });
-      m = this.zoneMesh = new THREE.Group();
-      const ring = new THREE.Mesh(new THREE.RingGeometry(ROT.radius - 0.9, ROT.radius, 64).rotateX(-Math.PI / 2), mat('#ffb800', 0.95));
-      const fill = new THREE.Mesh(new THREE.CircleGeometry(ROT.radius - 0.9, 64).rotateX(-Math.PI / 2), mat('#3fd23a', 0.55));
-      const floor = new THREE.Mesh(new THREE.CircleGeometry(ROT.radius - 0.9, 64).rotateX(-Math.PI / 2), mat('#ffb800', 0.16));
-      const wall = new THREE.Mesh(new THREE.CylinderGeometry(ROT.radius, ROT.radius, 1.6, 64, 1, true).translate(0, 0.8, 0), mat('#ffb800', 0.28)); // (a low glowing fence: where it starts)
-      const beam = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 2.8, 120, 20, 1, true).translate(0, 60, 0), mat('#ffb800', 0.38));
-      const core = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.9, 120, 12, 1, true).translate(0, 60, 0), mat('#fff6c8', 0.7));
-      ring.position.y = 0.09; fill.position.y = 0.11; floor.position.y = 0.08;
-      ring.renderOrder = 4; fill.renderOrder = 5; wall.renderOrder = 6; beam.renderOrder = 6; core.renderOrder = 7;
-      m.add(ring, fill, floor, wall, beam, core);
-      m.userData = { ring, fill, floor, beam, wall, core };
-    }
     if (!m.parent) g.scene.add(m);
-    const { ring, fill, floor, beam, wall, core } = m.userData, t = g.time, k = Math.min(1, this.prog / ROT.claim), last = this.finale;
+    const { ring, fill, floor, beam, wall, core } = m.userData, t = g.time, k = Math.min(1, Z.prog / ROT.claim), last = this.finale;
     m.visible = true;
-    m.position.copy(this.zone);
-    const col = this.state === 2 ? '#ff3b3b' : this.state === 1 ? '#2fc42a' : last ? '#5cc8f5' : '#ffb800'; // (gold: free, blue: the fridge; green: being claimed; red: a Rotten Titan is in it)
+    m.position.copy(Z.pos);
+    const col = Z.state === 2 ? '#ff3b3b' : Z.state === 1 ? '#2fc42a' : last ? '#5cc8f5' : '#ffb800'; // (gold: free, blue: the fridge; green: being claimed; red: a Rotten Titan is in it)
     ring.material.color.set(col); beam.material.color.set(col); floor.material.color.set(col); wall.material.color.set(col); core.material.color.set(last ? '#e6f8ff' : '#fff6c8');
     fill.scale.setScalar(Math.max(0.001, k));
     ring.material.opacity = 0.75 + Math.sin(t * 5) * 0.2;
     wall.material.opacity = 0.22 + Math.sin(t * 3) * 0.08;
-    if (last && this.fitFor !== this.idx) { // (how much room there is over the zone: under the table it's a small fridge, hanging lower)
-      this.fitFor = this.idx;
+    if (last && this.fitFor !== Z.id) { // (how much room there is over the zone: under the table it's a small fridge, hanging lower)
+      this.fitFor = Z.id;
       let up = 40;
-      for (const [x, z] of [[0, 0], [4, 4], [4, -4], [-4, 4], [-4, -4]]) up = Math.min(up, raycastWorld(_v.set(this.zone.x + x, this.zone.y + 1.8, this.zone.z + z), _w.set(0, 1, 0), 40) + 1.8);
+      for (const [x, z] of [[0, 0], [4, 4], [4, -4], [-4, 4], [-4, -4]]) up = Math.min(up, raycastWorld(_v.set(Z.pos.x + x, Z.pos.y + 1.8, Z.pos.z + z), _w.set(0, 1, 0), 40) + 1.8);
       this.fit = clamp((up - 1) / (HANG + 13.5), 0.35, 1);
     }
-    const hang = HANG * (last ? this.fit : 1);
     const away = clamp((flat(g.camera.position, m.position) - 2.5) / 4, 0, 1); // (standing in the light: it doesn't tint everything)
-    beam.material.opacity = (0.32 + Math.sin(t * 2.5) * 0.06 + (this.state ? 0.1 : 0)) * (0.12 + 0.88 * away); core.material.opacity = 0.7 * away;
-    beam.scale.set(1, last ? hang / 120 : 1, 1); core.visible = !last; // (the fridge: only under it)
-    if (!last) { if (this.fridge) this.fridge.visible = false; return; }
-    const F = (this.fridge ||= makeFridge());
+    beam.material.opacity = (0.32 + Math.sin(t * 2.5) * 0.06 + (Z.state ? 0.1 : 0)) * (0.12 + 0.88 * away); core.material.opacity = 0.7 * away;
+    beam.scale.set(1, last ? HANG * this.fit / 120 : 1, 1); core.visible = !last; // (the fridge: only under it)
+  }
+  // The fridge over the last zone: it comes down out of the sky, then hangs there, bobbing.
+  _hang(Z) {
+    const g = this.game, t = g.time, F = (this.fridge ||= makeFridge());
     if (!F.parent) g.scene.add(F);
     if (this.fridgeT < 0) this.fridgeT = 0;
     if (!g.paused) this.fridgeT += Math.min(0.05, Math.max(0, t - (this.fridgeAt ?? t))); this.fridgeAt = t;
-    const u = Math.min(1, this.fridgeT / 1.3), e = 1 - (1 - u) ** 3; // (it comes down out of the sky, then hangs there, bobbing)
+    const u = Math.min(1, this.fridgeT / 1.3), e = 1 - (1 - u) ** 3;
     F.visible = true;
-    F.position.set(this.zone.x, this.zone.y + hang + (1 - e) * 60 + Math.sin(t * 1.4) * 0.35 * e, this.zone.z);
+    F.position.set(Z.pos.x, Z.pos.y + HANG * this.fit + (1 - e) * 60 + Math.sin(t * 1.4) * 0.35 * e, Z.pos.z);
     F.rotation.y = t * 0.5; F.scale.setScalar(1.5 * this.fit);
     F.userData.door.rotation.y = -2.1 * Math.min(1, Math.max(0, (this.fridgeT - 1.2) / 0.5));
   }

@@ -692,6 +692,7 @@ export class HUD {
       } else if (this.input.isTouch && y > H / 2) { // (clear of the buttons)
         if (W <= 560) { if (x > W / 2 + 10) y = Math.min(y, H / 2 + 62); } else if (x > W / 2 + 85) y = Math.min(y, H / 2 + 8);
       }
+      if (out) y = Math.min(y, H - (this.input.isTouch ? 100 : 140)); // (1.3.2: clear of the food bar)
       if (out && !m.bare && y < H / 2) { // (above the name it would cover, if there's room)
         const c = this._named(x, y, 24, 36);
         if (c && c.y - 65 >= 66) y = c.y - 65;

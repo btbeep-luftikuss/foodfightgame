@@ -410,7 +410,7 @@ export class FX {
 // (0.96) How long each sound sounds (s): its voice is free again after that. The rest: 0.6.
 const LEN = { berry: 0.1, hit: 0.15, headshot: 0.3, tick: 0.05, coin: 0.18, throw: 0.25, crunch: 0.15, thud: 0.2, squish: 0.24, slam: 0.32, shield: 0.14, dodge: 0.26, skid: 0.14, charge: 0.14,
   splat: 0.45, splatout: 0.55, shatter: 0.4, freeze: 0.55, boom: 0.8, fizz: 0.95, sniff: 0.9, slip: 0.65, whirr: 0.4, spike: 0.22, storm: 1, slosh: 0.45, flame: 0.45, tide: 1.45, tpcharge: 1.4, win: 0.9, streak: 0.7,
-  boxrise: 1.1, boxburst: 0.7, fan1: 1, fan2: 1.1, fan3: 1.6, fan4: 2.1, fan5: 2.6, pickup: 0.15, ouch: 0.35, whizz: 0.24, beep: 0.09, heart: 0.42, splatme: 0.6, combo: 0.5, yum: 0.4, count: 0.35, go: 0.75, final: 1.5, growl: 0.6, chomp: 0.3, gurgle: 0.9, lose: 1.3, lunch: 1.1, crumble: 0.75 };
+  boxrise: 1.1, boxburst: 0.7, fan1: 1, fan2: 1.1, fan3: 1.6, fan4: 2.1, fan5: 2.6, pickup: 0.15, ouch: 0.35, whizz: 0.24, beep: 0.09, heart: 0.42, splatme: 0.6, combo: 0.5, yum: 0.4, count: 0.35, go: 0.75, final: 1.5, growl: 0.6, snarl: 0.6, maul: 0.62, rake: 0.2, chomp: 0.3, gurgle: 0.9, lose: 1.3, lunch: 1.1, crumble: 0.75 };
 // Tunes: always at their pitch (every other sound comes out a little different each time).
 const TUNE = new Set(['streak', 'win', 'coin', 'ready', 'headshot', 'boxrise', 'boxburst', 'fan1', 'fan2', 'fan3', 'fan4', 'fan5', 'splatme', 'combo', 'yum', 'count', 'go', 'final', 'lose', 'lunch', 'beep', 'heart', 'tick', 'charge', 'tpcharge', 'pickup']);
 // Once in a moment, whoever asks (the match and the feel of it may both).
@@ -652,6 +652,24 @@ export class Sfx {
         this._noise(o, t, 0.05, { type: 'highpass', f0: 2600, f1: 1500, vol: 0.9 });
         this._tone(o, t, 0.12, { f0: 210, f1: 60, vol: 0.8 });
         this._noise(o, t + 0.05, 0.2, { type: 'bandpass', f0: 420, f1: 1700, q: 2.6, vol: 0.7 });
+        break;
+      case 'snarl': // (1.3.2) your own pounce: a breath in, then a rising rasp in your throat, and the air rushing past
+        this._noise(o, t, 0.07, { type: 'bandpass', f0: 700, f1: 1500, q: 1.4, vol: 0.5 });
+        this._tone(o, t + 0.03, 0.42, { type: 'sawtooth', f0: 74, f1: 128, vol: 0.5, attack: 0.03 });
+        this._tone(o, t + 0.03, 0.42, { type: 'square', f0: 79, f1: 121, vol: 0.2, attack: 0.03 });
+        for (let i = 0; i < 6; i++) this._noise(o, t + 0.05 + i * 0.055, 0.06, { type: 'bandpass', f0: 520 + i * 110, f1: 900 + i * 90, q: 2.2, vol: 0.75 - i * 0.06 });
+        this._noise(o, t + 0.05, 0.45, { type: 'bandpass', f0: 300, f1: 2400, q: 1, vol: 0.45 });
+        break;
+      case 'maul': // (1.3.2) your bite: a heavy thump and teeth meeting, then a wet rip to both sides
+        this._tone(o, t, 0.2, { f0: 150, f1: 38, vol: 1.1, attack: 0.002 });
+        this._noise(o, t, 0.045, { type: 'highpass', f0: 3200, f1: 1600, vol: 1 });
+        this._noise(o, t + 0.03, 0.14, { type: 'bandpass', f0: 420, f1: 1500, q: 2.4, vol: 0.8 });
+        this._tone(o, t + 0.02, 0.3, { type: 'sawtooth', f0: 120, f1: 66, vol: 0.32, attack: 0.02 });
+        for (let i = 0; i < 5; i++) this._noise(o, t + 0.2 + i * 0.035, 0.06, { type: 'bandpass', f0: 900 + i * 420, f1: 700 + i * 260, q: 1.8, vol: 0.75 - i * 0.08 });
+        break;
+      case 'rake': // (1.3.2) claws through thin air
+        this._noise(o, t, 0.13, { type: 'bandpass', f0: 1100, f1: 4200, q: 1.5, vol: 0.8 });
+        this._noise(o, t + 0.05, 0.12, { type: 'bandpass', f0: 3600, f1: 900, q: 1.2, vol: 0.4 });
         break;
       case 'gurgle': // a stomach turning over: bubbles, each lower or higher than the last
         for (let i = 0; i < 6; i++) this._tone(o, t + i * 0.12 + rand(0, 0.03), 0.11, { type: 'sine', f0: rand(95, 170), f1: rand(210, 340), vol: 0.4, attack: 0.015 });

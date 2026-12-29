@@ -62,6 +62,9 @@ const LATE_JOIN = 25; // online: seconds into a round you can still drop in
 const OVER_FOR = 12;  // online: seconds between rounds (0.69: the vote to play again or vote anew; sooner once everyone has voted)
 const REEL_WAIT = 32; // online: seconds more the next round waits for players watching the round's highlights
 const random3 = () => [...FOOD_IDS].sort(() => Math.random() - 0.5).slice(0, 3);
+// (1.3.2) Chef's Choice with 1 to 4 foods: a bot's, never only ones that hardly hurt.
+const SOFT = new Set(['ice', 'cheese']);
+const randomFoods = (n) => { const f = [...FOOD_IDS].sort(() => Math.random() - 0.5), i = f.findIndex((id) => !SOFT.has(id)); f.unshift(...f.splice(i, 1)); return f.slice(0, n); };
 const MODES = ['classic', 'chef', 'pots', 'squads', 'king', 'rotten', 'sandbox']; // (0.79: Gone Rotten) // (0.54: Squads and King of the Utensil: arena.js; 0.55: the Test World, sandbox.js)
 const cleanMode = (m) => (MODES.includes(m) ? m : 'classic');
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -95,7 +98,7 @@ export class Game {
     this.botActors = this.actors;
     this.net = null; this.online = false; this.respawnAt = 0;
     this.playerSkin = 'chef'; // chosen in the Locker
-    this.mode = 'classic'; // 'classic' | 'chef' (Chef's Choice: 3 bottomless foods, nothing spawns) | 'pots' (Cooking Pot Wars)
+    this.mode = 'classic'; // 'classic' | 'chef' (Chef's Choice: 1 to 4 bottomless foods, nothing spawns) | 'pots' (Cooking Pot Wars)
     this.teamSize = 1; // 1 Solo, 2 Duos, 3 Trios, 4 Squads (teams.js)
     this.teamBar = { html: '' };
     this.potMenu = ['tomato', 'carrot', 'blueberry', 'banana', 'ice']; // my pick for my team's pot (Cooking Pot Wars)
@@ -259,7 +262,7 @@ export class Game {
         a.team = nT ? botTeams[i - 1] : null;
         if (a.team != null) a.color = TEAMS[a.team].color;
         this._dropIn(a, a.team != null ? teamHome(this.world, nT, a.team) : null);
-        this._kitOut(a, random3(), Math.random() < 0.6 && this.mode !== 'king' ? randomUtensilId() : null); // bots bring a loadout too (no utensils in King of the Utensil)
+        this._kitOut(a, this.mode === 'chef' ? randomFoods(this.net.chefFoods?.length || 3) : random3(), Math.random() < 0.6 && this.mode !== 'king' ? randomUtensilId() : null); // bots bring a loadout too (no utensils in King of the Utensil)
         this.brains.set(a, new BotBrain(a, this));
         bots.push(a);
       }
@@ -278,7 +281,7 @@ export class Game {
     this.onMatchEvent?.('start');
   }
   // Foods and a utensil for a Titan dropping into an online round. Classic: a stack of each food
-  // (more lies around the map); Chef's Choice: the 3 foods never run out.
+  // (more lies around the map); Chef's Choice: the foods never run out.
   _kitOut(a, foods, utensil) {
     if (this.mode === 'chef') a.giveLoadout(foods);
     else { a.inv = [null, null, null, null, null]; a.sel = 0; for (const id of foods) a.give(id, pickupAmmo(id)); }
@@ -293,7 +296,7 @@ export class Game {
     if (p.team != null) p.color = TEAMS[p.team].color;
     this._dropIn(p, p.team != null ? teamHome(this.world, teamCount(this.teamSize), p.team) : this.world.playerRegion);
     if (this.pots.active) { this.pots._setHp(p); p.potRole = 'guard'; }
-    this._kitOut(p, net.loadout?.length === 3 ? net.loadout : random3(), net.utensil);
+    this._kitOut(p, this.mode === 'chef' ? (net.chefFoods?.length ? net.chefFoods : random3()) : net.loadout?.length === 3 ? net.loadout : random3(), net.utensil);
     this.input.yaw = p.yaw; this.input.pitch = -0.25;
     this.camPivotY = p.pos.y;
     R.joined = true;
@@ -687,7 +690,7 @@ export class Game {
     const T = this.tide;
     return this.aliveCount() <= 3 || (T.r < 300 && T.phase >= TIDE_PHASES.length - 1) ? 2 : 1;
   }
-  // opts.mode 'chef' = Chef's Choice: every Titan brings 3 foods with endless ammo and no food spawns.
+  // opts.mode 'chef' = Chef's Choice: every Titan brings as many foods as you picked (1 to 4) with endless ammo, and no food spawns.
   // opts.team: team size (1 Solo, 2 Duos, 3 Trios, 4 Squads); opts.myTeam: the team you picked (-1: any).
   newMatch(withPlayer, opts = {}) {
     this.matchNo = (this.matchNo || 0) + 1; // (0.86) which match a late timer belongs to
@@ -730,7 +733,7 @@ export class Game {
       a.gliding = true; a.onGround = false;
       if (!chef) a.give('tomato', 2);
       else if (!a.isBot && opts.loadout?.length) a.giveLoadout(opts.loadout);
-      else a.giveLoadout([...FOOD_IDS].sort(() => Math.random() - 0.5).slice(0, 3));
+      else a.giveLoadout(randomFoods(withPlayer && opts.loadout?.length || 3));
       if (!a.isBot && opts.utensil) this.utensils.give(a, opts.utensil);
       else if (a.isBot && chef && Math.random() < 0.6) this.utensils.give(a, randomUtensilId());
       if (a.isBot) this.brains.set(a, new BotBrain(a, this)); // skill from the bot difficulty (botLevel)
@@ -755,9 +758,9 @@ export class Game {
     if (this.mode === 'sandbox' && withPlayer) { this.sandbox.start(); return; }
     if (withPlayer && this.mode === 'squads') this.hud.banner(`Squads · ${TEAMS[this.player.team].name}`, 'Two teams, 4 minutes: the team with the most splats wins. You respawn', 3.4);
     else if (withPlayer && this.mode === 'king') this.hud.banner('King of the Utensil', 'Two Legendary utensils land in the middle. Most splats in 4 minutes wins. You respawn', 3.4);
-    else if (withPlayer && this.mode === 'rotten') this.hud.banner('Gone Rotten', 'Someone turns Rotten soon. Stay Fresh, claim 4 zones, then get into the fridge. Caught? You hunt with them', 4);
+    else if (withPlayer && this.mode === 'rotten') this.hud.banner('Gone Rotten', `Someone turns Rotten soon. Stay Fresh, claim ${ROT.zones - 1} zones (two are open at a time), then get into the fridge. Caught? You hunt with them`, 4);
     else if (withPlayer && nT && this.mode !== 'pots') this.hud.banner(`${TEAMS[this.player.team].name}`, `${{ 2: 'Duos', 3: 'Trios', 4: 'Quads' }[this.teamSize]}: stick with your team. Last team standing wins`, 3.4);
-    else if (withPlayer && this.mode !== 'pots') this.hud.banner(chef ? "Chef's Choice" : 'Drop in!', chef ? 'Your 3 foods never run out. Food doesn\'t heal: grab the green crosses' : 'Steer your napkin glider onto the counter', chef ? 2.4 : 1.8);
+    else if (withPlayer && this.mode !== 'pots') this.hud.banner(chef ? "Chef's Choice" : 'Drop in!', chef ? `Your ${opts.loadout?.length === 1 ? 'food never runs' : 'foods never run'} out. Food doesn't heal: grab the green crosses` : 'Steer your napkin glider onto the counter', chef ? 2.4 : 1.8);
   }
 
   // ------------------------------------------------------------------ combat API used by foods

@@ -48,8 +48,8 @@ export function note(g, opts, extra = {}) {
   };
   if (A.active) S.arena = { score: [...A.score], t: r(A.t), sudden: !!A.sudden, legends: !!A.legendsIn, inPlay: [...(A.inPlay || [])] };
   if (A.rottenMode) S.rot = {
-    roles: !!R.roles, zone: R.zone && xyz(R.zone), lastZone: R.lastZone && xyz(R.lastZone), prog: r(R.prog), claimed: R.claimed, idx: R.idx, sc: R.seenClaimed, si: R.seenIdx, ic: R.idxClaimed ?? 0,
-    sick: R.sick.map(at), told: !!R.told, pick: R.pick, last: at(R.last), lastT: r(num(R.lastT)), most: R.most, moved: r(num(R.moved)), zoneAt: r(R.zoneAt - now), workedAt: r(R.workedAt - now), pickAt: left(R.pickAt),
+    roles: !!R.roles, zones: R.zones.map((Z) => [Z.id, xyz(Z.pos), r(Z.prog), r(Z.at - now), r(Z.worked - now)]), lastZone: R.lastZone && xyz(R.lastZone), claimed: R.claimed, idx: R.idx, done: R.doneId, sc: R.seenClaimed, si: R.seenIdx, sm: R.seenMoved,
+    sick: R.sick.map(at), told: !!R.told, pick: R.pick, last: at(R.last), lastT: r(num(R.lastT)), most: R.most, moved: r(num(R.moved)), pickAt: left(R.pickAt),
     book: [...R.book].map(([a, s]) => [at(a), plain(s)]).filter((e) => e[0] >= 0),
   };
   if (P.active) S.pots = {
@@ -115,8 +115,8 @@ export function bringBack(g, S) {
   if (S.arena && A.active) { A.score = S.arena.score.map((v) => num(v)); A.t = num(S.arena.t); A.sudden = !!S.arena.sudden; A.legendsIn = !!S.arena.legends; A.inPlay = new Set((S.arena.inPlay || []).filter((id) => isLegendary(id))); }
   if (S.rot && A.rottenMode) {
     const q = S.rot;
-    Object.assign(R, { roles: q.roles, zone: q.zone ? vec(q.zone) : null, lastZone: q.lastZone ? vec(q.lastZone) : null, prog: q.prog, claimed: q.claimed, idx: q.idx, seenClaimed: q.sc, seenIdx: q.si, idxClaimed: q.ic,
-      sick: q.sick.map(by).filter(Boolean), told: q.told, pick: q.pick, last: by(q.last), lastFor: by(q.last), lastT: q.lastT, most: q.most, moved: q.moved, zoneAt: go + q.zoneAt, workedAt: go + q.workedAt, pickAt: go + q.pickAt });
+    Object.assign(R, { roles: q.roles, zones: (q.zones || []).map(([id, p, prog, at, worked]) => ({ id, pos: vec(p), prog, state: 0, at: go + at, worked: go + worked })), lastZone: q.lastZone ? vec(q.lastZone) : null, claimed: q.claimed, idx: q.idx, doneId: q.done || 0, seenClaimed: q.sc, seenIdx: q.si, seenMoved: q.sm || 0,
+      sick: q.sick.map(by).filter(Boolean), told: q.told, pick: q.pick, last: by(q.last), lastFor: by(q.last), lastT: q.lastT, most: q.most, moved: q.moved, pickAt: go + q.pickAt });
     R.book = new Map(q.book.map(([i, s]) => [by(i), { ...R.stats(by(i)), ...s }]));
     if (R.finale) R.fridgeT = 5;
   }
@@ -145,7 +145,7 @@ export function bringBack(g, S) {
 // What the menu says about it: "Classic · Kitchen · 7 left · 2 splats".
 export function sayIt(S, modeName, mapName) {
   const n = S.who.filter((a) => a.on).length, k = S.who[0].k, left = S.arena && S.mode !== 'rotten' ? Math.max(0, 240 - S.arena.t) : 0;
-  const how = S.mode === 'rotten' ? `zone ${Math.min(4, S.rot.claimed + 1)} of 4` : S.arena ? `${Math.floor(left / 60)}:${String(Math.floor(left % 60)).padStart(2, '0')} to go` : `${n} left`;
+  const how = S.mode === 'rotten' ? (S.rot.claimed >= ROT.zones - 1 ? 'the fridge' : `zone ${S.rot.claimed + 1} of ${ROT.zones - 1}`) : S.arena ? `${Math.floor(left / 60)}:${String(Math.floor(left % 60)).padStart(2, '0')} to go` : `${n} left`;
   return `${modeName} · ${mapName} · ${how} · ${k} splat${k === 1 ? '' : 's'}`;
 }
 

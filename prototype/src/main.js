@@ -19,7 +19,7 @@ import { readable as okColor } from './feel.js';
 import { TITANS } from './game.js';
 import { BOT_LEVELS } from './bots.js';
 import { MAPS } from './world.js';
-import { TEAMS, TEAM_LABEL, TEAM_SIZES, teamCount, cleanSize } from './teams.js';
+import { TEAMS, TEAM_LABEL, teamCount, cleanSize } from './teams.js';
 import { Net, roomAvailable, cleanRoom, netPref, setNetPref, VOTE_OPTIONS } from './net.js';
 import { Sandbox } from './sandbox.js';
 import { colliders, solidAt, groundHeight, raycastWorld, __rayOne } from './core.js';
@@ -183,16 +183,16 @@ async function boot() {
   // Match settings, remembered between visits and shared by Play vs bots and Play online: mode, team
   // size, map, bot difficulty (online rooms can also have no bots: onlineBots 'off'), your team.
   let botLevel = 'medium', onlineBots = 'medium', selMode = 'classic', teamSize = 1, myTeamPick = -1;
+  let pickedSize = 1, potSize = 3; // the team size picked for Classic and Chef's Choice, and (1.3.2) Cooking Pot Wars' own: a look at that mode put you in Trios everywhere
   try {
     const v = localStorage.getItem('tt-bots'); if (BOT_LEVELS[v]) botLevel = v;
     const o = localStorage.getItem('tt-online-bots'); if (BOT_LEVELS[o] || o === 'off') onlineBots = o;
     const m = localStorage.getItem('tt-mode') || localStorage.getItem('tt-online-mode'); if (['classic', 'chef', 'pots', 'squads', 'king', 'rotten'].includes(m)) selMode = m;
-    teamSize = cleanSize(localStorage.getItem('tt-team'), selMode);
+    pickedSize = cleanSize(localStorage.getItem('tt-team')); potSize = cleanSize(localStorage.getItem('tt-team-pots'), 'pots');
     myTeamPick = Number(localStorage.getItem('tt-myteam') ?? -1);
     if (!Number.isInteger(myTeamPick)) myTeamPick = -1;
   } catch { /* storage blocked */ }
   const save = (k, v) => { try { localStorage.setItem(k, String(v)); } catch { /* storage blocked */ } };
-  let pickedSize = TEAM_SIZES.includes(teamSize) ? teamSize : 1; // (the team size picked for the modes that let you pick)
   const settings = $('match-settings');
   const forOnline = () => settings.classList.contains('online');
   const TEAM_NOTE = {
@@ -200,29 +200,31 @@ async function boot() {
     2: '6 teams of 2. Teammates can\'t hurt each other; the last team standing wins.',
     3: '4 teams of 3. Teammates can\'t hurt each other; the last team standing wins.',
     4: '3 teams of 4. Teammates can\'t hurt each other; the last team standing wins.',
-    6: 'Squads: everyone is put into two equal teams (bots make up the numbers).',
   };
+  // (1.3.2) Always two teams, always alone, or Fresh against Rotten.
+  const FIXED_TEAMS = new Set(['squads', 'king', 'rotten']);
   // (0.96) The rules of the picked mode, under the cards.
   const MODE_RULES = {
     classic: 'Grab food as you go: it lies all over the map, and bananas heal. The Soap Tide closes in from the edges. The last one standing wins.',
-    chef: 'Pick 3 foods that never run out. No food lies around, and food doesn\'t heal: grab the green crosses instead. The last one standing wins.',
+    chef: 'Pick 1 to 4 foods that never run out; the bots bring just as many. No food lies around, and food doesn\'t heal: grab the green crosses instead. The last one standing wins.',
     pots: 'Hide your team\'s pot, smash theirs with your ladle and carry them home. You come back at your pot while it stands. The last pot wins.',
     squads: 'Two equal teams, 4 minutes. Every splat scores for your team, and splatted Titans are back in 4 s. The most team splats wins.',
     king: 'Two Legendary utensils land in the middle. Fight over them: steal one, keep it, splat everyone. You come back when splatted. The most splats in 4 minutes wins.',
-    rotten: 'Two of you turn Rotten and hunt the rest. Stay Fresh: claim 4 zones, then get into the fridge. Caught? You get up Rotten: pick a kind, pounce, and hunt your old friends. Food bursts the Rotten, but they come back.',
+    rotten: 'Two of you turn Rotten and hunt the rest. Stay Fresh: claim the zones (two are open at a time), then get into the fridge. Caught? You get up Rotten: pick a kind, pounce, and hunt your old friends. Food bursts the Rotten, but they come back.',
   };
   const syncLevel = () => {
     const lv = forOnline() ? onlineBots : botLevel;
-    teamSize = cleanSize(pickedSize, selMode); // (0.54: Squads always two teams, King always solo; the pick stays for the other modes)
+    teamSize = cleanSize(selMode === 'pots' ? potSize : pickedSize, selMode); // (0.54: Squads always two teams, King always solo; the pick stays for the other modes)
     document.querySelectorAll('#botlevel button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.level === lv)));
     document.querySelectorAll('#mappick button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.map === mapId)));
     document.querySelectorAll('#onlinemode button, .modes .mode').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === selMode)));
-    const fixed = selMode === 'squads' || selMode === 'king' || selMode === 'rotten'; // (0.54: two teams, or every Titan for themselves; 0.79: Fresh or Rotten)
+    const fixed = FIXED_TEAMS.has(selMode); // (1.3.2) nothing to pick there: no team buttons at all
+    $('team-row').hidden = $('team-note').hidden = fixed; $('step-arena').textContent = fixed ? '2 · Arena' : '2 · Teams and arena';
     document.querySelectorAll('#teamsize button').forEach((b) => {
       b.setAttribute('aria-pressed', String(+b.dataset.team === teamSize));
-      b.disabled = (selMode === 'pots' && b.dataset.team === '1') || fixed; // Cooking Pot Wars is a team game
+      b.hidden = selMode === 'pots' && b.dataset.team === '1'; // Cooking Pot Wars is a team game
     });
-    $('team-note').textContent = selMode === 'rotten' ? 'Gone Rotten: the Fresh against the Rotten (and everyone they catch).' : selMode === 'king' ? 'King of the Utensil: every Titan for themselves.' : TEAM_NOTE[teamSize] + (selMode === 'pots' ? ' Cooking Pot Wars needs teams.' : '');
+    if (!fixed) $('team-note').textContent = TEAM_NOTE[teamSize];
     $('map-note').textContent = MAPS[mapId].blurb;
     renderTeamPick();
     $('mode-rules').textContent = MODE_RULES[selMode]; // (0.96: the cards say it in a few words, this says it all)
@@ -253,13 +255,13 @@ async function boot() {
     else { botLevel = b.dataset.level; save('tt-bots', botLevel); }
     syncLevel();
   });
-  const pickMode = (m) => { selMode = m; save('tt-mode', selMode); if (m === 'pots' && pickedSize < 2) { pickedSize = 3; save('tt-team', 3); } syncLevel(); };
+  const pickMode = (m) => { selMode = m; save('tt-mode', selMode); syncLevel(); };
   $('onlinemode').addEventListener('click', (e) => { const b = e.target.closest('button[data-mode]'); if (b) pickMode(b.dataset.mode); });
   for (const b of document.querySelectorAll('.modes .mode')) b.addEventListener('click', () => pickMode(b.dataset.mode));
   $('teamsize').addEventListener('click', (e) => {
     const b = e.target.closest('button[data-team]');
     if (!b || b.disabled) return;
-    pickedSize = teamSize = +b.dataset.team; save('tt-team', teamSize);
+    if (selMode === 'pots') { potSize = +b.dataset.team; save('tt-team-pots', potSize); } else { pickedSize = +b.dataset.team; save('tt-team', pickedSize); }
     syncLevel();
   });
   // Picking a map rebuilds the kitchen (or the yard) right away: the bots behind the menu move there too.
@@ -352,9 +354,9 @@ async function boot() {
   }
   for (const b of document.querySelectorAll('[data-go]')) b.addEventListener('click', () => showScreen(b.dataset.go));
   addEventListener('keydown', (e) => { if (e.code === 'Escape' && !menu.hidden && !playing) showScreen('home'); });
-  // The Start button says what it starts (Chef's Choice needs 3 foods first).
+  // The Start button says what it starts (Chef's Choice needs its foods first).
   function renderStart() {
-    const btn = $('play-start'), left = 3 - chefPick.length;
+    const btn = $('play-start'), left = chef.n - chef.pick.length;
     const name = MODE_NAME[selMode];
     const potLeft = selMode === 'pots' ? 5 - potPick.length : 0;
     btn.disabled = (selMode === 'chef' && left > 0) || potLeft > 0;
@@ -364,14 +366,14 @@ async function boot() {
   // time (foods still to pick are picked for you).
   const MAP_SHORT = { kitchen: 'Kitchen', backyard: 'Backyard', restaurant: 'Restaurant' };
   function renderQuick() {
-    $('quick-what').textContent = `${MODE_NAME[selMode]} · ${MAP_SHORT[mapId] || MAPS[mapId].name}${selMode === 'rotten' ? '' : ` · ${TEAM_LABEL[teamSize]}`}`;
+    $('quick-what').textContent = `${MODE_NAME[selMode]} · ${MAP_SHORT[mapId] || MAPS[mapId].name}${FIXED_TEAMS.has(selMode) ? '' : ` · ${TEAM_LABEL[teamSize]}`}`;
   }
   const fillUp = (have, n) => [...have, ...[...FOOD_IDS].filter((id) => !have.includes(id)).sort(() => Math.random() - 0.5)].slice(0, n);
-  $('quick').addEventListener('click', () => start({ mode: selMode, team: teamSize, myTeam: myTeamPick, potMenu: fillUp(potPick, 5), ...(selMode === 'chef' ? { loadout: fillUp(chefPick, 3), utensil: chefUtensil || null } : {}) }));
+  $('quick').addEventListener('click', () => start({ mode: selMode, team: teamSize, myTeam: myTeamPick, potMenu: fillUp(potPick, 5), ...(selMode === 'chef' ? { loadout: fillUp(chef.pick, chef.n), utensil: chefUtensil || null } : {}) }));
   $('play-start').addEventListener('click', () => {
-    if (selMode === 'chef' && chefPick.length !== 3) return;
+    if (selMode === 'chef' && chef.pick.length !== chef.n) return;
     if (selMode === 'pots' && potPick.length !== 5) return;
-    start({ mode: selMode, team: teamSize, myTeam: myTeamPick, potMenu: [...potPick], ...(selMode === 'chef' ? { loadout: [...chefPick], utensil: chefUtensil || null } : {}) });
+    start({ mode: selMode, team: teamSize, myTeam: myTeamPick, potMenu: [...potPick], ...(selMode === 'chef' ? { loadout: [...chef.pick], utensil: chefUtensil || null } : {}) });
   });
   $('again').addEventListener('click', () => start());
 
@@ -710,10 +712,15 @@ async function boot() {
     stage = null;
   }
 
-  // Chef's Choice and the online loadout card share one pick (3 foods and a utensil), remembered.
-  let chefPick = [];
-  try { chefPick = JSON.parse(localStorage.getItem('tt-chef') || '[]').filter((id) => FOOD_IDS.includes(id)).slice(0, 3); } catch { /* storage blocked */ }
-  const foodGrids = [$('chef-grid'), $('lo-foods')];
+  // Your foods, remembered: Chef's Choice's (1.3.2: 1 to 4 of them), and the 3 stacks you bring online in the other modes.
+  const readPick = (k, n) => { try { const v = JSON.parse(localStorage.getItem(k) || 'null'); return Array.isArray(v) ? v.filter((id) => FOOD_IDS.includes(id)).slice(0, n) : null; } catch { return null; } };
+  const chef = { key: 'tt-chef', n: 3, pick: [] }, stack = { key: 'tt-foods', n: 3, pick: [] };
+  try { const n = +localStorage.getItem('tt-chefn'); if (n >= 1 && n <= 4) chef.n = n; } catch { /* storage blocked */ }
+  chef.pick = readPick(chef.key, chef.n) || []; stack.pick = readPick(stack.key, 3) || chef.pick.slice(0, 3);
+  // which of the two the online card shows: what the room plays (next)
+  const onCard = () => { const net = game.net; return net && (net.inLobby() ? net.nextSettings() : net.roomSettings()).mode === 'chef' ? chef : stack; };
+  const foodGrids = [$('chef-grid'), $('lo-foods')], picksOf = (grid) => (grid === foodGrids[0] ? chef : onCard());
+  const countRows = [$('chef-n'), $('lo-chef-n')];
   const foodHtml = FOOD_IDS.map((id) => `<button type="button" data-id="${id}" aria-pressed="false"><img ${pic(id)} alt=""><span>${FOODS[id].name}</span><small>${FOODS[id].role.replace(/ · (heal|snack)$/, '')}</small></button>`).join('');
   for (const el of foodGrids) el.innerHTML = foodHtml;
   // Cooking Pot Wars: the 5 foods you want your team's pot to spit out (remembered; your team votes)
@@ -746,27 +753,46 @@ async function boot() {
   }
   renderPotMenu();
   // online: picks made while ready count from your next drop
-  const pushLoadout = () => { if (game.net?.ready && chefPick.length === 3) { game.net.loadout = [...chefPick]; game.net.utensil = chefUtensil || null; } };
+  const myFoods = (L) => (L.pick.length === L.n ? [...L.pick] : null);
+  const giveNet = () => { const net = game.net; net.loadout = myFoods(stack); net.chefFoods = myFoods(chef); net.utensil = chefUtensil || null; };
+  const pushLoadout = () => { if (game.net?.ready && myFoods(onCard())) giveNet(); };
   function renderChef() {
-    for (const grid of foodGrids) {
-      for (const b of grid.children) {
-        const i = chefPick.indexOf(b.dataset.id);
-        b.setAttribute('aria-pressed', i >= 0 ? 'true' : 'false');
-        b.dataset.n = i >= 0 ? i + 1 : '';
-        b.disabled = i < 0 && chefPick.length >= 3;
-      }
-    }
-    const left = 3 - chefPick.length;
+    renderFoods();
     renderStart();
     renderLoadout();
+  }
+  function renderFoods() {
+    for (const grid of foodGrids) {
+      const L = picksOf(grid);
+      for (const b of grid.children) {
+        const i = L.pick.indexOf(b.dataset.id), on = i >= 0 ? 'true' : 'false', n = i >= 0 ? String(i + 1) : '', off = i < 0 && L.pick.length >= L.n && L.n > 1;
+        if (b.getAttribute('aria-pressed') !== on) b.setAttribute('aria-pressed', on);
+        if (b.dataset.n !== n) b.dataset.n = n;
+        if (b.disabled !== off) b.disabled = off;
+      }
+    }
+    for (const row of countRows) for (const b of row.children) b.setAttribute('aria-pressed', String(+b.dataset.n === chef.n));
+    const left = chef.n - chef.pick.length;
+    $('chef-count').textContent = left > 0 ? `${left} more to pick` : 'all set';
+  }
+  // (1.3.2) how many: fewer than you've picked drops the last ones
+  for (const row of countRows) {
+    row.addEventListener('click', (e) => {
+      const b = e.target.closest('button[data-n]');
+      if (!b) return;
+      chef.n = +b.dataset.n; chef.pick.length = Math.min(chef.pick.length, chef.n);
+      save('tt-chefn', chef.n); save(chef.key, JSON.stringify(chef.pick));
+      pushLoadout();
+      renderChef();
+    });
   }
   for (const grid of foodGrids) {
     grid.addEventListener('click', (e) => {
       const b = e.target.closest('button');
       if (!b) return;
-      const id = b.dataset.id, i = chefPick.indexOf(id);
-      if (i >= 0) chefPick.splice(i, 1); else if (chefPick.length < 3) chefPick.push(id);
-      try { localStorage.setItem('tt-chef', JSON.stringify(chefPick)); } catch { /* storage blocked */ }
+      const id = b.dataset.id, L = picksOf(grid), i = L.pick.indexOf(id);
+      if (i >= 0) L.pick.splice(i, 1); else if (L.pick.length < L.n) L.pick.push(id); else if (L.n === 1) L.pick[0] = id; // (just one: another tap swaps it)
+      save(L.key, JSON.stringify(L.pick));
       pushLoadout();
       renderChef();
     });
@@ -796,19 +822,21 @@ async function boot() {
   const loadout = $('loadout');
   function renderLoadout() {
     if (loadout.hidden || !game.net) return;
-    const net = game.net, R = game.round, left = 3 - chefPick.length;
+    const net = game.net, R = game.round, L = onCard(), left = L.n - L.pick.length;
     const rs = net.inLobby() ? net.nextSettings() : net.roomSettings(); // (0.69: in the lobby, what the votes say)
-    $('lo-count').textContent = left > 0 ? `${left} more to pick` : 'all set';
+    renderFoods(); // (the room's mode may have changed: other foods to pick)
+    $('lo-count').textContent = left > 0 ? `${left} more to pick` : 'all set'; $('lo-chef-row').hidden = L !== chef;
+    const head = L === chef ? `Pick ${L.n === 1 ? 'your food' : `${L.n} foods`}: ${L.n === 1 ? 'it never runs' : 'they never run'} out` : 'Pick 3 foods'; if ($('lo-foods-h').textContent !== head) $('lo-foods-h').textContent = head;
     const bots = rs.bots === 'off' ? 'no bots' : `${rs.bots[0].toUpperCase()}${rs.bots.slice(1)} bots`;
-    const mode = rs.mode === 'chef' ? "Chef's Choice: your 3 foods never run out" : rs.mode === 'pots' ? 'Cooking Pot Wars: you start with a stack of each; guard your pot, smash theirs'
+    const mode = rs.mode === 'chef' ? "Chef's Choice: bring 1 to 4 foods that never run out" : rs.mode === 'pots' ? 'Cooking Pot Wars: you start with a stack of each; guard your pot, smash theirs'
       : rs.mode === 'squads' ? 'Squads: two teams, the most team splats in 4 minutes wins; you respawn'
       : rs.mode === 'king' ? 'King of the Utensil: two Legendary utensils in the middle, no other utensils; the most splats in 4 minutes wins; you respawn'
-      : rs.mode === 'rotten' ? 'Gone Rotten: the Rotten hunt everyone and whoever they catch joins them; the Fresh claim 4 zones and get into the fridge'
+      : rs.mode === 'rotten' ? 'Gone Rotten: the Rotten hunt everyone and whoever they catch joins them; the Fresh claim zones, two open at a time, and get into the fridge'
       : 'Classic: you start with a stack of each, and find more';
     const size = cleanSize(rs.team, rs.mode), lobby = net.inLobby();
     const room = rs.mode === '?' || rs.map === '?'
-      ? `${lobby ? 'Next match: ' : ''}${rs.map === '?' ? 'a surprise map' : MAPS[rs.map]?.name || 'The Grand Kitchen'} · ${rs.mode === '?' ? 'a surprise mode' : TEAM_LABEL[size]} · ${bots}.${rs.mode === '?' ? '' : ` ${mode}.`}`
-      : `${lobby ? 'Next match: ' : ''}${MAPS[rs.map]?.name || 'The Grand Kitchen'} · ${TEAM_LABEL[size]} · ${bots}. ${mode}.`;
+      ? `${lobby ? 'Next match: ' : ''}${rs.map === '?' ? 'a surprise map' : MAPS[rs.map]?.name || 'The Grand Kitchen'} · ${rs.mode === '?' ? 'a surprise mode' : rs.mode === 'king' || rs.mode === 'rotten' ? MODE_NAME[rs.mode] : TEAM_LABEL[size]} · ${bots}.${rs.mode === '?' ? '' : ` ${mode}.`}`
+      : `${lobby ? 'Next match: ' : ''}${MAPS[rs.map]?.name || 'The Grand Kitchen'}${rs.mode === 'king' || rs.mode === 'rotten' ? '' : ` · ${TEAM_LABEL[size]}`} · ${bots}. ${mode}.`;
     if ($('lo-room').innerHTML !== room) $('lo-room').innerHTML = room;
     renderLobby();
     renderLoTeams(rs.mode === 'squads' ? (lobby ? 6 : 1) : size, lobby); // (Squads: the host splits everyone into two teams; 0.68: in the lobby you can pick a side)
@@ -859,13 +887,13 @@ async function boot() {
   }
   $('lo-ready').addEventListener('click', () => {
     const net = game.net;
-    if (chefPick.length !== 3 || !net) return;
+    if (!net || !myFoods(onCard())) return;
     if (net.inLobby()) { // (0.68) in the lobby: ready, or not (the card stays open: vote, chat, wait for the rest)
-      net.loadout = [...chefPick]; net.utensil = chefUtensil || null; net.ready = !net.ready;
+      giveNet(); net.ready = !net.ready;
       renderLoadout();
       return;
     }
-    net.loadout = [...chefPick]; net.utensil = chefUtensil || null; net.ready = true;
+    giveNet(); net.ready = true;
     loadout.hidden = true;
     game.joinNow(); // in a young round, drop in right away
     if (game.player?.alive && !input.isTouch) input.requestLock(true);
@@ -905,11 +933,11 @@ async function boot() {
       return `<li${lobby && !p.ready ? ' class="wait"' : ''}><span class="dot" style="background:${/^#[0-9a-f]{6}$/i.test(p.color) ? p.color : '#f2f2f2'}"></span><span class="nm">${esc(p.name)}${p.me ? ' (you)' : ''}</span>${p.host || (p.me && net.isHost) ? '<span class="tag host">host</span>' : ''}${T ? `<span class="tag team" style="--c:${T.color}">${T.short}</span>` : ''}<span class="tag${p.ready ? ' ok' : ''}">${p.ready ? 'ready' : lobby ? 'not ready' : 'watching'}</span></li>`;
     }).join('');
     if ($('lo-players').innerHTML !== ph) $('lo-players').innerHTML = ph;
-    const fixedTeams = next.mode === 'squads' || next.mode === 'king' || next.mode === 'rotten'; // (a surprise mode: the size you vote for, where it applies)
-    const vh = Object.entries(VOTE_OPTIONS).map(([k, opts]) => `<div class="lo-vrow"><span>${VOTE_TITLE[k]}</span><div>${opts.map((o) => {
-      const n = counts[k][o] || 0, off = k === 'team' && (fixedTeams || (next.mode === 'pots' && o === 1));
-      return `<button type="button" data-vk="${k}" data-vv="${o}" aria-pressed="${net.votes[k] === o}" class="${next[k] === o && !(k === 'team' && fixedTeams) ? 'win' : ''}"${off ? ' disabled' : ''}>${VOTE_LABEL[k][o]}${n ? `<b>${n}</b>` : ''}</button>`;
-    }).join('')}</div>${k === 'team' && fixedTeams ? `<p class="lo-vnote">${next.mode === 'squads' ? 'Squads: two teams of up to 6' : next.mode === 'rotten' ? 'Gone Rotten: the Fresh against the Rotten' : 'King of the Utensil: every Titan for themselves'}</p>` : ''}</div>`).join('');
+    const fixedTeams = FIXED_TEAMS.has(next.mode); // (1.3.2: no vote on teams there) (a surprise mode: the size you vote for, where it applies)
+    const vh = Object.entries(VOTE_OPTIONS).filter(([k]) => k !== 'team' || !fixedTeams).map(([k, opts]) => `<div class="lo-vrow"><span>${VOTE_TITLE[k]}</span><div>${opts.map((o) => {
+      const n = counts[k][o] || 0, off = k === 'team' && next.mode === 'pots' && o === 1;
+      return `<button type="button" data-vk="${k}" data-vv="${o}" aria-pressed="${net.votes[k] === o}" class="${next[k] === o ? 'win' : ''}"${off ? ' disabled' : ''}>${VOTE_LABEL[k][o]}${n ? `<b>${n}</b>` : ''}</button>`;
+    }).join('')}</div></div>`).join('');
     if ($('lo-votes').innerHTML !== vh) $('lo-votes').innerHTML = vh;
     $('lo-start').hidden = !(net.isHost && lobby);
     $('lo-start').textContent = cd != null && net.startReq ? 'Starting…' : ready === people.length ? 'Start' : 'Start anyway'; // (0.69: "anyway": not everyone is ready)
@@ -1056,7 +1084,7 @@ async function boot() {
       const net = new Net(game);
       const nick = $('nick').value || 'Titan';
       // what I'd host with (if the room has no host yet); joiners take the room's settings
-      await net.connect(lobby, code, nick, { map: mapId, mode: selMode, team: teamSize, bots: onlineBots, loadout: chefPick.length === 3 ? [...chefPick] : null, utensil: chefUtensil || null });
+      await net.connect(lobby, code, nick, { map: mapId, mode: selMode, team: teamSize, bots: onlineBots, loadout: myFoods(stack), chefFoods: myFoods(chef), utensil: chefUtensil || null });
       // (0.86) gave up waiting and went elsewhere (back to the menu, a match vs bots): don't pull them into the room now
       if (playing || menu.hidden || document.querySelector('.screen[data-screen="online"]')?.hidden) { net.leave().catch(() => {}); return; }
       try { localStorage.setItem('tt-nick', nick); } catch { /* storage blocked */ }
@@ -1069,7 +1097,7 @@ async function boot() {
       onlineHelp();
       game.hud.toast(`Joined room "${code}"`);
       enterPlay(false);
-      openLoadout(); // pick 3 foods and a utensil (or spectate)
+      openLoadout(); // pick foods and a utensil (or spectate)
     } catch (err) {
       const why = err && err.code;
       console.warn('[online] could not join:', why, err && err.message);

@@ -20,7 +20,7 @@
 // (0.94) The horizon stays level, always: the last little rolls (a hit taken, a blast, the shake, a clap) are gone too.
 // Settings: Camera effects Full / Reduced / Off (scales all of it; Off is a still camera).
 import * as THREE from 'three';
-import { clamp, damp } from './core.js';
+import { clamp, damp, groundHeight } from './core.js';
 
 const DEG = Math.PI / 180;
 const MAX_TURN = 1.3 * DEG; // (0.95) however much comes at once, the view never turns further than this
@@ -122,6 +122,7 @@ export class CamFX {
     this.back = new Spring(190, 0.62);  // metres along the view, + backward
     this.dip = new Spring(110, 0.55);   // metres, + down
     this.fov = new Spring(160, 0.6);    // degrees
+    this.perch = new THREE.Vector3(); this.perchT = 9; this.prey = null; // (1.3.2: see bite)
     this.springs = [this.pitch, this.yaw, this.back, this.dip, this.fov];
     this.t = 0; this.speedFov = 0;
     this.wasGround = true; this.fallV = 0; this.dashing = false;
@@ -140,6 +141,20 @@ export class CamFX {
     const fp = this.g.firstPerson;
     // (0.88) just a pop of the lens now (it lunged, lagged, rolled and tipped, with a burst of lines)
     this.fov.kick((fp ? 5 : 4) * (0.6 + 0.4 * Math.max(0, ahead)));
+  }
+  // (1.3.2) Your pounce: down into a crouch and out of it, the lens pulled in for a blink and then wide for as long as you
+  // fly; the bite: a lunge onto it. Straight ahead, no leaning.
+  pounce() { this.dip.kick(0.1); this.fov.kick(-3.5); this.pouncing = true; }
+  // The leap often carries you right over its head, or into it: your eyes come down level with it and stay an arm's length
+  // off for a moment, or you'd grab it unseen.
+  bite(prey) { this.fov.kick(-6); this.back.kick(-0.1); this.perchT = 0; this.prey = prey; }
+  _perch(dt) { // (there in 50 ms, stays while it's in your claws, back by 0.5 s)
+    const t = (this.perchT += dt), P = this.perch.set(0, 0, 0), g = this.g, p = g.player, o = this.prey;
+    if (t > 0.55 || !o) { this.prey = null; return; }
+    const k = smooth(0, 0.05, t) * (1 - smooth(0.24, 0.55, t)), yaw = g.input.yaw, eye = g.camBase.position;
+    const d = Math.max(0, (o.pos.x - p.pos.x) * -Math.sin(yaw) + (o.pos.z - p.pos.z) * -Math.cos(yaw)), back = clamp(2 - d, 0, 1.4);
+    const at = Math.max(o.pos.y + 1.2 + (d + back) * Math.tan(clamp(0.08 - g.input.pitch, -0.2, 0.7)), groundHeight(p.pos.x, p.pos.z, eye.y) + 0.9);
+    P.set(Math.sin(yaw) * back * k, -clamp(eye.y - at, 0, 1.5) * k, Math.cos(yaw) * back * k);
   }
   // (0.87) Draw the speed lines over the finished frame (main.js, after the scene is drawn).
   drawLines(renderer) {
@@ -215,6 +230,7 @@ export class CamFX {
     if (g.paused) return; // (0.88: behind the pause card it kept shaking)
     this.t += dt;
     for (const s of this.springs) s.step(dt);
+    if (live && p?.alive) this._perch(dt); else { this.perch.set(0, 0, 0); this.prey = null; }
     let fast = 0, lineTo = 0;
     if (live && p && p.alive) {
       // a hard landing dips the view (the further the fall, the deeper)
@@ -229,9 +245,10 @@ export class CamFX {
       // a dash: a pop of the lens (more for a forward one)
       if (p.dashT > 0 && !this.dashing) {
         const yaw = g.input.yaw, hs = Math.max(1, Math.hypot(p.vel.x, p.vel.z));
-        this.dashKick((p.vel.x * -Math.sin(yaw) + p.vel.z * -Math.cos(yaw)) / hs);
+        if (!this.pouncing) this.dashKick((p.vel.x * -Math.sin(yaw) + p.vel.z * -Math.cos(yaw)) / hs); // (a pounce has its own: pounce())
       }
       this.dashing = p.dashT > 0;
+      if (!this.dashing) this.pouncing = false;
       if (p.jumpT < (this.lastJumpT ?? 9)) { this.fov.kick(1.3); this.pitch.kick(-0.6 * DEG); } // (0.93) a jump: a little pop up
       this.lastJumpT = p.jumpT;
       // (0.88: no lean into a strafe any more: the horizon tilting as you moved looked odd)
@@ -240,11 +257,12 @@ export class CamFX {
       if (!g.paused) {
         const hs = Math.hypot(p.vel.x, p.vel.z), s3 = Math.hypot(p.vel.x, p.vel.y, p.vel.z);
         if (p.dashT <= 0) fast = 3 * smooth(6.5, 8.8, hs) + 5 * smooth(13, 32, s3); // (0.88: 3 at a sprint, 8 at most; it was 5 and 13)
-        lineTo = smooth(20, 34, s3); // (0.88: from 20 m/s: faint on a dash, clear when knocked flying)
+        else if (this.pouncing) fast = 11;
+        lineTo = this.pouncing ? 0.85 : smooth(20, 34, s3); // (0.88: from 20 m/s: faint on a dash, clear when knocked flying)
         this._focus(p.vel, s3, dt);
       }
     } else { this.wasGround = true; this.fallV = 0; this.dashing = false; this.speedFov = 0; this.lineAmt = 0; } // (0.88: out or watching: none left over)
-    this.speedFov = damp(this.speedFov, fast, fast > this.speedFov ? 4 : 2.5, dt);
+    this.speedFov = damp(this.speedFov, fast, this.pouncing ? 13 : fast > this.speedFov ? 4 : 2.5, dt);
     this.lineAmt = damp(this.lineAmt, lineTo, lineTo > this.lineAmt ? 14 : 3.5, dt);
     this.lineT += dt * (0.7 + 1.3 * this.lineAmt);
   }
@@ -284,7 +302,7 @@ export class CamFX {
     // (clear of walls) and only dips a touch on a landing
     if (fp) _v.set(wave(t, 2.7) * 0.05 * s, wave(t, 5.6) * 0.05 * s, this.back.x * L * 0.45).applyQuaternion(cam.quaternion);
     else _v.set(0, 0, 0);
-    if (fp) _v.y -= this.dip.x * L;
+    if (fp) { _v.y -= this.dip.x * L; _v.addScaledVector(this.perch, L); }
     cam.position.add(_v);
     return (this.fov.x + this.speedFov) * L;
   }

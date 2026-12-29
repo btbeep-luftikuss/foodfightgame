@@ -50,7 +50,7 @@ export const P = {
   buckle: 10, shoes: 11, soles: 12, laces: 13, lowerLeg: 14, collar: 15, socks: 16,
 };
 export const PAL_OWN = 17; // (1.3) from here on: the colours of a skin's head and costume pieces (skins.js, heads.js mats)
-const PAL_N = 48;
+const PAL_N = 48, CLAW = PAL_N - 1; // (1.3.2) the last one: a Rotten Titan's claws, the colour of old bone
 // (1.3) Where on the sheet of cloth (cloth.js) each part of the body finds its colours: x, y, width, height, out of 1024 x 512.
 export const SHEET = { w: 1024, h: 512, torso: [0, 0, 512, 352], leg: [512, 0, 256, 416], arm: [768, 0, 192, 272], more: [768, 288, 256, 224], white: [976, 16, 32, 32] };
 const WHITE_UV = [(SHEET.white[0] + 16) / SHEET.w, 1 - (SHEET.white[1] + 16) / SHEET.h];
@@ -364,7 +364,9 @@ export const GRIP = {
 };
 
 // Hand hanging from the wrist, palm toward the body, thumb forward. curl bends each finger joint toward the palm.
-function hand(B, side, hi, curl = 0.32, thumbCurl = 0.25, bone = null) {
+// (1.3.2) claw: your own hands in first person can bare their claws (a Rotten Titan's pounce): 0 none to be seen, 1 out, the
+// fingers spread and hooked. Always the same shape underneath, so one blends into the other.
+function hand(B, side, hi, curl = 0.32, thumbCurl = 0.25, bone = null, claw = null) {
   const f = side > 0 ? AL : AR;
   const D = f.d, Md = f.ex.clone().negate(), F = V(0, 0, 1);
   const W = f.S.clone().addScaledVector(D, 0.55);
@@ -374,15 +376,22 @@ function hand(B, side, hi, curl = 0.32, thumbCurl = 0.25, bone = null) {
   ellip(B, pt(0.052, 0.002, 0), [Md, D, F], [0.019, 0.054, 0.043], hi ? 8 : 4, hi ? 14 : 8, A(P.hands));
   const bend = (k) => D.clone().multiplyScalar(Math.cos(k)).addScaledVector(Md, Math.sin(k)).normalize();
   if (hi) {
+    // (a claw: two tapering pieces, hooked; hidden, it's a speck inside the finger's tip)
+    const nail = (tip, d1, d2, r, len) => {
+      const k = claw ? 1 : 0.02, a = tip.clone().addScaledVector(d1, claw ? 0 : -0.004), m = a.clone().addScaledVector(d1, len * 0.55 * k), e = m.clone().addScaledVector(d2, len * 0.6 * k);
+      capsule(B, a, m, r * k, r * 0.72 * k, 7, A(CLAW), 2); capsule(B, m, e, r * 0.72 * k, r * 0.12 * k, 7, A(CLAW), 2);
+    };
     const Z = [0.029, 0.01, -0.009, -0.026], L = [0.072, 0.08, 0.075, 0.06], R = [0.0115, 0.012, 0.0112, 0.0098];
     for (let k = 0; k < 4; k++) {
+      const fan = claw ? [0.42, 0.13, -0.15, -0.44][k] : 0, way = (c) => bend(c).addScaledVector(F, fan).normalize(), long = claw ? 1.12 : 1;
       const p0 = pt(0.094, 0.003, Z[k]);
-      const p1 = p0.clone().addScaledVector(bend(curl * 0.5), 0.44 * L[k]);
-      const p2 = p1.clone().addScaledVector(bend(curl * 1.5), 0.31 * L[k]);
-      const p3 = p2.clone().addScaledVector(bend(curl * 2.4), 0.25 * L[k]);
+      const p1 = p0.clone().addScaledVector(way(claw ? -0.22 : curl * 0.5), 0.44 * L[k] * long);
+      const p2 = p1.clone().addScaledVector(way(claw ? 0.75 : curl * 1.5), 0.31 * L[k] * long);
+      const p3 = p2.clone().addScaledVector(way(claw ? 1.25 : curl * 2.4), 0.25 * L[k] * long);
       capsule(B, p0, p1, R[k], R[k] * 0.96, 8, A(P.hands, 0.97));
       capsule(B, p1, p2, R[k] * 0.95, R[k] * 0.9, 8, A(P.hands));
       capsule(B, p2, p3, R[k] * 0.9, R[k] * 0.82, 8, A(P.hands));
+      if (claw !== null) nail(p3, way(claw ? 1.2 : curl * 2.4), way(claw ? 1.75 : curl * 2.4), R[k] * 0.74, 0.03);
     }
     const t0 = pt(0.03, 0.01, 0.028);
     const td = D.clone().multiplyScalar(0.5).addScaledVector(F, 0.62).addScaledVector(Md, 0.35).normalize();
@@ -391,6 +400,7 @@ function hand(B, side, hi, curl = 0.32, thumbCurl = 0.25, bone = null) {
     capsule(B, t0, t1, 0.0145, 0.0135, 8, A(P.hands));
     capsule(B, t1, t2, 0.0133, 0.0125, 8, A(P.hands));
     capsule(B, t2, t3, 0.0122, 0.011, 8, A(P.hands));
+    if (claw !== null) nail(t3, tb(thumbCurl * 2), tb(thumbCurl * 2 + (claw ? 0.6 : 0)), 0.0095, 0.028);
   } else {
     ellip(B, pt(0.118, 0.008, 0.0), [Md, bend(curl), F], [0.015, 0.045, 0.041], 4, 8, A(P.hands));
     ellip(B, pt(0.058, 0.012, 0.036), [Md, bend(0.4), F], [0.012, 0.03, 0.012], 3, 6, A(P.hands));
@@ -505,10 +515,10 @@ const _bs = new THREE.Vector3();
 const BODY_SPLATS = 6; // (0.92) splats a Titan can wear at once (the oldest is replaced)
 export const FP_ARM_UP = V(0.32, -0.5, 0.8).normalize();
 export const FP_PALM_N = (() => { const n = V(-0.3, 1, 0.05); return n.addScaledVector(FP_ARM_UP, -n.dot(FP_ARM_UP)).normalize(); })();
-export function fpArmGeometry(curl = 0.62, thumbCurl = 0.35) { // (a fist around a handle: curl about 1.2)
+export function fpArmGeometry(curl = 0.62, thumbCurl = 0.35, claw = 0) { // (a fist around a handle: curl about 1.2)
   const B = new Builder();
   arm(B, -1, true, 0.1);
-  hand(B, -1, true, curl, thumbCurl, 0);
+  hand(B, -1, true, curl, thumbCurl, 0, claw);
   const g = B.geometry();
   const f = AR, W = f.S.clone().addScaledVector(f.d, 0.55);
   const rest = new THREE.Matrix4().makeBasis(f.ex.clone().negate(), f.d.clone().negate(), V(0, 0, 1)).setPosition(W);
@@ -525,7 +535,7 @@ export function fpArmGeometry(curl = 0.62, thumbCurl = 0.35) { // (a fist around
 export function makeHumanMaterial() {
   const mat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.6, metalness: 0 });
   const u = mat.userData.pal = {
-    uPal: { value: Array.from({ length: PAL_N }, () => new THREE.Vector4(1, 1, 1, 0.6)) }, // colour, roughness
+    uPal: { value: Array.from({ length: PAL_N }, (_, i) => (i === CLAW ? new THREE.Vector4(0.8, 0.7, 0.42, 0.35) : new THREE.Vector4(1, 1, 1, 0.6))) }, // colour, roughness
     uPalE: { value: Array.from({ length: PAL_N }, () => new THREE.Vector4(0, 0, 0, 0)) }, // glow, metalness
     uCloth: { value: whiteCloth() }, // (1.3) what's painted on their clothes (cloth.js)
     // (0.92) food splatted on this Titan: where (in the body's rest pose, so it stays put as they move) and how big,
