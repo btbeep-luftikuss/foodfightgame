@@ -175,7 +175,7 @@ export class Sandbox {
   // damage to dummies in the last 5 s (and per second)
   meter() { const d = this.hits.reduce((s, h) => s + h[1], 0); return { d: Math.round(d), dps: Math.round(d / 5) }; }
   // the panel's contents (main.js puts it on screen)
-  static panelHtml(utensilIcon, foodIcon) {
+  static panelHtml(utPic, foodPic) {
     const b = (attrs, label, title = '') => `<button type="button" ${attrs}${title ? ` title="${title}"` : ''}>${label}</button>`;
     return `<div class="sb-col"><p class="sb-h">Spawn where you look</p><div class="sb-row">
       ${b('data-sb="dummy"', 'Test dummy', 'Stands still and takes hits')}${b('data-sb="walk"', 'Moving dummy', 'Walks side to side')}${b('data-sb="bot"', 'Fighting bot', 'A bot that fights back')}</div>
@@ -183,7 +183,7 @@ export class Sandbox {
       <div class="sb-row">${b('data-sb="heal"', 'Heal dummies')}${b('data-sb="clear"', 'Clear all')}</div>
       <div class="sb-row sb-toggles"><label><input type="checkbox" data-sbt="god"> God mode</label><label><input type="checkbox" data-sbt="endless"> Endless food</label></div>
       <p class="sb-meter" id="sb-meter">Damage to dummies: 0 in the last 5 s</p></div>
-      <div class="sb-col"><p class="sb-h">Foods</p><div class="sb-grid">${FOOD_IDS.map((id) => b(`data-food="${id}"`, `<img src="${foodIcon(id)}" alt=""><span>${FOODS[id].name}</span>`)).join('')}</div>
-      <p class="sb-h">Utensils</p><div class="sb-grid">${UTENSILS.map((u) => b(`data-ut="${u.id}" class="${u.legendary ? 'sb-legend' : ''}"`, `<img src="${utensilIcon(u.id)}" alt=""><span>${u.name.replace('Legendary ', '★ ')}</span>`, u.buff)).join('')}</div></div>`;
+      <div class="sb-col"><p class="sb-h">Foods</p><div class="sb-grid">${FOOD_IDS.map((id) => b(`data-food="${id}"`, `<img ${foodPic(id)} alt=""><span>${FOODS[id].name}</span>`)).join('')}</div>
+      <p class="sb-h">Utensils</p><div class="sb-grid">${UTENSILS.map((u) => b(`data-ut="${u.id}" class="${u.legendary ? 'sb-legend' : ''}"`, `<img ${utPic(u.id)} alt=""><span>${u.name.replace('Legendary ', '★ ')}</span>`, u.buff)).join('')}</div></div>`;
   }
 }

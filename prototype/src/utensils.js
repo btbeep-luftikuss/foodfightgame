@@ -110,12 +110,13 @@ export const FREE = KIT; // (0.71) the hand with no utensil in it: just your foo
 export const utensilHeat = (id) => RULES[id]?.heat || null; // heat limits, for the HUD
 export const randomUtensilId = () => NORMAL_IDS[(Math.random() * NORMAL_IDS.length) | 0];
 
-// The art as an <img>-ready data URL (HUD, menus, box labels): snapshots of the 3D models when
-// main.js could render them (setUtensilIcons), the flat design-sheet art otherwise.
+// The art as an <img>-ready data URL (HUD, menus, box labels): a picture of the 3D model where icons.js can draw it,
+// the flat design-sheet art otherwise.
 const urlCache = {};
-export function setUtensilIcons(map) { for (const [id, url] of Object.entries(map)) if (url) urlCache[id] = url; }
+let drawIcon = null, whenDrawn = null;
+export function setUtensilIcons(draw, when) { drawIcon = draw; whenDrawn = when; } // (when: call this once it's drawn, no hurry)
 export function utensilIcon(id) {
-  return (urlCache[id] ||= `data:image/svg+xml;charset=utf-8,${encodeURIComponent(UTENSIL_ART[id] || legendArt(id))}`);
+  return (urlCache[id] ||= drawIcon?.(id) || `data:image/svg+xml;charset=utf-8,${encodeURIComponent(UTENSIL_ART[id] || legendArt(id))}`);
 }
 // (0.54) A Legendary's flat art: its everyday utensil's, in a lime green and teal ring (0.55: no crown).
 const RING = '<g><circle cx="200" cy="205" r="178" fill="none" stroke="#7cf03a" stroke-width="14" opacity="0.9"/><circle cx="200" cy="205" r="164" fill="none" stroke="#19b8c8" stroke-width="8" opacity="0.9"/></g>';
@@ -130,7 +131,7 @@ function withArt(id, draw) { // draws the utensil art once it has loaded
   if (!e) {
     e = imgCache[id] = { img: new Image(), ready: false, waiting: [] };
     e.img.onload = () => { e.ready = true; for (const f of e.waiting) f(e.img); e.waiting.length = 0; };
-    e.img.src = utensilIcon(id);
+    if (whenDrawn) whenDrawn(id, () => { e.img.src = utensilIcon(id); }); else e.img.src = utensilIcon(id);
   }
   if (e.ready) draw(e.img); else e.waiting.push(draw);
 }

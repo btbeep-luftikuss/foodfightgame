@@ -168,7 +168,8 @@ export class LiteShading {
   // (0.98) Only the stand-ins, on these things alone, with the light that goes with them: to have their shaders built
   // before they are needed (main.js changeTier). end() undoes it.
   dress(scene, list) {
-    if (!this.level || this.swapped.length) return;
+    if (this.swapped.length) return;
+    if (!this.level) { this._soft(scene, false); return; } // (0.99: the probe counts as a light: a shader made without it isn't the one that's drawn with)
     this.fill.intensity = 1; scene.add(this.fill); this._soft(scene, true);
     for (const o of list) if (!Array.isArray(o.material) && o.material.isMeshStandardMaterial) { this.swapped.push(o, o.material); o.material = this._stand(o.material); }
   }

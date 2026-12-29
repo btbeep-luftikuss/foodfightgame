@@ -63,6 +63,18 @@ You play one Tiny Titan against 11 bots across the whole Grand Kitchen. You drop
 
 ## Run it
 
+**Version 0.99: loads much faster; the Rotten have their own health bars** (`src/icons.js` (new), `src/main.js`, `src/warmup.js`, `src/splatart.js`, `src/look.js`, `src/lite.js`, `src/utensils.js`, `src/hud.js`, `src/hud-css.js`, `index.html`)
+
+On the test computer (no graphics card) the menu's buttons work about 1 s after opening the page (it was a blank page for 15 s), and the kitchen behind it is there after about 6 s (15 s).
+
+- **The menu first:** the page shows the menu at once and gets the game ready behind it. A button tapped before that is kept and done as soon as it can be. The lettering no longer holds the page up.
+- **The little pictures** (foods, utensils, Locker outfits: 70 of them) were drawn before anything else, and for each outfit the graphics card had to build the same shader again. Now they're drawn behind the menu, a few a frame, with the shader kept; the page that's open gets its pictures first, and one that's needed sooner is drawn when it's asked for.
+- **Shaders:** first only those of what's in the picture, all asked for at once so they are built side by side; the page goes on meanwhile, and the picture fades in when they're done. The rest follow behind the menu. The page doesn't ask for errors after each one any more (open the page with `#shaders` at the end of its address to have them reported).
+- **The maps' soft light** (`SOFT` in `look.js`) is plain numbers now, not measured off the graphics card at every start and map change. If a room in `ENVS` changes, they have to be measured again: draw the softest level of its reflections in 32 x 16 directions and fit nine colours to it (`softLight` in `look.js` of version 0.98 did that).
+- **The splats' pictures** are painted a tile at a time behind the menu.
+- **Another map:** "Loading..." shows as soon as you pick it, building it takes less than half the time, and the page no longer freezes for seconds.
+- **Gone Rotten's health bars:** the Rotten have a thicker, mouldy green bar with dark spots and a pale rim, the Fresh keep the red one. Your own bar and heart turn mouldy too while you're Rotten.
+
 **Version 0.98: smarter bots, livelier Titans, smoother running** (`src/bots.js`, `src/nav.js`, `src/ultanim.js`, `src/viewmodel.js`, `src/human.js`, `src/actors.js`, `src/shadows.js`, `src/stainview.js`, `src/glow.js`, `src/warmup.js`)
 
 - **Bots think before they throw:** they check that the food can get there (over the arc, straight, or along the floor). If something is in the way they pick another food or step to a side that's open. They don't roll melons at someone up on a counter, or throw at someone who just came back and can't be hurt yet.

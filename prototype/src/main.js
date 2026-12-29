@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { Game } from './game.js';
+import { Icons } from './icons.js';
 import { HUD } from './hud.js';
 import { Input, controlsDetected, controlsPref } from './input.js';
 import { Sfx } from './fx.js';
@@ -23,7 +24,7 @@ import { Sandbox } from './sandbox.js';
 import { colliders, solidAt, groundHeight, raycastWorld, __rayOne } from './core.js';
 
 const PUBLIC_URL = 'https://btbeep-luftikuss.github.io/foodfightgame/play/';
-import { UTENSILS, UTENSIL_BY_ID, UTENSIL_IDS, utensilIcon, setUtensilIcons } from './utensils.js';
+import { UTENSILS, UTENSIL_BY_ID } from './utensils.js';
 import { makeUtensilMesh } from './utensil-models.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
@@ -76,74 +77,8 @@ function readQuality() {
   return matchMedia('(pointer: coarse)').matches ? 'low' : 'medium';
 }
 
-// Food icons for the hotbar, rendered once from the real 3D meshes.
-function renderIcons() {
-  const icons = {};
-  let r;
-  try {
-    r = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
-  } catch { return icons; }
-  r.setSize(128, 128, false);
-  r.outputColorSpace = THREE.SRGBColorSpace;
-  r.toneMapping = THREE.NeutralToneMapping;
-  const scene = new THREE.Scene();
-  const pm = new THREE.PMREMGenerator(r);
-  scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
-  scene.add(new THREE.HemisphereLight('#fff3e0', '#6b4a2e', 1.2));
-  const key = new THREE.DirectionalLight('#ffffff', 2.4);
-  key.position.set(2, 3, 4);
-  scene.add(key);
-  const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
-  for (const id of [...FOOD_IDS, 'peel']) {
-    const m = makeFoodMesh(id);
-    const pose = { cucumber: [0.25, Math.PI / 2 + 0.45, 0.5], chili: [0.25, Math.PI / 2 + 0.45, 0.5], carrot: [0.2, Math.PI / 2 + 0.5, 0.6], banana: [0.3, 0, 0.2], cheese: [0.6, 0, 0.15], soda: [0.25, 0.4, -0.2], peel: [0.9, 0.3, 0], ice: [0.5, 0.6, 0] }[id] || [0.3, 0.4, 0];
-    m.rotation.set(pose[0], pose[1], pose[2]);
-    scene.add(m);
-    const box = new THREE.Box3().setFromObject(m);
-    const sph = box.getBoundingSphere(new THREE.Sphere());
-    cam.position.set(sph.center.x, sph.center.y + sph.radius * 0.4, sph.center.z + sph.radius * 3.9);
-    cam.lookAt(sph.center);
-    r.render(scene, cam);
-    icons[id] = r.domElement.toDataURL('image/png');
-    scene.remove(m);
-  }
-  // Utensil icons from the 3D models, tilted a little so they read as objects
-  const uicons = {};
-  for (const id of UTENSIL_IDS) {
-    const m = makeUtensilMesh(id);
-    m.rotation.set(0.25, -0.5, -0.5);
-    scene.add(m);
-    const sph = new THREE.Box3().setFromObject(m).getBoundingSphere(new THREE.Sphere());
-    cam.position.set(sph.center.x, sph.center.y + sph.radius * 0.3, sph.center.z + sph.radius * 3.7);
-    cam.lookAt(sph.center);
-    r.render(scene, cam);
-    uicons[id] = r.domElement.toDataURL('image/png');
-    scene.remove(m);
-  }
-  setUtensilIcons(uicons);
-  // Locker thumbnails: each skin on a standing Titan, turned a little toward the light (2x for sharp cards).
-  r.setSize(192, 192, false);
-  const rim = new THREE.DirectionalLight('#bfe0ff', 1.4);
-  rim.position.set(-3, 2, -3);
-  scene.add(rim);
-  for (const s of SKINS) {
-    const rig = titanPreview(s.id);
-    rig.object.rotation.y = 0.42;
-    scene.add(rig.object);
-    cam.position.set(0, 1.08, 4.35);
-    cam.lookAt(0, 1.0, 0);
-    r.render(scene, cam);
-    icons['skin:' + s.id] = r.domElement.toDataURL('image/png');
-    scene.remove(rig.object);
-    rig.material.dispose();
-  }
-  pm.dispose();
-  r.dispose();
-  r.forceContextLoss?.();
-  return icons;
-}
-
-function boot() {
+const breath = () => new Promise((f) => setTimeout(f, 0)); // (0.99: the page may draw and take a tap in between)
+async function boot() {
   let qKey = readQuality();
   const quality = { ...QUALITY[qKey] }; // one live object shared by the whole game; the setting switches it in place
   const canvas = $('game');
@@ -155,6 +90,8 @@ function boot() {
     $('menu-error').textContent = 'WebGL is not available in this browser, so the game cannot start. Try a recent Chrome, Edge, Firefox or Safari (on an iPad: iPadOS 15 or newer).';
     return;
   }
+  renderer.debug.checkShaderErrors = location.hash === '#shaders'; // (0.99: asking after each one for errors has the page wait for the graphics card, one by one)
+  renderer.capabilities.getMaxAnisotropy(); // (0.99: asked now, while the graphics card has nothing to do, not in the first frame)
   renderer.setPixelRatio(quality.pixelRatio);
   renderer.setSize(innerWidth, innerHeight, false);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -169,11 +106,12 @@ function boot() {
   scene.add(camera); // the first-person viewmodel hangs off the camera
   const input = new Input(canvas);
   const sfx = new Sfx();
-  const icons = renderIcons();
+  const icons = new Icons(), pic = (id) => icons.pic(id); // (0.99: drawn behind the menu, one at a time: icons.js)
   setFoodShadows(quality.dynamicShadows);
-  const hud = new HUD(icons, input, sfx);
+  const hud = new HUD(icons.all, input, sfx);
   let mapId = 'kitchen'; // the arena (see MAPS in world.js), remembered between visits
   try { const v = localStorage.getItem('tt-map'); if (MAPS[v]) mapId = v; } catch { /* storage blocked */ }
+  await breath();
   const game = new Game({ renderer, scene, camera, quality, hud, input, sfx, map: mapId });
   window.__game = game; // handy for debugging in the console
   for (const im of [...Object.values(game.items.inst).flat(), game.items.rings]) im.userData.each = true; // (0.94: of the food on the floor only what's in view is drawn: lite.js)
@@ -187,11 +125,11 @@ function boot() {
   $('legend').innerHTML = FOOD_IDS.map((id) => {
     const f = FOODS[id];
     const alt = f.altLabel ? `<em class="ult"><kbd>Q</kbd> ${f.altLabel.replace(/^([^:]+):/, '<b>$1</b>:')}</em>` : ''; // (0.31) the ultimate alt
-    return `<li><img src="${icons[id] || ''}" alt=""><div><b>${f.name}</b><span>${f.hint}</span>${alt}</div></li>`;
+    return `<li><img ${pic(id)} alt=""><div><b>${f.name}</b><span>${f.hint}</span>${alt}</div></li>`;
   }).join('');
 
   // ... and the support utensils, with the same art as the design sheet
-  $('ulegend').innerHTML = UTENSILS.map((u) => `<li><img src="${utensilIcon(u.id)}" alt=""><div><b>${u.name} · ${u.role}${u.legendary ? ' · Golden Lunchbox and King of the Utensil' : ''}</b><span>${u.buff}</span><em>${u.trade}</em></div></li>`).join('');
+  $('ulegend').innerHTML = UTENSILS.map((u) => `<li><img ${pic(`ut:${u.id}`)} alt=""><div><b>${u.name} · ${u.role}${u.legendary ? ' · Golden Lunchbox and King of the Utensil' : ''}</b><span>${u.buff}</span><em>${u.trade}</em></div></li>`).join('');
 
   const menu = $('menu'), pause = $('pause'), end = $('end'), touch = $('touch');
   let playing = false;
@@ -318,7 +256,7 @@ function boot() {
     mapId = b.dataset.map;
     save('tt-map', mapId);
     syncLevel();
-    if (!playing && game.setMap(mapId)) game.newMatch(false);
+    if (!playing) whileLoading(() => { if (!playing && game.setMap(mapId)) game.newMatch(false); });
   });
   // The settings block lives in whichever screen is open: Play vs bots or Play online.
   const placeSettings = (online) => {
@@ -327,13 +265,22 @@ function boot() {
     syncLevel();
   };
   game.onMapChange = () => { applyQuality(qKey); warmUp?.map(); }; // fog distance, shadows and atmosphere for the new map
+  // (0.99) Building another map takes a moment: "Loading" is on screen before it starts. The last one asked for counts.
+  let loadingFor = 0;
+  function whileLoading(fn) {
+    const n = ++loadingFor, root = document.documentElement; root.classList.add('busy');
+    requestAnimationFrame(() => setTimeout(() => { if (n !== loadingFor) return; try { fn(); } finally { root.classList.remove('busy'); } }, 0));
+  }
   function start(opts = matchOpts) {
-    game.botLevel = botLevel;
-    game.setMap(opts.map || mapId); // (0.55: the Test World has its own map)
     sfx.unlock();
-    matchOpts = opts;
-    game.newMatch(true, opts);
-    enterPlay();
+    const go = () => {
+      game.botLevel = botLevel;
+      game.setMap(opts.map || mapId); // (0.55: the Test World has its own map)
+      matchOpts = opts;
+      game.newMatch(true, opts);
+      enterPlay();
+    };
+    if ((opts.map || mapId) === game.world.mapId) { loadingFor++; document.documentElement.classList.remove('busy'); go(); } else whileLoading(go);
   }
   async function toMenu() {
     game.highlights.stop();
@@ -388,7 +335,7 @@ function boot() {
   // (0.55) The Test World: a sandbox in a huge white box, and its tools (sandbox.js)
   $('test-open').addEventListener('click', () => start({ mode: 'sandbox', map: 'test' }));
   const sbPanel = $('sandbox');
-  $('sb-body').innerHTML = Sandbox.panelHtml(utensilIcon, (id) => icons[id] || '');
+  $('sb-body').innerHTML = Sandbox.panelHtml((id) => pic(`ut:${id}`), pic);
   const sbShow = (on) => {
     if (game.mode !== 'sandbox' || !playing) on = false;
     sbPanel.hidden = !on;
@@ -434,10 +381,10 @@ function boot() {
   const lockerGrid = $('locker-grid'), packsEl = $('locker-packs'), buyEl = $('locker-buy');
   const card = (s) => {
     const own = wallet.owns(s.id);
-    return `<button type="button" data-id="${s.id}" aria-pressed="false" class="${own ? '' : 'locked'}${s.rarity === 'mythic' ? ' mythic' : ''}" style="--rar:${RARITY[s.rarity].color}" title="${s.desc}"><img src="${icons['skin:' + s.id] || ''}" alt=""><b>${s.name}</b><small>${RARITY[s.rarity].name}</small></button>`;
+    return `<button type="button" data-id="${s.id}" aria-pressed="false" class="${own ? '' : 'locked'}${s.rarity === 'mythic' ? ' mythic' : ''}" style="--rar:${RARITY[s.rarity].color}" title="${s.desc}"><img ${pic(`skin:${s.id}`)} alt=""><b>${s.name}</b><small>${RARITY[s.rarity].name}</small></button>`;
   };
   // (0.76) Skin boxes, Blooket style: what's in each box and how likely each skin is (tap one to try it on)
-  const boxArt = (B, big = false) => `<div class="box-art${big ? ' big' : ''}" style="--b1:${B.color};--b2:${B.color2}"><i class="box-lid"></i><i class="box-body"><img src="${icons[B.icon] || ''}" alt=""></i></div>`;
+  const boxArt = (B, big = false) => `<div class="box-art${big ? ' big' : ''}" style="--b1:${B.color};--b2:${B.color2}"><i class="box-lid"></i><i class="box-body"><img ${pic(B.icon)} alt=""></i></div>`;
   const pct = (x) => (x >= 10 ? x.toFixed(0) : x >= 1 ? x.toFixed(1) : x.toFixed(2)).replace(/\.0+$/, '') + '%';
   function renderLocker() {
     lockerGrid.innerHTML = SKINS.filter((s) => wallet.owns(s.id)).map(card).join('');
@@ -448,7 +395,7 @@ function boot() {
         + (done ? '<span class="box-done">Complete! Every skin in this box is yours</span>'
           : `<button type="button" class="btn" data-open="${B.id}" ${wallet.coins < B.price ? 'disabled' : ''}>Open · ${coins(B.price)}</button>${wallet.coins < B.price ? `<small>${fmt(B.price - wallet.coins)} more coins to go</small>` : ''}`)
         + '</div></div><div class="box-odds">'
-        + odds.map(([sk, x]) => `<button type="button" data-id="${sk.id}" aria-pressed="false" class="${wallet.owns(sk.id) ? 'got' : ''}${sk.rarity === 'mythic' ? ' mythic' : ''}" style="--rar:${RARITY[sk.rarity].color}" title="${sk.desc}"><img src="${icons['skin:' + sk.id] || ''}" alt=""><b>${sk.name}</b><small>${RARITY[sk.rarity].name} · ${pct(x)}</small></button>`).join('')
+        + odds.map(([sk, x]) => `<button type="button" data-id="${sk.id}" aria-pressed="false" class="${wallet.owns(sk.id) ? 'got' : ''}${sk.rarity === 'mythic' ? ' mythic' : ''}" style="--rar:${RARITY[sk.rarity].color}" title="${sk.desc}"><img ${pic(`skin:${sk.id}`)} alt=""><b>${sk.name}</b><small>${RARITY[sk.rarity].name} · ${pct(x)}</small></button>`).join('')
         + '</div></section>';
     }).join('');
     const shown = tryId || skinId;
@@ -607,7 +554,7 @@ function boot() {
     // the Titan on the live turntable, out of the box (the picture if 3D isn't available)
     const host = boxEl.querySelector('.bo-model');
     if (stage) { host.appendChild(stage.r.domElement); stage.spin = -0.9; stage.vel = 1.2; showOnStage(bx.skin.id); }
-    else host.innerHTML = `<img src="${icons['skin:' + bx.skin.id] || ''}" alt="">`;
+    else host.innerHTML = `<img ${pic(`skin:${bx.skin.id}`)} alt="">`;
     later(260, () => {
       bx.phase = 'shown'; boxEl.classList.add('shown');
       sfx.play(`fan${Math.max(1, bx.rank)}`);
@@ -723,7 +670,7 @@ function boot() {
   let chefPick = [];
   try { chefPick = JSON.parse(localStorage.getItem('tt-chef') || '[]').filter((id) => FOOD_IDS.includes(id)).slice(0, 3); } catch { /* storage blocked */ }
   const foodGrids = [$('chef-grid'), $('lo-foods')];
-  const foodHtml = FOOD_IDS.map((id) => `<button type="button" data-id="${id}" aria-pressed="false"><img src="${icons[id] || ''}" alt=""><span>${FOODS[id].name}</span><small>${FOODS[id].role.replace(/ · (heal|snack)$/, '')}</small></button>`).join('');
+  const foodHtml = FOOD_IDS.map((id) => `<button type="button" data-id="${id}" aria-pressed="false"><img ${pic(id)} alt=""><span>${FOODS[id].name}</span><small>${FOODS[id].role.replace(/ · (heal|snack)$/, '')}</small></button>`).join('');
   for (const el of foodGrids) el.innerHTML = foodHtml;
   // Cooking Pot Wars: the 5 foods you want your team's pot to spit out (remembered; your team votes)
   let potPick = ['tomato', 'carrot', 'blueberry', 'banana', 'ice'];
@@ -785,7 +732,7 @@ function boot() {
   try { chefUtensil = UTENSIL_BY_ID[localStorage.getItem('tt-utensil')] ? localStorage.getItem('tt-utensil') : ''; } catch { /* storage blocked */ }
   const uGrids = [$('chef-utensils'), $('lo-utensils')];
   const uHtml = `<button type="button" data-id="" aria-pressed="false"><span>None</span><small>Find one on the map</small></button>`
-    + UTENSILS.filter((u) => !u.legendary).map((u) => `<button type="button" data-id="${u.id}" aria-pressed="false" title="${u.buff} Trade-off: ${u.trade}"><img src="${utensilIcon(u.id)}" alt=""><span>${u.name}</span><small>${u.role}</small></button>`).join(''); // (0.54: never a Legendary)
+    + UTENSILS.filter((u) => !u.legendary).map((u) => `<button type="button" data-id="${u.id}" aria-pressed="false" title="${u.buff} Trade-off: ${u.trade}"><img ${pic(`ut:${u.id}`)} alt=""><span>${u.name}</span><small>${u.role}</small></button>`).join(''); // (0.54: never a Legendary)
   for (const el of uGrids) el.innerHTML = uHtml;
   const syncUtensils = () => { for (const grid of uGrids) for (const b of grid.children) b.setAttribute('aria-pressed', String(b.dataset.id === chefUtensil)); };
   for (const grid of uGrids) {
@@ -1148,7 +1095,7 @@ function boot() {
   function lockButtons(el) { el.classList.add('wait'); clearTimeout(locks.get(el)); locks.set(el, setTimeout(() => el.classList.remove('wait'), 600)); }
   // How you were splatted (game.drama.loss): who, with what, from how far, what they had left, who helped, a tip.
   function renderLoss(L) {
-    const icon = L && (L.env === 'tide' ? '🫧' : L.env === 'burner' ? '🔥' : icons[L.food] ? `<img src="${icons[L.food]}" alt="">` : '🍽️');
+    const icon = L && (L.env === 'tide' ? '🫧' : L.env === 'burner' ? '🔥' : icons.all[L.food] ? `<img src="${icons.all[L.food]}" alt="">` : '🍽️');
     const el = $('end-by');
     el.hidden = !L;
     $('end-tip').hidden = !L;
@@ -1533,21 +1480,79 @@ function boot() {
   // (0.94) Hand the graphics card every shader the next frames need in one go: after a map change and as the lite level
   // changes too, food and tools nobody holds yet included, instead of a hitch at each one's first use.
   let warm = null, warmUp = null; // (0.98: what else first uses need, got ready a little each frame: warmup.js)
+  let oneDot = null;
+  // these things dressed for the new look and lit as in it, while fn runs
+  const dressed = (T, part, fn) => {
+    const SM = renderer.shadowMap, sun = game.world.sun, on = SM.enabled, due = SM.needsUpdate, cast = sun.castShadow, rt = renderer.getRenderTarget(), level = lite.level, bg = scene.background;
+    scene.add(warm); warm.updateMatrixWorld(true); lite.setLevel(T.lite); lite.dress(scene, part); scene.background = null;
+    try {
+      SM.needsUpdate = false; SM.enabled = sun.castShadow = !!quality.shadows && T.shadows;
+      const fx = (quality.bloom || gfx.rt !== 'off') && T.extras; // (a picture that goes through the effects first is written differently)
+      renderer.setRenderTarget(fx ? (oneDot ??= new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 })) : null); fn();
+    } catch { /* the first frame will do it */ } finally { renderer.setRenderTarget(rt); scene.background = bg; SM.enabled = on; SM.needsUpdate = due; sun.castShadow = cast; lite.end(scene); lite.setLevel(level); scene.remove(warm); }
+  };
+  // ... and drawn on a single dot
+  const dot = (T, part) => dressed(T, part, () => {
+    const L = 31, keep = part.map((o) => [o, o.layers.mask, o.frustumCulled, o.visible]), eye = camera.layers.mask, lights = [];
+    scene.traverseVisible((o) => { if (o.isLight) { lights.push(o); o.layers.enable(L); } });
+    for (const o of part) { o.layers.enable(L); o.frustumCulled = false; o.visible = true; }
+    camera.layers.set(L); renderer.setViewport(0, 0, 1, 1);
+    try { render0(scene, camera); } finally { renderer.setViewport(0, 0, innerWidth, innerHeight); camera.layers.mask = eye; for (const o of lights) o.layers.disable(L); for (const [o, m, f, v] of keep) { o.layers.mask = m; o.frustumCulled = f; o.visible = v; } }
+  });
+  // One dot for each way of drawing among them, not for each colour (kinds: what there was one for).
+  const dotsOf = (part, kinds, dots) => {
+    for (const o of part) for (const m of Array.isArray(o.material) ? o.material : [o.material]) {
+      const k = [renderer.properties.get(m).currentProgram?.id, m.side, m.blending, m.transparent, m.depthWrite, m.depthTest, m.polygonOffset, !!o.geometry?.index, Object.keys(o.geometry?.attributes || {})].join();
+      if (!kinds.has(k)) { kinds.add(k); dots.push(o); }
+    }
+  };
+  // (0.99) First only the shaders of what's in the picture, all asked for at once: they are built side by side, off the
+  // page, and nothing is drawn until they're done (the first frame used to wait for each in turn, and for those of
+  // everything that isn't there yet too). The rest follow behind the menu, one a frame (warmup.js).
+  let building = null, queued = [], dark = true;
+  const kindsIn = (seen, into) => (o) => { // one of each kind of thing
+    const m = o.material; if (!m || o.isScene) return;
+    for (const x of Array.isArray(m) ? m : [m]) { const k = `${x.uuid}${o.isInstancedMesh ? 1 : 0}${o.isSkinnedMesh ? 1 : 0}${o.receiveShadow ? 1 : 0}`; if (!seen.has(k)) { seen.add(k); into.push(o); return; } }
+  };
+  function shadersOf(part, dots = null) {
+    let mats = new Set();
+    dressed(TIERS[gov.tier], part, () => { mats = renderer.compile({ traverse: (f) => part.forEach(f), traverseVisible() {} }, camera, scene); if (dots) dotsOf(part, new Set(), dots); });
+    return mats;
+  }
   function prepare(all, just = null) { // (just: one thing, that joined the others: its shader only)
     if (!warm) return;
-    const px = lite.cullPx, rt = renderer.getRenderTarget();
-    scene.add(warm); warm.updateMatrixWorld(true);
-    lite.cullPx = 0; lite.begin(scene, camera, 1);
-    try {
-      if (composer) renderer.setRenderTarget(composer.readBuffer); // (a picture that goes through the effects first is written differently)
-      if (all && !lite.level) renderer.compile(scene, camera); else renderer.compile(just || warm, camera, scene);
-    } catch { /* the first frame will do it */ } finally { renderer.setRenderTarget(rt); lite.end(scene); lite.cullPx = px; scene.remove(warm); }
+    warm.updateMatrixWorld(true);
+    const seen = new Set(), now = []; queued = all ? [] : queued;
+    if (!all) { (just || warm).traverse(kindsIn(seen, now)); shadersOf(now); return; }
+    scene.traverseVisible(kindsIn(seen, now)); scene.traverse(kindsIn(seen, queued)); warm.traverse(kindsIn(seen, queued));
+    const dots = [];
+    building = { mats: shadersOf(now, dots), dots, until: performance.now() + 6000 };
+    dark = true; document.documentElement.classList.add('dark'); // (the picture fades in once it's there)
+  }
+  const prepareMore = (ms) => { // for up to `ms`, one at least. False: no more
+    const end = performance.now() + ms;
+    while (queued.length) { shadersOf(queued.splice(0, 1)); if (performance.now() >= end) break; }
+    return queued.length > 0;
+  };
+  // Is everything asked for built? (Where the browser can't say, each is waited for by itself, with the page going on in between.)
+  function built() {
+    if (!building) return true;
+    const t = performance.now();
+    if (t < building.until) {
+      for (const m of building.mats) { const p = renderer.properties.get(m).currentProgram; if (!p || p.isReady()) building.mats.delete(m); }
+      if (building.mats.size) return false;
+      for (const p of renderer.info.programs) if (!p.asked) { p.asked = true; p.getUniforms(); if (performance.now() - t > 8) return false; }
+      // (the rest of the work, for many graphics cards, comes with the first draw: a few at a time, the next when those are done)
+      const f = building.fence; if (f) { if (gl.getSyncParameter(f, gl.SYNC_STATUS) !== gl.SIGNALED) return false; gl.deleteSync(f); building.fence = null; }
+      if (building.dots.length) { dot(TIERS[gov.tier], building.dots.splice(0, 4)); if (fenced) { building.fence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); gl.flush(); } return false; }
+    }
+    building = null; return true;
   }
   // (0.98) The governor's next look is made ready behind the one on screen, a little each frame, and only then does the
   // picture change. (Its shaders were built in the frame it changed in: the very step meant to make the game smoother
   // froze it first, for seconds on a slow device.) One of each kind of thing: its shader asked for (the driver builds
   // them on the side), then drawn once on a single dot, which is when many graphics cards do the rest of the work.
-  let ready = null, oneDot = null;
+  let ready = null;
   function changeTier() {
     const T = TIERS[gov.tier], was = TIERS[Math.max(0, tierShown)];
     if (!warm || tierShown < 0 || (T.lite === was.lite && T.shadows === was.shadows && T.extras === was.extras)) { ready = null; gov.hold = false; applyTier(); return; }
@@ -1555,41 +1560,21 @@ function boot() {
     const W = game.world, todo = [], kinds = new Set(), t0 = performance.now(), mats = new Set(), dots = []; let at = 0, more = T.lite === 2; // (the matte tiers' one-piece scenery first: world.js)
     const add = (o) => { const m = o.material; if (!m || o.isScene) return; for (const x of Array.isArray(m) ? m : [m]) { const k = `${x.uuid}${o.isInstancedMesh ? 1 : 0}${o.isSkinnedMesh ? 1 : 0}${o.receiveShadow ? 1 : 0}`; if (!kinds.has(k)) { kinds.add(k); todo.push(o); return; } } };
     scene.traverseVisible(add); warm.traverse(add);
-    // these things dressed for the new look and lit as in it, while fn runs
-    const dressed = (part, fn) => {
-      const SM = renderer.shadowMap, sun = W.sun, on = SM.enabled, due = SM.needsUpdate, cast = sun.castShadow, rt = renderer.getRenderTarget(), level = lite.level, bg = scene.background;
-      scene.add(warm); warm.updateMatrixWorld(true); lite.setLevel(T.lite); lite.dress(scene, part); scene.background = null;
-      try {
-        SM.needsUpdate = false; SM.enabled = sun.castShadow = !!quality.shadows && T.shadows;
-        const fx = (quality.bloom || gfx.rt !== 'off') && T.extras; // (a picture that goes through the effects first is written differently)
-        renderer.setRenderTarget(fx ? (oneDot ??= new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 })) : null); fn();
-      } catch { /* the first frame will do it */ } finally { renderer.setRenderTarget(rt); scene.background = bg; SM.enabled = on; SM.needsUpdate = due; sun.castShadow = cast; lite.end(scene); lite.setLevel(level); scene.remove(warm); }
-    };
-    const dot = (part) => dressed(part, () => {
-      const L = 31, keep = part.map((o) => [o, o.layers.mask, o.frustumCulled, o.visible]), eye = camera.layers.mask, lights = [];
-      scene.traverseVisible((o) => { if (o.isLight) { lights.push(o); o.layers.enable(L); } });
-      for (const o of part) { o.layers.enable(L); o.frustumCulled = false; o.visible = true; }
-      camera.layers.set(L); renderer.setViewport(0, 0, 1, 1);
-      try { render0(scene, camera); } finally { renderer.setViewport(0, 0, innerWidth, innerHeight); camera.layers.mask = eye; for (const o of lights) o.layers.disable(L); for (const [o, m, f, v] of keep) { o.layers.mask = m; o.frustumCulled = f; o.visible = v; } }
-    });
     ready = () => { // called before each frame is drawn (which wipes the dot)
       const s0 = performance.now(), spent = () => performance.now() - s0 > 3;
       if (W !== game.world || s0 - t0 > 12000) { ready = null; gov.hold = false; applyTier(); return; }
       if (more) { for (let i = 0; more && i < 12 && !spent(); i++) if (!W.batchStep()) { more = false; W.batches.forEach(add); } return; }
       if (at < todo.length) {
         const part = todo.slice(at, at += 10);
-        dressed(part, () => {
+        dressed(T, part, () => {
           for (const m of renderer.compile({ traverse: (f) => part.forEach(f), traverseVisible() {} }, camera, scene)) mats.add(m);
-          for (const o of part) for (const m of Array.isArray(o.material) ? o.material : [o.material]) { // (one dot for each way of drawing, not for each colour)
-            const k = [renderer.properties.get(m).currentProgram?.id, m.side, m.blending, m.transparent, m.depthWrite, m.depthTest, m.polygonOffset, !!o.geometry?.index, Object.keys(o.geometry?.attributes || {})].join();
-            if (!kinds.has(k)) { kinds.add(k); dots.push(o); }
-          }
+          dotsOf(part, kinds, dots);
         });
         return;
       }
       for (const m of mats) { const p = renderer.properties.get(m).currentProgram; if (!p || p.isReady()) mats.delete(m); }
       if (mats.size) return;
-      if (dots.length) { dot(dots.splice(0, 2)); return; }
+      if (dots.length) { dot(T, dots.splice(0, 2)); return; }
       ready = null; gov.hold = false; applyTier();
     };
   }
@@ -1741,8 +1726,9 @@ function boot() {
   warm = new THREE.Group();
   for (const id of [...FOOD_IDS, 'peel', 'grape', 'melonchunk', 'tpcarrot', 'juiceball']) warm.add(makeFoodMesh(id));
   for (const id of ['knife', 'blender', 'gold-torch']) warm.add(makeUtensilMesh(id));
+  await breath();
   prepare(true);
-  warmUp = new WarmUp(game, (o, cam) => { if (cam) { renderer.compile(o, cam); return; } warm.add(o); o.updateMatrixWorld(true); prepare(false, o); });
+  warmUp = new WarmUp(game, (o, cam) => { if (cam) { renderer.compile(o, cam); return; } warm.add(o); o.updateMatrixWorld(true); prepare(false, o); }, icons, prepareMore);
   warmUp.map();
   let last = performance.now(), lastRaw = last, frameNo = 0, specOn = false, loadoutT = 0;
   // (0.53) Frame pacing: the GPU works behind the page, and a slow one falls further and further behind
@@ -1766,6 +1752,7 @@ function boot() {
   renderer.info.autoReset = false; // count draw calls across all passes for the perf readout
   renderer.setAnimationLoop((now) => {
     const due = pacer.due(now, drawn); gov.hz = pacer.hz; if (!due) return; // (0.98: even frames on fast screens: governor.js)
+    if (!built()) { last = lastRaw = now; doneAt = 0; return; } // (0.99: a wait, not a slow frame: the governor doesn't count it)
     renderer.info.reset();
     const dt = Math.min(0.1, Math.max(0, (now - last) / 1000)); // rAF time can precede `last`
     last = now;
@@ -1795,7 +1782,7 @@ function boot() {
       ready?.(); // (0.98: the governor's next look, a little of it each frame: changeTier)
       if (composer) composer.render(dt); else renderer.render(scene, camera);
       game.camfx.drawLines(renderer); // (0.87) speed lines over the finished frame, while you're fast
-      drawn++;
+      drawn++; if (dark) { dark = false; document.documentElement.classList.remove('dark'); } // (0.99)
       if (fenced) { const f = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); if (f) { fences.push(f); fenceAt.push(now); gl.flush(); } } // (sent now, or it never finishes)
     }
     game.highlights.playing?.unpose(); // (0.38) online: the reel's pose was for this frame only; the match is back
@@ -1809,6 +1796,10 @@ function boot() {
     // where it settled (unchanged for 20 s) is where the next game starts
     if (gov.on && gov.tier !== tierSaved && gov.clock - gov.lastMove > 20) { tierSaved = gov.tier; try { localStorage.setItem(tierKey(qKey), String(gov.tier)); } catch { /* storage blocked */ } }
   });
+  window.__ttReady?.(); // (0.99: what was tapped while it loaded)
 }
 
-boot();
+// (0.99) The menu on screen first, then the game behind it (a page in the background draws nothing: then after a moment)
+let begun = false;
+const begin = () => { if (!begun) { begun = true; boot(); } };
+requestAnimationFrame(() => setTimeout(begin, 0)); setTimeout(begin, 400);

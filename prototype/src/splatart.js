@@ -164,26 +164,26 @@ export function paintSplat(kind, variant, W = WD) {
 // Both atlases, straight from the pixels (0.90b: no canvas in between: copying pictures through a canvas is
 // where some browsers went wrong), each tile `W` pixels, so GRID x W square. Made once per size and kept: a new
 // map doesn't paint them again. Rows bottom up (a data texture isn't flipped): the top of a picture at the top.
-const cache = new Map();
+// (0.99) One tile at a time, behind the menu (warmup.js): all of them at the start kept the menu waiting. Until the last
+// is painted there is no picture yet, and splats can't be seen; that is long done when a match gets going.
+const cache = new Map(), todo = [];
 export function splatAtlas(THREE, W) {
   if (cache.has(W)) return cache.get(W);
-  const N = GRID * W, map = new Uint8Array(N * N * 4);
-  KINDS.forEach((kind, ki) => {
-    for (let v = 0; v < VARIANTS; v++) {
-      const i = ki * VARIANTS + v, gx = i % GRID, gy = Math.floor(i / GRID), cell = paintSplat(kind, v, W);
-      for (let y = 0; y < W; y++) {
-        const at = ((N - 1 - (gy * W + y)) * N + gx * W) * 4;
-        map.set(cell.rgba.subarray(y * W * 4, (y + 1) * W * 4), at);
-      }
-    }
+  const N = GRID * W, map = new Uint8Array(N * N * 4), t = new THREE.DataTexture(map, N, N, THREE.RGBAFormat), last = KINDS.length * VARIANTS - 1;
+  t.colorSpace = THREE.SRGBColorSpace; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter;
+  t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; t.anisotropy = 4;
+  for (let i = 0; i <= last; i++) todo.push(() => {
+    const gx = i % GRID, gy = Math.floor(i / GRID), cell = paintSplat(KINDS[Math.floor(i / VARIANTS)], i % VARIANTS, W);
+    for (let y = 0; y < W; y++) map.set(cell.rgba.subarray(y * W * 4, (y + 1) * W * 4), ((N - 1 - (gy * W + y)) * N + gx * W) * 4);
+    if (i === last) t.needsUpdate = true;
   });
-  const tex = (data, cs) => {
-    const t = new THREE.DataTexture(data, N, N, THREE.RGBAFormat);
-    t.colorSpace = cs; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter;
-    t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; t.anisotropy = 4; t.needsUpdate = true;
-    return t;
-  };
-  const out = { map: tex(map, THREE.SRGBColorSpace) };
+  const out = { map: t };
   cache.set(W, out);
   return out;
+}
+// Tiles for up to `ms`. True: all painted.
+export function paintAtlas(ms = Infinity) {
+  const end = performance.now() + ms;
+  while (todo.length) { todo.shift()(); if (performance.now() >= end) break; }
+  return !todo.length;
 }
