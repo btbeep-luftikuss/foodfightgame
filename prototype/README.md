@@ -63,6 +63,13 @@ You play one Tiny Titan against 11 bots across the whole Grand Kitchen. You drop
 
 ## Run it
 
+**Version 1.3.1: a face for every skin, a loading screen, a leaderboard that folds away** (`src/heads.js`, `index.html`, `src/hud.js`, `src/main.js`)
+
+- **Faces.** Still carved and glowing, but every skin has an expression of its own instead of the same eyes and grin: the Head Chef a moustache, the Nori Ninja only two calm slits, the Space Sprout round eyes and an open mouth, Toastbot square lamps and a row of little lights, the Broccoli Bandit a look to the side, the Ice Cream Ace a wink, the Cupcake Cutie heart eyes, the Gingerbread Guard no smile at all. Outlines are darker and thicker, so that a face can be read from across the map. The Pumpkin Patch is as it was.
+- **Loading screen.** Food heads hopping on a picnic cloth, a bar that follows the real steps, and a tip, while the game starts; the same with the map's and the mode's name while another map is built for a match. It doesn't make anything take longer: it goes at the first picture, or 0.7 s after the menu can be used, and never stays longer than 15 s. `window.__ttLoad` in `index.html`: `show`, `step`, `done`.
+- **Leaderboard on phones.** A small button opens and closes it (remembered on the device), and it has half as many names: the best ones, and always yours. On a computer it is as it was.
+- On a phone held upright the bar on top covered your health in Gone Rotten and Cooking Pot Wars: your health is below it there now.
+
 **Version 1.3: every Titan has a big food head with a carved, glowing face** (`src/heads.js`, `src/trims.js`, `src/wardrobe.js`, `src/cloth.js`, all new; `src/skins.js`, `src/human.js`)
 
 - **Heads.** All 31 skins are done over in the style of the Pumpkin Patch: a big themed head with eyes and a grin carved out of it and light shining through. A tomato chef, a rice-ball ninja, a pickle pirate, a burger whose patty is the mouth, a donut that sings through its hole, a watermelon DJ, a waffle wizard, a potato hero, a birthday cake with its candles lit, and so on. The human faces, with the odd-looking eyes, are gone. They blink by squeezing the light to a line.

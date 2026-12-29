@@ -25,6 +25,7 @@
   // Anything that goes wrong before the game is up is shown on screen, with the browser it happened in
   function show(msg) {
     if (window.__ttUp) return; // up and running: the console is enough
+    if (window.__ttLoad) window.__ttLoad.done();
     var box = document.getElementById('tt-fail');
     if (!box) {
       box = document.createElement('div'); box.id = 'tt-fail';
@@ -35,7 +36,7 @@
     box.textContent += '\n' + msg;
   }
   window.__ttShowFail = show;
-  // (0.99) The menu is there at once, the game a moment later. What's tapped in between is kept, and done as soon as it can be.
+  // (0.99) What's tapped before the game is ready is kept, and done as soon as it can be.
   var root = document.documentElement, asked = null;
   root.classList.add('loading', 'dark'); // (loading: taps wait. dark: nothing drawn yet)
   addEventListener('click', function (e) {
@@ -94,9 +95,31 @@ body { background: radial-gradient(120% 90% at 70% 40%, #f7e3bf 0, #dcae7c 55%, 
 .loadnote { position: fixed; z-index: 45; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); margin-left: -84px; width: 168px; box-sizing: border-box; display: none; align-items: center; justify-content: center; gap: 10px;
   padding: 9px 14px; border-radius: 999px; background: var(--ink-glass); color: var(--paper); font-weight: 700; font-size: 14px; pointer-events: none; }
 .dark .loadnote, .busy .loadnote { display: flex; }
+.loader:not([hidden]) ~ .loadnote { display: none; }
 #hud:not([hidden]) ~ .loadnote { bottom: 40%; }
 .loadnote i { width: 18px; height: 16px; border-radius: 48% 48% 50% 50%; background: radial-gradient(circle at 35% 30%, #ff9a80 0 12%, #f0503a 30%, #c42e22 100%); transform-origin: 50% 100%; animation: loadhop 0.62s infinite; }
 @keyframes loadhop { 0%, 100% { transform: scale(1.28, 0.72); } 22% { transform: translateY(-5px) scale(0.9, 1.12); } 50% { transform: translateY(-13px); } 78% { transform: translateY(-5px) scale(0.92, 1.1); } }
+/* (1.3.1) the loading screen: while the game starts, and while another map is built for a match. Only transforms and
+   opacity move: they keep going while the page is busy. */
+.loader { position: fixed; inset: 0; z-index: 80; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; align-content: center; gap: clamp(8px, 2.4vh, 22px); box-sizing: border-box; text-align: center;
+  padding: calc(12px + env(safe-area-inset-top, 0px)) calc(20px + env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) calc(20px + env(safe-area-inset-left, 0px));
+  background: radial-gradient(90% 80% at 50% 42%, #6d3a63 0, #432450 48%, #22142a 100%); transition: opacity 0.32s; }
+.loader.off { opacity: 0; pointer-events: none; }
+.ld-rays { position: absolute; left: 50%; top: 44%; width: 240vmax; height: 240vmax; margin: -120vmax 0 0 -120vmax; opacity: 0.09; background: repeating-conic-gradient(var(--butter) 0 9deg, transparent 9deg 20deg); } /* (standing still: turning, it would take a phone 100 MB) */
+.ld-title { position: relative; margin: 0; font-family: var(--display); font-weight: 400; line-height: 0.95; }
+.ld-title b { display: block; font-weight: 400; color: var(--butter); font-size: clamp(34px, min(10.5vw, 14vh), 92px); text-shadow: 0 0.055em 0 var(--tomato), 0 0.1em 0 #a82c1e; }
+.ld-title span { display: block; margin-top: 0.24em; font-size: clamp(20px, min(5vw, 7vh), 40px); color: var(--paper); }
+.ld-gang { position: relative; display: flex; align-items: flex-end; justify-content: center; box-sizing: border-box; width: min(520px, 100%); margin-top: clamp(14px, 5.4vh, 46px); padding: 0 0 clamp(8px, 1.8vh, 16px); }
+.ld-gang::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: clamp(16px, 4.2vh, 34px); border-radius: 10px; box-shadow: 0 5px 0 rgba(0, 0, 0, 0.28);
+  background: conic-gradient(#f0503a 25%, #fff4e2 0 50%, #f0503a 0 75%, #fff4e2 0) 0 0 / clamp(16px, 4.2vh, 34px) clamp(16px, 4.2vh, 34px); }
+.ld-gang svg { position: relative; flex: 0 1 auto; width: clamp(48px, min(17vw, 19vh), 104px); height: auto; overflow: visible; transform-origin: 50% 96%; animation: ld-hop 0.9s infinite; will-change: transform; }
+.ld-gang svg:nth-child(2) { animation-delay: 0.12s; } .ld-gang svg:nth-child(3) { animation-delay: 0.24s; } .ld-gang svg:nth-child(4) { animation-delay: 0.36s; } .ld-gang svg:nth-child(5) { animation-delay: 0.48s; }
+.ld-bar { position: relative; width: min(420px, 78vw); height: clamp(12px, 2.4vh, 18px); border-radius: 99px; overflow: hidden; background: rgba(0, 0, 0, 0.38); box-shadow: 0 0 0 3px rgba(255, 244, 226, 0.9); }
+.ld-bar i { position: absolute; inset: 0; border-radius: 99px; background: linear-gradient(#ffe48a, #ffc21f 55%, #f59a12); transform: translateX(-100%); transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.3, 1); will-change: transform; }
+.ld-tip { position: relative; margin: 0; max-width: min(34em, 100%); min-height: 2.7em; font-size: clamp(14px, 2.6vh, 18px); line-height: 1.35; color: var(--paper); text-wrap: balance; }
+.ld-tip b { color: var(--butter); }
+@keyframes ld-hop { 0%, 64%, 100% { transform: scale(1.1, 0.88); animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1); } 12% { transform: translateY(-14%) scale(0.92, 1.1); animation-timing-function: cubic-bezier(0.2, 0.6, 0.5, 1); } 32% { transform: translateY(-36%) rotate(5deg); animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.5); } 54% { transform: translateY(-5%) scale(0.94, 1.08); } 76% { transform: scale(0.97, 1.04); } 88% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .ld-gang svg { animation: none; } }
 .navbtn.asked, .btn.asked { outline: 3px solid var(--butter); outline-offset: 2px; }
 :focus-visible { outline: 3px solid var(--butter); outline-offset: 2px; }
 
@@ -271,6 +294,14 @@ body { background: radial-gradient(120% 90% at 70% 40%, #f7e3bf 0, #dcae7c 55%, 
 .touchui .hudbtn { display: block; } .touchui .feed { top: calc(54px + env(safe-area-inset-top, 0px)); }
 .scores { margin: 0; padding: 5px 8px; list-style: none; background: var(--ink-glass); border-radius: 10px; display: grid; gap: 2px; min-width: 130px; font-size: 12px; }
 .scores li { display: flex; justify-content: space-between; gap: 12px; }
+/* (1.3.1) on a phone a button opens and closes it */
+.scorebtn { display: none; position: relative; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border: 0; border-radius: 10px; background: var(--ink-glass); color: var(--paper); pointer-events: auto; touch-action: manipulation; }
+.touchui .scorebtn:not([hidden]) { display: inline-flex; }
+.scorebtn::after { content: ""; position: absolute; inset: -6px -8px; } /* (easier to hit than it looks) */
+.scorebtn svg { width: 17px; height: 17px; fill: var(--butter); }
+.scorebtn i { width: 7px; height: 7px; margin-top: -3px; border: solid var(--paper); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); transition: transform 0.15s; }
+.scorebtn[aria-expanded="true"] i { margin-top: 3px; transform: rotate(-135deg); }
+.touchui .scores { min-width: 112px; padding: 4px 8px; }
 /* (0.55) the Test World's tools */
 .sb-open { position: absolute; right: 16px; top: calc(70px + env(safe-area-inset-top, 0px)); pointer-events: auto; padding: 7px 12px; border-radius: 12px; border: 2px solid #19c8d6; background: var(--ink-glass); color: var(--paper); font: inherit; font-weight: 800; font-size: 13px; cursor: pointer; }
 .touchui .sb-open kbd { display: none; }
@@ -502,7 +533,7 @@ body { background: radial-gradient(120% 90% at 70% 40%, #f7e3bf 0, #dcae7c 55%, 
 .fx-overlay.hurt { background: rgba(240, 80, 58, 0.18); }
 
 /* ------------------------------------------------------------------ spectator (0.24) */
-#hud.spectating .vrow, #hud.spectating .statuses, #hud.spectating .scores, #hud.spectating .crosshair, #hud.spectating .bottom,
+#hud.spectating .vrow, #hud.spectating .statuses, #hud.spectating .scores, #hud.spectating .scorebtn, #hud.spectating .crosshair, #hud.spectating .bottom,
 #hud.spectating .lockhint, #hud.spectating .hitmarker, #hud.spectating .radar, #hud.spectating .fx-overlay { display: none !important; }
 .spec { position: absolute; inset: 0; pointer-events: none; }
 .mm { position: absolute; top: calc(12px + env(safe-area-inset-top, 0px)); left: calc(14px + env(safe-area-inset-left, 0px)); pointer-events: auto; border-radius: 12px; overflow: hidden;
@@ -867,6 +898,7 @@ h3.sub { margin: 4px 0 0; font-size: 12px; letter-spacing: 0.14em; text-transfor
   .touchui .tbtn.sniffb { width: 46px; height: 46px; right: calc(92px + var(--sr)); bottom: calc(282px + var(--sb)); }
   .touchui .ubrief { right: calc(6px + var(--sr)); bottom: calc(100px + var(--sb)); max-width: 80px; }
   .touchui .vitals { width: min(150px, 38vw); }
+  .touchui #hud.longpill .vitals { top: calc(52px + env(safe-area-inset-top, 0px)); } /* (1.3.1: the bar on top covered your health in Gone Rotten) */
   .touchui .pill { left: auto; right: calc(58px + env(safe-area-inset-right, 0px)); transform: none; }
   .touchui .pill.urgent { animation: none; }
   .touchui .pill b { font-size: 14px; }
@@ -1035,6 +1067,42 @@ body.reeling #hud, body.reeling #touch, body.reeling #end, body.reeling #pause {
 </script>
 </head>
 <body>
+<!-- (1.3.1) the loading screen: first in the page, so that it's what is seen first -->
+<div id="loader" class="loader" role="status" aria-label="Loading">
+  <div class="ld-rays" aria-hidden="true"></div>
+  <p class="ld-title"><b id="ld-big">Tiny Titans</b><span id="ld-small">Food Fight</span></p>
+  <div class="ld-gang" aria-hidden="true">
+    <svg viewBox="0 0 100 100"><path d="M50 24C76 14 98 32 96 60 94 86 74 97 50 97S6 86 4 60C2 32 24 14 50 24Z" fill="#ef4a34"/><path d="M50 27C36 16 27 20 18 24c10 6 18 6 25 4-3 6-3 11 0 16 5-4 7-9 7-14 1 6 4 10 9 13 2-6 1-11-2-15 8 2 16 1 24-5-9-4-19-6-31 4Z" fill="#4fae3a"/><path d="M50 26q0-10 7-15" fill="none" stroke="#3c8a2c" stroke-width="6" stroke-linecap="round"/><g fill="#ffd84a" stroke="#6e1408" stroke-width="4"><ellipse cx="33" cy="53" rx="8" ry="11"/><ellipse cx="67" cy="53" rx="8" ry="11"/><path d="M33 76q17 8 34 0-3 14-17 14T33 76Z"/></g><path d="M50 70c-7-6-16-5-21 1-3 3-8 3-11-1 0 11 9 15 18 13 7-1 11-4 14-7 3 3 7 6 14 7 9 2 18-2 18-13-3 4-8 4-11 1-5-6-14-7-21-1Z" fill="#3c1c14"/></svg>
+    <svg viewBox="0 0 100 100"><path fill-rule="evenodd" d="M50 7a45 45 0 1 1 0 90 45 45 0 0 1 0-90Zm0 35a12 12 0 1 0 0 24 12 12 0 0 0 0-24Z" fill="#e6b070"/><path fill-rule="evenodd" d="M50 8c26 0 45 20 44 42-1 7-6 5-9 11s-9 5-13 12-9 3-14 8-10 1-16-2-9 0-14-7-9-4-12-11S6 57 6 50C6 28 24 8 50 8Zm0 30a16 16 0 1 0 0 32 16 16 0 0 0 0-32Z" fill="#ff8cc4"/><circle cx="50" cy="54" r="12" fill="#ffd84a"/><path d="M41 60q9-7 18 0-3 6-9 6t-9-6Z" fill="#ff5a6e"/><g fill="none" stroke="#8a2a5c" stroke-width="5" stroke-linecap="round"><path d="M19 42q8-14 17 0M64 42q9-14 17 0"/></g><g stroke-width="4" stroke-linecap="round"><path d="M50 17l5 3M22 62l5-2" stroke="#7fe0ff"/><path d="M38 20l-4 3M76 64l-5-3" stroke="#fff27a"/><path d="M66 22l4 4M40 79l5 1" stroke="#8dff9a"/></g></svg>
+    <svg viewBox="0 0 100 100"><path d="M46 24q0-14 12-18l5 6q-7 4-6 13Z" fill="#6f9a34"/><ellipse cx="50" cy="60" rx="46" ry="37" fill="#f07a18"/><ellipse cx="50" cy="60" rx="33" ry="38" fill="#ff8f27"/><ellipse cx="50" cy="60" rx="15" ry="38" fill="#ffa03c"/><g fill="#ffe066" stroke="#9a4406" stroke-width="3.5" stroke-linejoin="round"><path d="M20 53l12-21 12 17ZM80 53L68 32 56 49ZM45 61l5-8 5 8Z"/><path d="M15 64l13 6 6-5 7 7h8v-6h7v6h5l6-7 6 5 12-6q-5 25-20 26l-5-6h-7l-4 7q-26 0-34-27Z"/></g></svg>
+    <svg viewBox="0 0 100 100"><circle cx="50" cy="54" r="43" fill="#5fbf45"/><path d="M25 19q-9 34 2 71M43 11q-8 16-5 26M57 11q8 16 5 26M75 19q9 34-2 71" fill="none" stroke="#2f7f2c" stroke-width="7" stroke-linecap="round"/><path d="M50 11q-2-7 6-9" fill="none" stroke="#6f9a34" stroke-width="5" stroke-linecap="round"/><g fill="none" stroke-linecap="round"><path d="M20 52q10-17 21 0M59 52q11-17 21 0" stroke="#f3ffe6" stroke-width="13"/><path d="M20 52q10-17 21 0M59 52q11-17 21 0" stroke="#ff6d7c" stroke-width="6"/></g><path d="M20 62q30 11 60 0-6 29-30 29T20 62Z" fill="#ff5d6c" stroke="#f3ffe6" stroke-width="5" stroke-linejoin="round"/><path d="M36 72v4M50 75v4M64 72v4M43 82v3M57 82v3" stroke="#3a1a20" stroke-width="4" stroke-linecap="round"/></svg>
+    <svg viewBox="0 0 100 100"><path d="M50 10c13-2 20 5 29 11s16 15 15 28 1 24-9 33-21 15-35 15-25-5-34-14S5 66 6 53s4-23 14-31S37 11 50 10Z" fill="#e0a055"/><g fill="#5a2d18"><circle cx="40" cy="20" r="5"/><circle cx="66" cy="24" r="6"/><circle cx="14" cy="58" r="5"/><circle cx="85" cy="66" r="5"/><circle cx="24" cy="82" r="4"/><circle cx="87" cy="44" r="4"/></g><g fill="#a9f4ff" stroke="#33206a" stroke-width="4"><circle cx="33" cy="47" r="11"/><circle cx="67" cy="47" r="11"/><path d="M25 68q25 10 50-3-3 25-24 25T25 68Z" stroke-linejoin="round"/></g><path d="M36 41a7 7 0 1 0 2 10 8 8 0 0 1-2-10ZM70 41a7 7 0 1 0 2 10 8 8 0 0 1-2-10Z" fill="#33206a"/></svg>
+  </div>
+  <div class="ld-bar"><i id="ld-fill"></i></div>
+  <p id="ld-tip" class="ld-tip"></p>
+</div>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); }, el = $('loader'), fill = $('ld-fill'), up = true, t = 0, late = 0, n = Math.floor(Date.now() / 1000);
+  var TIPS = ['Hold your throw before you let go: it flies <b>harder and further</b>.', 'The <b>Cucumber</b> gets bigger the further it flies.', 'The <b>Carrot</b> is made for long shots.', 'Hurt? A <b>Banana</b> is a snack too: +30 health.',
+    'Hit a <b>frozen</b> Titan to shatter the ice.', 'Set fire to someone dripping with juice: <b>FLAMBÉ!</b>', 'The <b>Frying Pan</b> hits food back at whoever threw it.', 'Jump again in the air for a <b>double jump</b>.',
+    'The <b>Golden Lunchbox</b> hides a Legendary utensil. Everyone sees it land!', '<b>Honey</b> fills up your Glaze shield.', '<b>Sniff</b> points at noisy Titans. Quiet ones stay hidden.', 'The <b>Soap Tide</b> hurts: follow the blue bubble arrow.'];
+  function tip() { $('ld-tip').innerHTML = TIPS[n++ % TIPS.length]; }
+  function wait() { clearTimeout(late); late = setTimeout(function () { window.__ttLoad.done(); }, 15000); } // (never in the way for good)
+  function to(p) { fill.style.transform = 'translateX(' + (p * 100 - 100) + '%)'; }
+  window.__ttLoad = {
+    // big, small: what it says on top (a map, a mode)
+    show: function (big, small) {
+      clearTimeout(t); wait(); up = true; $('ld-big').textContent = big; $('ld-small').textContent = small; tip();
+      fill.style.transition = 'none'; to(0); el.hidden = false; el.classList.remove('off'); void el.offsetWidth; fill.style.transition = ''; to(0.8);
+    },
+    step: function (p) { if (up) to(p); }, // how far it is, 0 to 1
+    done: function () { if (!up) return; up = false; clearTimeout(late); to(1); el.classList.add('off'); clearTimeout(t); t = setTimeout(function () { el.hidden = true; }, 340); },
+    get on() { return up; }
+  };
+  wait(); tip(); requestAnimationFrame(function () { requestAnimationFrame(function () { window.__ttLoad.step(0.3); }); });
+})();
+</script>
 <canvas id="game" aria-label="Tiny Titans Food Fight game view"></canvas>
 
 <div id="hud" hidden>
@@ -1054,6 +1122,7 @@ body.reeling #hud, body.reeling #touch, body.reeling #end, body.reeling #pause {
       </div>
     </div>
     <div id="statuses" class="statuses"></div>
+    <button id="scoresBtn" class="scorebtn" type="button" aria-controls="scores" aria-label="Leaderboard" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h5v8H3zM9.5 5h5v16h-5zM16 10h5v11h-5z"/></svg><i></i></button>
     <ol id="scores" class="scores" hidden></ol>
   </div>
   <div id="tide" class="pill">
@@ -1129,7 +1198,7 @@ body.reeling #hud, body.reeling #touch, body.reeling #end, body.reeling #pause {
   <div class="menu-panel">
     <!-- home -->
     <div class="screen" data-screen="home">
-      <p class="eyebrow">Prototype 1.3 · New looks for every skin</p>
+      <p class="eyebrow">Prototype 1.3.1 · A face for every skin, a loading screen</p>
       <h1 class="title"><span class="big">Tiny Titans</span><span class="small">Food Fight</span></h1>
       <p class="lede">You're frog-sized. <b>Food is the only weapon.</b></p>
       <section id="carry-on" class="carry-on" hidden aria-live="polite">

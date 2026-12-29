@@ -86,7 +86,9 @@ function readQuality() {
   return small ? 'low' : 'medium';
 }
 
-const breath = () => new Promise((f) => setTimeout(f, 0)); // (0.99: the page may draw and take a tap in between)
+const loading = window.__ttLoad || { show() {}, step() {}, done() {}, on: false }; // (1.3.1: the loading screen, index.html)
+// (0.99) The page may draw and take a tap in between. (1.3.1: how far it is, drawn before the next part starts; a page in the background draws nothing)
+const breath = (p) => new Promise((f) => { loading.step(p); let t = 0; const go = () => { clearTimeout(t); setTimeout(f, 0); }; t = setTimeout(f, 60); requestAnimationFrame(go); });
 async function boot() {
   let qKey = readQuality();
   const quality = { ...QUALITY[qKey] }; // one live object shared by the whole game; the setting switches it in place
@@ -95,7 +97,7 @@ async function boot() {
   try {
     renderer = new THREE.WebGLRenderer({ canvas, antialias: quality.antialias, powerPreference: 'high-performance' });
   } catch (e) {
-    $('menu-error').hidden = false;
+    loading.done(); $('menu-error').hidden = false;
     $('menu-error').textContent = 'WebGL is not available in this browser, so the game cannot start. Try a recent Chrome, Edge, Firefox or Safari (on an iPad: iPadOS 15 or newer).';
     return;
   }
@@ -120,7 +122,7 @@ async function boot() {
   const hud = new HUD(icons.all, input, sfx);
   let mapId = 'kitchen'; // the arena (see MAPS in world.js), remembered between visits
   try { const v = localStorage.getItem('tt-map'); if (MAPS[v]) mapId = v; } catch { /* storage blocked */ }
-  await breath();
+  await breath(0.62);
   const game = new Game({ renderer, scene, camera, quality, hud, input, sfx, map: mapId });
   window.__game = game; // handy for debugging in the console
   for (const im of [...Object.values(game.items.inst).flat(), game.items.rings]) im.userData.each = true; // (0.94: of the food on the floor only what's in view is drawn: lite.js)
@@ -278,8 +280,8 @@ async function boot() {
   game.onMapChange = () => { applyQuality(qKey); warmUp?.map(); }; // fog distance, shadows and atmosphere for the new map
   // (0.99) Building another map takes a moment: "Loading" is on screen before it starts. The last one asked for counts.
   let loadingFor = 0;
-  function whileLoading(fn) {
-    const n = ++loadingFor, root = document.documentElement; root.classList.add('busy');
+  function whileLoading(fn, map = null, mode = '') { // (1.3.1) map, mode: for a match, on the loading screen
+    const n = ++loadingFor, root = document.documentElement; root.classList.add('busy'); if (map) loading.show((MAPS[map]?.name || map).split(',')[0], mode);
     requestAnimationFrame(() => setTimeout(() => { if (n !== loadingFor) return; try { fn(); } finally { root.classList.remove('busy'); } }, 0));
   }
   function start(opts = matchOpts) {
@@ -291,7 +293,7 @@ async function boot() {
       game.newMatch(true, opts);
       enterPlay();
     };
-    if ((opts.map || mapId) === game.world.mapId) { loadingFor++; document.documentElement.classList.remove('busy'); go(); } else whileLoading(go);
+    if ((opts.map || mapId) === game.world.mapId) { loadingFor++; document.documentElement.classList.remove('busy'); go(); } else whileLoading(go, opts.map || mapId, opts.mode === 'sandbox' ? 'Try anything' : MODE_NAME[opts.mode] || 'Food Fight');
   }
   async function toMenu() {
     game.highlights.stop(); keeper.forget(); keeper.leftRoom(); // (1.2: left on purpose)
@@ -332,7 +334,7 @@ async function boot() {
         console.warn('[resume]', e); keeper.forget(); toMenu(); $('menu-error').hidden = false; $('menu-error').textContent = 'That match could not be brought back, sorry.';
       }
     };
-    if (S.map === game.world.mapId) { loadingFor++; document.documentElement.classList.remove('busy'); go(); } else whileLoading(go);
+    if (S.map === game.world.mapId) { loadingFor++; document.documentElement.classList.remove('busy'); go(); } else whileLoading(go, S.map, MODE_NAME[S.mode] || 'Food Fight');
   });
   let tryId = null; // the Locker: a skin being tried on (not owned)
   // Menu screens: home, Play vs bots, Play online, Locker, Settings, How to play.
@@ -1803,7 +1805,7 @@ async function boot() {
   warm = new THREE.Group();
   for (const id of [...FOOD_IDS, 'peel', 'grape', 'melonchunk', 'tpcarrot', 'juiceball']) warm.add(makeFoodMesh(id));
   for (const id of ['knife', 'blender', 'gold-torch']) warm.add(makeUtensilMesh(id));
-  await breath();
+  await breath(0.88);
   prepare(true);
   warmUp = new WarmUp(game, (o, cam) => { if (cam) { renderer.compile(o, cam); return; } warm.add(o); o.updateMatrixWorld(true); prepare(false, o); }, icons, prepareMore);
   warmUp.map();
@@ -1880,6 +1882,7 @@ async function boot() {
       if (cinema.on) cinema.draw(scene, camera, !!composer, !!quality.bloom, now / 1000); else { if (cinema.pic) cinema.dispose(); if (composer) composer.render(dt); else renderer.render(scene, camera); }
       game.camfx.drawLines(renderer); // (0.87) speed lines over the finished frame, while you're fast
       drawn++; if (dark) { dark = false; document.documentElement.classList.remove('dark'); } // (0.99)
+      if (loading.on && !document.documentElement.classList.contains('busy')) loading.done(); // (1.3.1: the moment there's a picture)
       if (fenced) { const f = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); if (f) { fences.push(f); fenceAt.push(now); gl.flush(); } } // (sent now, or it never finishes)
     }
     game.highlights.playing?.unpose(); // (0.38) online: the reel's pose was for this frame only; the match is back
@@ -1894,6 +1897,7 @@ async function boot() {
     if (gov.on && gov.tier !== tierSaved && gov.clock - gov.lastMove > 20) { tierSaved = gov.tier; try { localStorage.setItem(tierKey(qKey), String(gov.tier)); } catch { /* storage blocked */ } }
   });
   window.__ttReady?.(); // (0.99: what was tapped while it loaded)
+  setTimeout(() => loading.done(), 700); // (1.3.1: the menu works from here on. Where the first picture takes longer, it comes in behind it, as before)
 }
 
 // (0.99) The menu on screen first, then the game behind it (a page in the background draws nothing: then after a moment)

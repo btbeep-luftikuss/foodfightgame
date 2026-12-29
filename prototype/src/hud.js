@@ -82,6 +82,9 @@ export class HUD {
     this.lastHint = '';
     this._fxInit();
     if (/[?&]fps\b/.test(location.search)) document.body.classList.add('show-fps');
+    // (1.3.1) phones: the leaderboard opens and closes, and stays as you left it
+    this.scoresOpen = true; try { this.scoresOpen = localStorage.getItem('tt-scores') !== '0'; } catch { /* storage blocked */ }
+    $('scoresBtn').addEventListener('click', () => { this.scoresOpen = !this.scoresOpen; this.sbT = -1; this.sfx?.play('tick', null, 0.7); try { localStorage.setItem('tt-scores', this.scoresOpen ? '1' : '0'); } catch { /* storage blocked */ } });
     // phones: the food plate and the utensil plate in the bottom corners
     if (input.isTouch) {
       const tick = () => this.sfx?.play('tick', null, 0.7);
@@ -173,10 +176,10 @@ export class HUD {
     else if (T.phase >= T.phases.length) { tt = 'Final'; urgent = true; tip = 'Final circle'; }
     else if (T.mode === 'wait') { const s = Math.ceil(T.t); tt = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; tip = 'The Soap Tide moves in'; }
     else { tt = 'Tide!'; urgent = true; tip = 'The Soap Tide is closing in'; }
-    if (!game.online && !game.arena?.active && !$('scores').hidden) $('scores').hidden = true;
+    if (!game.online && !game.arena?.active && !$('scoresBtn').hidden) $('scoresBtn').hidden = $('scores').hidden = true;
     if (this.lastTide !== tt + ico + urgent) {
       this.lastTide = tt + ico + urgent;
-      $('tideText').textContent = tt;
+      $('tideText').textContent = tt; tog($('hud'), 'longpill', tt.length > 8);
       $('tideIco').className = `ico ${ico}`;
       $('tideSeg').title = tip;
       tog($('tide'), 'urgent', urgent); tog($('tide'), 'fx-getin', tt.startsWith('Get in'));
@@ -282,11 +285,14 @@ export class HUD {
   _scoreboard(game) {
     this.sbT = (this.sbT || 0) + 1;
     if (this.sbT % 20) return;
-    const el = $('scores');
-    el.hidden = false;
+    // (1.3.1) A phone: a button opens and closes it, and it has half as many names: the best ones, and always yours
+    const el = $('scores'), btn = $('scoresBtn'), touch = this.input.isTouch, open = !touch || this.scoresOpen;
+    btn.hidden = false; btn.setAttribute('aria-expanded', String(open)); el.hidden = !open;
+    if (!open) return;
     const A = game.arena?.active ? game.arena : null;
-    const rows = game.actors.filter((a) => a === game.player || a.isRemote || a.isBot)
-      .sort((a, b) => b.kills - a.kills).slice(0, A?.squads ? 6 : 8);
+    const all = game.actors.filter((a) => a === game.player || a.isRemote || a.isBot).sort((a, b) => b.kills - a.kills);
+    const rows = all.slice(0, (A?.squads ? 6 : 8) / (touch ? 2 : 1));
+    if (touch && game.player && all.includes(game.player) && !rows.includes(game.player)) rows[rows.length - 1] = game.player;
     const line = (name, color, score, cls = '') => {
       const li = document.createElement('li'); if (cls) li.className = cls;
       const n = document.createElement('span'); n.textContent = name; n.style.color = readable(color);
