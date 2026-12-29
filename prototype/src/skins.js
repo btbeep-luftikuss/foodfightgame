@@ -9,7 +9,7 @@
 // mats: the pieces' colours: name: [colour, roughness, metalness, glow]. In them M(...) places a piece on the body
 // (feet at y 0, facing +z, chest front z 0.13, back -0.11), H(...) from the middle of the head.
 import * as THREE from 'three';
-import { BI as K_B, torsoPoint, torsoBones, legPoint } from './human.js';
+import { BI as K_B } from './human.js';
 import { clothFor, dark, light, mixHex } from './cloth.js';
 import { Kit, M, H, V, hv, sstep, lerp, TAU, HALF, starShape, heartShape, shapeOf } from './wardrobe.js';
 import { GLASS, around, fade, cuffs, gloveCuffs, beltBuckle, pouch, bow, dangle, scarfNeck, spark, sprinkle, S35, belly, openCoat, sash, torsoPt, legPt, legBone, skirtBones, leafy, lasso } from './trims.js';
@@ -543,28 +543,28 @@ export function costume(id, hat = true) {
   const key = hat ? id : `${id}|bare`;
   let c = COSTUMES.get(key);
   if (!c) {
-    const s = SKIN_BY_ID[id], make = (hi) => { const K = new Kit(hi, s.mats); K.hat = hat; s.head(K); s.build?.(K); return K; }, a = make(true); let lo = null;
-    COSTUMES.set(key, c = { hi: a.done(), get lo() { return (lo ||= make(false).done()); }, glass: a.glass, eyeY: a.eyeY }); // (lo: only once somebody needs it)
+    // (each only once somebody needs it: the menu is there sooner; see HumanRig.finish)
+    const s = SKIN_BY_ID[id], got = {}, make = (hi) => { const K = new Kit(hi, s.mats); K.hat = hat; s.head(K); s.build?.(K); c.glass ||= K.glass; c.eyeY = K.eyeY; return K.done(); };
+    COSTUMES.set(key, c = { get hi() { return (got.hi ||= make(true)); }, get lo() { return (got.lo ||= make(false)); }, get ready() { return !!got.hi; }, glass: null, eyeY: 0 });
   }
   return c;
 }
 
 // Dress a HumanRig: palette, painted clothes, head and costume.
 // who: { shoes, baseColor }, and gone Rotten: { rotten: true, tone }.
-export function dress(rig, id, who) {
+export function dress(rig, id, who, paint = true) {
   const s = SKIN_BY_ID[id] || SKIN_BY_ID.chef;
   const shirt = s.color || who.baseColor, rot = who.rotten, own = (c) => (rot && c && c === s.tone ? who.tone : c); // (0.97: gone Rotten: green all over)
   const q = {
     tone: rot ? who.tone : s.tone, shirt: own(shirt), accent: s.accent || mixHex(shirt, '#000000', 0.22), collar: s.collar || s.accent || mixHex(shirt, '#000000', 0.22), sleeves: s.sleeves || 'short', gloves: own(s.gloves),
     pants: own(s.belly) || '#35486e', boots: s.boots,
   };
-  const cloth = clothFor([s.id, q.shirt, rot ? 'r' : ''].join('|'), (p) => { p.base(q); s.cloth?.(p, q); });
+  const cloth = !paint ? null : clothFor([s.id, q.shirt, rot ? 'r' : ''].join('|'), (p) => { p.base(q); s.cloth?.(p, q); });
   // (1.3) gone Rotten, the food goes mouldy too, and the light in it a sickly yellow-green
   const mats = Object.entries(s.mats), extra = rot ? mats.map(([k, m]) => (k === 'hole' ? ['#e6ff5a', m[1], 0, '#a8d010'] : k === 'cut' ? ['#33401a', 0.8] : [mixHex(m[0], who.tone, 0.55), Math.min(1, m[1] + 0.2), (m[2] || 0) * 0.4])) : mats.map(([, m]) => m);
   const grime = rot ? (c) => c && mixHex(c, who.tone, 0.4) : (c) => c; // (and their clothes are filthy)
   rig.setLook({ ...q, gloves: grime(q.gloves), boots: grime(q.boots), cloth, tint: rot ? '#bccb8c' : null, belt: s.belt, buckle: s.buckle, shoes: grime(s.shoes || who.shoes), soles: s.soles, laces: s.laces, socks: s.socks, glow: s.glow, rm: s.rm, extra });
-  const c = costume(s.id, !(rot && s.id === 'chef')); // (gone Rotten: the chef's hat is lost)
-  rig.setOutfit(c.hi, rig.lo ? c.lo : null, c.glass, c.eyeY);
+  rig.setOutfit(costume(s.id, !(rot && s.id === 'chef'))); // (gone Rotten: the chef's hat is lost)
   return shirt;
 }
 

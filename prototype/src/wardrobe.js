@@ -18,8 +18,6 @@ export const hv = (x, y, z) => V(HEAD_C.x + x, HEAD_C.y + y, HEAD_C.z + z);
 // Shapes to cut plates from
 export const shapeOf = (pts) => { const s = new THREE.Shape(); pts.forEach(([x, y], i) => (i ? s.lineTo(x, y) : s.moveTo(x, y))); s.closePath(); return s; };
 export const starShape = (r, inner = 0.48, n = 5) => shapeOf(Array.from({ length: n * 2 }, (_, i) => { const a = HALF + (i / (n * 2)) * TAU, R = i % 2 ? r * inner : r; return [Math.cos(a) * R, Math.sin(a) * R]; }));
-export const discShape = (r, n = 20, sx = 1) => shapeOf(Array.from({ length: n }, (_, i) => [Math.cos((i / n) * TAU) * r * sx, Math.sin((i / n) * TAU) * r]));
-export const boltShape = (s) => shapeOf([[0.25, 1], [-0.55, -0.1], [-0.05, -0.1], [-0.3, -1], [0.55, 0.2], [0.05, 0.2]].map(([x, y]) => [x * s, y * s]));
 export const heartShape = (r) => { const p = []; for (let i = 0; i < 22; i++) { const t = (i / 22) * TAU; p.push([(r * 16 * Math.sin(t) ** 3) / 16, (r * (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t))) / 16]); } return shapeOf(p); };
 
 const WHITE = undefined;

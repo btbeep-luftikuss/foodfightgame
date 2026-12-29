@@ -1131,6 +1131,8 @@ export class Game {
     const cam = this.camera;
     this.poseCull = _frus.setFromProjectionMatrix(_pv.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
     for (const a of this.actors) { try { a.updateVisual(realDt, cam); } catch (e) { oops('pose', e); } }
+    // (1.3) the finer costumes that are still to be made: one every few frames, those close by first
+    if ((this.fitN = (this.fitN || 0) + 1) % 5 === 0) { const due = this.actors.filter((a) => a.rig.due); (due.find((a) => a.rig.near && a !== this.player) || due[0])?.rig.finish(); }
     this.poseCull = null;
     run('ghosts', () => this.ghosts.update(realDt, cam.position));
     run('tools', () => this.utensils.updateVisual(realDt));

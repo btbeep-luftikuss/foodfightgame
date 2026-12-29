@@ -280,7 +280,7 @@ export const HEADS = {
   },
   // three scoops in a waffle cup
   icecream: {
-    tone: '#ffa8cc', mats: { hole: LIGHT, cut: ['#a83468', 0.6] },
+    tone: '#ffa8cc', mats: { hole: LIGHT, cut: ['#8a1f52', 0.6] },
     build: (K) => {
       const cup = turned(K, [[0.07, -0.212], [0.13, -0.204], [0.2, -0.07], [0.216, -0.03], [0.2, -0.02]], { c: 'waffle', sh: fade(1.54, 1.72, 0.8, 1.02) }, { n: K.hi ? 8 : 5 }); if (K.hi) for (const s of [1, -1]) around(11, (a) => K.tube([0, 0.5, 1].map((t) => cup.S(a + s * t * 0.75, lerp(-0.2, -0.04, t), 0.001)), 0.0055, 'line', 'head', { n: 5, m: 4 }));
       const { F, S } = turned(K, [[0.16, -0.03], [0.222, -0.03], [0.24, 0.0], [0.232, 0.08], [0.175, 0.17], [0.07, 0.212], [0, 0.216]], { c: 'straw', sh: (p) => lerp(0.86, 1.05, sstep(1.7, 1.93, p.y)) * (1 + 0.04 * sin(p.x * 80 + p.y * 60) * sin(p.z * 70)) }, { n: K.hi ? 16 : 7 }); wrap(K, S, (a) => -0.03 - 0.05 * pow(0.5 + 0.5 * sin(a * 7 + 0.7 * sin(a * 3)), 1.4), 0.004, (a) => 0.004, { c: 'straw', sh: 1.02 }, { n: K.hi ? 5 : 2, m: K.hi ? 60 : 20, th: 0.024 });

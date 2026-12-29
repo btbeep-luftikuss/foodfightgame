@@ -114,7 +114,7 @@ export class Actor {
     this.rig.object.scale.setScalar(rand(0.96, 1.04));
     body.add(this.rig.object);
     this.skinId = 'chef';
-    dress(this.rig, 'chef', this.who);
+    dress(this.rig, 'chef', this.who, false); // (no paint yet: every Titan gets its own skin right after: applySkin)
 
     // napkin glider
     const napkinTex = (() => {

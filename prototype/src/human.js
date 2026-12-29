@@ -718,22 +718,29 @@ export class HumanRig {
   }
   setLook(spec) { fillPalette(this.material, spec); }
   // (1.3) How tall it stands, hat and all.
-  get tall() { const g = this.wear?.geometry; if (!g) return 2; g.boundingBox || g.computeBoundingBox(); return HEAD_Y + (g.boundingBox.max.y - HEAD_Y) * HEAD_S; }
-  // hi, lo: the head and costume (wardrobe.js); glass: [[bone, geometry, material], ...]; eyeY: how high its eyes are, from the middle of the head.
-  setOutfit(hi, lo, glass = [], eyeY = 0) {
-    this.headW = hi.userData.headW ||= headWidth(hi);
-    this.eyeY = HEAD_C.y + eyeY - BONE_REST.lids.y;
-    for (const g of this.outfit) g.parent?.remove(g);
+  get tall() { const g = (this.wear || this.wearLo)?.geometry; if (!g) return 2; g.boundingBox || g.computeBoundingBox(); return HEAD_Y + (g.boundingBox.max.y - HEAD_Y) * HEAD_S; }
+  // c: the head and costume (skins.js costume): c.lo, c.hi: its shapes (wardrobe.js); c.glass: [[bone, geometry, material], ...];
+  // c.eyeY: how high its eyes are, from the middle of the head.
+  setOutfit(c) {
+    const lo = this.lo ? c.lo : null;
+    if (lo) this.wearLo = this._put(lo, this.wearLo);
+    this.due = lo && !c.ready ? c : null; if (!this.due) this.wear = this._put(c.hi, this.wear);
+    const g = lo || c.hi; this.headW = g.userData.headW ||= headWidth(g);
+    this.eyeY = HEAD_C.y + c.eyeY - BONE_REST.lids.y;
+    for (const o of this.outfit) o.parent?.remove(o);
     this.outfit = [];
-    const put = (geo, was) => {
-      if (!geo) { if (was) was.removeFromParent(); return was; }
-      if (was) { was.geometry = geo; if (!was.parent) this.object.add(was); return was; }
-      const m = new THREE.SkinnedMesh(geo, this.material);
-      m.boundingSphere = new THREE.Sphere(V(0, 1.1, 0), 1.8); m.customDepthMaterial = BONY; this.object.add(m); m.bind(this.skeleton, this.hi.bindMatrix); return m;
-    };
-    this.wear = put(hi, this.wear); if (this.lo) this.wearLo = put(lo, this.wearLo);
-    for (const [bone, geo, mat] of glass) { const m = new THREE.Mesh(geo, mat); m.renderOrder = 3; m.castShadow = false; this.bones[bone].add(m); this.outfit.push(m); }
+    for (const [bone, geo, mat] of c.glass) { const m = new THREE.Mesh(geo, mat); m.renderOrder = 3; m.castShadow = false; this.bones[bone].add(m); this.outfit.push(m); }
     this.setNear(this.near, true); this.setShadows(this.shadows);
+  }
+  _put(geo, was) {
+    if (was) { was.geometry = geo; return was; }
+    const m = new THREE.SkinnedMesh(geo, this.material);
+    m.boundingSphere = new THREE.Sphere(V(0, 1.1, 0), 1.8); m.customDepthMaterial = BONY; this.object.add(m); m.bind(this.skeleton, this.hi.bindMatrix); return m;
+  }
+  // The costume for up close, when there's a moment (game.js, one Titan at a time): until then it wears the simpler one.
+  finish() {
+    const c = this.due; if (!c) return;
+    this.due = null; this.wear = this._put(c.hi, this.wear); this.setNear(this.near, true); this.setShadows(this.shadows);
   }
   setShadows(on) {
     this.shadows = !!on;
@@ -794,7 +801,7 @@ export class HumanRig {
     if (!this.lo || (near === this.near && !again)) return;
     this.near = near;
     this.hi.visible = near; this.lo.visible = !near;
-    if (this.wear) this.wear.visible = near; if (this.wearLo) this.wearLo.visible = !near;
+    const fine = near && !this.due; if (this.wear) this.wear.visible = fine; if (this.wearLo) this.wearLo.visible = !fine;
   }
 
   // Pose the skeleton for this frame. s: see Actor.updateVisual.

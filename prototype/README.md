@@ -63,6 +63,15 @@ You play one Tiny Titan against 11 bots across the whole Grand Kitchen. You drop
 
 ## Run it
 
+**Version 1.3: every Titan has a big food head with a carved, glowing face** (`src/heads.js`, `src/trims.js`, `src/wardrobe.js`, `src/cloth.js`, all new; `src/skins.js`, `src/human.js`)
+
+- **Heads.** All 31 skins are done over in the style of the Pumpkin Patch: a big themed head with eyes and a grin carved out of it and light shining through. A tomato chef, a rice-ball ninja, a pickle pirate, a burger whose patty is the mouth, a donut that sings through its hole, a watermelon DJ, a waffle wizard, a potato hero, a birthday cake with its candles lit, and so on. The human faces, with the odd-looking eyes, are gone. They blink by squeezing the light to a line.
+- **Clothes.** Modelled and painted outfits instead of plain colours: collars, lapels, zips, buttons, pockets, stitching, boots with turned-over tops, capes and coat tails that swing when they run, tails that wag. A costume is one mesh in the body's own material, so all of it is one extra draw call.
+- **Hands stay out of the big heads**: a hand that would go into the head (waving, eating, throwing) is moved to beside it (`_clear` in `human.js`).
+- **Gone Rotten.** The food goes mouldy, the light in it turns a sickly green, the clothes get filthy, and the mushrooms grow wherever that skin's head has room for them.
+- **Locker.** The cards show each skin from the waist up; the turntable makes room for tall hats.
+- The menu doesn't wait for the fine costumes: the simpler ones are made first, the others one at a time after that. Nothing but looks has changed: sizes, speeds, what counts as a hit, prices and chances are the same.
+
 **Version 1.2.2: a fairer Cucumber** (`src/foods.js`)
 
 - A fully charged Cucumber that hits does **38 damage up close and 53 from 60 m or more** (it was 55 and 101, half of a Titan's 200 health), next to 55 for a fully charged Carrot, 50 for the Watermelon and 25 for a Tomato every half second. It still grows as it flies, and the blast is as wide as before.
@@ -1083,8 +1092,11 @@ npm run dev          # http://localhost:5173
 | `src/foods.js` | All food data and behaviour: meshes, throw, impact, alt actions (and the ability foods: the storm ball, the juice ball, the teleport carrot) |
 | `src/abilities.js` | The ultimate alts: dashes, whirlwinds, smashes, mega jumps, juice puddles, spike lines, teleports, berry spirals, flamethrowers and ground fires; shockwave rings and call-outs; their online events |
 | `src/actors.js` | Titans: movement, statuses, diminishing returns, inventory; drives the rig each frame |
-| `src/human.js` | The human model: lofted, skinned body and face, hair and beards, palette shader, skeleton posing, first-person arm |
-| `src/skins.js` | Skins: rarity, clothing palettes, costume pieces on the head, chest and hip bones; skin packs |
+| `src/human.js` | The Titans' body: lofted and skinned, palette shader, skeleton posing, first-person arm |
+| `src/skins.js` | Skins: rarity, colours, what's painted on the clothes, the costume's pieces; skin packs |
+| `src/heads.js` | Every skin's head: its shape, the carved face, hats |
+| `src/wardrobe.js`, `src/trims.js` | The kit costumes are made with (tubes, sheets, plates, capes), and things several of them have (bows, buckles, cuffs) |
+| `src/cloth.js` | The clothes' paint: one small sheet per outfit |
 | `src/coins.js` | Coins: match rewards, skin and pack prices, the wallet (kept on this device) |
 | `src/stains.js` | Food stains on every surface: decals cut from the scenery triangles, one atlas, one draw call |
 | `src/net.js`, `src/viewmodel.js` | Online rooms (hosting, shared rounds and bots, the shared floor and its check, low internet); first-person arm and held food |
