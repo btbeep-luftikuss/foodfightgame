@@ -1128,7 +1128,7 @@ async function boot() {
   const showEndCard = () => {
     const all = game.highlights.has('all'), me = game.highlights.has('me');
     $('reel-all').hidden = !all; $('reel-me').hidden = !me; $('end-reels').hidden = !all && !me;
-    end.hidden = false; touch.hidden = true; input.exitLock();
+    end.hidden = false; touch.hidden = true; input.exitLock(); requestAnimationFrame(() => fitCard(end, end.querySelector('.card')));
     lockButtons($('end-acts'));
   };
   // (0.96) A card's buttons can be seen at once, and pressed after 0.6 s (no click goes through by accident).
@@ -1259,7 +1259,37 @@ async function boot() {
       game.drama.clear();
     }
     renderRematch();
+    const c = victory.querySelector('.vic-card'); c.style.animation = ''; fitCard(victory, c);
   }
+  // (1.2.1) A card always fits on what you can see of the screen: a little smaller at first, then without what matters least.
+  // hid: how much of the page is out of sight above and below (a bar over it, an app that shows only part of it).
+  const hid = { t: 0, b: 0 };
+  function fitCard(box, card) {
+    if (box.hidden) return;
+    const V = window.visualViewport, vt = V && V.scale === 1 ? Math.max(0, V.offsetTop) : 0, vb = V && V.scale === 1 ? Math.max(0, innerHeight - V.height - vt) : 0;
+    box.style.borderTop = `${Math.max(hid.t, vt)}px solid transparent`; box.style.borderBottom = `${Math.max(hid.b, vb)}px solid transparent`;
+    const was = card.style.animation; card.style.animation = 'none'; // (mid-bounce it's bigger than it will be)
+    const fits = () => box.scrollHeight <= box.clientHeight + 1;
+    for (const [cls, least] of [['', 0.84], ['fit-1', 0.74], ['fit-2', 0.55]]) {
+      box.classList.remove('fit-1', 'fit-2'); if (cls) box.classList.add(cls);
+      let k = 1; card.style.zoom = '';
+      while (!fits() && k > least) { k -= 0.04; card.style.zoom = k.toFixed(2); }
+      if (fits()) break;
+    }
+    card.style.animation = was;
+  }
+  const cards = [[victory, victory.querySelector('.vic-card')], [end, end.querySelector('.card')]];
+  let fitting = 0;
+  const refit = () => { fitting ||= requestAnimationFrame(() => { fitting = 0; for (const [b, c] of cards) { if (!b.hidden) { c.style.animation = 'none'; fitCard(b, c); } } }); };
+  addEventListener('resize', refit); window.visualViewport?.addEventListener('resize', refit); document.fonts?.ready.then(refit);
+  try {
+    const eye = new IntersectionObserver((es) => {
+      const e = es[es.length - 1], a = e.boundingClientRect, r = e.intersectionRect; if (r.height < 120) return;
+      const t = Math.round(r.top - a.top), b = Math.round(a.bottom - r.bottom); if (Math.abs(t - hid.t) + Math.abs(b - hid.b) < 3) return;
+      hid.t = t; hid.b = b; refit();
+    }, { threshold: Array.from({ length: 41 }, (_, i) => i / 40) });
+    for (const [b] of cards) eye.observe(b);
+  } catch { /* an old browser: the whole page counts as seen */ }
   function hideVictory() { victory.hidden = true; document.body.classList.remove('winner'); $('vic-confetti').textContent = ''; }
   const afterVictory = () => { // off the winner screen: offline the end card, online back to the room (the vote bar stays up)
     hideVictory();
@@ -1352,7 +1382,7 @@ async function boot() {
   // held and throw on release; blueberries stream while held; tap foods throw at once.
   const aimEl = $('tFire'), aimKnob = aimEl.querySelector('.knob');
   const aimR = 44, aimF = input.aimF; // (1.2: the finger itself is input.js's AimFinger)
-  const aimEnd = input.onAimEnd = () => { input.touch.fire = false; aimKnob.style.transform = ''; aimEl.classList.remove('active'); };
+  const aimEnd = input.onAimEnd = () => { input.touch.fire = false; aimKnob.style.transform = ''; aimEl.classList.remove('active', 'out-l', 'out-r'); };
   aimEl.addEventListener('touchstart', (e) => {
     e.preventDefault();
     if (aimF.id !== null && [...e.touches].some((t) => t.identifier === aimF.id)) return;
@@ -1367,6 +1397,7 @@ async function boot() {
       aimF.move(t, e);
       const dx = t.clientX - aimF.x0, dy = t.clientY - aimF.y0, k = Math.min(1, aimR / (Math.hypot(dx, dy) || 1));
       aimKnob.style.transform = `translate(${dx * k}px, ${dy * k}px)`;
+      aimEl.classList.toggle('out-r', aimF.out > 0); aimEl.classList.toggle('out-l', aimF.out < 0); // (1.2.1: turning)
     }
   }, { passive: false });
   for (const ev of ['touchend', 'touchcancel']) {

@@ -17,10 +17,22 @@ export const touchControls = () => (controlsPref() === 'auto' ? controlsDetected
 //  - A slow finger turns the view less than a quick one: small corrections are easy, and so is turning round.
 //  - What it asks for is eased in over a couple of frames, as screens report touches unevenly.
 //  - Lifting it rolls the fingertip a few pixels: that's taken back, so letting go to throw doesn't move the aim.
-const AIM = { px: 0.0058, slow: 0.7, fast: 1.3, ease: 52, lift: 55, still: 0.16, edge: 30, turn: 1.9 }; // radians a pixel, its gain, per s, ms, px/ms, px from the screen's side, rad/s there
+//  - (1.2.1) The throw stick, pushed well out to the left or right of where the thumb came down, keeps the view turning:
+//    the further out, the quicker, coming in gently. The moment the thumb comes back it stops, and it aims as before.
+//    (In 1.2 that only happened at the very side of the screen, all at once, and never to the left.)
+const AIM = { px: 0.0058, slow: 0.7, fast: 1.3, ease: 52, lift: 55, still: 0.16, ring: 46, ramp: 56, turn: 3.5 }; // radians a pixel, its gain, per s, ms, px/ms; px, px, rad/s (the throw stick pushed out)
 class AimFinger {
-  constructor(input, slop = 0) { this.input = input; this.slop = slop; this.id = null; }
-  start(t, e) { this.id = t.identifier; this.x0 = this.x = t.clientX; this.y0 = this.y = t.clientY; this.at = e.timeStamp; this.v = 0; this.on = false; this.past = []; }
+  constructor(input, slop = 0, spins = false) { this.input = input; this.slop = slop; this.spins = spins; this.id = null; this.out = 0; }
+  start(t, e) { this.id = t.identifier; this.x0 = this.x = t.clientX; this.y0 = this.y = t.clientY; this.at = e.timeStamp; this.v = 0; this.on = false; this.past = []; this.ax = this.x; this.back = 0; this.out = 0; }
+  // How far out the thumb is, -1 .. 1 (0: within the ring), and which part of its movement still aims.
+  _push(dx) {
+    let d = this.x - this.ax; const far = AIM.ring + AIM.ramp;
+    if (Math.abs(d) > far) { this.ax = this.x - Math.sign(d) * far; d = this.x - this.ax; } // (past that, the middle comes along)
+    if (this.out && dx * d < 0) { if ((this.back += Math.abs(dx)) > 5) { this.ax = this.x - Math.sign(d) * AIM.ring; d = this.x - this.ax; } } else if (dx) this.back = 0;
+    const w = clamp((Math.abs(d) - AIM.ring) / AIM.ramp, 0, 1);
+    this.out = Math.sign(d) * w;
+    return 1 - w;
+  }
   move(t, e) {
     let dx = t.clientX - this.x, dy = t.clientY - this.y;
     const l = Math.hypot(dx, dy), dt = Math.max(1, e.timeStamp - this.at);
@@ -33,19 +45,19 @@ class AimFinger {
     if (l > 90 && l / dt > 9) return; // (no finger is that quick: the screen mixed two up)
     this.v += (l / dt - this.v) * Math.min(1, dt / 40);
     const s = AIM.px * (AIM.slow + (AIM.fast - AIM.slow) * clamp((this.v - 0.06) / 0.9, 0, 1)) * this.input.zoomSens * this.input.speed, T = this.input.turn;
-    dx *= s; dy *= s; T.x -= dx; T.y -= dy;
+    dx *= s * (this.spins ? this._push(dx) : 1); dy *= s; T.x -= dx; T.y -= dy;
     this.past.push([e.timeStamp, dx, dy, l]);
     while (this.past.length > 40 || (this.past.length && e.timeStamp - this.past[0][0] > 200)) this.past.shift();
   }
   end(e) {
     if (this.id === null) return;
-    this.id = null;
+    this.id = null; this.out = 0;
     let x = 0, y = 0, roll = 0, before = 0;
     for (const [t, dx, dy, l] of this.past) if (e.timeStamp - t <= AIM.lift) { x += dx; y += dy; roll += l; } else before += l;
     const I = this.input, T = I.turn;
     if (roll < 10 && before / (200 - AIM.lift) < AIM.still) { I.yaw += T.x + x; I.pitch = clamp(I.pitch + T.y + y, -1.25, 1.1); T.x = T.y = 0; } // (at once: the throw goes now)
   }
-  drop() { this.id = null; }
+  drop() { this.id = null; this.out = 0; }
 }
 
 export class Input {
@@ -64,7 +76,7 @@ export class Input {
     this.enabled = false;
     this.touch = { active: false, moveId: null, moveOrigin: null, move: { x: 0, y: 0 }, fire: false };
     this.turn = { x: 0, y: 0 }; // (1.2) how far the fingers still want the view to turn
-    this.lookF = new AimFinger(this); this.aimF = new AimFinger(this); this.btnF = new AimFinger(this, 9); // the look side, the throw stick, a button
+    this.lookF = new AimFinger(this); this.aimF = new AimFinger(this, 0, true); this.btnF = new AimFinger(this, 9); // the look side, the throw stick, a button
     this.isTouch = touchControls();
     document.documentElement.classList.toggle('touchui', this.isTouch); // the touch layout in the CSS hangs off this
 
@@ -146,14 +158,11 @@ export class Input {
     this.pitch = clamp(this.pitch - dy * s, -1.25, 1.1);
   }
 
-  // (1.2) Every frame: the turn the fingers asked for, and the throw stick held at the side of the screen, where the
-  // finger can't go on (it used to turn by itself as soon as the finger left the stick's ring).
+  // (1.2) Every frame: the turn the fingers asked for, and (1.2.1) the turning of a throw stick pushed out.
   frame(dt) {
-    const T = this.turn, F = this.aimF;
-    let edge = 0;
-    if (F.id !== null && F.on && Math.abs(F.x - F.x0) > 50) edge = F.x > innerWidth - AIM.edge ? 1 : F.x < AIM.edge ? -1 : 0;
-    this.edgeK = edge ? Math.min(1, (this.edgeK || 0) + dt * 3) : 0;
-    if (edge) T.x -= edge * this.edgeK * AIM.turn * this.zoomSens * this.speed * dt;
+    const T = this.turn, o = this.aimF.out;
+    this.spin = (this.spin || 0) + (o - (this.spin || 0)) * (1 - Math.exp(-dt * (o ? 14 : 40)));
+    if (o) T.x -= Math.sign(this.spin) * Math.pow(Math.abs(this.spin), 1.4) * AIM.turn * this.zoomSens * this.speed * dt;
     if (!T.x && !T.y) return;
     const k = 1 - Math.exp(-dt * AIM.ease), x = Math.abs(T.x) < 2e-4 ? T.x : T.x * k, y = Math.abs(T.y) < 2e-4 ? T.y : T.y * k;
     this.yaw += x; T.x -= x;

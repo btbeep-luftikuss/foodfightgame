@@ -63,6 +63,12 @@ You play one Tiny Titan against 11 bots across the whole Grand Kitchen. You drop
 
 ## Run it
 
+**Version 1.2.1: an aim stick for big turns, a win menu that always fits** (`src/input.js`, `src/main.js`, `index.html`)
+
+- **Aim stick.** Close to where your thumb came down it aims as before. Pushed further out to the left or right (from 46 px), the view keeps turning that way: gently at first, quicker the further out, up to about 200 degrees a second, the same on both sides, with a small arrow beside the stick. The moment the thumb comes back a little, it stops and aims again, without swinging back. In 1.2 a big turn took several long drags, and the view only turned by itself at the very side of the screen. Up and down only ever follow the thumb, and charge times don't change with the look sensitivity.
+- **Win menu and end card.** They now measure the part of the page you can really see (`fitCard` in `main.js`; browser bars and apps that show only part of the page count too) and shrink a little to fit; with less room still, the heading goes, then the podium. The buttons no longer lie over the last rows.
+- **Checked** in a simulated phone, not on a real one: 14 screen sizes from 320x430 to 900x412, a page that is partly hidden, turns to both sides, throws while turning, taps on Jump and Dash.
+
 **Version 1.2: your match survives a crash, steadier aiming, a new Pan** (`src/resume.js` (new), `src/input.js`, `src/icons.js`, `src/utensils.js`, `src/foods.js`, `src/projectiles.js`, `src/main.js`, `src/warmup.js`, `src/splatart.js`, `src/food-models-a.js`, `index.html`; `src/utensil-art.js` is gone)
 
 - **Carry on after a crash:** while you play against bots a note of the match (about 7 KB: every Titan's place, health, food, utensils and splats, the soap, the zones, the pots, the clock) is kept in the browser every 2.5 s and as the page goes to the background. The menu offers it: "Continue match" or "Leave it", then a 3-2-1. It's kept for 3 hours. Splats on the floor and food in the air aren't in it. A match that stops the game 3 times in a row is let go. In an online room the way back is offered instead (the room's code and your name, for 10 minutes).

@@ -646,7 +646,7 @@ body { background: radial-gradient(120% 90% at 70% 40%, #f7e3bf 0, #dcae7c 55%, 
 .rm-btns i:empty { display: none; }
 .rematch small { font-size: 12.5px; color: var(--paper-dim); font-weight: 700; }
 /* (0.70) the winner screen */
-.victory { position: fixed; inset: 0; z-index: 66; display: grid; place-items: center; box-sizing: border-box; overflow-y: auto; overscroll-behavior: contain; animation: vicBg 0.5s ease-out;
+.victory { position: fixed; inset: 0; z-index: 66; display: grid; place-items: center; box-sizing: border-box; overflow-y: auto; touch-action: pan-y; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; animation: vicBg 0.5s ease-out;
   padding: calc(16px + env(safe-area-inset-top, 0px)) calc(16px + env(safe-area-inset-right, 0px)) calc(16px + env(safe-area-inset-bottom, 0px)) calc(16px + env(safe-area-inset-left, 0px));
   background: rgba(30,16,38,0.78); background: radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--vc, #ffd447) 28%, rgba(34,20,42,0.55)), rgba(20,10,26,0.82) 70%); }
 body.winner #hud { display: none; } /* (1.2: the health bar and the score showed through round it) */
@@ -694,13 +694,13 @@ body.winner #hud { display: none; } /* (1.2: the health bar and the score showed
 .vic-rows .bar i { display: block; height: 100%; border-radius: 3px; background: var(--butter); }
 .vic-r .vic-acts { width: min(420px, 100%); }
 .vic-lone .vic-top, .vic-lone .vic-toph { display: none; } /* (nobody but you splatted anyone: it says so above) */
-.vic-rows li > span:first-child { white-space: nowrap; }
-@media (max-width: 560px) { /* a phone held upright (1.2): the buttons always in reach, whatever there is above them */
+.vic-rows li > span:first-child { white-space: nowrap; } .vic-rows .newbest { justify-self: end; }
+@media (max-width: 560px) { /* a phone held upright (1.2; 1.2.1: all of it fits, main.js fitCard: the buttons used to lie over the last rows) */
   .victory { padding: calc(10px + env(safe-area-inset-top, 0px)) 10px calc(10px + env(safe-area-inset-bottom, 0px)); }
   .vic-card { display: flex; flex-direction: column; align-items: center; padding: 14px 14px 0; }
   .vic-l, .vic-r { display: contents; } .vic-card > * > * { flex: none; }
-  .vic-acts, .vic-vote { position: sticky; bottom: calc(-10px - env(safe-area-inset-bottom, 0px)); z-index: 1; box-sizing: border-box; width: calc(100% + 28px) !important; margin: 0 -14px; padding: 10px 14px 14px; border-radius: 0 0 20px 20px; background: var(--ink); }
-  .vic-vote { position: static; border-radius: 0; padding: 4px 14px; }
+  .vic-acts, .vic-vote { box-sizing: border-box; width: calc(100% + 28px) !important; margin: 0 -14px; padding: 10px 14px 14px; border-radius: 0 0 20px 20px; background: var(--ink); }
+  .vic-vote { border-radius: 0; padding: 4px 14px; }
   .vic-acts .ghost { flex: 1 1 0; padding: 10px 6px; white-space: nowrap; }
 }
 #vic-play { flex: 1 1 100%; font-size: 21px; padding: 14px 26px; }
@@ -734,6 +734,10 @@ body.winner #hud { display: none; } /* (1.2: the health bar and the score showed
   #vic-play { font-size: 19px; padding: 11px 20px; } .vic-acts .ghost, .vic-vote .btn { padding: 8px 12px; font-size: 14px; white-space: nowrap; }
 }
 @media (max-height: 380px) and (min-width: 561px) { .vic-l { gap: 3px; } .vic-trophy, .victory.won .vic-trophy, .victory.lost .vic-trophy { font-size: 28px; margin: 5px 0 0; } .vic-mode { font-size: 10px; } .vic-top li em { font-size: 14px; } }
+/* (1.2.1) less room still (main.js fitCard): first without the heading and with a small cup, then without the podium */
+.fit-1 .vic-toph, .fit-2 .vic-toph, .fit-2 .vic-top, .fit-2 .vic-mode { display: none; }
+.fit-1 .vic-trophy.vic-trophy, .fit-2 .vic-trophy.vic-trophy { font-size: 26px; margin: 0; }
+.fit-1 #vic-play, .fit-2 #vic-play { padding-top: 9px; padding-bottom: 9px; }
 .chatbar { position: absolute; left: 16px; bottom: 120px; width: min(460px, calc(100vw - 32px)); display: flex; pointer-events: auto; z-index: 40; }
 .chatbar input { background: var(--ink-glass); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); border-color: var(--butter); }
 .card.loadout h3 { font-size: 34px; }
@@ -798,6 +802,9 @@ h3.sub { margin: 4px 0 0; font-size: 12px; letter-spacing: 0.14em; text-transfor
 .aimstick .knob span { text-align: center; font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; }
 .aimstick.active { border-color: var(--tomato); }
 .aimstick.active .knob { background: #ffe07a; }
+.aimstick::before, .aimstick::after { content: ''; position: absolute; top: 50%; width: 12px; height: 12px; margin-top: -8px; border: solid var(--butter); border-width: 4px 4px 0 0; opacity: 0; transition: opacity 0.12s; pointer-events: none; } /* (1.2.1: pushed out, the view keeps turning that way) */
+.aimstick::after { right: -26px; transform: rotate(45deg); } .aimstick::before { left: -26px; transform: rotate(-135deg); }
+.aimstick.out-r::after, .aimstick.out-l::before { opacity: 1; }
 .tbtn.jump { width: 62px; height: 62px; right: calc(240px + var(--sr)); bottom: calc(22px + var(--sb)); }
 .tbtn.roll { width: 54px; height: 54px; right: calc(250px + var(--sr)); bottom: calc(100px + var(--sb)); }
 .tbtn.alt { width: 54px; height: 54px; right: calc(22px + var(--sr)); bottom: calc(196px + var(--sb)); background: var(--glaze); font-size: 9.5px; }
@@ -1121,7 +1128,7 @@ body.reeling #hud, body.reeling #touch, body.reeling #end, body.reeling #pause {
   <div class="menu-panel">
     <!-- home -->
     <div class="screen" data-screen="home">
-      <p class="eyebrow">Prototype 1.2 · Your match survives a crash</p>
+      <p class="eyebrow">Prototype 1.2.1 · Steadier aim stick, a win menu that fits</p>
       <h1 class="title"><span class="big">Tiny Titans</span><span class="small">Food Fight</span></h1>
       <p class="lede">You're frog-sized. <b>Food is the only weapon.</b></p>
       <section id="carry-on" class="carry-on" hidden aria-live="polite">
