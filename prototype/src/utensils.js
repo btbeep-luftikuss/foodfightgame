@@ -1323,6 +1323,7 @@ export class Utensils {
     }
     s.cdUntil = t + 7;
     a.rootedUntil = Math.max(a.rootedUntil, t + 0.7);
+    a.panT = 0; // (0.98: brought down with both hands)
     this.panShock(a, a.pos, slot.id);
     g.abilities.send(a, 'pn', [r2(a.pos.x), r2(a.pos.y), r2(a.pos.z), slot.id]); // (0.44) every game's Titans feel it
     if (a === g.player) g.hud.toast(`Pan slam! ${food.altName || 'Alt'} fired`);

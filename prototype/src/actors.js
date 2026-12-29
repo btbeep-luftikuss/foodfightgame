@@ -10,7 +10,7 @@ import { dress } from './skins.js';
 import { Utensils } from './utensils.js';
 import { makeUtensilMesh, utensilHold } from './utensil-models.js';
 import { HumanRig, SKIN_TONES, HAIR_COLORS, HAIR_STYLES, IRIS_COLORS, SHOE_COLORS, BEARDS, pick } from './human.js';
-import { newUltAnim, ultWeight, ultSquash, ultHold, ULT_BURST, STRIKE, LIFT_THROW } from './ultanim.js';
+import { newUltAnim, ultWeight, ultSquash, ultLeft, ultHold, throwStyle, toolUse, ULT_BURST, STRIKE, LIFT_THROW } from './ultanim.js';
 import { STYLE } from './splatart.js';
 
 const JUMP_V = Math.sqrt(2 * G * 5);   // 5 m jump: clears a sugar-cube step
@@ -23,6 +23,7 @@ export const MAX_HP = 200;
 const RADIUS = 0.45, HEIGHT = 1.95;
 const _v = new THREE.Vector3(), _f = new THREE.Vector3(), _r = new THREE.Vector3();
 const _dd = new THREE.Vector3(), _dc = new THREE.Vector3(), _pc = new THREE.Vector3();
+const _hq = new THREE.Quaternion(), _hr = new THREE.Quaternion(), _hm = new THREE.Vector3(), _hn = new THREE.Vector3(), sstep01 = (t) => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
 const PAD_EASE = 0.15; // (0.88) seconds to ease a launch from the pad's rim onto its arc from the middle
 const SQUASH_T = 0.16; // (0.95) seconds a solid hit squashes them for
 const _poseSph = new THREE.Sphere(), _us = new THREE.Vector3();
@@ -85,7 +86,7 @@ export class Actor {
     this.fallTop = 0; this.armT = 0; this.squash = 0; this.walkPhase = 0; this.hitFlash = 0;
     this.landT = 9; this.landK = 0; this.hitT = 9; this.hitK = 0; this.hitSide = 0; this.hitFront = 1; this.jumpT = 9; this.koT = 0; // (0.93: landings, flinches, jumps, the KO tumble)
     // (0.98) more clocks for the poses (s since): a throw and of what, the utensil used, a double jump, a slip, a Pan slam, sent flying, won (-1: no)
-    this.thrT = 9; this.thrId = null; this.lastArm = 0; this.useT = 9; this.flipT = 9; this.slipT = 9; this.panT = 9; this.launchT = 9; this.winT = -1; this.turnT = 0; this.wasUp = 0;
+    this.thrT = 9; this.thrId = null; this.lastArm = 0; this.useT = 9; this.flipT = 9; this.slipT = 9; this.panT = 9; this.launchT = 9; this.winT = -1; this.blast = false; this.wasVy = 99; this.turnK = 0; this.wasYaw = 0; this.hipYaw = 0; this.back = false; this.tiltX = 0; this.tiltZ = 0; this.flipA = 0; this.pivK = 0;
     this.placement = 0; this.altReadyAt = {}; this.speedBoostUntil = 0; this.shieldBrokenUntil = 0;
     Utensils.emptyKit(this); this.uRel = null; this.chargeLen = 0; this.releaseQueued = false;
     this.tdash = null; this.smash = null; this.channel = null; this.extVel.set(0, 0, 0); this.tpAim = null; // ultimate alts (abilities.js)
@@ -180,7 +181,8 @@ export class Actor {
 
   _refreshHeld() {
     const slot = this.inv[this.sel];
-    const id = slot ? slot.id : null;
+    let id = slot ? slot.id : null;
+    if (this.ultA && this.alive && this.ultA.kind !== 'lift' && ultLeft(this.ultA) > 0) id = this.ultA.id; // (0.98: used up already, but it's still in both hands till it's smashed)
     if (id === this.heldId) return;
     if (this.heldMesh) this.heldMesh.parent?.remove(this.heldMesh);
     this.heldMesh = null; this.heldId = id;
@@ -465,7 +467,7 @@ export class Actor {
         if (spend(COST_JUMP)) { this.vel.y = JUMP_V; this.onGround = false; this.jumpT = 0; }
       } else if (this.airJumps < 1 && spend(COST_DOUBLE)) { // double jump
         this.vel.y = Math.max(this.vel.y, JUMP2_V);
-        this.airJumps++;
+        this.airJumps++; this.flipT = 0;
         g.fx.burst('jump', this.pos);
         this.noiseAt = now;
         g.sfx.play('boing', this.pos, 0.35);
@@ -682,7 +684,7 @@ export class Actor {
   startUlt(id, send = false) {
     const A = newUltAnim(id);
     if (!A) return;
-    this.ultA = A;
+    this.ultA = A; this._refreshHeld();
     if (send) this.game.abilities?.send(this, 'aa', [id]);
     if (this === this.game.player) this.game.camfx?.ultWind?.(A.kind); // (0.91: leaning back into it)
   }
@@ -694,6 +696,7 @@ export class Actor {
     if (!A.whoosh && STRIKE[A.kind] >= 0 && A.t >= STRIKE[A.kind]) { A.whoosh = true; this.game.sfx.play('whoosh', this === this.game.player ? null : this.pos, A.kind === 'slam' ? 0.8 : 0.55); } // (0.91: the hands rushing in)
     if (!A.hit && A.hitAt > 0 && A.t >= A.hitAt) { A.hit = true; this._ultSmack(A); }
     if (A.t >= A.dur || !this.alive) this.ultA = null;
+    this._refreshHeld();
   }
   // the smack: a wet clap, a whump; the food bursting out of the Titan's hands (your own show it in first person)
   _ultSmack(A) {
@@ -717,7 +720,29 @@ export class Actor {
     this.thrT += dt; this.useT += dt; this.flipT += dt; this.panT += dt; this.launchT += dt;
     if (this.armT > this.lastArm + 0.02) { this.thrT = 0; if (this.isRemote || !this.thrId) this.thrId = this.heldId || this.thrId; if (this.utensil && this.uRel?.used !== false) this.useT = 0; }
     this.lastArm = Math.max(0, this.armT - dt);
-    this.slipT = this.isTripped() ? (this.slipT > 8 ? 0 : this.slipT + dt) : this.slipT < 9 ? (this.slipT < 1.6 ? 9 - 0.45 : this.slipT + dt) : 9;
+    this.slipT = this.isTripped() ? (this.slipT > 8 ? 0 : this.slipT + dt) : this.slipT < 8 ? 8.5 : Math.min(9, this.slipT + dt); // (9: up; 8.5 .. 9: getting up)
+    // in the air: off a launch pad (fast, up), or sent flying by a hit
+    if (this.onGround || this.gliding || !this.alive) this.launchT = 9;
+    else if (this.launchT > 8) {
+      if (this.vel.y > 16 || this.game.time < this.padUntil) { this.launchT = 0; this.blast = false; }
+      else if (this.vel.y > 5 && this.hitT < 0.3 && this.flipT > 0.5 && this.jumpT > 0.3) { this.launchT = 0; this.blast = true; }
+    } else this.launchT = Math.min(5.9, this.launchT);
+    // online, a double jump shows as a second push up in the air
+    if (this.isRemote && !this.onGround && this.flipT > 0.6 && this.hitT > 0.4 && this.launchT > 8 && this.vel.y > this.wasVy + 4 && this.wasVy < 9) this.flipT = 0;
+    this.wasVy = this.onGround ? 99 : this.vel.y;
+    this.winT = this.game.state === 'over' && !this.game.highlights?.playing ? (this.winT >= 0 ? this.winT + dt : this._won() ? 0 : -1) : -1;
+    // turning on the spot: little steps
+    const dy = Math.atan2(Math.sin(this.yaw - this.wasYaw), Math.cos(this.yaw - this.wasYaw)) / Math.max(1e-3, dt); this.wasYaw = this.yaw;
+    this.turnK = damp(this.turnK, this.onGround ? clamp((Math.abs(dy) - 0.6) / 3, 0, 1) : 0, 9, dt);
+  }
+  _won() { // the match is over: is it mine (or my side's)?
+    const A = this.game.arena;
+    if (!this.alive) return false;
+    if (!A?.active) return true; // (still standing at the end)
+    if (A.rottenMode) return !!A.rot.winner && (A.rot.winner === 'fresh') === !this.rotten;
+    const r = A.ranking?.() || [];
+    if (!r[0] || (r[1] && r[1].score === r[0].score)) return false;
+    return A.squads ? r[0].team === this.team : r[0].actor === this;
   }
 
   // (0.93) A hit: a flinch away from where it came from (human.js pose), stronger for a bigger one.
@@ -756,7 +781,7 @@ export class Actor {
       const g = this.game, c = r.position;
       g.fx.spray('puffs', c, 6, { speed: 2.5, up: 1.5, colors: [new THREE.Color('#ffffff')], size: 0.35, life: 0.3, grav: 0, drag: 5, grow: 1.8 });
       this.koT = 0; this.hide();
-      b.rotation.set(0, 0, 0); b.scale.setScalar(1);
+      b.rotation.set(0, 0, 0); b.scale.setScalar(1); this.tiltX = this.tiltZ = 0;
     }
   }
 
@@ -786,12 +811,11 @@ export class Actor {
     r.rotation.y = angleLerp(r.rotation.y, this.yaw + Math.PI, 1 - Math.exp(-18 * dt));
     this._refreshUtensil();
     if (!this.alive) { if (this.koT > 0) this._koStep(dt); return; }
-    if (this.koT > 0) { this.koT = 0; this.body.rotation.set(0, 0, 0); this.body.scale.setScalar(1); } // (back before the tumble was done)
+    if (this.koT > 0) { this.koT = 0; this.tiltX = this.tiltZ = 0; this.body.rotation.set(0, 0, 0); this.body.scale.setScalar(1); } // (back before the tumble was done)
     this.landT += dt; this.hitT += dt; this.jumpT += dt;
     this._clocks(dt);
     const speed = Math.hypot(this.vel.x, this.vel.z);
     const moving = this.onGround && speed > 0.5 && !this.isFrozen();
-    if (!this.isFrozen()) this.walkPhase += dt * speed * 1.7;
     this.squash = Math.max(0, this.squash - dt * 4);
     const sq = this.squash * 0.35;
     this.body.scale.set(1 + sq * 0.6, 1 - sq + (this.charging && this.selected()?.id === 'soda' ? Math.sin(t * 40) * 0.02 : 0), 1 + sq * 0.6);
@@ -808,10 +832,29 @@ export class Actor {
       const hs = Math.hypot(this.vel.x, this.vel.z);
       if (hs > 3) { tiltX = (this.rotten ? 0.85 : 0.45) * (this.vel.x * fwd.x + this.vel.z * fwd.z) / hs; tiltZ = -0.45 * (this.vel.x * right.x + this.vel.z * right.z) / hs; }
       else tiltX = 0.35;
-    } else if (this.airJumps > 0 && !this.onGround && this.vel.y > 0) tiltX = -0.6 + (JUMP2_V - this.vel.y) * 0.05; // flip-ish tuck
-    this.body.rotation.x = damp(this.body.rotation.x, tiltX, this.dashT > 0 ? 30 : 12, dt);
-    this.body.rotation.z = damp(this.body.rotation.z, tiltZ, this.dashT > 0 ? 30 : 12, dt);
-    this.body.position.y += this.isTripped() ? 0.35 : 0;
+    } else if (this.launchT < 1 && this.blast) tiltX = -0.55 * (this.hitFront ?? 1); // (0.98: blown over backwards, or forwards)
+    this.tiltX = damp(this.tiltX, tiltX, this.dashT > 0 ? 30 : 12, dt); this.tiltZ = damp(this.tiltZ, tiltZ, this.dashT > 0 ? 30 : 12, dt);
+    // (0.98) A double jump is a whole somersault, a launch pad a slow flip, both about its middle, not its feet; stopped
+    // short (a landing, the napkin), what's left of the turn settles.
+    let flip = -1;
+    if (this.flipT < 0.46) { const u = this.flipT / 0.46; flip = (1 - (1 - u) ** 1.7) * Math.PI * 2; }
+    else if (this.launchT < 1.3 && !this.blast && !this.rotten) flip = sstep01((this.launchT - 0.12) / 1.18) * Math.PI * 2;
+    if (flip >= 0 && !this.onGround && !this.gliding && this.dashT <= 0) this.flipA = flip;
+    else if (this.flipA) { this.tiltX += this.flipA > Math.PI ? this.flipA - Math.PI * 2 : this.flipA; this.flipA = 0; }
+    this.pivK = damp(this.pivK, this.flipA ? 1 : 0, this.flipA ? 40 : 14, dt);
+    const spin = this.tiltX + this.flipA;
+    this.body.rotation.x = spin; this.body.rotation.z = this.tiltZ;
+    if (this.pivK > 0.01) { this.body.position.y += (1 - Math.cos(spin)) * this.pivK; this.body.position.z = -Math.sin(spin) * this.pivK; } else this.body.position.z = 0;
+    if (this.isTripped()) this.body.position.y += 0.35 + (this.slipT < 0.36 ? 0.55 * Math.sin((this.slipT / 0.36) * Math.PI) : this.slipT < 0.56 ? 0.1 * Math.sin(((this.slipT - 0.36) / 0.2) * Math.PI) : 0); // (0.98: up off its feet, down flat, a bounce)
+    // (0.98) which way the legs run: turned to the way it goes (sideways too), and backwards when it backs up
+    let hy = 0;
+    if (moving) {
+      let th = Math.atan2(vr, vf); this.back = Math.abs(th) > (this.back ? 1.45 : 1.95);
+      if (this.back) th -= Math.sign(th) * Math.PI;
+      hy = -clamp(th, -1.2, 1.2);
+    }
+    this.hipYaw = damp(this.hipYaw, hy, 11, dt);
+    if (!this.isFrozen()) this.walkPhase += dt * (moving ? speed * 1.7 * (this.back ? -1 : 1) : this.turnK * 7);
 
     // Level of detail: the full model (fingers, eyelids, laces) up close, a 1.5k-vertex one further away.
     const d2 = camera.position.distanceToSquared(this.pos), lodR = this.game.quality.name === 'Low' ? 14 : 30;
@@ -828,14 +871,17 @@ export class Actor {
     if ((d2 < 140 * 140 || me) && due) {
       const pdt = this.poseDt; this.poseDt = 0;
       this.rig.pose({
-        t, phase: this.walkPhase, stride: moving ? clamp(speed / 7.7, 0, 1.3) : 0, sprint: speed > 7.3, onGround: this.onGround, vy: this.vel.y,
+        t, phase: this.walkPhase, stride: moving ? clamp(speed / 7.7, 0, 1.3) : this.turnK * 0.3, sprint: speed > 7.3, onGround: this.onGround, vy: this.vel.y,
         gliding: this.gliding, dashing: this.dashT > 0, tripped: this.isTripped(), frozen: this.isFrozen(),
         charging: this.charging, charge: this.charging && food ? clamp(this.chargeT / Math.max(0.2, food.charge || 1), 0, 1) : 0,
         bat: this.batT > 0 ? 1 - this.batT / BAT_T : null, // (0.85: a Cucumber bat swing)
         ult: this.ultA, // (0.90: a super move)
         landT: this.landT, landK: this.landT < 0.45 ? this.landK : 0, hitT: this.hitT, hitK: this.hitK, hitSide: this.hitSide, hitFront: this.hitFront, seed: this.id * 1.73, // (0.93)
         rot: !!this.rotten, // (0.97: Gone Rotten: how the Rotten carry themselves)
-        throwK: this.armT / 0.3, auto: !!(food && food.auto && this.armT > 0), eating: !!this.eat, shield: this.shieldUp,
+        // (0.98)
+        hipYaw: this.hipYaw, thrT: this.thrT, style: this.charging ? throwStyle(food?.id || this.heldId) : throwStyle(this.thrId), useT: this.useT, use: this.uMeshId ? toolUse(this.uMeshId) : '', flipT: this.flipT, launchT: this.launchT, blast: this.blast,
+        slipT: this.slipT, panT: this.panT, burning: this.isBurning(), winT: this.winT, dance: this.id % 3, eatU: this._eatU(),
+        auto: !!(food && food.auto && this.armT > 0), eating: !!this.eat, shield: this.shieldUp,
         heavy: this.heavy() && !this.shieldUp, holding: !!this.heldMesh, tool: !!this.uMesh && this.uHold === 'grip', toolPalm: !!this.uMesh && this.uHold !== 'grip', pitch: clamp(pitch, -1, 1), hit: this.hitFlash,
       }, pdt);
     }
@@ -846,9 +892,21 @@ export class Actor {
     this.iceBlock.visible = this.isFrozen() || rooted;
     if (this.iceBlock.visible) this.iceBlock.material.color.set(rooted && !this.isFrozen() ? '#7be07a' : '#d4f1ff');
     if (this.heldMesh) {
-      this.heldMesh.visible = !this.shieldUp;
-      const k = this.ultA ? 1 + (ultSquash(this.ultA) - 1) * ultWeight(this.ultA) * 0.5 : 1, s = this.heldS || 0.7; // (0.90: squashed in a clap; half as much as in your own hands, it's big)
-      this.heldMesh.scale.set(s / Math.sqrt(k), s * k, s / Math.sqrt(k));
+      // (0.98) thrown food is gone from the hand, and the next comes up a moment later; a bite is a bite out of it; a
+      // super move holds it between both hands, and smashes it to nothing
+      const A = this.ultA && this.ultA.id === this.heldId ? this.ultA : null, st = throwStyle(this.heldId), left = A ? ultLeft(A) : 1;
+      const up = this.thrT < 0.45 && st !== 'squeeze' && st !== 'quick' && !this.charging && !food?.auto ? clamp((this.thrT - 0.25) / 0.14, 0, 1) : 1, eu = this.eat ? this._eatU() * 3 : 0;
+      if (left <= 0) this.regrow = 0; else if (!A) this.regrow = Math.min(1, (this.regrow ?? 1) + dt * 6);
+      const k = A ? 1 + (ultSquash(A) - 1) * ultWeight(A) * 0.8 : 1, s = (this.heldS || 0.7) * up * (A ? 1 : this.regrow ?? 1) * (1 - 0.26 * Math.floor(eu + 0.6)) * (this.winT >= 0 ? clamp(1 - this.winT * 5, 0, 1) : 1) * (A && left > 0 ? 0.5 + 0.5 * left : 1);
+      this.heldMesh.visible = !this.shieldUp && s > 0.02 && left > 0;
+      const o = 1 / Math.sqrt(k); this.heldMesh.scale.set(s * (A?.kind === 'clap' ? k : o), s * (A?.kind === 'clap' ? o : k), s * o); // (a clap flattens it from the sides, a slam from the top)
+      const R = this.heldMesh.userData.at ||= this.heldMesh.position.clone(), Q = this.heldMesh.userData.turn ||= this.heldMesh.quaternion.clone(), w = A && A.kind !== 'lift' ? ultWeight(A) * clamp((A.t - 0.02) / 0.1, 0, 1) : 0;
+      if (w > 0 && inView) { // between the hands: both of them
+        this.rig.handAnchorL.updateWorldMatrix(true, false); this.rig.handAnchorR.updateWorldMatrix(true, false);
+        _hm.setFromMatrixPosition(this.rig.handAnchorL.matrixWorld).add(_hn.setFromMatrixPosition(this.rig.handAnchorR.matrixWorld)).multiplyScalar(0.5);
+        this.heldMesh.position.copy(R).lerp(this.rig.handAnchorR.worldToLocal(_hm), w);
+        this.body.getWorldQuaternion(_hq); this.rig.handAnchorR.getWorldQuaternion(_hr).invert().multiply(_hq); this.heldMesh.quaternion.copy(Q).slerp(_hr, w); // (square to the body)
+      } else { this.heldMesh.position.copy(R); this.heldMesh.quaternion.copy(Q); }
     }
     this.shieldMesh.visible = this.shieldUp;
 
@@ -867,6 +925,8 @@ export class Actor {
       this.glint.scale.setScalar(s * Math.max(1, d / 25));
     }
   }
+
+  _eatU() { const E = this.eat; return E && E.end > E.t0 ? clamp((this.game.time - E.t0) / (E.end - E.t0), 0, 0.999) : 0; } // (how far through what it's eating)
 
   hide() {
     this.root.visible = false;

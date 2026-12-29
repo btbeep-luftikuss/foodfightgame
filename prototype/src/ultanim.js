@@ -240,54 +240,80 @@ export function fpPlace(A, r, k, D) {
 export function tpPose(T, A, w) {
   const t = ultTime(A), h = A.hitAt, B = (bone, i, v) => { T[bone][i] += (v - T[bone][i]) * w; };
   const st = inStop(A), jit = st >= 0 ? 0.06 * (1 - st) * Math.sin(A.t * 200) : 0;
-  let crouch = 0;
-  const knees = (k) => { B('thighL', 0, -0.55 * k); B('thighR', 0, -0.55 * k); B('shinL', 0, 1.1 * k); B('shinR', 0, 1.1 * k); B('footL', 0, -0.5 * k); B('footR', 0, -0.5 * k); };
+  let crouch = 0; // (0.98: how far the body comes down; the knees bend to suit: human.js squat)
+  const arms = (x, z, f, hx = 0) => { B('upperArmL', 0, x); B('upperArmL', 2, z); B('upperArmR', 0, x); B('upperArmR', 2, -z); B('foreArmL', 0, f); B('foreArmR', 0, f); B('handL', 0, hx); B('handR', 0, hx); };
   switch (A.kind) {
     case 'clap': {
-      // 1: spread wide (wound up), 0: together
-      const a = t < 0.065 ? mix(0.5, 1.2, outCubic(seg(0, 0.065, t))) : t < h ? mix(1.2, 0, inQuad(seg(0.065, h, t))) : t < 0.3 ? 0 : 0.6 * outBack(seg(0.3, 0.46, t));
-      B('upperArmL', 0, -1.3); B('upperArmL', 2, mix(-0.55, 0.45, Math.min(1, a))); B('upperArmR', 0, -1.3); B('upperArmR', 2, mix(0.55, -0.45, Math.min(1, a)));
-      B('foreArmL', 0, mix(-0.45, -1.0, Math.min(1, a))); B('foreArmR', 0, mix(-0.45, -1.0, Math.min(1, a)));
-      const hit = t >= h && t < 0.3 ? 1 : 0;
-      B('chest', 0, -0.18 * Math.max(0, a - 0.5) + 0.2 * hit + jit); B('spine', 0, 0.08 * hit - 0.05 * Math.max(0, a - 0.5)); B('head', 0, 0.12 * hit - 0.1 * Math.max(0, a - 0.5)); B('hips', 1, 0.08 * Math.sin(t * 40) * hit);
-      crouch = 0.1 * hit; knees(0.25 * hit);
+      // 1: spread wide (wound up), 0: together; two grinding strokes; then flung apart
+      const a = t < 0.065 ? mix(0.5, 1.25, outCubic(seg(0, 0.065, t))) : t < h ? mix(1.25, 0, inQuad(seg(0.065, h, t))) : t < 0.36 ? 0 : 0.8 * outBack(seg(0.36, 0.56, t), 1.7), k = Math.min(1, a);
+      const hit = t >= h && t < 0.36 ? 1 : 0, rub = hit * Math.sin((t - h) * 55) * 0.13;
+      arms(-1.32, mix(-0.5, 0.75, k), mix(-0.4, -0.75, k));
+      T.upperArmL[0] += rub * w; T.upperArmR[0] -= rub * w;
+      B('chest', 0, -0.22 * Math.max(0, a - 0.5) + 0.24 * hit + jit); B('spine', 0, 0.1 * hit - 0.06 * Math.max(0, a - 0.5)); B('head', 0, 0.14 * hit - 0.12 * Math.max(0, a - 0.5)); B('chest', 1, rub * 0.6); B('hips', 1, -rub * 0.5);
+      crouch = 0.1 * hit + 0.03 * k;
       break;
     }
     case 'thrust': {
+      if (A.id === 'chili') { // a torch: in both fists, pushed out in front, leaning back against the kick, swept a little from side to side
+        const k = outBack(seg(0, 0.14, t), 1.8), b = 0.035 * Math.sin(t * 75), sw = Math.sin(t * 5.2) * seg(0.1, 0.5, t) * 0.12;
+        arms(-1.28 * k + b, -0.33, -0.42 + b);
+        B('chest', 0, -0.16 * k + b * 0.5); B('spine', 0, -0.05); B('chest', 1, sw); B('head', 1, -sw * 0.7); B('head', 0, 0.1);
+        B('thighL', 0, -0.45); B('thighR', 0, 0.3); B('thighL', 2, 0.12); B('thighR', 2, -0.12); B('shinL', 0, 0.55); B('shinR', 0, 0.35); B('footL', 0, -0.1); B('footR', 0, -0.05);
+        T.bobK = 0.07 * w;
+        break;
+      }
       const u = t < 0.08 ? -outCubic(seg(0, 0.08, t)) : t < h ? mix(-1, 1, inCubic(seg(0.08, h, t))) : 1; // -1 pulled back, 1 shoved out
       const out = Math.max(0, u), back = Math.max(0, -u);
-      B('upperArmL', 0, -1.45 + 0.4 * back); B('upperArmL', 2, -0.12); B('upperArmR', 0, -1.45 + 0.4 * back); B('upperArmR', 2, 0.12);
-      B('foreArmL', 0, mix(-1.4, -0.06, out)); B('foreArmR', 0, mix(-1.4, -0.06, out));
-      B('chest', 0, 0.25 * out - 0.12 * back + jit); B('spine', 0, 0.15 * out);
-      B('thighR', 0, -0.65 * out); B('shinR', 0, 0.55 * out); B('thighL', 0, 0.35 * out); B('shinL', 0, 0.2 * out); // (a lunge)
-      crouch = 0.12 * out;
+      arms(-1.45 + 0.55 * back, -0.16, mix(-1.5, -0.05, out), -0.9 * out);
+      B('chest', 0, 0.28 * out - 0.16 * back + jit); B('spine', 0, 0.18 * out); B('head', 0, -0.35 * out);
+      B('thighR', 0, -0.75 * out); B('shinR', 0, 0.7 * out); B('thighL', 0, 0.55 * out); B('shinL', 0, 0.2 * out); B('footL', 0, 0.4 * out); // (a lunge)
+      T.bobK = 0.1 * out * w;
       break;
     }
     case 'slam': {
-      const up = t < 0.05 ? -sstep(0, 0.05, t) : outCubic(seg(0.05, 0.2, t)), down = t < 0.2 ? 0 : inCubic(seg(0.2, h, t));
-      const arm = mix(mix(-0.6, -2.95, Math.max(0, up)), -0.7, down);
-      B('upperArmL', 0, arm); B('upperArmL', 2, -0.18); B('upperArmR', 0, arm); B('upperArmR', 2, 0.18);
-      B('foreArmL', 0, mix(-0.5, -0.2, down)); B('foreArmR', 0, mix(-0.5, -0.2, down));
-      B('chest', 0, mix(-0.2 * Math.max(0, up), 0.45, down) + jit); B('spine', 0, 0.25 * down); B('head', 0, -0.25 * Math.max(0, up) * (1 - down) + 0.15 * down);
-      crouch = 0.08 * Math.max(0, -up) - 0.05 * Math.max(0, up) * (1 - down) + 0.28 * down; // (a dip, up on its toes, then down hard)
-      knees(0.15 * Math.max(0, -up) + 0.6 * down);
+      const up = outCubic(seg(0.01, HELD_UP, t)), down = inQuad(seg(0.125, h, t)), rec = sstep(0.42, 0.66, t);
+      arms(mix(mix(-0.8, -2.95, up), -0.55, down), -0.2, mix(mix(-1.1, -0.35, up), -0.12, down), 0.5 * down);
+      B('chest', 0, mix(-0.24 * up, 0.55, down) + jit); B('spine', 0, mix(-0.1 * up, 0.4, down)); B('head', 0, mix(-0.3 * up, 0.1, down));
+      T.bobK = -0.05 * up * (1 - down) * w; B('footL', 0, 0.35 * up * (1 - down)); B('footR', 0, 0.35 * up * (1 - down)); // (up on its toes, then down hard)
+      crouch = 0.3 * down * (1 - rec);
       break;
     }
-    case 'lift': {
-      const u = outBack(seg(0, 0.28, t), 1.6), tr = 0.04 * Math.min(1, t / A.dur) * Math.sin(t * 60);
-      B('upperArmR', 0, mix(-0.4, -2.9, u) + tr); B('upperArmR', 2, 0.1); B('foreArmR', 0, -0.12);
-      B('upperArmL', 0, -1.55); B('upperArmL', 2, -0.35); B('foreArmL', 0, -0.45 + tr);
-      B('chest', 0, -0.14 * u); B('head', 0, -0.3 * u);
+    case 'lift': { // the carrot held up high, shaking harder as it charges, the other arm out in front; then thrown
+      const u = outBack(seg(0, 0.28, t), 1.6), c = seg(0.2, LIFT_THROW, t), tr = 0.05 * c * Math.sin(t * 60), th = seg(LIFT_THROW, LIFT_THROW + 0.09, t), f = seg(LIFT_THROW + 0.05, LIFT_THROW + 0.28, t);
+      B('upperArmR', 0, mix(mix(-0.4, -2.95, u) + tr, mix(-1.5, -0.4, f), th)); B('upperArmR', 2, mix(0.12, 0.3, th)); B('foreArmR', 0, mix(-0.12, -0.1, th));
+      B('upperArmL', 0, mix(-1.5, 0.3, th)); B('upperArmL', 2, mix(-0.2, 0.35, th)); B('foreArmL', 0, -0.35 + tr);
+      B('chest', 0, mix(-0.18 * u, 0.3, th)); B('chest', 1, mix(-0.3 * u, 0.7, th) * (1 - f * 0.6)); B('head', 0, mix(-0.35 * u, -0.2, th)); B('head', 1, mix(0.15, -0.5, th) * (1 - f * 0.6));
+      crouch = 0.05 * c + 0.06 * th * (1 - f);
       break;
     }
-    case 'shake': {
-      const f = mix(7, 12, seg(0.06, 0.38, t)), sh = t > 0.06 && t < 0.38 ? Math.sin((t - 0.06) * Math.PI * 2 * f) : 0, down = inCubic(seg(0.38, h, t));
-      B('upperArmL', 0, -1.1 + 0.28 * sh + 0.7 * down); B('upperArmL', 2, -0.35); B('upperArmR', 0, -1.1 + 0.28 * sh + 0.7 * down); B('upperArmR', 2, 0.35);
-      B('foreArmL', 0, -1.1 + 0.25 * sh); B('foreArmR', 0, -1.1 + 0.25 * sh);
-      B('hips', 2, 0.05 * sh); B('chest', 1, 0.12 * sh); B('chest', 0, 0.2 * down); B('head', 2, -0.05 * sh);
-      crouch = 0.06 + 0.2 * down; knees(0.25 + 0.4 * down);
+    case 'shake': { // the can driven down between the knees, bucking and spraying; crushed; let go
+      const down = inQuad(seg(0, h, t)), b = t > h && t < 0.42 ? Math.sin(t * 85) * 0.05 : 0, open = seg(0.44, 0.6, t);
+      arms(mix(-1.5, -0.62, down) + b, mix(-0.42, 0.3, open), mix(-1.1, -0.35, down) + b, 0.3 * down);
+      B('chest', 0, 0.4 * down * (1 - open) + b); B('spine', 0, 0.25 * down * (1 - open)); B('head', 0, -0.35 * down); B('hips', 2, b);
+      crouch = 0.24 * down * (1 - open);
       break;
     }
   }
   return crouch * w;
 }
+
+// ---- (0.98) A Titan's body: throws and utensils, seen from outside.
+// Throws: [time, right upper arm x z, forearm, hand, chest turn, spine, left upper arm x z, forearm, the step in]
+const E = (t) => [t, -0.14, -0.44, -1.25, 0, 0, 0, 0, 0.12, -0.5, 0];
+export const BODY_THROW = {
+  over: [[0, -2.5, -0.1, -1, -0.3, -0.25, -0.05, -1, 0.1, -0.5, 0.3], [0.05, -1.75, 0.05, -0.1, 0.3, 0.5, 0.15, -0.3, 0.3, -0.8, 0.9], [0.14, -0.75, 0.4, -0.15, 0.35, 0.8, 0.28, 0.35, 0.35, -1, 1], [0.27, -0.15, 0.45, -0.45, 0.1, 0.5, 0.16, 0.3, 0.2, -0.8, 0.7], E(0.5)],
+  side: [[0, -0.9, -1.25, -0.7, 0, -0.6, 0, -0.8, 0.3, -0.6, 0.2], [0.05, -1.35, -0.55, -0.1, 0, 0.3, 0.08, -0.2, 0.5, -0.8, 0.7], [0.13, -1.4, 0.35, -0.15, 0, 0.95, 0.12, 0.3, 0.7, -0.6, 1], [0.28, -0.9, 0.6, -0.7, 0, 0.6, 0.06, 0.2, 0.5, -0.6, 0.6], E(0.52)],
+  dart: [[0, -1.7, -0.6, -1.9, 0, -0.35, 0, -1.4, 0.05, -0.2, 0.2], [0.04, -1.7, 0, -0.05, 0.2, 0.45, 0.1, -0.4, 0.3, -0.8, 0.8], [0.13, -1.25, 0.15, -0.05, 0.3, 0.65, 0.2, 0.2, 0.3, -1, 1], [0.28, -0.5, 0.25, -0.4, 0, 0.35, 0.1, 0.2, 0.2, -0.8, 0.5], E(0.5)],
+  heave: [[0, -2.7, 0.12, -0.5, 0, 0, -0.15, -2.7, -0.12, -0.5, 0.2], [0.07, -1.9, 0.1, -0.05, 0.3, 0, 0.3, -1.9, -0.1, -0.05, 0.8], [0.17, -1, 0.05, -0.1, 0.4, 0, 0.5, -1, -0.05, -0.1, 1], [0.34, -0.5, 0, -0.5, 0, 0, 0.2, -0.5, 0, -0.5, 0.6], E(0.6)],
+  squeeze: [[0, -0.9, 0.1, -1, 0, 0, 0, -0.2, 0.12, -0.6, 0], [0.05, -1.45, 0.15, -0.15, 0.2, 0.25, 0.08, 0.1, 0.2, -0.7, 0.4], [0.14, -1.3, 0.1, -0.35, 0, 0.15, 0.05, 0.05, 0.2, -0.7, 0.3], E(0.36)],
+  flick: [[0, 0.5, -0.2, -0.2, 0, -0.3, 0.1, -0.3, 0.2, -0.6, 0.2], [0.07, -0.6, 0, -0.1, -0.3, 0.2, 0.12, 0.1, 0.25, -0.6, 0.7], [0.15, -1.4, 0.1, -0.15, -0.5, 0.35, 0, 0.2, 0.3, -0.6, 0.8], [0.3, -0.8, 0.05, -0.6, 0, 0.15, 0, 0.1, 0.2, -0.6, 0.4], E(0.5)],
+};
+BODY_THROW.spin = BODY_THROW.over;
+// The utensil: [time, left upper arm x z, forearm, chest turn]
+const U = (t) => [t, -0.32, 0.18, -1.15, 0];
+export const BODY_USE = {
+  chop: [[0, -2, 0.1, -1.2, 0.2], [0.05, -1.3, 0, -0.4, -0.15], [0.12, -0.7, -0.1, -0.3, -0.35], U(0.34)],
+  swing: [[0, -1.2, 0.95, -0.5, 0.35], [0.06, -1.4, 0.1, -0.15, -0.2], [0.14, -1.3, -0.55, -0.4, -0.6], U(0.38)],
+  punch: [[0, -0.6, 0.25, -1.9, 0.3], [0.05, -1.5, -0.1, -0.05, -0.4], [0.14, -1.45, -0.1, -0.15, -0.35], U(0.36)],
+  pump: [[0, -0.45, 0.22, -1.2, 0], [0.05, -0.75, 0.1, -1.55, 0], [0.12, -0.4, 0.22, -1.05, 0], U(0.3)],
+};
