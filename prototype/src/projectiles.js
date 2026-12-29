@@ -75,7 +75,7 @@ export class Projectiles {
       food: o.food, owner: o.owner, pos: o.pos.clone(), vel: o.vel.clone(),
       gravity: o.gravity ?? 1, radius: o.radius ?? food.radius ?? 0.35, life: 0, maxLife: o.life ?? 6,
       spin: o.spin ?? 0, charge: o.charge ?? 1, orient: !!o.orient, roll: !!o.roll, curve: o.curve ?? 0,
-      phase: 'out', hitSet: new Set(), done: false, keepMesh: false, rollAngle: 0, bruise: o.bruise ?? 0,
+      flown: 0, phase: 'out', hitSet: new Set(), done: false, keepMesh: false, rollAngle: 0, bruise: o.bruise ?? 0,
       bounces: o.bounces ?? 0, seek: o.seek ?? null, turn: o.turn ?? 0, retarget: o.retarget ?? 0, shootable: !!o.shootable,
       fuse: o.fuse ?? 0, attached: null, stuck: false, stuckAt: 0, speed: o.vel.length(),
       mesh: this.getMesh(o.food),
@@ -178,7 +178,7 @@ export class Projectiles {
     if (p.attached || p.stuck) return this._fuseStep(p, food, dt);
     if (p.seek !== null || p.retarget) this._seekSteer(p, dt);
 
-    const dist = p.vel.length() * dt;
+    const dist = p.vel.length() * dt; p.flown += dist; // (1.2: how far it has flown: the Cucumber grows with it)
     const n = clamp(Math.ceil(dist / 0.45), 1, 16);
     const sdt = dt / n;
     for (let s = 0; s < n && !p.done; s++) {

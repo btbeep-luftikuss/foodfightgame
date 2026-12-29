@@ -23,7 +23,6 @@ import { G, groundHeight, rand, clamp, forwardOf, raycastWorld, segPointDist2 } 
 
 const r2 = (v) => Math.round(v * 100) / 100;
 import { FOODS, makeFoodMesh } from './foods.js';
-import { UTENSIL_ART } from './utensil-art.js';
 import { makeUtensilMesh } from './utensil-models.js';
 import { Lunchbox } from './lunchbox.js';
 import { Legends, BAL, streamVisuals, rootOf, mittFood } from './legendary.js';
@@ -110,24 +109,11 @@ export const FREE = KIT; // (0.71) the hand with no utensil in it: just your foo
 export const utensilHeat = (id) => RULES[id]?.heat || null; // heat limits, for the HUD
 export const randomUtensilId = () => NORMAL_IDS[(Math.random() * NORMAL_IDS.length) | 0];
 
-// The art as an <img>-ready data URL (HUD, menus, box labels): a picture of the 3D model where icons.js can draw it,
-// the flat design-sheet art otherwise.
-const artCache = {};
+// A utensil's picture as an <img> address (HUD, menus, box labels): of its 3D model, drawn by icons.js; until that's
+// there a dot in its colour (1.2: it was the design sheet's flat drawing, with the old shapes and old abilities on it).
 let drawIcon = null, whenDrawn = null;
 export function setUtensilIcons(draw, when) { drawIcon = draw; whenDrawn = when; } // (when: call this once it's drawn, no hurry)
-export function utensilIcon(id) {
-  return drawIcon?.(id) || utensilArt(id);
-}
-export function utensilArt(id) { // (1.2: the flat art, shown till the picture is drawn)
-  return (artCache[id] ||= `data:image/svg+xml;charset=utf-8,${encodeURIComponent(UTENSIL_ART[id] || legendArt(id))}`);
-}
-// (0.54) A Legendary's flat art: its everyday utensil's, in a lime green and teal ring (0.55: no crown).
-const RING = '<g><circle cx="200" cy="205" r="178" fill="none" stroke="#7cf03a" stroke-width="14" opacity="0.9"/><circle cx="200" cy="205" r="164" fill="none" stroke="#19b8c8" stroke-width="8" opacity="0.9"/></g>';
-function legendArt(id) {
-  const base = UTENSIL_BY_ID[id]?.base;
-  const svg = (base && UTENSIL_ART[base]) || '';
-  return svg ? svg.replace(/<\/svg>\s*$/, `${RING}</svg>`) : '';
-}
+export const utensilIcon = (id) => drawIcon?.(id) || '';
 const imgCache = {};
 export function withArt(id, draw) { // draws the utensil art once it has loaded
   let e = imgCache[id];
@@ -1546,7 +1532,8 @@ export class Utensils {
   }
 
   // ------------------------------------------------------------------ loose utensils on the floor
-  reset() {
+  // Nothing of it left on the map.
+  wipe() {
     const g = this.game;
     for (const it of this.pickups) g.scene.remove(it.model, it.ring, ...(it.extra || []));
     this.pickups.length = 0;
@@ -1556,6 +1543,10 @@ export class Utensils {
     for (const b of this.boxes) { this._removeBox(b); if (b.gold) { g.scene.remove(b.fill); b.fill.material.dispose(); } }
     this.boxes.length = 0;
     this.lunch.reset();
+  }
+  reset() {
+    const g = this.game;
+    this.wipe();
     if (g.mode !== 'king' && g.mode !== 'sandbox') for (let i = 0; i < 3; i++) this._deliver(true); // a few boxes are already waiting (0.54: none in King of the Utensil)
     this.nextDrop = g.time + rand(7, 10);
     this.legend.reset();

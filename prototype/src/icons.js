@@ -7,11 +7,11 @@
 // graphics card had got that far: whoever pressed Play right after opening the page got a freeze for every picture, for
 // seconds. Now the game's own renderer draws them (no second one, with its own share of the memory), on a small picture
 // of their own, and what's on it is fetched a few frames later, once it's there. One that's asked for sooner is next, and
-// until then there's a dot in the food's colour (or a utensil's flat drawing), changed for the picture when it's done.
+// until then there's a dot in its colour, changed for the picture when it's done.
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { FOOD_IDS, makeFoodMesh } from './foods.js';
-import { UTENSIL_IDS, setUtensilIcons, utensilArt } from './utensils.js';
+import { UTENSIL_IDS, UTENSIL_BY_ID, setUtensilIcons } from './utensils.js';
 import { makeUtensilMesh } from './utensil-models.js';
 import { SKINS } from './skins.js';
 import { titanPreview } from './actors.js';
@@ -21,7 +21,25 @@ import { oops } from './steady.js';
 const POSE = { cucumber: [0.25, Math.PI / 2 + 0.45, 0.5], chili: [0.25, Math.PI / 2 + 0.45, 0.5], carrot: [0.2, Math.PI / 2 + 0.5, 0.6], banana: [0.3, 0, 0.2], cheese: [0.6, 0, 0.15], soda: [0.25, 0.4, -0.2], peel: [0.9, 0.3, 0], ice: [0.5, 0.6, 0] };
 const DOT = { tomato: '#e2342a', banana: '#ffd83a', carrot: '#ff8f1f', ice: '#9fe0ff', soda: '#e04050', cheese: '#ffc02e', grapes: '#9a4fd0', chili: '#e8321e', cookie: '#c98a4a', watermelon: '#3fa84a', pineapple: '#f2c230', jelly: '#63d95c', blueberry: '#5a6fe0', cucumber: '#6cbf48' };
 const AHEAD = 3; // how many may be on their way at once
-const dot = (id) => (id.startsWith('ut:') ? utensilArt(id.slice(3)) : `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" id="${id}" viewBox="0 0 32 32"><circle cx="16" cy="16" r="9" fill="${DOT[id] || '#cdb9c9'}" opacity=".75"/></svg>`)}`);
+const dot = (id) => (`data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" id="${id}" viewBox="0 0 32 32"><circle cx="16" cy="16" r="9" fill="${id.startsWith('ut:') ? UTENSIL_BY_ID[id.slice(3)].color : DOT[id] || '#cdb9c9'}" opacity=".75"/></svg>`)}`);
+
+// (1.2) Moves the camera so the thing fills its picture (it was a small thing in the middle: the room was for its box's corners).
+const _p = new THREE.Vector3(), _q = new THREE.Vector3();
+function fill(j, cam) {
+  for (let k = 0; k < 2; k++) {
+    cam.position.copy(j.eye); cam.lookAt(j.at); cam.updateMatrixWorld();
+    let x0 = 9, x1 = -9, y0 = 9, y1 = -9;
+    j.o.traverse((o) => {
+      const P = o.isMesh && o.visible && o.geometry?.attributes.position; if (!P) return;
+      for (let i = 0, d = Math.max(1, (P.count / 500) | 0); i < P.count; i += d) { _p.fromBufferAttribute(P, i).applyMatrix4(o.matrixWorld).project(cam); x0 = Math.min(x0, _p.x); x1 = Math.max(x1, _p.x); y0 = Math.min(y0, _p.y); y1 = Math.max(y1, _p.y); }
+    });
+    if (x1 <= x0 || y1 <= y0) return;
+    const far = j.eye.distanceTo(j.at), half = far * Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)), m = cam.matrixWorld.elements;
+    _p.set(m[0], m[1], m[2]).multiplyScalar(((x0 + x1) / 2) * half).add(_q.set(m[4], m[5], m[6]).multiplyScalar(((y0 + y1) / 2) * half));
+    j.eye.add(_p); j.at.add(_p);
+    j.eye.sub(j.at).multiplyScalar(Math.max(x1 - x0, y1 - y0) / 2 / 0.93).add(j.at);
+  }
+}
 
 export class Icons {
   constructor(renderer) {
@@ -122,7 +140,7 @@ export class Icons {
       j.o = kind === 'ut' ? makeUtensilMesh(of) : makeFoodMesh(of);
       const p = kind === 'ut' ? [0.25, -0.5, -0.5] : POSE[of] || [0.3, 0.4, 0]; j.o.rotation.set(p[0], p[1], p[2]);
       const b = new THREE.Box3().setFromObject(j.o).getBoundingSphere(new THREE.Sphere()), up = kind === 'ut' ? 0.3 : 0.4, off = kind === 'ut' ? 3.7 : 3.9;
-      j.at.copy(b.center); j.eye.set(b.center.x, b.center.y + b.radius * up, b.center.z + b.radius * off);
+      j.at.copy(b.center); j.eye.set(b.center.x, b.center.y + b.radius * up, b.center.z + b.radius * off); fill(j, this.cam);
     }
     // what only this picture needs goes again once it's drawn (a shape the game had on the card already stays)
     j.mine = []; j.o.traverse((o) => { const g = o.geometry; if (g && !g._listeners?.dispose?.length) j.mine.push(g); });

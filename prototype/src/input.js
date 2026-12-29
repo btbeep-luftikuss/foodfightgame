@@ -13,6 +13,41 @@ export function controlsPref() {
 }
 export const touchControls = () => (controlsPref() === 'auto' ? controlsDetected() : controlsPref()) === 'mobile';
 
+// (1.2) A finger that aims (the look side, the throw stick, or one that slid off Jump or Dash).
+//  - A slow finger turns the view less than a quick one: small corrections are easy, and so is turning round.
+//  - What it asks for is eased in over a couple of frames, as screens report touches unevenly.
+//  - Lifting it rolls the fingertip a few pixels: that's taken back, so letting go to throw doesn't move the aim.
+const AIM = { px: 0.0058, slow: 0.7, fast: 1.3, ease: 52, lift: 55, still: 0.16, edge: 30, turn: 1.9 }; // radians a pixel, its gain, per s, ms, px/ms, px from the screen's side, rad/s there
+class AimFinger {
+  constructor(input, slop = 0) { this.input = input; this.slop = slop; this.id = null; }
+  start(t, e) { this.id = t.identifier; this.x0 = this.x = t.clientX; this.y0 = this.y = t.clientY; this.at = e.timeStamp; this.v = 0; this.on = false; this.past = []; }
+  move(t, e) {
+    let dx = t.clientX - this.x, dy = t.clientY - this.y;
+    const l = Math.hypot(dx, dy), dt = Math.max(1, e.timeStamp - this.at);
+    if (!this.on) {
+      if (l < this.slop || !l) return;
+      this.on = true; // (browsers hold back the first few pixels, then send them at once: no jump)
+      const k = this.slop ? 0 : Math.min(1, 5 / l); dx *= k; dy *= k;
+    }
+    this.x = t.clientX; this.y = t.clientY; this.at = e.timeStamp;
+    if (l > 90 && l / dt > 9) return; // (no finger is that quick: the screen mixed two up)
+    this.v += (l / dt - this.v) * Math.min(1, dt / 40);
+    const s = AIM.px * (AIM.slow + (AIM.fast - AIM.slow) * clamp((this.v - 0.06) / 0.9, 0, 1)) * this.input.zoomSens * this.input.speed, T = this.input.turn;
+    dx *= s; dy *= s; T.x -= dx; T.y -= dy;
+    this.past.push([e.timeStamp, dx, dy, l]);
+    while (this.past.length > 40 || (this.past.length && e.timeStamp - this.past[0][0] > 200)) this.past.shift();
+  }
+  end(e) {
+    if (this.id === null) return;
+    this.id = null;
+    let x = 0, y = 0, roll = 0, before = 0;
+    for (const [t, dx, dy, l] of this.past) if (e.timeStamp - t <= AIM.lift) { x += dx; y += dy; roll += l; } else before += l;
+    const I = this.input, T = I.turn;
+    if (roll < 10 && before / (200 - AIM.lift) < AIM.still) { I.yaw += T.x + x; I.pitch = clamp(I.pitch + T.y + y, -1.25, 1.1); T.x = T.y = 0; } // (at once: the throw goes now)
+  }
+  drop() { this.id = null; }
+}
+
 export class Input {
   constructor(canvas) {
     this.canvas = canvas;
@@ -27,7 +62,9 @@ export class Input {
     this.wantLock = null; // set by main.js: is the game in a state where the mouse should be locked?
     this.blockClicks = null; // set by main.js: clicks on the game do nothing (spectating)
     this.enabled = false;
-    this.touch = { active: false, moveId: null, moveOrigin: null, move: { x: 0, y: 0 }, lookId: null, lookLast: null, fire: false };
+    this.touch = { active: false, moveId: null, moveOrigin: null, move: { x: 0, y: 0 }, fire: false };
+    this.turn = { x: 0, y: 0 }; // (1.2) how far the fingers still want the view to turn
+    this.lookF = new AimFinger(this); this.aimF = new AimFinger(this); this.btnF = new AimFinger(this, 9); // the look side, the throw stick, a button
     this.isTouch = touchControls();
     document.documentElement.classList.toggle('touchui', this.isTouch); // the touch layout in the CSS hangs off this
 
@@ -49,7 +86,8 @@ export class Input {
       if (e.code === 'KeyT') this.pressed.turret = true;
     });
     addEventListener('keyup', (e) => this.keys.delete(e.code));
-    addEventListener('blur', () => { this.keys.clear(); this.lmb = false; });
+    addEventListener('blur', () => { this.keys.clear(); this.lmb = false; this.letGo(); });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) this.letGo(); });
 
     canvas.addEventListener('mousedown', (e) => {
       if (!this.enabled || this.isTouchEvent) return;
@@ -69,7 +107,7 @@ export class Input {
     addEventListener('mousemove', (e) => {
       if (!this.enabled || this.isTouchEvent) return;
       // Without pointer lock (some embedded views refuse it) the camera still follows mouse movement.
-      this.look(e.movementX || 0, e.movementY || 0, this.sens * this.zoomSens);
+      this.look(e.movementX || 0, e.movementY || 0, this.sens * this.zoomSens * this.speed);
     });
     canvas.addEventListener('wheel', (e) => {
       if (!this.enabled) return;
@@ -82,7 +120,7 @@ export class Input {
       if (this.locked) this.lockFails = 0;
       this.onLockChange?.(this.locked);
     });
-    this.zoomSens = 1;
+    this.zoomSens = 1; this.speed = 1; // (1.2: speed: Settings)
   }
 
   // Lock the mouse to the game. Never gives up for good: a refused request (for example within
@@ -108,47 +146,74 @@ export class Input {
     this.pitch = clamp(this.pitch - dy * s, -1.25, 1.1);
   }
 
+  // (1.2) Every frame: the turn the fingers asked for, and the throw stick held at the side of the screen, where the
+  // finger can't go on (it used to turn by itself as soon as the finger left the stick's ring).
+  frame(dt) {
+    const T = this.turn, F = this.aimF;
+    let edge = 0;
+    if (F.id !== null && F.on && Math.abs(F.x - F.x0) > 50) edge = F.x > innerWidth - AIM.edge ? 1 : F.x < AIM.edge ? -1 : 0;
+    this.edgeK = edge ? Math.min(1, (this.edgeK || 0) + dt * 3) : 0;
+    if (edge) T.x -= edge * this.edgeK * AIM.turn * this.zoomSens * this.speed * dt;
+    if (!T.x && !T.y) return;
+    const k = 1 - Math.exp(-dt * AIM.ease), x = Math.abs(T.x) < 2e-4 ? T.x : T.x * k, y = Math.abs(T.y) < 2e-4 ? T.y : T.y * k;
+    this.yaw += x; T.x -= x;
+    this.pitch = clamp(this.pitch + y, -1.25, 1.1); T.y -= y;
+    if (this.pitch === -1.25 || this.pitch === 1.1) T.y = 0;
+  }
+  // No finger is down any more (another app came up, a card opened): browsers don't always say so.
+  letGo() {
+    this.lookF.drop(); this.aimF.drop(); this.btnF.drop(); this.onAimEnd?.();
+    if (this.touch.moveId !== null) { this.touch.moveId = null; this.touch.move.x = this.touch.move.y = 0; this.onStick?.('end'); }
+  }
+  // A finger whose lifting was never heard of (what it was on went away) isn't there any more.
+  _lost(e) {
+    const down = (id) => [...e.touches].some((t) => t.identifier === id);
+    for (const F of [this.lookF, this.btnF]) if (F.id !== null && !down(F.id)) F.drop();
+    if (this.aimF.id !== null && !down(this.aimF.id)) { this.aimF.drop(); this.onAimEnd?.(); }
+    if (this.touch.moveId !== null && !down(this.touch.moveId)) { this.touch.moveId = null; this.touch.move.x = this.touch.move.y = 0; this.onStick?.('end'); }
+  }
+
   // Touch: left half = floating joystick, right half = look; buttons are wired by the HUD.
   bindTouch(el) {
     this.isTouchEvent = false;
     const onStart = (e) => {
       if (!this.enabled) return;
       this.isTouchEvent = true;
+      this._lost(e);
       // Taps on menus and overlay buttons (death screen, pause) must stay normal taps,
       // so they are neither steering nor cancelled.
       const ui = (t) => t.target.closest && t.target.closest('.overlay, .menu-panel, select, a, button:not([data-touch-btn])');
       if ([...e.changedTouches].every(ui)) return;
       for (const t of e.changedTouches) {
-        if (ui(t) || (t.target.closest && t.target.closest('[data-touch-btn]'))) continue;
+        if (ui(t)) continue;
+        const btn = t.target.closest?.('[data-touch-btn]');
+        if (btn) { if (btn.classList.contains('tbtn') && this.btnF.id === null) this.btnF.start(t, e); continue; } // (1.2: slide on from Jump, Dash or the alt to aim)
         if (t.clientX < innerWidth * 0.45 && this.touch.moveId === null) {
           this.touch.moveId = t.identifier; this.touch.moveOrigin = { x: t.clientX, y: t.clientY };
           this.onStick?.('start', t.clientX, t.clientY);
-        } else if (this.touch.lookId === null) {
-          this.touch.lookId = t.identifier; this.touch.lookLast = { x: t.clientX, y: t.clientY };
-        }
+        } else if (this.lookF.id === null) this.lookF.start(t, e);
       }
       e.preventDefault();
     };
     const onMove = (e) => {
       let steering = false; // only swallow drags that move or aim the Titan; menus must still scroll
       for (const t of e.changedTouches) {
-        if (t.identifier === this.touch.moveId || t.identifier === this.touch.lookId) steering = true;
+        if (t.identifier === this.touch.moveId || t.identifier === this.lookF.id || t.identifier === this.btnF.id) steering = true;
         if (t.identifier === this.touch.moveId) {
           const dx = t.clientX - this.touch.moveOrigin.x, dy = t.clientY - this.touch.moveOrigin.y;
           const l = Math.hypot(dx, dy), m = Math.min(l, 60) / 60;
           this.touch.move.x = l ? (dx / l) * m : 0; this.touch.move.y = l ? (dy / l) * m : 0;
           this.onStick?.('move', this.touch.moveOrigin.x + (l ? dx / l : 0) * Math.min(l, 60), this.touch.moveOrigin.y + (l ? dy / l : 0) * Math.min(l, 60));
-        } else if (t.identifier === this.touch.lookId) {
-          this.look(t.clientX - this.touch.lookLast.x, t.clientY - this.touch.lookLast.y, 0.0055 * this.zoomSens);
-          this.touch.lookLast = { x: t.clientX, y: t.clientY };
-        }
+        } else if (t.identifier === this.lookF.id) this.lookF.move(t, e);
+        else if (t.identifier === this.btnF.id) this.btnF.move(t, e);
       }
       if (steering) e.preventDefault();
     };
     const onEnd = (e) => {
       for (const t of e.changedTouches) {
         if (t.identifier === this.touch.moveId) { this.touch.moveId = null; this.touch.move.x = this.touch.move.y = 0; this.onStick?.('end'); }
-        if (t.identifier === this.touch.lookId) this.touch.lookId = null;
+        if (t.identifier === this.lookF.id) this.lookF.end(e);
+        if (t.identifier === this.btnF.id) this.btnF.end(e);
       }
     };
     el.addEventListener('touchstart', onStart, { passive: false });

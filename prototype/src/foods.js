@@ -627,10 +627,12 @@ export const FOODS = {
     name: 'Cucumber', role: 'Rocket launcher · bat', maxStack: 4, give: 2, weight: 7,
     profile: 'line', charge: 1, speed: 52, gravity: 0, recovery: 0.75, radius: 0.28, dmg: 45, verb: 'cucumbered', zoom: 0.4, chargeSlow: 0.75,
     ammo: () => 2 + Math.floor(Math.random() * 3),
-    hint: 'Hold to charge, like the carrot: a full charge flies fast and blasts big. It flies dead straight, and its blast hurts you too if you\'re close.',
+    hint: 'Hold to charge, like the carrot: a full charge flies fast and blasts big. The farther it flies, the bigger it gets: more damage, a wider blast. It flies dead straight, and its blast hurts you too if you\'re close.',
     altName: 'Bat Swing', altLabel: 'Bat Swing: swing it like a baseball bat: whoever is right in front of you takes a hit and goes flying (3 s)', altCd: 3,
     // (0.85) a quick flick is a slow rocket and a small blast; a full charge (1 s) a fast one and the full blast
-    blast: (c) => ({ r: 3.5 + 2 * c, dmg: 24 + 21 * c, force: 11 + 6 * c, self: 0.5 }),
+    // (1.2) and it swells as it flies: after 60 m it does 80% more damage in a blast 75% wider (k: 0 at the hand, 1 there)
+    far: (p) => Math.min(1, (p.flown || 0) / 60),
+    blast: (c, k = 0) => ({ r: (3.5 + 2 * c) * (1 + 0.75 * k), dmg: (24 + 21 * c) * (1 + 0.8 * k), force: (11 + 6 * c) * (1 + 0.3 * k), self: 0.5 }),
     release(a, c, game) {
       const from = a.handPos();
       const dir = a.isBot ? a.aimDir.clone() : _v.subVectors(a.aimPoint, from).normalize().clone();
@@ -641,17 +643,21 @@ export const FOODS = {
       game.fx.spray('blobs', from, 5, { speed: 2.5, up: 1, colors: CUKE_JUICE, size: 0.07, life: 0.35 }); // (a little squirt as it leaves)
     },
     fly(p, game, dt) { // a fine trail of juice droplets and a pale green mist
-      if (Math.random() < dt * 40) game.fx.spray('blobs', p.pos, 1, { speed: 0.8, up: 0.4, colors: CUKE_JUICE, size: 0.08, life: 0.5 });
-      if (Math.random() < dt * 14) game.fx.spray('puffs', p.pos, 1, { speed: 0.3, up: 0.2, colors: CUKE_MIST, size: 0.16, life: 0.55, grav: -0.05, drag: 2, grow: 0.9 });
+      const k = this.far(p);
+      if (Math.random() < dt * 40) game.fx.spray('blobs', p.pos, 1, { speed: 0.8 + k, up: 0.4, colors: CUKE_JUICE, size: 0.08 + 0.09 * k, life: 0.5 });
+      if (Math.random() < dt * (14 + 22 * k)) game.fx.spray('puffs', p.pos, 1, { speed: 0.3, up: 0.2, colors: CUKE_MIST, size: 0.16 + 0.3 * k, life: 0.55, grav: -0.05, drag: 2, grow: 0.9 });
+      if (!p.grow) { p.size0 ??= p.mesh.scale.x; p.fat0 ??= p.radius; p.mesh.scale.setScalar(p.size0 * (1 + 1.1 * k)); p.radius = p.fat0 * (1 + 0.6 * k); } // (you can see it coming)
     },
     impact(p, hit, game) {
-      const c = p.charge ?? 1, B = this.blast(c), pt = hit.point;
-      if (hit.actor) game.damage(hit.actor, 5 + 5 * c, p.owner, 'cucumber'); // (a direct hit: a little extra)
+      const c = p.charge ?? 1, k = this.far(p), B = this.blast(c, k), pt = hit.point, me = p.owner === game.player;
+      const far = me && k > 0.6 ? game.actors.find((a) => a.alive && a !== p.owner && !game.teammates(p.owner, a) && a.center(_v).distanceTo(pt) < B.r) : null;
+      if (far) game.hud.call('LONG SHOT!', '#9be15d', 0.8);
+      if (hit.actor) game.damage(hit.actor, (5 + 5 * c) * (1 + k), p.owner, 'cucumber'); // (a direct hit: a little extra)
       game.explode(pt, B.r, B.dmg, p.owner, 'cucumber', B.force, 1, B.self);
-      game.fx.burst('cucumber', pt, 1.3 + 0.8 * c); game.fx.burst('jump', pt, 2 + c);
-      game.world.paintSplat(pt.x, pt.y, pt.z, 3 + 2 * c, 'cucumber');
+      game.fx.burst('cucumber', pt, (1.3 + 0.8 * c) * (1 + 0.45 * k)); game.fx.burst('jump', pt, (2 + c) * (1 + 0.6 * k));
+      game.world.paintSplat(pt.x, pt.y, pt.z, (3 + 2 * c) * (1 + 0.6 * k), 'cucumber');
       game.abilities.wave?.(pt, B.r + 1, '#9be15d');
-      game.sfx.play('splat', pt, 1.2); game.sfx.play('boom', pt, 1); game.sfx.play('fizz', pt, 0.6);
+      game.sfx.play('splat', pt, 1.2); game.sfx.play('boom', pt, 1 + 0.5 * k); game.sfx.play('fizz', pt, 0.6);
       return true;
     },
     alt(a, game) {

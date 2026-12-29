@@ -67,6 +67,7 @@ const cleanMode = (m) => (MODES.includes(m) ? m : 'classic');
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 const _d = new THREE.Vector3(), _o = new THREE.Vector3(), _c = new THREE.Vector3(), _f = new THREE.Vector3();
+const _eu = new THREE.Euler();
 const _r = new THREE.Vector3(), _t = new THREE.Vector3(), _v = new THREE.Vector3(), _pm = new THREE.Vector3(), _pn = new THREE.Vector3();
 const _frus = new THREE.Frustum(), _pv = new THREE.Matrix4(), _spike = new THREE.Object3D();
 
@@ -1289,6 +1290,7 @@ export class Game {
 
   _playerAim() {
     const p = this.player, cam = this.camBase; // (0.86) the camera as placed, before any shake or kick
+    cam.quaternion.setFromEuler(_eu.set(this.input.pitch, this.input.yaw, 0, 'YXZ')); // (1.2: as you aim now, not as the last frame did: a finger let go threw a little to the side)
     _d.set(0, 0, -1).applyQuaternion(cam.quaternion);
     const o = _o.copy(cam.position).addScaledVector(_d, this.camDist * 0.95);
     let t = raycastWorld(o, _d, 320);

@@ -41,6 +41,7 @@ import { ShadowKeeper } from './shadows.js';
 import { Glow, GlowOutput } from './glow.js';
 import { WarmUp } from './warmup.js';
 import { Cinema } from './cinema.js';
+import { Keeper, bringBack, sayIt } from './resume.js';
 
 // Screen-space passes can leave a stray NaN pixel (e.g. right at the camera); bloom would smear it across
 // the whole screen, so it is replaced before bloom runs.
@@ -125,7 +126,7 @@ async function boot() {
   for (const im of [...Object.values(game.items.inst).flat(), game.items.rings]) im.userData.each = true; // (0.94: of the food on the floor only what's in view is drawn: lite.js)
   // (0.42) started: errors from here on go to the console; 15 s later this start counts as one that didn't crash
   window.__ttUp = true; document.getElementById('tt-fail')?.remove();
-  if (window.__ttSafe) { $('menu-error').hidden = false; $('menu-error').textContent = 'The game stopped by itself last time, so it started with lighter graphics. You can change that in Settings.'; } // (1.1)
+  if (window.__ttSafe) { $('menu-error').hidden = false; $('menu-error').textContent = 'The game stopped by itself last time, so it started with lighter graphics. You can change that in Settings.'; } // (1.1; 1.2: and the match is offered again, renderCarry)
   setTimeout(() => { try { sessionStorage.removeItem('tt-booting'); } catch { /* storage blocked */ } }, 15000);
   window.__colliders = colliders; window.__THREE = THREE; // (and the solid shapes and three.js, for map checks)
   window.__core = { solidAt, groundHeight, raycastWorld, __rayOne }; // (0.53: the collision questions, for the grid's tests)
@@ -160,6 +161,7 @@ async function boot() {
     $('tLadle').textContent = 'Drop'; // (0.54: King of the Utensil: drop the Legendary in hand)
   }
   function enterPlay(lock = true) {
+    input.letGo(); // (1.2)
     closeStage(); // (0.78: the Locker's contents stay; they used to be hidden here for good: an empty Locker after a match)
     game.paused = false;
     playing = true;
@@ -285,23 +287,53 @@ async function boot() {
     const go = () => {
       game.botLevel = botLevel;
       game.setMap(opts.map || mapId); // (0.55: the Test World has its own map)
-      matchOpts = opts;
+      matchOpts = opts; keeper.forget();
       game.newMatch(true, opts);
       enterPlay();
     };
     if ((opts.map || mapId) === game.world.mapId) { loadingFor++; document.documentElement.classList.remove('busy'); go(); } else whileLoading(go);
   }
   async function toMenu() {
-    game.highlights.stop();
+    game.highlights.stop(); keeper.forget(); keeper.leftRoom(); // (1.2: left on purpose)
     $('loadout').hidden = true;
     if (game.online) await game.stopOnline();
     playing = false; input.enabled = false; end.hidden = true; pause.hidden = true; hud.show(false); touch.hidden = true;
     game.paused = false; // (0.88: left from the pause card, the match behind the menu stood still, frozen in the air)
-    menu.hidden = false; input.exitLock();
+    menu.hidden = false; input.exitLock(); renderCarry();
     showScreen('home');
     game.setMap(mapId); // an online room may have played the other map
     game.newMatch(false);
   }
+  // (1.2) The match goes on after a crash, a reload, a closed tab: a note of it is kept while you play (resume.js), and
+  // the menu offers it. Online: the way back to the room.
+  const keeper = new Keeper(game, {
+    on: () => playing && !game.online && !!game.player && game.mode !== 'sandbox', opts: () => matchOpts,
+    more: () => ({ paid: pay.due ? 0 : 1 }), room: () => (playing && game.online && game.net ? { code: game.net.roomName, nick: game.net.name } : null),
+    news: () => { if (!playing) renderCarry(); },
+  });
+  let found = null, lookT = 0;
+  function renderCarry() {
+    found = keeper.find(); if (found?.live) { found = null; clearTimeout(lookT); lookT = setTimeout(() => { if (!playing) renderCarry(); }, 3200); } // (another tab may be playing it right now)
+    const box = $('carry-on'), S = found?.match, Q = found?.room;
+    box.hidden = !S && !Q;
+    if (found?.gaveUp) { $('menu-error').hidden = false; $('menu-error').textContent = 'That match kept stopping the game, so it was let go. A new one should be fine.'; }
+    if (box.hidden) return;
+    $('co-title').textContent = S ? (window.__ttSafe ? 'The game stopped, but your match is saved' : 'Your match is still here') : 'You were in an online room';
+    $('co-what').textContent = S ? sayIt(S, MODE_NAME[S.mode] || 'Match', MAP_SHORT[S.map] || S.map) : `Room "${Q.code}"`;
+    $('co-go').textContent = S ? 'Continue match' : 'Go back in';
+  }
+  $('co-no').addEventListener('click', () => { keeper.forget(); keeper.leftRoom(); renderCarry(); });
+  $('co-go').addEventListener('click', () => {
+    if (found?.room) { const Q = found.room; keeper.leftRoom(); showScreen('online'); $('roomcode').value = Q.code; if (Q.nick) $('nick').value = Q.nick; $('online').requestSubmit(); renderCarry(); return; }
+    const S = found?.match; if (!S) return;
+    sfx.unlock(); keeper.again(S); found = null; $('carry-on').hidden = true; $('menu-error').hidden = true;
+    const go = () => {
+      try { game.setMap(S.map); matchOpts = bringBack(game, S); enterPlay(); if (S.paid) pay.due = false; } catch (e) { // (a note that doesn't fit any more: a new match instead of nothing)
+        console.warn('[resume]', e); keeper.forget(); toMenu(); $('menu-error').hidden = false; $('menu-error').textContent = 'That match could not be brought back, sorry.';
+      }
+    };
+    if (S.map === game.world.mapId) { loadingFor++; document.documentElement.classList.remove('busy'); go(); } else whileLoading(go);
+  });
   let tryId = null; // the Locker: a skin being tried on (not owned)
   // Menu screens: home, Play vs bots, Play online, Locker, Settings, How to play.
   const panel = document.querySelector('.menu-panel');
@@ -1261,6 +1293,7 @@ async function boot() {
   const showTouch = () => { if (playing && input.isTouch && victory.hidden && pause.hidden && !game.highlights.playing && !game.spectator.active) touch.hidden = false; };
   game.onMatchEvent = (type, data) => {
     if (type === 'start' || type === 'joined') tips.newMatch(); // (0.89)
+    if (playing && (type === 'over' || type === 'playerDown')) keeper.forget(); // (1.2: nothing left to carry on with)
     if (type === 'start') { pay.last = null; pay.rows = []; pay.due = !game.online; pay.kills = game.player?.kills || 0; $('end-coins').textContent = '+0'; $('end-receipt').textContent = ''; hideVictory(); if (game.online) sfx.play('ready', null, 0.7); showTouch(); modeButtons(); }
     if (type === 'joined') { pay.last = null; pay.rows = []; pay.due = true; pay.kills = game.player?.kills || 0; }
     if (type === 'roundOver') { // online: the round ended; coins for it if I played
@@ -1318,39 +1351,26 @@ async function boot() {
   // Aim stick (phones): holding it is the trigger, dragging it aims. Charge foods charge while
   // held and throw on release; blueberries stream while held; tap foods throw at once.
   const aimEl = $('tFire'), aimKnob = aimEl.querySelector('.knob');
-  const aimR = 44;
-  let aimId = null, aimLast = null, aimC = null;
-  input.aimEdge = { x: 0, y: 0 };
-  const aimEnd = () => {
-    aimId = null; input.touch.fire = false; input.aimEdge.x = input.aimEdge.y = 0;
-    aimKnob.style.transform = ''; aimEl.classList.remove('active');
-  };
+  const aimR = 44, aimF = input.aimF; // (1.2: the finger itself is input.js's AimFinger)
+  const aimEnd = input.onAimEnd = () => { input.touch.fire = false; aimKnob.style.transform = ''; aimEl.classList.remove('active'); };
   aimEl.addEventListener('touchstart', (e) => {
     e.preventDefault();
-    if (aimId !== null) return;
-    const t = e.changedTouches[0];
-    aimId = t.identifier; aimLast = { x: t.clientX, y: t.clientY };
-    const r = aimEl.getBoundingClientRect();
-    aimC = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+    if (aimF.id !== null && [...e.touches].some((t) => t.identifier === aimF.id)) return;
+    aimF.start(e.changedTouches[0], e);
     input.touch.fire = true;
     aimEl.classList.add('active');
   }, { passive: false });
   aimEl.addEventListener('touchmove', (e) => {
     e.preventDefault();
     for (const t of e.changedTouches) {
-      if (t.identifier !== aimId) continue;
-      input.look(t.clientX - aimLast.x, t.clientY - aimLast.y, 0.006 * input.zoomSens);
-      aimLast = { x: t.clientX, y: t.clientY };
-      const dx = t.clientX - aimC.x, dy = t.clientY - aimC.y, l = Math.hypot(dx, dy) || 1;
-      const k = Math.min(1, aimR / l);
+      if (t.identifier !== aimF.id) continue;
+      aimF.move(t, e);
+      const dx = t.clientX - aimF.x0, dy = t.clientY - aimF.y0, k = Math.min(1, aimR / (Math.hypot(dx, dy) || 1));
       aimKnob.style.transform = `translate(${dx * k}px, ${dy * k}px)`;
-      // held past the ring: keep turning, like a console stick
-      const edge = Math.min(1, Math.max(0, (l - aimR) / aimR));
-      input.aimEdge.x = (dx / l) * edge; input.aimEdge.y = (dy / l) * edge;
     }
   }, { passive: false });
   for (const ev of ['touchend', 'touchcancel']) {
-    aimEl.addEventListener(ev, (e) => { for (const t of e.changedTouches) if (t.identifier === aimId) aimEnd(); });
+    aimEl.addEventListener(ev, (e) => { for (const t of e.changedTouches) if (t.identifier === aimF.id) { aimF.end(e); aimEnd(); } });
   }
   hold('tJump', () => { input.pressed.jump = true; });
   hold('tDash', () => { input.pressed.dodge = true; });
@@ -1363,10 +1383,10 @@ async function boot() {
   });
   hold('tLadle', () => { input.pressed.ladle = true; });
   hold('tTurret', () => { input.pressed.turret = true; });
-  const stick = $('stick');
+  const stick = $('stick'); let stickC = { x: 0, y: 0 };
   input.onStick = (phase, x, y) => {
-    if (phase === 'start') { stick.style.left = `${x}px`; stick.style.top = `${y}px`; stick.classList.add('on'); stick.firstElementChild.style.transform = ''; }
-    if (phase === 'move') { const r = stick.getBoundingClientRect(); stick.firstElementChild.style.transform = `translate(${x - r.left - r.width / 2}px, ${y - r.top - r.height / 2}px)`; }
+    if (phase === 'start') { stick.style.left = `${x}px`; stick.style.top = `${y}px`; stick.classList.add('on'); stick.firstElementChild.style.transform = ''; const r = stick.getBoundingClientRect(); stickC = { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }
+    if (phase === 'move') stick.firstElementChild.style.transform = `translate(${x - stickC.x}px, ${y - stickC.y}px)`;
     if (phase === 'end') stick.classList.remove('on');
   };
 
@@ -1623,6 +1643,7 @@ async function boot() {
     <label class="field">Resolution <select data-gfx="res"><option value="auto">Auto (keeps it smooth)</option><option value="50">50%</option><option value="75">75%</option><option value="100">100%</option><option value="125">125% (sharpest)</option></select></label>
     <label class="field">Tips for new players <select data-tips><option value="on">On</option><option value="off">Off</option></select></label>
     <label class="field">Music <select data-music><option value="off">Off</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select></label>
+    <label class="field">Look sensitivity (how far you turn) <select data-aim><option value="slow">Low</option><option value="normal">Normal</option><option value="fast">High</option><option value="faster">Very high</option></select></label>
     <label class="field">Camera effects <select data-camfx><option value="full">Full (shake, kicks)</option><option value="reduced">Reduced</option><option value="off">Off (a still camera)</option></select></label>
     <label class="field">Particle effects <select data-gfx="particles"><option value="auto">Preset</option><option value="off">Off</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option><option value="ultra">Ultra</option></select></label>
     <p class="gfx-note">Ray tracing is heavy: it traces reflections and soft shadows on screen every frame. Best on a strong computer; on phones, try Reflections with Resolution at 75%.</p>`;
@@ -1679,6 +1700,18 @@ async function boot() {
   });
   // (browsers only let a page make sound after a tap or a key: the first one anywhere starts the menu's tune)
   for (const ev of ['pointerdown', 'keydown', 'touchstart']) addEventListener(ev, () => sfx.unlock(), { passive: true });
+  // Look sensitivity (1.2): how far fingers and mouse turn the view, nothing else; at once, remembered
+  const AIMS = { slow: 0.65, normal: 1, fast: 1.45, faster: 2 };
+  let aimPref = 'normal';
+  try { const v = localStorage.getItem('tt-aim'); if (Object.hasOwn(AIMS, v)) aimPref = v; } catch { /* storage blocked */ }
+  const applyAim = () => { input.speed = AIMS[aimPref]; for (const el of document.querySelectorAll('[data-aim]')) el.value = aimPref; };
+  applyAim();
+  document.addEventListener('change', (e) => {
+    if (!e.target.matches?.('[data-aim]') || !Object.hasOwn(AIMS, e.target.value)) return;
+    aimPref = e.target.value;
+    try { localStorage.setItem('tt-aim', aimPref); } catch { /* storage blocked */ }
+    applyAim();
+  });
   // Camera effects (0.86): how much the view shakes and kicks (camfx.js); at once, remembered
   const CAMFX = { full: 1, reduced: 0.4, off: 0 };
   let camPref = 'full';
@@ -1777,6 +1810,7 @@ async function boot() {
     }
     tierShown = -1; applyTier(true); renderer.shadowMap.needsUpdate = true;
   });
+  renderCarry(); setTimeout(() => { if (!playing && !found) renderCarry(); }, 2500); // (1.2)
   renderer.info.autoReset = false; // count draw calls across all passes for the perf readout
   renderer.setAnimationLoop((now) => {
     const due = pacer.due(now, drawn); gov.hz = pacer.hz; if (!due) return; // (0.98: even frames on fast screens: governor.js)
@@ -1784,7 +1818,7 @@ async function boot() {
     renderer.info.reset();
     const dt = Math.min(0.1, Math.max(0, (now - last) / 1000)); // rAF time can precede `last`
     last = now;
-    if (input.aimEdge && (input.aimEdge.x || input.aimEdge.y)) input.look(input.aimEdge.x * 320 * dt, input.aimEdge.y * 200 * dt, 0.006 * input.zoomSens);
+    input.frame(dt); // (1.2: what the fingers turned)
     try { game.update(dt); } catch (e) { oops('frame', e); game.highlights.fail(); } // (1.1)
     // (0.89) the music: the menu's tune, or the match's (as tense as the match is), quieter when paused,
     // watching a reel, out of the round, or on the winner screen

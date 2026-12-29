@@ -913,6 +913,11 @@ kbd { font-family: var(--body); font-weight: 700; font-size: 11px; background: v
 .stats div { flex: 1; background: var(--ink-2); border-radius: 12px; padding: 10px 12px; display: grid; }
 .stats b { font-family: var(--display); font-weight: 400; font-size: 32px; color: var(--paper); font-variant-numeric: tabular-nums; }
 .stats small { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--paper-dim); }
+/* (1.2) the match (or the room) you were in when the page went away */
+.carry-on { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; box-sizing: border-box; width: 100%; padding: 12px 14px; border-radius: 16px; background: #2c4a2a; box-shadow: inset 0 0 0 2px #7cd65a; }
+.carry-on[hidden] { display: none; }
+.carry-on p { flex: 1 1 100%; display: grid; gap: 2px; margin: 0; } .carry-on p b { font-size: 17px; } .carry-on p span { font-size: 14px; opacity: 0.9; }
+.carry-on .btn { flex: 1 1 auto; } .carry-on .ghost { flex: 0 0 auto; }
 #menu-error { color: #ffb3a6; font-weight: 700; margin: 0; }
 @media (max-width: 520px) { .menu-panel { width: 100%; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
@@ -1116,9 +1121,13 @@ body.reeling #hud, body.reeling #touch, body.reeling #end, body.reeling #pause {
   <div class="menu-panel">
     <!-- home -->
     <div class="screen" data-screen="home">
-      <p class="eyebrow">Prototype 1.1 · Highlights you can follow</p>
+      <p class="eyebrow">Prototype 1.2 · Your match survives a crash</p>
       <h1 class="title"><span class="big">Tiny Titans</span><span class="small">Food Fight</span></h1>
       <p class="lede">You're frog-sized. <b>Food is the only weapon.</b></p>
+      <section id="carry-on" class="carry-on" hidden aria-live="polite">
+        <p><b id="co-title"></b><span id="co-what"></span></p>
+        <button id="co-go" class="btn" type="button">Continue match</button><button id="co-no" class="ghost" type="button">Leave it</button>
+      </section>
       <nav class="homenav" aria-label="Main menu">
         <button id="quick" class="navbtn main quick" type="button"><b>PLAY</b><span id="quick-what">Classic · Kitchen · Solo</span></button>
         <button id="play" class="navbtn" type="button" data-go="play"><b>Choose mode</b><span>6 modes, 3 maps, teams, bots</span></button>
@@ -1260,7 +1269,7 @@ body.reeling #hud, body.reeling #touch, body.reeling #end, body.reeling #pause {
       </dl>
       <dl class="keys touch-only">
         <dt>Left thumb</dt><dd>Drag anywhere on the left to move (push far to sprint)</dd>
-        <dt>Right thumb</dt><dd>Drag on the right to aim</dd>
+        <dt>Right thumb</dt><dd>Drag on the right to aim: slowly for small corrections, quickly to turn round (you can also slide on from Jump or Dash)</dd>
         <dt>Aim stick</dt><dd>Hold it to charge (or to fire blueberries non-stop) and drag to aim; let go to throw</dd>
         <dt>Jump · Dash</dt><dd>Tap Jump again in the air to double jump; Dash for a quick burst</dd>
         <dt>Plates</dt><dd>Turn the food plate (bottom left) or the utensil plate (bottom right) either way like a dial, or tap it to step to the next one; a plate has one place for each thing you carry</dd>
