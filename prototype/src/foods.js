@@ -625,14 +625,15 @@ export const FOODS = {
   // whoever is right in front of you takes a hit and flies.
   cucumber: {
     name: 'Cucumber', role: 'Rocket launcher · bat', maxStack: 4, give: 2, weight: 7,
-    profile: 'line', charge: 1, speed: 52, gravity: 0, recovery: 0.75, radius: 0.28, dmg: 45, verb: 'cucumbered', zoom: 0.4, chargeSlow: 0.75,
+    profile: 'line', charge: 1, speed: 52, gravity: 0, recovery: 0.75, radius: 0.28, dmg: 30, verb: 'cucumbered', zoom: 0.4, chargeSlow: 0.75,
     ammo: () => 2 + Math.floor(Math.random() * 3),
     hint: 'Hold to charge, like the carrot: a full charge flies fast and blasts big. The farther it flies, the bigger it gets: more damage, a wider blast. It flies dead straight, and its blast hurts you too if you\'re close.',
     altName: 'Bat Swing', altLabel: 'Bat Swing: swing it like a baseball bat: whoever is right in front of you takes a hit and goes flying (3 s)', altCd: 3,
     // (0.85) a quick flick is a slow rocket and a small blast; a full charge (1 s) a fast one and the full blast
-    // (1.2) and it swells as it flies: after 60 m it does 80% more damage in a blast 75% wider (k: 0 at the hand, 1 there)
+    // (1.2) and it swells as it flies: after 60 m the blast is 75% wider (k: 0 at the hand, 1 there)
+    // (1.2.2) A full hit does 38 up close and 53 from 60 m, next to the carrot's 55 (it was 55 and 101: half a Titan's health, in a blast nobody could get out of)
     far: (p) => Math.min(1, (p.flown || 0) / 60),
-    blast: (c, k = 0) => ({ r: (3.5 + 2 * c) * (1 + 0.75 * k), dmg: (24 + 21 * c) * (1 + 0.8 * k), force: (11 + 6 * c) * (1 + 0.3 * k), self: 0.5 }),
+    blast: (c, k = 0) => ({ r: (3.5 + 2 * c) * (1 + 0.75 * k), dmg: (16 + 14 * c) * (1 + 0.4 * k), force: (11 + 6 * c) * (1 + 0.3 * k), self: 0.5 }),
     release(a, c, game) {
       const from = a.handPos();
       const dir = a.isBot ? a.aimDir.clone() : _v.subVectors(a.aimPoint, from).normalize().clone();
@@ -652,7 +653,7 @@ export const FOODS = {
       const c = p.charge ?? 1, k = this.far(p), B = this.blast(c, k), pt = hit.point, me = p.owner === game.player;
       const far = me && k > 0.6 ? game.actors.find((a) => a.alive && a !== p.owner && !game.teammates(p.owner, a) && a.center(_v).distanceTo(pt) < B.r) : null;
       if (far) game.hud.call('LONG SHOT!', '#9be15d', 0.8);
-      if (hit.actor) game.damage(hit.actor, (5 + 5 * c) * (1 + k), p.owner, 'cucumber'); // (a direct hit: a little extra)
+      if (hit.actor) game.damage(hit.actor, (4 + 4 * c) * (1 + 0.4 * k), p.owner, 'cucumber'); // (a direct hit: a little extra)
       game.explode(pt, B.r, B.dmg, p.owner, 'cucumber', B.force, 1, B.self);
       game.fx.burst('cucumber', pt, (1.3 + 0.8 * c) * (1 + 0.45 * k)); game.fx.burst('jump', pt, (2 + c) * (1 + 0.6 * k));
       game.world.paintSplat(pt.x, pt.y, pt.z, (3 + 2 * c) * (1 + 0.6 * k), 'cucumber');

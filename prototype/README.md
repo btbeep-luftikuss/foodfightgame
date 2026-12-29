@@ -63,6 +63,10 @@ You play one Tiny Titan against 11 bots across the whole Grand Kitchen. You drop
 
 ## Run it
 
+**Version 1.2.2: a fairer Cucumber** (`src/foods.js`)
+
+- A fully charged Cucumber that hits does **38 damage up close and 53 from 60 m or more** (it was 55 and 101, half of a Titan's 200 health), next to 55 for a fully charged Carrot, 50 for the Watermelon and 25 for a Tomato every half second. It still grows as it flies, and the blast is as wide as before.
+
 **Version 1.2.1: an aim stick for big turns, a win menu that always fits** (`src/input.js`, `src/main.js`, `index.html`)
 
 - **Aim stick.** Close to where your thumb came down it aims as before. Pushed further out to the left or right (from 46 px), the view keeps turning that way: gently at first, quicker the further out, up to about 200 degrees a second, the same on both sides, with a small arrow beside the stick. The moment the thumb comes back a little, it stops and aims again, without swinging back. In 1.2 a big turn took several long drags, and the view only turned by itself at the very side of the screen. Up and down only ever follow the thumb, and charge times don't change with the look sensitivity.
