@@ -1191,11 +1191,6 @@ export class HumanRig {
       const K = BODY_USE[s.use], end = K[K.length - 1][0], u = Math.min(s.useT, end), k = 1 - sstep(end - 0.12, end, u), P = play(K, u, _pt);
       T.upperArmL[0] = mix(T.upperArmL[0], P[0], k); T.upperArmL[2] = mix(T.upperArmL[2], P[1], k); T.foreArmL[0] = mix(T.foreArmL[0], P[2], k); T.chest[1] += P[3] * 0.5 * k;
     }
-    if (s.panT < 0.55) { // (0.98) a Pan slam: brought down on the floor with both hands
-      const u = s.panT, d = seg(0.01, 0.09, u), k = 1 - sstep(0.34, 0.55, u), B = (b, i, v) => { T[b][i] = mix(T[b][i], v, k); };
-      for (const e of ['L', 'R']) { B('upperArm' + e, 0, mix(-2.9, -0.6, d)); B('upperArm' + e, 2, e === 'L' ? -0.15 : 0.15); B('foreArm' + e, 0, mix(-0.5, -0.1, d)); }
-      T.spine[0] += 0.45 * d * k; T.chest[0] += 0.35 * d * k; bob -= squat(T, 0.28 * d * k);
-    }
     if (s.bat != null) { // (0.85) a two-handed bat swing: wound up over the right shoulder, round through the front, follow round
       const k = s.bat, w = k < 0.18 ? -k / 0.18 : k < 0.5 ? -1 + 2 * ((k - 0.18) / 0.32) : 1 - (k - 0.5) / 0.5; // -1 wound .. +1 followed through
       T.chest[1] = 0.9 * w; T.spine[1] = 0.35 * w; T.hips[1] += 0.15 * w;
@@ -1247,7 +1242,7 @@ export class HumanRig {
       T.head[0] = -0.35; T.chest[0] = -0.15; T.spine[0] = -0.1;
     }
     // --- apply, smoothed so poses blend instead of snapping
-    const k = 1 - Math.exp(-(s.snap ? 1e3 : s.ult ? 50 : s.landK > 0 || (s.hitT != null && s.hitT < 0.3) || s.thrT < 0.45 || s.useT < 0.3 || s.panT < 0.4 || (s.tripped && s.slipT < 0.5) ? 40 : 22) * dt); // (0.91: snappier through a super move, or its quick moves blur; 0.93: and through a landing, a flinch, a throw)
+    const k = 1 - Math.exp(-(s.snap ? 1e3 : s.ult ? 50 : s.landK > 0 || (s.hitT != null && s.hitT < 0.3) || s.thrT < 0.45 || s.useT < 0.3 || (s.tripped && s.slipT < 0.5) ? 40 : 22) * dt); // (0.91: snappier through a super move, or its quick moves blur; 0.93: and through a landing, a flinch, a throw)
     for (const n of BONE_NAMES) {
       const r = this.bones[n].rotation, g = T[n];
       r.x += (g[0] - r.x) * k; r.y += (g[1] - r.y) * k; r.z += (g[2] - r.z) * k;

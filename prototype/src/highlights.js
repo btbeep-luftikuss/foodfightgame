@@ -80,13 +80,13 @@ const foodName = (id) => (FOODS[id]?.name || '').replace(/ies$/, 'y').replace(/s
 const danger = (food) => FOODS[food]?.dmg ?? 25; // (most foods work out their damage as they land)
 const mult = (n) => ['', '', 'Double', 'Triple', 'Quadruple'][n] || `${n}x`;
 // each food's splash (fx.js bursts), for the knockout's big one
-const BURST = { roast: 'fire', cucumber: 'cucumber', cukeslice: 'cukeslice', bat: 'jump', tomato: 'tomato', banana: 'banana', carrot: 'carrot', ice: 'ice', soda: 'soda', cheese: 'cheese', grapes: 'grape', grape: 'grape', chili: 'fire', cookie: 'crumb', watermelon: 'melon', melonchunk: 'melon', pineapple: 'pine', jelly: 'jelly', blueberry: 'berry', berry: 'berry' };
+const BURST = { roast: 'fire', cucumber: 'cucumber', cukeslice: 'cukeslice', bat: 'jump', pan: 'jump', tomato: 'tomato', banana: 'banana', carrot: 'carrot', ice: 'ice', soda: 'soda', cheese: 'cheese', grapes: 'grape', grape: 'grape', chili: 'fire', cookie: 'crumb', watermelon: 'melon', melonchunk: 'melon', pineapple: 'pine', jelly: 'jelly', blueberry: 'berry', berry: 'berry' };
 // (0.50) a splat by an ability (its damage's name): what it's called, its colour, the big word
 const ABILITY = {
   storm: ['Ice Storm', ULT_COLOR.ice, 'Blizzard!'], spikes: ['Spike Line', ULT_COLOR.pineapple, 'Skewered!'],
   flames: ['Flamethrower', ULT_COLOR.chili, 'Toasted!'], tslam: ['Tomato Dash', ULT_COLOR.tomato, 'Slammed!'],
   smash: ['Melon Smash', ULT_COLOR.watermelon, 'Smashed!'], megajump: ['Mega Jump', ULT_COLOR.soda, 'Stomped!'],
-  juice: ['Juice Ball', ULT_COLOR.grapes, 'Juiced!'], warp: ['Teleport', ULT_COLOR.carrot, 'Warped!'],
+  juice: ['Juice Ball', ULT_COLOR.grapes, 'Juiced!'], warp: ['Teleport', ULT_COLOR.carrot, 'Warped!'], pan: ['Pan', '#a49bc4', 'Clang!'],
 };
 // a Titan's colour made bright and saturated (a trail that shows up on a cream table)
 const vivid = (css) => { const c = new THREE.Color(css || '#ffd447'), h = {}; c.getHSL(h); return c.setHSL(h.h, Math.max(0.75, h.s), clamp(h.l, 0.52, 0.6)); };

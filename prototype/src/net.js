@@ -67,7 +67,7 @@
 // send their pot moves as events: set the pot down (pp), a ladle hit (lh), a pot carried home (pc);
 // the host announces who smashed a pot (ps). Turret shots carry their power (tm).
 import * as THREE from 'three';
-import { clamp, rand, FLOOR_BOUNDS, hashStr } from './core.js';
+import { clamp, rand, FLOOR_BOUNDS, hashStr, forwardOf } from './core.js';
 import { FOODS, FOOD_IDS, SHOOTER_DECIDES } from './foods.js';
 import { Actor } from './actors.js';
 import { UTENSIL_BY_ID, UTENSIL_IDS } from './utensils.js';
@@ -95,7 +95,7 @@ const MIN_SENT = 6;     // an event leaves the log once it went out this often a
 const BUDGET = 3900;    // bytes of one player's presence (the claude.ai room refuses over 4096)
 // (0.51) The game's version, in every update: players on different copies of the game (one browser still
 // showing an older one) play by different rules, so each is told to reload. Bump it with every release.
-export const NET_VERSION = 85; // (0.98: the bots and the moves) (0.97: Gone Rotten made over) (0.96: the countdown fixes when the fight starts) (0.95: combos, fire that is someone's, the soap's next circle, the Golden Lunchbox) (0.94: the maps built again) (0.90: super moves acted out, 'aa') (0.88: a more crooked Blender) (0.83: the Cucumber; 0.84: cut into slices; 0.85: charged, the swing)
+export const NET_VERSION = 86; // (1.2: the Pan's swing) (0.98: the bots and the moves) (0.97: Gone Rotten made over) (0.96: the countdown fixes when the fight starts) (0.95: combos, fire that is someone's, the soap's next circle, the Golden Lunchbox) (0.94: the maps built again) (0.90: super moves acted out, 'aa') (0.88: a more crooked Blender) (0.83: the Cucumber; 0.84: cut into slices; 0.85: charged, the swing)
 // What a hit did besides its damage, merged into the claim for it (freezes add up to 3, shoves add up)
 function mergeStatus(a, s) {
   for (const [k, v] of Object.entries(s)) {
@@ -943,6 +943,7 @@ export class Net {
       if (d[4] != null) { a = botOf(d[4]); if (!a) return; }
       const t = typeof d[0] === 'string' ? this._actorOf(d[0]) : null, food = safeId(d[1]);
       if (!t || t.isRemote || !t.alive || !SHOOTER_DECIDES.has(food) || a.pos.distanceTo(t.pos) > 300) return;
+      if (t.panUntil + 0.3 > game.time && forwardOf(t.yaw, new THREE.Vector3()).dot(a.pos.clone().sub(t.pos)) > 0) return; // (1.2: hit back with a Pan as it reached them)
       const now = game.time; // (no more than a knife-diced grape burst's worth a second, on each of my Titans)
       const log = (a.netClaims ||= new Map()), list = (log.get(t) || []).filter((x) => now - x < 1);
       if (list.length >= 60) return;

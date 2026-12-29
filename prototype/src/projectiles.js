@@ -357,6 +357,7 @@ export class Projectiles {
     // 1) cheese shields block projectiles from the front
     for (let i = 0; i < all.length; i++) {
       const a = all[i];
+      if (a.panUntil > game.time && a.alive && game.utensils.panHits(a, p)) return true; // (1.2: a Pan knocks it back)
       if (!a.alive || !a.shieldUp || a === p.owner || p.roll || p.u === 'oven-mitt' || p.u === 'knife') continue; // a power throw or a knife slice goes straight through
       if (p.remote && SHOOTER_SHOTS.has(p.food) && !a.isRemote) continue; // (0.48: their game decides shield or body)
       forwardOf(a.yaw, _f);

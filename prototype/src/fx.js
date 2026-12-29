@@ -607,6 +607,11 @@ export class Sfx {
         this._tone(o, t, 0.2, { f0: 110, f1: 45, vol: 0.7 });
         this._noise(o, t, 0.12, { f0: 800, f1: 100, vol: 0.5 });
         break;
+      case 'clang': // (1.2) a frying pan: a knock, and the pan ringing
+        this._noise(o, t, 0.05, { type: 'highpass', f0: 2500, f1: 1500, vol: 0.5 });
+        this._tone(o, t, 0.09, { f0: 240, f1: 120, vol: 0.6 });
+        for (const [k, v, d] of [[1, 0.3, 0.5], [2.41, 0.2, 0.38], [3.9, 0.12, 0.25], [5.3, 0.07, 0.16]]) this._tone(o, t, d, { type: 'sine', f0: 620 * k, f1: 612 * k, vol: v, attack: 0.002 });
+        break;
       case 'whirr':
         this._noise(o, t, 0.35, { type: 'bandpass', f0: 900, f1: 700, q: 6, vol: 0.4 });
         break;

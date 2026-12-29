@@ -24,7 +24,7 @@ const $ = (id) => document.getElementById(id);
 const ACTS = {
   tslam: ['tomato', 'Tomato Dash'], storm: ['ice', 'Ice Storm'], smash: ['watermelon', 'Melon Smash'], megajump: ['soda', 'Mega Jump'],
   juice: ['grapes', 'Juice Ball'], spikes: ['pineapple', 'Spike Line'], flames: ['chili', 'Flamethrower'], warp: ['carrot', 'Warp Carrot'],
-  bat: ['cucumber', 'Cucumber Bat'], berry: ['blueberry', 'Blueberries'],
+  bat: ['cucumber', 'Cucumber Bat'], berry: ['blueberry', 'Blueberries'], pan: ['pan', 'Pan'],
 };
 // What to do about it next time: one line for each food, and for the kitchen itself.
 export const TIPS = {
@@ -54,7 +54,7 @@ export const TIPS = {
 // ... and for the super moves that need a different answer
 const ACT_TIPS = {
   smash: 'look up! Run out from under a jumping Titan', storm: 'run away from the whirlwind before it pulls you in',
-  bat: 'it only reaches a few steps. Keep your distance', flames: 'very short range. Back away and throw',
+  bat: 'it only reaches a few steps. Keep your distance', pan: 'don\'t get close, and throw from the side: it hits food back', flames: 'very short range. Back away and throw',
   spikes: 'the spikes come in a line. Step sideways', tslam: 'they fly at you. Jump, or dash to the side',
   megajump: 'the blast is where they take off. Stay a few steps away', juice: 'dodge the ball and keep out of its puddle',
   warp: 'a slow carrot? They\'re about to pop up right there',

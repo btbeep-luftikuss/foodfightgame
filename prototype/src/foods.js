@@ -783,7 +783,7 @@ export const FEED_VERB = {
   bite: 'caught', stink: 'stank out', // (0.97: Gone Rotten)
   tomato: "tomato'd", banana: 'boomeranged', peel: 'slipped up', carrot: 'sniped', ice: 'iced',
   soda: 'fizzed', cheese: 'rolled over', landmark: 'buried', grapes: 'grape-shot', chili: 'torched',
-  cookie: 'cookied', watermelon: 'flattened', pineapple: 'spiked', jelly: 'jellied', blueberry: 'berry-blasted', cucumber: 'rocketed', bat: 'home-run batted',
+  cookie: 'cookied', watermelon: 'flattened', pineapple: 'spiked', jelly: 'jellied', blueberry: 'berry-blasted', cucumber: 'rocketed', bat: 'home-run batted', pan: 'panned',
   // the ultimate alts (0.31)
   tslam: 'tomato-slammed', storm: 'blizzarded', smash: 'melon-smashed', megajump: 'fizz-launched', juice: 'juiced',
   roast: 'roasted', // (0.95: by a fire they lit)

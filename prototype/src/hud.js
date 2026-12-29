@@ -207,9 +207,9 @@ export class HUD {
       const touch = this.input.isTouch;
       { // one short line over the plates: the food, its alt key, and the utensil only when it needs attention
         let hint = '';
-        const cd = food && food.alt && a.utensil !== 'pan' ? Math.ceil((a.altReadyAt[slot.id] || 0) - game.time) : 0;
+        const cd = food && food.alt ? Math.ceil((a.altReadyAt[slot.id] || 0) - game.time) : 0;
         if (food) {
-          const alt = a.utensil === 'pan' ? 'Slam' : food.alt ? altShort(slot.id, food) : '';
+          const alt = food.alt ? altShort(slot.id, food) : '';
           hint = `<b>${food.name}</b>` + (alt ? `<span class="alt${cd > 0 ? ' cd' : ''}"><kbd>Q</kbd>${alt}${cd > 0 ? `<i>${cd} s</i>` : ''}</span>` : '');
         } else hint = 'Walk over food to pick it up';
         if (this.altCd > 0 && cd <= 0 && this.altCdId === slot?.id) this.sfx?.play('ready'); // the alt is back
@@ -226,8 +226,8 @@ export class HUD {
           if (hid && this.icons[hid]) fi.src = this.icons[hid]; else fi.removeAttribute('src');
           $('tFireLabel').textContent = !food ? 'Throw' : food.auto ? 'Hold: fire' : food.charge > 0 ? 'Hold: charge' : 'Tap: throw';
         }
-        const altCd = food && food.alt && a.utensil !== 'pan' ? Math.ceil((a.altReadyAt[slot.id] || 0) - game.time) : 0;
-        const altTxt = (a.utensil === 'pan' && food ? 'Slam' : food && food.alt ? ALT_BUTTON[slot.id] || altShort(slot.id, food) : 'Alt') + (altCd > 0 ? ` ${altCd}` : '');
+        const altCd = food && food.alt ? Math.ceil((a.altReadyAt[slot.id] || 0) - game.time) : 0;
+        const altTxt = (food && food.alt ? ALT_BUTTON[slot.id] || altShort(slot.id, food) : 'Alt') + (altCd > 0 ? ` ${altCd}` : '');
         const tAlt = $('tAlt');
         if (tAlt.textContent !== altTxt) tAlt.textContent = altTxt;
         tog(tAlt, 'cd', altCd > 0);

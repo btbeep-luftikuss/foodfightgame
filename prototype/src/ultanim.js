@@ -99,10 +99,11 @@ const REST6 = (t) => [t, 0, 0, 0, 0, 0, 0];
 export const FP_TOOL = {
   chop: { end: 0.34, l: [REST6(0), [0.04, 0.02, 0.1, 0.05, 0.6, 0, 0], [0.1, 0.08, -0.1, -0.2, -1, 0, 0.2], [0.18, 0.06, -0.12, -0.16, -0.9, 0, 0.2], REST6(0.34)] },
   swing: { end: 0.4, l: [REST6(0), [0.04, -0.08, 0.04, 0.04, 0, 0.3, 0.4], [0.11, 0.3, 0.04, -0.2, -0.3, -0.8, -0.7], [0.2, 0.34, -0.04, -0.1, -0.3, -1, -0.8], REST6(0.4)] },
+  smack: { end: 0.46, l: [REST6(0), [0.05, -0.1, 0.1, 0.06, 0.15, 0.45, 0.55], [0.11, 0.14, 0.24, -0.12, -0.5, -0.1, -0.15], [0.16, 0.29, 0.2, -0.13, -0.6, -0.25, -0.5], [0.25, 0.32, 0.08, -0.08, -0.45, -0.35, -0.7], REST6(0.46)] }, // (1.2: the Pan, right across the front, its flat bottom first)
   pump: { end: 0.32, squash: 0.3, l: [REST6(0), [0.04, 0, -0.09, 0, 0.15, 0, 0], [0.1, 0, 0.05, -0.08, -0.3, 0, 0], REST6(0.32)] },
   punch: { end: 0.34, l: [REST6(0), [0.03, 0, 0, 0.07, 0.1, 0, 0], [0.09, 0.1, 0.07, -0.34, -0.35, 0, 0.1], [0.17, 0.08, 0.05, -0.28, -0.3, 0, 0.1], REST6(0.34)] },
 };
-const USE = { knife: 'chop', peeler: 'swing', spatula: 'swing', pan: 'swing', 'rolling-pin': 'swing', whisk: 'swing', spoon: 'swing', 'oven-mitt': 'punch', 'gold-mitt': 'punch', 'blow-torch': 'punch', 'gold-torch': 'punch', 'deep-fryer': 'punch', grater: 'punch', 'gold-grater': 'punch' };
+const USE = { knife: 'chop', peeler: 'swing', spatula: 'swing', pan: 'smack', 'rolling-pin': 'swing', whisk: 'swing', spoon: 'swing', 'oven-mitt': 'punch', 'gold-mitt': 'punch', 'blow-torch': 'punch', 'gold-torch': 'punch', 'deep-fryer': 'punch', grater: 'punch', 'gold-grater': 'punch' };
 export const toolUse = (id) => USE[id] || 'pump';
 
 // (0.98) A Melon Smash holds the melon overhead until you land: the move's clock waits at the top.
@@ -314,6 +315,7 @@ const U = (t) => [t, -0.32, 0.18, -1.15, 0];
 export const BODY_USE = {
   chop: [[0, -2, 0.1, -1.2, 0.2], [0.05, -1.3, 0, -0.4, -0.15], [0.12, -0.7, -0.1, -0.3, -0.35], U(0.34)],
   swing: [[0, -1.2, 0.95, -0.5, 0.35], [0.06, -1.4, 0.1, -0.15, -0.2], [0.14, -1.3, -0.55, -0.4, -0.6], U(0.38)],
+  smack: [[0, -1.3, 1.25, -0.35, 0.75], [0.07, -1.55, 0.3, -0.05, -0.1], [0.14, -1.5, -0.6, -0.1, -0.95], [0.24, -1.2, -0.75, -0.4, -1.05], U(0.4)],
   punch: [[0, -0.6, 0.25, -1.9, 0.3], [0.05, -1.5, -0.1, -0.05, -0.4], [0.14, -1.45, -0.1, -0.15, -0.35], U(0.36)],
   pump: [[0, -0.45, 0.22, -1.2, 0], [0.05, -0.75, 0.1, -1.55, 0], [0.12, -0.4, 0.22, -1.05, 0], U(0.3)],
 };

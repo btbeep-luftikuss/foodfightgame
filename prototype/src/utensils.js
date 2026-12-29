@@ -80,8 +80,8 @@ export const UTENSILS = [
     buff: 'Blends a second food from your hotbar into the throw: it lands with both effects. Any two foods mix.', trade: 'Uses 1 of the second food too, and takes longer to prep.' },
   { id: 'oven-mitt', tip: 'Power throw ready', peelTip: 'Hurls your peel far ahead', name: 'Oven Mitt', role: 'Power Throw', color: '#ff6f6f', works: WITH_PEEL,
     buff: 'Hurls your food 70% faster and further, straight through cheese shields. It can even throw a peel trap 18 m.', trade: 'Only every 3.5 s, and quick throws overheat it for 6 s.' },
-  { id: 'pan', tip: 'Q: slam to fire the alt', name: 'Pan', role: 'Alt-Ability Activator', color: '#a49bc4', works: WITH_PEEL,
-    buff: "Your food's alt ability (Q) ignores its cooldown and slams a shockwave around you.", trade: 'The Pan has its own 7 s cooldown, and the slam roots you for a moment.' },
+  { id: 'pan', tip: 'Throw = swing: hits food back', name: 'Pan', role: 'Hits Food Back', color: '#a49bc4', works: WITH_PEEL, // (1.2: was: a slam that fired the alt)
+    buff: 'Every throw also swings the Pan. Food flying at you is hit straight back at whoever threw it, 50% harder, and a Titan right in front of you is smacked away. It works with empty hands too: just press throw.', trade: 'It only guards your front, just as you swing, and needs 0.9 s between swings.' },
   // (0.54) The Legendary utensils: King of the Utensil puts two of them in the middle of the map.
   // Each is far stronger than any utensil above, and each rules a different part of a fight (see
   // legendary.js for the numbers and how they are kept even): area burn, melting one Titan, freezing
@@ -625,8 +625,11 @@ const RULES = {
       return new THREE.Vector3(x, groundHeight(x, z, a.pos.y + 1), z);
     },
   },
-  pan: {},
+  pan: {}, // (panSwing)
 };
+// again: s between swings; window: s it meets food for; guard, reach: m; cone: how far to the side (cosine)
+const PAN = { again: 0.9, window: 0.4, guard: 2, reach: 3.4, cone: 0.3, dmg: 24, shove: 19, back: 1.5 };
+const FOOD_OF = (id) => ROOT[id] || id, _pf = new THREE.Vector3();
 
 // ---------------------------------------------------------------------------- delivery boxes
 const BOX_W = 2.4, BOX_H = 1.9, MAX_BOXES = 6, DROP_FROM = 55, FALL_SPEED = 7;
@@ -830,7 +833,7 @@ export class Utensils {
     if (!u) return '';
     const t = this.game.time, s = a.uState, slot = a.selected();
     if (t < s.overUntil) return `Overheated: ${Math.ceil(s.overUntil - t)} s`;
-    if (u.id === 'pan') return t < s.cdUntil ? `Slam ready in ${Math.ceil(s.cdUntil - t)} s` : 'Slam ready: press Q';
+    if (u.id === 'pan') return u.tip;
     if (!slot) return u.tip;
     if (!u.works.includes(slot.id)) return `No effect on ${FOODS[slot.id].name}`;
     if (slot.id === 'peel') return u.peelTip || u.tip;
@@ -857,7 +860,7 @@ export class Utensils {
     if (!u) return null;
     const t = this.game.time, s = a.uState, slot = a.selected();
     if (t < s.overUntil) return { text: `Overheated ${Math.ceil(s.overUntil - t)}`, warn: true };
-    if (u.id === 'pan') return t < s.cdUntil ? { text: `Slam ${Math.ceil(s.cdUntil - t)}` } : null;
+    if (u.id === 'pan') return slot ? null : { text: 'throw = swing' }; // (1.2)
     if (!slot) return null;
     if (!u.works.includes(slot.id)) return { text: 'No effect', warn: true };
     const food = FOODS[slot.id];
@@ -993,24 +996,6 @@ export class Utensils {
   // Which utensil leaves something where this Titan's peel lands (for the room), and (from the room) leave it.
   trapFxOf(a) { const id = a.utensil; return id && UTENSIL_BY_ID[id].works.includes('peel') && RULES[id].trapFx ? id : null; }
   remoteTrapFx(id, a, pos) { if (UTENSIL_IDS.includes(id) && RULES[id].trapFx) RULES[id].trapFx(a, pos, this); }
-
-  // The Pan slam's shockwave: 12 damage and a shove within 4 m. From the room (remote) it hits this
-  // game's own Titans (their games decide hits on theirs).
-  panShock(a, at, food, remote = false) {
-    const g = this.game;
-    for (const b of g.actors) {
-      if (!b.alive || b === a || (remote && b.isRemote)) continue;
-      _v.subVectors(b.pos, at).setY(0);
-      const d = _v.length();
-      if (d > 4 || Math.abs(b.pos.y - at.y) > 2.5) continue;
-      g.damage(b, 12, a, Object.hasOwn(FOODS, food) ? food : 'tomato');
-      b.knock(_v.normalize().multiplyScalar(9).setY(4));
-    }
-    g.fx.burst('jump', at, 1.5); g.fx.burst('dust', at, 1.5);
-    g.fx.spray('blobs', _v.copy(at).setY(at.y + 0.2), 14, { speed: 9, up: 1, colors: [col('#a49bc4'), col('#fff6a8')], size: 0.1, life: 0.4 });
-    g.sfx.play('thud', at, 1.4); g.sfx.play('boom', at, 0.4);
-    g.fx.shake(a === g.player ? 0.25 : 0);
-  }
 
   // Remote throws: only accept what we would send.
   sanitize(u, x) {
@@ -1313,25 +1298,75 @@ export class Utensils {
   }
 
   // ------------------------------------------------------------------ Pan
-  // Returns true if the Pan handled the alt press.
-  panAlt(a, food, slot) {
-    if (a.utensil !== 'pan' || !slot) return false;
-    const g = this.game, t = g.time, s = a.uState;
-    if (t < s.cdUntil) return false;
-    if (slot.id === 'cheese') {
-      if (a.shieldUp) return false; // lowering the shield works as usual
-      a.shieldUp = true; a.shieldBrokenUntil = 0; // up at once, tired or not
-      g.sfx.play('shield', a.pos, 0.8);
-    } else if (food.alt) { // (0.31: every food has an alt now, so the Pan's specials went)
-      if (food.alt(a, g) === false) return true;
+  // (1.2) Every throw swings it, and so does a press with nothing in your hand. For a moment after (PAN.window), food coming
+  // at your front goes back to whoever threw it, harder (projectiles.js asks panHits); a Titan right there is smacked away.
+  // Online each game swings everyone's: it knocks its own Titans about, and takes the food out of the air; the one who swung sends it back.
+  panSwing(a, from = null) {
+    const g = this.game, t = g.time;
+    if (!from) {
+      if (a.utensil !== 'pan' || !a.alive || a.inTurret || a.rotten || t < a.uState.cdUntil || g.state === 'drop') return false;
+      a.uState.cdUntil = t + PAN.again;
+      g.abilities.send(a, 'pn', [r2(a.pos.x), r2(a.pos.y), r2(a.pos.z), r2(a.yaw)]);
     }
-    s.cdUntil = t + 7;
-    a.rootedUntil = Math.max(a.rootedUntil, t + 0.7);
-    a.panT = 0; // (0.98: brought down with both hands)
-    this.panShock(a, a.pos, slot.id);
-    g.abilities.send(a, 'pn', [r2(a.pos.x), r2(a.pos.y), r2(a.pos.z), slot.id]); // (0.44) every game's Titans feel it
-    if (a === g.player) g.hud.toast(`Pan slam! ${food.altName || 'Alt'} fired`);
+    const at = from ? from.at : a.pos, f = forwardOf(from ? from.yaw : a.yaw, _pf);
+    a.panUntil = t + PAN.window; a.useT = 0; if (!from) a.noiseAt = t;
+    g.sfx.play('whoosh', a === g.player ? null : a.pos, 0.7);
+    let hits = 0;
+    for (const b of g.actors) {
+      if (!b.alive || b === a || g.teammates(a, b) || (from && b.isRemote)) continue;
+      _v.subVectors(b.pos, at); const dy = _v.y, d = _v.setY(0).length();
+      if (d > PAN.reach || Math.abs(dy) > 2 || (d > 0.8 && _v.dot(f) < d * PAN.cone)) continue;
+      hits++;
+      if (d > 0.1) _v.divideScalar(d).add(f).normalize(); else _v.copy(f);
+      g.damage(b, PAN.dmg, a, 'pan');
+      if (b.alive && t >= (b.spawnShieldUntil || 0)) { b.knock(_v.multiplyScalar(PAN.shove).setY(6)); g.floatText(b, 'CLANG!', 'crit'); }
+    }
+    if (hits) this._clang(a, _c.copy(at).addScaledVector(f, 2).setY(at.y + 1.3));
     return true;
+  }
+  _clang(a, pt) {
+    const g = this.game, me = a === g.player;
+    g.sfx.play('clang', me ? null : pt, 1);
+    g.fx.spray('blobs', pt, 12, { speed: 9, up: 2, colors: [col('#fff6a8'), col('#ffffff'), col('#c9bfff')], size: 0.09, life: 0.32, grav: 0.4 });
+    if (!me) g.fx.spray('puffs', pt, 3, { speed: 1.5, up: 0.5, colors: [col('#ffffff')], size: 0.5, life: 0.22, grav: 0, grow: 1.6 });
+    if (me) { g.fx.shake(0.22); g.feel.clang?.(); }
+  }
+  // Is this food, coming down on Titan a's front, met by their swing? (true: it's out of the air)
+  panHits(a, p) {
+    const g = this.game;
+    if (!(a.panUntil > g.time) || p.owner === a || p.done || g.teammates(a, p.owner)) return false;
+    forwardOf(a.yaw, _pf); _c.copy(a.pos).addScaledVector(_pf, 0.9).setY(a.pos.y + 1.1);
+    if (_c.distanceToSquared(p.pos) > (PAN.guard + p.radius) ** 2 || p.vel.x * _pf.x + p.vel.z * _pf.z > 0) return false;
+    this._clang(a, p.pos);
+    if (!a.isRemote) this._panBack(a, p);
+    return true;
+  }
+  _panBack(a, p) {
+    const g = this.game, o = p.owner, pos = p.pos.clone(), was = p.vel.length(), back = new THREE.Vector3(), speed = Math.max(was * (p.roll ? 1.15 : 1.35), p.roll ? 14 : 32), grav = p.roll ? p.gravity : p.gravity * 0.3;
+    if (o && o !== a && o.alive && o.pos.distanceTo(pos) < 90) { // right back at them (a little ahead of a runner)
+      o.center(back); const s = back.distanceTo(pos) / speed; back.addScaledVector(_v.copy(o.vel).setY(0), s * 0.7).sub(pos);
+      if (p.roll) back.setY(0);
+      back.setLength(speed); if (!p.roll) back.y += 0.5 * G * grav * s;
+    } else { back.copy(p.vel).negate(); if (p.roll || back.y < 0) back.y = 0; back.setLength(speed); }
+    const x = { m: Math.min(2.5, (p.x.m ?? 1) * (p.turret || 1) * PAN.back) }; if (p.x.sc) x.sc = p.x.sc; if (p.x.mx) x.mx = p.x.mx;
+    g.projectiles.launch({
+      food: p.food, owner: a, pos, vel: back, gravity: grav, radius: p.radius, life: p.maxLife, spin: Math.max(p.spin, p.orient || p.roll ? p.spin : 14), charge: p.charge, orient: p.orient, roll: p.roll,
+      curve: 0, bounces: p.bounces, fuse: p.fuse, seek: p.seek !== null || p.retarget ? o : null, turn: p.turn, retarget: p.retarget, shootable: p.shootable, bruise: p.bruise, u: 'pan', x,
+    });
+    if (g.time - (a.panSaidAt ?? -9) > 0.4) { a.panSaidAt = g.time; g.floatText(a, 'RIGHT BACK!', 'crit'); if (a === g.player) g.hud.toast(`Hit ${o && o !== a ? `${o.name}'s` : 'the'} ${FOODS[FOOD_OF(p.food)]?.name || 'food'} right back!`); }
+  }
+  // A bot with a Pan sees food coming at its front: it swings in time, more or less often by how good it is.
+  _panBot(a) {
+    const g = this.game, t = g.time, B = g.brains.get(a);
+    if (!B || t < a.uState.cdUntil || !a.canControl()) return;
+    for (const p of g.projectiles.list) {
+      if (p.done || p.owner === a || p.attached || p.stuck || p.panSeen === a || g.teammates(a, p.owner)) continue;
+      const dx = a.pos.x - p.pos.x, dz = a.pos.z - p.pos.z, d = Math.hypot(dx, dz), v = Math.hypot(p.vel.x, p.vel.z);
+      if (v < 4 || d > 3 + v * 0.14 || dx * p.vel.x + dz * p.vel.z < 0.8 * d * v || Math.abs(p.pos.y - a.pos.y - 1) > 3) continue;
+      forwardOf(a.yaw, _pf); if (-dx * _pf.x - dz * _pf.z < 0.3 * d) continue; // (behind its back)
+      p.panSeen = a;
+      if (Math.random() < 0.25 + 0.5 * B.skill) { this.panSwing(a); return; }
+    }
   }
 
   // ------------------------------------------------------------------ delayed pieces (Knife, Blender)
@@ -1647,6 +1682,7 @@ export class Utensils {
     this._deliveries(dt);
     this.lunch.update(dt); // (0.95)
     this._pickups(dt);
+    for (const a of this.game.actors) if (a.utensil === 'pan' && a.isBot && !a.isRemote && a.alive) this._panBot(a); // (1.2)
     for (const a of this.game.actors) { // heat cools down, in the hand and in the pocket
       if (!a.utensils) continue;
       for (let i = 0; i < KIT; i++) {

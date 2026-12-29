@@ -86,7 +86,7 @@ export class Actor {
     this.fallTop = 0; this.armT = 0; this.squash = 0; this.walkPhase = 0; this.hitFlash = 0;
     this.landT = 9; this.landK = 0; this.hitT = 9; this.hitK = 0; this.hitSide = 0; this.hitFront = 1; this.jumpT = 9; this.koT = 0; // (0.93: landings, flinches, jumps, the KO tumble)
     // (0.98) more clocks for the poses (s since): a throw and of what, the utensil used, a double jump, a slip, a Pan slam, sent flying, won (-1: no)
-    this.thrT = 9; this.thrId = null; this.lastArm = 0; this.useT = 9; this.flipT = 9; this.slipT = 9; this.panT = 9; this.launchT = 9; this.winT = -1; this.blast = false; this.wasVy = 99; this.turnK = 0; this.wasYaw = 0; this.hipYaw = 0; this.back = false; this.tiltX = 0; this.tiltZ = 0; this.flipA = 0; this.pivK = 0;
+    this.thrT = 9; this.thrId = null; this.lastArm = 0; this.useT = 9; this.flipT = 9; this.slipT = 9; this.panUntil = -99; this.launchT = 9; this.winT = -1; this.blast = false; this.wasVy = 99; this.turnK = 0; this.wasYaw = 0; this.hipYaw = 0; this.back = false; this.tiltX = 0; this.tiltZ = 0; this.flipA = 0; this.pivK = 0;
     this.placement = 0; this.altReadyAt = {}; this.speedBoostUntil = 0; this.shieldBrokenUntil = 0;
     Utensils.emptyKit(this); this.uRel = null; this.chargeLen = 0; this.releaseQueued = false;
     this.tdash = null; this.smash = null; this.channel = null; this.extVel.set(0, 0, 0); this.tpAim = null; // ultimate alts (abilities.js)
@@ -585,9 +585,10 @@ export class Actor {
       return;
     }
     const ready = this.canControl() && now >= this.recoverUntil && now >= this.swapLockUntil;
+    if (!food && it.primary && !this.primaryPrev && this.canControl()) g.utensils.panSwing(this); // (1.2: the Pan needs no food)
     if (!food || !this.canControl()) { this.charging = false; this.primaryPrev = it.primary; return; }
     if (this.channel) { this.charging = false; this.primaryPrev = it.primary; return; } // winding up a teleport: hands busy
-    if (it.alt && ready && !g.utensils.panAlt(this, food, slot) && food.alt) { // the Pan fires the alt on its own cooldown
+    if (it.alt && ready && food.alt) {
       const readyAt = food.altCd ? this.altReadyAt[slot.id] || 0 : 0;
       if (now < readyAt) { if (!this.isBot) g.hud.toast(`${food.altName || 'Alt'} ready in ${Math.ceil(readyAt - now)} s`); }
       else if (food.alt(this, g) !== false && food.altCd) { this.altReadyAt[slot.id] = now + food.altCd; if (this === g.player) g.stat('ults'); this.startUlt(slot.id, true); } // (0.89; 0.90: acted out)
@@ -673,6 +674,7 @@ export class Actor {
     if (this === this.game.player && fid) { this.game.camfx.throwKick(fid, c, !!food.auto || U.rapid(this, fid)); this.game.stat('throws'); } // (0.86) the throw moves the view a little (0.89: and the tips know you've thrown)
     this.uLock = 0;
     const rec = U.endRelease(this);
+    if (this.utensil === 'pan') U.panSwing(this); // (1.2)
     this.charging = false; this.chargeT = 0; this.releaseQueued = false;
     this.recoverUntil = this.game.time + Math.max(food.recovery * rec, this.uLock || 0); // (a Legendary may need a moment: the Mitt's 2.6 s)
     this.noiseAt = this.game.time; // throwing is loud
@@ -717,7 +719,7 @@ export class Actor {
 
   // (0.98) The clocks the poses go by, from what every game knows of a Titan (so online Titans get theirs too).
   _clocks(dt) {
-    this.thrT += dt; this.useT += dt; this.flipT += dt; this.panT += dt; this.launchT += dt;
+    this.thrT += dt; this.useT += dt; this.flipT += dt; this.launchT += dt;
     if (this.armT > this.lastArm + 0.02) { this.thrT = 0; if (this.isRemote || !this.thrId) this.thrId = this.heldId || this.thrId; if (this.utensil && this.uRel?.used !== false) this.useT = 0; }
     this.lastArm = Math.max(0, this.armT - dt);
     this.slipT = this.isTripped() ? (this.slipT > 8 ? 0 : this.slipT + dt) : this.slipT < 8 ? 8.5 : Math.min(9, this.slipT + dt); // (9: up; 8.5 .. 9: getting up)
@@ -880,7 +882,7 @@ export class Actor {
         rot: !!this.rotten, // (0.97: Gone Rotten: how the Rotten carry themselves)
         // (0.98)
         hipYaw: this.hipYaw, thrT: this.thrT, style: this.charging ? throwStyle(food?.id || this.heldId) : throwStyle(this.thrId), useT: this.useT, use: this.uMeshId ? toolUse(this.uMeshId) : '', flipT: this.flipT, launchT: this.launchT, blast: this.blast,
-        slipT: this.slipT, panT: this.panT, burning: this.isBurning(), winT: this.winT, dance: this.id % 3, eatU: this._eatU(),
+        slipT: this.slipT, burning: this.isBurning(), winT: this.winT, dance: this.id % 3, eatU: this._eatU(),
         auto: !!(food && food.auto && this.armT > 0), eating: !!this.eat, shield: this.shieldUp,
         heavy: this.heavy() && !this.shieldUp, holding: !!this.heldMesh, tool: !!this.uMesh && this.uHold === 'grip', toolPalm: !!this.uMesh && this.uHold !== 'grip', pitch: clamp(pitch, -1, 1), hit: this.hitFlash,
       }, pdt);
@@ -895,7 +897,7 @@ export class Actor {
       // (0.98) thrown food is gone from the hand, and the next comes up a moment later; a bite is a bite out of it; a
       // super move holds it between both hands, and smashes it to nothing
       const A = this.ultA && this.ultA.id === this.heldId ? this.ultA : null, st = throwStyle(this.heldId), left = A ? ultLeft(A) : 1;
-      const up = this.panT < 0.75 ? clamp((this.panT - 0.55) / 0.2, 0, 1) : this.thrT < 0.45 && st !== 'squeeze' && st !== 'quick' && !this.charging && !food?.auto ? clamp((this.thrT - 0.25) / 0.14, 0, 1) : 1, eu = this.eat ? this._eatU() * 3 : 0;
+      const up = this.thrT < 0.45 && st !== 'squeeze' && st !== 'quick' && !this.charging && !food?.auto ? clamp((this.thrT - 0.25) / 0.14, 0, 1) : 1, eu = this.eat ? this._eatU() * 3 : 0;
       if (left <= 0) this.regrow = 0; else if (!A) this.regrow = Math.min(1, (this.regrow ?? 1) + dt * 6);
       const k = A ? 1 + (ultSquash(A) - 1) * ultWeight(A) * 0.8 : 1, s = (this.heldS || 0.7) * up * (A ? 1 : this.regrow ?? 1) * (1 - 0.26 * Math.floor(eu + 0.6)) * (this.winT >= 0 ? clamp(1 - this.winT * 5, 0, 1) : 1) * (A && left > 0 ? 0.5 + 0.5 * left : 1);
       this.heldMesh.visible = !this.shieldUp && s > 0.02 && left > 0;

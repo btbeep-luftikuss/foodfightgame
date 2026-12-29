@@ -124,6 +124,8 @@ export class Feel {
     }
     if (amt >= 20 && g.input.isTouch) navigator.vibrate?.(30);
   }
+  // (1.2) Your Pan met something: the world stops for a blink.
+  clang() { if (performance.now() - this.stopAt >= STOP_GAP) this._stop(70); if (this.g.input.isTouch) navigator.vibrate?.(35); }
   // Food on a Rotten Titan (Gone Rotten): it can't be splatted.
   bonk({ target }) {
     const g = this.g;
