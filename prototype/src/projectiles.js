@@ -6,6 +6,7 @@ import {
 } from './core.js';
 import { FOODS, makeFoodMesh, SHOOTER_SHOTS } from './foods.js';
 import { foodRoot } from './challenges.js';
+import { heldScale } from './viewmodel.js';
 
 const _a = new THREE.Vector3(), _b = new THREE.Vector3(), _h = new THREE.Vector3(), _c = new THREE.Vector3();
 const _prev = new THREE.Vector3(), _f = new THREE.Vector3(), _t = new THREE.Vector3();
@@ -37,7 +38,7 @@ export class Projectiles {
     m.userData.inner.rotation.x = 0;
     return m;
   }
-  releaseMesh(food, m) { m.visible = false; this.pool[food].push(m); }
+  releaseMesh(food, m) { m.visible = false; if (m.scale.x !== 1) m.scale.setScalar(1); this.pool[food].push(m); }
 
   launch(o) {
     // a carried utensil may rewrite the throw (split it, speed it up, flatten it ...)
@@ -80,12 +81,34 @@ export class Projectiles {
       u: o.u || '', x: o.x || {}, turret: o.turret || 0,
     };
     p.mesh.position.copy(p.pos);
+    if (!o.local && !p.turret) this._leave(p);
     this.game.highlights?.onLaunch(p); // (0.36) remembered for the highlight reels
     if (p.u) U?.onLaunch(p);
     this.list.push(p);
     const net = this.game.net;
     if (net && !o.remote && !o.local && (o.owner === this.game.player || (o.owner?.isBot && !o.owner.isRemote && net.isHost))) net.sendThrow(o); // mine, or my bots' (host)
     return p;
+  }
+
+  // (0.98) How food leaves the hand, to look at (where it really is, and what it hits, is as ever): it starts out the size it
+  // had in the hand and grows as it goes (it popped up beside the hand, twice as big), and the Juice Ball and the Ice Storm
+  // burst out from between the palms as they clap shut.
+  _leave(p) {
+    const a = p.owner, ball = p.food === 'juiceball' || p.food === 'icestorm';
+    if (!a || p.radius < 0.2) return;
+    p.grow = { s: ball ? 0.12 : a.fpCam ? heldScale(p.food) * 1.05 : 0.7, t0: ball ? 0.2 : 0, dur: ball ? 0.22 : 0.13, from: ball ? new THREE.Vector3() : null, base: null };
+    if (ball) p.mesh.visible = false;
+  }
+  _growing(p, m) {
+    const G = p.grow, a = p.owner, u = (p.life - G.t0) / G.dur, b = (G.base ||= m.scale.clone()); // (a utensil may have sized it: utensils.js onLaunch)
+    if (u < 0 && a.alive) { m.visible = false; return; }
+    if (u >= 1 || !a.alive) { p.grow = null; m.visible = true; m.scale.copy(b); return; }
+    const e = 1 - (1 - u) * (1 - u);
+    m.visible = true; m.scale.copy(b).multiplyScalar(G.s + (1 - G.s) * e);
+    if (G.from) { // (from between the palms, wherever they are now, out to where it flies)
+      if (a.fpCam) G.from.set(0.02, -0.18, -0.8).applyQuaternion(a.fpCam.quaternion).add(a.fpCam.position); else { forwardOf(a.yaw, _f); G.from.copy(a.pos).addScaledVector(_f, 0.75).setY(a.pos.y + 1.3); }
+      m.position.lerpVectors(G.from, p.pos, e);
+    }
   }
 
   update(dt) {
@@ -181,6 +204,7 @@ export class Projectiles {
     } else {
       m.rotation.x += p.spin * dt; m.rotation.y += p.spin * 0.7 * dt;
     }
+    if (p.grow) this._growing(p, m);
     if (p.roll && p.life > 0.3 && Math.hypot(p.vel.x, p.vel.z) < 2.5) {
       this._scaled(p, () => { if (food.expire) food.expire(p, game); if (p.u) game.utensils.expire(p); });
       this._end(p);

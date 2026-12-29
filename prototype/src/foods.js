@@ -416,7 +416,7 @@ export const FOODS = {
     alt(a, game) {
       a.stamina = 100; a.staminaFlash = 0;
       a.consume(1);
-      game.fx.burst('crumb', a.center(_v));
+      if (!(a === game.player && game.firstPerson)) game.fx.burst('crumb', a.center(_v)); // (0.98: in your own view they burst from between your palms: viewmodel.js)
       game.sfx.play('crunch', a.pos, 0.8);
       if (!a.isBot) game.hud.toast('Sugar rush: stamina full');
     },

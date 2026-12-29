@@ -558,6 +558,8 @@ export function fpArmGeometry(curl = 0.62, thumbCurl = 0.35) { // (a fist around
   const y = FP_ARM_UP, x = FP_PALM_N, z = V().crossVectors(x, y);
   const place = new THREE.Matrix4().makeBasis(x, y, z);
   g.applyMatrix4(place.multiply(rest.invert()));
+  const p = g.attributes.position, v = V(); // (0.98) the upper end pulled far back: no cut end in view, however far you reach
+  for (let i = 0; i < p.count; i++) if (v.fromBufferAttribute(p, i).dot(y) > 0.425) { v.addScaledVector(y, 0.9); p.setXYZ(i, v.x, v.y, v.z); }
   g.deleteAttribute('skinIndex'); g.deleteAttribute('skinWeight');
   return g;
 }

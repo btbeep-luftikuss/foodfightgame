@@ -10,7 +10,7 @@ import { dress } from './skins.js';
 import { Utensils } from './utensils.js';
 import { makeUtensilMesh, utensilHold } from './utensil-models.js';
 import { HumanRig, SKIN_TONES, HAIR_COLORS, HAIR_STYLES, IRIS_COLORS, SHOE_COLORS, BEARDS, pick } from './human.js';
-import { newUltAnim, ultWeight, ultSquash, ULT_BURST, STRIKE } from './ultanim.js';
+import { newUltAnim, ultWeight, ultSquash, ultHold, ULT_BURST, STRIKE, LIFT_THROW } from './ultanim.js';
 import { STYLE } from './splatart.js';
 
 const JUMP_V = Math.sqrt(2 * G * 5);   // 5 m jump: clears a sugar-cube step
@@ -84,6 +84,8 @@ export class Actor {
     this.envAcc = 0; this.burnAcc = 0; this.tideAcc = 0; this.nextDrip = 0; this.honeySfxAt = 0;
     this.fallTop = 0; this.armT = 0; this.squash = 0; this.walkPhase = 0; this.hitFlash = 0;
     this.landT = 9; this.landK = 0; this.hitT = 9; this.hitK = 0; this.hitSide = 0; this.hitFront = 1; this.jumpT = 9; this.koT = 0; // (0.93: landings, flinches, jumps, the KO tumble)
+    // (0.98) more clocks for the poses (s since): a throw and of what, the utensil used, a double jump, a slip, a Pan slam, sent flying, won (-1: no)
+    this.thrT = 9; this.thrId = null; this.lastArm = 0; this.useT = 9; this.flipT = 9; this.slipT = 9; this.panT = 9; this.launchT = 9; this.winT = -1; this.turnT = 0; this.wasUp = 0;
     this.placement = 0; this.altReadyAt = {}; this.speedBoostUntil = 0; this.shieldBrokenUntil = 0;
     Utensils.emptyKit(this); this.uRel = null; this.chargeLen = 0; this.releaseQueued = false;
     this.tdash = null; this.smash = null; this.channel = null; this.extVel.set(0, 0, 0); this.tpAim = null; // ultimate alts (abilities.js)
@@ -664,6 +666,7 @@ export class Actor {
     U.beginRelease(this, food, this.chargeT);
     this.spawnShieldUntil = 0; // (0.54: throwing ends your spawn protection)
     const fid = this.inv[this.sel]?.id; // (before it's used up)
+    this.thrId = fid || null;
     food.release(this, c, this.game);
     if (this === this.game.player && fid) { this.game.camfx.throwKick(fid, c, !!food.auto || U.rapid(this, fid)); this.game.stat('throws'); } // (0.86) the throw moves the view a little (0.89: and the tips know you've thrown)
     this.uLock = 0;
@@ -686,7 +689,8 @@ export class Actor {
   _ultStep(dt) {
     const A = this.ultA;
     A.t += dt;
-    if (A.kind === 'lift' && !this.isRemote && !this.channel && A.t > 0.3 && A.t < A.dur - 0.18) A.t = A.dur - 0.18; // (the teleport went, or was stopped)
+    if (A.kind === 'lift' && !this.isRemote && !this.channel && A.t > 0.05 && A.t < LIFT_THROW) A.t = A.t > LIFT_THROW - 0.25 ? LIFT_THROW : Math.max(A.t, A.dur - 0.2); // (the teleport went: the throw; or it was stopped: the hand comes back down)
+    ultHold(A, this.smash || (this.isRemote && this.vel.y < -8)); // (0.98: a Melon Smash holds it up high till you land)
     if (!A.whoosh && STRIKE[A.kind] >= 0 && A.t >= STRIKE[A.kind]) { A.whoosh = true; this.game.sfx.play('whoosh', this === this.game.player ? null : this.pos, A.kind === 'slam' ? 0.8 : 0.55); } // (0.91: the hands rushing in)
     if (!A.hit && A.hitAt > 0 && A.t >= A.hitAt) { A.hit = true; this._ultSmack(A); }
     if (A.t >= A.dur || !this.alive) this.ultA = null;
@@ -706,6 +710,14 @@ export class Actor {
     if (A.id === 'ice' || A.id === 'cookie' || A.id === 'pineapple') g.fx.spray('chunks', p, 6, { speed: 3.5, up: 3, colors: B[1], size: 0.07, life: 0.6 });
     if (A.kind === 'clap') g.fx.crown(p, B[1], 12, { speed: 3.5, up: 2.5, size: 0.06, life: 0.45 });
     g.fx.star?.(p, B[1][0], A.kind === 'slam' ? 1.1 : 0.8); // (0.93)
+  }
+
+  // (0.98) The clocks the poses go by, from what every game knows of a Titan (so online Titans get theirs too).
+  _clocks(dt) {
+    this.thrT += dt; this.useT += dt; this.flipT += dt; this.panT += dt; this.launchT += dt;
+    if (this.armT > this.lastArm + 0.02) { this.thrT = 0; if (this.isRemote || !this.thrId) this.thrId = this.heldId || this.thrId; if (this.utensil && this.uRel?.used !== false) this.useT = 0; }
+    this.lastArm = Math.max(0, this.armT - dt);
+    this.slipT = this.isTripped() ? (this.slipT > 8 ? 0 : this.slipT + dt) : this.slipT < 9 ? (this.slipT < 1.6 ? 9 - 0.45 : this.slipT + dt) : 9;
   }
 
   // (0.93) A hit: a flinch away from where it came from (human.js pose), stronger for a bigger one.
@@ -776,6 +788,7 @@ export class Actor {
     if (!this.alive) { if (this.koT > 0) this._koStep(dt); return; }
     if (this.koT > 0) { this.koT = 0; this.body.rotation.set(0, 0, 0); this.body.scale.setScalar(1); } // (back before the tumble was done)
     this.landT += dt; this.hitT += dt; this.jumpT += dt;
+    this._clocks(dt);
     const speed = Math.hypot(this.vel.x, this.vel.z);
     const moving = this.onGround && speed > 0.5 && !this.isFrozen();
     if (!this.isFrozen()) this.walkPhase += dt * speed * 1.7;
