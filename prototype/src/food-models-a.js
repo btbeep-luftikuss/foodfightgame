@@ -249,43 +249,41 @@ export const FOODS_A = {
     }), 'leaf'));
     return g;
   },
-  cookie() { // (0.94) baked: a dome with a cracked golden top, a dark crisp rim, chocolate chips of three sizes sunk into it
-    const g = new THREE.Group();
-    const top = (x, z) => { // how high the top is here
-      const r = Math.hypot(x, z) / 0.45;
-      return 0.02 + 0.072 * (1 - r ** 3 * 0.7) + 0.013 * Math.sin(x * 21 + 1) * Math.cos(z * 19 + 0.6) * (1 - r * r * 0.6);
+  cookie() { // (1.2) a thick soft-baked one: a lumpy golden top crinkled into plates, a toasted rim, and big shiny chocolate drops pressed into it (0.94's had cracks like worms on it, and crumbs for chips)
+    const g = new THREE.Group(), RAD = 0.46;
+    const CHIPS = [[0.03, 0.02, 0.1, 0.3], [0.24, 0.13, 0.088, 1.9], [-0.17, 0.18, 0.096, 4.0], [-0.23, -0.1, 0.086, 2.7], [0.09, -0.23, 0.098, 5.2], [0.05, 0.3, 0.078, 0.9], [0.32, -0.09, 0.078, 3.4], [-0.1, -0.33, 0.07, 1.2], [-0.365, 0.09, 0.06, 5.9], [0.25, -0.31, 0.056, 2.2], [0.27, 0.32, 0.05, 4.6]];
+    // where the top has cracked into plates: the lines halfway between these spots
+    const CELL = [[-0.06, -0.12], [0.14, -0.08], [0.16, 0.2], [-0.05, 0.13], [-0.2, 0.03], [-0.17, 0.3], [0.33, 0.04], [0.02, -0.33], [-0.31, -0.2], [0.3, -0.24], [0.08, 0.38], [-0.38, 0.16]];
+    const crack = (x, z) => { let a = 9, b = 9; for (const [cx, cz] of CELL) { const d = Math.hypot(x - cx, z - cz) + 0.012 * Math.sin(x * 40 + cz * 9) * Math.cos(z * 37 + cx * 7); if (d < a) { b = a; a = d; } else if (d < b) b = d; } return ease(0.055, 0.006, b - a); };
+    const lump = (x, z) => Math.sin(x * 17 + 1.3) * Math.cos(z * 15 + 0.4) + 0.6 * Math.sin(x * 29 - z * 23 + 2);
+    const edge = (a) => 1 + 0.02 * Math.sin(a * 3 + 1) + 0.022 * Math.sin(a * 7 + 2) + 0.018 * Math.sin(a * 12 + 0.7);
+    const top = (x, z) => {
+      const r = Math.min(1, Math.hypot(x, z) / RAD), f = 1 - r ** 4; let y = 0.012 + 0.108 * Math.sqrt(Math.max(0, 1 - r ** 3.2)) + 0.012 * lump(x, z) * f - 0.026 * crack(x, z) * ease(1, 0.8, r);
+      for (const [cx, cz, q] of CHIPS) { const d = Math.hypot(x - cx, z - cz) / q; if (d < 1.9) y += 0.012 * ease(1.9, 1.15, d) * f; } // (the dough risen round each chip)
+      return y;
     };
-    const edge = (a) => 1 + 0.02 * Math.sin(a * 3 + 1) + 0.022 * Math.sin(a * 8 + 2) + 0.012 * Math.sin(a * 5);
-    const N = 30, R = [[0, 1], [0.16, 1], [0.24, 1], [0.31, 1], [0.37, 1], [0.412, 1], [0.438, 0.55], [0.445, -0.1], [0.43, -0.75], [0.38, -1], [0.2, -1], [0, -1]]; // [how far out, 1 the top .. -1 the underside]
-    const corner = (i, k, v) => { const a = (k / N) * TAU, r = R[i][0] * (R[i][0] > 0.12 ? edge(a) : 1), x = Math.cos(a) * r, z = Math.sin(a) * r; return v.set(x, top(x, z), z); };
-    const lay = (x, z) => { // the same, of the flat facets it is drawn with (what lies on it neither sinks nor floats)
-      const a = ((Math.atan2(z, x) / TAU + 1) % 1) * N, k = Math.floor(a), f = a - k, e = edge((a / N) * TAU), r = Math.hypot(x, z); let i = 0;
-      const at = (j) => R[j][0] * (R[j][0] > 0.12 ? e : 1); while (i < 4 && at(i + 1) < r) i++;
-      const g = (r - at(i)) / (at(i + 1) - at(i)), h = (j) => corner(j, k, _p).y * (1 - f) + corner(j, k + 1, _p).y * f;
-      return h(i) * (1 - g) + h(i + 1) * g;
-    };
-    const dough = (x, z, c) => { const r = Math.hypot(x, z) / 0.45; ramp(['#e6b87a', '#e2ae6a', '#d79a50', '#b97434', '#7e4319'], r ** 1.7, c); return c.multiplyScalar(1 + 0.1 * Math.sin(x * 21 + 1) * Math.cos(z * 19 + 0.6)); };
-    const CHIPS = [[0.02, -0.03, 0.062], [0.2, 0.07, 0.07], [-0.16, 0.13, 0.066], [-0.2, -0.1, 0.05], [0.09, -0.22, 0.066], [0.05, 0.25, 0.05], [0.31, -0.1, 0.05], [-0.32, 0.04, 0.056], [-0.09, -0.32, 0.05], [0.25, 0.25, 0.04], [-0.17, 0.31, 0.04], [0.16, -0.06, 0.034], [-0.05, 0.12, 0.034]];
-    g.add(part(once(geo, 'cookie', () => {
-      const L = [sheet(R.length, N, (i, k, v) => {
-        const h = R[i][1], t = corner(i, k, v).y; if (h < 1) v.y = h > 0 ? -0.07 + (t + 0.07) * (0.5 + 0.5 * h) : 0.07 * h - 0.02 * (1 + h);
-      }, (i, k, v, c) => { if (R[i][1] === 1) dough(v.x, v.z, c); else if (R[i][1] > -1) ramp(['#b87236', '#a05a26', '#8a4a1c'], (R[i][1] + 1) / 1.7, c); else { ramp(['#ffdca4', '#f8c884', '#cf8c48'], R[i][0] / 0.38, c); } }, { cap0: true, cap1: true })];
-      // cracks: a few short ones, brown inside, pale where the dough has lifted
-      for (const pts of [[[-0.29, -0.2], [-0.23, -0.02], [-0.11, 0.03], [-0.02, 0.09]], [[0.37, 0.05], [0.29, 0.02], [0.22, -0.06], [0.2, -0.17]], [[-0.3, 0.2], [-0.24, 0.23], [-0.11, 0.22], [-0.04, 0.32]]]) {
-        const cv = new THREE.CatmullRomCurve3(pts.map(([x, z]) => V(x, 0, z))), n = 7, p = V(), t = V();
-        L.push(sheet(n + 1, 4, (i, k, v) => { const u = i / n; cv.getPoint(u, p); cv.getTangent(u, t); const w = [-1, -0.5, 0.5, 1][k] * 0.03 * Math.sin(Math.PI * (0.06 + 0.88 * u)) * (1 + 0.2 * Math.sin(i * 2.1)); v.set(p.x - t.z * w, 0, p.z + t.x * w); v.y = lay(v.x, v.z) + (k % 3 ? 0.006 : 0.004); }, (i, k, v, c) => { dough(v.x, v.z, c); if (k % 3) c.set('#7a3d14'); else c.lerp(_c.set('#f6dcaa'), 0.6); }, { round: false }));
-      }
-      for (const [x, z, r] of CHIPS) if (r > 0.045) L.push(sheet(2, 7, (i, k, v) => { const a = -(k / 7) * TAU + 0.4, q = r * (i ? 0.85 : 1.45); v.set(x + Math.cos(a) * q, 0, z + Math.sin(a) * q); v.y = lay(v.x, v.z) + (i ? 0.007 : 0.0015); }, (i, k, v, c) => { dough(v.x, v.z, c); if (i) c.lerp(_c.set('#8a4a1a'), 0.75); })); // a baked dip round each big chip
-      for (const [x, z, r] of [[-0.04, 0.27, 0.07], [0.28, 0.02, 0.055], [-0.02, -0.16, 0.05], [-0.31, -0.08, 0.06]]) L.push(sheet(2, 7, (i, k, v) => { const a = (k / 7) * TAU, q = i ? 0 : r * (1 + 0.2 * Math.sin(k * 2)); v.set(x + Math.cos(a) * q, i ? -0.092 : -0.0905, z + Math.sin(a) * q); }, (i, k, v, c) => c.set(i ? '#b8743a' : '#e2a45e'), { cap1: true })); // darker spots on its underside
-      for (const [x, z, r] of [[0.12, 0.13, 0.017], [-0.34, -0.15, 0.02], [0.3, 0.1, 0.018], [-0.13, -0.21, 0.018], [0.22, -0.23, 0.016]]) { const o = new THREE.OctahedronGeometry(r); o.deleteAttribute('uv'); o.rotateX(x * 9).rotateY(z * 9).translate(x, lay(x, z) + r * 0.35, z); o.computeVertexNormals(); const i = Array.from({ length: 24 }, (_, j) => j); o.setIndex(i); L.push(paintBy(o, (X, Y, Z, nx, ny, nz, c) => c.set('#f0c070'))); }
-      return mergeGeometries(L);
-    }), 'crust'));
-    const under = [[0.05, -0.04, 0.058], [-0.2, 0.12, 0.064], [0.2, 0.16, 0.054], [-0.13, -0.22, 0.056], [0.24, -0.16, 0.06]]; // (its underside, seen in a Titan's hand: chips baked in flat)
-    g.add(part(once(geo, 'chip', () => mergeGeometries([...under.map(([x, z, r], j) => sheet(3, 7, (i, k, v) => { const a = (k / 7) * TAU + j, q = r * [1, 0.7, 0][i]; v.set(x + Math.cos(a) * q * (1 + 0.12 * Math.sin(j * 2)), -0.089 - r * [0, 0.2, 0.26][i], z + Math.sin(a) * q); }, (i, k, v, c) => ramp(['#5a2c14', '#7a4020', '#925230'], i / 2, c), { cap1: true })), ...CHIPS.map(([x, z, r], j) => sheet(r > 0.045 ? 4 : 3, 7, (i, k, v) => { // a squat drop with a soft point
-      if (r <= 0.045 && i) i++;
-      const a = -(k / 7) * TAU + j, q = r * [1, 0.86, 0.42, 0][i], lean = r * 0.18 * i;
-      v.set(x + Math.cos(a) * q * (1 + 0.1 * Math.sin(j * 2)) + Math.cos(j * 2.1) * lean, top(x, z) + r * [-0.35, 0.42, 0.78, 0.92][i], z + Math.sin(a) * q + Math.sin(j * 2.1) * lean);
-    }, (i, k, v, c) => ramp(['#3a1c10', '#54290f', '#6f3a1a'], i / 3, c), { cap1: true }))])), 'wax'));
+    const N = 44, OUT = [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.79, 0.87, 0.93, 0.97, 1], UNDER = [[1.012, -0.03], [0.985, -0.062], [0.92, -0.084], [0.7, -0.088], [0.35, -0.086], [0, -0.086]];
+    g.add(part(once(geo, 'cookie', () => mergeGeometries([
+      sheet(OUT.length + UNDER.length, N, (i, k, v) => {
+        const a = (k / N) * TAU, u = OUT[i] ?? UNDER[i - OUT.length][0], q = u * RAD * (1 + (edge(a) - 1) * u), x = Math.cos(a) * q, z = Math.sin(a) * q;
+        v.set(x, i < OUT.length ? top(x, z) : UNDER[i - OUT.length][1], z);
+      }, (i, k, v, c) => {
+        if (i >= OUT.length) { ramp(['#965424', '#834818', '#9c5c28', '#c98946', '#dba160'], (i - OUT.length) / (UNDER.length - 1), c); return; }
+        const r = Math.hypot(v.x, v.z) / RAD, f = ease(1, 0.75, r);
+        ramp(['#f3cd8c', '#efc27a', '#e6b063', '#cf8c42', '#9c5a26'], r ** 2.2, c);
+        c.lerp(_c.set('#ffe9bd'), 0.42 * f * Math.max(0, lump(v.x, v.z) / 1.6)).lerp(_c.set('#a9682b'), 0.85 * ease(1, 0.86, r) * crack(v.x, v.z)).multiplyScalar(0.95 + 0.1 * Math.abs(Math.sin(i * 7.3 + k * 11.9))); // (the last: a little speckle, as of crumbs)
+        for (const [cx, cz, q] of CHIPS) { const d = Math.hypot(v.x - cx, v.z - cz) / q; if (d < 1.35) c.lerp(_c.set('#a8622a'), 0.55 * ease(1.35, 0.95, d)); }
+      }, { cap0: true, cap1: true }),
+    ])), 'crust'));
+    const drop = [[1.04, -0.5], [1, 0.12], [0.88, 0.42], [0.62, 0.68], [0.3, 0.88], [0.1, 1.02], [0, 1.06]]; // a chocolate drop: round, up to a soft point
+    const under = [[0.07, -0.06, 0.066], [-0.2, 0.13, 0.07], [0.2, 0.17, 0.056], [-0.14, -0.22, 0.06], [0.26, -0.17, 0.052]]; // (its underside, seen in a Titan's hand: chips baked in flat)
+    g.add(part(once(geo, 'chip', () => mergeGeometries([
+      ...CHIPS.map(([x, z, r, t], j) => sheet(drop.length, 12, (i, k, v) => {
+        const a = -(k / 12) * TAU, [w, h] = drop[i], q = r * w * (1 + 0.07 * Math.sin(a * 2 + j) + 0.05 * Math.sin(a * 3 + j * 2)), lean = r * 0.3 * Math.max(0, h) ** 1.5;
+        v.set(x + Math.cos(a) * q + Math.cos(t) * lean, top(x, z) - 0.012 + r * 0.92 * h, z + Math.sin(a) * q + Math.sin(t) * lean);
+      }, (i, k, v, c) => ramp(['#2b130a', '#3b1b0d', '#4c2411', '#5f3018'], i / (drop.length - 1), c), { cap1: true })),
+      ...under.map(([x, z, r], j) => sheet(3, 9, (i, k, v) => { const a = (k / 9) * TAU + j, q = r * [1, 0.72, 0][i]; v.set(x + Math.cos(a) * q * (1 + 0.1 * Math.sin(j * 2)), -0.083 - r * [0, 0.18, 0.22][i], z + Math.sin(a) * q); }, (i, k, v, c) => ramp(['#33170c', '#48220f'], i / 2, c), { cap1: true })),
+    ])), 'wet'));
     return g;
   },
   cucumber() { // (0.94) dark glossy ridges, pale streaks running up from a paler tip, small bumps, a leafy stalk (-z) and a yellow flower (+z)
