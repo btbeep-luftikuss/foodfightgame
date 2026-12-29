@@ -191,7 +191,7 @@ export class Director {
       s.az = ok(at) >= 1 || ok(at) >= ok(other) ? at : other;
     } else if (s.type === 'duel') {
       const A = hl.posAt(c.a, s.t1, V()), B = hl.posAt(h.b, Math.min(s.t1, h.tk), V()), M = _a.copy(A).lerp(B, 0.5);
-      if ((s.far = A.distanceTo(B) > 9)) { // (too far apart for one picture from the side: over the shoulder of whoever did it)
+      if ((s.far = Math.max(A.distanceTo(B), hl.posAt(c.a, s.t0, V()).distanceTo(hl.posAt(h.b, Math.min(s.t0, h.tk), V()))) > 9)) { // (too far apart for one picture from the side: over the shoulder of whoever did it)
         const S = A.clone().setY(A.y + 0.55), z = Math.atan2(B.z - A.z, B.x - A.x);
         s.az = this._way(S, this._both(z + Math.PI, [0.4, 0.7, 0.2, 1.05], [0.12, 0.35, 0.6]), 3.2)[0]; s.el = 0.14; return;
       }
@@ -247,7 +247,7 @@ export class Director {
       dim = past < 0 ? 0.3 * smooth(lead) : 0.3 * (1 - clamp(past * 2.5, 0, 1)); grey = dim * 1.6; // (the world falls away just before it lands)
     } else if (s.type === 'jab') {
       const B = hl.posAt(h.b, t, _c); dirOf(s.az, s.el, _w);
-      pos.copy(B).addScaledVector(_w, lerp(3.5, 3, k)).addScaledVector(UP, 0.25); look.copy(B).addScaledVector(s.u, 0.35).addScaledVector(UP, 0.25); fov = 44; on = B;
+      pos.copy(B).addScaledVector(_w, lerp(3.5, 3, k)).addScaledVector(UP, 0.25); look.copy(B).addScaledVector(s.u, 0.35).addScaledVector(UP, 0.25); fov = 44; on = B; r = 45; // (close behind: they may be flying)
     } else if (s.type === 'again') {
       const q = (lb - s.b0) / (s.b1 - s.b0), a = past < 0 ? 0 : out2(clamp(past / 3, 0, 1));
       on = mid.copy(this.r.ko(h.b) && past >= 0 ? s.B : hl.posAt(h.b, t, _c)); if (this.r.ko(h.b)) on.addScaledVector(s.d, 0.9 * a).addScaledVector(UP, 0.3 * a); dirOf(s.az + s.sg * 1.5 * (0.7 * out2(q) + 0.3 * q), s.el, _w);
