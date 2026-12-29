@@ -1805,6 +1805,7 @@ function boot() {
     if (dt > 0) fpsEma += (1 / dt - fpsEma) * 0.05;
     if (!fenced && !document.hidden) gov.frame(raw);
     if (document.hidden) doneAt = 0; // (back from the background: no huge gap)
+    pacer.free = fences.length < 2 && performance.now() - now < 600 / pacer.hz; // (0.98: was there time to spare? see Pacer.due)
     // where it settled (unchanged for 20 s) is where the next game starts
     if (gov.on && gov.tier !== tierSaved && gov.clock - gov.lastMove > 20) { tierSaved = gov.tier; try { localStorage.setItem(tierKey(qKey), String(gov.tier)); } catch { /* storage blocked */ } }
   });

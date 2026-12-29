@@ -21,19 +21,20 @@
 export const TIERS = [
   { res: 1, lite: 0, fx: 1, view: 1, extras: true, shadows: true, cull: 1 },        // 0: the preset as it is
   { res: 0.85, lite: 0, fx: 1, view: 1, extras: true, shadows: true, cull: 1 },     // 1
-  { res: 0.85, lite: 1, fx: 0.8, view: 1, extras: false, shadows: true, cull: 1.5 },  // 2: Phong, no bloom / ray tracing / sun shafts
-  { res: 0.72, lite: 1, fx: 0.7, view: 1, extras: false, shadows: true, cull: 1.5 },  // 3
-  { res: 0.72, lite: 2, fx: 0.6, view: 1, extras: false, shadows: false, cull: 2 }, // 4: Lambert, no shadow map
-  { res: 0.6, lite: 2, fx: 0.5, view: 1, extras: false, shadows: false, cull: 2 },  // 5
-  { res: 0.5, lite: 2, fx: 0.45, view: 0.85, extras: false, shadows: false, cull: 2.5 }, // 6
-  { res: 0.42, lite: 2, fx: 0.4, view: 0.7, extras: false, shadows: false, cull: 3 }, // 7
-  { res: 0.36, lite: 2, fx: 0.35, view: 0.6, extras: false, shadows: false, cull: 3 }, // 8
+  { res: 0.72, lite: 0, fx: 0.9, view: 1, extras: true, shadows: true, cull: 1 },   // 2: (0.98) the full look, half the pixels
+  { res: 0.85, lite: 1, fx: 0.8, view: 1, extras: false, shadows: true, cull: 1.5 },  // 3: Phong, no bloom / ray tracing / sun shafts
+  { res: 0.72, lite: 1, fx: 0.7, view: 1, extras: false, shadows: true, cull: 1.5 },  // 4
+  { res: 0.72, lite: 2, fx: 0.6, view: 1, extras: false, shadows: false, cull: 2 }, // 5: Lambert, no shadow map
+  { res: 0.6, lite: 2, fx: 0.5, view: 1, extras: false, shadows: false, cull: 2 },  // 6
+  { res: 0.5, lite: 2, fx: 0.45, view: 0.85, extras: false, shadows: false, cull: 2.5 }, // 7
+  { res: 0.42, lite: 2, fx: 0.4, view: 0.7, extras: false, shadows: false, cull: 3 }, // 8
+  { res: 0.36, lite: 2, fx: 0.35, view: 0.6, extras: false, shadows: false, cull: 3 }, // 9
 ];
-// (0.98) The first cut (a little less resolution) comes at 54 fps, not 40: between the two, on a 60 Hz screen, some frames
+// (0.98) The first two cuts (a little less resolution, the same look) come at 54 and 50 fps, not 40 and 26: between the two, on a 60 Hz screen, some frames
 // stay up twice as long as others, and that is what a stutter is. (On a slower screen, or one held at 30 to save the
 // battery: in proportion to it, or it would step down for nothing: see floor and ceil.)
-const DOWN = [54, 26, 24, 24, 24, 24, 23, 22, 0];
-const UP = [Infinity, 57, 50, 34, 32, 36, 36, 34, 32]; // to go from tier t to t - 1
+const DOWN = [54, 50, 28, 24, 24, 24, 24, 23, 22, 0];
+const UP = [Infinity, 57, 57, 50, 34, 32, 36, 36, 34, 32]; // to go from tier t to t - 1
 
 export class Governor {
   constructor({ start = 0, onChange = () => {} } = {}) {
@@ -108,16 +109,19 @@ export class Governor {
 // each refresh, the game goes at a half (a third, a quarter) of it, never below 55 a second, and tries the full rate again
 // after 20 s, then 40, 80 ... Screens of 60 Hz are left alone: there the governor does it, by drawing less.
 export class Pacer {
-  constructor() { this.hz = 60; this.every = 1; this.t = []; this.last = 0; this.drawnAt = 0; this.w = { t: 0, n: 0, bad: 0, good: 0 }; this.tryAt = 0; this.wait = 20; this.less = 0; }
+  constructor() { this.hz = 60; this.every = 1; this.t = []; this.last = 0; this.drawnAt = 0; this.w = { t: 0, n: 0, bad: 0, good: 0 }; this.free = true; this.tryAt = 0; this.wait = 20; this.less = 0; }
   // Each refresh: is it one to draw on? drawn: how many pictures have been drawn so far (the graphics card may skip some).
+  // free (set by the page after each frame): the page and the graphics card had time to spare, so the wait for the next
+  // refresh is the screen's own. Only such waits can say that the screen is a slow one: else it's the device, and the
+  // answer to that is to draw less.
   due(now, drawn) {
     const dt = now - this.last; this.last = now;
     if (!(dt > 0) || dt > 250) { this.w.t = 0; this.w.from = drawn; this.drawnAt = now; return true; } // (the first, or back from the background)
-    if (this.t.push(dt) >= 90) { // the quicker gaps are the screen's own; the longer ones had a refresh missed
+    if ((this.free || dt < 1050 / this.hz) && this.t.push(dt) >= 90) { // the quicker gaps are the screen's own; the longer ones had a refresh missed
       const s = this.t.sort((a, b) => a - b), g = s[9]; let n = 0, sum = 0; for (const x of s) if (x > g * 0.8 && x < g * 1.25) { n++; sum += x; }
       const hz = Math.round((1000 * n) / sum); this.t = [];
-      // (up at once; down only after a while: a slow device can hold the page itself back, which is not the screen's doing)
-      if (hz >= this.hz * 0.95) { this.hz = hz; this.less = 0; } else if (++this.less >= 10) { this.hz = hz; this.less = 0; }
+      // (up at once; down only after a while)
+      if (hz >= this.hz * 0.95) { this.hz = hz; this.less = 0; } else if (++this.less >= 4) { this.hz = hz; this.less = 0; }
     }
     const w = this.w; if (w.from === undefined) w.from = drawn;
     if ((w.t += dt) >= 1000) {
