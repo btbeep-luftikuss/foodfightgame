@@ -730,7 +730,7 @@ export class Actor {
     // online, a double jump shows as a second push up in the air
     if (this.isRemote && !this.onGround && this.flipT > 0.6 && this.hitT > 0.4 && this.launchT > 8 && this.vel.y > this.wasVy + 4 && this.wasVy < 9) this.flipT = 0;
     this.wasVy = this.onGround ? 99 : this.vel.y;
-    this.winT = this.game.state === 'over' && !this.game.highlights?.playing ? (this.winT >= 0 ? this.winT + dt : this._won() ? 0 : -1) : -1;
+    this.winT = this.game.state === 'over' && !this.game.highlights?.playing ? (this.winT >= 0 ? this.winT + dt : this._won() ? 0 : -1) : this.game.highlights?.playing?.cheer(this) ?? -1; // (1.0: or a reel's star)
     // turning on the spot: little steps
     const dy = Math.atan2(Math.sin(this.yaw - this.wasYaw), Math.cos(this.yaw - this.wasYaw)) / Math.max(1e-3, dt); this.wasYaw = this.yaw;
     this.turnK = damp(this.turnK, this.onGround ? clamp((Math.abs(dy) - 0.6) / 3, 0, 1) : 0, 9, dt);

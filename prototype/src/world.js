@@ -743,6 +743,7 @@ export const MAPS = {
   test: { name: 'The Test World', blurb: 'A huge white box to try things in: spawn dummies, walls and anything else.', hidden: true }, // (0.55: Test World only)
 };
 
+const _gone = new THREE.Matrix4().makeScale(0, 0, 0);
 export class World {
   constructor(scene, renderer, quality, mapId = 'kitchen') {
     // Everything the map builds goes into one group, so a map can be taken down and another built.
@@ -2323,6 +2324,14 @@ export class World {
 
   // ------------------------------------------------------------------ per-frame
   // clock: seconds into the round (online the host's round clock, so every game's burners agree)
+  // (1.0) For a highlight reel's camera: without the bounce pads' arrows that `hide` says are in its way (null: all back).
+  film(hide) {
+    const M = this.padMeshes?.arrow, off = this._padOff ||= []; if (!M) return;
+    this.pads.forEach((p, i) => {
+      if (hide?.(p, F + 1.9)) { if (!off[i]) { M.getMatrixAt(i, off[i] = new THREE.Matrix4()); M.setMatrixAt(i, _gone); M.instanceMatrix.needsUpdate = true; } }
+      else if (off[i]) { M.setMatrixAt(i, off[i]); off[i] = null; M.instanceMatrix.needsUpdate = true; }
+    });
+  }
   update(dt, now, fx, sfx, clock = null) {
     this.clock = clock ?? (this.clock || 0) + dt;
     let lit = null, near = Infinity; const eye = (this.cam ||= this.real.children.find((o) => o.isCamera))?.position;

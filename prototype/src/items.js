@@ -413,6 +413,12 @@ export class Items {
     this._draw(now, cam);
   }
 
+  // (1.0) For a highlight reel's camera: without what `hide` says is in its way (put back by the next update).
+  film(now, cam, hide) {
+    for (const it of this.list) it.visible = it.pos.distanceToSquared(cam) < this.drawDist * this.drawDist && !hide(it.pos);
+    this._draw(now, cam);
+  }
+
   // Write every visible food into its instanced meshes.
   _draw(now, cam) {
     const fill = this.fill;

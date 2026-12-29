@@ -34,6 +34,8 @@ function effects(game) {
   for (const clearcoat of [1, 0]) add(() => new THREE.Mesh(G, soapClip(new THREE.MeshPhysicalMaterial({ transparent: true, depthWrite: false, clearcoat }), 'soap-puddle'))); // puddles
   for (const side of [FrontSide, BackSide, DoubleSide]) { mesh({ side }); mesh({ side, map }); } // rings, beams, storms, webs
   mesh({ side: DoubleSide, fog: false }); // the Golden Lunchbox's light
+  mesh({ side: DoubleSide, toneMapped: false, fog: false }); // (1.0) the reels: a ring where it lands, the streak behind it
+  add(() => { const g = G.clone(); g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(16), 4)); return new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, side: DoubleSide, toneMapped: false, fog: false })); });
   for (const side of [FrontSide, DoubleSide]) { mesh({ side, toneMapped: false }); mesh({ side, map, toneMapped: false }); } // Legendary flames and jets
   add(() => new THREE.Mesh(G, new THREE.MeshStandardMaterial({ transparent: true, opacity: 0.5, depthWrite: false }))); // the Deep Fryer's oil
   add(() => new THREE.Mesh(G, new THREE.MeshStandardMaterial({ map }))); // delivery boxes ...
@@ -53,6 +55,7 @@ export class WarmUp {
     jobs.push(() => { const L = game.camfx.lines; if (L?.scene) show(L.scene, L.cam); }); // the speed lines
     for (const id of FOOD_IDS) jobs.push(() => { size(makeFoodMesh(id)); game.viewModel?._fit?.(id); }); // how each food sits in your hand
     jobs.push(() => { game.fx.star?.(new THREE.Vector3(0, -900, 0), new THREE.Color('#ffffff'), 0.01); game.viewModel?._fxInit?.(); }); // (a star's picture is painted for the first one: this one is far under the floor)
+    for (let i = 0; i < 3; i++) jobs.push(() => game.highlights.cinema?.warm(!!game.perf?.composer)); // (1.0: the reels' film look)
     this.jobs = jobs.reverse();
   }
   // A new map: the bots' map of it is made with it, behind the same wait.

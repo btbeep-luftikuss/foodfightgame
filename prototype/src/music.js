@@ -5,7 +5,9 @@
 // - A match has one that builds with it: drums, bass and marimba from the drop; chord stabs, a backbeat and
 //   a bigger bass once the fight is on; at the end (the last few Titans, the last of the Soap Tide, the last
 //   minute on the clock) the lead comes in over a busier beat, a step higher.
-// - Quieter while paused or watching a highlight reel; a bar of quiet between tunes.
+// - (1.0) A highlight reel has its own, cut to the pictures: it builds up to each splat, holds its breath, and comes
+//   down with everything on the very beat the food lands. The reel says where it is (cue), and goes by its beat (at).
+// - Quieter while paused; a bar of quiet between tunes.
 // Settings: Music Off / Low / Medium / High (on this device).
 const nf = (n) => 440 * Math.pow(2, (n - 69) / 12);
 
@@ -29,6 +31,7 @@ const MENU_LEAD = [
 const TRACKS = {
   menu: { bpm: 100, key: 65, prog: ['I', 'vi', 'IV', 'V'], swing: 0.12 },
   match: { bpm: 126, key: 67, prog: ['vi', 'IV', 'I', 'V'], swing: 0.06 },
+  reel: { bpm: 120, key: 62, prog: ['vi', 'IV', 'I', 'V'], swing: 0 },
 };
 export const MUSIC_LEVELS = { off: 0, low: 0.16, medium: 0.32, high: 0.5 };
 
@@ -60,7 +63,7 @@ export class Music {
     if (this.bus) this.tone.frequency.setTargetAtTime(on ? 620 : 20000, this.sfx.ctx.currentTime, on ? 0.15 : 0.4);
   }
   // Every frame: which tune (and how intense), how loud; then the notes for the next moment.
-  update(dt, { tune = 'menu', intensity = 0, duck = 1 } = {}) {
+  update(dt, { tune = 'menu', intensity = 0, duck = 1, cue = null } = {}) {
     const ctx = this.sfx.ctx;
     if (!ctx || ctx.state !== 'running') return;
     if (!this.bus) {
@@ -72,6 +75,8 @@ export class Music {
       this.noise = this.sfx.noise;
     }
     if (this.level <= 0) { this._gain(); return; }
+    this.cue = cue;
+    if (tune === 'reel' && this.want !== 'reel') { this.want = this.track = 'reel'; this.gap = 0; this.step = 0; this.nextTime = ctx.currentTime + 0.03; } // (1.0: at once, with the first picture)
     if (tune !== this.want) { this.want = tune; this.gap = 1.2; } // (a moment of quiet, then the new tune)
     if (this.gap > 0) { this.gap -= dt; if (this.gap <= 0) { this.track = this.want; this.step = 0; this.nextTime = ctx.currentTime + 0.05; } }
     if (!this.track) { this.track = this.want; this.nextTime = ctx.currentTime + 0.05; }
@@ -87,7 +92,50 @@ export class Music {
     }
   }
 
+  // (1.0) The beat the reel's tune is at now (null: it isn't playing), and moving it to another.
+  at() { const c = this.sfx.ctx; return this.track === 'reel' && this.level > 0 && this.gap <= 0 && c?.state === 'running' ? (this.step - (this.nextTime - c.currentTime) / (60 / TRACKS.reel.bpm / 4)) / 4 : null; }
+  seek(beat) { const c = this.sfx.ctx; if (!c) return; const sd = 60 / TRACKS.reel.bpm / 4; this.step = Math.ceil(beat * 4); this.nextTime = c.currentTime + (this.step - beat * 4) * sd; }
+
+  // (1.0) The reel's tune at a 16th: which part of the play it's under (see Reel.cue), how long that lasts, how far in.
+  _reel(T, step, t, sd) {
+    const q = this.cue?.(step / 4 + 0.01); if (!q) return;
+    const i = Math.round(q.into * 4), left = Math.round(q.left * 4), s = i % 16, bar = Math.floor(i / 16), root = T.key + Math.min(5, q.n || 0), P = CH[T.prog[((q.n || 0) + bar) % 4]];
+    const chord = (at, dur, vol) => { this._stab(at, P.map((c) => root + c - 12), dur, vol); this._stab(at, [root + P[0]], dur, vol * 0.8); };
+    if (q.sec === 'title') { // three big chords and a roll into the first play
+      if (i === 0 || i === 6 || i === 12) { this._boom(t, 0.9); this._crash(t, i ? 0.12 : 0.3); chord(t, sd * (i === 12 ? 3 : 5), 0.15); }
+      if (left <= 4) this._snare(t, 0.2 + (4 - left) * 0.09);
+      this._hat(t, i % 4 ? 0.05 : 0.1);
+    } else if (q.sec === 'build') { // a pulse that fills up and climbs; the last breath before it lands is silence
+      if (i === 0 && left >= 6) this._riser(t, (left - 1) * sd, 0.26);
+      if (left <= 1) return;
+      const k = 1 - left / Math.max(1, i + left);
+      if (i % 2 === 0) this._bass(t, root - 24 + P[0], sd * 1.6, 0.3 + 0.25 * k);
+      if (i % 4 === 0) this._kick(t, 0.45 + 0.3 * k);
+      this._hat(t, i % 4 === 2 ? 0.12 : 0.05 + 0.05 * k);
+      if (i % 2 === 0) this._marimba(t, root + P[(i / 2) % 3] + (k > 0.5 ? 12 : 0), 0.12 + 0.12 * k);
+      if (left <= 8 && (left <= 4 || i % 2 === 0)) this._snare(t, 0.12 + (8 - left) * 0.05); // (a roll, twice as fast at the end)
+    } else if (q.sec === 'drop') { // it lands: everything at once, then half time with a fat backbeat
+      if (i === 0) { this._boom(t, 1); this._crash(t, 0.5); chord(t, sd * 7, 0.2); this._bass(t, root - 24 + P[0], sd * 6, 0.7); return; }
+      if (s % 16 === 6 || s % 16 === 10) { this._kick(t, 0.8); this._bass(t, root - 24 + P[0], sd * 2, 0.6); }
+      if (s % 8 === 4) this._snare(t, 0.6);
+      if (i % 2 === 0) this._hat(t, i % 4 === 2 ? 0.14 : 0.08, i % 4 === 2);
+    } else if (q.sec === 'hero') { // whoever did it: the lead on top, four on the floor
+      if (i === 0) { this._crash(t, 0.22); this._boom(t, 0.7); }
+      if (i % 4 === 0) this._kick(t, 0.75);
+      if (i % 8 === 4) this._snare(t, 0.5);
+      this._hat(t, i % 4 === 2 ? 0.16 : 0.06, i % 4 === 2);
+      if ([0, 3, 6, 8, 11, 14].includes(s)) this._bass(t, root - 24 + P[0] + (s === 6 || s === 14 ? 12 : 0), sd * 2, 0.55);
+      if (i % 4 === 2) this._stab(t, P.map((c) => root + c - 12), sd * 0.9, 0.09);
+      for (const [st, n, len] of LEAD[(q.n || 0) % 4]) if (st === s) this._lead(t, root + n - 12, len * sd, 0.2);
+    } else if (q.sec === 'card') { // the best one's card: a heartbeat, and a long climb
+      if (i === 0) { this._crash(t, 0.35); this._boom(t, 0.9); chord(t, sd * 6, 0.14); this._riser(t, left * sd, 0.3); }
+      if (i % 8 === 0 || i % 8 === 2) this._kick(t, i % 8 ? 0.55 : 0.85);
+      if (left <= 4) this._snare(t, 0.15 + (4 - left) * 0.1);
+    } else if (q.sec === 'end' && i === 0) { this._boom(t, 1); this._crash(t, 0.5); for (const c of [0, 4, 7, 12]) this._lead(t, root + c, sd * 9, 0.12); chord(t, sd * 9, 0.16); this._bass(t, root - 24, sd * 9, 0.7); }
+  }
+
   _play(T, step, t, sd) {
+    if (this.track === 'reel') { this._reel(T, step, t, sd); return; }
     const bar = Math.floor(step / 16), s = step % 16, I = this.track === 'match' ? this.intensity : 0;
     const lift = this.track === 'match' && I >= 2 ? 2 : 0; // (the last stretch: a step higher)
     const chord = CH[T.prog[bar % T.prog.length]], root = T.key + lift;
@@ -180,5 +228,24 @@ export class Music {
   }
   _snare(t, vol) { this._noiseHit(t, 'bandpass', 1900, 0.8, 0.16, vol); this._osc('triangle', 185, t, 0.08, this._env(t, 0.002, 0.07, vol * 0.5)); }
   _hat(t, vol, open = false) { this._noiseHit(t, 'highpass', 7500, 0.7, open ? 0.14 : 0.04, vol); }
+  // (1.0) for the reels: a deep boom, a cymbal, a rush of air that climbs for `dur` seconds and is cut off
+  _boom(t, vol) {
+    const o = this.sfx.ctx.createOscillator();
+    o.type = 'sine'; o.frequency.setValueAtTime(96, t); o.frequency.exponentialRampToValueAtTime(30, t + 0.5);
+    o.connect(this._env(t, 0.003, 0.75, vol)); o.start(t); o.stop(t + 0.85);
+    this._noiseHit(t, 'lowpass', 900, 0.6, 0.18, vol * 0.6);
+  }
+  _crash(t, vol) { this._noiseHit(t, 'highpass', 5200, 0.5, 0.95, vol); this._noiseHit(t, 'bandpass', 3400, 0.8, 0.45, vol * 0.5); }
+  _riser(t, dur, vol) {
+    if (!this.noise || dur <= 0) return;
+    const ctx = this.sfx.ctx, src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(), o = ctx.createOscillator(), h = ctx.createGain();
+    src.buffer = this.noise; src.loop = true; f.type = 'bandpass'; f.Q.value = 1.4;
+    f.frequency.setValueAtTime(350, t); f.frequency.exponentialRampToValueAtTime(5200, t + dur);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + dur); g.gain.linearRampToValueAtTime(0.0001, t + dur + 0.03);
+    src.connect(f).connect(g).connect(this.bus); src.start(t); src.stop(t + dur + 0.05);
+    o.type = 'sawtooth'; o.frequency.setValueAtTime(110, t); o.frequency.exponentialRampToValueAtTime(880, t + dur);
+    h.gain.setValueAtTime(0.0001, t); h.gain.exponentialRampToValueAtTime(vol * 0.13, t + dur); h.gain.linearRampToValueAtTime(0.0001, t + dur + 0.03);
+    o.connect(h).connect(this.bus); o.start(t); o.stop(t + dur + 0.05);
+  }
   _click(t, vol) { this._noiseHit(t, 'bandpass', 3200, 2, 0.03, vol); }
 }

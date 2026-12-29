@@ -63,6 +63,18 @@ You play one Tiny Titan against 11 bots across the whole Grand Kitchen. You drop
 
 ## Run it
 
+**Version 1.0: highlight reels like a film** (`src/director.js`, `src/cinema.js`, `src/splatwipe.js`, `src/flight.js` (all new), `src/highlights.js`, `src/music.js`, `src/fx.js`, `src/actors.js`, `src/items.js`, `src/world.js`, `src/main.js`, `index.html`)
+
+- **Cut to the beat:** a reel is laid out in beats of its own tune (120 a minute): a title, up to 6 plays, a card before the best one, the end. Every cut and every hit lands on a beat, and the tune holds its breath before a hit and drops with it. Each play is a step higher. If a slow device falls behind, the picture follows the tune.
+- **Filmed close up** (`Director.plan` and `film`): the hits that wore them down, a beat each; the wind-up from in front; along with the food (ahead of it, beside it or behind it, never the same twice running); over the shoulder of the one it's for; then the hit from the side. Before, most of a play was one wide shot from far off.
+- **The hit:** the world falls away a moment before, the food lands, and the splash hangs in slow motion while whoever it hit goes tumbling through it. Big drops and fine ones, a few on the lens. No white rings or grey flash over the picture any more.
+- **The star:** the world stands still, everything behind goes soft and grey, and whoever did it celebrates with their name beside them in their colour. The caption is only there now, not over the action.
+- **The best play** gets a second look: rewound, with the camera going round the splat.
+- **From play to play:** a splat of the last food covers the lens and runs off the next picture.
+- **A film's picture** (`cinema.js`): what the shot is about is sharp and the rest is soft, colours are richer, corners darker. Medium and High only; it switches itself off where it's too slow (over 42 ms a picture for about a second). Low has the same cuts and music without it.
+- **Nothing in the way:** food waiting on its plate, bounce pad arrows and other Titans between the camera and the play are hidden while they would block it, and the camera picks a side with a clear view.
+- **Online:** a round's reel is at most 30 s (the room waits 32), without the second look; the match carries on under it as before.
+
 **Version 0.99: loads much faster; the Rotten have their own health bars** (`src/icons.js` (new), `src/main.js`, `src/warmup.js`, `src/splatart.js`, `src/look.js`, `src/lite.js`, `src/utensils.js`, `src/hud.js`, `src/hud-css.js`, `index.html`)
 
 On the test computer (no graphics card) the menu's buttons work about 1 s after opening the page (it was a blank page for 15 s), and the kitchen behind it is there after about 6 s (15 s).

@@ -8,7 +8,7 @@ const _dk = new THREE.Vector3();
 // Particles: one InstancedMesh per look, structure-of-arrays storage, swap-remove.
 class ParticlePool {
   constructor(scene, geometry, material, capacity, stretch = false) {
-    this.cap = capacity; this.stretch = stretch;
+    this.cap = capacity; this.stretch = stretch; this.long = this.fat = 1; this.mix = 0;
     this.mesh = new THREE.InstancedMesh(geometry, material, capacity);
     this.mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
     this.mesh.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(capacity * 3), 3);
@@ -50,12 +50,13 @@ class ParticlePool {
     const M = this.mesh.instanceMatrix.array;
     for (let i = 0; i < this.count; i++) {
       const t = this.life[i] / this.max[i];
-      const s = this.size[i] * (this.grow[i] ? 1 + this.grow[i] * (1 - t) : Math.min(1, t * 3));
+      let s = this.fat * this.size[i] * (this.grow[i] ? 1 + this.grow[i] * (1 - t) : Math.min(1, t * 3));
+      if (this.mix) { const h = (this.max[i] * 97.3) % 1; s *= 0.34 + 0.95 * h * h * h; } // (1.0: a few big drops and many fine ones)
       const o = i * 16;
       if (this.stretch) { // (0.90) a drop in flight: drawn out along where it's going, the faster the longer (as thin as it's long)
         const vx = v[i * 3], vy = v[i * 3 + 1], vz = v[i * 3 + 2], sp = Math.sqrt(vx * vx + vy * vy + vz * vz);
         if (sp > 0.5) {
-          const yx = vx / sp, yy = vy / sp, yz = vz / sp, f = 1 + Math.min(2.2, sp * 0.075), sl = s * f, sw = s / Math.sqrt(f);
+          const yx = vx / sp, yy = vy / sp, yz = vz / sp, f = 1 + Math.min(2.2, sp * 0.075) * this.long, sl = s * f, sw = s / Math.sqrt(f);
           // x: across (y x world-up, or world-x when going straight up or down), z: the third
           let xx = yz, xy = 0, xz = -yx; let l = Math.sqrt(xx * xx + xz * xz);
           if (l < 1e-3) { xx = 0; xy = -yz; xz = yy; l = Math.sqrt(xy * xy + xz * xz); }
@@ -197,6 +198,18 @@ export class FX {
     }
   }
   clear() { this.blobs.clear(); this.chunks.clear(); this.puffs.clear(); this.flames.clear(); }
+  // (1.0) For a highlight reel's camera (null: it's over): in slow motion drops are round, not streaks; none right at the lens.
+  film(cam) {
+    this.blobs.long = cam ? 0.4 : 1; this.blobs.mix = cam ? 1 : 0; this.puffs.fat = cam ? 0.36 : 1; this.chunks.fat = cam ? 0.55 : 1; // (and puffs small: up close and slow a big one is a see-through ball)
+    if (!cam) return;
+    for (const P of [this.blobs, this.chunks, this.puffs, this.flames]) {
+      const p = P.p, M = P.mesh.instanceMatrix.array;
+      for (let i = 0; i < P.count; i++) {
+        const dx = p[i * 3] - cam.x, dy = p[i * 3 + 1] - cam.y, dz = p[i * 3 + 2] - cam.z;
+        if (dx * dx + dy * dy + dz * dz < (P === this.puffs ? 5 : 2.6)) { P.life[i] = 1e-6; for (let k = 0; k < 11; k++) M[i * 16 + k] = 0; }
+      }
+    }
+  }
   shake(a) { if (a > 0) this.shakeAmt = Math.min(1.2, this.shakeAmt + a); } // (0.86: never a non-number)
   // (0.87) A dash kicking off: a gust blown back from the feet (against the dash), a quick ring of air, a
   // few white specks flung back
@@ -769,6 +782,15 @@ export class Sfx {
       case 'whoosh':
         this._noise(o, t, 0.35, { type: 'bandpass', f0: 400, f1: 2600, q: 1.2, vol: 0.75 });
         this._noise(o, t + 0.06, 0.3, { type: 'bandpass', f0: 2400, f1: 500, q: 1, vol: 0.4 });
+        break;
+      case 'swish': // (1.0) the reels: paint across the lens
+        this._noise(o, t, 0.24, { type: 'bandpass', f0: 300, f1: 3200, q: 0.9, vol: 0.9 });
+        this._noise(o, t + 0.17, 0.3, { f0: 2600, f1: 200, vol: 1 });
+        this._tone(o, t + 0.17, 0.18, { f0: 170, f1: 55, vol: 0.6 });
+        break;
+      case 'stamp': // (1.0) a name slammed onto the screen
+        this._tone(o, t, 0.22, { f0: 150, f1: 48, vol: 0.9 });
+        this._noise(o, t, 0.08, { type: 'bandpass', f0: 2600, f1: 1400, q: 0.8, vol: 0.8 });
         break;
       case 'storm':
         this._noise(o, t, 0.95, { type: 'bandpass', f0: 280, f1: 720, q: 2, vol: 0.65 });

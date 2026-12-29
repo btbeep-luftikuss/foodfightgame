@@ -39,6 +39,7 @@ import { Governor, Pacer, TIERS } from './governor.js';
 import { ShadowKeeper } from './shadows.js';
 import { Glow, GlowOutput } from './glow.js';
 import { WarmUp } from './warmup.js';
+import { Cinema } from './cinema.js';
 
 // Screen-space passes can leave a stray NaN pixel (e.g. right at the camera); bloom would smear it across
 // the whole screen, so it is replaced before bloom runs.
@@ -1709,6 +1710,7 @@ async function boot() {
   });
   applyQuality(qKey);
   syncGfx();
+  const cinema = game.highlights.cinema = new Cinema(renderer); // (1.0)
   game.perf = { get scale() { return resScale; }, get fps() { return fpsEma; }, get tier() { return gov.tier; }, gov, pacer, lite, shadowKeeper, get composer() { return composer; } };
 
   addEventListener('resize', () => {
@@ -1761,9 +1763,10 @@ async function boot() {
     // (0.89) the music: the menu's tune, or the match's (as tense as the match is), quieter when paused,
     // watching a reel, out of the round, or on the winner screen
     music.update(dt, {
-      tune: playing && game.state !== 'menu' && game.state !== 'lobby' && !game.sandbox.active ? 'match' : 'menu',
+      tune: game.highlights.playing ? 'reel' : playing && game.state !== 'menu' && game.state !== 'lobby' && !game.sandbox.active ? 'match' : 'menu',
       intensity: game.musicIntensity(),
-      duck: game.paused ? 0.35 : game.highlights.playing ? 0.4 : !victory.hidden ? 0.55 : playing && game.player && !game.player.alive ? 0.7 : 1,
+      cue: game.highlights.playing ? (b) => game.highlights.playing?.cue(b) : null, // (1.0: what the reel wants played at a beat)
+      duck: game.paused ? 0.35 : game.highlights.playing ? 1 : !victory.hidden ? 0.55 : playing && game.player && !game.player.alive ? 0.7 : 1,
     });
     tips.update(dt, playing); // (0.89)
     const spec = playing && game.spectator.active; // watching: free the mouse for the spectator bar, no touch controls
@@ -1780,7 +1783,9 @@ async function boot() {
     if (busy) skipped++;
     else {
       ready?.(); // (0.98: the governor's next look, a little of it each frame: changeTier)
-      if (composer) composer.render(dt); else renderer.render(scene, camera);
+      // (1.0) a highlight reel looks like a film, where there's power for it: not on Low, nor the lower tiers, nor where it's slow
+      cinema.on = !!game.highlights.playing && quality.name !== 'Low' && extrasOn && cinema.ok(now - lastRaw);
+      if (cinema.on) cinema.draw(scene, camera, !!composer, !!quality.bloom, now / 1000); else { if (cinema.pic) cinema.dispose(); if (composer) composer.render(dt); else renderer.render(scene, camera); }
       game.camfx.drawLines(renderer); // (0.87) speed lines over the finished frame, while you're fast
       drawn++; if (dark) { dark = false; document.documentElement.classList.remove('dark'); } // (0.99)
       if (fenced) { const f = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); if (f) { fences.push(f); fenceAt.push(now); gl.flush(); } } // (sent now, or it never finishes)
@@ -1790,7 +1795,7 @@ async function boot() {
 
     const raw = (now - lastRaw) / 1000; lastRaw = now; // (the real time between frames, for the governor)
     if (dt > 0) fpsEma += (1 / dt - fpsEma) * 0.05;
-    if (!fenced && !document.hidden) gov.frame(raw);
+    if (!fenced && !document.hidden && !cinema.on) gov.frame(raw);
     if (document.hidden) doneAt = 0; // (back from the background: no huge gap)
     pacer.free = fences.length < 2 && performance.now() - now < 600 / pacer.hz; // (0.98: was there time to spare? see Pacer.due)
     // where it settled (unchanged for 20 s) is where the next game starts
