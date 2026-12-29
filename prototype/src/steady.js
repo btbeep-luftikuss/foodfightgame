@@ -22,7 +22,7 @@ export function watchPicture(canvas, lost, back) {
   canvas.addEventListener('webglcontextlost', (e) => {
     e.preventDefault(); // (asks to have them back)
     if (box) return;
-    box = document.createElement('div'); box.className = 'lost'; box.setAttribute('role', 'status');
+    box = document.createElement('div'); box.className = 'gfx-lost'; box.setAttribute('role', 'status');
     box.innerHTML = '<b>One moment</b><span>Getting the picture back…</span>';
     document.body.append(box);
     timer = setTimeout(() => { // (they aren't coming)
