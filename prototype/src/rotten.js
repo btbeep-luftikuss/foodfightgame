@@ -21,7 +21,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { rand, clamp, groundHeight, forwardOf, hasLineOfSight, raycastWorld, FLOOR_BOUNDS } from './core.js';
 import { dress } from './skins.js';
-import { HEAD_C, BONE_REST, headPoint } from './human.js';
+import { HEAD_C, BONE_REST } from './human.js';
 
 // Zones to win, seconds to claim one alone, its radius, how fast an empty one fades, how fast a Rotten Titan in it
 // undoes it, seconds before a caught Titan gets up (back), before a burst one is back (burst), the Rotten's colour,
@@ -492,12 +492,11 @@ export class Rot {
     const was = a.rotLook || 0, rig = a.rig, K = want ? kindOf(a) : null;
     if (!was) a.rotScale = rig.object.scale.x;
     a.rotLook = want;
-    dress(rig, a.skinId, K ? { ...a.who, rotten: true, tone: K.tone, hairColor: '#4f5a26', iris: '#ffe23a' } : a.who);
+    dress(rig, a.skinId, K ? { ...a.who, rotten: true, tone: K.tone } : a.who);
     rig.object.scale.setScalar((a.rotScale || 1) * (K ? K.size : 1));
     if (a.shrooms) { for (const m of a.shrooms) m.parent?.remove(m); a.shrooms = null; }
     if (K) {
-      rig.chefHat.visible = false;
-      const G = shrooms(K), boss = K.id === 'mould';
+      const G = { head: headShrooms(K, a.skinId, rig.wearLo || rig.wear), chest: shrooms(K) }, boss = K.id === 'mould';
       a.shrooms = ['head', 'chest'].map((n) => { const m = new THREE.Mesh(G[n], shroomMat()); m.castShadow = !!rig.shadows; if (boss) m.userData.boss = true; rig.bones[n].add(m); return m; });
     }
     rig.setShadows(rig.shadows);
@@ -655,20 +654,32 @@ function shroom(r, cap) {
   }
   return mergeGeometries(parts);
 }
-// A kind's mushrooms: on the head and on the shoulders and back (in those bones' own space).
+// A kind's mushrooms: on the shoulders and back, and on the head (each in that bone's own space).
 export const warmKinds = () => KINDS.map((K) => () => shrooms(K)); // (1.2: made ahead: warmup.js)
+const sizeOf = (K) => (K.id === 'mould' ? 1.45 : K.id === 'lump' ? 1.2 : 1), UP = new THREE.Vector3(0, 1, 0);
+const growOn = (K, list, bone) => mergeGeometries(list.map(([p, n, r]) => shroom(r * sizeOf(K), K.cap).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(UP, n.normalize())).translate(p.x - bone.x, p.y - bone.y, p.z - bone.z)));
 function shrooms(K) {
   let S = SHROOMS.get(K.id);
   if (S) return S;
-  const up = new THREE.Vector3(0, 1, 0), big = K.id === 'mould' ? 1.45 : K.id === 'lump' ? 1.2 : 1;
-  const grow = (list, bone) => mergeGeometries(list.map(([p, n, r]) => shroom(r * big, K.cap).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(up, n.normalize())).translate(p.x - bone.x, p.y - bone.y, p.z - bone.z)));
-  const onHead = (x, y, z, r) => { const p = headPoint(x, y, z).clone(), n = p.clone().sub(HEAD_C); n.y += 0.06; return [p.addScaledVector(n.clone().normalize(), 0.01), n, r]; };
-  const head = [onHead(0.62, 0.72, 0.1, 0.075), onHead(-0.5, 0.85, -0.15, 0.1), onHead(-0.85, 0.42, 0.2, 0.05), onHead(0.3, 0.75, -0.6, 0.065)];
-  if (K.id === 'mould') head.push(onHead(0.08, 0.99, 0.05, 0.15), onHead(0.9, 0.25, -0.1, 0.05));
   const V = (x, y, z) => new THREE.Vector3(x, y, z);
-  const chest = [[V(0.17, 1.45, -0.03), V(0.5, 1, -0.2), 0.075], [V(-0.18, 1.44, -0.05), V(-0.6, 1, -0.4), 0.06], [V(-0.06, 1.33, -0.13), V(-0.2, 0.7, -1), 0.09], [V(0.1, 1.2, -0.13), V(0.3, 0.5, -1), 0.06]];
-  S = { head: grow(head, BONE_REST.head), chest: grow(chest, BONE_REST.chest) };
+  S = growOn(K, [[V(0.17, 1.45, -0.03), V(0.5, 1, -0.2), 0.075], [V(-0.18, 1.44, -0.05), V(-0.6, 1, -0.4), 0.06], [V(-0.06, 1.33, -0.13), V(-0.2, 0.7, -1), 0.09], [V(0.1, 1.2, -0.13), V(0.3, 0.5, -1), 0.06]], BONE_REST.chest);
   SHROOMS.set(K.id, S);
+  return S;
+}
+// (1.3) Every skin has a head of its own: a ray from outside finds where each mushroom stands on it.
+const SPOTS = [[0.62, 0.72, 0.1, 0.075], [-0.5, 0.85, -0.15, 0.1], [-0.85, 0.42, 0.2, 0.05], [0.3, 0.75, -0.6, 0.065]], BOSS_SPOTS = [[0.08, 0.99, 0.05, 0.15], [0.9, 0.25, -0.1, 0.05]];
+function headShrooms(K, skin, wear) {
+  const key = `${K.id}|${skin}`; let S = SHROOMS.get(key);
+  if (S) return S;
+  const ray = new THREE.Raycaster(), solid = new THREE.Mesh(wear.geometry, new THREE.MeshBasicMaterial()), list = [];
+  for (const [x, y, z, r] of K.id === 'mould' ? [...SPOTS, ...BOSS_SPOTS] : SPOTS) {
+    const d = new THREE.Vector3(x, y, z).normalize(); ray.set(HEAD_C.clone().addScaledVector(d, 0.6), d.clone().negate()); ray.far = 0.55;
+    const hit = ray.intersectObject(solid)[0]; if (!hit) continue;
+    list.push([hit.point.addScaledVector(d, -0.006), hit.face.normal.clone().lerp(d, 0.4).setY(Math.max(0.1, hit.face.normal.y + 0.3)), r]);
+  }
+  solid.material.dispose();
+  S = list.length ? growOn(K, list, BONE_REST.head) : new THREE.BufferGeometry();
+  SHROOMS.set(key, S);
   return S;
 }
 // The fridge: cream enamel, a chrome handle, its door on a hinge, a cold light and food on the shelves inside.

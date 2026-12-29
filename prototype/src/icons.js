@@ -135,7 +135,8 @@ export class Icons {
     j.size = j.skin ? 192 : 128; // (2x, for sharp cards)
     if (j.skin) {
       const rig = j.rig = titanPreview(of); j.o = rig.object; j.o.rotation.y = 0.42; this.trash.push(rig.material); // (its shader is every outfit's: thrown away with the last)
-      j.eye.set(0, 1.08, 4.35);
+      const top = rig.tall + 0.04, low = 0.98, half = Math.max(0.6, (top - low) / 2); // (1.3: from the waist up, so you see their face; hats and all)
+      j.at.set(0, low + half, 0); j.eye.set(0, low + half + 0.12, half / Math.tan(THREE.MathUtils.degToRad(15)) + 0.15);
     } else {
       j.o = kind === 'ut' ? makeUtensilMesh(of) : makeFoodMesh(of);
       const p = kind === 'ut' ? [0.25, -0.5, -0.5] : POSE[of] || [0.3, 0.4, 0]; j.o.rotation.set(p[0], p[1], p[2]);

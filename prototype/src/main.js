@@ -677,8 +677,8 @@ async function boot() {
       if (w && (cv.width !== Math.round(w * r.getPixelRatio()) || cv.height !== Math.round(h * r.getPixelRatio()))) {
         r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
       }
-      const dist = cam.aspect < 0.9 ? 7 : 5.7; // room for tall hats and the wave
-      cam.position.set(0, 1.18, dist); cam.lookAt(0, 1.06, 0);
+      const tall = stage.tall || 2.1, dist = Math.max(cam.aspect < 0.9 ? 7 : 5.7, (tall + 0.3) / 0.425); // room for tall hats (1.3: however tall) and the wave
+      cam.position.set(0, tall / 2 + 0.12, dist); cam.lookAt(0, tall / 2, 0);
       if (stage.drag === null) { stage.vel += (0.45 - stage.vel) * Math.min(1, dt * 2); stage.spin += stage.vel * dt; }
       if (stage.rig) {
         stage.rig.object.rotation.y = stage.spin;
@@ -691,7 +691,8 @@ async function boot() {
   function showOnStage(id) {
     if (!stage) return;
     if (stage.rig) { stage.scene.remove(stage.rig.object); stage.rig.material.dispose(); }
-    stage.rig = titanPreview(id);
+    stage.rig = titanPreview(id, undefined, 1);
+    stage.tall = stage.rig.tall;
     stage.scene.add(stage.rig.object);
     stage.waveUntil = stage.t + 1.8;
     // (0.52) straight into the turntable's pose (its first frames bent it double at the waist)

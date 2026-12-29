@@ -9,7 +9,8 @@ import { FOODS, makeFoodMesh, BAT_T } from './foods.js';
 import { dress } from './skins.js';
 import { Utensils } from './utensils.js';
 import { makeUtensilMesh, utensilHold } from './utensil-models.js';
-import { HumanRig, SKIN_TONES, HAIR_COLORS, HAIR_STYLES, IRIS_COLORS, SHOE_COLORS, BEARDS, pick } from './human.js';
+import { HumanRig, SHOE_COLORS, pick } from './human.js';
+import { clothSize } from './cloth.js';
 import { newUltAnim, ultWeight, ultSquash, ultLeft, ultHold, throwStyle, toolUse, ULT_BURST, STRIKE, LIFT_THROW } from './ultanim.js';
 import { STYLE } from './splatart.js';
 
@@ -48,10 +49,10 @@ function glintTexture() {
 let GLINT_TEX = null;
 
 // A standing Titan wearing a skin, for the Locker (thumbnails and the turntable).
-const SHOWCASE = { tone: SKIN_TONES[1], hairColor: HAIR_COLORS[1], hairStyle: 'short', iris: IRIS_COLORS[2], shoes: SHOE_COLORS[0], beard: null, baseColor: '#ff9a1f' };
-export function titanPreview(skinId, who = SHOWCASE) {
+const SHOWCASE = { shoes: SHOE_COLORS[0], baseColor: '#ff9a1f' };
+export function titanPreview(skinId, who = SHOWCASE, cloth = 0.5) { // cloth: how finely the clothes are painted (1: up close)
   const rig = new HumanRig({ lod: false });
-  dress(rig, skinId, who);
+  clothSize.k = cloth; try { dress(rig, skinId, who); } finally { clothSize.k = 0.5; }
   rig.pose({ t: 0, onGround: true, snap: true }, 1 / 60);
   return rig;
 }
@@ -105,13 +106,10 @@ export class Actor {
     const root = new THREE.Group();
     const body = new THREE.Group();
     root.add(body);
-    // Each Titan is a person (skin tone, hair, eyes, sneakers, maybe a beard, a little taller or shorter);
-    // the skin they wear sets the clothes and costume. See human.js and skins.js.
+    // Each Titan has shoes of their own and is a little taller or shorter; the skin they wear sets the rest: a head
+    // made of food (1.3: heads.js), the clothes and costume. See human.js and skins.js.
     this.baseColor = this.color;
-    this.who = {
-      tone: pick(SKIN_TONES), hairColor: pick(HAIR_COLORS), hairStyle: pick(HAIR_STYLES), iris: pick(IRIS_COLORS),
-      shoes: pick(SHOE_COLORS), beard: Math.random() < 0.3 ? pick(BEARDS) : null, baseColor: this.color,
-    };
+    this.who = { shoes: pick(SHOE_COLORS), baseColor: this.color };
     this.rig = new HumanRig({ lod: true });
     this.rig.object.scale.setScalar(rand(0.96, 1.04));
     body.add(this.rig.object);
@@ -859,7 +857,7 @@ export class Actor {
     if (!this.isFrozen()) this.walkPhase += dt * (moving ? speed * 1.7 * (this.back ? -1 : 1) : this.turnK * 7);
 
     // Level of detail: the full model (fingers, eyelids, laces) up close, a 1.5k-vertex one further away.
-    const d2 = camera.position.distanceToSquared(this.pos), lodR = this.game.quality.name === 'Low' ? 14 : 30;
+    const d2 = camera.position.distanceToSquared(this.pos), lodR = this.game.quality.name === 'Low' ? 14 : 22; // (1.3: from 30: the heads and outfits have more to them)
     this.rig.setNear(d2 < lodR * lodR);
     this.armT = Math.max(0, this.armT - dt);
     const food = this.selectedFood();
