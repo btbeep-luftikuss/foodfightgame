@@ -63,6 +63,19 @@ You play one Tiny Titan against 11 bots across the whole Grand Kitchen. You drop
 
 ## Run it
 
+**Version 0.98: smarter bots, livelier Titans, smoother running** (`src/bots.js`, `src/nav.js`, `src/ultanim.js`, `src/viewmodel.js`, `src/human.js`, `src/actors.js`, `src/shadows.js`, `src/stainview.js`, `src/glow.js`, `src/warmup.js`)
+
+- **Bots think before they throw:** they check that the food can get there (over the arc, straight, or along the floor). If something is in the way they pick another food or step to a side that's open. They don't roll melons at someone up on a counter, or throw at someone who just came back and can't be hurt yet.
+- **Bots look after themselves:** they step out of a throw's line on the right side (it was a coin toss), hop over rolling melons and cheese wheels, go round peels, fires, webs and spikes they have noticed (never all of them), and don't start on a meal or an errand right after someone near has hit them.
+- **Bots follow through:** they finish an errand before starting another, go and look where you went when you slip out of sight, finish off whoever is frozen, tripped or nearly out, set up combos (ice, then the big one; juice, then the chili), and in teams help a teammate and go for the same target.
+- **Not harder, only less silly:** aim, reaction times and how many go for you at once are as before, and nobody sees through walls.
+- **A way marked as blocked opens again** after 25 s (it may only have been someone standing there).
+- **Measured,** old and new bots mixed in the same matches: throws into a wall went from 8-14% to 7-9%. The new ones won more often in Classic in the restaurant (Medium) and the backyard (Hard) and in Hard team matches, and about as often on Easy, in Medium team matches and in King of the Utensil. They eat more often, and are still interrupted as often as before (about 1 meal in 8). Matches last as long as before (Classic on Medium: 227 s on average over 28 matches, 236 s over 25 with the old bots). Gone Rotten: the Fresh won 58 of 94 (with the old bots 60 of 99).
+- **Your hands:** every food has its own throw (overarm, sidearm, a dart, a two-handed heave, a squeeze, a flick, a spin). In a super move both hands come in and really squash the food, with pulp strings between the palms. Food grows out of the hand it leaves, utensils are swung, chopped and pumped, a cheese shield is held up in both palms and jolts when it's hit, and bites are taken out of what you eat.
+- **Everyone else:** legs and hips follow the way a Titan runs (sideways, backwards, turning on the spot), food is carried at the waist, a double jump is a somersault, a launch pad a star flip. Titans flail when they're sent flying, slip and get up properly, slap out flames, eat in three bites and win with one of three dances. Online players show all of it too: nothing extra is sent.
+- **Smoother running:** only the splats in view are drawn, the shadows of things that don't move are kept, the glow takes one pass, and the heavy work is done before the fight (in the menu and the drop) instead of in the middle of it. A slow device now gets the full look with fewer pixels before anything is taken away.
+- **Measured** on the test machine (no graphics card, so only the comparison counts), the same frozen scene from the same four views: High draws in 151 ms instead of 182, Low in 71 instead of 74. Not tried on a real phone or graphics card.
+
 **Version 0.97: Gone Rotten, made over** (`src/rotten.js`, new; `src/arena.js`, `src/bots.js`, `src/human.js`, `src/net.js`, and small hooks elsewhere)
 
 - **Why:** the Fresh could only run (nothing hurt the Rotten), and the Rotten played like everyone else. Games with a similar hunt give the hunted a way to fight back, give the hunters moves of their own, and end on a last stand or an escape.

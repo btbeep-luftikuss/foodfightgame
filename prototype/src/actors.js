@@ -23,7 +23,7 @@ export const MAX_HP = 200;
 const RADIUS = 0.45, HEIGHT = 1.95;
 const _v = new THREE.Vector3(), _f = new THREE.Vector3(), _r = new THREE.Vector3();
 const _dd = new THREE.Vector3(), _dc = new THREE.Vector3(), _pc = new THREE.Vector3();
-const _hq = new THREE.Quaternion(), _hr = new THREE.Quaternion(), _hm = new THREE.Vector3(), _hn = new THREE.Vector3(), sstep01 = (t) => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
+const _UP = new THREE.Quaternion(Math.SQRT1_2, 0, 0, Math.SQRT1_2), _hq = new THREE.Quaternion(), _hr = new THREE.Quaternion(), _hm = new THREE.Vector3(), _hn = new THREE.Vector3(), sstep01 = (t) => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
 const PAD_EASE = 0.15; // (0.88) seconds to ease a launch from the pad's rim onto its arc from the middle
 const SQUASH_T = 0.16; // (0.95) seconds a solid hit squashes them for
 const _poseSph = new THREE.Sphere(), _us = new THREE.Vector3();
@@ -895,20 +895,28 @@ export class Actor {
       // (0.98) thrown food is gone from the hand, and the next comes up a moment later; a bite is a bite out of it; a
       // super move holds it between both hands, and smashes it to nothing
       const A = this.ultA && this.ultA.id === this.heldId ? this.ultA : null, st = throwStyle(this.heldId), left = A ? ultLeft(A) : 1;
-      const up = this.thrT < 0.45 && st !== 'squeeze' && st !== 'quick' && !this.charging && !food?.auto ? clamp((this.thrT - 0.25) / 0.14, 0, 1) : 1, eu = this.eat ? this._eatU() * 3 : 0;
+      const up = this.panT < 0.75 ? clamp((this.panT - 0.55) / 0.2, 0, 1) : this.thrT < 0.45 && st !== 'squeeze' && st !== 'quick' && !this.charging && !food?.auto ? clamp((this.thrT - 0.25) / 0.14, 0, 1) : 1, eu = this.eat ? this._eatU() * 3 : 0;
       if (left <= 0) this.regrow = 0; else if (!A) this.regrow = Math.min(1, (this.regrow ?? 1) + dt * 6);
       const k = A ? 1 + (ultSquash(A) - 1) * ultWeight(A) * 0.8 : 1, s = (this.heldS || 0.7) * up * (A ? 1 : this.regrow ?? 1) * (1 - 0.26 * Math.floor(eu + 0.6)) * (this.winT >= 0 ? clamp(1 - this.winT * 5, 0, 1) : 1) * (A && left > 0 ? 0.5 + 0.5 * left : 1);
       this.heldMesh.visible = !this.shieldUp && s > 0.02 && left > 0;
       const o = 1 / Math.sqrt(k); this.heldMesh.scale.set(s * (A?.kind === 'clap' ? k : o), s * (A?.kind === 'clap' ? o : k), s * o); // (a clap flattens it from the sides, a slam from the top)
-      const R = this.heldMesh.userData.at ||= this.heldMesh.position.clone(), Q = this.heldMesh.userData.turn ||= this.heldMesh.quaternion.clone(), w = A && A.kind !== 'lift' ? ultWeight(A) * clamp((A.t - 0.02) / 0.1, 0, 1) : 0;
+      const R = this.heldMesh.userData.at ||= this.heldMesh.position.clone(), Q = this.heldMesh.userData.turn ||= this.heldMesh.quaternion.clone(), w = A ? ultWeight(A) * clamp((A.t - 0.02) / 0.1, 0, 1) : 0, lift = A?.kind === 'lift';
       if (w > 0 && inView) { // between the hands: both of them
         this.rig.handAnchorL.updateWorldMatrix(true, false); this.rig.handAnchorR.updateWorldMatrix(true, false);
-        _hm.setFromMatrixPosition(this.rig.handAnchorL.matrixWorld).add(_hn.setFromMatrixPosition(this.rig.handAnchorR.matrixWorld)).multiplyScalar(0.5);
+        _hm.setFromMatrixPosition(this.rig.handAnchorR.matrixWorld);
+        if (lift) _hm.y += 0.32; else _hm.add(_hn.setFromMatrixPosition(this.rig.handAnchorL.matrixWorld)).multiplyScalar(0.5); // (a lifted one: up out of the raised fist)
         this.heldMesh.position.copy(R).lerp(this.rig.handAnchorR.worldToLocal(_hm), w);
-        this.body.getWorldQuaternion(_hq); this.rig.handAnchorR.getWorldQuaternion(_hr).invert().multiply(_hq); this.heldMesh.quaternion.copy(Q).slerp(_hr, w); // (square to the body)
+        this.body.getWorldQuaternion(_hq); if (lift && A.id === 'carrot') _hq.multiply(_UP); this.rig.handAnchorR.getWorldQuaternion(_hr).invert().multiply(_hq); this.heldMesh.quaternion.copy(Q).slerp(_hr, w); // (square to the body; a lifted one tip up)
       } else { this.heldMesh.position.copy(R); this.heldMesh.quaternion.copy(Q); }
     }
     this.shieldMesh.visible = this.shieldUp;
+    if (this.shieldUp) { // (0.98) swung up into both palms (it stood out of reach in front of them), and it jolts when it's hit
+      this.shK = Math.min(1, (this.shK || 0) + dt * 7);
+      if (this.shieldHp < (this.shWas ?? 0) - 0.5) this.shJolt = 1;
+      this.shWas = this.shieldHp; this.shJolt = Math.max(0, (this.shJolt || 0) - dt * 6);
+      const q = this.shK, u = 1 - (1 - q) ** 3 + 0.12 * Math.sin(Math.PI * q);
+      this.shieldMesh.scale.setScalar(0.8 + 1.3 * u); this.shieldMesh.position.set(0, 0.7 + 0.3 * u, 0.75 + 0.42 * u - 0.12 * this.shJolt * Math.cos(this.shJolt * 9)); this.shieldMesh.rotation.z = (1 - u) * 1.2;
+    } else this.shK = 0;
 
     this.hitFlash = Math.max(0, this.hitFlash - dt * 6);
     const burnGlow = this.isBurning() ? 0.25 + 0.15 * Math.sin(t * 20) : 0;

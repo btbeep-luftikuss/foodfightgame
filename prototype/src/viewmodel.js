@@ -118,6 +118,8 @@ export class ViewModel {
   }
 
 
+  // (0.98) an upright phone sees less to the sides: the shield is smaller and lower there, or it hid half the screen
+  _slim() { return Math.min(1, Math.max(0.66, 0.42 + 0.58 * this.camera.aspect)); }
   // How a food sits in the hand (worked out once for each): how far its surface is from its middle towards the palm, and
   // the mean half-size of its box (a hand clapping it meets it there).
   _fit(id) {
@@ -278,7 +280,7 @@ export class ViewModel {
     if (A && A.hitAt > 0 && A.t >= A.hitAt && !A.fpHit) { A.fpHit = true; this._smack(A, this.foodR, ultSquash(A), player); }
     this._fx(dt, player, A && A.kind === 'clap' ? A : null);
     if (this.held) {
-      const left = A && A.id === this.heldId ? ultLeft(A) : 1, sz = heldScale(this.heldId) * bites * (how2 === 'shield' ? mix(1, 2.1, w) : 1) * Math.max(0.001, left > 0 ? 0.4 + 0.6 * left : 0);
+      const left = A && A.id === this.heldId ? ultLeft(A) : 1, sz = heldScale(this.heldId) * bites * (how2 === 'shield' ? mix(1, 2.1 * this._slim(), w) : 1) * Math.max(0.001, left > 0 ? 0.4 + 0.6 * left : 0);
       if (sz !== this.held.scale.x) this.held.scale.setScalar(sz);
       this.held.visible = !away && left > 0;
       const rot = how(this.heldId)[2];
@@ -401,8 +403,8 @@ export class ViewModel {
       else if (A.kind === 'shake') face = _face.setFromEuler(_e.set(0.1 + D.tw, 0.5, D.roll));
     } else if (kind === 'shield') { D.keep = 0.45; // (0.98) the wheel held up in both palms, its face to you; it jolts when it's hit, and sinks and trembles as it wears out
       const hp = player.shieldHp ?? 100; if (hp < this.shHp - 0.5) this.jolt = 0; this.shHp = hp; this.jolt += dt;
-      const j = Math.exp(-this.jolt * 8) * Math.cos(this.jolt * 34), worn = 1 - clamp01(hp / 60); r = this._fit('cheese').R * 2.02;
-      D.C.set(0.02 + 0.004 * worn * Math.sin(this.t * 40) + this.bp.x * 0.6, -0.4 + this.bp.y + this.cn.y - 0.03 * worn, -0.86 + 0.1 * j + this.cn.z); D.nR.set(-1, 0.2, -0.12); D.nL.set(1, 0.2, -0.12); D.fr = D.fl = 0; D.tw = 0.14 * j + this.cr.x * 0.5; D.roll = this.look.x + 0.05 * j;
+      const j = Math.exp(-this.jolt * 8) * Math.cos(this.jolt * 34), worn = 1 - clamp01(hp / 60); const sl = this._slim(); r = this._fit('cheese').R * 2.02 * sl;
+      D.C.set(0.02 + 0.004 * worn * Math.sin(this.t * 40) + this.bp.x * 0.6, -0.4 - (1 - sl) * 0.42 + this.bp.y + this.cn.y - 0.03 * worn, -0.86 + 0.1 * j + this.cn.z); D.nR.set(-1, 0.2, -0.12); D.nL.set(1, 0.2, -0.12); D.fr = D.fl = 0; D.tw = 0.14 * j + this.cr.x * 0.5; D.roll = this.look.x + 0.05 * j;
       D.side = 0; D.L.copy(D.C); D.L.x -= r + 0.012;
       face = _face.setFromEuler(_e.set(Math.PI / 2 - 0.12 + D.tw, 0, 0.3)); face.premultiply(_qx.setFromEuler(_e.set(0, 0, D.roll)));
     } else if (kind === 'bat') { D.keep = 0.8; // both fists on the cucumber, wound up over the right shoulder, swung level through the front, and round
