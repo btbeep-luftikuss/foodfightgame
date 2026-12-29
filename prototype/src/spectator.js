@@ -518,7 +518,7 @@ export class Spectator {
       cam.lookAt(cam.position.x, SNAP_TOP - 10, cam.position.z);
       cam.updateMatrixWorld();
       const hide = (o) => { if (o && o.visible) { o.visible = false; hidden.push(o); } };
-      for (const o of scene.children) if (o !== world.scene) hide(o);
+      for (const o of scene.children) if (o !== world.scene && !o.isLight) hide(o); // (lights stay: 0.98)
       hide(world.tideMesh); hide(world.shaft); hide(world.motes);
       r.setRenderTarget(null); r.shadowMap.needsUpdate = false;
       scene.background = new THREE.Color(FLOOR_TINT[world.mapId] || FLOOR_TINT.kitchen);

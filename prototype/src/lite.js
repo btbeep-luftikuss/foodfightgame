@@ -21,6 +21,7 @@
 // in one go but spread over the map (the food on the floor, the launch pads; flagged userData.each) are tested one by
 // one: those in view are moved to the front of the list, and only they are drawn.
 import * as THREE from 'three';
+import { sendFirst } from './core.js';
 const _sph = new THREE.Vector3(), _fr = new THREE.Frustum(), _pv = new THREE.Matrix4(), _im = new THREE.Matrix4(), _ball = new THREE.Sphere();
 
 // what a stand-in copies from its material: every frame (cheap) / when the material changes (its version)
@@ -30,6 +31,29 @@ const ONCE = ['depthTest', 'blending', 'vertexColors', 'fog', 'toneMapped', 'col
 const MAPS = ['map', 'alphaMap', 'emissiveMap', 'aoMap', 'aoMapIntensity', 'lightMap', 'lightMapIntensity', 'normalMap', 'normalScale', 'bumpMap', 'bumpScale'];
 const baseCompile = THREE.Material.prototype.onBeforeCompile;
 const SHINE_ONLY = /^(juicy|look$|utensil-glass)/; // (0.94) shader patches that do nothing to matte shading, or that it does without (the fine grain of a surface): there they all share the plain program (fewer to compile as the tier changes)
+
+// (0.98) The full materials take that soft light from the nine colours too, and look the picture up for their shine alone.
+{
+  const C = THREE.ShaderChunk, swap = (k, a, b) => { if (!C[k].includes(a)) console.warn('lite: three.js has changed: ' + k); C[k] = C[k].replace(a, b); };
+  swap('lights_pars_begin', 'vec3 irradiance = shGetIrradianceAt( worldNormal, lightProbe );', `if ( ! ( dot( worldNormal, worldNormal ) > 0.5 ) ) worldNormal = vec3( 0.0, 1.0, 0.0 ); // (a sliver with no direction: "not a number", which the glow would spread over the whole screen)
+	vec3 irradiance = shGetIrradianceAt( worldNormal, lightProbe );`);
+  swap('lights_fragment_begin', '#if defined( USE_LIGHT_PROBES )', '#if defined( USE_LIGHT_PROBES ) && ! ( defined( STANDARD ) && defined( USE_ENVMAP ) )');
+  swap('lights_fragment_maps', 'iblIrradiance += getIBLIrradiance( geometryNormal );', `#if defined( USE_LIGHT_PROBES ) && defined( STANDARD )
+				iblIrradiance += max( vec3( 0.0 ), getLightProbeIrradiance( lightProbe, geometryNormal ) );
+			#else
+				iblIrradiance += getIBLIrradiance( geometryNormal );
+			#endif`);
+}
+
+// (0.98) Solid things nearest first, so what they cover is thrown away before it is worked out (three.js goes material
+// by material, and all the merged scenery stood at the same distance to it: the lawn and the walls were often worked
+// out in full, then painted over). In steps of distance, by material within a step: changing materials costs too.
+// Something wide (a floor, a wall) counts as further off than its nearest edge: it lies behind what stands on it. The
+// sky (renderOrder below 0) comes after everything solid. o.nearBy is set for each draw in begin(); things of other scenes don't have it.
+export function nearFirst(a, b) {
+  return (a.renderOrder < 0) - (b.renderOrder < 0) || a.groupOrder - b.groupOrder || a.renderOrder - b.renderOrder || (a.object.nearBy || 0) - (b.object.nearBy || 0) || a.material.id - b.material.id || a.materialVariant - b.materialVariant || a.z - b.z || a.id - b.id;
+}
+const step = (d) => Math.round(2 * Math.log2(1 + Math.max(0, d) / 4)); // (0, 1, 2 ... at 0, 2, 4, 7, 12, 19, 28 m ...)
 
 // The copies of an instanced mesh that the camera can see, to the front of its list: returns how many.
 function packSeen(o) {
@@ -45,7 +69,7 @@ function packSeen(o) {
     }
     n++;
   }
-  if (moved) { o.instanceMatrix.needsUpdate = true; if (C) o.instanceColor.needsUpdate = true; }
+  if (moved) { sendFirst(o.instanceMatrix, o.count); if (C) sendFirst(o.instanceColor, o.count); }
   return n;
 }
 
@@ -58,15 +82,23 @@ export class LiteShading {
     this.packed = []; // instanced meshes drawing fewer copies than they have, and how many they have
     this.fill = new THREE.AmbientLight('#fff4e8', 0); // added to the scene while it draws
     this.cullPx = 0; this.hidden = []; this.culled = 0;
+    this.probe = new THREE.LightProbe(); this.env = null; // (0.98) the soft light of the map's reflections as nine colours (look.js softLight): the picture itself is put aside while the stand-ins draw, they took nothing else from it
   }
   setLevel(level) { this.level = level; }
+  // (0.98) For the shadows (shadows.js), which are drawn once the list of what's in view is made: everything that was
+  // left out of it back for a moment (on), then away again.
+  all(on) {
+    for (const o of this.hidden) o.visible = on;
+    const pk = this.packed; for (let i = 0; i < pk.length; i += 2) { const n = pk[i].count; pk[i].count = pk[i + 1]; pk[i + 1] = n; }
+  }
 
   // Around a draw of `scene`: in (swap), out (swap back).
-  begin(scene, camera, heightPx, casting = false) { // casting: this draw also redraws the shadows, which need what's behind you too
+  begin(scene, camera, heightPx) {
     if (this.swapped.length || this.hidden.length || this.packed.length) return;
     const lite = this.level > 0, cull = this.cullPx > 0 && camera?.isPerspectiveCamera;
+    this._soft(scene, lite);
     if (!lite && !cull) return;
-    const env = scene.environment ? (scene.environmentIntensity ?? 1) * (scene.environment.userData.fill ?? 1) : 0;
+    const E = this.probe.of, env = E ? (scene.environmentIntensity ?? 1) * (E.userData.fill ?? 1) : 0;
     if (lite) {
       this.fill.intensity = 0.95 * env; // the light the environment map gave: an even fill ...
       scene.add(this.fill);
@@ -75,13 +107,14 @@ export class LiteShading {
     const sw = this.swapped, lights = this.lights, hid = this.hidden;
     // pixels across per metre of size at a metre away: half the drawing height over tan(half the field of view)
     const k = cull ? heightPx / Math.tan((camera.fov * Math.PI) / 360) / (this.cullPx * (camera.zoom || 1)) : 0, cp = camera?.position;
-    const boxes = cull && !casting;
+    const boxes = cull;
     if (boxes) { camera.updateWorldMatrix(true, false); _fr.setFromProjectionMatrix(_pv.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse)); }
     scene.traverseVisible((o) => {
       if (boxes && o.isMesh && !o.matrixAutoUpdate && (o.userData.merged || o.userData.liteBatch || (o.userData.world && !o.userData.dyn))) { // (scenery, frozen in place: world.js)
         let q = o.userData.box;
         if (!q) { if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); q = o.userData.box = o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld); }
         if (!_fr.intersectsBox(q)) { o.visible = false; hid.push(o); return; }
+        o.nearBy = step(q.distanceToPoint(cp) + 0.6 * Math.hypot(q.max.x - q.min.x, q.max.z - q.min.z));
       }
       if (boxes && o.isInstancedMesh && o.userData.each && o.count) {
         const n = packSeen(o); if (!n) { o.visible = false; hid.push(o); return; }
@@ -92,6 +125,7 @@ export class LiteShading {
         if (!g.boundingSphere) g.computeBoundingSphere();
         const r = g.boundingSphere.radius * o.matrixWorld.getMaxScaleOnAxis(), d = _sph.copy(g.boundingSphere.center).applyMatrix4(o.matrixWorld).distanceTo(cp);
         if (r * k < d - r && r > 0) { o.visible = false; hid.push(o); return; } // (smaller than cullPx on screen)
+        if (o.matrixAutoUpdate) o.nearBy = step(d - r);
       }
       const m = o.material;
       // a see-through two-sided material is drawn twice a frame by three.js (back, then front), recompiling
@@ -120,6 +154,23 @@ export class LiteShading {
     for (let i = 0; i < L.length; i += 2) L[i].intensity = L[i + 1];
     L.length = 0;
     if (this.fill.parent) scene.remove(this.fill);
+    if (this.env) { scene.environment = this.env; this.env = null; }
+  }
+
+  // (0.98) The probe, kept in step with the map's reflections; lite: their picture put aside until end().
+  _soft(scene, lite) {
+    const E = scene.environment, sh = E?.userData.sh;
+    if (this.probe.of !== E) { this.probe.of = E; if (sh) { this.probe.sh.copy(sh); scene.add(this.probe); } else this.probe.removeFromParent(); }
+    if (!sh) return;
+    this.probe.intensity = scene.environmentIntensity ?? 1;
+    if (lite) { this.env = E; scene.environment = null; }
+  }
+  // (0.98) Only the stand-ins, on these things alone, with the light that goes with them: to have their shaders built
+  // before they are needed (main.js changeTier). end() undoes it.
+  dress(scene, list) {
+    if (!this.level || this.swapped.length) return;
+    this.fill.intensity = 1; scene.add(this.fill); this._soft(scene, true);
+    for (const o of list) if (!Array.isArray(o.material) && o.material.isMeshStandardMaterial) { this.swapped.push(o, o.material); o.material = this._stand(o.material); }
   }
 
   _stand(m) {

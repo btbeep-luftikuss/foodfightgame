@@ -328,9 +328,10 @@ export class Projectiles {
   // Returns true if the projectile is finished.
   _collide(p, food) {
     const game = this.game;
-    const rad = p.radius;
+    const rad = p.radius, all = game.actors; // (0.98: gone through by number: up to 16 times a food a frame, each round trip left rubbish behind)
     // 1) cheese shields block projectiles from the front
-    for (const a of game.actors) {
+    for (let i = 0; i < all.length; i++) {
+      const a = all[i];
       if (!a.alive || !a.shieldUp || a === p.owner || p.roll || p.u === 'oven-mitt' || p.u === 'knife') continue; // a power throw or a knife slice goes straight through
       if (p.remote && SHOOTER_SHOTS.has(p.food) && !a.isRemote) continue; // (0.48: their game decides shield or body)
       forwardOf(a.yaw, _f);
@@ -344,7 +345,8 @@ export class Projectiles {
     // 2) actors: body capsule plus a head sphere for face hits
     const reach = Math.sqrt((p.pos.x - _prev.x) ** 2 + (p.pos.z - _prev.z) ** 2) + rad + 1.2; // (0.53: a quick "anywhere near?" first)
     const yLo = Math.min(_prev.y, p.pos.y) - 2.1 - rad, yHi = Math.max(_prev.y, p.pos.y) + rad + 0.1; // (its body and head reach 0.05 to 2.04 m up, plus the food's size)
-    for (const a of game.actors) {
+    for (let i = 0; i < all.length; i++) {
+      const a = all[i];
       if (!a.alive || p.hitSet.has(a)) continue;
       const qx = a.pos.x - p.pos.x, qz = a.pos.z - p.pos.z;
       if (qx * qx + qz * qz > reach * reach || a.pos.y < yLo || a.pos.y > yHi) continue;

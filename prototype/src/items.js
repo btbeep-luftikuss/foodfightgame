@@ -11,7 +11,7 @@
 // whole map, instead of one mesh per pickup.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { G, groundHeight, resolveHorizontal, rand, withSeed } from './core.js';
+import { G, groundHeight, resolveHorizontal, rand, withSeed, sendFirst } from './core.js';
 import { MAX_HP } from './actors.js';
 import { FOODS, FOOD_IDS, makeFoodMesh, foodParts, randomFoodId, pickupAmmo } from './foods.js';
 
@@ -62,7 +62,7 @@ export class Items {
       this.inst[id] = foodParts(id).map(([geo, mat]) => {
         const im = new THREE.InstancedMesh(geo, mat, CAP);
         im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-        im.frustumCulled = false; im.count = 0;
+        im.frustumCulled = false; im.count = 0; im.userData.each = true; // (0.98: only those in view are drawn: lite.js)
         scene.add(im);
         return im;
       });
@@ -439,10 +439,10 @@ export class Items {
       if (!it.vel && rings < 200) { _m.makeScale(far, 0.3 + (far - 1) * 2.2, far).setPosition(it.pos.x, it.pos.y + 0.06, it.pos.z); this.rings.setMatrixAt(rings, _m); this.rings.setColorAt(rings++, this.ringCol[it.id] || this.ringCol.peel); }
     }
     for (const id of DRAW_IDS) { // (a food with none on the floor isn't drawn at all: an empty draw still costs)
-      for (const im of this.inst[id]) { im.count = fill[id]; im.visible = fill[id] > 0; if (fill[id]) im.instanceMatrix.needsUpdate = true; }
+      for (const im of this.inst[id]) { im.count = fill[id]; im.visible = fill[id] > 0; sendFirst(im.instanceMatrix, fill[id]); }
     }
     this.rings.count = rings;
-    this.rings.instanceMatrix.needsUpdate = this.rings.instanceColor.needsUpdate = true;
+    sendFirst(this.rings.instanceMatrix, rings); sendFirst(this.rings.instanceColor, rings); // (0.98)
   }
 
   reset() {

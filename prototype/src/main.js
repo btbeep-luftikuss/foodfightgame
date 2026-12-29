@@ -33,8 +33,11 @@ import { SSRPass } from 'three/addons/postprocessing/SSRPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { FXAAPass } from 'three/addons/postprocessing/FXAAPass.js';
-import { LiteShading } from './lite.js';
-import { Governor, TIERS } from './governor.js';
+import { LiteShading, nearFirst } from './lite.js';
+import { Governor, Pacer, TIERS } from './governor.js';
+import { ShadowKeeper } from './shadows.js';
+import { Glow, GlowOutput } from './glow.js';
+import { WarmUp } from './warmup.js';
 
 // Screen-space passes can leave a stray NaN pixel (e.g. right at the camera); bloom would smear it across
 // the whole screen, so it is replaced before bloom runs.
@@ -323,7 +326,7 @@ function boot() {
     settings.classList.toggle('online', online);
     syncLevel();
   };
-  game.onMapChange = () => applyQuality(qKey); // fog distance, shadows and atmosphere for the new map
+  game.onMapChange = () => { applyQuality(qKey); warmUp?.map(); }; // fog distance, shadows and atmosphere for the new map
   function start(opts = matchOpts) {
     game.botLevel = botLevel;
     game.setMap(opts.map || mapId); // (0.55: the Test World has its own map)
@@ -1438,7 +1441,7 @@ function boot() {
     const rt = gfx.rt !== 'off' && extrasOn, bloom = quality.bloom && extrasOn; // (the governor's lower tiers drop them)
     if (!bloom && !rt) return null;
     // screen-space passes read depth/normals from their own targets, so MSAA is only used without them
-    const c = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: rt ? 0 : 4 }));
+    const c = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: rt ? 0 : 4, resolveDepthBuffer: rt, storeMultisampledDepthBuffer: rt })); // (0.98: how far things are isn't smoothed too: nothing reads it)
     if (rt) {
       const ssr = new SSRPass({ renderer, scene, camera, width: innerWidth, height: innerHeight, selects: shinyMeshes() });
       ssr.opacity = 0.5; ssr.maxDistance = 40; ssr.thickness = 0.35;
@@ -1459,6 +1462,12 @@ function boot() {
       c.addPass(ao);
     }
     if (rt) c.addPass(new ShaderPass(SanitizeShader));
+    if (bloom && !rt) { // (0.98: added in the last step, not over the whole picture first)
+      const glow = new Glow(new THREE.Vector2(innerWidth / 2, innerHeight / 2), 0.35, 0.3, 1.9);
+      c.addPass(glow); c.addPass(new GlowOutput(glow));
+      c.setPixelRatio(quality.pixelRatio * resScale); c.setSize(innerWidth, innerHeight);
+      return c;
+    }
     if (bloom) c.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth / 2, innerHeight / 2), 0.35, 0.3, 1.9));
     c.addPass(new OutputPass());
     if (rt) c.addPass(new FXAAPass()); // no MSAA with the screen-space passes, so smooth edges afterwards
@@ -1474,18 +1483,21 @@ function boot() {
   const _dbs = new THREE.Vector2();
   const lite = new LiteShading();
   window.__lite = lite; // (for brightness checks)
+  const shadowKeeper = new ShadowKeeper(renderer, game, lite); // (0.98: the scenery's shadows drawn once, on High too)
+  renderer.setOpaqueSort(nearFirst); // (0.98, lite.js)
   const render0 = renderer.render.bind(renderer);
   renderer.render = (s, c) => { // (the match's scene drawn in lite shading when the tier says so, tiny things skipped)
     if (s !== scene) return render0(s, c);
     game.world.liteBatch?.(lite.level === 2); // (the plain scenery as one shape a square at the matte tiers: world.js)
+    game.world.stains?.see(c); // (0.98: only the stains in view: stainview.js)
     if (!lite.level && !lite.cullPx) return render0(s, c);
-    lite.begin(s, c, renderer.getDrawingBufferSize(_dbs).y, renderer.shadowMap.enabled && (renderer.shadowMap.needsUpdate || renderer.shadowMap.autoUpdate));
+    lite.begin(s, c, renderer.getDrawingBufferSize(_dbs).y);
     try { render0(s, c); } finally { lite.end(s); }
   };
   const tierKey = (k) => `tt-tier-${k}`;
   const savedTier = (k) => { try { return Math.max(0, +(localStorage.getItem(tierKey(k)) || 0) | 0); } catch { return 0; } };
   let tierShown = -1, tierSaved = -1;
-  const gov = new Governor({ start: savedTier(qKey), onChange: () => applyTier() });
+  const gov = new Governor({ start: savedTier(qKey), onChange: () => changeTier() }), pacer = new Pacer();
   let resScale = 1, fpsEma = 60;
   const applyScale = () => {
     renderer.setPixelRatio(quality.pixelRatio * resScale);
@@ -1520,19 +1532,70 @@ function boot() {
   }
   // (0.94) Hand the graphics card every shader the next frames need in one go: after a map change and as the lite level
   // changes too, food and tools nobody holds yet included, instead of a hitch at each one's first use.
-  let warm = null;
-  function prepare(all) {
+  let warm = null, warmUp = null; // (0.98: what else first uses need, got ready a little each frame: warmup.js)
+  function prepare(all, just = null) { // (just: one thing, that joined the others: its shader only)
     if (!warm) return;
     const px = lite.cullPx, rt = renderer.getRenderTarget();
     scene.add(warm); warm.updateMatrixWorld(true);
-    lite.cullPx = 0; lite.begin(scene, camera, 1, true);
+    lite.cullPx = 0; lite.begin(scene, camera, 1);
     try {
       if (composer) renderer.setRenderTarget(composer.readBuffer); // (a picture that goes through the effects first is written differently)
-      if (all && !lite.level) renderer.compile(scene, camera); else renderer.compile(warm, camera, scene);
+      if (all && !lite.level) renderer.compile(scene, camera); else renderer.compile(just || warm, camera, scene);
     } catch { /* the first frame will do it */ } finally { renderer.setRenderTarget(rt); lite.end(scene); lite.cullPx = px; scene.remove(warm); }
+  }
+  // (0.98) The governor's next look is made ready behind the one on screen, a little each frame, and only then does the
+  // picture change. (Its shaders were built in the frame it changed in: the very step meant to make the game smoother
+  // froze it first, for seconds on a slow device.) One of each kind of thing: its shader asked for (the driver builds
+  // them on the side), then drawn once on a single dot, which is when many graphics cards do the rest of the work.
+  let ready = null, oneDot = null;
+  function changeTier() {
+    const T = TIERS[gov.tier], was = TIERS[Math.max(0, tierShown)];
+    if (!warm || tierShown < 0 || (T.lite === was.lite && T.shadows === was.shadows && T.extras === was.extras)) { ready = null; gov.hold = false; applyTier(); return; }
+    gov.hold = true;
+    const W = game.world, todo = [], kinds = new Set(), t0 = performance.now(), mats = new Set(), dots = []; let at = 0, more = T.lite === 2; // (the matte tiers' one-piece scenery first: world.js)
+    const add = (o) => { const m = o.material; if (!m || o.isScene) return; for (const x of Array.isArray(m) ? m : [m]) { const k = `${x.uuid}${o.isInstancedMesh ? 1 : 0}${o.isSkinnedMesh ? 1 : 0}${o.receiveShadow ? 1 : 0}`; if (!kinds.has(k)) { kinds.add(k); todo.push(o); return; } } };
+    scene.traverseVisible(add); warm.traverse(add);
+    // these things dressed for the new look and lit as in it, while fn runs
+    const dressed = (part, fn) => {
+      const SM = renderer.shadowMap, sun = W.sun, on = SM.enabled, due = SM.needsUpdate, cast = sun.castShadow, rt = renderer.getRenderTarget(), level = lite.level, bg = scene.background;
+      scene.add(warm); warm.updateMatrixWorld(true); lite.setLevel(T.lite); lite.dress(scene, part); scene.background = null;
+      try {
+        SM.needsUpdate = false; SM.enabled = sun.castShadow = !!quality.shadows && T.shadows;
+        const fx = (quality.bloom || gfx.rt !== 'off') && T.extras; // (a picture that goes through the effects first is written differently)
+        renderer.setRenderTarget(fx ? (oneDot ??= new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 })) : null); fn();
+      } catch { /* the first frame will do it */ } finally { renderer.setRenderTarget(rt); scene.background = bg; SM.enabled = on; SM.needsUpdate = due; sun.castShadow = cast; lite.end(scene); lite.setLevel(level); scene.remove(warm); }
+    };
+    const dot = (part) => dressed(part, () => {
+      const L = 31, keep = part.map((o) => [o, o.layers.mask, o.frustumCulled, o.visible]), eye = camera.layers.mask, lights = [];
+      scene.traverseVisible((o) => { if (o.isLight) { lights.push(o); o.layers.enable(L); } });
+      for (const o of part) { o.layers.enable(L); o.frustumCulled = false; o.visible = true; }
+      camera.layers.set(L); renderer.setViewport(0, 0, 1, 1);
+      try { render0(scene, camera); } finally { renderer.setViewport(0, 0, innerWidth, innerHeight); camera.layers.mask = eye; for (const o of lights) o.layers.disable(L); for (const [o, m, f, v] of keep) { o.layers.mask = m; o.frustumCulled = f; o.visible = v; } }
+    });
+    ready = () => { // called before each frame is drawn (which wipes the dot)
+      const s0 = performance.now(), spent = () => performance.now() - s0 > 3;
+      if (W !== game.world || s0 - t0 > 12000) { ready = null; gov.hold = false; applyTier(); return; }
+      if (more) { for (let i = 0; more && i < 12 && !spent(); i++) if (!W.batchStep()) { more = false; W.batches.forEach(add); } return; }
+      if (at < todo.length) {
+        const part = todo.slice(at, at += 10);
+        dressed(part, () => {
+          for (const m of renderer.compile({ traverse: (f) => part.forEach(f), traverseVisible() {} }, camera, scene)) mats.add(m);
+          for (const o of part) for (const m of Array.isArray(o.material) ? o.material : [o.material]) { // (one dot for each way of drawing, not for each colour)
+            const k = [renderer.properties.get(m).currentProgram?.id, m.side, m.blending, m.transparent, m.depthWrite, m.depthTest, m.polygonOffset, !!o.geometry?.index, Object.keys(o.geometry?.attributes || {})].join();
+            if (!kinds.has(k)) { kinds.add(k); dots.push(o); }
+          }
+        });
+        return;
+      }
+      for (const m of mats) { const p = renderer.properties.get(m).currentProgram; if (!p || p.isReady()) mats.delete(m); }
+      if (mats.size) return;
+      if (dots.length) { dot(dots.splice(0, 2)); return; }
+      ready = null; gov.hold = false; applyTier();
+    };
   }
   // The governor's tier on top of the preset: only what changed is redone (a full re-apply recompiles every shader).
   function applyTier(force = false) {
+    if (force) { ready = null; gov.hold = false; }
     const T = TIERS[gov.tier], was = TIERS[Math.max(0, tierShown)];
     const first = force || tierShown < 0;
     resScale = gfx.res === 'auto' ? T.res : RES[gfx.res] || 1;
@@ -1548,12 +1611,11 @@ function boot() {
     game.world.setAtmosphere(quality.name !== 'Low' && T.extras);
     const shadows = !!quality.shadows && T.shadows;
     if (first || shadows !== renderer.shadowMap.enabled) {
-      renderer.shadowMap.enabled = shadows; game.world.sun.castShadow = shadows; renderer.shadowMap.needsUpdate = true;
-      if (!first) scene.traverse((o) => { const m = o.material; if (m) (Array.isArray(m) ? m : [m]).forEach((x) => { x.needsUpdate = true; }); });
+      renderer.shadowMap.enabled = shadows; game.world.sun.castShadow = shadows; renderer.shadowMap.needsUpdate = true; // (0.98: three.js sees for itself which materials that touches)
     }
     if (first || T.extras !== was.extras) { extrasOn = T.extras; composer = makeComposer(); }
     applyScale();
-    if (first || T.lite !== was.lite || T.shadows !== was.shadows || T.extras !== was.extras) prepare(first);
+    if (first) prepare(true); // (0.98: else changeTier has)
     tierShown = gov.tier;
   }
   // One settings panel is rendered into the menu and into the pause card; every copy stays in sync.
@@ -1662,7 +1724,7 @@ function boot() {
   });
   applyQuality(qKey);
   syncGfx();
-  game.perf = { get scale() { return resScale; }, get fps() { return fpsEma; }, get tier() { return gov.tier; }, gov, lite };
+  game.perf = { get scale() { return resScale; }, get fps() { return fpsEma; }, get tier() { return gov.tier; }, gov, pacer, lite, shadowKeeper, get composer() { return composer; } };
 
   addEventListener('resize', () => {
     applyScale();
@@ -1680,6 +1742,8 @@ function boot() {
   for (const id of [...FOOD_IDS, 'peel', 'grape', 'melonchunk', 'tpcarrot', 'juiceball']) warm.add(makeFoodMesh(id));
   for (const id of ['knife', 'blender', 'gold-torch']) warm.add(makeUtensilMesh(id));
   prepare(true);
+  warmUp = new WarmUp(game, (o, cam) => { if (cam) { renderer.compile(o, cam); return; } warm.add(o); o.updateMatrixWorld(true); prepare(false, o); });
+  warmUp.map();
   let last = performance.now(), lastRaw = last, frameNo = 0, specOn = false, loadoutT = 0;
   // (0.53) Frame pacing: the GPU works behind the page, and a slow one falls further and further behind
   // (frames queue up: the picture lags, then the browser stalls for seconds). Each drawn frame gets a fence
@@ -1701,6 +1765,7 @@ function boot() {
   };
   renderer.info.autoReset = false; // count draw calls across all passes for the perf readout
   renderer.setAnimationLoop((now) => {
+    const due = pacer.due(now, drawn); gov.hz = pacer.hz; if (!due) return; // (0.98: even frames on fast screens: governor.js)
     renderer.info.reset();
     const dt = Math.min(0.1, Math.max(0, (now - last) / 1000)); // rAF time can precede `last`
     last = now;
@@ -1723,9 +1788,11 @@ function boot() {
     if (game.world.shadowDirty && quality.shadows && !quality.dynamicShadows) { renderer.shadowMap.needsUpdate = true; game.world.shadowDirty = false; }
     // High: moving shadows refresh at 30 Hz instead of every frame (half the shadow cost).
     if (quality.dynamicShadows) renderer.shadowMap.needsUpdate = (frameNo++ & 1) === 0;
+    warmUp.step();
     const busy = fenced && gpuBusy(now);
     if (busy) skipped++;
     else {
+      ready?.(); // (0.98: the governor's next look, a little of it each frame: changeTier)
       if (composer) composer.render(dt); else renderer.render(scene, camera);
       game.camfx.drawLines(renderer); // (0.87) speed lines over the finished frame, while you're fast
       drawn++;

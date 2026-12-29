@@ -111,12 +111,32 @@ export class NavGrid {
         if (ix < 0 || iz < 0 || ix >= NX || iz >= NZ) continue;
         const cell = ix + iz * NX;
         this._spots(cell);
-        this.edge.fill(0, cell * L * 8 * L, (cell + 1) * L * 8 * L);
+      }
+      // (0.98) only the ways in and out of the changed cells are asked again. (All of the map's were forgotten before, and
+      // the bots' next searches had to cast thousands of rays each: a long frame every time a pot was set down.)
+      for (let iz = Math.max(0, iz0 - 2); iz <= Math.min(NZ - 1, iz1 + 2); iz++) this.edge.fill(0, (Math.max(0, ix0 - 2) + iz * NX) * L * 8 * L, (Math.min(NX - 1, ix1 + 2) + iz * NX + 1) * L * 8 * L);
+    }
+    this._pads();
+  }
+
+  // (0.98) Ask about every way between two spots ahead of time, a few milliseconds a call, while nothing much goes on (the
+  // menu, the glider drop): the first searches of a match cast all those rays themselves, 10 to 45 ms in one frame.
+  // True once they're all asked.
+  warm(ms) {
+    const end = performance.now() + ms, n = this.h.length;
+    for (let a = this.warmAt || 0; a < n; a++) {
+      if ((a & 31) === 0 && performance.now() >= end) { this.warmAt = a; return false; }
+      if (this.h[a] !== this.h[a]) continue;
+      const cell = Math.floor(a / L), ix = cell % NX, iz = Math.floor(cell / NX);
+      for (let d = 0; d < 8; d++) {
+        const jx = ix + DIRS[d][0], jz = iz + DIRS[d][1];
+        if (jx < 0 || jz < 0 || jx >= NX || jz >= NZ) continue;
+        const base = (jx + jz * NX) * L;
+        for (let k = 0; k < L; k++) if (this.h[base + k] === this.h[base + k]) this._move(a, d, base + k);
       }
     }
-    // (edges into the changed cells from outside them are asked again too: cheap to forget them all)
-    this.edge.fill(0);
-    this._pads();
+    this.warmAt = n;
+    return true;
   }
 
   cellOf(x, z) {

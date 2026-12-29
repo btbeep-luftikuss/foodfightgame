@@ -25,6 +25,7 @@
 import * as THREE from 'three';
 import { groundHeight } from './core.js';
 import { STYLE, KINDS, VARIANTS, GRID, REACH, splatAtlas } from './splatart.js';
+import { StainView } from './stainview.js';
 
 // (0.86) The Soap Tide washes food off where it covers it, to the pixel: the part of a stain (or a puddle)
 // outside the safe circle isn't drawn, so a splat half under the soap is half gone, cut along the soap's
@@ -84,8 +85,8 @@ export class Stains {
     const g = new THREE.BufferGeometry();
     const attr = (n) => new THREE.BufferAttribute(new Float32Array(CAP * n), n).setUsage(THREE.DynamicDrawUsage);
     for (const [name, n] of ATTRS) g.setAttribute(name, attr(n)); // (splat: when it landed, its picture's centre, how glossy)
-    g.setDrawRange(0, 0);
     this.geo = g;
+    this.view = new StainView(g, CAP); // (0.98: only those in view are drawn; main.js asks before each draw)
     const art = splatAtlas(THREE, (quality.splatRes || 1536) <= 1024 ? 192 : 256);
     this.atlas = art.map;
     this.time = 0; this.timeU = { value: 0 };
@@ -204,12 +205,14 @@ export class Stains {
   // the closest surface point to p within rad: { point, tri } or null
   _surface(p, rad) {
     let best = null, bd = rad * rad;
-    for (const t of this._near(p.x, p.z, rad, _list)) {
+    const near = this._near(p.x, p.z, rad, _list);
+    for (let i = 0; i < near.length; i++) {
+      const t = near[i];
       if (this.F[t * 3] === 0 && this.F[t * 3 + 1] === 0 && this.F[t * 3 + 2] === 0) continue;
       this._tri(t, _a, _b, _c);
       closestOnTri(p, _a, _b, _c, _q);
       const d = _q.distanceToSquared(p);
-      if (d < bd) { bd = d; best = { point: _q.clone(), tri: t }; }
+      if (d < bd) { bd = d; best = _hit; _hit.point.copy(_q); _hit.tri = t; }
     }
     return best;
   }
@@ -265,7 +268,7 @@ export class Stains {
     const S = r * REACH, D = Math.max(0.5, r * 0.9);
     const cellI = KINDS.indexOf(kind) * VARIANTS + ((Math.random() * VARIANTS) | 0);
     const cu = (cellI % GRID) / GRID, cv = Math.floor(cellI / GRID) / GRID;
-    const verts = [], near = this._near(c.x, c.z, S + D, _list3), P = this.P, N = this.N, F = this.F, E = S + 0.1; let count = 0;
+    const near = this._near(c.x, c.z, S + D, _list3), P = this.P, N = this.N, F = this.F, E = S + 0.1; let count = 0, nv = 0; // (nv: corners so far, W numbers each in VB: 0.98, see below)
     if (!this.Q || this.Q.length < near.length * 9) { this.Q = new Float32Array(near.length * 18); this.QT = new Int32Array(near.length * 2); }
     const Q = this.Q, QT = this.QT; this.binned = false;
     for (let i = 0; i < near.length; i++) { // to the splat's frame: x, y across the picture, z along the normal; what's outside its box goes
@@ -278,7 +281,7 @@ export class Stains {
       if (x0 > E || x1 < -E || y0 > E || y1 < -E || z1 < -D - 0.1) continue;
       QT[count++] = tt;
     }
-    const lims = CLIP(S, D); let leanAll = 0, leanIn = 0;
+    let leanAll = 0, leanIn = 0;
     for (let i = 0; i < count; i++) {
       const tt = QT[i], q = i * 9, fx = F[tt * 3], fy = F[tt * 3 + 1], fz = F[tt * 3 + 2];
       if ((fx === 0 && fy === 0 && fz === 0) || fx * n.x + fy * n.y + fz * n.z < -0.15) continue; // facing away from the splat
@@ -288,57 +291,68 @@ export class Stains {
       // the tightest bend along its sides, in metres (length over turn). 0 flat, 1 round, 2 only a softened edge.
       let bend = 1e9;
       for (let k = 0, o = tt * 9; k < 9; k += 3) {
-        const m = (k + 3) % 9, turn = Math.hypot(N[o + k] - N[o + m], N[o + k + 1] - N[o + m + 1], N[o + k + 2] - N[o + m + 2]);
-        if (turn > 0.004) bend = Math.min(bend, Math.hypot(Q[q + k] - Q[q + m], Q[q + k + 1] - Q[q + m + 1], Q[q + k + 2] - Q[q + m + 2]) / turn);
+        const m = (k + 3) % 9, turn = len3(N[o + k] - N[o + m], N[o + k + 1] - N[o + m + 1], N[o + k + 2] - N[o + m + 2]);
+        if (turn > 0.004) bend = Math.min(bend, len3(Q[q + k] - Q[q + m], Q[q + k + 1] - Q[q + m + 1], Q[q + k + 2] - Q[q + m + 2]) / turn);
       }
       const curve = bend > 60 ? 0 : bend < r * 0.3 ? 2 : 1;
-      let poly = [];
-      for (let k = 0; k < 9; k += 3) poly.push([Q[q + k], Q[q + k + 1], Q[q + k + 2], N[tt * 9 + k], N[tt * 9 + k + 1], N[tt * 9 + k + 2], curve]);
-      for (const [axis, sign, lim] of lims) if (poly.some((v) => v[axis] * sign > lim)) { poly = clip(poly, axis, sign, lim); if (poly.length < 3) break; }
-      if (poly.length < 3) continue;
+      for (let k = 0, w = 0; k < 9; k += 3, w += W) { PO[w] = Q[q + k]; PO[w + 1] = Q[q + k + 1]; PO[w + 2] = Q[q + k + 2]; PO[w + 3] = N[tt * 9 + k]; PO[w + 4] = N[tt * 9 + k + 1]; PO[w + 5] = N[tt * 9 + k + 2]; PO[w + 6] = curve; }
+      const pn = clipBox(3, S, D);
+      if (pn < 3) continue;
       if (curve) { // which way does it lean, seen from the splat's middle: away from it (a can, a leg) or back towards it?
         const lx = fx * t1.x + fy * t1.y + fz * t1.z, ly = fx * t2.x + fy * t2.y + fz * t2.z; let x = 0, y = 0, z = 0, w = 0;
-        for (let k = 1; k < poly.length - 1; k++) w += Math.abs((poly[k][0] - poly[0][0]) * (poly[k + 1][1] - poly[0][1]) - (poly[k][1] - poly[0][1]) * (poly[k + 1][0] - poly[0][0]));
-        for (const v of poly) { x += v[0]; y += v[1]; z += v[2] / poly.length; }
+        for (let k = W; k < (pn - 1) * W; k += W) w += Math.abs((PO[k] - PO[0]) * (PO[k + W + 1] - PO[1]) - (PO[k + 1] - PO[1]) * (PO[k + W] - PO[0]));
+        for (let k = 0; k < pn * W; k += W) { x += PO[k]; y += PO[k + 1]; z += PO[k + 2] / pn; }
         w *= Math.hypot(lx, ly); leanAll += w;
         if (x * lx + y * ly < 0 && Math.abs(z) < S * 0.3 && fx * n.x + fy * n.y + fz * n.z > 0.25) leanIn += w; // (a fold is shallow: a dome or mug standing beside the splat is none)
       }
-      const from = verts.length;
-      for (let k = 1; k < poly.length - 1; k++) split(poly[0], poly[k], poly[k + 1], S * 0.32, verts, 10);
+      const from = nv; vN = nv;
+      for (let k = 1; k < pn - 1; k++) { for (let w = 0; w < W; w++) { SP[w] = PO[w]; SP[W + w] = PO[k * W + w]; SP[2 * W + w] = PO[(k + 1) * W + w]; } split(0, W, 2 * W, S * 0.32, 10); }
+      nv = vN;
       // below the hit surface: only where nothing covers it (wrapping over an edge, not painting a table's legs).
       // (0.94) asked of each small piece, and one that peeps out keeps: asked once of the whole face, a counter lost
       // all of a splat that ran down onto it from a chopping board
       const ox = 0.06 * (fx * t1.x + fy * t1.y + fz * t1.z), oy = 0.06 * (fx * t2.x + fy * t2.y + fz * t2.z), oz = 0.06 * (fx * n.x + fy * n.y + fz * n.z); // (from a little off the face)
-      const hid = (x, y, z) => this._covered(x + ox, y + oy, z + oz, 0.4 - z, E, count);
       let to = from;
-      for (let k = from; k < verts.length; k += 3) {
-        const a = verts[k], b = verts[k + 1], e = verts[k + 2], z = (a[2] + b[2] + e[2]) / 3;
-        if (z < -0.08 && hid((a[0] + b[0] + e[0]) / 3, (a[1] + b[1] + e[1]) / 3, z) && hid(a[0], a[1], a[2]) && hid(b[0], b[1], b[2]) && hid(e[0], e[1], e[2])) continue;
-        verts[to] = a; verts[to + 1] = b; verts[to + 2] = e; to += 3;
+      for (let k = from; k < nv; k += 3) {
+        const a = k * W, b = a + W, e = b + W, z = (VB[a + 2] + VB[b + 2] + VB[e + 2]) / 3;
+        if (z < -0.08 && this._covered((VB[a] + VB[b] + VB[e]) / 3 + ox, (VB[a + 1] + VB[b + 1] + VB[e + 1]) / 3 + oy, z + oz, 0.4 - z, E, count)
+          && this._covered(VB[a] + ox, VB[a + 1] + oy, VB[a + 2] + oz, 0.4 - VB[a + 2], E, count) && this._covered(VB[b] + ox, VB[b + 1] + oy, VB[b + 2] + oz, 0.4 - VB[b + 2], E, count)
+          && this._covered(VB[e] + ox, VB[e + 1] + oy, VB[e + 2] + oz, 0.4 - VB[e + 2], E, count)) continue;
+        if (to !== k) VB.copyWithin(to * W, a, a + 3 * W);
+        to += 3;
       }
-      verts.length = to;
+      nv = to;
     }
-    if (!verts.length) return;
+    if (!nv) return;
     // (0.94) cloth in folds leans both ways: there the picture is laid straight on, as thrown, not unrolled round each fold
-    this._write(verts, c, t1, t2, n, S, D, cu, cv, STYLE[kind].rough, leanIn > leanAll * 0.25);
+    this._write(nv, c, t1, t2, n, S, D, cu, cv, STYLE[kind].rough, leanIn > leanAll * 0.25);
   }
 
-  _write(verts, c, t1, t2, n, S, D, cu, cv, rough, folds = false) {
-    const count = verts.length;
+  // (0.98) A splat cut out somewhere on the scenery (flat, round, over an edge) and rubbed out before it's ever drawn: practice (see warmup.js), so the browser
+  // has the cutting up to speed before the first real one. False: not now (the ring is full of real ones).
+  practise(i) {
+    if (this.wrapped || this.head > CAP / 2 || !this.count) return false;
+    const { head, used, dirtyFrom, dirtyTo } = this, t = ((i * 7919 + 13) % this.count) * 9;
+    this.trying = true; this._paintNow(this.P[t], this.P[t + 1], this.P[t + 2], 1.6 + (i % 4) * 0.5, KINDS[i % KINDS.length]); this.trying = false;
+    Object.assign(this, { head, used, dirtyFrom, dirtyTo });
+    return true;
+  }
+
+  _write(count, c, t1, t2, n, S, D, cu, cv, rough, folds = false) {
     if (count > CAP) return;
     if (this.head + count > CAP) { this.head = 0; this.wrapped = true; }
     const pos = this.geo.attributes.position.array, nor = this.geo.attributes.normal.array, uv = this.geo.attributes.uv.array, sp = this.geo.attributes.splat.array, fa = this.geo.attributes.sfade.array;
     const g = 1 / GRID, m = 0.5 / GRID * 0.985, mu = cu + g / 2, mv = 1 - (cv + g / 2);
     for (let i = 0; i < count; i++) {
-      const [x, y, z, nx, ny, nz, curve] = verts[i], j = this.head + i;
+      const w = i * W, x = VB[w], y = VB[w + 1], z = VB[w + 2], nx = VB[w + 3], ny = VB[w + 4], nz = VB[w + 5], curve = VB[w + 6], j = this.head + i;
       // unfold: points below/above the splat's plane sit further out in the picture. (0.92) As far out as the
       // way round the surface to them, measured along the way the surface turns there (where its normal leans):
       // round a curve, its arc (from how far it has turned); past an edge, the drop beyond what a curve would
       // explain, folded out. Across the turn nothing changes (a can curves round, not up). (Adding all of the
       // depth in every direction, as before, squeezed a splat on a can or a leg into a narrow strip.)
-      const nl = Math.hypot(nx, ny, nz) || 1, ct = Math.max(-1, Math.min(1, (nx * n.x + ny * n.y + nz * n.z) / nl)), az = Math.abs(z);
-      const vx = (nx * t1.x + ny * t1.y + nz * t1.z) / nl, vy = (nx * t2.x + ny * t2.y + nz * t2.z) / nl, vl = Math.hypot(vx, vy);
-      const th = Math.acos(ct), d = Math.hypot(x, y);
+      const nl = Math.sqrt(nx * nx + ny * ny + nz * nz) || 1, ct = Math.max(-1, Math.min(1, (nx * n.x + ny * n.y + nz * n.z) / nl)), az = Math.abs(z);
+      const vx = (nx * t1.x + ny * t1.y + nz * t1.z) / nl, vy = (nx * t2.x + ny * t2.y + nz * t2.z) / nl, vl = Math.sqrt(vx * vx + vy * vy);
+      const th = Math.acos(ct), d = Math.sqrt(x * x + y * y);
       let px = x, py = y, faces = 0;
       if (folds && curve) { /* straight on */ } else if (curve === 1 && vl > 0.02 && x * vx + y * vy < -0.02 * d * vl && z > 0) {
         // something round standing on what was hit (a dome, a mug): the splat runs up it as up a wall. (Laid out as an
@@ -364,11 +378,13 @@ export class Stains {
       uv[j * 2] = mu + u * m; uv[j * 2 + 1] = mv - v * m;
       sp[j * 4] = this.time; sp[j * 4 + 1] = mu; sp[j * 4 + 2] = mv; sp[j * 4 + 3] = Math.max(0.26, rough); // (0.90b: never mirror-like: it washed out pale)
     }
+    if (!this.trying) this.view.put(this.head, count);
     this.dirtyFrom = Math.min(this.dirtyFrom, this.head); this.dirtyTo = Math.max(this.dirtyTo, this.head + count);
     this.head += count;
     this.used = this.wrapped ? CAP : Math.max(this.used, this.head);
-    this.geo.setDrawRange(0, this.used);
   }
+
+  see(camera) { this.view.see(camera); }
 
   update(dt) {
     this.time += dt; this.timeU.value = this.time;
@@ -391,12 +407,13 @@ export class Stains {
       a.addUpdateRange(this.dirtyFrom * n, (this.dirtyTo - this.dirtyFrom) * n);
       a.needsUpdate = true;
     }
+    this.view.send();
     this.dirtyFrom = Infinity; this.dirtyTo = -1; this.flushT = 0;
   }
   clear() {
     this.queue.length = 0;
     for (const [name] of ATTRS) this.geo.attributes[name].clearUpdateRanges();
-    this.head = 0; this.used = 0; this.wrapped = false;
+    this.head = 0; this.used = 0; this.wrapped = false; this.view.clear();
     this.geo.setDrawRange(0, 0);
     this.dirtyFrom = Infinity; this.dirtyTo = -1;
   }
@@ -404,36 +421,49 @@ export class Stains {
 
 // Where a triangle leaves the splat's plane (over an edge, round a curve) the picture is unfolded,
 // which isn't linear across a big triangle: cut those into small ones. Flat parts stay as they are.
-const mid = (a, b) => a.map((v, k) => (v + b[k]) / 2);
-const d2 = (a, b) => (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2;
-function split(a, b, c, maxLen, out, depth) {
-  const bent = Math.max(Math.abs(a[2]), Math.abs(b[2]), Math.abs(c[2])) > 0.03;
-  const L2 = Math.max(d2(a, b), d2(b, c), d2(c, a));
-  if (!bent || depth <= 0 || L2 <= maxLen * maxLen) { out.push(a, b, c); return; }
+// (0.98) All of this in plain lists of numbers kept from splat to splat (it used to make an array per corner and per
+// cut: a fifth of all the game's rubbish). A corner is W numbers: x, y, z, its normal, how its surface curves.
+const W = 7;
+let VB = new Float64Array(3000 * W), vN = 0; // the pieces: three corners each (vN: corners so far)
+let PO = new Float64Array(12 * W), PO2 = new Float64Array(12 * W); // the triangle being clipped to the splat's box
+const SP = new Float64Array(16 * W); // the corners of the triangle being cut up: its three, and one more per halving
+const len3 = (x, y, z) => Math.sqrt(x * x + y * y + z * z);
+const d2 = (a, b) => { const x = SP[a] - SP[b], y = SP[a + 1] - SP[b + 1], z = SP[a + 2] - SP[b + 2]; return x * x + y * y + z * z; };
+function piece(a) { for (let k = 0, o = vN++ * W; k < W; k++) VB[o + k] = SP[a + k]; }
+function split(a, b, c, maxLen, depth) {
+  const bent = Math.max(Math.abs(SP[a + 2]), Math.abs(SP[b + 2]), Math.abs(SP[c + 2])) > 0.03;
+  const ab = d2(a, b), bc = d2(b, c), L2 = Math.max(ab, bc, d2(c, a));
+  if (!bent || depth <= 0 || L2 <= maxLen * maxLen) {
+    if ((vN + 3) * W > VB.length) { const v = new Float64Array(VB.length * 2); v.set(VB); VB = v; }
+    piece(a); piece(b); piece(c); return;
+  }
   // halve the longest edge (long thin slivers don't get over-cut)
-  if (L2 === d2(a, b)) { const m = mid(a, b); split(a, m, c, maxLen, out, depth - 1); split(m, b, c, maxLen, out, depth - 1); }
-  else if (L2 === d2(b, c)) { const m = mid(b, c); split(a, b, m, maxLen, out, depth - 1); split(a, m, c, maxLen, out, depth - 1); }
-  else { const m = mid(c, a); split(a, b, m, maxLen, out, depth - 1); split(m, b, c, maxLen, out, depth - 1); }
+  const m = (13 - depth) * W, p = L2 === ab ? a : L2 === bc ? b : c, q = L2 === ab ? b : L2 === bc ? c : a;
+  for (let k = 0; k < W; k++) SP[m + k] = (SP[p + k] + SP[q + k]) / 2;
+  if (L2 === ab) { split(a, m, c, maxLen, depth - 1); split(m, b, c, maxLen, depth - 1); }
+  else if (L2 === bc) { split(a, b, m, maxLen, depth - 1); split(a, m, c, maxLen, depth - 1); }
+  else { split(a, b, m, maxLen, depth - 1); split(m, b, c, maxLen, depth - 1); }
 }
 
-// Sutherland-Hodgman against one plane of the splat's box: keep q[axis] * sign <= lim
-const CLIP = (S, D) => [[0, 1, S], [0, -1, S], [1, 1, S], [1, -1, S], [2, 1, D], [2, -1, D]];
-function clip(poly, axis, sign, lim) {
-  const out = [];
-  for (let i = 0; i < poly.length; i++) {
-    const a = poly[i], b = poly[(i + 1) % poly.length];
-    const da = a[axis] * sign - lim, db = b[axis] * sign - lim;
-    if (da <= 0) out.push(a);
-    if ((da <= 0) !== (db <= 0)) {
-      const t = da / (da - db);
-      out.push(a.map((v, k) => v + (b[k] - v) * t));
+// Sutherland-Hodgman against the sides of the splat's box, one at a time (PO, n corners): how many corners are left
+function clipBox(n, S, D) {
+  for (let f = 0; f < 6 && n >= 3; f++) {
+    const axis = f >> 1, sign = f & 1 ? -1 : 1, lim = axis === 2 ? D : S;
+    let out = false; for (let i = 0; i < n; i++) if (PO[i * W + axis] * sign > lim) { out = true; break; }
+    if (!out) continue;
+    let k = 0;
+    for (let i = 0; i < n; i++) {
+      const a = i * W, b = ((i + 1) % n) * W, da = PO[a + axis] * sign - lim, db = PO[b + axis] * sign - lim;
+      if (da <= 0) { for (let w = 0; w < W; w++) PO2[k * W + w] = PO[a + w]; k++; }
+      if ((da <= 0) !== (db <= 0)) { const t = da / (da - db); for (let w = 0; w < W; w++) PO2[k * W + w] = PO[a + w] + (PO[b + w] - PO[a + w]) * t; k++; }
     }
+    const x = PO; PO = PO2; PO2 = x; n = k;
   }
-  return out;
+  return n;
 }
 
 const _p = new THREE.Vector3(), _q = new THREE.Vector3(), _n = new THREE.Vector3(), _v = new THREE.Vector3();
 const _t1 = new THREE.Vector3(), _t2 = new THREE.Vector3(), _t3 = new THREE.Vector3();
 const _a = new THREE.Vector3(), _b = new THREE.Vector3(), _c = new THREE.Vector3();
-const _list = [], _list3 = [];
+const _list = [], _list3 = [], _hit = { point: new THREE.Vector3(), tri: 0 };
 const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };

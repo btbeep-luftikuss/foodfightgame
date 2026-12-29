@@ -955,6 +955,23 @@ export class HumanRig {
     this.chefHat.traverse((o) => { if (o.isMesh) o.castShadow = this.shadows; });
     for (const g of this.outfit) g.traverse((o) => { if (o.isMesh) o.castShadow = this.shadows && !o.material.transparent; });
   }
+  // (0.98) Where the bones have moved each part of the skin right now, worked out once; then where point i of the skin is.
+  // (three.js works out a point's bones again for every point: a splash on several Titans took milliseconds.)
+  _bones(m) {
+    const B = m.skeleton.bones, I = m.skeleton.boneInverses, X = (this.boneX ||= B.map(() => new THREE.Matrix4()));
+    for (let i = 0; i < B.length; i++) X[i].multiplyMatrices(B[i].matrixWorld, I[i]).multiply(m.bindMatrix);
+    (this.skinX ||= new THREE.Matrix4()).multiplyMatrices(m.matrixWorld, m.bindMatrixInverse);
+  }
+  _at(m, i, out) {
+    const g = m.geometry.attributes, k = i * 4, S = g.skinIndex.array, G = g.skinWeight.array, P = g.position.array, px = P[i * 3], py = P[i * 3 + 1], pz = P[i * 3 + 2];
+    let x = 0, y = 0, z = 0;
+    for (let j = 0; j < 4; j++) {
+      const w = G[k + j]; if (w === 0) continue;
+      const e = this.boneX[S[k + j]].elements;
+      x += (e[0] * px + e[4] * py + e[8] * pz + e[12]) * w; y += (e[1] * px + e[5] * py + e[9] * pz + e[13]) * w; z += (e[2] * px + e[6] * py + e[10] * pz + e[14]) * w;
+    }
+    return out.set(x, y, z).applyMatrix4(this.skinX);
+  }
   // (0.92) Food splatted on the body where it hit (`at`, in the world): found on the body as it stands now (the
   // nearest of its points, worked out through the bones), kept in its rest pose so it moves with them. `col` is
   // a colour (in the working space), `r` its size (m). The oldest of BODY_SPLATS goes for a new one.
@@ -962,9 +979,10 @@ export class HumanRig {
     const m = this.lo || this.hi, pos = m.geometry.attributes.position, v = _bs;
     let top = this.object; while (top.parent && !top.parent.isScene) top = top.parent;
     top.updateMatrixWorld(true); // (where it stands right now, bones and all)
+    this._bones(m);
     let best = -1, bd = Infinity;
     for (let i = 0, step = Math.max(1, Math.floor(pos.count / 700)); i < pos.count; i += step) {
-      m.getVertexPosition(i, v).applyMatrix4(m.matrixWorld);
+      this._at(m, i, v);
       const d = v.distanceToSquared(at);
       if (d < bd) { bd = d; best = i; }
     }

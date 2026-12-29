@@ -38,8 +38,35 @@ export function makeEnv(renderer, kind = 'kitchen') {
   const pmrem = new THREE.PMREMGenerator(renderer), rt = pmrem.fromScene(s, 0.03), tex = rt.texture;
   pmrem.dispose(); trash.forEach((o) => o.dispose());
   tex.addEventListener('dispose', () => rt.dispose()); // (the picture lives in its render target: throwing away the texture alone left it on the graphics card)
-  tex.userData.fill = E.fill;
+  tex.userData.fill = E.fill; tex.userData.sh = softLight(renderer, tex);
   return tex;
+}
+
+// (0.98) The soft light such a room gives a matte surface, by which way it faces: nine colours say it as well as the
+// picture does (spherical harmonics), and working them out is less for each point than looking the picture up (lite.js).
+// Fitted to the picture itself: its softest level looked up in 32 x 16 directions. Null: it can't be read here (then
+// it is looked up as before).
+function softLight(renderer, tex) {
+  const W = 32, H = 16, px = new Uint8Array(W * H * 4), was = renderer.getRenderTarget(), high = tex.image?.height || 0; if (!high) return null;
+  const top = Math.log2(high) - 2, rt = new THREE.WebGLRenderTarget(W, H, { depthBuffer: false }), g = new THREE.PlaneGeometry(2, 2);
+  const m = new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, toneMapped: false, uniforms: { envMap: { value: tex } },
+    defines: { ENVMAP_TYPE_CUBE_UV: '', CUBEUV_TEXEL_WIDTH: (1 / (3 * Math.max(2 ** top, 112))).toFixed(12), CUBEUV_TEXEL_HEIGHT: (1 / high).toFixed(12), CUBEUV_MAX_MIP: top.toFixed(1) },
+    vertexShader: 'varying vec2 q; void main() { q = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
+    fragmentShader: `uniform sampler2D envMap; varying vec2 q;
+#include <common>
+#include <cube_uv_reflection_fragment>
+void main() { float a = q.x * 6.2831853, b = q.y * 3.14159265; gl_FragColor = vec4(sqrt(textureCubeUV(envMap, vec3(sin(b) * cos(a), cos(b), sin(b) * sin(a)), 1.0).rgb / 8.0), 1.0); }` }); // (square root: finer steps where it is dark)
+  const scene = new THREE.Scene(); scene.add(new THREE.Mesh(g, m)); scene.children[0].frustumCulled = false;
+  renderer.setRenderTarget(rt); renderer.render(scene, new THREE.Camera()); renderer.readRenderTargetPixels(rt, 0, 0, W, H, px); renderer.setRenderTarget(was);
+  rt.dispose(); g.dispose(); m.dispose();
+  const sh = new THREE.SphericalHarmonics3(), C = sh.coefficients, y = new Array(9), d = new THREE.Vector3(); let sum = 0;
+  for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
+    const a = ((i + 0.5) / W) * Math.PI * 2, b = ((j + 0.5) / H) * Math.PI, o = (j * W + i) * 4, w = 8 * Math.sin(b) * (Math.PI / H) * ((Math.PI * 2) / W);
+    THREE.SphericalHarmonics3.getBasisAt(d.set(Math.sin(b) * Math.cos(a), Math.cos(b), Math.sin(b) * Math.sin(a)), y);
+    const R = (px[o] / 255) ** 2 * w, G = (px[o + 1] / 255) ** 2 * w, B = (px[o + 2] / 255) ** 2 * w; sum += R + G + B;
+    for (let k = 0; k < 9; k++) { const v = y[k] * (k ? (k < 4 ? 1.5 : 4) : 1); C[k].x += R * v; C[k].y += G * v; C[k].z += B * v; }
+  }
+  return sum > 0.05 ? sh : null;
 }
 
 // ---------------------------------------------------------------- fine surface detail

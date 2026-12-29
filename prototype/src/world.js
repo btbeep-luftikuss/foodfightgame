@@ -2263,12 +2263,14 @@ export class World {
   // originals are hidden while it's on and shown again after.
   liteBatch(on) {
     if (on === !!this.batchOn) return;
-    if (on && !this.batches) this._buildBatches();
+    if (on) while (this.batchStep());
     this.batchOn = on;
     for (const o of this.batched) o.visible = !on;
     for (const b of this.batches) b.visible = on;
   }
-  _buildBatches() {
+  // (0.98) Made ready a square at a time, before it's needed (main.js changeTier): true while there is more to do.
+  batchStep() { if (this.batchReady) return false; if ((this.batchJob ||= this._buildBatches()).next().done) { this.batchReady = true; this.batchJob = null; } return !this.batchReady; }
+  * _buildBatches() {
     const CH = 60, groups = new Map(), cen = new THREE.Vector3(), col = new THREE.Color();
     this.batched = []; this.batches = [];
     this.scene.updateMatrixWorld(true);
@@ -2315,6 +2317,7 @@ export class World {
       this.scene.add(mesh);
       this.batches.push(mesh);
       for (const [o] of parts) this.batched.push(o);
+      yield;
     }
   }
 

@@ -334,3 +334,10 @@ export function solveLob(from, target, v, g, out = new THREE.Vector3()) {
   const c = Math.cos(theta);
   return out.set((dx / d) * c, Math.sin(theta), (dz / d) * c).normalize();
 }
+
+// (0.98) A list drawn in one go (particles, food on the floor): only its first n entries are sent to the graphics card.
+// The whole room set aside for it went up every frame, over half a megabyte, mostly empty.
+export function sendFirst(attr, n) {
+  attr.clearUpdateRanges();
+  if (n > 0) { attr.addUpdateRange(0, n * attr.itemSize); attr.needsUpdate = true; }
+}

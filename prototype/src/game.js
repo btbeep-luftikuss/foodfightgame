@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import {
   G, clamp, lerp, rand, damp, forwardOf, rightOf, raycastWorld, hasLineOfSight, solidAt, groundHeight, FLOOR_Y, bus,
+  sendFirst, // (0.98)
 } from './core.js';
 import { World, MAPS } from './world.js';
 import { Surface } from './surface.js';
@@ -66,7 +67,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 
 const _d = new THREE.Vector3(), _o = new THREE.Vector3(), _c = new THREE.Vector3(), _f = new THREE.Vector3();
 const _r = new THREE.Vector3(), _t = new THREE.Vector3(), _v = new THREE.Vector3(), _pm = new THREE.Vector3(), _pn = new THREE.Vector3();
-const _frus = new THREE.Frustum(), _pv = new THREE.Matrix4();
+const _frus = new THREE.Frustum(), _pv = new THREE.Matrix4(), _spike = new THREE.Object3D();
 
 export class Game {
   constructor({ renderer, scene, camera, quality, hud, input, sfx, map = 'kitchen' }) {
@@ -594,16 +595,13 @@ export class Game {
 
   // ------------------------------------------------------------------ pineapple spike fields
   addSpikeField(pos, r, dur, dps, owner) {
-    const group = new THREE.Group();
-    group.position.copy(pos);
-    const n = 22;
+    const n = 22, group = new THREE.InstancedMesh(this.spikeGeo, this.spikeMat, n); // (0.98: one draw a field; it was one a spike, and a barrage of them a hundred)
+    group.position.copy(pos); group.castShadow = false;
+    group.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 1, 0), r + 2);
+    group.userData.all = [];
     for (let i = 0; i < n; i++) {
-      const s = new THREE.Mesh(this.spikeGeo, this.spikeMat);
       const a = i * 2.4, d = Math.sqrt((i + 0.5) / n) * r;
-      s.position.set(Math.cos(a) * d, 0, Math.sin(a) * d);
-      s.rotation.set(rand(-0.25, 0.25), 0, rand(-0.25, 0.25));
-      s.userData.h = rand(0.7, 1.3);
-      group.add(s);
+      group.userData.all.push([Math.cos(a) * d, Math.sin(a) * d, rand(-0.25, 0.25), rand(-0.25, 0.25), rand(0.7, 1.3)]);
     }
     this.scene.add(group);
     this.spikes.push({ pos: pos.clone(), r, until: this.time + dur, born: this.time, dps, owner, group, acc: new Map() });
@@ -613,8 +611,12 @@ export class Game {
       const z = this.spikes[i];
       const age = this.time - z.born, left = z.until - this.time;
       const k = Math.min(1, age / 0.15) * Math.min(1, left / 0.4);
-      for (const s of z.group.children) { s.scale.set(1, Math.max(0.01, k * s.userData.h), 1); s.position.y = 0.8 * k * s.userData.h; }
-      if (left <= 0) { this.scene.remove(z.group); this.spikes.splice(i, 1); continue; }
+      if (z.k !== k) { // (growing or going down)
+        z.k = k;
+        z.group.userData.all.forEach(([x, y, rx, rz, h], j) => { _spike.position.set(x, 0.8 * k * h, y); _spike.rotation.set(rx, 0, rz); _spike.scale.set(1, Math.max(0.01, k * h), 1); _spike.updateMatrix(); z.group.setMatrixAt(j, _spike.matrix); });
+        z.group.instanceMatrix.needsUpdate = true;
+      }
+      if (left <= 0) { this.scene.remove(z.group); z.group.dispose(); this.spikes.splice(i, 1); continue; }
       for (const a of this.actors) {
         if (!a.alive || Math.abs(a.pos.y - z.pos.y) > 1.5 || Math.hypot(a.pos.x - z.pos.x, a.pos.z - z.pos.z) > z.r) continue;
         const acc = (z.acc.get(a) || 0) + z.dps * dt;
@@ -643,7 +645,7 @@ export class Game {
     const cam = this.camera.position;
     for (const it of this.items.list) if (!it.vel && it.pos.distanceToSquared(cam) < 70 * 70) place(it.pos.x, it.pos.y, it.pos.z, 1.3);
     this.blobs.count = n;
-    this.blobs.instanceMatrix.needsUpdate = true;
+    sendFirst(this.blobs.instanceMatrix, n);
   }
 
   aliveCount() { return this.actors.filter((a) => a.alive).length; }
@@ -1106,7 +1108,9 @@ export class Game {
     let total = this.paused ? 0 : Math.min(realDt, 0.1);
     total *= this.feel.timeScale(performance.now()); // (a hit-stop, slow motion: feel.js)
     // Up to 3 fixed substeps of <= 1/30 s, so a slow device plays at normal speed.
-    const steps = Math.min(3, Math.max(1, Math.ceil(total * 30 - 1e-6)));
+    // (0.98: up to 5 ms over still counts as one: at 30 frames a second every other frame came in a hair late and did
+    // the whole step twice, a long frame and a short one in turn)
+    const steps = Math.min(3, Math.max(1, Math.ceil(total * 30 - 0.15)));
     const dt = total / steps;
     if (total > 0 && this.state !== 'menu') {
       const intent = this.input.enabled && !reel ? this.input.intent() : null; // (watching a reel: hands off)
@@ -1129,6 +1133,7 @@ export class Game {
     this.ghosts.update(realDt, cam.position);
     this.utensils.updateVisual(realDt);
     this._camera(realDt);
+    this.camera.updateWorldMatrix(true, false); // (0.98: where it looks now, for the names and numbers over the Titans: they were placed by the last frame's view and swam as you turned)
     this._preview();
     this._blobShadows();
     const held = this.player?.alive ? this.player.selected()?.id : null;
@@ -1425,7 +1430,7 @@ export class Game {
       this.previewDots.setMatrixAt(n++, this._m);
     }
     this.previewDots.count = n;
-    this.previewDots.instanceMatrix.needsUpdate = true;
+    sendFirst(this.previewDots.instanceMatrix, n);
   }
 }
 

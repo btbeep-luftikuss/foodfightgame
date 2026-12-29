@@ -1,6 +1,6 @@
 // Visual and audio feedback: pooled instanced particles, synthesized sound, camera shake.
 import * as THREE from 'three';
-import { G, rand, clamp } from './core.js';
+import { G, rand, clamp, sendFirst } from './core.js';
 
 const _dk = new THREE.Vector3();
 
@@ -75,8 +75,8 @@ class ParticlePool {
       M[o + 12] = p[i * 3]; M[o + 13] = p[i * 3 + 1]; M[o + 14] = p[i * 3 + 2]; M[o + 15] = 1;
     }
     this.mesh.count = this.count;
-    this.mesh.instanceMatrix.needsUpdate = true;
-    this.mesh.instanceColor.needsUpdate = true;
+    this.mesh.visible = this.count > 0;
+    sendFirst(this.mesh.instanceMatrix, this.count); sendFirst(this.mesh.instanceColor, this.count); // (0.98)
   }
   _kill(i) {
     const last = --this.count;

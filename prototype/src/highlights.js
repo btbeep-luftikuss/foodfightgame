@@ -303,9 +303,22 @@ export class Highlights {
     for (const m of this.moments) for (const p of m.pre || []) wins.push([p.ti - PRE_IN - 0.4, p.ti + PRE_OUT + 0.4]); // (a splat's lead-up)
     for (const c of this.playing?.clips || []) wins.push([c.t0 - 1, c.t1 + 2]); // (online, the reel playing over the match)
     this.actors.forEach((a, i) => { this.meta[i].name = a.name; this.meta[i].color = a.color; });
-    const keep = (x) => x >= from || wins.some(([a, b]) => x >= a && x <= b);
-    this.frames = this.frames.filter((f) => keep(f.t));
-    this.events = this.events.filter((e) => keep(e.t) || (e.end && (e.end >= from || wins.some(([a, b]) => e.t <= b && e.end >= a)))); // (a puddle or zone that lasts into a clip)
+    // (0.98) the stretches to keep, joined where they overlap: late in a long match each of thousands of frames was held
+    // against hundreds of them, a long frame once a second
+    wins.sort((x, y) => x[0] - y[0]);
+    let n = 0;
+    for (const w of wins) { if (n && w[0] <= wins[n - 1][1]) wins[n - 1][1] = Math.max(wins[n - 1][1], w[1]); else wins[n++] = w; }
+    wins.length = n;
+    const meets = (a, b) => { for (let i = 0; i < n; i++) if (a <= wins[i][1] && b >= wins[i][0]) return true; return false; };
+    let k = 0, F = this.frames; // (they are in order of time)
+    for (let i = 0, w = 0; i < F.length; i++) {
+      const t0 = F[i].t; while (w < n && wins[w][1] < t0) w++;
+      if (t0 >= from || (w < n && t0 >= wins[w][0])) F[k++] = F[i];
+    }
+    F.length = k; k = 0;
+    const E = this.events;
+    for (let i = 0; i < E.length; i++) { const e = E[i]; if (e.t >= from || meets(e.t, e.t) || (e.end && (e.end >= from || meets(e.t, e.end)))) E[k++] = e; } // (a puddle or zone that lasts into a clip)
+    E.length = k;
   }
 
   onLaunch(p) {
