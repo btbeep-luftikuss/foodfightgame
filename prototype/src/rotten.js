@@ -437,7 +437,7 @@ export class Rot {
   // ---------------------------------------------------------------- what only I see and hear
   _mine(dt, now, F) {
     const g = this.game, P = g.player, on = !!P && g.state === 'play' && this.roles && !this.winner;
-    this._cards(on && !P.alive && P.rotten && P.rotKind !== 0 && P.respawnAt > now);
+    this._cards(on && !P.alive && P.rotten && P.respawnAt > now); // (1.3.3: the Big Mould too, it never got to pick)
     if (!on || !P.alive) { this._marks(null); if (this.near) { this.near = 0; g.hud.mould?.(0); } return; }
     const M = { prey: null, rot: null };
     this.zones.forEach((Z, i) => { M['zone' + i] = this._zoneMark(P, Z, i); });
@@ -474,25 +474,32 @@ export class Rot {
   }
   _marks(M) { const f = this.game.feel; for (const id of ['zone0', 'zone1', 'zone2', 'prey', 'rot']) f?.marker?.(id, M?.[id] || null); }
 
-  // Down: three cards to pick what to come back as (1, 2, 3, a click or a tap).
+  // Down: three cards to pick what to come back as (1, 2, 3, a click or a tap). (1.3.3) A Big Mould that picks none
+  // stays one, and so does one that takes its pick back.
   _cards(on) {
     if (!on) { if (this.cards && !this.cards.hidden) this.cards.hidden = true; return; }
     if (!this.cards) {
       const el = this.cards = document.createElement('div');
       el.className = 'fx-kinds'; el.setAttribute('role', 'group'); el.setAttribute('aria-label', 'Come back as');
-      el.innerHTML = `<p>Come back as</p>${KINDS.slice(1).map((K, i) => `<button type="button" data-k="${i + 1}"><kbd>${i + 1}</kbd><i>${K.icon}</i><b>${K.name}</b><span>${K.what}</span></button>`).join('')}`;
+      el.innerHTML = `<p>Come back as</p>${KINDS.slice(1).map((K, i) => `<button type="button" data-k="${i + 1}"><kbd>${i + 1}</kbd><i>${K.icon}</i><b>${K.name}</b><span>${K.what}</span></button>`).join('')}<small>Pick none to stay the Big Mould</small>`;
       el.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) this._choose(+b.dataset.k); });
       addEventListener('keydown', (e) => { const m = /^(?:Digit|Numpad)([1-3])$/.exec(e.code); if (m && !el.hidden && !e.target?.closest?.('input, textarea')) this._choose(+m[1]); });
       document.body.append(el);
       el.hidden = true;
     }
-    if (this.cards.hidden) { this.cards.hidden = false; this._choose(this.pick > 0 ? this.pick : this.game.player.rotKind || 1, true); }
+    if (!this.cards.hidden) return;
+    const P = this.game.player;
+    this.cards.hidden = false; this.wasMould = P.rotKind === 0; this.cards.querySelector('small').hidden = !this.wasMould;
+    if (this.wasMould) this._pressed(0); else this._choose(this.pick > 0 ? this.pick : P.rotKind || 1, true);
   }
   _choose(k, quiet = false) {
-    this.pick = k; if (this.game.player && !this.game.player.alive && this.game.player.rotten) this.game.player.rotKind = k;
-    for (const b of this.cards.querySelectorAll('button')) { const on = +b.dataset.k === k; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); }
+    const P = this.game.player;
+    if (!quiet && this.wasMould && P?.rotKind === k) k = 0;
+    this.pick = k; if (P && !P.alive && P.rotten) P.rotKind = k;
+    this._pressed(k);
     if (!quiet) this.game.sfx.play('pickup', null, 0.7);
   }
+  _pressed(k) { for (const b of this.cards.querySelectorAll('button')) { const on = +b.dataset.k === k; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); } }
 
   // ---------------------------------------------------------------- how they look
   trail(pos) { this.game.fx.spray('puffs', pos, 2, { speed: 1.2, up: 0.6, colors: PUFF, size: 0.2, life: 0.45, grav: 0, drag: 3, grow: 0.3 }); } // (behind a pounce)

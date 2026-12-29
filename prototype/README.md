@@ -63,6 +63,10 @@ You play one Tiny Titan against 11 bots across the whole Grand Kitchen. You drop
 
 ## Run it
 
+**Version 1.3.3: every Rotten Titan gets to pick** (`src/rotten.js`)
+
+- **Come back as...** The three cards (Leaper, Stinker, Lump) only came up for Titans who had been caught. Whoever turned first, the Big Mould, burst and came back without a choice for the whole match. They get the cards too now; picking none keeps them the Big Mould, as before.
+
 **Version 1.3.2: pounce like a predator, two zones at once, 1 to 4 endless foods** (`src/pounce.js`, new; `src/rotten.js`, `src/viewmodel.js`, `src/camfx.js`, `src/main.js`, `src/net.js`)
 
 - **The pounce, from your own eyes** (Gone Rotten). Stalking: bare claws beside your food, and claw marks round the crosshair when a leap would reach a Fresh Titan. The leap: both arms reach out, claws spread, teeth at the edges of the view, a growl. The catch: the claws close on them, the world holds its breath for a moment, then they rip apart; your eyes come down level with your prey. A miss is two quick swipes at the air. No camera rolls. The damage and the reach are as they were. With Camera effects off there are no teeth and no dark edges.
