@@ -47,7 +47,7 @@ export class NavGrid {
     this.g = new Float32Array(N * L); this.from = new Int32Array(N * L); this.how = new Uint8Array(N * L);
     this.stamp = new Uint32Array(N * L); this.closed = new Uint32Array(N * L); this.run = 0;
     this.heap = new Int32Array(256 * 1024); this.f = new Float32Array(N * L);
-    this.checkAt = 0;
+    this.checkAt = 0; this.shut = []; this.tried = new Set(); // (0.98: ways found blocked: [way, until], and those that were before)
   }
   _cellsOf(c, pad) {
     const x0 = c.type === 'box' ? c.minX : c.x - c.r, x1 = c.type === 'box' ? c.maxX : c.x + c.r;
@@ -196,18 +196,26 @@ export class NavGrid {
     }
     return e === 1 ? kind : -1;
   }
+  _reopen(now) { // (the clock starts again each round: then all of them)
+    const S = this.shut;
+    for (let i = S.length - 2; i >= 0; i -= 2) if (now > S[i + 1] || now < S[i + 1] - 26) { this.edge[S[i]] = 0; S.splice(i, 2); }
+  }
   block(a, b) { // a way that turned out blocked
     const ca = Math.floor(a / L), cb = Math.floor(b / L);
     const dx = (cb % NX) - (ca % NX), dz = Math.floor(cb / NX) - Math.floor(ca / NX);
     const d = DIRS.findIndex(([x, z]) => x === dx && z === dz);
-    if (d >= 0) this.edge[((a * 8) + d) * L + (b % L)] = 2;
+    if (d < 0) return;
+    // (0.98) for 25 s the first time (it may only have been someone standing there), for good if it happens again
+    const key = ((a * 8) + d) * L + (b % L), again = this.tried.has(key);
+    this.edge[key] = 2; this.tried.add(key);
+    if (!again) this.shut.push(key, (this.world.clock ?? 0) + 25);
   }
 
   // The way from `from` to `to` (Vector3s): [{ x, y, z, how }] (how: how you get onto that spot), or null.
   // opts.anyLevel: any surface in the goal's cell will do (the Soap Tide's middle, wherever it is).
   find(from, to, opts = {}) {
     const now = this.world.clock ?? 0;
-    if (now > this.checkAt || now < this.checkAt - 3) { this.checkAt = now + 2; this.refresh(); } // (the clock restarts each round)
+    if (now > this.checkAt || now < this.checkAt - 3) { this.checkAt = now + 2; this.refresh(); this._reopen(now); } // (the clock restarts each round)
     const s = this.spotAt(from.x, from.z, from.y, 2), goal = this.spotAt(to.x, to.z, to.y, 3);
     if (s < 0 || goal < 0) return null;
     const goalCell = Math.floor(goal / L), gp = this.pos(goal, new THREE.Vector3());

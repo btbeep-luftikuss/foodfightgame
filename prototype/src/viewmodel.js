@@ -285,7 +285,7 @@ export class ViewModel {
       this.held.rotation.set(rot[0] + spin * 6.283, rot[1], rot[2]);
       if (this.face) this.held.quaternion.slerp(_q.copy(this.sway.quaternion).invert().multiply(this.face), this.faceW); // (a super move, the shield: turned a certain way to you, whatever the hand does)
       this.held.position.set(0, toss, 0); if (toss) this.held.position.applyQuaternion(_q.copy(this.sway.quaternion).invert());
-      if (bites < 1) this.held.position.addScaledVector(this.palmN, -this.fits.get(this.heldId).reach * (1 - bites)); // (what's left of it stays in your fingers)
+      if (bites < 1) this.held.position.addScaledVector(this.palmN, -this._fit(this.heldId).reach * (1 - bites)); // (what's left of it stays in your fingers)
     }
   }
   // (0.98) Aiming zooms the lens in: the hands come in with it, so they look just the same (your hand used to slide out of
@@ -401,7 +401,7 @@ export class ViewModel {
       else if (A.kind === 'shake') face = _face.setFromEuler(_e.set(0.1 + D.tw, 0.5, D.roll));
     } else if (kind === 'shield') { D.keep = 0.45; // (0.98) the wheel held up in both palms, its face to you; it jolts when it's hit, and sinks and trembles as it wears out
       const hp = player.shieldHp ?? 100; if (hp < this.shHp - 0.5) this.jolt = 0; this.shHp = hp; this.jolt += dt;
-      const j = Math.exp(-this.jolt * 8) * Math.cos(this.jolt * 34), worn = 1 - clamp01(hp / 60); r = this.fits.get(this.heldId).R * 2.02;
+      const j = Math.exp(-this.jolt * 8) * Math.cos(this.jolt * 34), worn = 1 - clamp01(hp / 60); r = this._fit('cheese').R * 2.02;
       D.C.set(0.02 + 0.004 * worn * Math.sin(this.t * 40) + this.bp.x * 0.6, -0.4 + this.bp.y + this.cn.y - 0.03 * worn, -0.86 + 0.1 * j + this.cn.z); D.nR.set(-1, 0.2, -0.12); D.nL.set(1, 0.2, -0.12); D.fr = D.fl = 0; D.tw = 0.14 * j + this.cr.x * 0.5; D.roll = this.look.x + 0.05 * j;
       D.side = 0; D.L.copy(D.C); D.L.x -= r + 0.012;
       face = _face.setFromEuler(_e.set(Math.PI / 2 - 0.12 + D.tw, 0, 0.3)); face.premultiply(_qx.setFromEuler(_e.set(0, 0, D.roll)));
