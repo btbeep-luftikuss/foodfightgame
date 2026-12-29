@@ -38,7 +38,7 @@ export function makeEnv(renderer, kind = 'kitchen') {
   const pmrem = new THREE.PMREMGenerator(renderer), rt = pmrem.fromScene(s, 0.03), tex = rt.texture;
   pmrem.dispose(); trash.forEach((o) => o.dispose());
   tex.addEventListener('dispose', () => rt.dispose()); // (the picture lives in its render target: throwing away the texture alone left it on the graphics card)
-  tex.userData.fill = E.fill; tex.userData.sh = new THREE.SphericalHarmonics3().fromArray(SOFT[kind] || SOFT.kitchen);
+  tex.userData.kind = kind; tex.userData.fill = E.fill; tex.userData.sh = new THREE.SphericalHarmonics3().fromArray(SOFT[kind] || SOFT.kitchen);
   return tex;
 }
 

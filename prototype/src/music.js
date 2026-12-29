@@ -119,6 +119,7 @@ export class Music {
       if (s % 16 === 6 || s % 16 === 10) { this._kick(t, 0.8); this._bass(t, root - 24 + P[0], sd * 2, 0.6); }
       if (s % 8 === 4) this._snare(t, 0.6);
       if (i % 2 === 0) this._hat(t, i % 4 === 2 ? 0.14 : 0.08, i % 4 === 2);
+      for (const [st, n, len] of LEAD[(q.n || 0) % 4]) if (st === i - 4) this._lead(t, root + n - 12, len * sd, 0.15); // (1.1: a bit of the tune after every splat, now only the last play has a celebration)
     } else if (q.sec === 'hero') { // whoever did it: the lead on top, four on the floor
       if (i === 0) { this._crash(t, 0.22); this._boom(t, 0.7); }
       if (i % 4 === 0) this._kick(t, 0.75);

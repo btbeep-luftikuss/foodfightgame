@@ -2269,6 +2269,15 @@ export class World {
     for (const o of this.batched) o.visible = !on;
     for (const b of this.batches) b.visible = on;
   }
+  // (1.1) The graphics came back after being lost: what was only on the graphics card, again (the light of the room, its
+  // shadows, the scenery in one piece, whose copy here is let go of).
+  again() {
+    const R = this.scene, E = R.environment;
+    if (E?.userData.kind) { R.environment = makeEnv(this.renderer, E.userData.kind); E.dispose(); }
+    const S = this.sun?.shadow; if (S?.map) { S.map.depthTexture?.dispose(); S.map.dispose(); S.map = null; } this.shadowDirty = true;
+    if (this.batches) { this.liteBatch(false); for (const b of this.batches) { R.remove(b); b.geometry.dispose(); } }
+    this.batched = []; this.batches = []; this.batchReady = false; this.batchJob = null;
+  }
   // (0.98) Made ready a square at a time, before it's needed (main.js changeTier): true while there is more to do.
   batchStep() { if (this.batchReady) return false; if ((this.batchJob ||= this._buildBatches()).next().done) { this.batchReady = true; this.batchJob = null; } return !this.batchReady; }
   * _buildBatches() {

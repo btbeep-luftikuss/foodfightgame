@@ -13,7 +13,14 @@
   });
   // Safe mode: if the last visit died while starting (Safari reloads a page that runs out of memory), start smaller
   var crashed = false;
-  try { crashed = sessionStorage.getItem('tt-booting') === '1'; sessionStorage.setItem('tt-booting', '1'); } catch (e) { /* storage blocked */ }
+  // (1.1) ... or while playing: 'tt-alive' is there only while the page is in front. A page that's closed, reloaded or put
+  // in the background takes it (and 'tt-booting') away as it goes; one that dies can't.
+  function mark(k, v) { try { if (v) sessionStorage.setItem(k, String(v)); else sessionStorage.removeItem(k); } catch (e) { /* storage blocked */ } }
+  function alive() { mark('tt-alive', !document.hidden && Date.now()); }
+  try { crashed = sessionStorage.getItem('tt-booting') === '1' || Date.now() - (+sessionStorage.getItem('tt-alive') || 0) < 90000; } catch (e) { /* storage blocked */ }
+  mark('tt-booting', '1'); alive(); setInterval(alive, 15000); addEventListener('pageshow', alive);
+  addEventListener('pagehide', function () { mark('tt-alive', false); if (!window.__ttKeep) mark('tt-booting', false); });
+  document.addEventListener('visibilitychange', alive);
   window.__ttSafe = crashed;
   // Anything that goes wrong before the game is up is shown on screen, with the browser it happened in
   function show(msg) {
@@ -924,16 +931,28 @@ kbd { font-family: var(--body); font-weight: 700; font-size: 11px; background: v
 .reel-cap #reel-name { font-family: var(--display); font-size: clamp(30px, min(10.5vw, calc(60vw / var(--n, 6))), 118px); line-height: 0.86; text-transform: uppercase; color: var(--c); -webkit-text-stroke: 0.045em #2a1420; paint-order: stroke fill; text-shadow: 0.045em 0.06em 0 #2a1420; } /* (1.0) whoever did it */
 @keyframes reelIn { 0% { opacity: 0; transform: translateX(-60px) scale(1.12); } 100% { opacity: 1; transform: none; } }
 .reel-cap b#reel-kind { justify-self: start; font-family: var(--display); font-weight: 400; font-size: clamp(22px, 4vw, 34px); color: var(--ink); background: var(--butter); padding: 2px 14px 4px; border-radius: 10px; transform: skewX(-8deg); text-transform: uppercase; box-shadow: 4px 4px 0 var(--tomato); }
-.reel-cap #reel-text { justify-self: start; font-weight: 700; font-size: clamp(14px, 2.4vw, 18px); color: var(--paper); background: rgba(10,4,16,0.62); padding: 4px 12px; border-radius: 10px; }
+.reel-cap #reel-text { justify-self: start; text-wrap: balance; font-weight: 700; font-size: clamp(16px, 2.7vw, 25px); line-height: 1.25; color: var(--paper); background: rgba(10,4,16,0.72); padding: 6px 14px; border-radius: 12px; }
+.reel-cap [hidden], .reel-tag[hidden] { display: none; }
+/* (1.1) which play of how many, in the top bar; who throws and who it's for, over their heads */
+.reel-no { position: absolute; left: 0; right: 0; bottom: 50%; transform: translateY(50%); text-align: center; font-weight: 800; font-size: clamp(12px, 2.3vh, 17px); letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,244,226,0.75); }
+.reel-no.again { color: var(--butter); }
+/* (1.1) the graphics are gone for a moment (steady.js) */
+.lost { position: fixed; left: 50%; top: 42%; transform: translate(-50%, -50%); z-index: 9999; display: grid; justify-items: center; gap: 8px; padding: 18px 28px; border-radius: 18px; background: rgba(34,20,42,0.94); color: var(--paper); text-align: center; font-weight: 700; }
+.lost b { font-family: var(--display); font-weight: 400; font-size: 26px; color: var(--butter); }
+.reel-tag { gap: 4px; }
+.reel-tag, .reel-cap, .reel-pop, .reel-dist { transition: opacity 0.14s; } .reel.wiping :is(.reel-tag, .reel-cap, .reel-pop, .reel-dist) { opacity: 0; } /* (the splat between plays: nothing written on it) */
+.plate.reel-tag .name { font-size: clamp(14px, 2.6vh, 21px); font-weight: 900; text-shadow: 0 2px 3px #22142a, 0 0 8px #22142a, 0 0 2px #22142a; }
+.plate.reel-tag:not(.potplate) .mini, .plate.reel-tag.fx-rot:not(.potplate) .mini { width: clamp(60px, 11vh, 96px); height: clamp(8px, 1.3vh, 11px); border-radius: 6px; }
+.plate.reel-tag .fx-was { transition: width 0.55s ease-in 0.25s; }
 .reel-cap #reel-text b { font-weight: 900; }
 .reel-cap #reel-text b.nm { color: #fff; box-shadow: inset 0 -3px 0 var(--c); }
 .reel-cap #reel-text b.you { color: var(--butter); }
 .reel-cap #reel-text .ut { display: inline-flex; align-items: center; gap: 4px; margin-left: 4px; padding: 0 8px 0 3px; border-radius: 99px; background: rgba(255,255,255,0.14); font-weight: 800; font-size: 0.9em; white-space: nowrap; }
 .reel-cap #reel-text .ut img { width: 1.35em; height: 1.35em; object-fit: contain; }
 .reel-cap #reel-text .ut.ab { padding: 1px 9px; background: color-mix(in srgb, var(--c) 30%, rgba(255,255,255,0.08)); box-shadow: inset 0 0 0 1.5px var(--c); }
-.reel-pop { position: absolute; left: 0; right: 0; top: 13.5vh; text-align: center; line-height: 1; font-family: var(--display); font-size: clamp(42px, min(10vw, 15.5vh), 120px); color: var(--paper); text-shadow: 5px 6px 0 var(--tomato), 0 0 30px rgba(0,0,0,0.5); opacity: 0; text-transform: uppercase; }
+.reel-pop { position: absolute; left: 0; right: 0; top: 13.5vh; text-align: center; line-height: 1; font-family: var(--display); font-size: clamp(34px, min(9vw, 13vh), 108px); color: var(--paper); text-shadow: 5px 6px 0 var(--tomato), 0 0 30px rgba(0,0,0,0.5); opacity: 0; text-transform: uppercase; }
 .reel-pop.on { animation: reelPop 1.15s ease-out; }
-.reel-pop.ko { color: var(--butter); font-size: clamp(46px, min(10.5vw, 16.5vh), 124px); }
+.reel-pop.ko { color: var(--butter); font-size: clamp(36px, min(9.5vw, 13.5vh), 112px); }
 .reel-pop.pre.on { animation-duration: 0.5s; }
 .reel-pop.pre { top: 30%; font-size: clamp(30px, 6.5vw, 66px); color: #ffe4d6; text-shadow: 3px 4px 0 var(--tomato), 0 0 22px rgba(0,0,0,0.55); } /* (0.46) a lead-up hit's damage: smaller than the splat */
 @media (orientation: portrait) { .reel-pop { top: 23%; } .reel-title { top: 30%; } .reel-cap #reel-name { font-size: min(16vw, calc(122vw / var(--n, 6))); } }
@@ -1081,7 +1100,7 @@ body.reeling #hud, body.reeling #touch, body.reeling #end, body.reeling #pause {
   <div class="menu-panel">
     <!-- home -->
     <div class="screen" data-screen="home">
-      <p class="eyebrow">Prototype 1.0 · Highlights like a film</p>
+      <p class="eyebrow">Prototype 1.1 · Highlights you can follow</p>
       <h1 class="title"><span class="big">Tiny Titans</span><span class="small">Food Fight</span></h1>
       <p class="lede">You're frog-sized. <b>Food is the only weapon.</b></p>
       <nav class="homenav" aria-label="Main menu">
@@ -1381,12 +1400,14 @@ body.reeling #hud, body.reeling #touch, body.reeling #end, body.reeling #pause {
   <div class="vig"></div>
   <div class="reel-lines"></div>
   <div id="reel-flash" class="reel-flash"></div>
+  <canvas id="reel-paint" class="reel-paint"></canvas>
+  <div id="reel-tag-a" class="plate reel-tag" hidden><span class="name"></span><span class="mini"><i class="fx-was"></i><i class="h"></i></span></div>
+  <div id="reel-tag-b" class="plate reel-tag" hidden><span class="name"></span><span class="mini"><i class="fx-was"></i><i class="h"></i></span></div>
   <div id="reel-pop" class="reel-pop"></div>
   <div id="reel-dist" class="reel-dist"><b>0</b><span>m</span></div>
   <div id="reel-title" class="reel-title"></div>
   <div id="reel-cap" class="reel-cap"><span id="reel-name"></span><b id="reel-kind"></b><span id="reel-text"></span></div>
-  <canvas id="reel-paint" class="reel-paint"></canvas>
-  <div class="reel-bar rtop"></div><div class="reel-bar rbot"></div>
+  <div class="reel-bar rtop"><span id="reel-no" class="reel-no"></span></div><div class="reel-bar rbot"></div>
   <div class="reel-ui"><div class="reel-prog"><i id="reel-prog"></i></div><button id="reel-next" class="btn ghost" type="button">Next ›</button><button id="reel-skip" class="btn ghost" type="button">Skip</button></div>
   <div id="reel-fade" class="reel-fade"></div>
 </section>

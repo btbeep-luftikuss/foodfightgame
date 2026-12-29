@@ -1,4 +1,5 @@
 // Entry point: renderer and quality presets (GDD 11.5), menus, and the frame loop.
+import { oops, run, watchPicture } from './steady.js';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { Game } from './game.js';
@@ -67,15 +68,21 @@ const QUALITY = {
   high: { name: 'High', pixelRatio: Math.min(devicePixelRatio || 1, 2), shadows: 4096, dynamicShadows: true, bloom: true, particles: 1, splatRes: 2048, antialias: true, far: 1400, fog: [240, 720], minScale: 0.55 },
 };
 
+// (1.1) High on a phone or tablet: smaller shadows and half the edge smoothing. All of it took some 400 MB of graphics
+// memory there, more than such a device lets one page have.
+const small = matchMedia('(pointer: coarse)').matches;
+if (small) QUALITY.high.shadows = 2048;
+
 function readQuality() {
   if (window.__ttSafe) { // (0.42) the last start crashed (out of memory on an iPad): Low, and lighter still
+    if (!small) return 'low'; // (1.1: a computer: Low as it is)
     Object.assign(QUALITY.low, { pixelRatio: Math.min(QUALITY.low.pixelRatio, 0.6), splatRes: 512, particles: 0.25 });
     return 'low';
   }
   const h = location.hash.replace('#', '');
   if (h.startsWith('q-') && QUALITY[h.slice(2)]) return h.slice(2);
   try { const s = localStorage.getItem('tt-quality'); if (s && QUALITY[s]) return s; } catch { /* storage blocked */ }
-  return matchMedia('(pointer: coarse)').matches ? 'low' : 'medium';
+  return small ? 'low' : 'medium';
 }
 
 const breath = () => new Promise((f) => setTimeout(f, 0)); // (0.99: the page may draw and take a tap in between)
@@ -118,6 +125,7 @@ async function boot() {
   for (const im of [...Object.values(game.items.inst).flat(), game.items.rings]) im.userData.each = true; // (0.94: of the food on the floor only what's in view is drawn: lite.js)
   // (0.42) started: errors from here on go to the console; 15 s later this start counts as one that didn't crash
   window.__ttUp = true; document.getElementById('tt-fail')?.remove();
+  if (window.__ttSafe) { $('menu-error').hidden = false; $('menu-error').textContent = 'The game stopped by itself last time, so it started with lighter graphics. You can change that in Settings.'; } // (1.1)
   setTimeout(() => { try { sessionStorage.removeItem('tt-booting'); } catch { /* storage blocked */ } }, 15000);
   window.__colliders = colliders; window.__THREE = THREE; // (and the solid shapes and three.js, for map checks)
   window.__core = { solidAt, groundHeight, raycastWorld, __rayOne }; // (0.53: the collision questions, for the grid's tests)
@@ -1389,7 +1397,7 @@ async function boot() {
     const rt = gfx.rt !== 'off' && extrasOn, bloom = quality.bloom && extrasOn; // (the governor's lower tiers drop them)
     if (!bloom && !rt) return null;
     // screen-space passes read depth/normals from their own targets, so MSAA is only used without them
-    const c = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: rt ? 0 : 4, resolveDepthBuffer: rt, storeMultisampledDepthBuffer: rt })); // (0.98: how far things are isn't smoothed too: nothing reads it)
+    const c = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: rt ? 0 : small ? 2 : 4, resolveDepthBuffer: rt, storeMultisampledDepthBuffer: rt })); // (0.98: how far things are isn't smoothed too: nothing reads it)
     if (rt) {
       const ssr = new SSRPass({ renderer, scene, camera, width: innerWidth, height: innerHeight, selects: shinyMeshes() });
       ssr.opacity = 0.5; ssr.maxDistance = 40; ssr.thickness = 0.35;
@@ -1710,7 +1718,7 @@ async function boot() {
   });
   applyQuality(qKey);
   syncGfx();
-  const cinema = game.highlights.cinema = new Cinema(renderer); // (1.0)
+  const cinema = game.highlights.cinema = new Cinema(renderer); cinema.small = small; // (1.0; 1.1: smaller on phones and tablets)
   game.perf = { get scale() { return resScale; }, get fps() { return fpsEma; }, get tier() { return gov.tier; }, gov, pacer, lite, shadowKeeper, get composer() { return composer; } };
 
   addEventListener('resize', () => {
@@ -1751,6 +1759,22 @@ async function boot() {
     }
     return fences.length >= 2;
   };
+  // (1.1) The graphics taken away and given back: the match waits (offline), then all that was only on the graphics card is
+  // made again. On a phone or tablet it's nearly always memory: lighter graphics from then on; elsewhere if it happens twice.
+  let gone = false, times = 0, held = false;
+  watchPicture(canvas, () => {
+    gone = true; times++; fences.length = fenceAt.length = 0; doneAt = 0; building = null; ready = null; gov.hold = false;
+    held = playing && !game.online && !game.paused && !game.highlights.playing; if (held) game.paused = true;
+  }, () => {
+    gone = false; if (held) { game.paused = !pause.hidden; held = false; }
+    cinema.dispose(); shadowKeeper.drop(); shadowKeeper.whole = true; run('world', () => game.world.again());
+    if (cinema.small || times > 1) {
+      cinema.off = true;
+      if (qKey !== 'low') { applyQuality(qKey === 'high' && !cinema.small ? 'medium' : 'low'); hud.toast('Lighter graphics, to keep the game steady (see Settings)'); return; }
+      if (gov.on) gov.set(Math.min(TIERS.length - 1, gov.tier + 2), true);
+    }
+    tierShown = -1; applyTier(true); renderer.shadowMap.needsUpdate = true;
+  });
   renderer.info.autoReset = false; // count draw calls across all passes for the perf readout
   renderer.setAnimationLoop((now) => {
     const due = pacer.due(now, drawn); gov.hz = pacer.hz; if (!due) return; // (0.98: even frames on fast screens: governor.js)
@@ -1759,16 +1783,16 @@ async function boot() {
     const dt = Math.min(0.1, Math.max(0, (now - last) / 1000)); // rAF time can precede `last`
     last = now;
     if (input.aimEdge && (input.aimEdge.x || input.aimEdge.y)) input.look(input.aimEdge.x * 320 * dt, input.aimEdge.y * 200 * dt, 0.006 * input.zoomSens);
-    game.update(dt);
+    try { game.update(dt); } catch (e) { oops('frame', e); game.highlights.fail(); } // (1.1)
     // (0.89) the music: the menu's tune, or the match's (as tense as the match is), quieter when paused,
     // watching a reel, out of the round, or on the winner screen
-    music.update(dt, {
+    run('music', () => music.update(dt, {
       tune: game.highlights.playing ? 'reel' : playing && game.state !== 'menu' && game.state !== 'lobby' && !game.sandbox.active ? 'match' : 'menu',
       intensity: game.musicIntensity(),
       cue: game.highlights.playing ? (b) => game.highlights.playing?.cue(b) : null, // (1.0: what the reel wants played at a beat)
       duck: game.paused ? 0.35 : game.highlights.playing ? 1 : !victory.hidden ? 0.55 : playing && game.player && !game.player.alive ? 0.7 : 1,
-    });
-    tips.update(dt, playing); // (0.89)
+    }));
+    run('tips', () => tips.update(dt, playing)); // (0.89)
     const spec = playing && game.spectator.active; // watching: free the mouse for the spectator bar, no touch controls
     if (spec !== specOn) {
       specOn = spec;
@@ -1778,11 +1802,11 @@ async function boot() {
     if (game.world.shadowDirty && quality.shadows && !quality.dynamicShadows) { renderer.shadowMap.needsUpdate = true; game.world.shadowDirty = false; }
     // High: moving shadows refresh at 30 Hz instead of every frame (half the shadow cost).
     if (quality.dynamicShadows) renderer.shadowMap.needsUpdate = (frameNo++ & 1) === 0;
-    warmUp.step();
-    const busy = fenced && gpuBusy(now);
+    run('warm', () => warmUp.step());
+    const busy = gone || (fenced && gpuBusy(now));
     if (busy) skipped++;
     else {
-      ready?.(); // (0.98: the governor's next look, a little of it each frame: changeTier)
+      run('ready', () => ready?.()); // (0.98: the governor's next look, a little of it each frame: changeTier)
       // (1.0) a highlight reel looks like a film, where there's power for it: not on Low, nor the lower tiers, nor where it's slow
       cinema.on = !!game.highlights.playing && quality.name !== 'Low' && extrasOn && cinema.ok(now - lastRaw);
       if (cinema.on) cinema.draw(scene, camera, !!composer, !!quality.bloom, now / 1000); else { if (cinema.pic) cinema.dispose(); if (composer) composer.render(dt); else renderer.render(scene, camera); }

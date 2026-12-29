@@ -37,10 +37,11 @@ import { drawStream } from './legendary.js';
 import { pathAt, pathEnd, flownTo } from './flight.js';
 import { Director, runOf, BEAT } from './director.js';
 import { SplatWipe } from './splatwipe.js';
+import { readable } from './hud.js';
 
 const HZ = 15;                // frames a second
-const K = 14;                 // numbers per Titan per frame: x y z yaw pitch vx vy vz flags charge armT held hitFlash utensil
-const FL = { alive: 1, ground: 2, glide: 4, dash: 8, trip: 16, frozen: 32, rooted: 64, charging: 128, shield: 256, eating: 512, burning: 1024 };
+const K = 15;                 // numbers per Titan per frame: x y z yaw pitch vx vy vz flags charge armT held hitFlash utensil health (0..1)
+const FL = { alive: 1, ground: 2, glide: 4, dash: 8, trip: 16, frozen: 32, rooted: 64, charging: 128, shield: 256, eating: 512, burning: 1024, rotten: 2048 };
 const KEEP = 9;               // seconds of the latest frames always kept (a throw can fly for 6 s)
 const SNIPE = 30;             // metres: a hit by a throw that flew this far is a snipe
 // (0.65) what a snipe is worth by food: a carrot is aimed all the way (the real sniper's shot: first in the reels);
@@ -202,6 +203,7 @@ export class Highlights {
       if (a.shieldUp) f |= FL.shield;
       if (a.eat) f |= FL.eating;
       if (a.isBurning()) f |= FL.burning;
+      if (a.rotten) f |= FL.rotten;
       buf[o + 8] = f;
       const food = a.selectedFood();
       buf[o + 9] = a.charging && food ? clamp(a.chargeT / Math.max(0.2, food.charge || 1), 0, 1) : 0;
@@ -209,6 +211,7 @@ export class Highlights {
       buf[o + 11] = HELD.indexOf(a.selected()?.id);
       buf[o + 12] = a.hitFlash;
       buf[o + 13] = UTENSIL_IDS.indexOf(a.utensil); // (0.50) the utensil in their hand
+      buf[o + 14] = clamp(a.hp / (a.maxHp || 200), 0, 1); // (1.1)
     });
     const proj = [];
     for (const p of g.projectiles.list) {
@@ -461,6 +464,7 @@ export class Highlights {
     this.playing = new Reel(this, clips, mode, (quiet) => { this.playing = null; if (!quiet) onDone?.(); }, opts);
     return true;
   }
+  fail() { const r = this.playing; if (!r) return; try { r.finish(); } catch { r.over = true; this.playing = null; r.root.hidden = true; document.body.classList.remove('reeling'); r.done(false); } } // (1.1: something went wrong in it: over, back to the match)
   stop() { if (this.playing) this.playing.finish(true); } // (quietly: leaving for the menu, a new match)
 
   // ------------------------------------------------------------------ reading the recording
@@ -476,6 +480,8 @@ export class Highlights {
   seen(t) { const [j, k] = this._at(t), F = this.frames; return Math.abs(F[j].t - t) < 0.15 || (k > 0 && k < 1 && F[Math.min(j + 1, F.length - 1)].t - F[j].t < 0.25); }
   first(a, b) { for (let t = a; t < b; t += 0.05) if (this.seen(t)) return t; return b; }
   steady(i, t) { const [j] = this._at(t), f = this.frames[j].a[i * K + 8]; return (f & FL.alive) !== 0 && (f & FL.ground) !== 0 && !(f & (FL.trip | FL.frozen | FL.dash | FL.glide)); }
+  hpAt(i, t) { return this.frames[this._at(t)[0]].a[i * K + 14] ?? 1; } // (1.1) their health, 0..1; were they one of the Rotten?
+  rotAt(i, t) { return (this.frames[this._at(t)[0]].a[i * K + 8] & FL.rotten) !== 0; }
   _aliveAt(i, t) { const [j] = this._at(t); return (this.frames[j].a[i * K + 8] & FL.alive) !== 0; }
   yawAt(i, t) { const [j, k] = this._at(t), fr = this.frames, o = i * K + 3, A = fr[j].a, B = fr[Math.min(j + 1, fr.length - 1)].a; return angleLerp(A[o] ?? B[o] ?? 0, B[o] ?? A[o] ?? 0, k); }
   // A Titan's middle (or feet) at time t: a smooth curve through the frames (slow motion shows the
@@ -535,8 +541,9 @@ class Reel {
     this.root = this.el('reel');
     this.root.hidden = false;
     document.body.classList.add('reeling');
-    this.root.classList.remove('out', 'slow', 'bullet');
+    this.root.classList.remove('out', 'slow', 'bullet', 'wiping');
     this.el('reel-cap').classList.remove('on');
+    this.tagEl = [this.el('reel-tag-a'), this.el('reel-tag-b')]; for (const el of this.tagEl) { el.hidden = true; el._on = false; el._i = -1; }
     this.distEl = this.el('reel-dist'); this.distB = this.distEl.querySelector('b');
     this.distEl.classList.remove('on', 'hit');
     const me = this.g.player && this.hl.idx.get(this.g.player);
@@ -856,27 +863,44 @@ class Reel {
     t.classList.remove('on'); void t.offsetWidth; t.classList.add('on');
     this.titleT = dur;
   }
-  _name(i) {
-    if (i === this.me) return '<b class="you">You</b>';
+  _name(i, mid = false) {
+    if (i === this.me) return `<b class="you">${mid ? 'you' : 'You'}</b>`;
     const m = this.hl.meta[i];
     return `<b class="nm" style="--c:${m?.color || '#fff'}">${esc(m?.name || 'Titan')}</b>`;
   }
-  _caption(c) {
-    const n = c.count, a = this._name(c.a), b = this._name(c.hits[0].b), food = foodName(c.food);
+  // (1.1) The line at the bottom, all the way through a play: who throws what at whom ('start'), or that they take a few
+  // hits first ('pre'), then what came of it ('done'); 'hero': big, for whoever did it.
+  _line(how) {
+    if (this.lineIs === how) return; this.lineIs = how;
+    const c = this.clip;
+    if (how === 'hero' || how.startsWith('done')) { const n = +how.slice(4) || 9; this._caption(c.ko && n < c.hits.length ? { ...c, hits: c.hits.slice(0, n), count: n, final: false } : c, how === 'hero'); return; } // (a double: one name, then both)
+    const h = c.hits[0], dodge = c.kind === 'dodge', from = dodge ? h.b : c.a, to = dodge ? c.a : h.b, me = from === this.me, food = foodName(h.food || c.food);
+    const n = this.tl[this.at].plan.segs.filter((x) => x.pre).length;
+    this._show('', how === 'pre' ? `${this._name(to)} ${to === this.me ? 'take' : 'takes'} ${n > 1 ? 'a few hits' : 'a hit'} first`
+      : ABILITY[c.food] && !dodge ? `${this._name(from)} ${me ? 'use' : 'uses'} <b>${ABILITY[c.food][0]}</b> on ${this._name(to, true)}`
+      : food && h.path ? `${this._name(from)} ${me ? 'throw' : 'throws'} ${/^[aeiou]/i.test(food) ? 'an' : 'a'} <b>${food}</b> at ${this._name(to, true)}`
+      : `${this._name(from)} ${me ? 'go' : 'goes'} for ${this._name(to, true)}`);
+  }
+  _show(kind, text, hero = false) {
+    const cap = this.el('reel-cap'); this.el('reel-kind').textContent = kind; this.el('reel-kind').hidden = !kind; this.el('reel-text').innerHTML = text; this.el('reel-name').hidden = !hero;
+    cap.classList.remove('on'); void cap.offsetWidth; cap.classList.add('on');
+  }
+  _caption(c, hero = false) {
+    const n = c.count, a = this._name(c.a), b = this._name(c.hits[0].b, true), food = foodName(c.food);
     let kind, text;
     if (c.kind === 'dodge') {
       kind = n > 1 ? `${mult(n)} dodge` : 'Dodge';
-      text = `${a} dodged ${n > 1 ? `${n} throws` : `${b}'s ${food || 'throw'}`}`;
+      text = `${a} dodged ${n > 1 ? `${n} throws` : c.hits[0].b === this.me ? `${b}r ${food || 'throw'}` : `${b}'s ${food || 'throw'}`}`;
     } else if (c.kind === 'snipe') {
       kind = c.ko ? 'Snipe splat' : 'Snipe';
-      text = `${a} ${c.ko ? 'splatted' : 'hit'} ${b} from <b>${Math.round(c.dist)} m</b>${food ? ` with ${/^[aeiou]/i.test(food) ? 'an' : 'a'} ${food}` : ''}`;
+      text = `${a} ${c.ko ? 'splatted' : 'hit'} ${b} from <b>${Math.round(c.dist)}\u00a0m</b>${food ? ` with ${/^[aeiou]/i.test(food) ? 'an' : 'a'} ${food}` : ''}`;
     } else if (c.kind === 'hit') {
       kind = c.head ? 'Direct hit' : 'Big hit';
       text = `${a} hit ${b} for <b>${Math.round(c.amt)}</b>`;
     } else {
       kind = c.final ? (n > 1 ? `${mult(n)} splat to win` : 'Winning splat') : n > 1 ? `${mult(n)} splat` : 'Splat';
-      const victims = c.hits.map((h) => this._name(h.b));
-      text = `${a} splatted ${victims.length > 1 ? `${victims.slice(0, -1).join(', ')} and ${victims.at(-1)}` : victims[0]}${c.dist >= 12 && n === 1 ? ` from <b>${Math.round(c.dist)} m</b>` : ''}`;
+      const victims = c.hits.map((h) => this._name(h.b, true));
+      text = `${a} splatted ${victims.length > 1 ? `${victims.slice(0, -1).join(', ')} and ${victims.at(-1)}` : victims[0]}${c.dist >= 12 && n === 1 ? ` from <b>${Math.round(c.dist)}\u00a0m</b>` : ''}`;
     }
     // (0.50) the utensil that made it, and its trick: banked off a wall, on through another Titan
     const u = c.kind !== 'dodge' && UTENSIL_BY_ID[c.u], bank = c.kind !== 'dodge' && c.hits.some((h) => h.bank), skew = c.kind !== 'dodge' && c.hits.some((h) => h.nth > 1);
@@ -884,12 +908,29 @@ class Reel {
     else if (n === 1 && skew) kind = c.ko ? 'Skewer splat' : 'Skewered';
     if (u) text += ` <span class="ut"><img src="${utensilIcon(c.u)}" alt="">${esc(u.name)}${bank ? ', off the wall' : skew ? ', on through' : ''}</span>`;
     else if (c.kind !== 'dodge' && ABILITY[c.food]) text += ` <span class="ut ab" style="--c:${ABILITY[c.food][1]}">${ABILITY[c.food][0]}</span>`;
-    this.el('reel-kind').textContent = kind;
-    this.el('reel-text').innerHTML = text;
     const nm = this.el('reel-name'), m = this.hl.meta[c.a]; // (1.0) whoever did it, big, in their colour
     nm.textContent = c.a === this.me ? 'You' : m?.name || 'Titan'; nm.style.setProperty('--c', `#${vivid(m?.color).getHexString()}`); nm.style.setProperty('--n', Math.max(4, nm.textContent.length));
-    const cap = this.el('reel-cap');
-    cap.classList.remove('on'); void cap.offsetWidth; cap.classList.add('on');
+    this._show(kind, text, hero);
+  }
+  // (1.1) The two it's about, by name, over their heads: who throws, and who it's for with their health going down
+  // (in the match's own colours: Gone Rotten's are red for the Fresh, mouldy green for the Rotten).
+  _tags() {
+    const s = this.seg.shot, h = s.h, c = this.clip, p = this.seg.pre, on = this.stage === 'clip' && s.type !== 'hero', cam = this.g.camera, W = innerWidth, H = innerHeight;
+    const dodge = c.kind === 'dodge', who = [p ? p.a : dodge ? h.b : c.a, dodge ? c.a : h.b], rm = !!this.g.arena?.rottenMode;
+    for (let k = 0; k < 2; k++) {
+      const el = this.tagEl[k], q = el._q ||= { name: el.querySelector('.name'), h: el.querySelector('.h'), was: el.querySelector('.fx-was') }, i = who[k], a = this.hl.actors[i];
+      const down = k === 1 && !p && this.ko(i) && this.popped.has(h); let x = 0, y = 0, show = on && !!a && (down || a.root.visible);
+      if (show) { _x.copy(a.pos).setY(a.pos.y + 2.15); if (down && s.B) _x.copy(s.B).setY(s.B.y + 1.1); _x.project(cam); // (one sent tumbling: where they stood)
+        x = (_x.x * 0.5 + 0.5) * W; y = (0.5 - _x.y * 0.5) * H; show = _x.z < 1 && x > 24 && x < W - 24 && y > H * 0.11 + 30 && y < H * 0.86; }
+      if (el._on !== show) { el._on = show; el.hidden = !show; }
+      if (!show) continue;
+      if (el._i !== i) { el._i = i; el._hp = -1; q.name.textContent = i === this.me ? 'You' : this.hl.meta[i]?.name || 'Titan'; }
+      el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -100%)`;
+      const rot = rm && this.hl.rotAt(i, Math.min(this.t, h.tk - 0.05)), col = rm ? '#f0503a' : readable(this.hl.meta[i]?.color || '#fff');
+      if (el._c !== col) { el._c = col; el.style.setProperty('--c', col); } if (el._r !== rot) { el._r = rot; el.classList.toggle('fx-rot', rot); }
+      const got = this.popped.has(h) && k === 1 && !dodge, hp = Math.round((down ? 0 : got ? Math.min(this.hl.hpAt(i, this.t), this.hl.hpAt(i, h.tk + 0.1)) : this.hl.hpAt(i, k ? Math.min(this.t, h.ti - 0.04, h.tk - 0.04) : this.t)) * 100);
+      if (el._hp !== hp) { const cut = el._hp < 0 || hp > el._hp; el._hp = hp; q.h.style.width = `${hp}%`; q.was.style.transition = cut ? 'none' : ''; q.was.style.width = `${hp}%`; } // (white: what it just lost, draining after it)
+    }
   }
   _pop(word, kind = '', flash = 0.75) {
     const p = this.el('reel-pop');
@@ -899,7 +940,7 @@ class Reel {
   // The metres a long throw has flown, while the camera is with it; the way through the reel; the paint.
   _overlay(lb) {
     const s = this.seg.shot, h = s.h, de = this.distEl, P = h.path;
-    if (P && h.far && !this.seg.pre && (s.type === 'ride' || s.type === 'incoming' || (s.type === 'impact' && lb < (s.hitB ?? 0) + 1.8))) {
+    if (P && h.far && !this.seg.pre && (s.type === 'ride' || (s.type === 'impact' && lb < (s.hitB ?? 0) + 1.8))) {
       de.classList.add('on');
       const v = Math.round(h.dist * (this.t < (h.ti0 ?? h.ti) ? clamp(flownTo(P, this.t) / h.flown, 0, 1) : 1));
       if (v !== this.distShown) { this.distShown = v; this.distB.textContent = v; }
@@ -917,6 +958,7 @@ class Reel {
         this._sfx('swish', null, 0.8);
       }
     } else if (it.wipe && b < it.b0 + 1.1) k = 1 + Math.max(0, b - it.b0) / 1.1;
+    this.root.classList.toggle('wiping', k > 0.2 && k < 1.35);
     W.k = Math.min(1.999, k); W.draw(dt);
   }
 
@@ -929,7 +971,7 @@ class Reel {
     this.stage = it.type;
     if (it.type === 'end') { this.root.classList.add('out'); return; }
     if (this.clip !== c) { this.ci = it.i; this.clip = c; this.paths = c.paths; this.kos = c.kos; this.g.fx.clear(); this._setTrails(c); }
-    this.capped = false;
+    this.lineIs = ''; const no = this.el('reel-no'); no.textContent = it.type === 'clip' && this.clips.length > 1 ? `Play ${it.i + 1} of ${this.clips.length}` : ''; no.classList.remove('again'); // (1.1)
     if (it.type === 'clip') {
       this.el('reel-title').classList.remove('on');
       this.si = 0; this._segment(it.plan.segs[0], true);
@@ -957,6 +999,8 @@ class Reel {
     if (first || g.rewind || g.t0 < this.t - 1e-3 || g.t0 > this.t + 0.04) { // (back at all: a fast throw is metres on in a hundredth of a second)
       this.g.fx.clear(); this._seek(g.t0); for (const h of this.clip.hits) if (h.ti < g.t0 - 1e-3) this.popped.add(h); }
     if (g.cheer) this.cheerT = 0;
+    if (g.shot.type === 'hero') this._line('hero'); else if (g.pre) this._line('pre'); else if (!this.lineIs.startsWith('done')) this._line('start'); // (1.1)
+    if (g.shot.type === 'again') { const no = this.el('reel-no'); no.textContent = 'Again, in slow motion'; no.classList.add('again'); } else if (g.shot.type === 'hero') this.el('reel-no').textContent = '';
     if (cut) { if (!g.pre) this.el('reel-pop').classList.remove('on'); this.push *= 0.2; this.shake = 0; this.punch = 0; if (g.shot.type === 'ride') this._sfx('whoosh', null, 0.75); if (g.shot.type === 'hero') { this._sfx(this.tl[this.at].best || this.clips.length === 1 ? 'win' : 'stamp', null, 0.55); this.flash = Math.max(this.flash, 0.22); } }
   }
 
@@ -1023,7 +1067,7 @@ class Reel {
       const step = Math.max(0, this.t - was);
       this.fxStep = g.hold ? dt * 0.035 : g.after ? Math.max(step, dt * 0.16) : step; // (the splash never quite stops: it hangs in the air)
       this._frame(step, dt, () => this.dir.film(g.shot, this.clip, clamp((lb - g.shot.b0) / (g.shot.b1 - g.shot.b0), 0, 1), lb, this.t, dt));
-      if (!this.capped && lb >= it.plan.cap) { this.capped = true; this._caption(this.clip); }
+      if (this.lineIs !== 'hero') { const n = this.clip.ko ? this.clip.hits.reduce((m, h) => m + (this.popped.has(h) ? 1 : 0), 0) : 0; if (lb >= it.plan.cap || (n && !g.pre)) this._line('done' + (lb >= it.plan.cap ? '' : n)); }
       this._overlay(lb);
     } else {
       const g = this.seg, k = clamp(lb / (it.b1 - it.b0), 0, 1);
@@ -1031,7 +1075,7 @@ class Reel {
       this.fxStep = it.type === 'end' ? dt * 0.035 : 0;
       this._frame(0, dt, () => (it.type === 'end' ? this.dir.film(g.shot, this.clip, 1, g.shot.b1, this.t, dt) : this.dir.film(g.shot, this.clip, k, lb, this.t, dt)));
     }
-    this._paint(dt);
+    this._tags(); this._paint(dt);
     this.el('reel-prog').style.width = `${clamp(this.beat / (this.beats - 3), 0, 1) * 100}%`;
   }
   // Through every shot up to this beat (a slow frame may pass one whole: what lands in it still lands).

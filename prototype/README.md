@@ -63,6 +63,19 @@ You play one Tiny Titan against 11 bots across the whole Grand Kitchen. You drop
 
 ## Run it
 
+**Version 1.1: highlights you can follow, and fewer crashes** (`src/director.js`, `src/highlights.js`, `src/steady.js` (new), `src/cinema.js`, `src/music.js`, `src/main.js`, `src/game.js`, `src/world.js`, `src/projectiles.js`, `src/look.js`, `index.html`)
+
+- **Dancing only at the end:** the celebration belongs to the last play (the play of the match). The other plays end on the splat, held a beat longer.
+- **Three shots a play instead of five or more:** who throws, along behind the food, the hit. Close together, both are in one picture. Shots last 1 to 4 beats and nothing is filmed looking back the other way.
+- **Always left to right:** a play is filmed from one side of the throw (`Director._side`), the same one for every play unless something stands in the way there. In 1.0 the camera crossed over between the wind-up and the hit.
+- **Who is who:** names over the thrower and the one it's for, whose health bar drains as the hits land (`Reel._tags`; the health is recorded 15 times a second now). Bars have the match's own colours: in Gone Rotten red for the Fresh, mouldy green for the Rotten.
+- **One line tells it:** "Nacho throws a Carrot at Pip", then "Nacho splatted Pip from 18 m". "Play 2 of 6" stands at the top, and "Again, in slow motion" over the second look.
+- **The graphics taken away** (a device short of memory, back from the background): it used to be a blank page with the match running on. Now a line says so, an offline match waits, and once they're back the room's light, the shadows and the joined-up scenery are made again (`watchPicture` in `steady.js`, `World.again`). Phones and tablets go on with lighter graphics, computers from the second time. Not back after 8 s: a button to start again.
+- **One part failing doesn't stop the rest:** each part of a frame runs on its own (`run`, `oops`). A flying food that fails is dropped, a bot that keeps failing starts thinking afresh, a reel that fails ends.
+- **A page that died starts lighter:** before, only within 15 s of starting. Now also while playing (`tt-alive`), and the menu says so. Closing or reloading the page doesn't count.
+- **Less graphics memory:** the reel's film picture is capped at 2.3 million points (1 million on phones and tablets, with half the smoothing). At tablet size a reel took about 100 MB on top of the match, now about 43. High on a phone or tablet has 2048 shadows and half the smoothing.
+- **Checked:** 14 short matches in a row and 9 map changes: memory levels off, no errors. Random taps and keys for 5 runs of 50 s, with the graphics taken away now and then. Not tried on a real phone or tablet.
+
 **Version 1.0: highlight reels like a film** (`src/director.js`, `src/cinema.js`, `src/splatwipe.js`, `src/flight.js` (all new), `src/highlights.js`, `src/music.js`, `src/fx.js`, `src/actors.js`, `src/items.js`, `src/world.js`, `src/main.js`, `index.html`)
 
 - **Cut to the beat:** a reel is laid out in beats of its own tune (120 a minute): a title, up to 6 plays, a card before the best one, the end. Every cut and every hit lands on a beat, and the tune holds its breath before a hit and drops with it. Each play is a step higher. If a slow device falls behind, the picture follows the tune.

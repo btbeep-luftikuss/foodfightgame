@@ -1,5 +1,6 @@
 // Projectile simulation. Lob and Line foods fly on simple ballistic arcs (GDD 12.1:
 // analytic projectiles), Return foods steer back to the thrower, Roll foods ride the ground.
+import { oops } from './steady.js';
 import * as THREE from 'three';
 import {
   G, FLOOR_BOUNDS, clamp, solidAt, groundHeight, resolveHorizontal, segSegDist2, segPointDist2, forwardOf,
@@ -112,14 +113,14 @@ export class Projectiles {
   }
 
   update(dt) {
-    for (const p of this.list) this._step(p, dt);
+    for (const p of this.list) { try { this._step(p, dt); } catch (e) { oops('food', e); p.done = true; } } // (1.1: one that fails is gone, the rest fly on)
     this._warn(dt);
     for (let i = this.list.length - 1; i >= 0; i--) {
       const p = this.list[i];
       if (!p.done) continue;
+      this.list.splice(i, 1); // (1.1: first: whatever happens next, it's gone)
       if (!p.keepMesh) this.releaseMesh(p.food, p.mesh);
       if (p.u) this.game.utensils.end(p);
-      this.list.splice(i, 1);
     }
   }
 

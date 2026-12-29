@@ -1,5 +1,6 @@
 // Match orchestration: a mini "Last Bite Standing" (GDD 3.2) on one countertop.
 // 8 Titans drop in on napkin gliders, loot food, and fight while the Soap Tide closes.
+import { oops, run } from './steady.js';
 import * as THREE from 'three';
 import {
   G, clamp, lerp, rand, damp, forwardOf, rightOf, raycastWorld, hasLineOfSight, solidAt, groundHeight, FLOOR_Y, bus,
@@ -1120,7 +1121,7 @@ export class Game {
         this._step(dt, intent);
       }
     }
-    if (this.net) this.net.tick(realDt);
+    if (this.net) run('net', () => this.net.tick(realDt));
     if (this.highlights.playing?.live) { this.ghosts.clear(); this.highlights.playing.update(realDt); return; } // (0.38) what's shown is the reel
     // out of the round (or only watching) while in a game: spectator mode
     const p = this.player;
@@ -1128,21 +1129,21 @@ export class Game {
     // (0.53) Titans out of view skip their pose this frame (see Actor.updateVisual); the view as last drawn
     const cam = this.camera;
     this.poseCull = _frus.setFromProjectionMatrix(_pv.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
-    for (const a of this.actors) a.updateVisual(realDt, cam);
+    for (const a of this.actors) { try { a.updateVisual(realDt, cam); } catch (e) { oops('pose', e); } }
     this.poseCull = null;
-    this.ghosts.update(realDt, cam.position);
-    this.utensils.updateVisual(realDt);
+    run('ghosts', () => this.ghosts.update(realDt, cam.position));
+    run('tools', () => this.utensils.updateVisual(realDt));
     this._camera(realDt);
     this.camera.updateWorldMatrix(true, false); // (0.98: where it looks now, for the names and numbers over the Titans: they were placed by the last frame's view and swam as you turned)
     this._preview();
     this._blobShadows();
     const held = this.player?.alive ? this.player.selected()?.id : null;
     this.lockCandidate = held === 'chili' ? this.lockTarget(this.player) : null;
-    this.feel.update(realDt);
-    this.hud.update(this, realDt);
-    this.pots.updateVisual(realDt, this.camera, this.hud);
-    renderTeamBar(this, document.getElementById('teamBar'), this.teamBar);
-    if (this.spectator.active) this.spectator.updateUI(realDt);
+    run('feel', () => this.feel.update(realDt));
+    run('hud', () => this.hud.update(this, realDt));
+    run('potbars', () => this.pots.updateVisual(realDt, this.camera, this.hud));
+    run('teambar', () => renderTeamBar(this, document.getElementById('teamBar'), this.teamBar));
+    if (this.spectator.active) run('watching', () => this.spectator.updateUI(realDt));
   }
 
   _step(dt, intent) {
@@ -1154,7 +1155,7 @@ export class Game {
       this._playerAim();
       p.update(dt, intent);
     }
-    for (const [a, brain] of this.brains) if (a.alive) a.update(dt, brain.intent(dt));
+    for (const [a, brain] of this.brains) if (a.alive) { try { a.update(dt, brain.intent(dt)); } catch (e) { if (oops('bot', e) % 20 === 0) this.brains.set(a, new brain.constructor(a, this)); } } // (1.1: a bot that's stuck on something starts thinking afresh)
     if (this.online) {
       if (this.net.isHost) this._hostRound(dt); else this._followRound(dt);
       this._lateJoin();
@@ -1165,24 +1166,24 @@ export class Game {
       if (!this.arena.active && !this.sandbox.active) this._tideUpdate(dt); // (no Soap Tide in Squads, King of the Utensil or the Test World)
     }
     if (this.state === 'play') this._sides();
-    this.drama.update(dt); // (0.96)
-    this.arena.update(dt);
+    run('drama', () => this.drama.update(dt)); // (0.96; 1.1: each part on its own: steady.js)
+    run('arena', () => this.arena.update(dt));
     if (this.sandbox.active) this.sandbox.update(dt);
-    this.projectiles.update(dt);
-    this.abilities.update(dt);
-    this.items.update(dt);
-    this.pots.update(dt);
-    this.utensils.update(dt);
+    run('projectiles', () => this.projectiles.update(dt));
+    run('abilities', () => this.abilities.update(dt));
+    run('items', () => this.items.update(dt));
+    run('pots', () => this.pots.update(dt));
+    run('utensils', () => this.utensils.update(dt));
     if (this.time >= (this.slickAt || 0)) { // permanent slippery patches (the cracked egg)
       this.slickAt = this.time + 4;
       for (const s of this.world.slickSpots) this.surface.stamp(s.x, s.y, s.z, s.r, 'slick', 5, this.time, { map: true });
     }
-    this.surface.update(dt, this.time);
-    this._spikeStep(dt);
-    this.world.update(dt, this.time, this.fx, this.sfx, this.online && this.round?.id >= 0 ? this.round.t : null); // (online: the host's round clock)
-    if (!this.highlights.playing?.live) this.fx.update(dt); // (under an online reel the particles are the reel's, at its speed)
+    run('surface', () => this.surface.update(dt, this.time));
+    run('spikes', () => this._spikeStep(dt));
+    run('world', () => this.world.update(dt, this.time, this.fx, this.sfx, this.online && this.round?.id >= 0 ? this.round.t : null)); // (online: the host's round clock)
+    if (!this.highlights.playing?.live) run('fx', () => this.fx.update(dt)); // (under an online reel the particles are the reel's, at its speed)
     if (this.state === 'play' && !this.pots.active && !this.arena.active && !this.sandbox.active && Math.random() < dt * 30) this._tideBubbles();
-    this.highlights.step();
+    run('highlights', () => this.highlights.step());
   }
 
   _tideUpdate(dt) {

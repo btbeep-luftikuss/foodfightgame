@@ -80,11 +80,12 @@ export class Cinema {
   }
 
   _targets(linear, bloom) {
-    const S = this.renderer.getDrawingBufferSize(this.size), w = S.x, h = S.y;
+    // (1.1) no bigger than it needs to be: at full size on a sharp screen it took up to 190 MB, enough to have a tablet close the page
+    const S = this.renderer.getDrawingBufferSize(this.size), few = this.small ? 1.0e6 : 2.3e6, q = Math.min(1, Math.sqrt(few / (S.x * S.y))), w = Math.max(2, Math.round(S.x * q)), h = Math.max(2, Math.round(S.y * q));
     if (this.pic && this.linear === linear && this.pic.width === w && this.pic.height === h) return;
     this.dispose();
     this.linear = linear;
-    this.pic = new THREE.WebGLRenderTarget(w, h, { type: linear ? THREE.HalfFloatType : THREE.UnsignedByteType, samples: 4, depthTexture: new THREE.DepthTexture(w, h), resolveDepthBuffer: true, storeMultisampledDepthBuffer: true });
+    this.pic = new THREE.WebGLRenderTarget(w, h, { type: linear ? THREE.HalfFloatType : THREE.UnsignedByteType, samples: this.small ? 2 : 4, depthTexture: new THREE.DepthTexture(w, h), resolveDepthBuffer: true, storeMultisampledDepthBuffer: true });
     if (!linear) { // (three.js then writes the shaders as for the screen: finished colours, kept as they come)
       this.pic.isXRRenderTarget = true; this.pic.texture.colorSpace = this.renderer.outputColorSpace; this.pic.texture.internalFormat = 'RGBA8';
     }
