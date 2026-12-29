@@ -192,6 +192,7 @@ export class HUD {
       $('hpFill').style.transform = `scaleX(${hp / (a.maxHp || MAX_HP)})`;
       $('glazeFill').style.transform = `scaleX(${gl / 100})`;
       tog($('glaze'), 'none', gl <= 0.5);
+      tog(this.el, 'fx-rot', !!(game.arena?.rottenMode && a.rotten)); // (0.99: your own bar too)
       this._lostBar(a, hp / (a.maxHp || MAX_HP), dt);
       const hpt = String(Math.ceil(hp));
       if ($('hpText').textContent !== hpt) $('hpText').textContent = hpt;
@@ -377,7 +378,8 @@ export class HUD {
       if (c.lost < 0 || c.lost < c.hp) { c.lost = c.hp; c.was.style.width = `${c.hp}%`; c.lostAt = 0; } // (0.96: white: what it just lost, for a moment)
       else if (c.lost > c.hp) { if (!c.lostAt || c.lostHp !== c.hp) { c.lostAt = this.clock + 0.35; c.lostHp = c.hp; } else if (this.clock >= c.lostAt) { c.lost = c.hp; c.was.style.width = `${c.hp}%`; c.lostAt = 0; } }
       set('gl', Math.round(Math.max(0, a.glaze)), (v) => { c.g.style.width = `${v}%`; });
-      set('col', game.arena?.rottenMode ? '#f0503a' : readable(a.color), (v) => { el.style.setProperty('--c', v); }); // (0.81: Gone Rotten: every health bar the same red)
+      set('col', game.arena?.rottenMode ? '#f0503a' : readable(a.color), (v) => { el.style.setProperty('--c', v); }); // (0.81: Gone Rotten: the Fresh all the same red)
+      set('rot', !!(game.arena?.rottenMode && a.rotten), (v) => { tog(el, 'fx-rot', v); }); // (0.99: the Rotten: a mouldy green bar)
       set('tl', a.tell && game.time < a.tell.until ? a.tell.k : '', (v) => { c.tell.textContent = v; c.tell.className = `tell${v ? ' on' : ''}${v === '?' ? ' lost' : ''}`; }); // (0.95: a bot that has just seen you, or lost you)
       set('lk', a === game.lockCandidate, (v) => { tog(el, 'locked', v); });
     }

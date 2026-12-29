@@ -13,6 +13,11 @@ const CSS = `
 /* name plates: a bar in the Titan's own colour, a dark outline, white for what it just lost */
 .plate:not(.potplate) .mini { width: 56px; height: 7px; border-radius: 4px; background: rgba(34, 20, 42, 0.9); box-shadow: 0 0 0 1.5px #22142a; }
 .plate .fx-was { background: #fff; transition: width 0.18s; }
+/* (0.99) Gone Rotten: the Rotten's bars are mouldy: green with dark spots, thicker, a pale rim (told apart by more than their colour) */
+.plate.fx-rot:not(.potplate) .mini { width: 62px; height: 10px; border-radius: 5px; background: rgba(28, 38, 12, 0.92); box-shadow: 0 0 0 1.5px #1c260c, 0 0 0 3.5px #c9ee7a; margin: 2px 0 3px; }
+.plate.fx-rot .h, .fx-rot .bar.hp > #hpFill { background: radial-gradient(circle at 5px 30%, #3f5c14 0 1.7px, transparent 2.2px) 0 0 / 15px 100%, radial-gradient(circle at 11px 72%, #3f5c14 0 1.3px, transparent 1.8px) 0 0 / 15px 100%, linear-gradient(180deg, #c3ec5c, #86c934 55%, #5f9a20); }
+.plate.fx-rot .name { color: #d9f59a; }
+.fx-rot .heart { filter: hue-rotate(82deg) brightness(1.15); }
 
 /* the edge of the screen: a hit, soap, fire (its strength is set as it fades), and when you're low */
 .fx-edge, .fx-low { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
