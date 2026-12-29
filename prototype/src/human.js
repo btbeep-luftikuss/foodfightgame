@@ -886,6 +886,7 @@ function squat(T, c, kL = 1, kR = 1) {
   return c;
 }
 
+const BONY = new THREE.MeshDepthMaterial();
 export class HumanRig {
   constructor({ lod = true } = {}) {
     this.object = new THREE.Group();
@@ -909,6 +910,7 @@ export class HumanRig {
       this.lo.visible = false;
       this.meshes.push(this.lo);
     }
+    for (const m of this.meshes) m.customDepthMaterial = BONY; // (1.2: their own for the shadows: the one for everything was changed over for each of them)
     for (const m of this.meshes) m.boundingSphere = new THREE.Sphere(V(0, 1, 0), 1.6);
     this.hairMat = new THREE.MeshStandardMaterial({ color: '#4a2f1c', roughness: 0.5, side: THREE.DoubleSide });
     this.hair = new THREE.Mesh(hairGeometry('short'), this.hairMat);

@@ -56,6 +56,7 @@ export class ShadowKeeper {
     if (S.map && (S.map.width !== w || S.map.height !== h)) { S.map.depthTexture?.dispose(); S.map.dispose(); S.map = null; }
     if (!S.map) { S.map = this._make(w, h); S.map.depthTexture.name = 'sun.shadowMap'; S.camera.updateProjectionMatrix(); }
   }
+  make(sun) { if (sun.shadow.map) return; this._map(sun); this.r.initRenderTarget(sun.shadow.map); } // (1.2: before the first draw)
   drop() { if (this.kept) { this.kept.depthTexture?.dispose(); this.kept.dispose(); this.kept = null; } this.of = null; }
 
   _refresh(lights, scene, camera, W, sun) {

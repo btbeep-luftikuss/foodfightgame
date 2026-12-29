@@ -114,7 +114,7 @@ async function boot() {
   scene.add(camera); // the first-person viewmodel hangs off the camera
   const input = new Input(canvas);
   const sfx = new Sfx();
-  const icons = new Icons(), pic = (id) => icons.pic(id); // (0.99: drawn behind the menu, one at a time: icons.js)
+  const icons = new Icons(renderer), pic = (id) => icons.pic(id); // (0.99: drawn behind the menu, one at a time: icons.js)
   setFoodShadows(quality.dynamicShadows);
   const hud = new HUD(icons.all, input, sfx);
   let mapId = 'kitchen'; // the arena (see MAPS in world.js), remembered between visits
@@ -1145,7 +1145,7 @@ async function boot() {
     if (A.active && A.rottenMode) { // (0.79) Gone Rotten: a side wins
       const side = data.team === ROT_SIDES[1] || (!data.team && A.rot.winner === 'rotten') ? 1 : 0;
       title = `${ROT_SIDES[side]} win!`; color = side ? ROT.color : '#7fd6ff';
-      sub = side ? 'Nobody Fresh is left: the mould took the kitchen' : A.rot.inside.length ? `Into the fridge: ${A.rot.inside.map((a) => a.name).join(', ')}` : 'The Fresh are safe in the fridge';
+      sub = side ? 'Nobody Fresh is left: the mould took the kitchen' : A.rot.inside.length ? `${A.rot.inside.length} made it into the fridge` : 'The Fresh are safe in the fridge';
       members = titans.filter((a) => (side ? !!a.rotten : !a.rotten));
     } else if (A.active && A.squads) {
       const r = A.ranking();
@@ -1218,7 +1218,8 @@ async function boot() {
     $('vic-play').hidden = $('vic-menu').hidden = game.online;
     $('vic-go').hidden = !game.online;
     $('vic-vote').hidden = !game.online;
-    victory.hidden = false; touch.hidden = true; input.exitLock();
+    victory.classList.toggle('vic-lone', v.top.length === 1 && v.top[0] === P);
+    victory.hidden = false; touch.hidden = true; input.exitLock(); document.body.classList.add('winner');
     victory.scrollTop = 0;
     if (!again) {
       if (v.won) confetti(v.color); else $('vic-confetti').textContent = '';
@@ -1227,7 +1228,7 @@ async function boot() {
     }
     renderRematch();
   }
-  function hideVictory() { victory.hidden = true; $('vic-confetti').textContent = ''; }
+  function hideVictory() { victory.hidden = true; document.body.classList.remove('winner'); $('vic-confetti').textContent = ''; }
   const afterVictory = () => { // off the winner screen: offline the end card, online back to the room (the vote bar stays up)
     hideVictory();
     if (!game.online) { if (playing) showEndCard(); }
@@ -1502,6 +1503,7 @@ async function boot() {
   };
   // ... and drawn on a single dot
   const dot = (T, part) => dressed(T, part, () => {
+    if (renderer.shadowMap.enabled) shadowKeeper.make(game.world.sun); // (1.2: things in shadow can't be drawn without it)
     const L = 31, keep = part.map((o) => [o, o.layers.mask, o.frustumCulled, o.visible]), eye = camera.layers.mask, lights = [];
     scene.traverseVisible((o) => { if (o.isLight) { lights.push(o); o.layers.enable(L); } });
     for (const o of part) { o.layers.enable(L); o.frustumCulled = false; o.visible = true; }
@@ -1763,7 +1765,7 @@ async function boot() {
   // made again. On a phone or tablet it's nearly always memory: lighter graphics from then on; elsewhere if it happens twice.
   let gone = false, times = 0, held = false;
   watchPicture(canvas, () => {
-    gone = true; times++; fences.length = fenceAt.length = 0; doneAt = 0; building = null; ready = null; gov.hold = false;
+    icons.again(); gone = true; times++; fences.length = fenceAt.length = 0; doneAt = 0; building = null; ready = null; gov.hold = false;
     held = playing && !game.online && !game.paused && !game.highlights.playing; if (held) game.paused = true;
   }, () => {
     gone = false; if (held) { game.paused = !pause.hidden; held = false; }

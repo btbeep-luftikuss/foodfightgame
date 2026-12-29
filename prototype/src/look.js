@@ -19,6 +19,11 @@ const ENVS = {
   restaurant: { fill: 0.4, sky: '#7a6052', mid: '#a5836a', low: '#4e3a3a', panels: [[-6, 6, -3, 1.2, 1.2, '#ffc772', 22], [5, 7, -5, 1.2, 1.2, '#ffc772', 22], [2, 7, 6, 1.2, 1.2, '#ffc772', 22], [-3, 7.5, 5, 1.2, 1.2, '#ffd08a', 20], [7, 5, 2, 1.0, 1.0, '#ffc06a', 18], [-8, 3, 6, 3, 4, '#7f93d8', 2.4], [0, 8.5, 0, 6, 3, '#ffe2b4', 3.2]] },
   studio: { fill: 0.8, sky: '#eef1f5', mid: '#c4ccd6', low: '#8d97a6', panels: [[-5, 7, 5, 5, 4, '#ffffff', 7], [7, 3, 4, 2.4, 6, '#ffffff', 4], [0, 4, -8, 8, 2, '#dfeaff', 3]] },
 };
+let maker = null, keep = true; // (1.2: what works those pictures out is kept for the menus' little pictures (icons.js), which have their own light)
+export function envMaker(renderer, last) {
+  const m = maker || new THREE.PMREMGenerator(renderer); maker = m;
+  return { m, done() { if (last) keep = false; if (!keep && maker) { maker.dispose(); maker = null; } } };
+}
 export function makeEnv(renderer, kind = 'kitchen') {
   const E = ENVS[kind] || ENVS.kitchen, s = new THREE.Scene(), trash = [];
   const g = new THREE.SphereGeometry(14, 32, 20), p = g.attributes.position, c = new Float32Array(p.count * 3);
@@ -35,8 +40,8 @@ export function makeEnv(renderer, kind = 'kitchen') {
     const pg = new THREE.PlaneGeometry(w, h), pm = new THREE.MeshBasicMaterial({ color: new THREE.Color(col).multiplyScalar(k), side: THREE.DoubleSide });
     const m = new THREE.Mesh(pg, pm); m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m); trash.push(pg, pm);
   }
-  const pmrem = new THREE.PMREMGenerator(renderer), rt = pmrem.fromScene(s, 0.03), tex = rt.texture;
-  pmrem.dispose(); trash.forEach((o) => o.dispose());
+  const pmrem = envMaker(renderer), rt = pmrem.m.fromScene(s, 0.03), tex = rt.texture;
+  pmrem.done(); trash.forEach((o) => o.dispose());
   tex.addEventListener('dispose', () => rt.dispose()); // (the picture lives in its render target: throwing away the texture alone left it on the graphics card)
   tex.userData.kind = kind; tex.userData.fill = E.fill; tex.userData.sh = new THREE.SphericalHarmonics3().fromArray(SOFT[kind] || SOFT.kitchen);
   return tex;

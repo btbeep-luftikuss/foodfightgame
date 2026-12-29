@@ -112,11 +112,14 @@ export const randomUtensilId = () => NORMAL_IDS[(Math.random() * NORMAL_IDS.leng
 
 // The art as an <img>-ready data URL (HUD, menus, box labels): a picture of the 3D model where icons.js can draw it,
 // the flat design-sheet art otherwise.
-const urlCache = {};
+const artCache = {};
 let drawIcon = null, whenDrawn = null;
 export function setUtensilIcons(draw, when) { drawIcon = draw; whenDrawn = when; } // (when: call this once it's drawn, no hurry)
 export function utensilIcon(id) {
-  return (urlCache[id] ||= drawIcon?.(id) || `data:image/svg+xml;charset=utf-8,${encodeURIComponent(UTENSIL_ART[id] || legendArt(id))}`);
+  return drawIcon?.(id) || utensilArt(id);
+}
+export function utensilArt(id) { // (1.2: the flat art, shown till the picture is drawn)
+  return (artCache[id] ||= `data:image/svg+xml;charset=utf-8,${encodeURIComponent(UTENSIL_ART[id] || legendArt(id))}`);
 }
 // (0.54) A Legendary's flat art: its everyday utensil's, in a lime green and teal ring (0.55: no crown).
 const RING = '<g><circle cx="200" cy="205" r="178" fill="none" stroke="#7cf03a" stroke-width="14" opacity="0.9"/><circle cx="200" cy="205" r="164" fill="none" stroke="#19b8c8" stroke-width="8" opacity="0.9"/></g>';
@@ -126,7 +129,7 @@ function legendArt(id) {
   return svg ? svg.replace(/<\/svg>\s*$/, `${RING}</svg>`) : '';
 }
 const imgCache = {};
-function withArt(id, draw) { // draws the utensil art once it has loaded
+export function withArt(id, draw) { // draws the utensil art once it has loaded
   let e = imgCache[id];
   if (!e) {
     e = imgCache[id] = { img: new Image(), ready: false, waiting: [] };

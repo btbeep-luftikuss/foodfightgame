@@ -656,6 +656,7 @@ function shroom(r, cap) {
   return mergeGeometries(parts);
 }
 // A kind's mushrooms: on the head and on the shoulders and back (in those bones' own space).
+export const warmKinds = () => KINDS.map((K) => () => shrooms(K)); // (1.2: made ahead: warmup.js)
 function shrooms(K) {
   let S = SHROOMS.get(K.id);
   if (S) return S;

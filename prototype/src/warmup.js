@@ -12,6 +12,7 @@ import { UTENSIL_IDS } from './utensils.js';
 import { soapClip } from './stains.js';
 import { NavGrid } from './nav.js';
 import { paintAtlas } from './splatart.js';
+import { warmKinds } from './rotten.js';
 
 const LATE = ['berry', 'cukeslice', 'bananaslice', 'pinechunk', 'cheesechunk', 'icestorm']; // foods that only turn up once a match is on
 const PRACTICE = 40; // splats cut out to try, per visit
@@ -55,6 +56,7 @@ export class WarmUp {
     jobs.push(() => { const L = game.camfx.lines; if (L?.scene) show(L.scene, L.cam); }); // the speed lines
     for (const id of FOOD_IDS) jobs.push(() => { size(makeFoodMesh(id)); game.viewModel?._fit?.(id); }); // how each food sits in your hand
     jobs.push(() => { game.fx.star?.(new THREE.Vector3(0, -900, 0), new THREE.Color('#ffffff'), 0.01); game.viewModel?._fxInit?.(); }); // (a star's picture is painted for the first one: this one is far under the floor)
+    jobs.push(...warmKinds());
     for (let i = 0; i < 3; i++) jobs.push(() => game.highlights.cinema?.warm(!!game.perf?.composer)); // (1.0: the reels' film look)
     this.jobs = jobs.reverse();
   }
@@ -66,10 +68,12 @@ export class WarmUp {
     if (!this.painted) { this.painted = paintAtlas(5); return; } // (0.99: the splats' pictures, whatever goes on)
     this.beat = (this.beat || 0) + 1;
     const fight = g.state === 'play' && g.player && !g.highlights.playing;
-    if (this.pics && !fight && this.icons.wanted()) { this.pics = this.icons.run(30); return; } // (0.99: what an open page waits for comes first)
+    if (this.pics) { // (0.99: what an open page waits for comes first; 1.2: a bit at a time, and in a fight only those you'd see, now and then)
+      const I = this.icons; this.pics = I.run(fight ? (this.beat % 20 === 0 ? 'asked' : '') : I.wanted() || this.beat % (g.player ? 6 : 2) === 0 ? 'any' : '');
+      if (I.worked) return;
+    }
     if ((!fight || this.beat % 8 === 0) && this.more(fight ? 0 : 5)) return;
     if ((g.state === 'play' && g.player) || g.highlights.playing) return; // (behind the menu the bots' match goes on: no matter)
-    if (this.pics) { if (!g.player || this.beat % 5 === 0) this.pics = this.icons.run(g.player ? 0 : 8); if (this.pics) return; } // (0.99: now and then one as you glide in)
     if (this.jobs.length) { this.jobs.pop()(); return; }
     if (this.splats < PRACTICE && W.stains?.practise(this.splats)) { this.splats++; return; }
     if (this.world !== W && W.nav?.warm(2)) { this.world = W; this.ways = 0; }

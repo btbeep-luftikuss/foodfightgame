@@ -82,6 +82,7 @@
   --r: 14px;
 }
 [hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } /* (1.2: a phone on its side blew the text up, out of its boxes) */
 html, body { height: 100%; margin: 0; overflow: hidden; background: var(--ink); color: var(--paper); font-family: var(--body); }
 body { -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; touch-action: none; }
 canvas#game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; background: #e8d6bd; }
@@ -645,26 +646,30 @@ body { background: radial-gradient(120% 90% at 70% 40%, #f7e3bf 0, #dcae7c 55%, 
 .rm-btns i:empty { display: none; }
 .rematch small { font-size: 12.5px; color: var(--paper-dim); font-weight: 700; }
 /* (0.70) the winner screen */
-.victory { position: fixed; inset: 0; z-index: 66; display: grid; place-items: center; padding: 16px; box-sizing: border-box; overflow-y: auto; background: radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--vc, #ffd447) 28%, rgba(34,20,42,0.55)), rgba(20,10,26,0.82) 70%); animation: vicBg 0.5s ease-out; }
+.victory { position: fixed; inset: 0; z-index: 66; display: grid; place-items: center; box-sizing: border-box; overflow-y: auto; overscroll-behavior: contain; animation: vicBg 0.5s ease-out;
+  padding: calc(16px + env(safe-area-inset-top, 0px)) calc(16px + env(safe-area-inset-right, 0px)) calc(16px + env(safe-area-inset-bottom, 0px)) calc(16px + env(safe-area-inset-left, 0px));
+  background: rgba(30,16,38,0.78); background: radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--vc, #ffd447) 28%, rgba(34,20,42,0.55)), rgba(20,10,26,0.82) 70%); }
+body.winner #hud { display: none; } /* (1.2: the health bar and the score showed through round it) */
 @keyframes vicBg { from { opacity: 0; } }
-.vic-card { box-sizing: border-box; position: relative; display: grid; justify-items: center; gap: 8px; width: min(560px, 100%); padding: 18px 20px 16px; border-radius: 24px; background: var(--ink); border: 3px solid var(--vc, var(--butter)); box-shadow: 0 0 0 6px color-mix(in srgb, var(--vc, #ffd447) 25%, transparent), 0 20px 60px rgba(0,0,0,0.5); color: var(--paper); text-align: center; animation: vicIn 0.55s cubic-bezier(.2,1.4,.4,1); }
+.vic-card { box-sizing: border-box; position: relative; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 8px; width: min(560px, 100%); padding: 18px 20px 16px; border-radius: 24px; background: var(--ink); border: 3px solid var(--vc, var(--butter)); box-shadow: 0 0 0 6px color-mix(in srgb, var(--vc, #ffd447) 25%, transparent), 0 20px 60px rgba(0,0,0,0.5); color: var(--paper); text-align: center; animation: vicIn 0.55s cubic-bezier(.2,1.4,.4,1); }
 @keyframes vicIn { from { transform: scale(0.6); opacity: 0; } }
 .vic-mode { font-size: 12px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--paper-dim); }
 .vic-trophy { font-size: 64px; line-height: 1; margin-top: 0.12em; filter: drop-shadow(0 4px 0 rgba(0,0,0,0.35)); animation: vicTro 1.2s ease-in-out infinite alternate; }
 @keyframes vicTro { to { transform: translateY(-6px) rotate(-6deg) scale(1.06); } }
 .victory.draw .vic-trophy { filter: grayscale(0.6); }
-.vic-title { margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(34px, 7vw, 58px); line-height: 1; color: var(--vc, var(--butter)); text-shadow: 3px 4px 0 rgba(0,0,0,0.45); overflow-wrap: anywhere; }
-.vic-sub { margin: 0; font-weight: 800; font-size: 16px; }
+.vic-title { max-width: 100%; margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(28px, 7vw, 58px); line-height: 1; color: var(--vc, var(--butter)); text-shadow: 3px 4px 0 rgba(0,0,0,0.45); overflow-wrap: anywhere; }
+.vic-sub { max-width: 100%; margin: 0; font-weight: 800; font-size: 16px; overflow-wrap: anywhere; text-wrap: balance; }
 .vic-members { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
 .vic-members li { padding: 4px 10px; border-radius: 999px; background: color-mix(in srgb, var(--vc, #ffd447) 22%, transparent); border: 1px solid color-mix(in srgb, var(--vc, #ffd447) 60%, transparent); font-weight: 800; font-size: 13px; }
 .vic-members li.me { box-shadow: 0 0 0 2px var(--butter); }
 .vic-toph { margin-top: 4px; font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--paper-dim); }
-.vic-top { list-style: none; margin: 0; padding: 0; display: flex; justify-content: center; align-items: end; gap: 8px; }
-.vic-top li { display: grid; justify-items: center; gap: 2px; min-width: 88px; padding: 6px 8px 7px; border-radius: 12px; background: rgba(255,255,255,0.06); font-size: 13px; font-weight: 800; }
+.vic-top { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 104px); justify-content: center; align-items: end; gap: 8px; width: 100%; }
+.vic-top:empty, .vic-members:empty { display: none; }
+.vic-top li { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 2px; min-width: 0; padding: 6px 8px 7px; border-radius: 12px; background: rgba(255,255,255,0.06); font-size: 13px; font-weight: 800; }
 .vic-top li:first-child { order: 2; padding-bottom: 14px; background: color-mix(in srgb, #ffd447 18%, rgba(255,255,255,0.06)); }
 .vic-top li:nth-child(2) { order: 1; } .vic-top li:nth-child(3) { order: 3; }
 .vic-top li em { font-style: normal; font-size: 18px; }
-.vic-top li b { max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vic-top li b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .vic-top li small { color: var(--paper-dim); font-weight: 700; }
 .vic-top li.me { box-shadow: 0 0 0 2px var(--butter); }
 .vic-awards { width: 100%; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(116px, 1fr)); gap: 8px; }
@@ -679,16 +684,25 @@ body { background: radial-gradient(120% 90% at 70% 40%, #f7e3bf 0, #dcae7c 55%, 
 .vic-vote small { font-size: 12px; color: var(--paper-dim); font-weight: 700; }
 .vic-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; transition: opacity 0.3s; }
 .vic-acts.wait { opacity: 0.45; pointer-events: none; }
-.vic-l, .vic-r { display: grid; justify-items: center; align-content: center; gap: 8px; width: 100%; min-width: 0; }
+.vic-l, .vic-r { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: center; gap: 8px; width: 100%; min-width: 0; }
 /* (0.96) why to go again: your number, your coins, the challenge closest to done */
 .vic-rows { list-style: none; margin: 2px 0; padding: 0; display: grid; gap: 5px; width: min(420px, 100%); }
 .vic-rows:empty { display: none; }
-.vic-rows li { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 10px; padding: 6px 12px; border-radius: 10px; background: rgba(255,255,255,0.06); font-weight: 700; font-size: 14px; text-align: left; }
+.vic-rows li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 4px 10px; padding: 6px 12px; border-radius: 10px; background: rgba(255,255,255,0.06); font-weight: 700; font-size: 14px; text-align: left; }
 .vic-rows li b { color: var(--butter); } .vic-rows small { color: var(--paper-dim); font-size: 12px; font-weight: 700; text-align: right; }
 .vic-rows .bar { grid-column: 1 / -1; display: block; height: 6px; border-radius: 3px; background: rgba(255,255,255,0.12); box-shadow: none; }
 .vic-rows .bar i { display: block; height: 100%; border-radius: 3px; background: var(--butter); }
 .vic-r .vic-acts { width: min(420px, 100%); }
-@media (max-width: 560px) { .vic-top li { min-width: 74px; } .vic-top li b { max-width: 84px; } }
+.vic-lone .vic-top, .vic-lone .vic-toph { display: none; } /* (nobody but you splatted anyone: it says so above) */
+.vic-rows li > span:first-child { white-space: nowrap; }
+@media (max-width: 560px) { /* a phone held upright (1.2): the buttons always in reach, whatever there is above them */
+  .victory { padding: calc(10px + env(safe-area-inset-top, 0px)) 10px calc(10px + env(safe-area-inset-bottom, 0px)); }
+  .vic-card { display: flex; flex-direction: column; align-items: center; padding: 14px 14px 0; }
+  .vic-l, .vic-r { display: contents; } .vic-card > * > * { flex: none; }
+  .vic-acts, .vic-vote { position: sticky; bottom: calc(-10px - env(safe-area-inset-bottom, 0px)); z-index: 1; box-sizing: border-box; width: calc(100% + 28px) !important; margin: 0 -14px; padding: 10px 14px 14px; border-radius: 0 0 20px 20px; background: var(--ink); }
+  .vic-vote { position: static; border-radius: 0; padding: 4px 14px; }
+  .vic-acts .ghost { flex: 1 1 0; padding: 10px 6px; white-space: nowrap; }
+}
 #vic-play { flex: 1 1 100%; font-size: 21px; padding: 14px 26px; }
 .vic-acts .ghost { padding: 9px 16px; font-size: 15px; }
 /* a win: gold, light and a big cup. A loss: quiet, dusky, a small cup and the winner's name */
@@ -709,15 +723,17 @@ body { background: radial-gradient(120% 90% at 70% 40%, #f7e3bf 0, #dcae7c 55%, 
 @keyframes vicFall { to { transform: translate(var(--dx), 115vh) rotate(var(--r)); } }
 @media (max-height: 800px) { .vic-card { gap: 5px; padding: 12px 16px; } .vic-l, .vic-r { gap: 5px; } .vic-trophy, .victory.won .vic-trophy { font-size: 60px; } }
 @media (max-height: 700px) { .vic-toph { display: none; } .vic-trophy, .victory.won .vic-trophy { font-size: 46px; } .victory.lost .vic-trophy { font-size: 28px; } }
-@media (max-height: 500px) { /* a phone on its side: two columns */
-  .victory { padding: 8px; }
-  .vic-card { grid-template-columns: 1fr 1.1fr; align-items: center; width: min(800px, 100%); gap: 14px; padding: 10px 14px; border-radius: 18px; }
-  .vic-title { font-size: 34px; } .victory.lost .vic-title { font-size: 26px; } .victory.lost .vic-you { font-size: 21px; } .vic-sub { font-size: 13px; }
-  .vic-top li { min-width: 74px; padding: 4px 6px 5px; font-size: 12px; } .vic-top li:first-child { padding-bottom: 9px; } .vic-top li b { max-width: 86px; }
-  .vic-members li { padding: 2px 8px; font-size: 12px; }
+@media (max-height: 500px) and (min-width: 561px) { /* a phone on its side: two columns */
+  .victory { padding: calc(8px + env(safe-area-inset-top, 0px)) calc(10px + env(safe-area-inset-right, 0px)) calc(8px + env(safe-area-inset-bottom, 0px)) calc(10px + env(safe-area-inset-left, 0px)); }
+  .vic-card { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; width: min(800px, 100%); gap: 14px; padding: 10px 14px; border-radius: 18px; }
+  .vic-title { font-size: clamp(26px, 4.6vw, 34px); } .victory.lost .vic-title { font-size: 26px; } .victory.lost .vic-you { font-size: 21px; } .vic-sub { font-size: 13px; }
+  .vic-top { grid-auto-columns: minmax(0, 92px); gap: 6px; } .vic-top li { padding: 4px 5px 5px; font-size: 12px; } .vic-top li:first-child { padding-bottom: 9px; }
+  .vic-members { gap: 4px; } .vic-members li { padding: 2px 8px; font-size: 12px; }
   .vic-rows li { padding: 5px 10px; font-size: 13px; }
-  #vic-play { font-size: 19px; padding: 11px 20px; } .vic-acts .ghost, .vic-vote .btn { padding: 8px 14px; font-size: 14px; }
+  .vic-awards { grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 5px; } .vic-awards li { padding: 4px; font-size: 12px; } .vic-awards em { font-size: 17px; }
+  #vic-play { font-size: 19px; padding: 11px 20px; } .vic-acts .ghost, .vic-vote .btn { padding: 8px 12px; font-size: 14px; white-space: nowrap; }
 }
+@media (max-height: 380px) and (min-width: 561px) { .vic-l { gap: 3px; } .vic-trophy, .victory.won .vic-trophy, .victory.lost .vic-trophy { font-size: 28px; margin: 5px 0 0; } .vic-mode { font-size: 10px; } .vic-top li em { font-size: 14px; } }
 .chatbar { position: absolute; left: 16px; bottom: 120px; width: min(460px, calc(100vw - 32px)); display: flex; pointer-events: auto; z-index: 40; }
 .chatbar input { background: var(--ink-glass); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); border-color: var(--butter); }
 .card.loadout h3 { font-size: 34px; }

@@ -134,7 +134,7 @@ export class LiteShading {
       if (!lite) return;
       if (o.isHemisphereLight) { lights.push(o, o.intensity); o.intensity += boost; return; }
       if (!m || Array.isArray(m) || !m.isMeshStandardMaterial) return;
-      const l = this._stand(m);
+      const l = this._stand(m, o.isInstancedMesh);
       sw.push(o, m);
       o.material = l;
     });
@@ -171,16 +171,17 @@ export class LiteShading {
     if (this.swapped.length) return;
     if (!this.level) { this._soft(scene, false); return; } // (0.99: the probe counts as a light: a shader made without it isn't the one that's drawn with)
     this.fill.intensity = 1; scene.add(this.fill); this._soft(scene, true);
-    for (const o of list) if (!Array.isArray(o.material) && o.material.isMeshStandardMaterial) { this.swapped.push(o, o.material); o.material = this._stand(o.material); }
+    for (const o of list) if (!Array.isArray(o.material) && o.material.isMeshStandardMaterial) { this.swapped.push(o, o.material); o.material = this._stand(o.material, o.isInstancedMesh); }
   }
 
-  _stand(m) {
+  // (1.2: another for things drawn many at once: with one for both, its shader was chosen anew at every change over, a few times a frame)
+  _stand(m, many = false) {
     let pair = this.stand.get(m);
-    if (!pair) this.stand.set(m, (pair = [null, null]));
-    const k = this.level === 2 ? 1 : 0;
-    let l = pair[k];
+    if (!pair) this.stand.set(m, (pair = [null, null, null, null]));
+    const k = this.level === 2 ? 1 : 0, at = k + (many ? 2 : 0);
+    let l = pair[at];
     if (!l) {
-      l = pair[k] = k ? new THREE.MeshLambertMaterial() : new THREE.MeshPhongMaterial();
+      l = pair[at] = k ? new THREE.MeshLambertMaterial() : new THREE.MeshPhongMaterial();
       l.userData.src = -1;
       l.forceSinglePass = true; // (see-through glass in one pass, not two)
       const key = m.onBeforeCompile === baseCompile ? null : m.customProgramCacheKey();

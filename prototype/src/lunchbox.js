@@ -12,7 +12,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { groundHeight, clamp, damp, rand, pick } from './core.js';
-import { UTENSIL_BY_ID, LEGENDARY_IDS, isLegendary, utensilIcon } from './utensils.js';
+import { UTENSIL_BY_ID, LEGENDARY_IDS, isLegendary, utensilIcon, withArt } from './utensils.js';
 
 export const RING = 2.6, OPEN_FOR = 2; // the ring you stand in (m), and for how long (s)
 const PASS = 0.7; // seconds it still takes at least, after passing to a teammate in the ring
@@ -67,9 +67,7 @@ function face(id) { // the front and back: a picture of what's inside
   x.fillStyle = '#fff8e4'; x.beginPath(); if (x.roundRect) x.roundRect(78, 78, 164, 146, 26); else x.rect(78, 78, 164, 146); x.fill();
   x.strokeStyle = '#c97800'; x.lineWidth = 6; x.stroke();
   const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
-  const img = new Image();
-  img.onload = () => { x.drawImage(img, 94, 84, 132, 132); tex.needsUpdate = true; };
-  img.src = utensilIcon(id);
+  withArt(id, (img) => { x.drawImage(img, 94, 84, 132, 132); tex.needsUpdate = true; });
   return (K.faces[id] = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.35, metalness: 0.1, emissive: '#6a4200', emissiveIntensity: 0.25 }));
 }
 

@@ -60,8 +60,8 @@ function noise2(seed, G = 32) {
   };
 }
 
-// One splat: RGBA picture and RGBA bump (normal) map, W x W.
-export function paintSplat(kind, variant, W = WD) {
+// One splat: its RGBA picture, W x W. (1.2: in steps, so the painter can stop half way for the next frame.)
+function* paintSplat(kind, variant, W = WD) {
   const px1 = W / 256; // (pixel sizes below are for 256)
   const S = STYLE[kind], R = seededRandom(hashStr(`splat:${kind}:${variant}`));
   const rr = (a, b) => a + R() * (b - a), ri = ([a, b]) => Math.round(rr(a, b + 0.99) - 0.49);
@@ -85,7 +85,9 @@ export function paintSplat(kind, variant, W = WD) {
   // the field (each circle fades smoothly to nothing a little way out), and the goo cut out of it
   const F = new Float32Array(W * W), M = new Float32Array(W * W), H = new Float32Array(W * W), E = new Float32Array(W * W), tmp = new Float32Array(W * W);
   const px = (v) => ((v * 0.96 + 1) / 2) * W; // -1..1 to pixels (a clear border)
+  let n = 0;
   for (const [x, y, r] of prims) {
+    if (++n % 16 === 0) yield;
     const cx = px(x), cy = px(y), rp = (r * 0.96 * W) / 2, ext = rp * 3.2, e2 = ext * ext;
     const x0 = Math.max(0, Math.floor(cx - ext)), x1 = Math.min(W - 1, Math.ceil(cx + ext)), y0 = Math.max(0, Math.floor(cy - ext)), y1 = Math.min(W - 1, Math.ceil(cy + ext));
     const r2 = rp * rp;
@@ -94,6 +96,7 @@ export function paintSplat(kind, variant, W = WD) {
       if (d2 < e2) { const w = 1 - d2 / e2; F[yy * W + xx] += (r2 / Math.max(d2, 0.25)) * w * w; }
     }
   }
+  yield;
   const wob = noise2(hashStr(`wobble:${kind}:${variant}`), 7); // (a slow wobble of the outline)
   const scorchN = S.scorch ? noise2(hashStr(`scorch:${kind}:${variant}`)) : null;
   for (let i = 0; i < W * W; i++) {
@@ -101,18 +104,23 @@ export function paintSplat(kind, variant, W = WD) {
     F[i] *= 0.82 + 0.36 * wob(u, v);
     if (scorchN) F[i] *= 0.7 + 0.6 * scorchN(u, v); // (a ragged burnt edge)
   }
+  yield;
   // the edge, smooth over about a pixel whatever the size of the blob (how far the field is from 1, over its slope)
   for (let y = 1; y < W - 1; y++) for (let x = 1; x < W - 1; x++) {
     const i = y * W + x, gx = (F[i + 1] - F[i - 1]) / 2, gy = (F[i + W] - F[i - W]) / 2, g = Math.max(1e-3, Math.hypot(gx, gy));
     M[i] = Math.min(1, Math.max(0, (F[i] - 1) / (g * 1.1) + 0.5));
   }
+  yield;
   for (let i = 0; i < W * W; i++) { H[i] = M[i]; E[i] = M[i]; }
   // a little border clear (so a neighbour's mip never bleeds in)
   for (let i = 0; i < W; i++) for (const j of [0, 1, W - 2, W - 1]) for (const A of [M, H, E]) { A[i * W + j] = 0; A[j * W + i] = 0; }
   const br = Math.round(W * 0.03);
   blur(H, tmp, br, W); blur(H, tmp, br, W); // how thick: the shape blurred (thin fingers and drops stay thin)
+  yield;
   blur(E, tmp, Math.max(1, Math.round(2 * px1)), W); // how near the edge
+  yield;
   for (let i = 0; i < W * W; i++) { H[i] = smooth(0.0, 0.85, H[i]) * M[i]; E[i] = M[i] * (1 - smooth(0.55, 0.97, E[i])); }
+  yield;
   // the food's own bits: [x, y, rx, ry, angle, rgb, alpha, height]
   const bits = [];
   const inside = (x, y) => { const X = Math.min(W - 1, Math.max(0, Math.round(px(x)))), Y = Math.min(W - 1, Math.max(0, Math.round(px(y)))); return M[Y * W + X] > 0.6; };
@@ -137,7 +145,7 @@ export function paintSplat(kind, variant, W = WD) {
   }
   // colour, opacity and height, pixel by pixel
   const rgba = new Uint8ClampedArray(W * W * 4);
-  for (let y = 0; y < W; y++) for (let x = 0; x < W; x++) {
+  for (let y = 0; y < W; y++) { if (y % 64 === 0) yield; for (let x = 0; x < W; x++) {
     const i = y * W + x, m = M[i], h = H[i];
     let t = smooth(0.0, 0.75, h), r = mix(S.thin[0], S.thick[0], t), g = mix(S.thin[1], S.thick[1], t), b = mix(S.thin[2], S.thick[2], t);
     const a = m * mix(S.a[1], S.a[0], smooth(0, 0.6, h));
@@ -146,7 +154,7 @@ export function paintSplat(kind, variant, W = WD) {
     r *= dk; g *= dk; b *= dk;
     const o = i * 4;
     rgba[o] = r; rgba[o + 1] = g; rgba[o + 2] = b; rgba[o + 3] = a * 255;
-  }
+  } }
   // the bits on top
   for (const [bx, by, rx, ry, ang, col, al, , soft] of bits) {
     const cx = px(bx), cy = px(by), Rx = rx * 0.48 * W, Ry = ry * 0.48 * W, ca = Math.cos(ang), sa = Math.sin(ang), ext = Math.max(Rx, Ry) + 2;
@@ -172,8 +180,8 @@ export function splatAtlas(THREE, W) {
   const N = GRID * W, map = new Uint8Array(N * N * 4), t = new THREE.DataTexture(map, N, N, THREE.RGBAFormat), last = KINDS.length * VARIANTS - 1;
   t.colorSpace = THREE.SRGBColorSpace; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter;
   t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; t.anisotropy = 4;
-  for (let i = 0; i <= last; i++) todo.push(() => {
-    const gx = i % GRID, gy = Math.floor(i / GRID), cell = paintSplat(KINDS[Math.floor(i / VARIANTS)], i % VARIANTS, W);
+  for (let i = 0; i <= last; i++) todo.push(function* () {
+    const gx = i % GRID, gy = Math.floor(i / GRID), cell = yield* paintSplat(KINDS[Math.floor(i / VARIANTS)], i % VARIANTS, W);
     for (let y = 0; y < W; y++) map.set(cell.rgba.subarray(y * W * 4, (y + 1) * W * 4), ((N - 1 - (gy * W + y)) * N + gx * W) * 4);
     if (i === last) t.needsUpdate = true;
   });
@@ -184,6 +192,10 @@ export function splatAtlas(THREE, W) {
 // Tiles for up to `ms`. True: all painted.
 export function paintAtlas(ms = Infinity) {
   const end = performance.now() + ms;
-  while (todo.length) { todo.shift()(); if (performance.now() >= end) break; }
+  while (todo.length) {
+    if (typeof todo[0] === 'function') todo[0] = todo[0]();
+    if (todo[0].next().done) todo.shift();
+    if (performance.now() >= end) break;
+  }
   return !todo.length;
 }
