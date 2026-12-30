@@ -395,7 +395,7 @@ export class Items {
       t.squish = Math.max(0, t.squish - dt * 4);
       const worn = 0.65 + 0.35 * (t.uses / PAD_USES); // it flattens as it wears out
       t.mesh.scale.set(5 + t.squish, 1.3 * worn * (1 - t.squish * 0.5) + Math.sin(now * 6) * 0.04, 5 + t.squish);
-      t.meter.position.y = t.pos.y + 3.3 + Math.sin(now * 2 + t.pos.x) * 0.08;
+      t.meter.visible = true; t.meter.position.y = t.pos.y + 3.3 + Math.sin(now * 2 + t.pos.x) * 0.08;
       for (const a of game.actors) {
         if (!a.alive || a.isRemote || a.vel.y > 0.5) continue;
         const dy = a.pos.y - t.pos.y;
@@ -418,6 +418,7 @@ export class Items {
 
   // (1.0) For a highlight reel's camera: without what `hide` says is in its way (put back by the next update).
   film(now, cam, hide) {
+    for (const t of this.tramps) t.meter.visible = false; // (1.3.5: a pad's meter looks like somebody's health; back with the next update)
     for (const it of this.list) it.visible = it.pos.distanceToSquared(cam) < this.drawDist * this.drawDist && !hide(it.pos);
     this._draw(now, cam);
   }
