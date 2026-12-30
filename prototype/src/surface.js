@@ -79,8 +79,8 @@ export class Surface {
       mesh = new THREE.Mesh(this.geo, soapClip(new THREE.MeshPhysicalMaterial({ transparent: true, depthWrite: false }), 'soap-puddle'));
       mesh.receiveShadow = true;
       mesh.renderOrder = 2;
-      this.scene.add(mesh);
     }
+    this.scene.add(mesh);
     const L = ZONE_LOOKS[look];
     const m = mesh.material;
     m.color.set(L.color); m.roughness = L.roughness; m.clearcoat = L.clearcoat; m.emissive.set(L.emissive);
@@ -99,7 +99,7 @@ export class Surface {
     zn.mesh.scale.setScalar(zn.r * (0.3 + 0.7 * (1 - Math.pow(1 - grow, 3))) * wobble);
     zn.mesh.material.opacity = zn.baseOpacity * Math.min(1, left / 1.2);
   }
-  dropPuddle(zn) { zn.mesh.visible = false; this.pool.push(zn.mesh); }
+  dropPuddle(zn) { zn.mesh.visible = false; zn.mesh.removeFromParent(); this.pool.push(zn.mesh); }
 
   update(dt, now) {
     for (let i = this.zones.length - 1; i >= 0; i--) {
@@ -121,7 +121,7 @@ export class Surface {
 
   reset() {
     this.cells.clear();
-    for (const zn of this.zones) { zn.mesh.visible = false; this.pool.push(zn.mesh); }
+    for (const zn of this.zones) { zn.mesh.visible = false; zn.mesh.removeFromParent(); this.pool.push(zn.mesh); }
     this.zones.length = 0;
   }
 }

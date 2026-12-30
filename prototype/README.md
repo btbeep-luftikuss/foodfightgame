@@ -63,6 +63,15 @@ You play one Tiny Titan against 11 bots across the whole Grand Kitchen. You drop
 
 ## Run it
 
+**Version 1.3.4: a save code, a clearer phone screen, livelier health bars in the reel** (`src/savecode.js`, new; `src/coins.js`, `src/teams.js`, `src/highlights.js`, `src/hud.js`, `src/hud-css.js`, `src/potwars.js`)
+
+- **Teams on phones**: one thin row at the very top, a coloured plate for each team with how many are still up (Squads: its splats; Pot Wars: the plate is the pot's health). No names. On a PC it is as it was.
+- **Save code** (Locker, Settings): 20 letters that hold your coins, box skins and the skin you wear. Type it on another device and it's all there. Nothing is sent anywhere, there is no account. It is a snapshot: a code adds what it held when it was made, twice gives nothing extra, and coins already spent don't come back. Whoever has your code can load it too. Daily challenges and settings aren't in it. New skins go at the END of `BOX_SKINS` and `FREE_SKINS`, or old codes turn into other skins.
+- **Health bars in the reel**: a hit makes the bar jolt and flash and the damage flies off it (quick hits add up); a splat bursts it into bits in the food's colours, also when the hit only took the last 1%.
+- **Nothing on top of anything else**: names and damage numbers stay behind the buttons; tips, map, feed, announcements, scoreboard and the Drop button each have a place of their own on phones held either way and in small PC windows.
+- **Bugs fixed**: a bot in its pot's turret sat there for the rest of the match once its food ran out, now it climbs out to find some; climbing out or coming back beside a pot against a wall or at a table's edge put you in the wall or over the edge; phones were told to "press G" to place a pot; thrown food and puddles stayed in the scene after use, hundreds of them after a few big cascades; "Play again" showed while you were only waiting to come back.
+- Cooking Pot Wars takes about as long as before: 550 s on average in 8 matches of bots against bots, 614 s before (single matches differ by minutes).
+
 **Version 1.3.3: every Rotten Titan gets to pick** (`src/rotten.js`)
 
 - **Come back as...** The three cards (Leaper, Stinker, Lump) only came up for Titans who had been caught. Whoever turned first, the Big Mould, burst and came back without a choice for the whole match. They get the cards too now; picking none keeps them the Big Mould, as before.

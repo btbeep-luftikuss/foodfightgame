@@ -159,6 +159,7 @@ const CSS = `
 @media (max-height: 500px) { #hud.spectating .chalpop { left: auto; right: calc(14px + env(safe-area-inset-right, 0px)); top: calc(130px + env(safe-area-inset-top, 0px)) !important; } } /* (under the feed: the map and the watching card are on the left) */
 @media (max-width: 560px) { .touchui .chalpop { top: max(calc(192px + env(safe-area-inset-top, 0px)), calc(var(--fx-team, 0px) + 118px)); } } /* (below the banner) */
 
+@media (min-width: 721px) and (max-width: 1180px) and (min-height: 501px) { .banner strong { font-size: 5.6vw; } #hud.spectating .banner strong { font-size: clamp(26px, 3.6vw, 42px); } html:not(.touchui) #hud.spectating .pots ul { gap: 3px 8px; max-width: max(240px, calc(100vw - 544px)); } } /* (1.3.4: a small PC window: beside the map, not over it) */
 #hud.spectating .fx-arcs, #hud.spectating .fx-marks, #hud.spectating .fx-call, #hud.spectating .fx-mould, #hud.spectating .fx-edge, #hud.spectating .fx-low, #hud.spectating .fx-eat { display: none !important; }
 `;
 

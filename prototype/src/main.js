@@ -1440,8 +1440,8 @@ async function boot() {
   input.bindTouch(document.body);
   const hold = (id, on, off) => {
     const b = $(id);
-    b.addEventListener('touchstart', (e) => { e.preventDefault(); on(); }, { passive: false });
-    b.addEventListener('touchend', (e) => { e.preventDefault(); off?.(); });
+    b.addEventListener('touchstart', (e) => { if (e.cancelable) e.preventDefault(); on(); }, { passive: false });
+    b.addEventListener('touchend', (e) => { if (e.cancelable) e.preventDefault(); off?.(); });
     b.addEventListener('touchcancel', () => off?.());
   };
   // Aim stick (phones): holding it is the trigger, dragging it aims. Charge foods charge while

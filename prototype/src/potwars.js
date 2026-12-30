@@ -18,7 +18,7 @@
 // as events), decides who smashed a pot and counts pots carried home, and shares every pot's state.
 // Each player respawns their own Titan; the host respawns its bots.
 import * as THREE from 'three';
-import { clamp, rand, groundHeight, addCyl, FLOOR_Y } from './core.js';
+import { clamp, rand, groundHeight, solidAt, addCyl, FLOOR_Y } from './core.js';
 import { FOODS, FOOD_IDS, pickupAmmo } from './foods.js';
 import { randomUtensilId } from './utensils.js';
 import { TEAMS, teamCount, teamHome } from './teams.js';
@@ -28,6 +28,7 @@ const SETUP = 30, POT_LIFE = 300, LADLE_DMG = 15, LADLE_CD = 0.55, LADLE_REACH =
 const RESPAWN = 5, CAPTURE_HP = 150, SPIT_EVERY = 10, TURRET_REACH = 4.5;
 export const POT_SETUP = SETUP;
 const POT_R = 1.7, POT_H = 2.3;
+const armed = (a) => a.inv.some((s) => s && s.count > 0 && s.id !== 'peel'); // (1.3.4) something to throw
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const _v = new THREE.Vector3(), _p = new THREE.Vector3();
 
@@ -356,7 +357,16 @@ export class PotWars {
     const p = a.inTurret;
     if (p.gunner === a) p.gunner = null;
     a.inTurret = null;
-    if (a.alive && p.placed) { a.pos.set(p.pos.x + POT_R + 1.2, p.pos.y, p.pos.z); a.pos.y = groundHeight(a.pos.x, a.pos.z, a.pos.y + 1); }
+    if (a.alive && p.placed) this._beside(a, p, POT_R + 1.2, 0);
+  }
+  // (1.3.4) Beside a pot, on the first side with room to stand: not in a wall it stands against, nor over the edge of a table.
+  _beside(a, p, r, ang) {
+    for (let k = 0; k < 12; k++) {
+      const t = ang + (k % 2 ? -1 : 1) * Math.ceil(k / 2) * Math.PI / 6, x = p.pos.x + Math.cos(t) * r, z = p.pos.z + Math.sin(t) * r, y = groundHeight(x, z, p.pos.y + 1);
+      if (k && (Math.abs(y - p.pos.y) > 1.6 || solidAt(_v.set(x, y + 1, z), 0.6))) continue;
+      a.pos.set(x, y, z);
+      if (Math.abs(y - p.pos.y) <= 1.6 && !solidAt(_v.set(x, y + 1, z), 0.6)) return;
+    }
   }
 
   // ---------------------------------------------------------------- deaths and respawns
@@ -380,8 +390,7 @@ export class PotWars {
     this._setHp(a);
     const ang = rand(0, Math.PI * 2);
     if (p.placed) {
-      a.pos.set(p.pos.x + Math.cos(ang) * (POT_R + 2), p.pos.y + 0.2, p.pos.z + Math.sin(ang) * (POT_R + 2));
-      a.pos.y = groundHeight(a.pos.x, a.pos.z, a.pos.y + 1);
+      this._beside(a, p, POT_R + 2, ang);
     } else a.pos.copy(g.world.randomOpenSpot(this.home(team), 4));
     a.onGround = true; a.respawnAt = 0;
     a.give('tomato', 2);
@@ -462,7 +471,7 @@ export class PotWars {
         if (d < bd) { bd = d; best = p; }
       }
       if (best) return { pos: best.pos, kind: 'pot' };
-    } else if (mine.placed && Math.hypot(a.pos.x - mine.pos.x, a.pos.z - mine.pos.z) > POT_R + 3) return { pos: mine.pos, kind: 'guard' };
+    } else if (mine.placed && armed(a) && Math.hypot(a.pos.x - mine.pos.x, a.pos.z - mine.pos.z) > POT_R + 3) return { pos: mine.pos, kind: 'guard' };
     return null;
   }
   // Close enough to swing at the pot it's heading for?
@@ -533,9 +542,11 @@ export class PotWars {
       }
       if (a.inTurret) { // sitting in the turret: stays put on the lid
         const p = a.inTurret;
-        if (!a.alive || !p.alive) this._leaveTurret(a);
+        // (1.3.4) a bot out of food climbs out to find some: it used to sit there with nothing to throw till the match ended
+        a.dryT = a.isBot && !armed(a) ? (a.dryT || 0) + dt : 0;
+        if (!a.alive || !p.alive || a.dryT > 1.5) this._leaveTurret(a);
         else { a.pos.x = p.pos.x; a.pos.z = p.pos.z; a.vel.x = a.vel.z = 0; }
-      } else if (a.isBot && a.alive && a.potRole === 'guard' && mine.alive && mine.placed && !mine.gunner?.inTurret && !this._remoteGunner(mine) && Math.hypot(a.pos.x - mine.pos.x, a.pos.z - mine.pos.z) < POT_R + 3) {
+      } else if (a.isBot && a.alive && armed(a) && a.potRole === 'guard' && mine.alive && mine.placed && !mine.gunner?.inTurret && !this._remoteGunner(mine) && Math.hypot(a.pos.x - mine.pos.x, a.pos.z - mine.pos.z) < POT_R + 3) {
         this.toggleTurret(a); // a guarding bot mans the turret
       }
       // a pot carried home

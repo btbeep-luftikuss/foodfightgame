@@ -31,15 +31,16 @@ export class Projectiles {
       m.userData.inner = inner;
       if (food === 'cheese') { inner.rotation.z = Math.PI / 2; }
       if (food === 'watermelon') { inner.rotation.y = Math.PI / 2; }
-      this.game.scene.add(m);
     }
+    this.game.scene.add(m);
     m.visible = true;
     m.rotation.set(0, 0, 0);
     m.scale.setScalar(1);
     m.userData.inner.rotation.x = 0;
     return m;
   }
-  releaseMesh(food, m) { m.visible = false; if (m.scale.x !== 1) m.scale.setScalar(1); this.pool[food].push(m); }
+  // (1.3.4) out of the scene while it waits: a few big cascades used to leave hundreds behind, moved every frame for nothing
+  releaseMesh(food, m) { m.removeFromParent(); m.visible = false; if (m.scale.x !== 1) m.scale.setScalar(1); this.pool[food].push(m); }
 
   launch(o) {
     // a carried utensil may rewrite the throw (split it, speed it up, flatten it ...)

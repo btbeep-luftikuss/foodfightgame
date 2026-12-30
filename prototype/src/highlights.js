@@ -928,16 +928,17 @@ class Reel {
       const back = show && !el._on; if (el._on !== show) { el._on = show; el.hidden = !show; }
       if (!show) continue;
       if (back && el._q.num) this._mended(el); // (back in view: an old number doesn't fly again)
-      if (el._i !== i) { el._i = i; el._hp = -1; this._mended(el); q.name.textContent = i === this.me ? 'You' : this.hl.meta[i]?.name || 'Titan'; }
+      if (el._i !== i) { el._i = i; el._hp = -1; el._ko = false; this._mended(el); q.name.textContent = i === this.me ? 'You' : this.hl.meta[i]?.name || 'Titan'; }
       el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -100%)`;
       const rot = rm && this.hl.rotAt(i, Math.min(this.t, h.tk - 0.05)), col = rm ? '#f0503a' : readable(this.hl.meta[i]?.color || '#fff');
       if (el._c !== col) { el._c = col; el.style.setProperty('--c', col); } if (el._r !== rot) { el._r = rot; el.classList.toggle('fx-rot', rot); }
       const got = this.popped.has(h) && k === 1 && !dodge, hp = Math.round((down ? 0 : got ? Math.min(this.hl.hpAt(i, this.t), this.hl.hpAt(i, h.tk + 0.1)) : this.hl.hpAt(i, k ? Math.min(this.t, h.ti - 0.04, h.tk - 0.04) : this.t)) * 100);
-      if (el._hp !== hp) { // (white: what it just lost, draining after it; 1.3.4: with a jolt, the number, and the bar bursting on a splat)
+      const bang = down && !el._ko && !back; el._ko = down; // (the splat itself: even when the hit took their last 1%)
+      if (el._hp !== hp || bang) { // (white: what it just lost, draining after it; 1.3.4: with a jolt, the number, and the bar bursting on a splat)
         const hit = !k || dodge ? null : p ? (this.popped.has(p) ? p : null) : got ? h : null, now = hit && el._hit !== hit; // (its number counts once)
         const cut = el._hp < 0 || hp > el._hp || (back && !now), lost = el._hp - hp; el._hp = hp; q.h.style.width = `${hp}%`; q.was.style.transition = cut ? 'none' : ''; q.was.style.width = `${hp}%`;
         if (hit) el._hit = hit;
-        if (cut) this._mended(el); else if (lost >= 2) this._tagHit(el, lost, down, now ? hit.amt : 0, this.hl.fullAt(i, h.tk - 0.1), hit || h);
+        if (cut) this._mended(el); else if (lost >= 2 || bang) this._tagHit(el, lost, down, now ? hit.amt : 0, this.hl.fullAt(i, h.tk - 0.1), hit || h);
       }
       const gl = down ? 0 : Math.round(this.hl.glazeAt(i, k && !got ? Math.min(this.t, h.tk - 0.05) : this.t) * 50) * 2, low = hp > 0 && hp <= 30;
       if (el._g !== gl) { el._g = gl; q.g.style.width = `${gl}%`; } if (el._low !== low) { el._low = low; el.classList.toggle('low', low); }
@@ -947,7 +948,7 @@ class Reel {
   // it took flies off it (quick ones add up). A splat: the bar bursts into bits in the food's colours.
   _mended(el) { el.classList.remove('jolt', 'ko'); el._q.num.classList.remove('on'); el._q.bits.textContent = ''; el._sum = 0; }
   _tagHit(el, lost, ko, amt, full, h) {
-    const q = el._q, now = performance.now(), n = Math.round(amt || lost / 100 * full);
+    const q = el._q, now = performance.now(), n = Math.max(1, Math.round(amt || lost / 100 * full));
     el._sum = now - (el._at || 0) < 500 ? el._sum + n : n; el._at = now;
     el.classList.remove('jolt'); q.num.classList.remove('on'); void el.offsetWidth;
     q.num.textContent = `-${el._sum}`; q.num.classList.toggle('crit', ko || !!h.head); q.num.classList.add('on'); el.classList.add('jolt');
