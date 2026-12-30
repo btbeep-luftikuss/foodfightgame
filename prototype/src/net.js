@@ -586,7 +586,7 @@ export class Net {
     if (t < (p.spawnShieldUntil || 0)) f |= FLAG.guard;
     if (p.rotten) f |= FLAG.rotten | (p.rotKind & 1 ? FLAG.kind1 : 0) | (p.rotKind & 2 ? FLAG.kind2 : 0); // (0.97: and which kind)
     return [r2(p.pos.x), r2(p.pos.y), r2(p.pos.z), r1(p.vel.x), r1(p.vel.y), r1(p.vel.z), r2(p.yaw), r2(pitch),
-      Math.round(fin(p.hp)), Math.round(fin(p.glaze)), p.alive ? 1 : 0, p.selected()?.id || '', f, fin(p.kills), r1(Math.min(99, t - p.noiseAt)), p.utensil || '', invCode(p), kitCode(p), p.team ?? -1, p.carry ?? -1, fin(p.kills0)];
+      Math.round(fin(p.hp)), Math.round(fin(p.glaze)), p.alive ? 1 : 0, p.selected()?.id || '', f, fin(p.kills), r1(Math.min(99, t - p.noiseAt)), p.utensil || '', invCode(p), kitCode(p), p.team ?? -1, p.carry ?? -1];
   }
 
   // ---------------------------------------------------------------- incoming
@@ -875,7 +875,7 @@ export class Net {
     a.dashT = f & FLAG.dashing ? 0.1 : 0;
     a.onGround = !!(f & FLAG.ground);
     a.eat = f & FLAG.eating ? (a.eat || { end: Infinity, done: () => {}, dmg: 0 }) : null;
-    a.kills = num(s[13], 0, 9999) | 0; a.kills0 = num(s[20], 0, 9999) | 0;
+    a.kills = Math.max(0, (num(s[13], 0, 9999) | 0) - (num(s[20], 0, 9999) | 0)); // (s[20]: a player on 1.3.6 sends all their splats in the room, and here how many were from the rounds before)
     a.noiseAt = now - num(s[14], 0, 99, 99);
     a.utensil = UTENSIL_IDS.includes(s[15]) ? s[15] : null; // drawn in their left hand
     a.netInv = readInv(s[16]); // what they carry (shown to spectators)

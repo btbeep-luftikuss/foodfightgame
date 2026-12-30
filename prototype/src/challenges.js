@@ -34,10 +34,12 @@ export class Daily {
     this.wallet = wallet;
     this.onDone = null; this.onChange = null;
     this._load();
+    // (1.3.7) the game open in two tabs: the same challenges for both (each kept its own count, and one done in both paid twice)
+    try { addEventListener('storage', (e) => { if (e.key === 'tt-daily') { this._load(); this.onChange?.(); } }); } catch { /* no window */ }
   }
   _load() {
     const day = today(), s = read();
-    if (s && s.day === day && Array.isArray(s.list) && s.list.length === 3) { this.day = day; this.list = s.list; return; }
+    if (s && s.day === day && Array.isArray(s.list) && s.list.length === 3 && s.list.every((c) => c && c.goal > 0 && c.coins >= 0 && c.have >= 0 && POOL.some((p) => p[0] === c.stat))) { this.day = day; this.list = s.list; return; }
     // the day's three: different kinds, one easy, one medium, one harder
     const rnd = seededRandom(hashStr(`daily:${day}`)), ids = POOL.map((_, i) => i);
     for (let i = ids.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [ids[i], ids[j]] = [ids[j], ids[i]]; }

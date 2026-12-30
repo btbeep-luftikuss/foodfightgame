@@ -23,7 +23,7 @@ import { MAPS } from './world.js';
 import { TEAMS, TEAM_LABEL, teamCount, cleanSize } from './teams.js';
 import { Net, roomAvailable, cleanRoom, netPref, setNetPref, VOTE_OPTIONS } from './net.js';
 import { Sandbox } from './sandbox.js';
-import { colliders, solidAt, groundHeight, raycastWorld, __rayOne } from './core.js';
+import { colliders, solidAt, groundHeight, raycastWorld, table, __rayOne } from './core.js';
 
 const PUBLIC_URL = 'https://btbeep-luftikuss.github.io/foodfightgame/play/';
 import { UTENSILS, UTENSIL_BY_ID } from './utensils.js';
@@ -64,11 +64,11 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 // shadows. High: shadows every frame for everything, plus bloom. All tiers scale resolution
 // automatically to hold the frame rate (GDD 11.5-11.7).
 // Low also shortens the view distance (fog and far clip), so less of the kitchen is drawn.
-const QUALITY = {
+const QUALITY = table({
   low: { name: 'Low', pixelRatio: Math.min(devicePixelRatio || 1, 1.25) * 0.7, shadows: 0, dynamicShadows: false, bloom: false, particles: 0.35, splatRes: 1024, antialias: false, far: 430, fog: [130, 410], minScale: 0.45 },
   medium: { name: 'Medium', pixelRatio: Math.min(devicePixelRatio || 1, 1.5), shadows: 2048, dynamicShadows: false, bloom: false, particles: 0.7, splatRes: 1536, antialias: true, far: 1400, fog: [240, 720], minScale: 0.55 },
   high: { name: 'High', pixelRatio: Math.min(devicePixelRatio || 1, 2), shadows: 4096, dynamicShadows: true, bloom: true, particles: 1, splatRes: 2048, antialias: true, far: 1400, fog: [240, 720], minScale: 0.55 },
-};
+});
 
 // (1.1) High on a phone or tablet: smaller shadows and half the edge smoothing. All of it took some 400 MB of graphics
 // memory there, more than such a device lets one page have.
@@ -392,7 +392,7 @@ async function boot() {
   };
   $('sb-open').addEventListener('click', () => sbShow(sbPanel.hidden));
   $('sb-close').addEventListener('click', () => sbShow(false));
-  addEventListener('keydown', (e) => { if (e.code === 'KeyT' && playing && game.mode === 'sandbox' && pause.hidden) { sbShow(sbPanel.hidden); e.preventDefault(); } });
+  addEventListener('keydown', (e) => { if (e.code === 'KeyT' && !e.repeat && playing && game.mode === 'sandbox' && pause.hidden) { sbShow(sbPanel.hidden); e.preventDefault(); } });
   sbPanel.addEventListener('click', (e) => {
     const S = game.sandbox, b = e.target.closest('button');
     if (!b || !S.active) return;
@@ -1153,7 +1153,11 @@ async function boot() {
     if (!locked && game.state !== 'over' && game.player?.alive && end.hidden && $('sandbox').hidden) { game.paused = !game.online; pause.hidden = false; } // online games keep running (and the Test World's tools are open)
   };
   addEventListener('keydown', (e) => {
-    if (e.code === 'KeyP' && playing && !input.isTouch && !game.online) { game.paused = !game.paused; pause.hidden = !game.paused; }
+    if (e.code !== 'KeyP' || e.repeat || !playing || input.isTouch || game.online || e.target?.closest?.('input, textarea')) return;
+    if (!pause.hidden) { $('resume').click(); return; }
+    // (1.3.7) not over the splatted card, the winner or the highlights, and the mouse comes free for the card's buttons
+    if (!end.hidden || !victory.hidden || !loadout.hidden || game.highlights.playing) return;
+    $('sandbox').hidden = true; game.paused = true; pause.hidden = false; input.exitLock();
   });
 
   // Coins: paid once per match (vs bots) or per round played (online), when you're out or it ends.
@@ -1831,7 +1835,7 @@ async function boot() {
     applyAim();
   });
   // Camera effects (0.86): how much the view shakes and kicks (camfx.js); at once, remembered
-  const CAMFX = { full: 1, reduced: 0.4, off: 0 };
+  const CAMFX = table({ full: 1, reduced: 0.4, off: 0 });
   let camPref = 'full';
   try { const v = localStorage.getItem('tt-camfx'); if (v in CAMFX) camPref = v; } catch { /* storage blocked */ }
   const applyCamPref = () => { game.camfx.level = CAMFX[camPref]; for (const el of document.querySelectorAll('[data-camfx]')) el.value = camPref; };

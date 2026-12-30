@@ -68,8 +68,8 @@ export class WarmUp {
     if (!this.painted) { this.painted = paintAtlas(5); return; } // (0.99: the splats' pictures, whatever goes on)
     this.beat = (this.beat || 0) + 1;
     const fight = g.state === 'play' && g.player && !g.highlights.playing;
-    if (this.pics) { // (0.99: what an open page waits for comes first; 1.2: a bit at a time, and in a fight only those you'd see, now and then)
-      const I = this.icons; this.pics = I.run(fight ? (this.beat % 5 === 0 ? 'asked' : '') : I.wanted() || this.beat % (g.player ? 6 : 2) === 0 ? 'any' : '');
+    if (this.pics) { // (0.99: what an open page waits for comes first; 1.2: a bit at a time, and in a fight only those you'd see, now and then; 1.3.7: the Test World's panel too, whose pictures stayed empty)
+      const I = this.icons; this.pics = I.run(fight ? (this.beat % 5 ? '' : I.wanted() ? 'any' : 'asked') : I.wanted() || this.beat % (g.player ? 6 : 2) === 0 ? 'any' : '');
       if (I.worked) return;
     }
     if ((!fight || this.beat % 8 === 0) && this.more(fight ? 0 : 5)) return;

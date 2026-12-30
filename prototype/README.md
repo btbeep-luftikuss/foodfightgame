@@ -63,6 +63,17 @@ You play one Tiny Titan against 11 bots across the whole Grand Kitchen. You drop
 
 ## Run it
 
+**Version 1.3.7: a third bug hunt** (`src/core.js`, `src/game.js`, `src/net.js`, `src/input.js`, `src/main.js`, `src/challenges.js`, `src/icons.js`, `src/warmup.js`, `src/items.js`, `index.html`)
+
+- **Online: every round starts from nothing.** Splats were carried from round to round, so in King of the Utensil the wrong Titan could win the second one, and the winner's card and the leaderboard were wrong with it. The first Top Chef of a second round gets the big note again. Works together with 1.3.6 (`NET_VERSION` stays 88).
+- **Damaged saved settings can't stop the game loading** any more: a setting by the name of something every object has (`constructor`, `__proto__`) counted as a real one. The lists are plain tables now (`table` in `src/core.js`).
+- **Pause on a computer**: P frees the mouse (there was no pointer to press the buttons with) and P again goes on. It no longer opens over the splatted or winner's card, the lobby or the highlights, and holding it doesn't flicker. The mouse doesn't turn your Titan while the game is paused, and keys pressed meanwhile are forgotten.
+- **Laptops with a touch screen** start with mouse and keyboard, and one tap on the screen no longer switches the mouse off for good. Phones and tablets are as they were.
+- **Narrow phones**: Play online (its starting settings pushed the page out of the screen), Choose mode, the Locker, the save code page and the room lobby fit from 320 dots wide up. The room code is shown whole, for friends to type. The Test World's panel was cut off on its left.
+- **The Test World's food and utensil pictures** stayed empty if you went in before they were drawn.
+- **Daily challenges** with the game open in two tabs could pay twice. A green cross says what it really gave you near full health.
+- Checked: matches in all six modes, two players in a stand-in room (rounds after rounds, one leaving and coming back), carrying on after a crash in five modes, random taps and keys, 15 matches in a row (memory levels off), every menu at 320, 360 and 390 dots wide. Not on a real phone, a real touch laptop, or over the real internet.
+
 **Version 1.3.6: fire can't finish you, green crosses from splats, a Top Chef** (`src/topchef.js`, new; `src/game.js`, `src/items.js`, `src/bots.js`, `src/coins.js`, `src/hud.js`, `src/net.js`)
 
 - **Fire stops at 1 health**, in every mode and for everyone: being on fire, standing on the hot stove, flames left on the floor. What an enemy throws or sprays at you still finishes you, a flamethrower too, and so does the Soap Tide.

@@ -6,7 +6,7 @@ import { FOODS_B } from './food-models-b.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { weld } from './food-kit.js';
 import { launched } from './combat.js';
-import { G, groundHeight, rand, forwardOf, raycastWorld, solidAt } from './core.js';
+import { G, groundHeight, rand, forwardOf, raycastWorld, solidAt, table } from './core.js';
 
 // The models themselves (0.94: food-models-a.js, food-models-b.js), one Object3D per use.
 const MAKERS = { ...FOODS_A, ...FOODS_B };
@@ -59,7 +59,7 @@ function stampAtGround(game, p, radius, state, dur, opts) {
   return gy;
 }
 
-export const FOODS = {
+export const FOODS = table({
   tomato: {
     name: 'Tomato', role: 'Splash · slows', maxStack: 4, give: 2, weight: 36, // (0.95: a little rarer, was 42: with armed bots a fifth of all food damage was tomatoes)
     // (0.95) a little slower to throw again (was 0.22): it beat every rarer food; the cucumber, chili and cookie quicker
@@ -723,7 +723,7 @@ export const FOODS = {
     },
     alt(a, game) { return game.abilities.jumpPad(a); },
   },
-};
+});
 
 // Every food pickup holds a random 4-15 of that food; a slot stacks up to 30.
 export const AMMO_MIN = 4, AMMO_MAX = 15, STACK_MAX = 99; // (0.28: stacks up to 99, blueberries 600)

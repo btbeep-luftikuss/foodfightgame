@@ -2,7 +2,7 @@
 // same ballistic math the projectiles use, strafe, dodge, loot and heal.
 import * as THREE from 'three';
 import {
-  G, FLOOR_Y, FLOOR_BOUNDS, clamp, rand, pick, yawOf, forwardOf, hasLineOfSight, solveLob, groundHeight, raycastWorld,
+  G, FLOOR_Y, FLOOR_BOUNDS, clamp, rand, pick, yawOf, forwardOf, hasLineOfSight, solveLob, groundHeight, raycastWorld, table,
 } from './core.js';
 import { FOODS } from './foods.js';
 import { MAX_HP } from './actors.js';
@@ -30,11 +30,11 @@ const RANGE = {
 // Bot difficulty (picked on the menu): how sharp, quick, far-sighted, trigger-happy and nimble bots are.
 // (0.95) react is a person's now (it was 0.3 and 0.1); settle: seconds of clear sight until their aim is at its
 // best; mob: how many of them go for the same player at once.
-export const BOT_LEVELS = {
+export const BOT_LEVELS = table({
   easy: { name: 'Easy', skill: [0.1, 0.35], think: 0.45, sight: 45, react: 0.9, fire: 2, dodge: 0.5, settle: 2.5, mob: 1 },
   medium: { name: 'Medium', skill: [0.3, 0.75], think: 0.25, sight: 65, react: 0.45, fire: 1.35, dodge: 1, settle: 1.5, mob: 2 },
   hard: { name: 'Hard', skill: [0.75, 0.95], think: 0.15, sight: 80, react: 0.28, fire: 0.75, dodge: 1.5, settle: 0.9, mob: 3 },
-};
+});
 
 // (0.95) Something to throw? (a leftover peel is only a trap: a bot with one used to count itself armed)
 const armed = (a) => a.inv.some((s) => s && s.id !== 'peel');

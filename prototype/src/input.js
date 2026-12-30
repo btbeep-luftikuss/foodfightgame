@@ -6,7 +6,9 @@ const _f = new THREE.Vector3(), _r = new THREE.Vector3();
 
 // Controls: 'mobile' (touch sticks and buttons), 'pc' (keyboard and mouse), or 'auto' (by the device).
 // Picked in Settings and remembered; a change reloads the page.
-export const controlsDetected = () => (matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window ? 'mobile' : 'pc');
+// (1.3.7) A laptop with a touch screen has its mouse first: it's a computer (it started with the phone's controls).
+const laptop = () => matchMedia('(pointer: fine)').matches && matchMedia('(hover: hover)').matches && /Windows|CrOS|X11/.test(navigator.userAgent) && !/Android|Mobile/.test(navigator.userAgent);
+export const controlsDetected = () => (matchMedia('(pointer: coarse)').matches || ('ontouchstart' in window && !laptop()) ? 'mobile' : 'pc');
 export function controlsPref() {
   try { const v = localStorage.getItem('tt-controls'); if (v === 'mobile' || v === 'pc') return v; } catch { /* storage blocked */ }
   return 'auto';
@@ -118,6 +120,7 @@ export class Input {
     canvas.addEventListener('contextmenu', (e) => e.preventDefault());
     addEventListener('mousemove', (e) => {
       if (!this.enabled || this.isTouchEvent) return;
+      if (!this.locked && this.wantLock && !this.wantLock()) return; // (1.3.7) the mouse is on its way to a card's button: it turned your Titan meanwhile
       // Without pointer lock (some embedded views refuse it) the camera still follows mouse movement.
       this.look(e.movementX || 0, e.movementY || 0, this.sens * this.zoomSens * this.speed);
     });
@@ -169,6 +172,13 @@ export class Input {
     this.pitch = clamp(this.pitch + y, -1.25, 1.1); T.y -= y;
     if (this.pitch === -1.25 || this.pitch === 1.1) T.y = 0;
   }
+  // (1.3.7) What was pressed while the match stood still (paused, the highlights) isn't for the match: a Space or a Q
+  // from back then went off all at once when it went on.
+  forget() {
+    const P = this.pressed;
+    P.jump = P.dodge = P.alt = P.sniff = P.view = P.ladle = P.turret = false;
+    this.slot = -1; this.cycle = 0; this.uslot = -1; this.ucycle = 0;
+  }
   // No finger is down any more (another app came up, a card opened): browsers don't always say so.
   letGo() {
     this.lookF.drop(); this.aimF.drop(); this.btnF.drop(); this.onAimEnd?.();
@@ -182,12 +192,15 @@ export class Input {
     if (this.touch.moveId !== null && !down(this.touch.moveId)) { this.touch.moveId = null; this.touch.move.x = this.touch.move.y = 0; this.onStick?.('end'); }
   }
 
+  // Is what the mouse says a finger's doing (browsers send mouse events after a tap)? (1.3.7) With mouse and keyboard only
+  // for a second: one touch of a laptop's screen, and its mouse did nothing for the rest of the visit.
+  get isTouchEvent() { return this.isTouch ? this.touchedAt > 0 : performance.now() - this.touchedAt < 1000; }
   // Touch: left half = floating joystick, right half = look; buttons are wired by the HUD.
   bindTouch(el) {
-    this.isTouchEvent = false;
+    this.touchedAt = -1e9;
     const onStart = (e) => {
       if (!this.enabled) return;
-      this.isTouchEvent = true;
+      this.touchedAt = performance.now();
       this._lost(e);
       // Taps on menus and overlay buttons (death screen, pause) must stay normal taps,
       // so they are neither steering nor cancelled.
@@ -219,6 +232,7 @@ export class Input {
       if (steering && e.cancelable) e.preventDefault();
     };
     const onEnd = (e) => {
+      this.touchedAt = performance.now();
       for (const t of e.changedTouches) {
         if (t.identifier === this.touch.moveId) { this.touch.moveId = null; this.touch.move.x = this.touch.move.y = 0; this.onStick?.('end'); }
         if (t.identifier === this.lookF.id) this.lookF.end(e);
@@ -253,8 +267,7 @@ export class Input {
       jump: this.pressed.jump, dodge: this.pressed.dodge, alt: this.pressed.alt, sniff: this.pressed.sniff, view: this.pressed.view,
       primary: this.lmb || this.touch.fire, ladle: this.pressed.ladle, turret: this.pressed.turret, slot: this.slot, cycle: this.cycle, uslot: this.uslot, ucycle: this.ucycle,
     };
-    this.pressed.jump = this.pressed.dodge = this.pressed.alt = this.pressed.sniff = this.pressed.view = this.pressed.ladle = this.pressed.turret = false;
-    this.slot = -1; this.cycle = 0; this.uslot = -1; this.ucycle = 0;
+    this.forget();
     return it;
   }
 }

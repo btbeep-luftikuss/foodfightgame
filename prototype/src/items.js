@@ -354,8 +354,9 @@ export class Items {
         if (dx * dx + dz * dz > 2.3 * 2.3 || Math.abs(dy) > 2.2) continue;
         if (it.id === 'heal') {
           if (a.hp >= (a.maxHp || MAX_HP)) continue;
-          const n = it.count;
-          a.heal(n);
+          const was = a.hp;
+          a.heal(it.count);
+          const n = Math.max(1, Math.round(a.hp - was)); // (1.3.7: what it really gave: near full health it said +30 all the same)
           game.sfx.play('eat', it.pos, a === game.player ? 1 : 0.4);
           game.fx.burst('bubbles', it.pos);
           game.floatText(a, `+${n} HP`, 'heal');

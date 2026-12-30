@@ -2,7 +2,7 @@
 // stove and fridge, the dining table and the whole floor are playable.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { G, COUNTER, FLOOR_Y, addBox, addCyl, clearColliders, groundHeight, rand, clamp, withSeed } from './core.js';
+import { G, COUNTER, FLOOR_Y, addBox, addCyl, clearColliders, groundHeight, rand, clamp, withSeed, table } from './core.js';
 import { Stains, setSoap } from './stains.js';
 import { makeEnv, weld as indexed, cloneMat, bakeAO, contactShadows, detailed, juicy, ramp, rbox as softBox } from './look.js';
 import { buildBackyard, BACKYARD_REGIONS } from './map-backyard.js';
@@ -736,12 +736,12 @@ export const REGIONS = {
 
 // The maps you can pick. All three share the same frame (floor at FLOOR_Y, the same footprint), so the
 // physics, bots, Soap Tide and online clamps work the same on either.
-export const MAPS = {
+export const MAPS = table({
   kitchen: { name: 'The Grand Kitchen', blurb: 'Counters, a sink and stove, a dining table to hide under and a floor the size of a town.' },
   backyard: { name: 'The Backyard BBQ', blurb: 'A picnic table on the lawn, a smoking grill, a cooler, a kiddie pool and a picnic spread under the open sky.' },
   restaurant: { name: 'Chez Titan, the Restaurant', blurb: 'A candle-lit restaurant: a long buffet with a cake to climb, the bar and its stools, a sizzling kitchen pass, booths, round tables and a grand piano on the stage.' },
   test: { name: 'The Test World', blurb: 'A huge white box to try things in: spawn dummies, walls and anything else.', hidden: true }, // (0.55: Test World only)
-};
+});
 
 const _gone = new THREE.Matrix4().makeScale(0, 0, 0);
 export class World {

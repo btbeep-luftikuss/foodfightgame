@@ -185,6 +185,7 @@ export class Game {
   // un-readied (they ready up again for the next match), the votes and the chat carry on.
   toLobby() {
     const net = this.net;
+    this.matchNo = (this.matchNo || 0) + 1;
     this.highlights.stop();
     this.arena.clear(); this.pots.clear();
     this.surface.reset(); this.projectiles.reset(); this.items.reset(); this.fx.clear(); this.abilities.reset(); this.utensils.reset();
@@ -224,10 +225,14 @@ export class Game {
   // A round begins (on every client): fresh round state, the host brings bots. Players who want to
   // play drop in right away (see _lateJoin).
   beginRound(id, rs) {
+    this.matchNo = (this.matchNo || 0) + 1; // (1.3.7: a round is a match of its own: the first Top Chef of a second round got only the small note)
     this.highlights.stop(); // (a reel still playing ends: a new round, maybe a new map)
     if (this.net.isHost) this.net.matchSettings = { ...rs }; // (0.68: this round's, whatever the votes say meanwhile)
     if (!this.player.nemesis?.isRemote || this.player.nemesis.isBotProxy) this.player.nemesis = null; // (0.96: a bot is someone else each round)
     this.net.rematch = null; // (0.86) my vote was for the round before
+    // (1.3.7) Splats count from 0 in every round, like the bots': they went on from the round before, so whoever won the
+    // first King of the Utensil started the next one with all those splats.
+    for (const a of this.actors) if (a === this.player || (a.isRemote && !a.isBotProxy)) a.kills = 0;
     if (rs.map) this.setMap(rs.map);
     this.mode = cleanMode(rs.mode);
     this.teamSize = cleanSize(rs.team, this.mode);
@@ -293,7 +298,7 @@ export class Game {
   // My Titan drops into the current round with my loadout.
   _joinRound() {
     const p = this.player, net = this.net, kills = p.kills, R = this.round;
-    p.reset(); p.isBot = false; p.kills = p.kills0 = kills; p.name = net.name;
+    p.reset(); p.isBot = false; p.kills = kills; p.name = net.name;
     p.applySkin(this.playerSkin);
     p.team = this.myTeam();
     if (p.team != null) p.color = TEAMS[p.team].color;
@@ -1121,6 +1126,7 @@ export class Game {
   update(realDt) {
     realDt = Math.max(0, realDt);
     const reel = this.highlights.playing;
+    if (this.paused || reel) this.input.forget();
     if (reel && !reel.live) { this.ghosts.clear(); reel.update(realDt); return; } // (0.36) a highlight reel: the match waits
     reel?.unpose(); // (0.38) online the match goes on under the reel: its own state back before it steps
     let total = this.paused ? 0 : Math.min(realDt, 0.1);

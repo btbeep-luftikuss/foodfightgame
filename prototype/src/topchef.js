@@ -17,9 +17,9 @@ export class TopChef {
     if (g.time < this.at && this.at - g.time < 1) return;
     this.at = g.time + 0.2;
     let best = 0;
-    if (splatsPay(g) && g.state !== 'over') for (const a of g.actors) if (a.alive && a.roundKills > best) best = a.roundKills;
+    if (splatsPay(g) && g.state === 'play') for (const a of g.actors) if (a.alive && a.kills > best) best = a.kills;
     const P = g.player, had = !!P?.topChef;
-    for (const a of g.actors) a.topChef = best >= TOP_MIN && a.alive && a.roundKills === best;
+    for (const a of g.actors) a.topChef = best >= TOP_MIN && a.alive && a.kills === best;
     if (!P || had === P.topChef || !P.alive || g.state === 'over') return;
     if (P.topChef) {
       g.sfx.play('streak', null, 0.7);
@@ -32,9 +32,9 @@ export class TopChef {
   }
   // What place a Titan has by splats, the splatted ones too (1 to 3, else 0): the coins at the end (coins.js).
   rank(a) {
-    if (!a || !splatsPay(this.g) || a.roundKills < TOP_MIN) return 0;
+    if (!a || !splatsPay(this.g) || a.kills < TOP_MIN) return 0;
     let n = 1;
-    for (const b of this.g.actors) if (b.roundKills > a.roundKills) n++;
+    for (const b of this.g.actors) if (b.kills > a.kills) n++;
     return n <= 3 ? n : 0;
   }
 }

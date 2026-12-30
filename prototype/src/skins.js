@@ -14,6 +14,7 @@ import { clothFor, dark, light, mixHex } from './cloth.js';
 import { Kit, M, H, V, hv, sstep, lerp, TAU, HALF, starShape, heartShape, shapeOf } from './wardrobe.js';
 import { GLASS, around, fade, cuffs, gloveCuffs, beltBuckle, pouch, bow, dangle, scarfNeck, spark, sprinkle, S35, belly, openCoat, sash, torsoPt, legPt, legBone, skirtBones, leafy, lasso } from './trims.js';
 import { HEADS } from './heads.js';
+import { table } from './core.js';
 
 export const RARITY = {
   common: { name: 'Common', color: '#9aa3ad' },
@@ -525,7 +526,7 @@ export const SKINS = [
     },
   },
 ];
-export const SKIN_BY_ID = Object.fromEntries(SKINS.map((s) => [s.id, s]));
+export const SKIN_BY_ID = table(Object.fromEntries(SKINS.map((s) => [s.id, s])));
 // (0.76) Skin boxes, Blooket style: pay a box's price, get one of its skins at random (odds by rarity, in
 // coins.js); a skin you already have pays some coins back. icon: a food whose picture is on the box.
 export const PACKS = [

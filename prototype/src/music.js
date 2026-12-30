@@ -9,6 +9,8 @@
 //   down with everything on the very beat the food lands. The reel says where it is (cue), and goes by its beat (at).
 // - Quieter while paused; a bar of quiet between tunes.
 // Settings: Music Off / Low / Medium / High (on this device).
+import { table } from './core.js';
+
 const nf = (n) => 440 * Math.pow(2, (n - 69) / 12);
 
 // chords as semitones above the key's root (a major key): I ii iii IV V vi
@@ -33,7 +35,7 @@ const TRACKS = {
   match: { bpm: 126, key: 67, prog: ['vi', 'IV', 'I', 'V'], swing: 0.06 },
   reel: { bpm: 120, key: 62, prog: ['vi', 'IV', 'I', 'V'], swing: 0 },
 };
-export const MUSIC_LEVELS = { off: 0, low: 0.16, medium: 0.32, high: 0.5 };
+export const MUSIC_LEVELS = table({ off: 0, low: 0.16, medium: 0.32, high: 0.5 });
 
 export class Music {
   constructor(sfx) {

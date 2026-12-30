@@ -308,7 +308,7 @@ body { background: radial-gradient(120% 90% at 70% 40%, #f7e3bf 0, #dcae7c 55%, 
 .touchui .sb-open kbd { display: none; }
 .touchui .sandbox { top: calc(52px + env(safe-area-inset-top, 0px)); right: calc(8px + env(safe-area-inset-right, 0px)); max-height: calc(100vh - 64px - env(safe-area-inset-top, 0px)); width: min(600px, calc(100vw - 16px)); }
 .sb-open kbd { margin-left: 4px; padding: 0 5px; border-radius: 5px; background: rgba(255,255,255,0.15); font-size: 11px; }
-.sandbox { position: absolute; right: 16px; top: calc(110px + env(safe-area-inset-top, 0px)); width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 150px); overflow: auto; pointer-events: auto; background: var(--ink-glass); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border-radius: 16px; border: 2px solid #19c8d6; color: var(--paper); padding: 10px 12px 12px; z-index: 30; }
+.sandbox { box-sizing: border-box; /* (1.3.7: upright phones cut off its left side) */ position: absolute; right: 16px; top: calc(110px + env(safe-area-inset-top, 0px)); width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 150px); overflow: auto; pointer-events: auto; background: var(--ink-glass); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border-radius: 16px; border: 2px solid #19c8d6; color: var(--paper); padding: 10px 12px 12px; z-index: 30; }
 .sandbox header { display: flex; align-items: baseline; gap: 10px; margin-bottom: 6px; } .sandbox header span { flex: 1; font-size: 11.5px; color: var(--paper-dim); }
 .sandbox header button { background: none; border: 0; color: var(--paper); font-size: 16px; cursor: pointer; }
 .sb-body { display: grid; gap: 10px; } .sb-h { margin: 6px 0 4px; font-weight: 800; font-size: 12px; color: #7cf03a; text-transform: uppercase; letter-spacing: 0.06em; }
@@ -325,7 +325,7 @@ body { background: radial-gradient(120% 90% at 70% 40%, #f7e3bf 0, #dcae7c 55%, 
 .tscore { font-family: var(--display); font-size: 17px; color: var(--paper); margin: 0 4px; }
 .scores span { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 120px; }
 .scores b { font-variant-numeric: tabular-nums; color: var(--butter); }
-.online { display: grid; gap: 10px; background: var(--ink-2); border-radius: var(--r); padding: 14px; }
+.online { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; background: var(--ink-2); border-radius: var(--r); padding: 14px; }
 .online label { display: grid; gap: 4px; font-size: 12px; color: var(--paper-dim); font-weight: 700; letter-spacing: 0.04em; }
 .online input { font: inherit; font-size: 16px; color: var(--paper); background: var(--ink); border: 2px solid var(--paper-dim); border-radius: 10px; padding: 8px 10px; }
 .online p { margin: 0; font-size: 13px; line-height: 1.45; color: var(--paper-dim); }
@@ -496,13 +496,13 @@ body { background: radial-gradient(120% 90% at 70% 40%, #f7e3bf 0, #dcae7c 55%, 
 .gfx .field select { width: 100%; }
 .gfx .gfx-note { grid-column: 1 / -1; margin: 0; font-size: 12px; line-height: 1.4; color: var(--paper-dim); }
 @media (max-width: 420px) { .gfx { grid-template-columns: 1fr; } }
-.match-settings { display: grid; gap: 10px; }
+.match-settings { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
 .match-settings .online-only { display: none; }
 .match-settings.online .online-only { display: revert; }
 .match-settings.online .botlevel-row.online-only { display: flex; }
 .botlevel-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-.botlevel { display: inline-flex; padding: 3px; gap: 3px; border-radius: 999px; background: var(--ink); border: 2px solid var(--paper-dim); }
-.botlevel button { border: 0; border-radius: 999px; padding: 7px 16px; font: inherit; font-weight: 800; font-size: 14px; color: var(--paper-dim); background: transparent; cursor: pointer; }
+.botlevel { display: inline-flex; flex-wrap: wrap; box-sizing: border-box; max-width: 100%; padding: 3px; gap: 3px; border-radius: 22px; /* (1.3.7: wraps on a narrow screen; it pushed the whole page sideways) */ background: var(--ink); border: 2px solid var(--paper-dim); }
+.botlevel button { white-space: nowrap; border: 0; border-radius: 999px; padding: 7px 16px; font: inherit; font-weight: 800; font-size: 14px; color: var(--paper-dim); background: transparent; cursor: pointer; }
 .botlevel button[aria-pressed="true"] { background: var(--butter); color: var(--ink); }
 .botlevel button[data-level="easy"][aria-pressed="true"] { background: var(--basil); }
 .botlevel button[data-level="hard"][aria-pressed="true"] { background: var(--tomato); color: var(--paper); }
@@ -515,7 +515,6 @@ body { background: radial-gradient(120% 90% at 70% 40%, #f7e3bf 0, #dcae7c 55%, 
 .chef { display: grid; gap: 10px; }
 .chef-count { font-size: 13px; font-weight: 700; color: var(--butter); }
 #lo-chef-row { margin: 0 0 8px; gap: 8px; font-size: 13px; }
-@media (max-width: 360px) { .modes { grid-template-columns: 1fr; } }
 .chef-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
 .chef-grid button { display: grid; justify-items: center; gap: 2px; padding: 8px 4px; border-radius: 12px; border: 2px solid var(--paper-dim); background: var(--ink); color: var(--paper); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; position: relative; }
 .chef-grid button img { width: 38px; height: 38px; border-radius: 50%; background: radial-gradient(circle, #fffaf2 0 60%, #e9dccb 61%); }
@@ -632,7 +631,7 @@ body { background: radial-gradient(120% 90% at 70% 40%, #f7e3bf 0, #dcae7c 55%, 
 .lo-top { display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 12px; align-items: stretch; }
 @media (max-width: 860px) { .lo-top { grid-template-columns: 1fr 1fr; } .lo-chatbox { grid-column: 1 / -1; } }
 @media (max-width: 560px) { .lo-top { grid-template-columns: 1fr; } }
-.lo-box { display: grid; align-content: start; gap: 4px; padding: 10px 12px; border-radius: 14px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); min-width: 0; }
+.lo-box { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 4px; padding: 10px 12px; border-radius: 14px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); min-width: 0; }
 .lo-players { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; max-height: 210px; overflow: auto; }
 .lo-players li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 7px; font-size: 13.5px; font-weight: 700; min-width: 0; }
 .lo-players li .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
@@ -661,6 +660,8 @@ body { background: radial-gradient(120% 90% at 70% 40%, #f7e3bf 0, #dcae7c 55%, 
 .lo-code { display: flex; align-items: center; gap: 8px; padding: 6px 8px 6px 14px; border-radius: 14px; background: rgba(255,255,255,0.06); border: 2px dashed color-mix(in srgb, var(--butter) 55%, transparent); }
 .lo-code span { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--paper-dim); }
 .lo-code b { font-family: var(--display); font-weight: 400; font-size: 24px; color: var(--butter); letter-spacing: 0.02em; max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* (1.3.7) phones: the whole room code, for your friends to type (it ended in dots) */
+@media (max-width: 520px) { .lo-code { flex: 1 1 100%; flex-wrap: wrap; box-sizing: border-box; gap: 2px 8px; } .lo-code span { flex: 1 0 100%; } .lo-code b { flex: 1 1 0; min-width: 0; max-width: none; white-space: normal; overflow-wrap: anywhere; line-height: 1.1; } }
 .lo-quick { display: flex; flex-wrap: wrap; gap: 4px; }
 .lo-quick button { padding: 3px 8px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.06); color: var(--paper); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
 .lo-quick button:hover { border-color: var(--butter); }
@@ -791,10 +792,10 @@ body.winner #hud { display: none; } /* (1.2: the health bar and the score showed
 .lo-room b { color: var(--butter); }
 
 /* ------------------------------------------------------------------ menu screens (0.26) */
-.screen { display: grid; align-content: start; gap: 16px; }
+.screen { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 16px; }
 .scr-head { display: flex; align-items: center; gap: 12px; position: sticky; top: calc(-28px - env(safe-area-inset-top, 0px)); z-index: 2; margin: -8px -28px 0; padding: 8px 28px; background: var(--ink-glass); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 .scr-head h2 { font-family: var(--display); font-weight: 400; font-size: 30px; letter-spacing: 0; text-transform: none; color: var(--butter); text-shadow: 2px 3px 0 var(--tomato); }
-.back { border: 0; border-radius: 999px; padding: 8px 14px; font-weight: 800; font-size: 14px; cursor: pointer; background: transparent; color: var(--paper); box-shadow: inset 0 0 0 2px var(--paper-dim); }
+.back { flex: none; white-space: nowrap; border: 0; border-radius: 999px; padding: 8px 14px; font-weight: 800; font-size: 14px; cursor: pointer; background: transparent; color: var(--paper); box-shadow: inset 0 0 0 2px var(--paper-dim); }
 .homenav { display: grid; gap: 10px; }
 .mode-rules { margin: 10px 0 16px; padding: 10px 12px; border-radius: 12px; background: var(--ink-2); font-size: 13.5px; line-height: 1.45; }
 /* (0.96) one tap and you're in */
@@ -808,6 +809,7 @@ body.winner #hud { display: none; } /* (1.2: the health bar and the score showed
 .step { margin: 6px 0 8px; font-size: 12px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--glaze); }
 .step-sub { margin: 0; font-size: 14px; } .step-sub span { color: var(--paper-dim); font-size: 13px; }
 .modes { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)) !important; }
+@media (max-width: 400px) { .modes { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } .scr-head h2 { font-size: 25px; } .botlevel button { padding: 7px 10px; } } /* (1.3.7) */
 .mode[aria-pressed="true"] { border-color: var(--butter); box-shadow: 0 0 0 2px var(--butter); background: #3a3020; }
 .startbar { position: sticky; bottom: calc(-24px - env(safe-area-inset-bottom, 0px)); margin: 0 -28px; padding: 12px 28px calc(14px + env(safe-area-inset-bottom, 0px)); background: var(--ink-glass); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 .startbar .btn { width: 100%; }
@@ -1245,7 +1247,7 @@ body.reeling #hud, body.reeling #touch, body.reeling #end, body.reeling #pause {
   <div class="menu-panel">
     <!-- home -->
     <div class="screen" data-screen="home">
-      <p class="eyebrow">Prototype 1.3.6 · green crosses and a Top Chef</p>
+      <p class="eyebrow">Prototype 1.3.7 · bug fixes</p>
       <h1 class="title"><span class="big">Tiny Titans</span><span class="small">Food Fight</span></h1>
       <p class="lede">You're frog-sized. <b>Food is the only weapon.</b></p>
       <section id="carry-on" class="carry-on" hidden aria-live="polite">

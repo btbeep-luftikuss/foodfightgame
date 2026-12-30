@@ -65,8 +65,9 @@ export class Icons {
 
   // Is a page that's open waiting for one? Then that one is the next.
   wanted() {
-    const id = document.querySelector('.reel:not([hidden]) img[data-pic], .screen:not([hidden]) img[data-pic], #loadout:not([hidden]) img[data-pic], #sandbox:not([hidden]) img[data-pic]')?.dataset.pic, i = id ? this.todo.indexOf(id) : -1;
-    if (i > 0) { this.todo.splice(i, 1); this.todo.unshift(id); }
+    let i = -1; // (1.3.7: past those that are on their way already)
+    for (const im of document.querySelectorAll('.reel:not([hidden]) img[data-pic], .screen:not([hidden]) img[data-pic], #loadout:not([hidden]) img[data-pic], #sandbox:not([hidden]) img[data-pic]')) if ((i = this.todo.indexOf(im.dataset.pic)) >= 0) break;
+    if (i > 0) this.todo.unshift(...this.todo.splice(i, 1));
     return i >= 0;
   }
 

@@ -9,6 +9,9 @@ export const FLOOR_BOUNDS = { minX: -240, maxX: 240, minZ: -176, maxZ: 166 };
 export const STEP = 0.6;
 
 export const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+// (1.3.7) A table looked up with names from outside (saved settings, other players): without it 'constructor' or
+// '__proto__' counted as an entry of every table.
+export const table = (o) => Object.setPrototypeOf(o, null);
 export const lerp = (a, b, t) => a + (b - a) * t;
 export const rand = (a = 0, b = 1) => a + Math.random() * (b - a);
 export const pick = (arr) => arr[(Math.random() * arr.length) | 0];

@@ -19,7 +19,7 @@
 //            isn't eight vortexes; plain boosts (speed, damage, bounces) apply to every pellet.
 //  - peel:   the banana-peel trap. A few utensils change where it lands or what it leaves.
 import * as THREE from 'three';
-import { G, groundHeight, rand, clamp, forwardOf, raycastWorld, segPointDist2 } from './core.js';
+import { G, groundHeight, rand, clamp, forwardOf, raycastWorld, segPointDist2, table } from './core.js';
 
 const r2 = (v) => Math.round(v * 100) / 100;
 import { FOODS, makeFoodMesh } from './foods.js';
@@ -99,7 +99,7 @@ export const UTENSILS = [
   { id: 'gold-popper', base: 'popcorn-popper', legendary: true, tip: 'Giant food · bursts 5 times over', name: 'Legendary Popcorn Popper', role: '5-Stage Cluster Cascade', color: '#7cf03a', works: THROWN,
     buff: 'Your food flies twice as big and bursts where it lands into mini versions of itself, which burst again, and again: five ever-faster rounds of explosions spreading out.', trade: 'The giant food is easy to see coming, it reloads for 1.1 s, and the outer rings take a moment: quick Titans get out.' },
 ];
-export const UTENSIL_BY_ID = Object.fromEntries(UTENSILS.map((u) => [u.id, u]));
+export const UTENSIL_BY_ID = table(Object.fromEntries(UTENSILS.map((u) => [u.id, u])));
 export const UTENSIL_IDS = UTENSILS.map((u) => u.id); // (the Legendary ones last: online kit codes count on the order)
 export const LEGENDARY_IDS = UTENSILS.filter((u) => u.legendary).map((u) => u.id);
 export const isLegendary = (id) => !!UTENSIL_BY_ID[id]?.legendary;
