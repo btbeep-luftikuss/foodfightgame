@@ -185,6 +185,7 @@ export class Game {
   // un-readied (they ready up again for the next match), the votes and the chat carry on.
   toLobby() {
     const net = this.net;
+    this.cutShort(); // (1.3.8: in the middle of a round: coins for what you did in it)
     this.matchNo = (this.matchNo || 0) + 1;
     this.highlights.stop();
     this.arena.clear(); this.pots.clear();
@@ -225,6 +226,7 @@ export class Game {
   // A round begins (on every client): fresh round state, the host brings bots. Players who want to
   // play drop in right away (see _lateJoin).
   beginRound(id, rs) {
+    this.cutShort(); // (1.3.8: the round before was still going)
     this.matchNo = (this.matchNo || 0) + 1; // (1.3.7: a round is a match of its own: the first Top Chef of a second round got only the small note)
     this.highlights.stop(); // (a reel still playing ends: a new round, maybe a new map)
     if (this.net.isHost) this.net.matchSettings = { ...rs }; // (0.68: this round's, whatever the votes say meanwhile)
@@ -433,16 +435,36 @@ export class Game {
     this.state = 'over';
     this._showRoundOver(w, fresh, tName);
   }
+  // (1.3.8) Online, a round can stop before its end: the host left, or took everyone back to the lobby. Nobody got any
+  // coins for it. noteCut: how I was doing, noted while everyone's bots are still there (they go with the host): my
+  // place, my place by splats, how many sides were left. cutShort: the round is gone: coins by that note (main.js).
+  noteCut() {
+    const R = this.round, P = this.player, A = this.arena;
+    if (!this.online || !P || !R || R.id < 0 || R.state !== 'play' || this.cut?.id === R.id) return;
+    const n = this.aliveCount();
+    const place = A.king ? Math.max(1, A.ranking().findIndex((r) => r.actor === P) + 1) : A.active ? 2 : P.alive ? Math.max(2, n) : P.placement || n + 1;
+    this.cut = { id: R.id, place, top: this.topChef.rank(P), sides: sidesLeft(this) };
+  }
+  cutShort() {
+    this.noteCut();
+    const C = this.cut; this.cut = null;
+    if (C && C.id === this.round?.id) this.onMatchEvent?.('cut', C);
+  }
   // (0.86) Online: the host left mid-game and I host now; their bots left with them: a fresh round in 3 s.
+  // (1.3.8) Only one side was left without the host: that one won it. True: it's over like any other round.
   hostTookOver() {
+    if (this.round.state === 'play' && this.cut?.id === this.round.id && this.cut.sides === 1 && this.maxSides > 1 && !this.arena.active) { this.cut = null; this._roundOver(); return true; }
+    this.cutShort();
     Object.assign(this.round, { state: 'over', t: OVER_FOR - 3, winner: '', fresh: true });
     this.state = 'over';
+    return false;
   }
   // (0.38) Someone in the room (me too) is watching the round's highlight reel.
   watchingReel() {
     return !!this.highlights.playing?.live || [...(this.net?.proxies.values() || [])].some((pr) => pr.watching);
   }
   _showRoundOver(w, fresh, tName = null) {
+    if (fresh) this.cutShort(); // (1.3.8)
     if (!fresh) this.highlights.onOver(); // (the last splat won it)
     if (!fresh) { // coins for the round (main.js pays the players who played it)
       const P = this.player;

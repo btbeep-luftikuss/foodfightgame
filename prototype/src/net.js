@@ -405,6 +405,7 @@ export class Net {
     this.connected = false;
     this.lost = (e && e.code) || 'ended';
     console.warn('[online] the room ended:', this.lost, e && e.message);
+    this.game.cutShort(); // (1.3.8)
     this.game.hud.banner('Lost the online room', 'Leave and join again', 4);
   }
 
@@ -598,6 +599,7 @@ export class Net {
     const wall = performance.now();
     if (this.isHost && this.tickAt && wall - this.tickAt > 2500
       && this.room.peers().some((p) => !p.sameTab && p.kind === 'viewer' && cleanRS(p.presence?.rs))) {
+      this.game.cutShort(); // (1.3.8)
       this.isHost = false; this.game.round.id = -1;
     }
     this.tickAt = wall;
@@ -665,7 +667,10 @@ export class Net {
     hosts.sort((a, b) => b[4] - a[4] || a[1] - b[1] || (a[0] < b[0] ? -1 : 1));
     const top = hosts[0];
     if (top && top[0] !== this.myPeer) {
-      if (this.isHost) { this.isHost = false; this.game.round.id = -1; } // someone hosted first: follow them
+      if (this.isHost) { this.game.cutShort(); this.isHost = false; this.game.round.id = -1; } // someone hosted first: follow them
+      // (1.3.8) this round stops here: how I was doing, before the bots go; or it goes on after all (the host was only away for a moment)
+      if (this.hostPeer !== top[0] || top[4] !== this.game.round.id) this.game.noteCut();
+      else if (top[2].rd?.[1] === 'play') this.game.cut = null;
       if (this.hostPeer !== top[0]) { this.hostPeer = top[0]; for (const key of [...this.botProxies.keys()]) if (!key.startsWith(`${top[0]}|`)) this._dropBot(key); }
       this.hostSettings = top[3];
       this.hostRound = cleanRD(top[2].rd);
@@ -708,8 +713,8 @@ export class Net {
         if (takeover) { // their bots left with them: a fresh round (with my bots) in 3 s
           // (0.86) the match goes on as it was (not the lobby's votes, whose "Surprise me" put us on different maps)
           this.matchSettings = this.hostSettings ? { ...this.hostSettings } : this.resolve(this.tally());
-          this.game.hostTookOver(); // (fresh: nobody won it; 0.86: really in 3 s, it was 9)
-          this.game.hud.banner('The host left', 'You host the room now · new round in 3 s', 3);
+          if (this.game.hostTookOver()) this.game.hud.toast('The host left: you host the room now'); // (1.3.8: and somebody won)
+          else this.game.hud.banner('The host left', 'You host the room now · new round in 3 s', 3); // (fresh: nobody won it; 0.86: really in 3 s, it was 9)
         } else this.game.hud.toast('You are hosting this room');
       }
     }
@@ -779,6 +784,7 @@ export class Net {
     game.scene.remove(a.root); game.scene.remove(a.glint);
     const i = game.actors.indexOf(a);
     if (i >= 0) game.actors.splice(i, 1);
+    if (peer === this.hostPeer) game.noteCut(); // (1.3.8: before their bots go)
     for (const key of [...this.botProxies.keys()]) if (key.startsWith(`${peer}|`)) this._dropBot(key);
     if (this.room) game.hud.toast(`${a.name} left`);
   }

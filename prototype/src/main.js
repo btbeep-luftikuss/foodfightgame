@@ -635,6 +635,7 @@ async function boot() {
     const host = boxEl.querySelector('.bo-model');
     if (stage) { host.appendChild(stage.r.domElement); stage.spin = -0.9; stage.vel = 1.2; showOnStage(bx.skin.id); }
     else host.innerHTML = `<img ${pic(`skin:${bx.skin.id}`)} alt="">`;
+    later(800, () => { if (boxing === bx) boxEl.querySelector('.bo-boxwrap').style.visibility = 'hidden'; }); // (1.3.8: gone for good, whatever the animations do)
     later(260, () => {
       bx.phase = 'shown'; boxEl.classList.add('shown');
       sfx.play(`fan${Math.max(1, bx.rank)}`);
@@ -1163,14 +1164,14 @@ async function boot() {
   // Coins: paid once per match (vs bots) or per round played (online), when you're out or it ends.
   const pay = { due: false, kills: 0, last: null, rows: [] }; // (last, rows: 0.96: this match's coins and the winner card's lines)
   const records = new Records();
-  const payOut = (placement, won) => {
+  const payOut = (placement, won, cut = null) => { // (cut: 1.3.8, the round stopped before its end: no best place, no top 3)
     if (!pay.due || !game.player) return null;
     pay.due = false;
-    const r = matchReward({ kills: Math.max(0, game.player.kills - pay.kills), placement, titans: TITANS, won, top: game.topChef.rank(game.player) });
+    const r = matchReward({ kills: Math.max(0, game.player.kills - pay.kills), placement, titans: TITANS, won, top: cut ? cut.top : game.topChef.rank(game.player) });
     wallet.earn(r.total);
-    game.stat('play'); if (won) game.stat('wins'); if (placement <= 3) game.stat('top3'); // (0.89: the daily challenges)
+    game.stat('play'); if (won) game.stat('wins'); if (placement <= 3 && !cut) game.stat('top3'); // (0.89: the daily challenges)
     $('end-coins').textContent = `+${fmt(r.total)}`;
-    pay.last = r; pay.rows = matchRows(r, placement);
+    pay.last = r; pay.rows = matchRows(r, cut ? 99 : placement);
     const best = pay.rows[0]?.best ? pay.rows[0] : null; // (one line of it on the splatted card: a new best, or the next box)
     $('end-receipt').innerHTML = best ? `<em class="newbest">New best!</em> ${best.text}` : (({ html, right }) => `${html} · ${right}`)(pay.rows.find((w) => w.id === 'coins'));
     return r;
@@ -1396,6 +1397,11 @@ async function boot() {
     if (playing && (type === 'over' || type === 'playerDown')) keeper.forget(); // (1.2: nothing left to carry on with)
     if (type === 'start') { pay.last = null; pay.rows = []; pay.due = !game.online; pay.kills = game.player?.kills || 0; $('end-coins').textContent = '+0'; $('end-receipt').textContent = ''; hideVictory(); if (game.online) sfx.play('ready', null, 0.7); showTouch(); modeButtons(); }
     if (type === 'joined') { pay.last = null; pay.rows = []; pay.due = true; pay.kills = game.player?.kills || 0; }
+    if (type === 'cut') { // (1.3.8) online: the round stopped before its end (the host left): coins for what I did in it
+      const r = playing ? payOut(data.place, false, data) : null;
+      if (r) hud.toast(`The round stopped early: +${fmt(r.total)} coins for you`);
+      return;
+    }
     if (type === 'roundOver') { // online: the round ended; coins for it if I played
       if (!input.isTouch) input.exitLock(); // (0.69: the mouse is free for the vote: play again or a new vote)
       const r = playing ? payOut(data.placement, data.won) : null;

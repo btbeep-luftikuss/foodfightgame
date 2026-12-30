@@ -485,6 +485,8 @@ body { background: radial-gradient(120% 90% at 70% 40%, #f7e3bf 0, #dcae7c 55%, 
 @keyframes bo-pop { 50% { transform: scale(1.15); } }
 .bo-hint { position: relative; z-index: 1; margin: 0; min-height: 1.4em; font-family: var(--display); font-weight: 400; font-size: 20px; color: var(--paper); text-shadow: 0 2px 0 #0008; }
 .box-open.idle .bo-hint { animation: bo-pulse 1s ease-in-out infinite; }
+/* (1.3.8) a phone on its side: the text sat on the NEW! label */
+@media (max-height: 480px) { .bo-stage { height: 62vh; } .bo-model { min-height: 0; } .bo-name { font-size: 24px; } .bo-rar { font-size: 13px; } .bo-tag { margin-top: 2px; padding: 1px 12px; font-size: 13px; } .bo-hint { font-size: 16px; } .bo-btns .btn { padding: 9px 15px; font-size: 14.5px; } }
 @keyframes bo-pulse { 50% { transform: scale(1.07); } }
 .bo-btns { position: relative; z-index: 4; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; animation: bo-up 0.35s ease-out both; }
 .btn .coin { margin-right: 0.3em; }
@@ -973,7 +975,7 @@ kbd { font-family: var(--body); font-weight: 700; font-size: 11px; background: v
 .calm *, .calm *::before, .calm *::after { animation: none !important; transition: none !important; }
 .calm .ultcall.on, .calm .bignum.count.on, .calm .reel-pop.on { animation: calm-show 1.1s linear both !important; }
 .calm .bignum.clock.on { animation: calm-clock 1s linear both !important; } .calm .reel-title.on { transform: none; animation: calm-show 1.9s linear both !important; }
-.calm .calm .box-open:is(.burst, .shown) :is(.box-lid, .box-body, .bo-cracks, .bo-beams) { opacity: 0; }
+.calm .box-open:is(.burst, .shown) :is(.box-lid, .box-body, .bo-cracks, .bo-beams) { opacity: 0; } /* (1.3.8: this rule asked for .calm twice, so it never worked: the box stayed in front of the skin) */
 @keyframes calm-show { 0%, 80% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes calm-clock { 0%, 80% { opacity: 0.45; } 100% { opacity: 0; } }
 /* (0.36) highlight reels */
@@ -1247,7 +1249,7 @@ body.reeling #hud, body.reeling #touch, body.reeling #end, body.reeling #pause {
   <div class="menu-panel">
     <!-- home -->
     <div class="screen" data-screen="home">
-      <p class="eyebrow">Prototype 1.3.7 · bug fixes</p>
+      <p class="eyebrow">Prototype 1.3.8 · Skin Boxes and coins fixed</p>
       <h1 class="title"><span class="big">Tiny Titans</span><span class="small">Food Fight</span></h1>
       <p class="lede">You're frog-sized. <b>Food is the only weapon.</b></p>
       <section id="carry-on" class="carry-on" hidden aria-live="polite">

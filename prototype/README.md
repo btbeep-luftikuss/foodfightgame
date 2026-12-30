@@ -63,6 +63,13 @@ You play one Tiny Titan against 11 bots across the whole Grand Kitchen. You drop
 
 ## Run it
 
+**Version 1.3.8: Skin Boxes open again, coins when the host leaves** (`index.html`, `src/main.js`, `src/game.js`, `src/net.js`)
+
+- **An opened Skin Box stayed in front of the skin** on devices with "Reduce motion" on (or Menu and text animations: Less): the rule that takes it away there never applied. It does now, and the box is taken away for good after its burst whatever the animations do. On a phone on its side the words no longer sit on the NEW! label, and all three buttons fit.
+- **Coins when a round online stops early.** The host left, or took everyone back to the lobby: nobody got anything for that round. Now everyone who played gets the coins for their splats, their place at that moment and the most splats (`noteCut`, `cutShort` in `src/game.js`: noted before the host's bots go), and a line says how many. It counts as a match played for the daily challenges, not as a top 3 or a best place.
+- **Only one side left when the host goes**: that side has won, with the winner's card and coins. It was a new round for nothing.
+- Checked with three players in a stand-in room: Classic, King of the Utensil, Squads, Gone Rotten and Cooking Pot Wars, the host leaving, closing the page, going to the lobby; nobody is paid twice. Not over the real internet. Works together with 1.3.6 and 1.3.7 (`NET_VERSION` stays 88).
+
 **Version 1.3.7: a third bug hunt** (`src/core.js`, `src/game.js`, `src/net.js`, `src/input.js`, `src/main.js`, `src/challenges.js`, `src/icons.js`, `src/warmup.js`, `src/items.js`, `index.html`)
 
 - **Online: every round starts from nothing.** Splats were carried from round to round, so in King of the Utensil the wrong Titan could win the second one, and the winner's card and the leaderboard were wrong with it. The first Top Chef of a second round gets the big note again. Works together with 1.3.6 (`NET_VERSION` stays 88).
