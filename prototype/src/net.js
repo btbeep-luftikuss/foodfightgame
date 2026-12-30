@@ -95,7 +95,7 @@ const MIN_SENT = 6;     // an event leaves the log once it went out this often a
 const BUDGET = 3900;    // bytes of one player's presence (the claude.ai room refuses over 4096)
 // (0.51) The game's version, in every update: players on different copies of the game (one browser still
 // showing an older one) play by different rules, so each is told to reload. Bump it with every release.
-export const NET_VERSION = 87; // (1.3.2: Gone Rotten: several zones at once) (1.2: the Pan's swing) (0.98: the bots and the moves) (0.97: Gone Rotten made over) (0.96: the countdown fixes when the fight starts) (0.95: combos, fire that is someone's, the soap's next circle, the Golden Lunchbox) (0.94: the maps built again) (0.90: super moves acted out, 'aa') (0.88: a more crooked Blender) (0.83: the Cucumber; 0.84: cut into slices; 0.85: charged, the swing)
+export const NET_VERSION = 88; // (1.3.6: green crosses from splats, the Top Chef) (1.3.2: Gone Rotten: several zones at once) (1.2: the Pan's swing) (0.98: the bots and the moves) (0.97: Gone Rotten made over) (0.96: the countdown fixes when the fight starts) (0.95: combos, fire that is someone's, the soap's next circle, the Golden Lunchbox) (0.94: the maps built again) (0.90: super moves acted out, 'aa') (0.88: a more crooked Blender) (0.83: the Cucumber; 0.84: cut into slices; 0.85: charged, the swing)
 // What a hit did besides its damage, merged into the claim for it (freezes add up to 3, shoves add up)
 function mergeStatus(a, s) {
   for (const [k, v] of Object.entries(s)) {
@@ -586,7 +586,7 @@ export class Net {
     if (t < (p.spawnShieldUntil || 0)) f |= FLAG.guard;
     if (p.rotten) f |= FLAG.rotten | (p.rotKind & 1 ? FLAG.kind1 : 0) | (p.rotKind & 2 ? FLAG.kind2 : 0); // (0.97: and which kind)
     return [r2(p.pos.x), r2(p.pos.y), r2(p.pos.z), r1(p.vel.x), r1(p.vel.y), r1(p.vel.z), r2(p.yaw), r2(pitch),
-      Math.round(fin(p.hp)), Math.round(fin(p.glaze)), p.alive ? 1 : 0, p.selected()?.id || '', f, fin(p.kills), r1(Math.min(99, t - p.noiseAt)), p.utensil || '', invCode(p), kitCode(p), p.team ?? -1, p.carry ?? -1];
+      Math.round(fin(p.hp)), Math.round(fin(p.glaze)), p.alive ? 1 : 0, p.selected()?.id || '', f, fin(p.kills), r1(Math.min(99, t - p.noiseAt)), p.utensil || '', invCode(p), kitCode(p), p.team ?? -1, p.carry ?? -1, fin(p.kills0)];
   }
 
   // ---------------------------------------------------------------- incoming
@@ -875,7 +875,7 @@ export class Net {
     a.dashT = f & FLAG.dashing ? 0.1 : 0;
     a.onGround = !!(f & FLAG.ground);
     a.eat = f & FLAG.eating ? (a.eat || { end: Infinity, done: () => {}, dmg: 0 }) : null;
-    a.kills = num(s[13], 0, 9999) | 0;
+    a.kills = num(s[13], 0, 9999) | 0; a.kills0 = num(s[20], 0, 9999) | 0;
     a.noiseAt = now - num(s[14], 0, 99, 99);
     a.utensil = UTENSIL_IDS.includes(s[15]) ? s[15] : null; // drawn in their left hand
     a.netInv = readInv(s[16]); // what they carry (shown to spectators)

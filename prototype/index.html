@@ -184,6 +184,7 @@ body { background: radial-gradient(120% 90% at 70% 40%, #f7e3bf 0, #dcae7c 55%, 
 .chip.slick, .chip.tripped { border-color: var(--butter); color: var(--butter); }
 .chip.rooted { border-color: var(--basil); color: #a8ecc8; }
 .chip.shield { border-color: var(--butter); color: var(--butter); }
+.chip.top { border-color: #ffd447; color: #ffd447; } .plate.fx-top .name { color: #ffd447; } /* (1.3.6: the Top Chef) */
 .bar { position: relative; height: 14px; border-radius: 7px; background: var(--ink-glass); box-shadow: inset 0 0 0 1.5px rgba(34,20,42,0.9); overflow: hidden; }
 .bar > div { position: absolute; inset: 0; transform-origin: left; transition: transform 0.15s; }
 .bar.hp > div { background: linear-gradient(180deg, #ff8a72, var(--tomato) 60%, #c93a28); }
@@ -1244,7 +1245,7 @@ body.reeling #hud, body.reeling #touch, body.reeling #end, body.reeling #pause {
   <div class="menu-panel">
     <!-- home -->
     <div class="screen" data-screen="home">
-      <p class="eyebrow">Prototype 1.3.5 · highlights you can follow</p>
+      <p class="eyebrow">Prototype 1.3.6 · green crosses and a Top Chef</p>
       <h1 class="title"><span class="big">Tiny Titans</span><span class="small">Food Fight</span></h1>
       <p class="lede">You're frog-sized. <b>Food is the only weapon.</b></p>
       <section id="carry-on" class="carry-on" hidden aria-live="polite">
@@ -1433,10 +1434,10 @@ body.reeling #hud, body.reeling #touch, body.reeling #end, body.reeling #pause {
       <ul id="ulegend" class="legend ulegend"></ul>
       <p class="foot">Combos: some foods work together. Hit a frozen Titan to shatter the ice (SHATTER), set fire to one dripping with juice (FLAMBÉ), or hit one that is still flying from a blast (POPPED) for extra damage. A splat gives you some health back over two seconds, unless you get hit, and you earn coins and health for helping with one.</p>
       <p class="foot">The Golden Lunchbox: once in every last-one-standing match it parachutes into the middle with a Legendary utensil inside. Stand in its ring to open it. Everyone sees it coming, and whoever takes it is easy to spot.</p>
-      <p class="foot">Hazards: the three burners cycle on (don't stand on them), the sink and spilled water make you Wet (cleanses sticky and fire, but freezes last longer), honey pools refill your Glaze shield, and the red spatula pads on the floor fling you up onto the counters and the table. Smash the giant tomato for extra ammo. The floor is scattered with giant fallen food and knocked-over chairs to hide behind and climb, a pickle jar you can walk into, and a cracked egg whose white is slippery.</p>
+      <p class="foot">Hazards: the three burners cycle on (don't stand on them), fire hurts but never finishes you (it stops at 1 health), the sink and spilled water make you Wet (cleanses sticky and fire, but freezes last longer), honey pools refill your Glaze shield, and the red spatula pads on the floor fling you up onto the counters and the table. Smash the giant tomato for extra ammo. The floor is scattered with giant fallen food and knocked-over chairs to hide behind and climb, a pickle jar you can walk into, and a cracked egg whose white is slippery.</p>
       
       <h3 class="sub">Teams and modes</h3>
-      <p class="foot">Classic and Chef's Choice are played Solo (every Titan for themselves) or in Duos, Trios or Quads: 6 teams of 2, 4 of 3 or 3 of 4, 12 Titans in all. In Chef's Choice you bring 1 to 4 foods that never run out, and the bots bring as many. Teammates can't hurt each other and start together; the last team with anyone standing wins. In Cooking Pot Wars each team sets its pot down in the first 30 s (press G) and respawns beside it while it stands. Smash the others' pots with the ladle (G) and carry them home for a stronger pot; if the carrier is splatted, the pot goes back to its spot. While your pot is being carried you watch its carrier: back in if they fall, out if they get it home. Press T at your pot to climb into its turret and fire your food from it.</p>
+      <p class="foot">Classic and Chef's Choice are played Solo (every Titan for themselves) or in Duos, Trios or Quads: 6 teams of 2, 4 of 3 or 3 of 4, 12 Titans in all. In Chef's Choice you bring 1 to 4 foods that never run out, and the bots bring as many. Teammates can't hurt each other and start together; the last team with anyone standing wins. In both, a splatted Titan leaves a green cross worth 30 health for whoever gets there first, and the Titan with the most splats is the Top Chef: a gold star by their name, 10% more damage, and extra coins at the end for the best three. In Cooking Pot Wars each team sets its pot down in the first 30 s (press G) and respawns beside it while it stands. Smash the others' pots with the ladle (G) and carry them home for a stronger pot; if the carrier is splatted, the pot goes back to its spot. While your pot is being carried you watch its carrier: back in if they fall, out if they get it home. Press T at your pot to climb into its turret and fire your food from it.</p>
     </div>
   </div>
 </section>

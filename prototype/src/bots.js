@@ -125,7 +125,7 @@ export class BotBrain {
     if (a.lastHitBy && !a.lastHitBy.isBot && now - a.lastHitAt < 4) this.met.add(a.lastHitBy);
 
     // goals, most urgent first
-    this.goal = null; this.goalKind = null;
+    this.goal = null; this.goalKind = null; let heal = null;
     const tide = g.tide, food = armed(a), threat = g.state === 'drop' ? null : this.target; // (0.95: still dropping in: nobody throws yet, so loot)
     const safe = this._safeZone(tide), scav = this.trait.id === 'scavenger', gold = food && g.utensils.lunch.timed && g.utensils.lunch.has(a); // (gold: a Legendary on the clock: use it while it lasts)
     const pg = g.pots.active ? g.pots.botGoal(a, this.target, bestD) : null; // Cooking Pot Wars: raid, guard, carry home
@@ -150,6 +150,8 @@ export class BotBrain {
       this.goal = this._nearestItem(90).pos; this.goalKind = 'item'; // hurt: go get a heal cross
     } else if (food && this._wantsBox(tide)) { // (0.95) the Golden Lunchbox
       this.goal = g.utensils.goldBox.pos; this.goalKind = 'box';
+    } else if (!gold && g.mode === 'classic' && a.hp < a.maxHp - 20 && (!this.target || pressD > 11) && (heal = this._nearestItem(a.hp < a.maxHp * 0.6 ? 38 : 15, null, 'heal'))) {
+      this.goal = heal.pos; this.goalKind = 'item'; // (1.3.6) a green cross a splatted Titan left
     } else if (food && !gold && a.hp < a.maxHp * 0.75 && (!threat || pressD > 18) && this._mend(now)) { // (0.95: hurt and left alone: honey or a banana first)
     } else if (!food || (!gold && !threat && foodsOf(a) < 3) || (threat && pressD > (scav ? 9 : 12) && foodsOf(a) < (scav ? 3 : 2))) {
       // (0.95) nothing to throw: the nearest food, whoever is about (it only looked 25 m, and fought on with a peel);
@@ -674,6 +676,7 @@ export class BotBrain {
     const ok = (x, z) => (!T || Math.hypot(x - T.x, z - T.z) < T.r - 4) && (x - a.pos.x) * ax + (z - a.pos.z) * az > -0.35 * Math.hypot(x - a.pos.x, z - a.pos.z); // (in the circle, and not back through them)
     const hn = g.world.nearestHoney(a.pos);
     if (hn && a.glaze < 60 && hn.h.cap > 30 && hn.d < 40 && ok(hn.h.x, hn.h.z)) return _r.set(hn.h.x, hn.h.y, hn.h.z);
+    if (g.mode === 'chef' || g.mode === 'classic') { const it = this._nearestItem(30, null, 'heal'); if (it && ok(it.pos.x, it.pos.z)) return _r.copy(it.pos); } // (1.3.6)
     if (g.mode !== 'chef' && !a.inv.some((s) => s && s.id === 'banana')) { const it = this._nearestItem(30, null, 'banana'); if (it && ok(it.pos.x, it.pos.z)) return _r.copy(it.pos); }
     let best = -9; // cover: somewhere on this level they can't see, the more away from them the better
     const eye = t.headPos(_w), B = FLOOR_BOUNDS;
@@ -729,7 +732,7 @@ export class BotBrain {
     const next = T && (T.mode === 'shrink' || T.t < 15) ? nextCircle(T) : null;
     const foe = this.target?.alive && this.game.state !== 'drop' ? this.target : null;
     for (const it of this.game.items.pickables()) {
-      if (only && it.id !== only) continue;
+      if (only ? it.id !== only : it.id === 'heal' && this.game.mode !== 'chef') continue; // (1.3.6: Classic: a green cross is no food)
       if (Math.abs(it.pos.y - a.pos.y) > (this.game.world.nav ? 8 : 3)) continue; // (0.88: up a jump or two: the way there jumps)
       if (insideTide && Math.hypot(it.pos.x - insideTide.x, it.pos.z - insideTide.z) > insideTide.r) continue;
       if (T && Math.hypot(it.pos.x - T.x, it.pos.z - T.z) > T.r - 2) continue; // (0.95: not out in the soap)

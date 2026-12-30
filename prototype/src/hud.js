@@ -328,7 +328,7 @@ export class HUD {
       return li;
     };
     const teams = A?.squads ? A.ranking().sort((x, y) => x.team - y.team).map((r) => line(r.name, r.color, r.score, `team${game.player?.team === r.team ? ' me' : ''}`)) : [];
-    el.replaceChildren(...teams, ...rows.map((a) => line(`${A?.king && A.held(a).length ? '◆ ' : ''}${A?.rottenMode && a.rotten ? '🦠 ' : ''}${a === game.player && a.name !== 'You' ? `${a.name} (you)` : a.name}`, a.color, a.kills)));
+    el.replaceChildren(...teams, ...rows.map((a) => line(`${a.topChef ? '★ ' : ''}${A?.king && A.held(a).length ? '◆ ' : ''}${A?.rottenMode && a.rotten ? '🦠 ' : ''}${a === game.player && a.name !== 'You' ? `${a.name} (you)` : a.name}`, a.color, a.kills)));
   }
 
   // Noise arrows around the crosshair: direction only (plus distance while sniffing).
@@ -403,7 +403,7 @@ export class HUD {
       const set = (k, v, fn) => { if (c[k] !== v) { c[k] = v; fn(v); } };
       if (!pos) { set('show', false, () => { el.style.display = 'none'; }); c.lost = -1; continue; }
       set('show', true, () => { el.style.display = ''; });
-      set('nm', a.name, (v) => { c.name.textContent = v; c.w = Math.max(58, c.name.offsetWidth); }); // (its width: measured once a name)
+      set('nm', a.topChef ? `★ ${a.name}` : a.name, (v) => { tog(el, 'fx-top', !!a.topChef); c.name.textContent = v; c.w = Math.max(58, c.name.offsetWidth); }); // (its width: measured once a name)
       pos.y = this._clear(pos.x, pos.y - 13, c.w / 2, 14) + 13; // (0.96: out from under the banner and the splat chips)
       c.x = pos.x; c.y = pos.y;
       set('tf', `translate(${Math.round(pos.x)}px, ${Math.round(pos.y)}px) translate(-50%, -100%)`, (v) => { el.style.transform = v; });

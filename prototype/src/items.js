@@ -10,7 +10,6 @@
 // Performance: every pickup is drawn with InstancedMesh, one draw call per food part for the
 // whole map, instead of one mesh per pickup.
 import * as THREE from 'three';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { G, groundHeight, resolveHorizontal, rand, withSeed, sendFirst } from './core.js';
 import { cloneMat } from './look.js';
 import { MAX_HP } from './actors.js';
@@ -21,6 +20,7 @@ const RESPAWN = 14;      // seconds before a picked-up spawner refills
 const INST_IDS = [...FOOD_IDS, 'peel']; // everything that can lie on the ground as loot
 const DRAW_IDS = [...INST_IDS, 'heal'];
 // Chef's Choice: food never heals there, so green heal crosses float on every third spawner instead.
+// (1.3.6) Classic too: a splatted Titan leaves a smaller one behind. Its count is how much health it gives.
 const HEAL_HP = 60, HEAL_RESPAWN = 20;
 const FALL_STEP = 1 / 60; // (0.44) tossed food flies in fixed steps: the same toss lands on the same spot in every game
 const PAD_USES = 6, PAD_LIFE = 45, PAD_BOOST = 30; // Jelly jump pads (0.31): 6 bounces, about 22 m up
@@ -41,6 +41,15 @@ function ringShape() {
   const g = new THREE.BufferGeometry(); g.setIndex(I);
   g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(C, 4));
   return g;
+}
+// A plus sign: arms w wide to each side, l long, corners rounded by r.
+function crossShape(w, l, r) {
+  const s = new THREE.Shape();
+  s.moveTo(-w, l - r); s.quadraticCurveTo(-w, l, -w + r, l); s.lineTo(w - r, l); s.quadraticCurveTo(w, l, w, l - r); s.lineTo(w, w);
+  s.lineTo(l - r, w); s.quadraticCurveTo(l, w, l, w - r); s.lineTo(l, -w + r); s.quadraticCurveTo(l, -w, l - r, -w); s.lineTo(w, -w);
+  s.lineTo(w, -l + r); s.quadraticCurveTo(w, -l, w - r, -l); s.lineTo(-w + r, -l); s.quadraticCurveTo(-w, -l, -w, -l + r); s.lineTo(-w, -w);
+  s.lineTo(-l + r, -w); s.quadraticCurveTo(-l, -w, -l, -w + r); s.lineTo(-l, w - r); s.quadraticCurveTo(-l, w, -l + r, w); s.lineTo(-w, w); s.closePath();
+  return s;
 }
 const r2 = (v) => Math.round(v * 100) / 100;
 const rr = (x, a, b, w, h, r) => (x.roundRect ? x.roundRect(a, b, w, h, r) : x.rect(a, b, w, h));
@@ -70,16 +79,15 @@ export class Items {
         return im;
       });
     }
-    { // heal cross: two rounded bars, glowing green so it reads at a distance
-      const bar = (w, h) => new THREE.BoxGeometry(w, h, 0.32);
-      const geo = mergeGeometries([bar(0.42, 1.25), bar(1.25, 0.42)]);
-      const mat = new THREE.MeshStandardMaterial({ color: '#3ddc6a', emissive: '#1faa45', emissiveIntensity: 0.9, roughness: 0.35 });
-      const im = new THREE.InstancedMesh(geo, mat, CAP);
+    // the heal cross: (1.3.6) rounded, a glowing green face with a cream rim, so it reads on any background
+    this.inst.heal = withSeed(1, () => [[0, 0.26, '#35d966', '#1faa45', 0.85], [0.1, 0.16, '#fff6e2', '#fff1d6', 0.35]].map(([out, deep, color, emissive, emissiveIntensity]) => {
+      const geo = new THREE.ExtrudeGeometry(crossShape(0.2 + out, 0.6 + out, 0.1 + out * 0.6), { depth: deep, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.04, bevelSegments: 2, curveSegments: 4 }).translate(0, 0, -deep / 2);
+      const im = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ color, emissive, emissiveIntensity, roughness: 0.35 }), CAP);
       im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
       im.frustumCulled = false; im.count = 0;
       scene.add(im);
-      this.inst.heal = [im];
-    }
+      return im;
+    }));
     this.rings = new THREE.InstancedMesh(ringShape(),
       new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false, side: THREE.DoubleSide, forceSinglePass: true, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 }), 200);
     this.ringCol = {};
@@ -174,7 +182,7 @@ export class Items {
   // What a food spot holds: online the same on every game (room, round, spot, refill number).
   _fill(i) {
     const g = this.game, s = this.spawners[i];
-    if (g.mode === 'chef') { if (i % 3 === 0) s.item = this.drop('heal', 1, s.pos, null, s); } // Chef's Choice: heal crosses on every third
+    if (g.mode === 'chef') { if (i % 3 === 0) s.item = this.drop('heal', HEAL_HP, s.pos, null, s); } // Chef's Choice: heal crosses on every third
     else {
       const roll = () => { const id = randomFoodId(); return [id, pickupAmmo(id)]; };
       const [id, n] = g.online ? withSeed(`${g.net.roomName}|${g.round.id}|${i}|${s.gen % 26}`, roll) : roll();
@@ -346,11 +354,12 @@ export class Items {
         if (dx * dx + dz * dz > 2.3 * 2.3 || Math.abs(dy) > 2.2) continue;
         if (it.id === 'heal') {
           if (a.hp >= (a.maxHp || MAX_HP)) continue;
-          a.heal(HEAL_HP);
+          const n = it.count;
+          a.heal(n);
           game.sfx.play('eat', it.pos, a === game.player ? 1 : 0.4);
           game.fx.burst('bubbles', it.pos);
-          game.floatText(a, `+${HEAL_HP} HP`, 'heal');
-          if (a === game.player) game.hud.toast(`Healed +${HEAL_HP}`);
+          game.floatText(a, `+${n} HP`, 'heal');
+          if (a === game.player) game.hud.toast(`Healed +${n}`);
           if (net && it.key) net.event('g', game.round.id, it.key, 1, 1);
           if (it.spawner) this._take(it.spawner, true);
           else { this.list.splice(i, 1); if (it.key) { this.gone.add(it.key); this.took.add(it.key); } }
@@ -431,7 +440,8 @@ export class Items {
       const lean = LEAN[id] || NO_LEAN;
       const n = fill[id];
       if (n >= CAP) return;
-      if (FACE[id]) { // (flatter again right over it, where which way you are says nothing)
+      if (id === 'heal') _q.setFromAxisAngle(_up, Math.atan2(cam.x - x, cam.z - z) + Math.sin(ry) * 0.5); // (1.3.6: it sways and never turns its edge to you)
+      else if (FACE[id]) { // (flatter again right over it, where which way you are says nothing)
         const dx = cam.x - x, dz = cam.z - z;
         _q.setFromEuler(_e.set(FACE[id] * Math.min(1, Math.hypot(dx, dz) / 2), Math.atan2(dx, dz), 0, 'YXZ')).multiply(_spin.setFromAxisAngle(_up, ry));
       } else _q.setFromEuler(_e.set(lean[0], ry, lean[1], 'YXZ'));
@@ -444,7 +454,7 @@ export class Items {
     for (const it of this.list) {
       if (!it.visible) continue;
       // (0.94) a little bigger the further off it is (from 15 m), so it stays easy to spot; it rises with it, clear of the floor
-      const far = 1 + Math.min(0.6, Math.max(0, (it.pos.distanceTo(cam) - 15) / 60)), s = (LIE[it.id] || 1.35) * far;
+      const far = 1 + Math.min(0.6, Math.max(0, (it.pos.distanceTo(cam) - 15) / 60)), s = (LIE[it.id] || 1.35) * far * (it.id === 'heal' && it.count < HEAL_HP ? 0.78 : 1);
       put(it.id, it.pos.x, it.pos.y + 1 + (far - 1) * 0.9 + Math.sin(now * 3 + it.phase) * 0.18, it.pos.z, s, now * 1.6 + it.phase);
       if (!it.vel && rings < 200) { _m.makeScale(far, 0.3 + (far - 1) * 2.2, far).setPosition(it.pos.x, it.pos.y + 0.06, it.pos.z); this.rings.setMatrixAt(rings, _m); this.rings.setColorAt(rings++, this.ringCol[it.id] || this.ringCol.peel); }
     }

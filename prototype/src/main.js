@@ -206,8 +206,8 @@ async function boot() {
   const FIXED_TEAMS = new Set(['squads', 'king', 'rotten']);
   // (0.96) The rules of the picked mode, under the cards.
   const MODE_RULES = {
-    classic: 'Grab food as you go: it lies all over the map, and bananas heal. The Soap Tide closes in from the edges. The last one standing wins.',
-    chef: 'Pick 1 to 4 foods that never run out; the bots bring just as many. No food lies around, and food doesn\'t heal: grab the green crosses instead. The last one standing wins.',
+    classic: 'Grab food as you go: it lies all over the map, and bananas heal. Splatted Titans drop a green cross (+30 health), and whoever has the most splats hits harder. The Soap Tide closes in from the edges. The last one standing wins.',
+    chef: 'Pick 1 to 4 foods that never run out; the bots bring just as many. No food lies around: green crosses heal you, and splatted Titans drop more of them. Whoever has the most splats hits harder. The last one standing wins.',
     pots: 'Hide your team\'s pot, smash theirs with your ladle and carry them home. You come back at your pot while it stands. The last pot wins.',
     squads: 'Two equal teams, 4 minutes. Every splat scores for your team, and splatted Titans are back in 4 s. The most team splats wins.',
     king: 'Two Legendary utensils land in the middle. Fight over them: steal one, keep it, splat everyone. You come back when splatted. The most splats in 4 minutes wins.',
@@ -1162,7 +1162,7 @@ async function boot() {
   const payOut = (placement, won) => {
     if (!pay.due || !game.player) return null;
     pay.due = false;
-    const r = matchReward({ kills: Math.max(0, game.player.kills - pay.kills), placement, titans: TITANS, won });
+    const r = matchReward({ kills: Math.max(0, game.player.kills - pay.kills), placement, titans: TITANS, won, top: game.topChef.rank(game.player) });
     wallet.earn(r.total);
     game.stat('play'); if (won) game.stat('wins'); if (placement <= 3) game.stat('top3'); // (0.89: the daily challenges)
     $('end-coins').textContent = `+${fmt(r.total)}`;
@@ -1302,7 +1302,7 @@ async function boot() {
     const who = (a) => esc(a.name) + (a === P && a.name !== 'You' ? ' (you)' : '');
     $('vic-members').innerHTML = v.members.map((a) => `<li${a === P ? ' class="me"' : ''}>${who(a)} · ${a.kills || 0}</li>`).join('');
     $('vic-top').innerHTML = v.top.map((a, i) => `<li${a === P ? ' class="me"' : ''}><em>${['🥇', '🥈', '🥉'][i]}</em><b style="color:${okColor(a.ownColor || a.color)}">${who(a)}</b><small>${a.kills || 0} splat${a.kills === 1 ? '' : 's'}</small></li>`).join('');
-    const played = !!coinsR, splats = `${P?.kills || 0} splat${P?.kills === 1 ? '' : 's'}`, A = game.arena;
+    const played = !!coinsR, splats = `${P?.kills || 0} splat${P?.kills === 1 ? '' : 's'}${coinsR?.top ? ` · ★ ${coinsR.top[0]}: +${coinsR.top[1]} coins` : ''}`, A = game.arena; // (1.3.6: and what the most splats paid)
     const place = !lost || game.pots.active || (A.active && !A.king) ? 0 : game.teamSize > 1 ? game.drama.run.teamPlace || 2 : data.placement || P?.placement || 2;
     $('vic-you').textContent = !P ? '' : !played ? 'You watched this one' : place ? `${game.teamSize > 1 ? 'Your team' : 'You'} came #${place} · ${splats}` : !v.won ? `You: ${splats}` : P.kills && !A.king ? splats : '';
     const aw = A.active && A.rottenMode ? A.rot.awards() : []; // (0.97: Gone Rotten: who did what, instead of the top splatters)

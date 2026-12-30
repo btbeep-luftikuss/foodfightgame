@@ -63,6 +63,15 @@ You play one Tiny Titan against 11 bots across the whole Grand Kitchen. You drop
 
 ## Run it
 
+**Version 1.3.6: fire can't finish you, green crosses from splats, a Top Chef** (`src/topchef.js`, new; `src/game.js`, `src/items.js`, `src/bots.js`, `src/coins.js`, `src/hud.js`, `src/net.js`)
+
+- **Fire stops at 1 health**, in every mode and for everyone: being on fire, standing on the hot stove, flames left on the floor. What an enemy throws or sprays at you still finishes you, a flamethrower too, and so does the Soap Tide.
+- **A splatted Titan leaves a green cross** (Classic and Chef's Choice): +30 health for whoever walks over it first. It stays until someone takes it; at full health you walk past it. The bots go for one when they're hurt and nobody is on them. In Chef's Choice the crosses on the map still give 60 and are a little bigger. All of them have a new look: rounded, with a light rim, and they always face you (seen from the side they were a thin green stick).
+- **Top Chef** (Classic and Chef's Choice): of those still in, the Titan with the most splats, 2 or more, has a gold star by the name and hits 10% harder. As many splats as the leader: a Top Chef too. Someone passes you: it's theirs.
+- **Coins for the most splats**: 60, 35 and 20 for the best three, on top of the 15 for each splat, by where you stand when you're out or the match ends.
+- **Matches take as long as before.** Bots against bots on the three maps: Classic 212 s before (149 matches), 217 s now (133); Chef's Choice 186 s before (166), 183 s now (148). Fire finished 8% of all splatted Titans before, now none. Two in three crosses get picked up in Chef's Choice. The Titan with the most splats wins about 7 matches in 10, as before.
+- Everyone in an online room needs this version (`NET_VERSION` 88).
+
 **Version 1.3.5: highlights you can follow, health bars that work, fewer long frames** (`src/director.js`, `src/highlights.js`, `src/cinema.js`, `src/hud.js`, `src/music.js`, `src/human.js`, `src/skins.js`, `src/core.js`, `src/rotten.js`)
 
 - **Every play is told the same way.** A card on the paint: which play it is, what to look out for, who throws what at whom, with their faces. Then one unbroken picture: over the thrower's shoulder with the target in view, on behind the food as it flies. Then one cut to the side, where it lands. It was cut into up to seven pictures, and it began with hits by others. At most 5 plays (6 before), and the result stays longer.

@@ -70,7 +70,7 @@ export class Actor {
 
   reset() {
     this.rig?.clearSplats?.(); this.bodySplatAt = 0; // (0.92: a fresh Titan, clean)
-    this.alive = true; this.maxHp = MAX_HP; this.hp = MAX_HP; this.glaze = 0; this.kills = 0; this.rotten = false; this.rotKind = 0;
+    this.alive = true; this.maxHp = MAX_HP; this.hp = MAX_HP; this.glaze = 0; this.kills = 0; this.kills0 = 0; this.topChef = false; this.rotten = false; this.rotKind = 0;
     this.carry = null; this.respawnAt = 0; this.ladleT = 0; this.waiting = false; this.inTurret = null; this.netTurret = false;
     this.airJumps = 0; this.airDashes = 0; this.dashT = 0; this.wasDash = false; this.noiseAt = -99; this.fpCam = null; // (0.88: wasDash: no skid on a respawn)
     this.stamina = STAMINA_MAX; this.staminaUsedAt = -99; this.staminaFlash = 0;
@@ -226,6 +226,7 @@ export class Actor {
   }
   center(out = new THREE.Vector3()) { return out.copy(this.pos).setY(this.pos.y + 0.95); }
   headPos(out = new THREE.Vector3()) { return out.copy(this.pos).setY(this.pos.y + 1.74); }
+  get roundKills() { return Math.max(0, this.kills - this.kills0); } // (1.3.6: online kills count on from round to round: kills0 is where this one began)
   isFrozen() { return this.game.time < this.frozenUntil; }
   isTripped() { return this.game.time < this.trippedUntil; }
   isWet() { return this.game.time < this.wetUntil; }
@@ -244,6 +245,7 @@ export class Actor {
   }
   statusList() {
     const t = this.game.time, out = [];
+    if (this.topChef) out.push(['top', '★ Top Chef']); // (1.3.6)
     if (this.isFrozen()) out.push(['frozen', 'Frozen']);
     if (this.isTripped()) out.push(['tripped', 'Slipped']);
     if (this.isRooted()) out.push(['rooted', 'Rooted']);

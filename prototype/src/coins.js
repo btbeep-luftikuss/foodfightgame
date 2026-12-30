@@ -31,13 +31,15 @@ export function rollBox(packId, rnd = Math.random()) {
 
 // Coins for one match: the lines of the receipt and the total.
 // placement: 1 is the winner; titans: how many started.
-export function matchReward({ kills = 0, placement = 12, titans = 12, won = false }) {
+export const TOP_COINS = [0, 60, 35, 20]; // (1.3.6) Classic and Chef's Choice: the three with the most splats (topchef.js: rank)
+export function matchReward({ kills = 0, placement = 12, titans = 12, won = false, top = 0 }) {
   const lines = [['Played', 10]];
   if (kills > 0) lines.push([`${kills} splat${kills > 1 ? 's' : ''}`, kills * 15]);
   const lasted = Math.max(0, Math.min(titans, 12) - Math.max(1, placement)) * 4;
   if (lasted > 0) lines.push([`Placed #${placement}`, lasted]);
   if (won) lines.push(['Win', 60]);
-  return { lines, total: lines.reduce((t, l) => t + l[1], 0) };
+  if (TOP_COINS[top]) lines.push([['', 'Most', '2nd most', '3rd most'][top] + ' splats', TOP_COINS[top]]);
+  return { lines, total: lines.reduce((t, l) => t + l[1], 0), top: TOP_COINS[top] ? lines[lines.length - 1] : null };
 }
 
 // (0.96) Your best numbers so far, on this device: { hit: metres, streak, damage, splats, place (lower is better) }.

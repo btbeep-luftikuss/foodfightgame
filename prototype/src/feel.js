@@ -223,7 +223,8 @@ export class Feel {
   _low(on, dt) {
     const g = this.g;
     let hint = '';
-    if (on && !this.muffled && performance.now() - this.hintAt > HINT_GAP) { this.hintAt = performance.now(); hint = g.mode === 'chef' ? 'Low! Grab a green cross' : 'Low! Eat something'; }
+    if (on && !this.muffled && performance.now() - this.hintAt > HINT_GAP) { this.hintAt = performance.now(); hint = g.mode === 'chef' || (g.mode === 'classic' && g.items.pickables().some((it) => it.id === 'heal' && it.pos.distanceTo(g.player.pos) < 40)) ? 'Low! Grab a green cross' : 'Low! Eat something'; // (1.3.6: Classic: when one is close)
+      }
     g.hud.low(on, hint);
     if (on !== this.muffled) { this.muffled = on; g.music?.muffle?.(on); this.beatT = 0; }
     if (!on || g.paused) return;

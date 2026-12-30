@@ -29,6 +29,7 @@ import { Sandbox } from './sandbox.js';
 import { CamFX } from './camfx.js';
 import { Feel } from './feel.js';
 import { Drama } from './drama.js';
+import { TopChef, splatsPay, HEALER_HP, TOP_DMG } from './topchef.js';
 import { modify, launched, logHit, dealtBy } from './combat.js';
 import { foodRoot } from './challenges.js';
 import { Afterimages } from './afterimage.js';
@@ -50,6 +51,7 @@ const TIDE_SPEED = 6.5, DROP_BEFORE = 12;
 // each other this much harder, and the last wait of the soap is this long.
 const FINAL_FROM = 4, FINAL_DMG = 1.2, FINAL_WAIT = 25;
 const ENV = new Set(['burner', 'burning', 'tide']);
+const FIRE = new Set(['burner', 'burning']); // (1.3.6) being on fire and standing on the stove hurt, but never finish anyone: see damage
 // (0.95) What a splat is worth: a snack (a share of your full health over 2 s, bots half as much; 25 damage
 // taken stops it) and all your stamina; an assist: you did 40% of them in the last 10 s and someone else finished.
 const SNACK = 0.2, SNACK_BOT = 0.1, ASSIST = 0.4, ASSIST_COINS = 8, ASSIST_HP = 20;
@@ -115,6 +117,7 @@ export class Game {
     this.viewModel = new ViewModel(camera);
     this.spectator = new Spectator(this); // what you watch while you're out (or only watching)
     this.pots = new PotWars(this); // Cooking Pot Wars
+    this.topChef = new TopChef(this); // (1.3.6)
     this.arena = new Arena(this); // (0.54) Squads and King of the Utensil
     this.sandbox = new Sandbox(this); // (0.55) the Test World
     this.endAt = 0;
@@ -290,7 +293,7 @@ export class Game {
   // My Titan drops into the current round with my loadout.
   _joinRound() {
     const p = this.player, net = this.net, kills = p.kills, R = this.round;
-    p.reset(); p.isBot = false; p.kills = kills; p.name = net.name;
+    p.reset(); p.isBot = false; p.kills = p.kills0 = kills; p.name = net.name;
     p.applySkin(this.playerSkin);
     p.team = this.myTeam();
     if (p.team != null) p.color = TEAMS[p.team].color;
@@ -785,7 +788,7 @@ export class Game {
     }
     if (!opts.dot) this._action(target, attacker);
     if (amount >= 20 && attacker && !opts.dot && foodId !== 'blueberry' && this.time >= (target.spawnShieldUntil || 0)) target.squashAt = this.time; // (0.95) it squashes them for a moment (actors.js)
-    const fin = this.finalBite && attacker && attacker !== target ? FINAL_DMG : 1; // (0.95: the last two sides: every hit counts for more. Theirs to add, online)
+    const fin = (this.finalBite && attacker && attacker !== target ? FINAL_DMG : 1) * (attacker?.topChef && attacker !== target ? TOP_DMG : 1); // (0.95: the last two sides: every hit counts for more. 1.3.6: so do the Top Chef's. Theirs to add, online)
     if (target.isRemote) { // online: that player's own game decides; we only show our hit
       amount *= fin;
       logHit(target, attacker, amount, foodId, this.time); // (0.95)
@@ -811,6 +814,14 @@ export class Game {
       if (m.broke) this._iceBreaks(target);
       if (m.combo) this._combo(target, attacker, m.combo);
     } else if (target.isFrozen() && !ENV.has(foodId)) { target.frozenUntil = 0; this._iceBreaks(target); } // (your own: the ice breaks, no more)
+    if (FIRE.has(foodId) || opts.fire) { // (1.3.6) fire stops at 1 health: only a hit (or the soap) finishes you
+      const left = target.glaze + target.hp - 1;
+      if (amt >= left) {
+        if (target === this.player && !(this.time - this.charAt < 30)) { this.charAt = this.time; this.hud.toast("Fire can't finish you: 1 health left"); }
+        if (left <= 0) return 0;
+        amt = left;
+      }
+    }
     target.takeDamage(amt);
     logHit(target, attacker, amt, opts.dot ? 'roast' : foodId, this.time); // (0.95)
     if (this.sandbox.active) this.sandbox.onDamage(target, amt);
@@ -932,6 +943,7 @@ export class Game {
   }
 
   kill(victim, attacker, foodId) {
+    // (1.3.6: fire can't do it any more, but flames someone threw can)
     if (foodId === 'burning') foodId = victim.burnFood === 'burner' ? 'burner' : 'roast'; // (0.95: set alight, or standing on the stove)
     victim.alive = false; victim.hp = 0;
     let killer = attacker && attacker !== victim ? attacker : null;
@@ -967,6 +979,7 @@ export class Game {
       this.items.share(victim, s.id, s.count, c, _v.set(Math.cos(a) * 5, 8, Math.sin(a) * 5));
     });
     victim.inv = [null, null, null, null, null];
+    if (splatsPay(this)) this.items.share(victim, 'heal', HEALER_HP, c, _v.set(rand(-1.5, 1.5), 9, rand(-1.5, 1.5))); // (1.3.6) a green cross: +30 health for whoever gets there first
     this.utensils.dropFrom(victim);
     victim.splatOut(killer); // (0.93: flung, tumbling, to a pop)
 
@@ -1174,6 +1187,7 @@ export class Game {
     if (this.state === 'play') this._sides();
     run('drama', () => this.drama.update(dt)); // (0.96; 1.1: each part on its own: steady.js)
     run('arena', () => this.arena.update(dt));
+    run('topChef', () => this.topChef.update());
     if (this.sandbox.active) this.sandbox.update(dt);
     run('projectiles', () => this.projectiles.update(dt));
     run('abilities', () => this.abilities.update(dt));

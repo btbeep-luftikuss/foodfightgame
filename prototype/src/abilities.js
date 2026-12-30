@@ -707,7 +707,7 @@ export class Abilities {
       if (!b.alive || b.isRemote || b === f.owner || g.teammates(f.owner, b)) continue;
       if (Math.abs(b.pos.y - f.pos.y) > 1.5 || Math.hypot(b.pos.x - f.pos.x, b.pos.z - f.pos.z) > f.r) continue;
       const acc = (f.acc.get(b) || 0) + 10 * dt;
-      if (acc >= 3) { g.damage(b, acc, f.owner, 'flames'); f.acc.set(b, 0); } else f.acc.set(b, acc);
+      if (acc >= 3) { g.damage(b, acc, f.owner, 'flames', { fire: true }); f.acc.set(b, 0); } else f.acc.set(b, acc);
       b.burn(2, f.owner, 'flames');
     }
     return true;
