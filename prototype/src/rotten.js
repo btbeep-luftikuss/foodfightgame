@@ -195,6 +195,7 @@ export class Rot {
       this._pounces(now);
     }
     this._stinkStep(dt);
+    if (!this.seated) { const a = g.actors.find((o) => o.rig && !SEATS.has(o.skinId)); if (a) seats(a.skinId, a.rig.wearLo || a.rig.wear); else this.seated = true; } // (1.3.5: one a step, while everyone's still gliding in)
     for (const a of g.actors) {
       this.look(a);
       if (a.alive && a.rotten && (a !== g.player || !g.firstPerson) && Math.random() < dt * 9) g.fx.spray('blobs', _v.set(a.pos.x + rand(-0.4, 0.4), a.pos.y + rand(0.5, 1.9), a.pos.z + rand(-0.4, 0.4)), 1, { speed: 0.5, up: 0.5, colors: PUFF, size: 0.035, life: 1.5, grav: -0.04, drag: 1.2 }); // (spores)
@@ -701,7 +702,9 @@ function shroom(r, cap) {
 // A kind's mushrooms: on the shoulders and back, and on the head (each in that bone's own space).
 export const warmKinds = () => KINDS.map((K) => () => shrooms(K)); // (1.2: made ahead: warmup.js)
 const sizeOf = (K) => (K.id === 'mould' ? 1.45 : K.id === 'lump' ? 1.2 : 1), UP = new THREE.Vector3(0, 1, 0);
-const growOn = (K, list, bone) => mergeGeometries(list.map(([p, n, r]) => shroom(r * sizeOf(K), K.cap).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(UP, n.normalize())).translate(p.x - bone.x, p.y - bone.y, p.z - bone.z)));
+// (1.3.5: one is modelled for each colour of cap, the others are copies of it in their own size)
+const CAPS = new Map(), copyOf = (r, cap) => { let g = CAPS.get(cap); if (!g) CAPS.set(cap, g = shroom(1, cap)); return g.clone().scale(r, r, r); };
+const growOn = (K, list, bone) => mergeGeometries(list.map(([p, n, r]) => copyOf(r * sizeOf(K), K.cap).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(UP, n.normalize())).translate(p.x - bone.x, p.y - bone.y, p.z - bone.z)));
 function shrooms(K) {
   let S = SHROOMS.get(K.id);
   if (S) return S;
@@ -712,16 +715,32 @@ function shrooms(K) {
 }
 // (1.3) Every skin has a head of its own: a ray from outside finds where each mushroom stands on it.
 const SPOTS = [[0.62, 0.72, 0.1, 0.075], [-0.5, 0.85, -0.15, 0.1], [-0.85, 0.42, 0.2, 0.05], [0.3, 0.75, -0.6, 0.065]], BOSS_SPOTS = [[0.08, 0.99, 0.05, 0.15], [0.9, 0.25, -0.1, 0.05]];
+const SEATS = new Map();
+// (1.3.5) Found once for each skin, in one go over its triangles (three.js's own way took a frame's time for every kind of
+// Rotten on every head, in the middle of the fight), and before the first bite: see step.
+function seats(skin, wear) {
+  let L = SEATS.get(skin); if (L) return L;
+  const P = wear.geometry.attributes.position.array, I = wear.geometry.index.array, a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3();
+  L = [...SPOTS, ...BOSS_SPOTS].map(([x, y, z, r], k) => {
+    const d = new THREE.Vector3(x, y, z).normalize(), dx = -d.x, dy = -d.y, dz = -d.z, ox = HEAD_C.x + d.x * 0.6, oy = HEAD_C.y + d.y * 0.6, oz = HEAD_C.z + d.z * 0.6; let near = 0.55, at = -1;
+    for (let i = 0; i < I.length; i += 3) { // (the nearest triangle the ray goes into from outside)
+      const A = I[i] * 3, B = I[i + 1] * 3, C = I[i + 2] * 3, ax = P[A], ay = P[A + 1], az = P[A + 2], ex = P[B] - ax, ey = P[B + 1] - ay, ez = P[B + 2] - az, fx = P[C] - ax, fy = P[C + 1] - ay, fz = P[C + 2] - az;
+      const px = dy * fz - dz * fy, py = dz * fx - dx * fz, pz = dx * fy - dy * fx, det = ex * px + ey * py + ez * pz; if (det < 1e-12) continue;
+      const tx = ox - ax, ty = oy - ay, tz = oz - az, u = tx * px + ty * py + tz * pz; if (u < 0 || u > det) continue;
+      const qx = ty * ez - tz * ey, qy = tz * ex - tx * ez, qz = tx * ey - ty * ex, v = dx * qx + dy * qy + dz * qz; if (v < 0 || u + v > det) continue;
+      const t = (fx * qx + fy * qy + fz * qz) / det; if (t > 0 && t < near) { near = t; at = i; }
+    }
+    if (at < 0) return null;
+    a.fromArray(P, I[at] * 3); b.fromArray(P, I[at + 1] * 3); c.fromArray(P, I[at + 2] * 3);
+    const n = b.sub(a).cross(c.sub(a)).normalize(), h = n.y;
+    return { boss: k >= SPOTS.length, s: [new THREE.Vector3(ox + dx * near, oy + dy * near, oz + dz * near).addScaledVector(d, -0.006), n.clone().lerp(d, 0.4).setY(Math.max(0.1, h + 0.3)), r] };
+  }).filter(Boolean);
+  SEATS.set(skin, L); return L;
+}
 function headShrooms(K, skin, wear) {
   const key = `${K.id}|${skin}`; let S = SHROOMS.get(key);
   if (S) return S;
-  const ray = new THREE.Raycaster(), solid = new THREE.Mesh(wear.geometry, new THREE.MeshBasicMaterial()), list = [];
-  for (const [x, y, z, r] of K.id === 'mould' ? [...SPOTS, ...BOSS_SPOTS] : SPOTS) {
-    const d = new THREE.Vector3(x, y, z).normalize(); ray.set(HEAD_C.clone().addScaledVector(d, 0.6), d.clone().negate()); ray.far = 0.55;
-    const hit = ray.intersectObject(solid)[0]; if (!hit) continue;
-    list.push([hit.point.addScaledVector(d, -0.006), hit.face.normal.clone().lerp(d, 0.4).setY(Math.max(0.1, hit.face.normal.y + 0.3)), r]);
-  }
-  solid.material.dispose();
+  const list = seats(skin, wear).filter((e) => !e.boss || K.id === 'mould').map((e) => [e.s[0], e.s[1].clone(), e.s[2]]);
   S = list.length ? growOn(K, list, BONE_REST.head) : new THREE.BufferGeometry();
   SHROOMS.set(key, S);
   return S;

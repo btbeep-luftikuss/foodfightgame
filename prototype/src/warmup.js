@@ -57,7 +57,7 @@ export class WarmUp {
     for (const id of FOOD_IDS) jobs.push(() => { size(makeFoodMesh(id)); game.viewModel?._fit?.(id); }); // how each food sits in your hand
     jobs.push(() => { game.fx.star?.(new THREE.Vector3(0, -900, 0), new THREE.Color('#ffffff'), 0.01); game.viewModel?._fxInit?.(); }); // (a star's picture is painted for the first one: this one is far under the floor)
     jobs.push(...warmKinds());
-    for (let i = 0; i < 3; i++) jobs.push(() => game.highlights.cinema?.warm(!!game.perf?.composer)); // (1.0: the reels' film look)
+    for (let i = 0; i < 4; i++) jobs.push(() => game.highlights.cinema?.warm(!!game.perf?.composer)); // (1.0: the reels' film look)
     this.jobs = jobs.reverse();
   }
   // A new map: the bots' map of it is made with it, behind the same wait.

@@ -45,16 +45,20 @@ function pillow(K, rim, d, o, { pw = 3.4, y: y0 = 0, z: z0 = 0, n = 0, m = 0 } =
 const sides = (list, k = 8) => (t) => { let s = 0; for (const [f, d] of list) s += pow(max(0, cos(t - f)) / d, k); return pow(s, -1 / k); };
 // a ring of dough facing you
 function hoop(K, R, r, o, { y = 0, z = 0, squash = 1 } = {}) {
-  const N = K.hi ? 18 : 9, W = K.hi ? 40 : 16, base = K.n, i0 = K.I.length, A = K._a(o, 'head'), at = (b, t, off, p) => { const q = R + cos(b) * (r + off); return p.copy(hv(cos(t) * q, y + sin(t) * q, z + sin(b) * (r + off) * squash)); }, p = V();
+  const N = K.hi ? 18 : 9, W = K.hi ? 40 : 16, at = (b, t, off, p) => { const q = R + cos(b) * (r + off); return p.copy(hv(cos(t) * q, y + sin(t) * q, z + sin(b) * (r + off) * squash)); };
+  K.later(() => {
+  const base = K.n, i0 = K.I.length, A = K._a(o, 'head'), p = V();
   for (let i = 0; i < N; i++) for (let j = 0; j < W; j++) { at((i / N) * TAU, (j / W) * TAU, 0, p); K.vert(p.x, p.y, p.z, A(p)); }
   for (let i = 0; i < N; i++) for (let j = 0; j < W; j++) { const a = base + i * W + j, b = base + ((i + 1) % N) * W + j, c = base + i * W + ((j + 1) % W), d = base + ((i + 1) % N) * W + ((j + 1) % W); K.I.push(a, c, b, c, d, b); }
   K.smooth(i0);
+  });
   return { at: (b, t, off = 0, q = V()) => at(b, t, off, q), F: (x, yy, off = 0, q = V()) => { const h = Math.hypot(x, yy - y), k = max(-0.97, min(0.97, (h - R) / r)); return at(Math.acos(k), Math.atan2(yy - y, x), off, q); } };
 }
 
 // ---------------------------------------------------------------- what goes on it
 // a band round it, from the height y0 up to y1 (numbers, or by the angle), off out from the skin
-function wrap(K, S, y0, y1, off, o, { th = 0.02, n = 0, m = 0, a0 = -PI, a1 = PI } = {}) {
+const wrap = (K, ...a) => K.later(() => wrapNow(K, ...a));
+function wrapNow(K, S, y0, y1, off, o, { th = 0.02, n = 0, m = 0, a0 = -PI, a1 = PI } = {}) {
   const f = (v) => (typeof v === 'function' ? v : () => v), Y0 = f(y0), Y1 = f(y1), O = f(off), full = a1 - a0 > TAU - 1e-3, N = n || (K.hi ? 5 : 2), W = m || Math.round(((K.hi ? 40 : 16) * (a1 - a0)) / TAU), rows = [[0, -th], [0.03, 0]], i0 = K.I.length, base = K.n, A = K._a(o, 'head'), p = V(), C = full ? W : W + 1;
   for (let i = 1; i < N; i++) rows.push([i / N, 0]); rows.push([0.97, 0], [1, -th]);
   for (const [t, d] of rows) for (let j = 0; j < C; j++) { const a = lerp(a0, a1, j / W), edge = full ? 0 : min(j, W - j) === 0 ? -th : 0; S(a, lerp(Y0(a), Y1(a), t), O(a) + min(d, edge), p); K.vert(p.x, p.y, p.z, A(p)); }
@@ -65,7 +69,8 @@ const area = (q) => q.reduce((s, [x, y], i) => { const [X, Y] = q[(i + 1) % q.le
 // an outline, d further out all round
 const grow = (q, d) => { const s = area(q) > 0 ? 1 : -1, n = q.length; return q.map(([x, y], i) => { const [ax, ay] = q[(i + n - 1) % n], [bx, by] = q[(i + 1) % n], l1 = Math.hypot(x - ax, y - ay) || 1, l2 = Math.hypot(bx - x, by - y) || 1, n1 = [(y - ay) / l1, -(x - ax) / l1], n2 = [(by - y) / l2, -(bx - x) / l2]; let mx = n1[0] + n2[0], my = n1[1] + n2[1]; const l = Math.hypot(mx, my) || 1; mx /= l; my /= l; const k = min(1.7, 1 / max(0.3, mx * n1[0] + my * n1[1])); return [x + s * mx * d * k, y + s * my * d * k]; }); };
 // a flat shape laid on the front: cut into small triangles, so it follows the curve
-function patch(K, F, q, c, off, bone = 'head') {
+const patch = (K, ...a) => K.later(() => patchNow(K, ...a));
+function patchNow(K, F, q, c, off, bone = 'head') {
   const g = new THREE.ShapeGeometry(shapeOf(q)), P = g.attributes.position, I = g.index.array, far = K.hi ? 0.034 : 0.06, todo = [], out = []; for (let i = 0; i < I.length; i += 3) todo.push([I[i], I[i + 1], I[i + 2]].map((k) => [P.getX(k), P.getY(k)]));
   while (todo.length) { const t = todo.pop(); let e = -1, l = far; for (let i = 0; i < 3; i++) { const a = t[i], b = t[(i + 1) % 3], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (d > l) { l = d; e = i; } } if (e < 0) { out.push(...t); continue; } const a = t[e], b = t[(e + 1) % 3], z = t[(e + 2) % 3], h = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; todo.push([a, h, z], [h, b, z]); }
   g.dispose(); const r = new THREE.BufferGeometry(), pos = new Float32Array(out.length * 3), nor = new Float32Array(out.length * 3), p = V(), a = V(), b = V();

@@ -95,10 +95,13 @@ export class Builder {
   get n() { return this.P.length / 3; }
   vert(x, y, z, a) {
     this.P.push(x, y, z); this.N.push(0, 0, 0);
-    const b = (a.b || [[0, 1]]).filter((e) => e[1] > 1e-4).sort((p, q) => q[1] - p[1]).slice(0, 4);
-    let sum = 0;
-    for (const e of b) sum += e[1];
-    for (let k = 0; k < 4; k++) { const e = b[k]; this.SI.push(e ? e[0] : 0); this.SW.push(e ? e[1] / sum : 0); }
+    if (!a.b || a.b.length === 1) { this.SI.push(a.b ? a.b[0][0] : 0, 0, 0, 0); this.SW.push(1, 0, 0, 0); } // (1.3.5: most of them)
+    else {
+      const b = a.b.filter((e) => e[1] > 1e-4).sort((p, q) => q[1] - p[1]).slice(0, 4);
+      let sum = 0;
+      for (const e of b) sum += e[1];
+      for (let k = 0; k < 4; k++) { const e = b[k]; this.SI.push(e ? e[0] : 0); this.SW.push(e ? e[1] / sum : 0); }
+    }
     this.PT.push(a.part ?? 0); this.AO.push(a.ao ?? 1);
     const w = a.uv || WHITE_UV; this.UV.push(w[0], w[1]);
   }
@@ -747,9 +750,9 @@ export class HumanRig {
     const m = new THREE.SkinnedMesh(geo, this.material);
     m.boundingSphere = new THREE.Sphere(V(0, 1.1, 0), 1.8); m.customDepthMaterial = BONY; this.object.add(m); m.bind(this.skeleton, this.hi.bindMatrix); return m;
   }
-  // The costume for up close, when there's a moment (game.js, one Titan at a time): until then it wears the simpler one.
-  finish() {
-    const c = this.due; if (!c) return;
+  // The costume for up close, a bit at a time (game.js, one Titan after the other): until then it wears the simpler one.
+  finish(ms) {
+    const c = this.due; if (!c || !c.step(ms)) return;
     this.due = null; this.wear = this._put(c.hi, this.wear); this.setNear(this.near, true); this.setShadows(this.shadows);
   }
   setShadows(on) {

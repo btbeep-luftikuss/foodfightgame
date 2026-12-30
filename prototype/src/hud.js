@@ -8,6 +8,7 @@ import { UTENSIL_BY_ID, utensilHeat, utensilIcon, FREE } from './utensils.js';
 const HAND_ICON = `data:image/svg+xml;charset=utf-8,${encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><g fill='#ffd8b0' stroke='#2b1633' stroke-width='5' stroke-linejoin='round'><rect x='24' y='18' width='13' height='42' rx='6.5'/><rect x='38' y='9' width='13' height='50' rx='6.5'/><rect x='52' y='12' width='13' height='48' rx='6.5'/><rect x='66' y='22' width='12' height='40' rx='6'/><path d='M22 48 L80 48 L80 60 Q78 90 50 91 Q22 90 22 60 Z'/><path d='M24 66 Q9 56 11 46 Q15 39 26 50'/></g><path d='M30 76 Q50 84 70 76' fill='none' stroke='#e9b48a' stroke-width='4' stroke-linecap='round'/></svg>")}`;
 import { Dial } from './dials.js';
 import { hudCss } from './hud-css.js';
+import { SKINS } from './skins.js';
 
 const $ = (id) => document.getElementById(id);
 const _p = new THREE.Vector3(), _e = new THREE.Vector3();
@@ -33,6 +34,21 @@ export function readable(hex) {
   for (let k = 0; k < 1 && 0.2126 * lin(c[0]) + 0.7152 * lin(c[1]) + 0.0722 * lin(c[2]) < 0.38;) { k += 0.05; c = src.map((v) => Math.round(v + (255 - v) * k)); }
   const out = `#${c.map((v) => v.toString(16).padStart(2, '0')).join('')}`;
   READ.set(hex, out);
+  return out;
+}
+
+// (1.3.5) The colour of a health bar: theirs. But some wear white or grey (the astronaut, the cupcake): a white bar
+// says nothing, and looks broken. Those take the brightest colour on their clothes.
+const BAR = new Map(), vividness = (h) => { const n = parseInt(h.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255; return (Math.max(r, g, b) - Math.min(r, g, b)) / 255; };
+export function barColor(hex) {
+  let out = BAR.get(hex);
+  if (out) return out;
+  out = readable(hex);
+  if (vividness(out) < 0.3) {
+    const s = SKINS.find((k) => k.color === hex), c = s && ['accent', 'gloves', 'belt', 'buckle', 'tone'].map((k) => s[k]).find((x) => /^#[0-9a-f]{6}$/i.test(x || '') && vividness(x) > 0.45);
+    out = readable(c || '#4fc3ff');
+  }
+  BAR.set(hex, out);
   return out;
 }
 
@@ -395,7 +411,7 @@ export class HUD {
       if (c.lost < 0 || c.lost < c.hp) { c.lost = c.hp; c.was.style.width = `${c.hp}%`; c.lostAt = 0; } // (0.96: white: what it just lost, for a moment)
       else if (c.lost > c.hp) { if (!c.lostAt || c.lostHp !== c.hp) { c.lostAt = this.clock + 0.35; c.lostHp = c.hp; } else if (this.clock >= c.lostAt) { c.lost = c.hp; c.was.style.width = `${c.hp}%`; c.lostAt = 0; } }
       set('gl', Math.round(Math.max(0, a.glaze)), (v) => { c.g.style.width = `${v}%`; });
-      set('col', game.arena?.rottenMode ? '#f0503a' : readable(a.color), (v) => { el.style.setProperty('--c', v); }); // (0.81: Gone Rotten: the Fresh all the same red)
+      set('col', game.arena?.rottenMode ? '#f0503a' : barColor(a.color), (v) => { el.style.setProperty('--c', v); }); // (0.81: Gone Rotten: the Fresh all the same red)
       set('rot', !!(game.arena?.rottenMode && a.rotten), (v) => { tog(el, 'fx-rot', v); }); // (0.99: the Rotten: a mouldy green bar)
       set('tl', a.tell && game.time < a.tell.until ? a.tell.k : '', (v) => { c.tell.textContent = v; c.tell.className = `tell${v ? ' on' : ''}${v === '?' ? ' lost' : ''}`; }); // (0.95: a bot that has just seen you, or lost you)
       set('lk', a === game.lockCandidate, (v) => { tog(el, 'locked', v); });

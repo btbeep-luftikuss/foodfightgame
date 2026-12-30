@@ -12,6 +12,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { G, groundHeight, resolveHorizontal, rand, withSeed, sendFirst } from './core.js';
+import { cloneMat } from './look.js';
 import { MAX_HP } from './actors.js';
 import { FOODS, FOOD_IDS, makeFoodMesh, foodParts, randomFoodId, pickupAmmo } from './foods.js';
 
@@ -57,10 +58,12 @@ export class Items {
     this.took = new Set(); // ... and of food my Titans took (if the host still says it's there, it missed that)
 
     // instanced food: one InstancedMesh per merged part of every food
-    this.inst = {};
+    // (1.3.5) ... in materials of their own: with the ones the food in hands and in the air is made of, three.js chose their
+    // shaders anew at every change over from one to the other, several times a frame.
+    this.inst = {}; const own = new Map(), many = (m) => own.get(m) || (own.set(m, cloneMat(m)), own.get(m));
     for (const id of INST_IDS) {
       this.inst[id] = foodParts(id).map(([geo, mat]) => {
-        const im = new THREE.InstancedMesh(geo, mat, CAP);
+        const im = new THREE.InstancedMesh(geo, many(mat), CAP);
         im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
         im.frustumCulled = false; im.count = 0; im.userData.each = true; // (0.98: only those in view are drawn: lite.js)
         scene.add(im);

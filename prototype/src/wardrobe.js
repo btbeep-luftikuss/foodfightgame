@@ -31,6 +31,10 @@ export class Kit extends Builder {
     const b = o.b ?? bone ?? 'chest', fix = typeof b === 'string' ? [[BI[b], 1]] : typeof b === 'function' ? null : b.map(([n, w]) => [typeof n === 'string' ? BI[n] : n, w]);
     return (p) => ({ b: fix || b(p), part, ao: typeof o.sh === 'function' ? o.sh(p) : o.sh ?? 1, uv: o.uv ? onSheet(SHEET.more, ...o.uv(p)) : WHITE });
   }
+  // (1.3.5) While todo is a list, the pieces wait in it, in their order, and are made a few at a time (skins.js costume):
+  // a whole outfit was one long frame, a dozen of them while you were gliding in.
+  later(fn) { if (this.todo) this.todo.push(fn); else fn(); return this; }
+  next() { const T = this.todo; this.todo = null; try { T.shift()(); } finally { this.todo = T; } }
   // one of three.js's own shapes, put in place by m
   geo(g, m, o, bone) {
     const A = this._a(o, bone), p = V(), n = V(), nm = new THREE.Matrix3().getNormalMatrix(m), P = g.attributes.position, N = g.attributes.normal, base = this.n, flip = m.determinant() < 0;
@@ -150,5 +154,9 @@ export class Kit extends Builder {
   // clear stuff can't be part of it: a mesh of its own on one bone
   clear(bone, g, mat) { const r = BONE_REST[bone]; g.translate(-r.x, -r.y, -r.z); this.glass.push([bone, g, mat]); }
   done() { const g = this.geometry(); g.boundingSphere = new THREE.Sphere(V(0, 1.1, 0), 1.8); return g; }
+}
+for (const k of ['_rings', 'geo', 'ball', 'block', 'plate', 'cone', 'cyl', 'ring', 'lathe', 'tube', 'sheet', 'leaf', 'vest', 'sleeve', 'leg', 'cape', 'skirt', 'tail', 'neck', 'hoodDown', 'tuft', 'clear']) {
+  const f = Kit.prototype[k];
+  Kit.prototype[k] = function (...a) { return this.todo ? this.later(() => f.apply(this, a)) : f.apply(this, a); };
 }
 export { V, TAU, HALF };

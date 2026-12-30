@@ -202,7 +202,7 @@ export class Input {
           this.onStick?.('start', t.clientX, t.clientY);
         } else if (this.lookF.id === null) this.lookF.start(t, e);
       }
-      e.preventDefault();
+      if (e.cancelable) e.preventDefault();
     };
     const onMove = (e) => {
       let steering = false; // only swallow drags that move or aim the Titan; menus must still scroll
@@ -216,7 +216,7 @@ export class Input {
         } else if (t.identifier === this.lookF.id) this.lookF.move(t, e);
         else if (t.identifier === this.btnF.id) this.btnF.move(t, e);
       }
-      if (steering) e.preventDefault();
+      if (steering && e.cancelable) e.preventDefault();
     };
     const onEnd = (e) => {
       for (const t of e.changedTouches) {

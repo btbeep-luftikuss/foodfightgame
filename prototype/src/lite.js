@@ -30,6 +30,7 @@ const ONCE = ['depthTest', 'blending', 'vertexColors', 'fog', 'toneMapped', 'col
   'polygonOffsetUnits', 'flatShading', 'wireframe', 'premultipliedAlpha', 'alphaToCoverage', 'dithering', 'name'];
 const MAPS = ['map', 'alphaMap', 'emissiveMap', 'aoMap', 'aoMapIntensity', 'lightMap', 'lightMapIntensity', 'normalMap', 'normalScale', 'bumpMap', 'bumpScale'];
 const baseCompile = THREE.Material.prototype.onBeforeCompile;
+const BOTH = [{ start: 0, count: Infinity, materialIndex: 0 }, { start: 0, count: Infinity, materialIndex: 1 }];
 const SHINE_ONLY = /^(juicy|look$|utensil-glass)/; // (0.94) shader patches that do nothing to matte shading, or that it does without (the fine grain of a surface): there they all share the plain program (fewer to compile as the tier changes)
 
 // (0.98) The full materials take that soft light from the nine colours too, and look the picture up for their shine alone.
@@ -77,7 +78,7 @@ export class LiteShading {
   constructor() {
     this.level = 0;
     this.stand = new WeakMap(); // material -> [Phong, Lambert] (forgotten with the material: a map taken down)
-    this.swapped = [];
+    this.swapped = []; this.faces = new WeakMap(); this.cut = []; // (1.3.5) see _faces; the shapes drawn twice, and their own groups
     this.lights = [];
     this.packed = []; // instanced meshes drawing fewer copies than they have, and how many they have
     this.fill = new THREE.AmbientLight('#fff4e8', 0); // added to the scene while it draws
@@ -131,6 +132,10 @@ export class LiteShading {
       // a see-through two-sided material is drawn twice a frame by three.js (back, then front), recompiling
       // its program choice each time; for an additive one (glows, beams, rings) the order makes no difference
       if (m && m.transparent && m.side === THREE.DoubleSide && m.blending === THREE.AdditiveBlending && !m.forceSinglePass) m.forceSinglePass = true;
+      if (m && m.transparent && m.side === THREE.DoubleSide && !m.forceSinglePass && o.isMesh && !(lite && m.isMeshStandardMaterial) && (m.isMeshStandardMaterial || m.isMeshBasicMaterial) && m.onBeforeCompile === baseCompile) {
+        this.cut.push(o.geometry, o.geometry.groups); o.geometry.groups = BOTH;
+        sw.push(o, m); o.material = this._faces(m); return;
+      }
       if (!lite) return;
       if (o.isHemisphereLight) { lights.push(o, o.intensity); o.intensity += boost; return; }
       if (!m || Array.isArray(m) || !m.isMeshStandardMaterial) return;
@@ -147,6 +152,8 @@ export class LiteShading {
     const sw = this.swapped;
     for (let i = 0; i < sw.length; i += 2) sw[i].material = sw[i + 1];
     sw.length = 0;
+    const cut = this.cut; for (let i = cut.length - 2; i >= 0; i -= 2) cut[i].groups = cut[i + 1]; // (the last first: a shape may be there twice)
+    cut.length = 0;
     const pk = this.packed;
     for (let i = 0; i < pk.length; i += 2) pk[i].count = pk[i + 1];
     pk.length = 0;
@@ -172,6 +179,21 @@ export class LiteShading {
     if (!this.level) { this._soft(scene, false); return; } // (0.99: the probe counts as a light: a shader made without it isn't the one that's drawn with)
     this.fill.intensity = 1; scene.add(this.fill); this._soft(scene, true);
     for (const o of list) if (!Array.isArray(o.material) && o.material.isMeshStandardMaterial) { this.swapped.push(o, o.material); o.material = this._stand(o.material, o.isInstancedMesh); }
+  }
+
+  // (1.3.5) See-through things with two sides (the glasses, the jar) are drawn back first, then front. three.js does that
+  // with the one material turned round and round again, and chooses its shader anew each time: a dozen glasses, 24 times a
+  // frame. Here they have a material for each side for as long as they're drawn, and look just the same.
+  _faces(m) {
+    let p = this.faces.get(m);
+    if (!p) { p = [m.clone(), m.clone()]; p.v = m.version; this.faces.set(m, p); }
+    for (let i = 0; i < 2; i++) {
+      const q = p[i]; if (p.v !== m.version) { q.copy(m); q.needsUpdate = true; }
+      q.opacity = m.opacity; q.visible = m.visible; q.alphaTest = m.alphaTest; q.depthWrite = m.depthWrite; q.color.copy(m.color); q.map = m.map;
+      if (m.emissive) { q.emissive.copy(m.emissive); q.emissiveIntensity = m.emissiveIntensity; }
+      q.side = i ? THREE.FrontSide : THREE.BackSide;
+    }
+    p.v = m.version; return p;
   }
 
   // (1.2: another for things drawn many at once: with one for both, its shader was chosen anew at every change over, a few times a frame)

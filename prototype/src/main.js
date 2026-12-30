@@ -125,7 +125,7 @@ async function boot() {
   try { const v = localStorage.getItem('tt-map'); if (MAPS[v]) mapId = v; } catch { /* storage blocked */ }
   await breath(0.62);
   const game = new Game({ renderer, scene, camera, quality, hud, input, sfx, map: mapId });
-  window.__game = game; // handy for debugging in the console
+  window.__game = game; game.pics = icons; // handy for debugging in the console
   for (const im of [...Object.values(game.items.inst).flat(), game.items.rings]) im.userData.each = true; // (0.94: of the food on the floor only what's in view is drawn: lite.js)
   // (0.42) started: errors from here on go to the console; 15 s later this start counts as one that didn't crash
   window.__ttUp = true; document.getElementById('tt-fail')?.remove();
@@ -1450,14 +1450,14 @@ async function boot() {
   const aimR = 44, aimF = input.aimF; // (1.2: the finger itself is input.js's AimFinger)
   const aimEnd = input.onAimEnd = () => { input.touch.fire = false; aimKnob.style.transform = ''; aimEl.classList.remove('active', 'out-l', 'out-r'); };
   aimEl.addEventListener('touchstart', (e) => {
-    e.preventDefault();
+    if (e.cancelable) e.preventDefault();
     if (aimF.id !== null && [...e.touches].some((t) => t.identifier === aimF.id)) return;
     aimF.start(e.changedTouches[0], e);
     input.touch.fire = true;
     aimEl.classList.add('active');
   }, { passive: false });
   aimEl.addEventListener('touchmove', (e) => {
-    e.preventDefault();
+    if (e.cancelable) e.preventDefault();
     for (const t of e.changedTouches) {
       if (t.identifier !== aimF.id) continue;
       aimF.move(t, e);
@@ -1609,14 +1609,23 @@ async function boot() {
   let warm = null, warmUp = null; // (0.98: what else first uses need, got ready a little each frame: warmup.js)
   let oneDot = null;
   // these things dressed for the new look and lit as in it, while fn runs
+  // (1.3.5) They are lit by a stand-in for the scene, that shares everything in it. three.js keeps the lights of each scene
+  // apart: with the scene itself, a look without shadows had it go over every material again in the next picture drawn, each time.
+  const twin = new THREE.Scene(); twin.matrixAutoUpdate = twin.matrixWorldAutoUpdate = false;
+  const compiled = (part) => { // ... and what's drawn next asks for its own shader again (some would have waited for the new one)
+    const mats = renderer.compile({ traverse: (f) => part.forEach(f), traverseVisible() {} }, camera, twin);
+    const out = new Set(); for (const m of mats) { const q = renderer.properties.get(m); if (q.currentProgram) out.add(q.currentProgram); q.__version = -1; }
+    return out;
+  };
   const dressed = (T, part, fn) => {
     const SM = renderer.shadowMap, sun = game.world.sun, on = SM.enabled, due = SM.needsUpdate, cast = sun.castShadow, rt = renderer.getRenderTarget(), level = lite.level, bg = scene.background;
     scene.add(warm); warm.updateMatrixWorld(true); lite.setLevel(T.lite); lite.dress(scene, part); scene.background = null;
+    twin.children = scene.children; twin.fog = scene.fog; twin.environment = scene.environment; twin.environmentIntensity = scene.environmentIntensity; twin.environmentRotation.copy(scene.environmentRotation);
     try {
       SM.needsUpdate = false; SM.enabled = sun.castShadow = !!quality.shadows && T.shadows;
       const fx = (quality.bloom || gfx.rt !== 'off') && T.extras; // (a picture that goes through the effects first is written differently)
       renderer.setRenderTarget(fx ? (oneDot ??= new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 })) : null); fn();
-    } catch { /* the first frame will do it */ } finally { renderer.setRenderTarget(rt); scene.background = bg; SM.enabled = on; SM.needsUpdate = due; sun.castShadow = cast; lite.end(scene); lite.setLevel(level); scene.remove(warm); }
+    } catch { /* the first frame will do it */ } finally { renderer.setRenderTarget(rt); scene.background = bg; SM.enabled = on; SM.needsUpdate = due; sun.castShadow = cast; lite.end(scene); lite.setLevel(level); scene.remove(warm); twin.children = []; twin.environment = null; }
   };
   // ... and drawn on a single dot
   const dot = (T, part) => dressed(T, part, () => {
@@ -1625,7 +1634,7 @@ async function boot() {
     scene.traverseVisible((o) => { if (o.isLight) { lights.push(o); o.layers.enable(L); } });
     for (const o of part) { o.layers.enable(L); o.frustumCulled = false; o.visible = true; }
     camera.layers.set(L); renderer.setViewport(0, 0, 1, 1);
-    try { render0(scene, camera); } finally { renderer.setViewport(0, 0, innerWidth, innerHeight); camera.layers.mask = eye; for (const o of lights) o.layers.disable(L); for (const [o, m, f, v] of keep) { o.layers.mask = m; o.frustumCulled = f; o.visible = v; } }
+    try { render0(twin, camera); } finally { renderer.setViewport(0, 0, innerWidth, innerHeight); camera.layers.mask = eye; for (const o of lights) o.layers.disable(L); for (const [o, m, f, v] of keep) { o.layers.mask = m; o.frustumCulled = f; o.visible = v; } }
   });
   // One dot for each way of drawing among them, not for each colour (kinds: what there was one for).
   const dotsOf = (part, kinds, dots) => {
@@ -1643,8 +1652,8 @@ async function boot() {
     for (const x of Array.isArray(m) ? m : [m]) { const k = `${x.uuid}${o.isInstancedMesh ? 1 : 0}${o.isSkinnedMesh ? 1 : 0}${o.receiveShadow ? 1 : 0}`; if (!seen.has(k)) { seen.add(k); into.push(o); return; } }
   };
   function shadersOf(part, dots = null) {
-    let mats = new Set();
-    dressed(TIERS[gov.tier], part, () => { mats = renderer.compile({ traverse: (f) => part.forEach(f), traverseVisible() {} }, camera, scene); if (dots) dotsOf(part, new Set(), dots); });
+    let mats = new Set(); // (1.3.5: the shaders themselves)
+    dressed(TIERS[gov.tier], part, () => { mats = compiled(part); if (dots) dotsOf(part, new Set(), dots); });
     return mats;
   }
   function prepare(all, just = null) { // (just: one thing, that joined the others: its shader only)
@@ -1667,7 +1676,7 @@ async function boot() {
     if (!building) return true;
     const t = performance.now();
     if (t < building.until) {
-      for (const m of building.mats) { const p = renderer.properties.get(m).currentProgram; if (!p || p.isReady()) building.mats.delete(m); }
+      for (const p of building.mats) if (p.isReady()) building.mats.delete(p);
       if (building.mats.size) return false;
       for (const p of renderer.info.programs) if (!p.asked) { p.asked = true; p.getUniforms(); if (performance.now() - t > 8) return false; }
       // (the rest of the work, for many graphics cards, comes with the first draw: a few at a time, the next when those are done)
@@ -1693,14 +1702,14 @@ async function boot() {
       if (W !== game.world || s0 - t0 > 12000) { ready = null; gov.hold = false; applyTier(); return; }
       if (more) { for (let i = 0; more && i < 12 && !spent(); i++) if (!W.batchStep()) { more = false; W.batches.forEach(add); } return; }
       if (at < todo.length) {
-        const part = todo.slice(at, at += 10);
+        const part = todo.slice(at, at += 5);
         dressed(T, part, () => {
-          for (const m of renderer.compile({ traverse: (f) => part.forEach(f), traverseVisible() {} }, camera, scene)) mats.add(m);
+          for (const m of compiled(part)) mats.add(m);
           dotsOf(part, kinds, dots);
         });
         return;
       }
-      for (const m of mats) { const p = renderer.properties.get(m).currentProgram; if (!p || p.isReady()) mats.delete(m); }
+      for (const p of mats) if (p.isReady()) mats.delete(p);
       if (mats.size) return;
       if (dots.length) { dot(T, dots.splice(0, 2)); return; }
       ready = null; gov.hold = false; applyTier();
@@ -1731,6 +1740,17 @@ async function boot() {
     if (first) prepare(true); // (0.98: else changeTier has)
     tierShown = gov.tier;
   }
+  // (1.3.5) "Reduce motion" on the device turned every animation of the page off, unasked and unseen: now it says so in the
+  // settings, and can be had anyway. (html.calm: index.html)
+  const still = matchMedia('(prefers-reduced-motion: reduce)'); let motionPref = 'auto';
+  try { const m = localStorage.getItem('tt-motion'); if (m === 'full' || m === 'less') motionPref = m; } catch { /* storage blocked */ }
+  const applyMotion = () => { document.documentElement.classList.toggle('calm', motionPref === 'less' || (motionPref === 'auto' && still.matches)); for (const el of document.querySelectorAll('[data-motion]')) el.value = motionPref; };
+  still.addEventListener?.('change', applyMotion);
+  document.addEventListener('change', (e) => {
+    if (!e.target.matches?.('[data-motion]')) return;
+    motionPref = e.target.value; applyMotion();
+    try { localStorage.setItem('tt-motion', motionPref); } catch { /* storage blocked */ }
+  });
   // One settings panel is rendered into the menu and into the pause card; every copy stays in sync.
   const gfxPanel = (presetId) => `
     <label class="field">Online connection <select data-netmode><option value="auto">Auto (Low when slow)</option><option value="normal">Normal (smoothest)</option><option value="low">Low internet (less data)</option></select></label>
@@ -1742,10 +1762,11 @@ async function boot() {
     <label class="field">Music <select data-music><option value="off">Off</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select></label>
     <label class="field">Look sensitivity (how far you turn) <select data-aim><option value="slow">Low</option><option value="normal">Normal</option><option value="fast">High</option><option value="faster">Very high</option></select></label>
     <label class="field">Camera effects <select data-camfx><option value="full">Full (shake, kicks)</option><option value="reduced">Reduced</option><option value="off">Off (a still camera)</option></select></label>
+    <label class="field">Menu and text animations <select data-motion><option value="auto">Auto (this device: ${still.matches ? 'Less' : 'Full'})</option><option value="full">Full</option><option value="less">Less (nothing slides or bounces)</option></select></label>
     <label class="field">Particle effects <select data-gfx="particles"><option value="auto">Preset</option><option value="off">Off</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option><option value="ultra">Ultra</option></select></label>
     <p class="gfx-note">Ray tracing is heavy: it traces reflections and soft shadows on screen every frame. Best on a strong computer; on phones, try Reflections with Resolution at 75%.</p>`;
   $('gfx-menu').innerHTML = gfxPanel('quality');
-  $('gfx-pause').innerHTML = gfxPanel('quality2');
+  $('gfx-pause').innerHTML = gfxPanel('quality2'); applyMotion();
   // Controls (0.41): mobile or PC, whatever the device says; switching reloads the page (the touch dials and
   // the layout are built at start)
   for (const el of document.querySelectorAll('[data-ctl]')) el.value = controlsPref();
@@ -1850,7 +1871,8 @@ async function boot() {
   });
   applyQuality(qKey);
   syncGfx();
-  const cinema = game.highlights.cinema = new Cinema(renderer); cinema.small = small; // (1.0; 1.1: smaller on phones and tablets)
+  const cinema = game.highlights.cinema = new Cinema(renderer); cinema.small = small; game.highlights.pics = (id) => { icons.get(id); return icons.pic(id); }; // (1.3.5: who throws what at whom, on the reel's cards)
+  // (1.0; 1.1: smaller on phones and tablets)
   game.perf = { get scale() { return resScale; }, get fps() { return fpsEma; }, get tier() { return gov.tier; }, gov, pacer, lite, shadowKeeper, get composer() { return composer; } };
 
   addEventListener('resize', () => {

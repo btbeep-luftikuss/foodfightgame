@@ -195,6 +195,15 @@ export function solidAt(p, pad = 0) {
   return null;
 }
 
+// Collider i against a ray, once per ray (s: its number): how far it gets now.
+function rayTest(i, s, o, d, ignore, best) {
+  if (stamps[i] === s) return best;
+  stamps[i] = s;
+  const c = colliders[i];
+  if (!c.enabled || c === ignore) return best;
+  const t = c.type === 'box' ? rayBox(o, d, c) : rayCyl(o, d, c);
+  return t !== null && t < best ? t : best;
+}
 // Ray against colliders and the floor. dir must be normalised. Returns distance or maxDist.
 export function raycastWorld(o, d, maxDist = 400, ignore = null) {
   let best = maxDist;
@@ -205,19 +214,11 @@ export function raycastWorld(o, d, maxDist = 400, ignore = null) {
   // (0.53) only the colliders in the grid cells the ray crosses (walked cell by cell, nearest first:
   // it stops once a hit is nearer than the next cell), plus those reaching outside the grid
   const s = ++stampN;
-  const test = (i) => {
-    if (stamps[i] === s) return;
-    stamps[i] = s;
-    const c = colliders[i];
-    if (!c.enabled || c === ignore) return;
-    const t = c.type === 'box' ? rayBox(o, d, c) : rayCyl(o, d, c);
-    if (t !== null && t < best) best = t;
-  };
   if (o.x < GX0 || o.z < GZ0 || o.x >= GX0 + GW * GRID_CELL || o.z >= GZ0 + GH * GRID_CELL) { // (from outside the grid: every collider)
-    for (let i = 0; i < colliders.length; i++) test(i);
+    for (let i = 0; i < colliders.length; i++) best = rayTest(i, s, o, d, ignore, best);
     return best;
   }
-  for (const i of outer) test(i);
+  for (let k = 0; k < outer.length; k++) best = rayTest(outer[k], s, o, d, ignore, best);
   let gx = cellX(o.x), gz = cellZ(o.z);
   const stepX = d.x > 0 ? 1 : -1, stepZ = d.z > 0 ? 1 : -1;
   const ax = Math.abs(d.x) > 1e-9, az = Math.abs(d.z) > 1e-9;
@@ -225,7 +226,7 @@ export function raycastWorld(o, d, maxDist = 400, ignore = null) {
   let tx = ax ? ((d.x > 0 ? cx0 + GRID_CELL : cx0) - o.x) / d.x : Infinity, tz = az ? ((d.z > 0 ? cz0 + GRID_CELL : cz0) - o.z) / d.z : Infinity;
   const dtx = ax ? GRID_CELL / Math.abs(d.x) : Infinity, dtz = az ? GRID_CELL / Math.abs(d.z) : Infinity;
   for (let n = 0; n < GW + GH + 2; n++) {
-    for (const i of cells[gx + gz * GW]) test(i);
+    const L = cells[gx + gz * GW]; for (let k = 0; k < L.length; k++) best = rayTest(L[k], s, o, d, ignore, best);
     const next = Math.min(tx, tz);
     if (next >= best) break; // (nothing further on can be nearer)
     if (tx < tz) { gx += stepX; tx += dtx; } else { gz += stepZ; tz += dtz; }
@@ -235,19 +236,22 @@ export function raycastWorld(o, d, maxDist = 400, ignore = null) {
 }
 
 export const __rayOne = (o, d, c) => (c.type === 'box' ? rayBox(o, d, c) : rayCyl(o, d, c)); // (for the tests)
-function rayBox(o, d, c) {
+function rayBox(o, d, c) { // (1.3.5: side by side, without the lists it made for every box of every ray: a tenth of all the rubbish a match left behind)
   let tmin = -Infinity, tmax = Infinity;
-  const mins = [c.minX, c.bottom, c.minZ], maxs = [c.maxX, c.top, c.maxZ];
-  const os = [o.x, o.y, o.z], ds = [d.x, d.y, d.z];
-  for (let i = 0; i < 3; i++) {
-    if (Math.abs(ds[i]) < 1e-9) {
-      if (os[i] < mins[i] || os[i] > maxs[i]) return null;
-    } else {
-      let t1 = (mins[i] - os[i]) / ds[i], t2 = (maxs[i] - os[i]) / ds[i];
-      if (t1 > t2) [t1, t2] = [t2, t1];
-      tmin = Math.max(tmin, t1); tmax = Math.min(tmax, t2);
-      if (tmin > tmax) return null;
-    }
+  if (Math.abs(d.x) < 1e-9) { if (o.x < c.minX || o.x > c.maxX) return null; }
+  else {
+    const p = (c.minX - o.x) / d.x, q = (c.maxX - o.x) / d.x;
+    if (p < q) { tmin = p; tmax = q; } else { tmin = q; tmax = p; }
+  }
+  if (Math.abs(d.y) < 1e-9) { if (o.y < c.bottom || o.y > c.top) return null; }
+  else {
+    const p = (c.bottom - o.y) / d.y, q = (c.top - o.y) / d.y, n = p < q ? p : q, f = p < q ? q : p;
+    if (n > tmin) tmin = n; if (f < tmax) tmax = f; if (tmin > tmax) return null;
+  }
+  if (Math.abs(d.z) < 1e-9) { if (o.z < c.minZ || o.z > c.maxZ) return null; }
+  else {
+    const p = (c.minZ - o.z) / d.z, q = (c.maxZ - o.z) / d.z, n = p < q ? p : q, f = p < q ? q : p;
+    if (n > tmin) tmin = n; if (f < tmax) tmax = f; if (tmin > tmax) return null;
   }
   if (tmax < 0) return null;
   return tmin >= 0 ? tmin : null; // origin inside: ignore
@@ -277,8 +281,9 @@ function rayCyl(o, d, c) {
   return best;
 }
 
+const _los = new THREE.Vector3();
 export function hasLineOfSight(a, b) {
-  const d = new THREE.Vector3().subVectors(b, a);
+  const d = _los.subVectors(b, a);
   const len = d.length();
   if (len < 1e-3) return true;
   d.divideScalar(len);

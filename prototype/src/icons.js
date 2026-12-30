@@ -13,7 +13,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { FOOD_IDS, makeFoodMesh } from './foods.js';
 import { UTENSIL_IDS, UTENSIL_BY_ID, setUtensilIcons } from './utensils.js';
 import { makeUtensilMesh } from './utensil-models.js';
-import { SKINS } from './skins.js';
+import { SKINS, costume } from './skins.js';
 import { titanPreview } from './actors.js';
 import { envMaker } from './look.js';
 import { oops } from './steady.js';
@@ -65,7 +65,7 @@ export class Icons {
 
   // Is a page that's open waiting for one? Then that one is the next.
   wanted() {
-    const id = document.querySelector('.screen:not([hidden]) img[data-pic], #loadout:not([hidden]) img[data-pic], #sandbox:not([hidden]) img[data-pic]')?.dataset.pic, i = id ? this.todo.indexOf(id) : -1;
+    const id = document.querySelector('.reel:not([hidden]) img[data-pic], .screen:not([hidden]) img[data-pic], #loadout:not([hidden]) img[data-pic], #sandbox:not([hidden]) img[data-pic]')?.dataset.pic, i = id ? this.todo.indexOf(id) : -1;
     if (i > 0) { this.todo.splice(i, 1); this.todo.unshift(id); }
     return i >= 0;
   }
@@ -75,11 +75,14 @@ export class Icons {
     this.worked = false; if (this.off) return false;
     try {
       for (const j of this.jobs) if (!j.drawn && this._there(j.wait, j.t)) { this.worked = true; this._draw(j); break; } // (one a frame)
-      if (start && !this.worked && this.jobs.length < AHEAD && (start === 'any' ? this.todo.length : this.asked.has(this.todo[0]))) { this.worked = true; if (this._room()) this._begin(this.todo.shift()); }
+      if (start && !this.worked && this.jobs.length < AHEAD && (start === 'any' ? this.todo.length : this.asked.has(this.todo[0]))) { this.worked = true; if (this._room() && this._dressed(this.todo[0])) this._begin(this.todo.shift()); }
     } catch (e) { oops('icons', e); this._stop(); return false; }
     if (this.todo.length || this.jobs.length) return true;
     this._end(); return false;
   }
+
+  // (1.3.5) An outfit is made a bit each frame, before it's put on for its picture.
+  _dressed(id) { return !id.startsWith('skin:') || costume(id.slice(5)).step(3); }
 
   // The room they stand in: first its shaders, then, once those are there, its picture. True: ready.
   _room() {

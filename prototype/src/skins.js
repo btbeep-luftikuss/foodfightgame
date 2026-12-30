@@ -544,8 +544,20 @@ export function costume(id, hat = true) {
   let c = COSTUMES.get(key);
   if (!c) {
     // (each only once somebody needs it: the menu is there sooner; see HumanRig.finish)
-    const s = SKIN_BY_ID[id], got = {}, make = (hi) => { const K = new Kit(hi, s.mats); K.hat = hat; s.head(K); s.build?.(K); c.glass ||= K.glass; c.eyeY = K.eyeY; return K.done(); };
-    COSTUMES.set(key, c = { get hi() { return (got.hi ||= make(true)); }, get lo() { return (got.lo ||= make(false)); }, get ready() { return !!got.hi; }, glass: null, eyeY: 0 });
+    const s = SKIN_BY_ID[id], got = {}; let part = null;
+    const start = (hi, todo) => { const K = new Kit(hi, s.mats); K.hat = hat; K.todo = todo; s.head(K); s.build?.(K); return K; };
+    const end = (K) => { K.todo = null; c.glass ||= K.glass; c.eyeY = K.eyeY; return K.done(); };
+    COSTUMES.set(key, c = {
+      get hi() { if (!got.hi && part) while (part.todo.length) part.next(); got.hi ||= end(part || start(true, null)); part = null; return got.hi; },
+      get lo() { return (got.lo ||= end(start(false, null))); }, get ready() { return !!got.hi; }, glass: null, eyeY: 0,
+      // (1.3.5) A bit more of the one for up close: about ms milliseconds of it. True: it's there.
+      step(ms) {
+        if (got.hi) return true;
+        const t = performance.now() + ms; part ||= start(true, []);
+        while (part.todo.length) { part.next(); if (performance.now() >= t) return false; }
+        return !!c.hi;
+      },
+    });
   }
   return c;
 }

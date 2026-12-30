@@ -21,7 +21,7 @@ const smooth = (x) => { const t = clamp(x, 0, 1); return t * t * (3 - 2 * t); };
 const out2 = (k) => 1 - (1 - k) ** 2, out3 = (k) => 1 - (1 - k) ** 3;
 const dirOf = (az, el, o) => o.set(Math.cos(el) * Math.cos(az), Math.sin(el), Math.cos(el) * Math.sin(az));
 const V = () => new THREE.Vector3();
-const _a = V(), _b = V(), _c = V(), _d = V(), _p = V(), _q = V(), _v = V(), _w = V(), _x = V(), _rt = V(), _up = V(), pos = V(), look = V(), mid = V();
+const _a = V(), _b = V(), _c = V(), _d = V(), _p = V(), _q = V(), _v = V(), _w = V(), _x = V(), _rt = V(), _up = V(), pos = V(), look = V(), mid = V(), _rp = V(), _rl = V();
 
 // How time runs through a shot (0..1 of it to 0..1 of the match time it shows).
 const RUN = {
@@ -49,40 +49,38 @@ export class Director {
     const mark = (sec) => { const m = marks.at(-1); if (m) m.b1 = b; marks.push({ sec, b0: b, b1: b }); };
     const cut = (type, beats, t0, t1, run = 'even', o = {}) => {
       if (!o.same) { shot = { type, h: o.h || h, b0: b, b1: b, n, t0, t1, who: o.who ?? c.a }; }
-      segs.push({ shot, b0: b, b1: b + beats, t0, t1, run, after: !!o.after, rewind: !!o.rewind, cheer: !!o.cheer, hold: !!o.hold, pre: o.pre || null });
+      segs.push({ shot, b0: b, b1: b + beats, t0, t1, run, after: !!o.after, rewind: !!o.rewind, cheer: !!o.cheer, hold: !!o.hold });
       b += beats; shot.b1 = b; shot.t1 = t1;
     };
     const dodge = c.kind === 'dodge', up = P ? P.s[0] : null, D = P ? flownTo(P, h.ti) : 0;
-    const wind = P ? [1.1, 0.75, 0.4].map((x) => up - x).find((x) => here(x) && here(x + 0.25)) ?? null : null;
+    const wind = P ? [1.3, 1, 0.75, 0.4].map((x) => up - x).find((x) => here(x) && here(x + 0.25)) ?? null : null;
     c.side = this._side(c, h);
     mark('build');
-    // the hits that wore them down, one after the other, from the same spot
-    const pre = (c.pre || []).filter((p) => p.ti < h.ti - 0.9 && here(p.ti - 0.15) && here(p.ti + 0.3) && hl._aliveAt(p.b, p.ti)).slice(dodge ? 9 : -3);
-    pre.forEach((p, i) => { const q = i ? 0.2 : 0.45; cut('jab', (i ? 0 : 1) + [2, 1.5, 4 / 3][pre.length - 1], here(p.ti - q) ? p.ti - q : p.ti - 0.13, p.ti + 0.45, 'even', { h: p, pre: p }); });
-    b = Math.round(b * 2) / 2; if (b % 1) b += 0.5; if (segs.length) { segs.at(-1).b1 = b; shot.b1 = b; }
-    const lead = segs.length ? 2 : 3; // (the first shot of a play: a beat more, the splat before it is still running off)
-    if (P && D >= 9) { // who throws, then along behind the food
-      const near = timeLeft(P, h.ti, dodge ? 6 : 4.6), t0 = Math.max(up, hl.first(up, near));
-      if (wind != null) cut('wind', lead, wind, up + 0.03, 'even', { who: dodge ? h.b : c.a });
-      cut('ride', D >= 30 ? 4 : D >= 19 ? 3 : 2, t0, near, 'ride');
-      if (dodge) cut('orbit', 1, near, h.tk, 'brake'); else cut('impact', 1, near, h.ti, 'brake');
-    } else { // close together, or no throw to follow (a super move, a fire): both of them in one picture
+    // (1.3.5) A play is always told the same way, in as few pictures as can be: over the shoulder of whoever throws, with who
+    // it's for in the middle of the picture; on behind the food without a cut; then, from the side, how it lands. (It was cut
+    // into up to seven: the hits that wore them down first, by others; who throws, but not at whom; the flight; the landing.)
+    if (P && D >= 9) {
+      const near = timeLeft(P, h.ti, dodge ? 6 : 5), t0 = Math.max(up, hl.first(up, near));
+      if (wind != null) { cut('throw', 3, wind, up + 0.03, 'even', { who: dodge ? h.b : c.a }); shot.upB = b; }
+      cut('throw', D >= 30 ? 5 : D >= 19 ? 4 : 3, t0, near, 'ride', { who: dodge ? h.b : c.a, same: wind != null });
+      if (dodge) cut('orbit', 2, near, h.tk, 'brake'); else cut('impact', 2, near, h.ti, 'brake');
+    } else { // close together, or no throw to follow (a super move, a fire): both of them in one picture, that goes in on it
       const near = P ? Math.max(up + 0.02, timeLeft(P, h.ti, 2.6)) : h.ti - 0.36, from = wind ?? (here(h.ti - 1.5) ? h.ti - 1.5 : h.ti - 0.8);
-      cut('duel', lead, Math.min(from, near - 0.1), near, 'even');
-      if (dodge) cut('orbit', 1, near, h.tk, 'brake'); else cut('impact', 1, near, h.ti, 'brake');
+      cut('duel', 3, Math.min(from, near - 0.1), near, 'even'); const duel = shot;
+      if (dodge) cut('orbit', 2, near, h.tk, 'brake'); else { cut('impact', 2, near, h.ti, 'brake'); shot.after = duel; }
     }
     shot.hitB = b; mark('drop');
     let cap = b;
-    if (dodge) cut('orbit', 3, h.tk, h.tk + 0.7, 'crawl', { same: true, after: true });
+    if (dodge) cut('orbit', best ? 3 : 4, h.tk, h.tk + 0.8, 'crawl', { same: true, after: true });
     else {
       const last = (i) => i === H.length - 1;
-      cut('impact', last(0) || H[1].ti - h.ti < 0.12 ? 3 : 2, h.ti, h.ti + 0.75, 'burst', { same: true, after: true });
+      cut('impact', last(0) || H[1].ti - h.ti < 0.12 ? (best ? 3 : 4) : 2, h.ti, h.ti + (best ? 0.75 : 0.95), 'burst', { same: true, after: true });
       for (let i = 1, t = h.ti; i < H.length; i++) { // the second, the third
         const x = H[i]; if (x.ti - t < 0.12) continue;
         t = x.ti;
-        const from = Math.max(x.path ? Math.max(x.path.s[0], timeLeft(x.path, x.ti, 5)) : 0, x.ti - 0.6);
-        mark('build'); cut('impact', 1, from, x.ti, 'brake', { h: x }); shot.hitB = cap = b;
-        mark('drop'); cut('impact', last(i) ? 3 : 2, x.ti, x.ti + 0.7, 'burst', { same: true, after: true });
+        const from = Math.max(x.path ? Math.max(x.path.s[0], timeLeft(x.path, x.ti, 5)) : 0, x.ti - 0.7);
+        mark('build'); cut('impact', 2, from, x.ti, 'brake', { h: x }); shot.hitB = cap = b;
+        mark('drop'); cut('impact', last(i) ? (best ? 3 : 4) : 2, x.ti, x.ti + (last(i) && !best ? 0.9 : 0.7), 'burst', { same: true, after: true });
       }
       if (best && !brief) { // the last one again
         const x = H.at(-1), from = Math.max(x.path ? x.path.s[0] : 0, x.ti - 0.17);
@@ -148,25 +146,23 @@ export class Director {
   _ready(s, c) {
     s.set = true;
     const hl = this.hl, h = s.h, az = (v) => Math.atan2(v.z, v.x);
-    const d = s.d = this._dir(c, h, s.type === 'wind' || s.type === 'duel' ? (h.path?.s[0] ?? h.ti) : h.ti, V()), a = az(d);
-    if (s.type === 'wind') { // beside them, a little behind: which way it goes is plain to see
-      const A = hl.posAt(s.who, s.t1, V()); A.y += 0.45;
-      [s.az, s.el] = this._way(A, this._both(a, [1.8, 2.1, 1.5, 2.45, 1.2], [0.1, 0.35, 0.65]), 4.2, [0, 0.4].map((k) => { const p = hl.posAt(s.who, lerp(s.t0, s.t1, k), V()); p.y += 0.45; return p; })); // (where they come from too)
-    } else if (s.type === 'ride') {
+    const d = s.d = this._dir(c, h, s.type === 'throw' || s.type === 'duel' ? (h.path?.s[0] ?? h.ti) : h.ti, V()), a = az(d);
+    if (s.type === 'throw') {
       s.r = FOODS[h.path.food]?.radius ?? 0.35; s.hit = pathAt(h.path, h.ti, V());
       let best = null;
       for (const sg of [this.side, -this.side]) {
         let free = 1;
-        for (let k = 0; k < 5; k++) { const p = pathAt(h.path, lerp(s.t0, s.t1, k / 4), V()); this._ride(s, sg, p, lerp(s.t0, s.t1, k / 4), k / 4, _a, _b); _d.subVectors(_a, p); const l = _d.length(); free = Math.min(free, this._clear(p, _d.divideScalar(l), l + 0.3) / l); }
+        for (let k = 0; k < 5; k++) { const tt = lerp(Math.max(s.t0, h.path.s[0]), s.t1, k / 4), p = pathAt(h.path, tt, V()); this._ride(s, sg, p, tt, k / 4, _a, _b); _d.subVectors(_a, p); const l = _d.length(); free = Math.min(free, this._clear(p, _d.divideScalar(l), l + 0.3) / l); }
         if (!best || free > best[1] + 0.15) best = [sg, Math.min(1, free)];
         if (best[1] >= 1) break;
       }
-      s.sg = best[0];
-    } else if (s.type === 'impact' || s.type === 'jab') {
-      const B = s.B = hl.posAt(h.b, Math.min(h.ti, h.tk), V()), jab = s.type === 'jab';
-      const list = this._both(a, jab ? [1.7, 2.1, 1.3] : [1.8, 1.55, 2.1, 1.25, 2.45], [0.06, 0.3, 0.6, 0.95]);
-      if (jab && c.jab) list.unshift(c.jab); // (the hits before it: all from the same spot)
-      [s.az, s.el] = this._way(B, list, jab ? 3.6 : 4.9); if (jab) c.jab = [s.az, s.el];
+      s.sg = best[0]; s.to = c.kind === 'dodge' ? c.a : h.b;
+      const A = hl.posAt(s.who, s.t0, V()), B = hl.posAt(s.to, Math.min(s.t0, h.tk), V()), z = Math.atan2(B.z - A.z, B.x - A.x), q = s.sg; // (the shoulder on the side the camera then flies on)
+      s.off = this._way(A.setY(A.y + 0.55), [2.74, 2.44, 2.94].map((o) => [z + o * q, 0.14]).concat([2.74, 2.44].map((o) => [z + o * q, 0.45]), [2.74, 2.44].map((o) => [z - o * q, 0.14])), 3.6)[0] - z; s.z = null;
+    } else if (s.type === 'impact') {
+      const B = s.B = hl.posAt(h.b, Math.min(h.ti, h.tk), V()), D = s.after && !s.after.far && s.after.az !== undefined ? s.after : null, list = this._both(a, [1.8, 1.55, 2.1, 1.25, 2.45], [0.06, 0.3, 0.6, 0.95]);
+      if (D) list.unshift([D.az + 0.12, D.el * 0.7]); // (from where it saw them both: it goes in, no cut)
+      [s.az, s.el] = this._way(B, list, 4.9); s.glide = !!D && Math.abs(s.az - D.az) < 0.6;
       s.u = V().copy(d).negate();
     } else if (s.type === 'again') { // round the splat
       const B = s.B = hl.posAt(h.b, Math.min(h.ti, h.tk), V());
@@ -183,7 +179,7 @@ export class Director {
       const A = hl.posAt(c.a, s.t1, V()), B = hl.posAt(h.b, Math.min(s.t1, h.tk), V()), M = _a.copy(A).lerp(B, 0.5);
       if ((s.far = Math.max(A.distanceTo(B), hl.posAt(c.a, s.t0, V()).distanceTo(hl.posAt(h.b, Math.min(s.t0, h.tk), V()))) > 11)) { // (too far apart for one picture from the side: over the shoulder of whoever did it)
         const S = A.clone().setY(A.y + 0.55), z = Math.atan2(B.z - A.z, B.x - A.x);
-        s.az = this._way(S, this._both(z, [2.74, 2.44, 2.94, 2.1], [0.12, 0.35, 0.6]), 3.4)[0]; s.el = 0.14; s.off = s.az - z; s.z = null; return;
+        s.az = this._way(S, this._both(z, [2.74, 2.44, 2.94, 2.1], [0.12, 0.35, 0.6]), 3.4)[0]; s.off = s.az - z; s.z = null; return;
       }
       const D = clamp(A.distanceTo(B) * 0.9 + 3, 5, 16);
       [s.az, s.el] = this._way(M.clone(), this._both(a, [1.6, 1.9, 1.3, 2.3], [0.2, 0.45, 0.8]), D, [A, B].map((p) => p.clone().setY(p.y + 0.5)));
@@ -202,23 +198,38 @@ export class Director {
     _v.subVectors(_p, _q); if (_v.lengthSq() < 1e-6) _v.copy(s.d); _v.normalize();
     _x.set(-_v.z, 0, _v.x); if (_x.lengthSq() < 1e-6) _x.set(1, 0, 0); _x.normalize().multiplyScalar(sg);
     const r = s.r;
-    P.copy(p).addScaledVector(_v, -(2.2 + r * 2.6)).addScaledVector(_x, 0.75 + r * 0.4).addScaledVector(UP, 0.42 + r * 0.5); L.copy(p).addScaledVector(_v, 5).lerp(s.hit, 0.45 + 0.45 * k); L.y -= P.distanceTo(L) * 0.13; // (the food in the middle of the picture, clear of the words)
+    P.copy(p).addScaledVector(_v, -(2.2 + r * 2.6)).addScaledVector(_x, 0.75 + r * 0.4).addScaledVector(UP, 0.42 + r * 0.5); L.copy(p).addScaledVector(_v, 5).lerp(s.hit, 0.45 + 0.45 * k); L.y -= P.distanceTo(L) * 0.05; // (the food a little below the middle of the picture, who it's for a little above, both clear of the words)
     return 56 - 6 * k;
+  }
+
+  // Over the shoulder of the star, who it's for in the middle beyond them, wherever the two go; turning gently.
+  _shoulder(s, star, B, cut, k, dt) {
+    const z = Math.atan2(B.z - star.z, B.x - star.x), wide = Math.hypot(B.x - star.x, B.z - star.z);
+    if (s.z === null || wide > 3) s.z = s.z === null ? z : s.z + Math.atan2(Math.sin(z - s.z), Math.cos(z - s.z)) * Math.min(1, dt * 7);
+    // (1.3.5: one far above the other, as when they're falling: from lower or higher, and always with the shoulder it's over in the picture)
+    const up = clamp(Math.atan2(star.y - B.y, Math.max(3, wide)) * 0.7, -0.5, 0.7); s.up = s.up === undefined ? up : damp(s.up, up, 6, dt);
+    dirOf(s.z + s.off, 0.14 + s.up, _w); pos.copy(star).addScaledVector(UP, 0.6).addScaledVector(_w, lerp(3.7, 3.3, smooth(k)));
+    _p.copy(star).addScaledVector(UP, 0.5).sub(pos).normalize(); _q.copy(B).addScaledVector(UP, 0.4).sub(pos).normalize();
+    look.copy(pos).addScaledVector(_p.lerp(_q, Math.min(0.5, 0.24 / Math.max(0.01, _p.angleTo(_q)))).normalize(), 4);
   }
 
   // ---------------------------------------------------------------- filming: once a frame
   // s: the shot; k: how far through it (0..1); lb: the beat of the play; t: the match's time shown.
   film(s, c, k, lb, t, dt) {
-    const g = this.g, hl = this.hl, h = s.h, cam = g.camera, cut = this.shot !== s, L = this.r.look, star = hl.posAt(s.type === 'wind' ? s.who : c.a, t, _a);
-    if (!s.set) { this.side = c.side; this._ready(s, c); }
-    let fov = 42, on = star, blur = 0.9, deep = 1.0, r = 14, dim = 0, grey = 0, rush = 0;
+    const g = this.g, hl = this.hl, h = s.h, cam = g.camera, L = this.r.look;
+    if (!s.set) { this.side = c.side; this._ready(s, c); } // (1.3.5: before `star` is read: getting a duel ready overwrote it, so each began in the middle of nowhere and swung over)
+    const cut = this.shot !== s && !(s.glide && this.shot === s.after); if (!cut) this.shot = s;
+    const star = hl.posAt(s.type === 'throw' ? s.who : c.a, t, _a);
+    let fov = 42, on = star, blur = 0.9, deep = 1.0, r = 14, dim = 0, grey = 0, rush = 0, held = s.type !== 'duel' ? 0 : s.far ? 1 : 0.5; // held: how much it goes along with the star
     const past = s.hitB === undefined ? -1 : lb - s.hitB; // beats since it landed (less than 0: not yet)
-    if (s.type === 'wind') {
-      dirOf(s.az, s.el, _w); pos.copy(star).addScaledVector(UP, 0.4).addScaledVector(_w, lerp(4.4, 3.7, smooth(k)));
-      look.copy(star).addScaledVector(UP, 0.4).addScaledVector(s.d, 0.8); fov = lerp(45, 42, k); blur = 0.6; r = 30;
-    } else if (s.type === 'ride') {
-      const p = pathAt(h.path, t, _c); fov = this._ride(s, s.sg, p, t, k, pos, look);
-      on = mid.copy(p).lerp(s.hit, 0.5 * smooth(k)); deep = 5; r = 30; rush = 0.05; blur = 0.35; // (who it's for stays sharp too)
+    let fly = 0;
+    if (s.type === 'throw') { // over their shoulder (fly: 0), then along behind the food (1): one picture, the throw in the middle of it all the way
+      const B = hl.posAt(s.to, Math.min(t, h.tk), _c), P = h.path; fly = s.upB === undefined ? 1 : smooth((lb - s.upB + 0.3) / 1.1);
+      if (fly < 1) this._shoulder(s, star, B, cut, k, dt);
+      const p = pathAt(P, Math.max(t, P.s[0]), _b); on = mid.copy(p).lerp(s.hit, 0.5 * smooth(k));
+      if (fly > 0) { fov = this._ride(s, s.sg, p, t, clamp((t - P.s[0]) / Math.max(0.05, s.t1 - P.s[0]), 0, 1), _rp, _rl); if (fly < 1) { pos.lerp(_rp, fly); look.lerp(_rl, fly); fov = lerp(48, fov, fly); } else { pos.copy(_rp); look.copy(_rl); } } else fov = 48;
+      if (fly < 1) on.lerp(_x.copy(star).lerp(B, 0.35), 1 - fly); // (them, and who it's for: both sharp)
+      held = 1 - fly; deep = lerp(2.4, 5, fly); blur = lerp(0.5, 0.35, fly); r = 30; rush = 0.05 * fly;
     } else if (s.type === 'impact') {
       const B = this.r.ko(h.b) && past >= 0 ? s.B : hl.posAt(h.b, t, _c), a = past < 0 ? 0 : out3(clamp(past / 2.2, 0, 1));
       dirOf(s.az, s.el, _w); on = mid.copy(B); if (past >= 0 && this.r.ko(h.b)) on.addScaledVector(s.d, 1.1 * a).addScaledVector(UP, 0.35 * a);
@@ -227,9 +238,6 @@ export class Director {
       pos.copy(on).addScaledVector(_w, past < 0 ? lerp(5.2, 4.7, smooth(lead)) : lerp(4.7, 5.8, a)).addScaledVector(UP, 0.1);
       fov = past < 0 ? lerp(48, 44, smooth(lead)) : lerp(44, 47, a); deep = 1.6; blur = 0.6;
       dim = past < 0 ? 0.24 * smooth(lead) : 0.24 * (1 - clamp(past * 2.5, 0, 1)); grey = dim * 1.6; // (the world falls away just before it lands)
-    } else if (s.type === 'jab') {
-      const B = hl.posAt(h.b, t, _c); dirOf(s.az, s.el, _w);
-      pos.copy(B).addScaledVector(_w, lerp(4, 3.7, k)).addScaledVector(UP, 0.25); look.copy(B).addScaledVector(s.u, 0.35).addScaledVector(UP, 0.3); fov = 44; blur = 0.6; on = B; r = 45; // (close behind: they may be flying)
     } else if (s.type === 'again') {
       const q = (lb - s.b0) / (s.b1 - s.b0), a = past < 0 ? 0 : out2(clamp(past / 3, 0, 1));
       on = mid.copy(this.r.ko(h.b) && past >= 0 ? s.B : hl.posAt(h.b, t, _c)); if (this.r.ko(h.b)) on.addScaledVector(s.d, 0.9 * a).addScaledVector(UP, 0.3 * a); dirOf(s.az + s.sg * 1.5 * (0.7 * out2(q) + 0.3 * q), s.el, _w);
@@ -238,12 +246,7 @@ export class Director {
       const q = (lb - s.b0) / (s.b1 - s.b0); on = hl.posAt(c.a, t, mid); dirOf(s.az - this.side * 0.5 * smooth(q), s.el, _w);
       pos.copy(on).addScaledVector(_w, lerp(5.4, 4.6, q)); look.copy(on).addScaledVector(UP, 0.2); fov = 45; deep = 2.2; blur = 0.5; dim = 0.14 * smooth(q * 2); grey = dim * 1.6;
     } else if (s.type === 'duel' && s.far) {
-      const B = hl.posAt(h.b, Math.min(t, h.tk), _c), z = Math.atan2(B.z - star.z, B.x - star.x);
-      // (1.1: always behind them as seen from who it's for, wherever the two go; turning gently)
-      if (s.z === null || Math.hypot(B.x - star.x, B.z - star.z) > 3) s.z = s.z === null ? z : s.z + Math.atan2(Math.sin(z - s.z), Math.cos(z - s.z)) * Math.min(1, dt * 7);
-      dirOf(s.z + s.off, s.el, _w); pos.copy(star).addScaledVector(UP, 0.6).addScaledVector(_w, lerp(3.7, 3.3, smooth(k)));
-      _p.copy(star).addScaledVector(UP, 0.5).sub(pos).normalize(); _q.copy(B).addScaledVector(UP, 0.4).sub(pos).normalize();
-      look.copy(pos).addScaledVector(_p.lerp(_q, 0.5).normalize(), 4); fov = 48; on = mid.copy(star).lerp(B, smooth(k * 1.6 - 0.5)); deep = 1.8; blur = 0.7;
+      const B = hl.posAt(h.b, Math.min(t, h.tk), _c); this._shoulder(s, star, B, cut, k, dt); fov = 48; on = mid.copy(star).lerp(B, smooth(k * 1.6 - 0.5)); deep = 1.8; blur = 0.7;
     } else if (s.type === 'duel') {
       const B = hl.posAt(h.b, Math.min(t, h.tk), _c); on = mid.copy(star).lerp(B, 0.55); dirOf(s.az + 0.12 * k, s.el, _w);
       const D = clamp(this._fit(on, _w, [star, B], 1.2, this._lens(46)), 4.5, 17); pos.copy(on).addScaledVector(_w, D * (1 - 0.08 * k)); look.copy(on); fov = 46; deep = 0.5 * D; blur = 0.5;
@@ -257,18 +260,24 @@ export class Director {
       pos.copy(s.A).addScaledVector(_w, D); look.copy(s.A).addScaledVector(UP, 0.4); fov = 50; on = s.A; deep = 6; blur = 0.35; r = 30; dim = 0.12;
     }
     fov = this._lens(fov);
+    if (s.glide && lb < s.b0 + 1.5) r = lerp(5, r, smooth((lb - s.b0) / 1.5)); // (in on it, unhurried)
     // out of walls: in front of whatever is between the camera and what it's on
     // (over a shoulder: that shoulder, not what's far off)
-    for (const o of s.type === 'hero' || s.type === 'wind' ? [on, _b.copy(star).addScaledVector(UP, 0.85)] : s.type === 'duel' && s.far ? [star] : [on]) {
+    for (const o of s.type === 'hero' ? [on, _b.copy(star).addScaledVector(UP, 0.85)] : (s.type === 'duel' && s.far) || (s.type === 'throw' && fly < 0.5) ? [_b.copy(star).addScaledVector(UP, 0.4)] : [on]) {
       _d.subVectors(pos, o); const l = _d.length(); if (l < 0.05) continue;
       const hit = this._clear(o, _d.divideScalar(l), l + 0.35);
-      if (hit < l + 0.3) pos.copy(o).addScaledVector(_d, Math.max(s.type === 'ride' ? 0.8 : 1.5, hit - 0.35));
+      if (hit < l + 0.3) pos.copy(o).addScaledVector(_d, Math.max(s.type === 'throw' ? 0.8 : 1.5, hit - 0.35));
     }
     const floor = groundHeight(pos.x, pos.z, pos.y) + 0.32; if (pos.y < floor) pos.y = floor;
+    if (held && !cut && s.was) { _v.subVectors(star, s.was); if (_v.lengthSq() < 9) { this.pos.addScaledVector(_v, held); this.look.addScaledVector(_v, held); } } (s.was ||= V()).copy(star); // (it goes with them, however fast they go)
     if (cut) { this.shot = s; this.pos.copy(pos); this.look.copy(look); this.fov = fov; } else {
       const w = r * 0.8;
       this.pos.set(damp(this.pos.x, pos.x, r, dt), damp(this.pos.y, pos.y, r, dt), damp(this.pos.z, pos.z, r, dt));
       this.look.set(damp(this.look.x, look.x, w, dt), damp(this.look.y, look.y, w, dt), damp(this.look.z, look.z, w, dt)); this.fov = damp(this.fov, fov, 9, dt);
+    }
+    if (fly > 0) { // (1.3.5: the food never leaves the picture, however it bounces: it turns after it)
+      _v.subVectors(pathAt(h.path, Math.max(t, h.path.s[0]), _b), this.pos); const l = _v.length(); _d.subVectors(this.look, this.pos); const m = _d.length();
+      if (l > 0.01 && m > 0.01) { const a = _v.angleTo(_d), max = lerp(0.7, 0.3, fly); if (a > max) this.look.copy(this.pos).addScaledVector(_d.divideScalar(m).lerp(_v.divideScalar(l), Math.min(1, (a - max) / a * 1.05)).normalize(), m); }
     }
     // a hit pushes the camera along with it and it settles (no shaking about)
     const R = this.r; cam.position.copy(this.pos).addScaledVector(R.pushD, R.push);
@@ -290,9 +299,10 @@ export class Director {
     const g = this.g, hl = this.hl, P = g.camera.position, keep = [c.a, s.h.b, s.h.a];
     _d.subVectors(on, P); const l = _d.length(); _d.divideScalar(l || 1);
     const inWay = (p, r) => { _x.subVectors(p, P); const z = _x.dot(_d); return _x.lengthSq() < (r + 1.3) ** 2 || (z > 0 && z < l + 0.4 && _x.addScaledVector(_d, -z).lengthSq() < r * r); };
+    if (s.type === 'throw') { const a = hl.actors[s.who]; if (a?.root.visible && _x.copy(a.pos).setY(a.pos.y + 1).distanceToSquared(P) < 2) a.root.visible = false; } // (past their shoulder, not through it)
     hl.actors.forEach((a, i) => { if (!keep.includes(i) && a.root.visible && inWay(_q.copy(a.pos).setY(a.pos.y + 1.05), 0.95)) { a.root.visible = false; a.glint.visible = false; } });
     const t = this.r.itemT = (this.r.itemT || 0) + this.r.realDt * 0.4;
     g.world.film((p, y) => inWay(_q.set(p.x, y, p.z), 1.3));
-    g.items.film(t, P, (p) => inWay(_q.copy(p).setY(p.y + 1.1), s.type === 'sweep' ? 0.1 : 1.35));
+    g.items.film(t, P, s.type === 'sweep' ? (p) => inWay(_q.copy(p).setY(p.y + 1.1), 0.1) : () => true); // (1.3.5: no food lying about in a play: the only food to look at is the one thrown)
   }
 }

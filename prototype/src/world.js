@@ -1694,7 +1694,7 @@ export class World {
     // --- spilled cereal round the fallen cereal box
     {
       const n = 46;
-      const rings = new THREE.InstancedMesh(paint(new THREE.TorusGeometry(1.1, 0.42, 5, 10), (px, py, pz, c) => c.copy(hue('#ffffff')).lerp(hue('#c98a4e'), clamp(Math.abs(pz) * 0.9 - 0.12 + 0.3 * bump(px * 4, py * 4, pz * 4), 0, 0.6))), m.foodMatte, n);
+      const rings = new THREE.InstancedMesh(paint(new THREE.TorusGeometry(1.1, 0.42, 5, 10), (px, py, pz, c) => c.copy(hue('#ffffff')).lerp(hue('#c98a4e'), clamp(Math.abs(pz) * 0.9 - 0.12 + 0.3 * bump(px * 4, py * 4, pz * 4), 0, 0.6))), withSeed(1, () => cloneMat(m.foodMatte)), n); // (1.3.5: a material of its own: shared with things drawn one by one, its shader was looked up again at every change over)
       const o = new THREE.Object3D(), tones = ['#ffbc4e', '#f0913a', '#ffd873'];
       withSeed(LAYOUT.cereal, () => {
         for (let i = 0, k = 0; i < n && k < 600; k++) {

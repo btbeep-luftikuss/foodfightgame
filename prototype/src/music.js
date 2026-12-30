@@ -128,6 +128,10 @@ export class Music {
       if ([0, 3, 6, 8, 11, 14].includes(s)) this._bass(t, root - 24 + P[0] + (s === 6 || s === 14 ? 12 : 0), sd * 2, 0.55);
       if (i % 4 === 2) this._stab(t, P.map((c) => root + c - 12), sd * 0.9, 0.09);
       for (const [st, n, len] of LEAD[(q.n || 0) % 4]) if (st === s) this._lead(t, root + n - 12, len * sd, 0.2);
+    } else if (q.sec === 'vs') { // (1.3.5) who, to whom: a chord for each, and a short roll into the play
+      if (i === 0 || i === 4) { this._kick(t, 0.8); chord(t, sd * 3, 0.11); this._bass(t, root - 24 + P[0], sd * 3, 0.5); }
+      if (left <= 4) this._snare(t, 0.1 + (4 - left) * 0.06);
+      this._hat(t, i % 4 ? 0.04 : 0.08);
     } else if (q.sec === 'card') { // the best one's card: a heartbeat, and a long climb
       if (i === 0) { this._crash(t, 0.35); this._boom(t, 0.9); chord(t, sd * 6, 0.14); this._riser(t, left * sd, 0.3); }
       if (i % 8 === 0 || i % 8 === 2) this._kick(t, i % 8 ? 0.55 : 0.85);

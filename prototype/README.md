@@ -63,6 +63,16 @@ You play one Tiny Titan against 11 bots across the whole Grand Kitchen. You drop
 
 ## Run it
 
+**Version 1.3.5: highlights you can follow, health bars that work, fewer long frames** (`src/director.js`, `src/highlights.js`, `src/cinema.js`, `src/hud.js`, `src/music.js`, `src/human.js`, `src/skins.js`, `src/core.js`, `src/rotten.js`)
+
+- **Every play is told the same way.** A card on the paint: which play it is, what to look out for, who throws what at whom, with their faces. Then one unbroken picture: over the thrower's shoulder with the target in view, on behind the food as it flies. Then one cut to the side, where it lands. It was cut into up to seven pictures, and it began with hits by others. At most 5 plays (6 before), and the result stays longer.
+- **Two colours all the way through**: the star of the play is gold, the target red: on the card, over their heads, in the line at the bottom, and as a line round them in the picture. The world behind is a little quieter and darker (`Cinema._who`: their shapes drawn once more, by themselves). On Low there are rings at their feet instead.
+- **Only what belongs to the play**: no food lying about, no throws or splashes by others. One line of words at the bottom that stays put, one word up top. The progress bar has a piece for each play.
+- **Health bars in the reel turned all white** and stayed so on devices with "Reduce motion" on: a white cover was only taken away by an animation, and those are off there. The bars are drawn by the game itself now, and nothing on them is white. Titans whose own colour is nearly white get a colour from their outfit (`barColor`).
+- **Bugs fixed**: the camera of a close-up began in the wrong place and swung over; Titans stayed white through a slow-motion hit; one food was named for a double made with two; the small foods (a berry, a grape, a slice) had no picture.
+- **Menu and text animations** (Settings): as the device says, all of them, or fewer.
+- **Smoother**: outfits, faces and the menu's pictures are made a few milliseconds a frame instead of all at once, the Rotten's mushrooms take a third of the time (43 to 15 ms on the test computer), and the checks for walls no longer leave rubbish behind to be cleared away.
+
 **Version 1.3.4: a save code, a clearer phone screen, livelier health bars in the reel** (`src/savecode.js`, new; `src/coins.js`, `src/teams.js`, `src/highlights.js`, `src/hud.js`, `src/hud-css.js`, `src/potwars.js`)
 
 - **Teams on phones**: one thin row at the very top, a coloured plate for each team with how many are still up (Squads: its splats; Pot Wars: the plate is the pot's health). No names. On a PC it is as it was.
