@@ -368,6 +368,9 @@ export class Spectator {
     const online = g.online && g.net, ready = online && g.net.ready;
     const play = online ? (ready ? 'Change loadout' : 'Play') : 'Play again', leave = online ? 'Leave room' : 'Menu';
     if (this.playBtn.textContent !== play) this.playBtn.textContent = play;
+    // (1.3.4) back in a few seconds: no 'Play again' to press by mistake (it threw the match away)
+    const P = this.game.player, soon = !online && !!P && !P.alive && P.respawnAt > 0 && this.game.state !== 'over';
+    if (this.playBtn.hidden !== soon) this.playBtn.hidden = soon;
     if (this.leaveBtn.textContent !== leave) this.leaveBtn.textContent = leave;
     this.playBtn.classList.toggle('go', !ready);
     for (const b of $('spec-cams').children) b.setAttribute('aria-pressed', String(b.dataset.cam === this.mode));

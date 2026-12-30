@@ -487,8 +487,9 @@ export class Rot {
       document.body.append(el);
       el.hidden = true;
     }
+    const P = this.game.player, s = P.respawnAt > 0 ? Math.max(1, Math.ceil(P.respawnAt - this.game.time)) : 0;
+    if (this.cardsIn !== s) { this.cardsIn = s; this.cards.querySelector('p').textContent = s ? `Come back in ${s} s as` : 'Come back as'; } // (1.3.4)
     if (!this.cards.hidden) return;
-    const P = this.game.player;
     this.cards.hidden = false; this.wasMould = P.rotKind === 0; this.cards.querySelector('small').hidden = !this.wasMould;
     if (this.wasMould) this._pressed(0); else this._choose(this.pick > 0 ? this.pick : P.rotKind || 1, true);
   }

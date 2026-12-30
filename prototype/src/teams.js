@@ -78,20 +78,26 @@ export function renderTeamBar(game, el, state) {
   const n = teamCount(game.teamSize), me = game.player?.team;
   if (!n || !el) { if (el && !el.hidden) el.hidden = true; return; }
   el.hidden = false;
-  const P = game.pots.active ? game.pots : null;
+  const P = game.pots.active ? game.pots : null, touch = !!game.input?.isTouch;
   const rows = [];
   for (let t = 0; t < n; t++) {
     const T = TEAMS[t];
     const up = game.actors.filter((a) => a.team === t && a.alive).length;
     const pot = P?.pots[t];
     const out = P ? !P.teamAlive(t) : up === 0 && !game.arena?.active;
+    if (touch) { // (1.3.4) on a phone: a row of little plates along the top edge, in the teams' colours, no names. How many are
+      // up (Squads: the team's splats); in Cooking Pot Wars the plate is as full as the pot is whole, empty until it's down.
+      const full = pot ? (pot.placed && pot.alive ? pot.hp / pot.maxHp : 0) : 1, n = game.arena?.squads ? game.arena.teamScore(t) : up;
+      rows.push(`<li class="${out ? 'out' : ''}${t === me ? ' me' : ''}" style="--c:${T.color}" title="${T.name}"><i style="transform:scaleX(${full.toFixed(2)})"></i><b>${out ? '✕' : n}</b></li>`);
+      continue;
+    }
     let mid = '';
     if (game.arena?.squads) mid = `<b class="tscore">${game.arena.teamScore(t)}</b>`; // (0.54: Squads: the team's splats)
     if (pot) mid = !pot.placed ? '<em>placing…</em>' : pot.alive ? `<span class="php"><i style="width:${(pot.hp / pot.maxHp * 100).toFixed(0)}%"></i></span>${pot.captures ? `<small>Lv ${1 + pot.captures}</small>` : ''}` : out ? '' : '<em>pot gone</em>';
     rows.push(`<li class="${out ? 'out' : ''}${t === me ? ' me' : ''}" style="--c:${T.color}"><i></i><b>${T.short}</b>${mid}<small>${up}/${game.teamSize}</small></li>`);
   }
-  const head = P && P.setup ? `<p>Place your pot: press <kbd>G</kbd> · ${Math.max(0, Math.ceil(P.setupLeft()))} s</p>` : '';
-  const html = head + `<ul>${rows.join('')}</ul>`;
+  const head = P && P.setup && !touch ? `<p>Place your pot: press <kbd>G</kbd> · ${Math.max(0, Math.ceil(P.setupLeft()))} s</p>` : '';
+  const html = head + `<ul${touch ? ' class="plates"' : ''}>${rows.join('')}</ul>`;
   if (html !== state.html) { state.html = html; el.innerHTML = html; }
 }
 

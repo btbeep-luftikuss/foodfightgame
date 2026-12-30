@@ -56,6 +56,7 @@ export class HUD {
   constructor(icons, input, sfx = null) {
     this.icons = icons; this.input = input; this.sfx = sfx;
     this.el = $('hud');
+    this.fonts = 0; document.fonts?.ready?.then(() => { this.fonts = 1; }); // (1.3.4: words are measured again in their own letters)
     const plate = (parent, i, key, label, pick) => {
       const b = document.createElement('button');
       b.className = 'slot empty';
@@ -179,7 +180,7 @@ export class HUD {
     if (!game.online && !game.arena?.active && !$('scoresBtn').hidden) $('scoresBtn').hidden = $('scores').hidden = true;
     if (this.lastTide !== tt + ico + urgent) {
       this.lastTide = tt + ico + urgent;
-      $('tideText').textContent = tt; tog($('hud'), 'longpill', tt.length > 8);
+      $('tideText').textContent = tt;
       $('tideIco').className = `ico ${ico}`;
       $('tideSeg').title = tip;
       tog($('tide'), 'urgent', urgent); tog($('tide'), 'fx-getin', tt.startsWith('Get in'));
@@ -187,6 +188,16 @@ export class HUD {
     }
     const alive = String(game.aliveCount());
     if ($('alive').textContent !== alive) $('alive').textContent = alive;
+    // (1.3.4) a phone held upright: your health bar is as wide as the pill leaves room for, or goes below it (a long pill)
+    const pk = this.input.isTouch ? `${innerWidth} ${tt} ${alive} ${$('kills').textContent} ${this.fonts} ${game.spectator?.active}` : '';
+    if (this.pillKey !== pk) {
+      const r = pk && $('tide').getBoundingClientRect();
+      if (!pk || r.width) {
+        const v = this.el.querySelector('.vitals'), room = pk ? r.left - v.getBoundingClientRect().left - 8 : 999, long = room < 92 && innerWidth <= 560;
+        this.pillKey = pk; tog(this.el, 'longpill', long); v.style.maxWidth = long || !pk ? '' : `${Math.floor(room)}px`;
+        tog(this.el, 'mapdown', !!pk && room < 14 + (innerWidth <= 560 ? Math.min(150, innerWidth * 0.4) : Math.min(165, innerWidth * 0.24))); // (watching: the map goes below it)
+      }
+    }
 
     if (a) {
       const kills = String(a.kills);
@@ -804,6 +815,7 @@ export class HUD {
     const bar = $('teamBar').hidden;
     if (this.barOff !== bar) { this.barOff = bar; this.stale = true; tog(this.el, 'fx-teams', !bar); }
     if (this.stale && (this.bannerT > 0 || this.toastT > 0)) this._place();
+    tog(this.el, 'fx-ban', this.bannerT > 0); // (1.3.4: a phone: what it would cover makes way)
   }
   toast(msg) {
     if (this.bannerT > 0) { this.lateToast = { msg, left: WAIT }; return; }
@@ -838,7 +850,7 @@ export class HUD {
   _place() {
     const T = $('teamBar'), S = $('scores'), b = $('banner'), t = $('toast'), r = this.rects[0];
     let v = T.hidden ? 0 : T.offsetTop + T.offsetHeight + 6;
-    if (this.W <= 560 && !S.hidden) v = Math.max(v, Math.round(S.getBoundingClientRect().bottom) + 6);
+    if (this.W <= 560 && !S.hidden && !this.input.isTouch) v = Math.max(v, Math.round(S.getBoundingClientRect().bottom) + 6);
     if (this.teamY !== v) { this.teamY = v; this.el.style.setProperty('--fx-team', `${v}px`); }
     this.stale = false; r.on = false;
     if (this.bannerT <= 0) return;

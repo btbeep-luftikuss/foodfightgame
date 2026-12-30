@@ -40,7 +40,7 @@ import { SplatWipe } from './splatwipe.js';
 import { readable } from './hud.js';
 
 const HZ = 15;                // frames a second
-const K = 15;                 // numbers per Titan per frame: x y z yaw pitch vx vy vz flags charge armT held hitFlash utensil health (0..1)
+const K = 17;                 // numbers per Titan per frame: x y z yaw pitch vx vy vz flags charge armT held hitFlash utensil health (0..1) glaze (0..1) full health
 const FL = { alive: 1, ground: 2, glide: 4, dash: 8, trip: 16, frozen: 32, rooted: 64, charging: 128, shield: 256, eating: 512, burning: 1024, rotten: 2048 };
 const KEEP = 9;               // seconds of the latest frames always kept (a throw can fly for 6 s)
 const SNIPE = 30;             // metres: a hit by a throw that flew this far is a snipe
@@ -212,6 +212,7 @@ export class Highlights {
       buf[o + 12] = a.hitFlash;
       buf[o + 13] = UTENSIL_IDS.indexOf(a.utensil); // (0.50) the utensil in their hand
       buf[o + 14] = clamp(a.hp / (a.maxHp || 200), 0, 1); // (1.1)
+      buf[o + 15] = clamp(a.glaze / 100, 0, 1); buf[o + 16] = a.maxHp || 200; // (1.3.4)
     });
     const proj = [];
     for (const p of g.projectiles.list) {
@@ -294,7 +295,7 @@ export class Highlights {
     else if (attacker === g.player && (amt >= 30 || rec.head || (pend && this._trick(rec) && amt >= 12))) this._bigHit(rec); // (a trick shot is worth seeing)
   }
 
-  _hit(rec) { return { tk: rec.t, tt: rec.launchT, ti: rec.ti ?? rec.t, b: this.idx.get(rec.victim), pid: rec.pid, path: rec.path || null, head: !!rec.head, dist: rec.dist, food: rec.food, u: rec.u || '', bank: rec.bank || 0, nth: rec.nth || 1 }; }
+  _hit(rec) { return { tk: rec.t, tt: rec.launchT, ti: rec.ti ?? rec.t, b: this.idx.get(rec.victim), pid: rec.pid, path: rec.path || null, head: !!rec.head, dist: rec.dist, food: rec.food, u: rec.u || '', bank: rec.bank || 0, nth: rec.nth || 1, amt: rec.amt || 0 }; }
   // (0.50) a throw's trick shots: banked off a wall (Rolling Pin, Spatula), on through another Titan (a piercing shot)
   _trick(rec) { return (rec?.bank ? 16 : 0) + ((rec?.nth || 1) > 1 ? 14 : 0); }
 
@@ -481,6 +482,8 @@ export class Highlights {
   first(a, b) { for (let t = a; t < b; t += 0.05) if (this.seen(t)) return t; return b; }
   steady(i, t) { const [j] = this._at(t), f = this.frames[j].a[i * K + 8]; return (f & FL.alive) !== 0 && (f & FL.ground) !== 0 && !(f & (FL.trip | FL.frozen | FL.dash | FL.glide)); }
   hpAt(i, t) { return this.frames[this._at(t)[0]].a[i * K + 14] ?? 1; } // (1.1) their health, 0..1; were they one of the Rotten?
+  glazeAt(i, t) { return this.frames[this._at(t)[0]].a[i * K + 15] || 0; } // (1.3.4) their honey shield, 0..1; their full health
+  fullAt(i, t) { return this.frames[this._at(t)[0]].a[i * K + 16] || 200; }
   rotAt(i, t) { return (this.frames[this._at(t)[0]].a[i * K + 8] & FL.rotten) !== 0; }
   _aliveAt(i, t) { const [j] = this._at(t); return (this.frames[j].a[i * K + 8] & FL.alive) !== 0; }
   yawAt(i, t) { const [j, k] = this._at(t), fr = this.frames, o = i * K + 3, A = fr[j].a, B = fr[Math.min(j + 1, fr.length - 1)].a; return angleLerp(A[o] ?? B[o] ?? 0, B[o] ?? A[o] ?? 0, k); }
@@ -918,19 +921,41 @@ class Reel {
     const s = this.seg.shot, h = s.h, c = this.clip, p = this.seg.pre, on = this.stage === 'clip' && s.type !== 'hero', cam = this.g.camera, W = innerWidth, H = innerHeight;
     const dodge = c.kind === 'dodge', who = [p ? p.a : dodge ? h.b : c.a, dodge ? c.a : h.b], rm = !!this.g.arena?.rottenMode;
     for (let k = 0; k < 2; k++) {
-      const el = this.tagEl[k], q = el._q ||= { name: el.querySelector('.name'), h: el.querySelector('.h'), was: el.querySelector('.fx-was') }, i = who[k], a = this.hl.actors[i];
+      const el = this.tagEl[k], q = el._q ||= { name: el.querySelector('.name'), h: el.querySelector('.h'), was: el.querySelector('.fx-was'), g: el.querySelector('.g'), num: el.querySelector('.rt-num'), bits: el.querySelector('.rt-bits') }, i = who[k], a = this.hl.actors[i];
       const down = k === 1 && !p && this.ko(i) && this.popped.has(h); let x = 0, y = 0, show = on && !!a && (down || a.root.visible);
       if (show) { _x.copy(a.pos).setY(a.pos.y + 2.15); if (down && s.B) _x.copy(s.B).setY(s.B.y + 1.1); _x.project(cam); // (one sent tumbling: where they stood)
         x = (_x.x * 0.5 + 0.5) * W; y = (0.5 - _x.y * 0.5) * H; show = _x.z < 1 && x > 24 && x < W - 24 && y > H * 0.11 + 30 && y < H * 0.86; }
-      if (el._on !== show) { el._on = show; el.hidden = !show; }
+      const back = show && !el._on; if (el._on !== show) { el._on = show; el.hidden = !show; }
       if (!show) continue;
-      if (el._i !== i) { el._i = i; el._hp = -1; q.name.textContent = i === this.me ? 'You' : this.hl.meta[i]?.name || 'Titan'; }
+      if (back && el._q.num) this._mended(el); // (back in view: an old number doesn't fly again)
+      if (el._i !== i) { el._i = i; el._hp = -1; this._mended(el); q.name.textContent = i === this.me ? 'You' : this.hl.meta[i]?.name || 'Titan'; }
       el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -100%)`;
       const rot = rm && this.hl.rotAt(i, Math.min(this.t, h.tk - 0.05)), col = rm ? '#f0503a' : readable(this.hl.meta[i]?.color || '#fff');
       if (el._c !== col) { el._c = col; el.style.setProperty('--c', col); } if (el._r !== rot) { el._r = rot; el.classList.toggle('fx-rot', rot); }
       const got = this.popped.has(h) && k === 1 && !dodge, hp = Math.round((down ? 0 : got ? Math.min(this.hl.hpAt(i, this.t), this.hl.hpAt(i, h.tk + 0.1)) : this.hl.hpAt(i, k ? Math.min(this.t, h.ti - 0.04, h.tk - 0.04) : this.t)) * 100);
-      if (el._hp !== hp) { const cut = el._hp < 0 || hp > el._hp; el._hp = hp; q.h.style.width = `${hp}%`; q.was.style.transition = cut ? 'none' : ''; q.was.style.width = `${hp}%`; } // (white: what it just lost, draining after it)
+      if (el._hp !== hp) { // (white: what it just lost, draining after it; 1.3.4: with a jolt, the number, and the bar bursting on a splat)
+        const hit = !k || dodge ? null : p ? (this.popped.has(p) ? p : null) : got ? h : null, now = hit && el._hit !== hit; // (its number counts once)
+        const cut = el._hp < 0 || hp > el._hp || (back && !now), lost = el._hp - hp; el._hp = hp; q.h.style.width = `${hp}%`; q.was.style.transition = cut ? 'none' : ''; q.was.style.width = `${hp}%`;
+        if (hit) el._hit = hit;
+        if (cut) this._mended(el); else if (lost >= 2) this._tagHit(el, lost, down, now ? hit.amt : 0, this.hl.fullAt(i, h.tk - 0.1), hit || h);
+      }
+      const gl = down ? 0 : Math.round(this.hl.glazeAt(i, k && !got ? Math.min(this.t, h.tk - 0.05) : this.t) * 50) * 2, low = hp > 0 && hp <= 30;
+      if (el._g !== gl) { el._g = gl; q.g.style.width = `${gl}%`; } if (el._low !== low) { el._low = low; el.classList.toggle('low', low); }
     }
+  }
+  // (1.3.4) A bar as it was before any hit; and one that has just lost `lost` percent: it jolts and flashes, and what
+  // it took flies off it (quick ones add up). A splat: the bar bursts into bits in the food's colours.
+  _mended(el) { el.classList.remove('jolt', 'ko'); el._q.num.classList.remove('on'); el._q.bits.textContent = ''; el._sum = 0; }
+  _tagHit(el, lost, ko, amt, full, h) {
+    const q = el._q, now = performance.now(), n = Math.round(amt || lost / 100 * full);
+    el._sum = now - (el._at || 0) < 500 ? el._sum + n : n; el._at = now;
+    el.classList.remove('jolt'); q.num.classList.remove('on'); void el.offsetWidth;
+    q.num.textContent = `-${el._sum}`; q.num.classList.toggle('crit', ko || !!h.head); q.num.classList.add('on'); el.classList.add('jolt');
+    if (!ko) return;
+    const cols = PALETTE[BURST[h.food || this.clip.food] || 'tomato'] || PALETTE.tomato;
+    q.bits.innerHTML = Array.from({ length: 12 }, (_, i) => { const a = (i / 12 + Math.random() * 0.06) * Math.PI * 2, r = 2.4 + Math.random() * 2.6;
+      return `<i style="left:${8 + (i % 6) * 17}%;--x:${(Math.cos(a) * r).toFixed(2)}em;--y:${(Math.sin(a) * r * 0.7 - 1.4).toFixed(2)}em;--r:${Math.round(Math.random() * 540 - 270)}deg;--b:${i % 3 ? `#${cols[i % 2 ? 0 : 1 % cols.length].getHexString()}` : '#fff'}"></i>`; }).join('');
+    el.classList.add('ko');
   }
   _pop(word, kind = '', flash = 0.75) {
     const p = this.el('reel-pop');
@@ -1100,7 +1125,7 @@ class Reel {
     this._events(this.evT, p.ti); this.evT = Math.max(this.evT, p.ti);
     const kind = BURST[p.food] || 'tomato';
     this.emitting = true; g.fx.burst(kind, at, 0.9); this.emitting = false;
-    this._pop(`${p.head ? 'Direct hit ' : ''}-${Math.round(p.amt)}`, 'pre');
+    if (!this.tagEl[1]._on) this._pop(`${p.head ? 'Direct hit ' : ''}-${Math.round(p.amt)}`, 'pre'); else if (p.head) this._pop('Direct hit', 'pre'); // (1.3.4: the number flies off their bar)
     this._jolt(this.seg.shot, 0.35); this.flash = 0.12;
     const v = this.hl.actors[p.b]; v.bodySplat?.(p.food, this.hl.actors[p.a], p.amt >= 30); v.flinch?.(this.hl.actors[p.a], p.amt);
     this._sfx('thud', at, 0.75);

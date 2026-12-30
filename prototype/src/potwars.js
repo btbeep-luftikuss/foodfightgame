@@ -118,7 +118,7 @@ export class PotWars {
     Object.assign(g.tide, { r: 330, phase: g.tide.phases.length, mode: 'wait', t: 0, to: null }); // no Soap Tide
     g.world.setTide(0, 0, 330);
     if (g.player?.team != null && (g.player.alive || !g.online)) {
-      g.hud.banner('Cooking Pot Wars', `You're on ${TEAMS[g.player.team].name}. Press G where you want your team's pot (30 s)`, 4);
+      g.hud.banner('Cooking Pot Wars', `You're on ${TEAMS[g.player.team].name}. ${g.input.isTouch ? 'Tap Place pot where you want it' : 'Press G where you want your team\'s pot'} (30 s)`, 4);
     }
   }
   _setHp(a) { a.maxHp = POT_HP; a.hp = POT_HP; }

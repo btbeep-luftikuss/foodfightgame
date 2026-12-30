@@ -12,6 +12,7 @@ import { Daily } from './challenges.js';
 import { Tips } from './tips.js';
 import { FOODS, FOOD_IDS, makeFoodMesh, setFoodShadows } from './foods.js';
 import { SKINS, SKIN_BY_ID, RARITY, PACKS } from './skins.js';
+import { makeCode, readCode } from './savecode.js';
 import { Wallet, Records, nextBox, boxOdds, boxOf, matchReward } from './coins.js';
 import { ROT, ROT_SIDES } from './arena.js';
 import { titanPreview } from './actors.js';
@@ -347,6 +348,7 @@ async function boot() {
     const df = document.getElementById('daily-float'); if (df) df.hidden = name !== 'home';
     if (name === 'locker') { $('locker').hidden = false; openStage(); } else { closeStage(); if (tryId) { tryId = null; renderLocker(); } }
     if (name === 'play') placeSettings(false);
+    if (name === 'save') { renderSave(); saveSay('You keep every skin you already have here.'); $('save-enter').value = ''; }
     if (name === 'online') { placeSettings(true); onlineHelp(); }
     panel.scrollTop = 0;
     const focus = name === 'online' ? $('nick') : document.querySelector(`.screen[data-screen="${name}"] .back`) || $('quick');
@@ -476,8 +478,41 @@ async function boot() {
     renderLocker();
     showOnStage(tryId || skinId);
   });
-  wallet.onChange = () => renderLocker();
-  renderLocker();
+  // (1.3.4) The save code (savecode.js): yours to copy, and a box to type one in from another device
+  const names = (l) => (l.length > 1 ? `${l.slice(0, -1).join(', ')} and ${l.at(-1)}` : l[0]);
+  const renderSave = () => {
+    const n = SKINS.filter((s) => s.pack && wallet.owned.has(s.id)).length;
+    $('save-coins').innerHTML = coins(wallet.coins);
+    $('save-has').innerHTML = `Your code for <b>${fmt(wallet.coins)} coins</b> and <b>${n ? `${n} box skin${n > 1 ? 's' : ''}` : 'your skin'}</b>:`;
+    $('save-code').value = makeCode({ coins: wallet.coins, spent: wallet.spent, owned: [...wallet.owned], skin: skinId });
+  };
+  const saveSay = (text, how = '') => { const p = $('save-say'); p.textContent = text; p.className = how; };
+  $('save-copy').addEventListener('click', async () => {
+    const box = $('save-code'), b = $('save-copy');
+    let ok = false;
+    try { await navigator.clipboard.writeText(box.value); ok = true; } catch { /* no clipboard here: the old way */ }
+    if (!ok) { box.focus(); box.setSelectionRange(0, 99); try { ok = document.execCommand('copy'); } catch { /* neither */ } }
+    b.textContent = ok ? 'Copied!' : 'Hold to copy'; setTimeout(() => { b.textContent = 'Copy'; }, 2200);
+  });
+  $('save-code').addEventListener('click', () => $('save-code').setSelectionRange(0, 99));
+  $('save-in').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const c = readCode($('save-enter').value);
+    if (c.error) {
+      return saveSay({ empty: 'Type the code from your other device first.', short: `That code is too short: ${c.n} of 20 letters and numbers.`, long: `That code is too long: it has 20 letters and numbers, this has ${c.n}.`,
+        wrong: 'That code is not right. Check it letter by letter: one is wrong.', newer: 'That code is from a newer version of the game. Reload this page and try again.' }[c.error], 'err');
+    }
+    const r = wallet.absorb(c), more = r.now - r.before;
+    if (skinId === 'chef' && c.skin !== 'chef' && wallet.owns(c.skin)) wear(c.skin); // (a new device: dressed as on the other)
+    renderLocker(); renderSave();
+    $('save-enter').value = '';
+    if (!more && !r.skins.length) return saveSay('That code works, but everything in it is here already.', 'ok');
+    const got = [more > 0 ? `${fmt(more)} coins` : '', ...r.skins.map((id) => SKIN_BY_ID[id].name)].filter(Boolean);
+    saveSay(`Welcome back! You got ${names(got)}.${more < 0 ? ` You have ${fmt(r.now)} coins now: the rest was spent on your other device.` : ''}`, 'ok');
+    sfx.play('coin', null, 1);
+  });
+  wallet.onChange = () => { renderLocker(); renderSave(); };
+  renderLocker(); renderSave();
 
   // (0.76, 0.77) Opening a box. It drops in and lands; you tap it to crack it (three cracks; it cracks
   // itself if you wait). Light leaks out of the cracks in a colour that climbs toward the skin's rarity

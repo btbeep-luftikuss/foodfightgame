@@ -350,6 +350,11 @@ body { background: radial-gradient(120% 90% at 70% 40%, #f7e3bf 0, #dcae7c 55%, 
 .locker-buy { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; background: #00000030; border-radius: 12px; padding: 10px 12px; }
 .locker-buy p { flex: 1 1 180px; }
 .coin-help { font-size: 12px !important; }
+.save-go { justify-self: start; }
+.save-code { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .save-code input { flex: 1 1 300px; width: 100%; box-sizing: border-box; min-width: 0; padding: 9px 4px; font-family: ui-monospace, Menlo, Consolas, monospace; font-weight: 700; font-size: clamp(13px, 4.4vw, 19px); text-align: center; color: var(--butter); } .save-code .btn { flex: 0 0 auto; }
+@media (max-width: 480px) { .save-code .btn { flex: 1 1 100%; } }
+#save-enter { font-family: ui-monospace, Menlo, Consolas, monospace; text-transform: uppercase; } #save-enter::placeholder { color: rgba(255,244,226,0.3); }
+#save-say.ok { color: #b9ff8f; font-weight: 700; } #save-say.err { color: #ffb3a6; font-weight: 700; } [data-screen="save"] .sub { margin: 0; }
 /* (0.76) skin boxes, Blooket style */
 .box { display: grid; gap: 10px; margin-top: 8px; padding: 12px; border-radius: 16px; border: 2px solid var(--b1); background: #2a1c33;
   background: linear-gradient(135deg, color-mix(in srgb, var(--b1) 30%, #22142a), #22142a 70%); }
@@ -1006,6 +1011,24 @@ kbd { font-family: var(--body); font-weight: 700; font-size: 11px; background: v
 .plate.reel-tag .name { font-size: clamp(14px, 2.6vh, 21px); font-weight: 900; text-shadow: 0 2px 3px #22142a, 0 0 8px #22142a, 0 0 2px #22142a; }
 .plate.reel-tag:not(.potplate) .mini, .plate.reel-tag.fx-rot:not(.potplate) .mini { width: clamp(60px, 11vh, 96px); height: clamp(8px, 1.3vh, 11px); border-radius: 6px; }
 .plate.reel-tag .fx-was { transition: width 0.55s ease-in 0.25s; }
+/* (1.3.4) the health bars' own effects: a jolt and a flash, the number off the end of it, a pulse when it's low, and bits when they're out */
+.rt-bar { position: relative; display: block; font-size: clamp(15px, 3.6vh, 30px); } .rt-bar .mini { transform-origin: 50% 60%; }
+.reel-tag .g { height: 34% !important; }
+.reel-tag.jolt .mini { animation: rt-jolt 0.42s cubic-bezier(.2,.8,.3,1); }
+.reel-tag.jolt .mini::after { content: ""; position: absolute; inset: 0; background: #fff; animation: rt-flash 0.3s ease-out both; }
+.reel-tag.low .h { animation: rt-low 0.5s ease-in-out infinite alternate; }
+.rt-num { position: absolute; left: 100%; top: 50%; opacity: 0; font-family: var(--display); font-weight: 400; font-size: 1.15em; line-height: 1; white-space: nowrap; color: #fff; -webkit-text-stroke: 0.24em #22142a; paint-order: stroke fill; }
+.rt-num.crit { color: var(--butter); font-size: 1.5em; }
+.rt-num.on { animation: rt-num 1.15s cubic-bezier(.15,.9,.3,1) both; }
+.reel-tag.ko .mini { animation: rt-burst 0.3s ease-out both; }
+.reel-tag.ko .name { opacity: 0.75; }
+.rt-bits i { position: absolute; top: 10%; width: 0.55em; height: 0.3em; border-radius: 0.1em; background: var(--b); box-shadow: 0 0 0 1.5px #22142a; opacity: 0; animation: rt-bit 0.85s cubic-bezier(.12,.75,.4,1) 0.1s both; }
+@keyframes rt-jolt { 0% { transform: scale(1.35, 1.7) rotate(-5deg); } 25% { transform: translate(5px, 1px) scale(1.18, 1.25) rotate(4deg); } 50% { transform: translate(-4px, 0) rotate(-2.5deg); } 75% { transform: translate(2px, 0) rotate(1deg); } }
+@keyframes rt-flash { from { opacity: 1; } to { opacity: 0; } }
+@keyframes rt-low { from { filter: brightness(0.85); } to { filter: brightness(1.7); } }
+@keyframes rt-num { 0% { opacity: 1; transform: translate(-60%, -50%) scale(2.1); } 16% { transform: translate(0.25em, -60%) scale(0.95); } 24% { transform: translate(0.3em, -64%) scale(1.06); } 70% { opacity: 1; } 100% { opacity: 0; transform: translate(0.55em, -170%) scale(1); } }
+@keyframes rt-burst { 0% { transform: scale(1.4, 1.9) rotate(-4deg); opacity: 1; background: #fff; } 45% { transform: scale(1.5, 1.4) rotate(3deg); opacity: 1; background: #fff; } 100% { transform: scale(1.75, 0.2); opacity: 0; } }
+@keyframes rt-bit { 0% { opacity: 1; transform: scale(1.3); } 60% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--x), calc(var(--y) + 2.4em)) rotate(var(--r)) scale(0.6); } }
 .reel-cap #reel-text b { font-weight: 900; }
 .reel-cap #reel-text b.nm { color: #fff; box-shadow: inset 0 -3px 0 var(--c); }
 .reel-cap #reel-text b.you { color: var(--butter); }
@@ -1324,6 +1347,7 @@ body.reeling #hud, body.reeling #touch, body.reeling #end, body.reeling #pause {
         <div id="locker-grid" class="locker-grid" role="group" aria-label="Your skins"></div>
         <div id="locker-packs"></div>
         <div id="box-open" class="box-open" hidden role="dialog" aria-label="Opening a skin box"></div>
+        <button class="btn ghost small save-go" type="button" data-go="save">Save code: take these to another device</button>
         <p class="coin-help">Earn coins in every match, vs bots or online: 10 for playing, 15 per splat, up to 44 for lasting, 60 for a win.</p>
       </div>
     </div>
@@ -1332,6 +1356,24 @@ body.reeling #hud, body.reeling #touch, body.reeling #end, body.reeling #pause {
     <div class="screen" data-screen="settings" hidden>
       <header class="scr-head"><button class="back" type="button" data-go="home" aria-label="Back to the main menu">‹ Back</button><h2>Settings</h2></header>
       <div id="gfx-menu" class="online gfx"></div>
+      <button class="btn ghost small save-go" type="button" data-go="save">Save code: your coins and skins on another device</button>
+    </div>
+
+    <!-- (1.3.4) the save code: the optional sign-in, with no account -->
+    <div class="screen" data-screen="save" hidden>
+      <header class="scr-head"><button class="back" type="button" data-go="home" aria-label="Back to the main menu">‹ Back</button><h2>Save code</h2><em id="save-coins" class="coinpill" title="Your coins"></em></header>
+      <div class="online">
+        <h3 class="sub">Take your coins and skins with you</h3>
+        <p id="save-has"></p>
+        <div class="save-code"><input id="save-code" readonly aria-label="Your save code" spellcheck="false"><button id="save-copy" class="btn small" type="button">Copy</button></div>
+        <p>Write it down or send it to yourself, then type it in on your other phone or computer. It holds what you have right now, so get a new one after you earn more. Anyone who has it gets your skins too.</p>
+      </div>
+      <form id="save-in" class="online">
+        <h3 class="sub">Have a code from another device?</h3>
+        <label for="save-enter">Save code<input id="save-enter" maxlength="60" placeholder="XXXXX-XXXXX-XXXXX-XXXXX" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false"></label>
+        <button class="btn" type="submit">Bring it here</button>
+        <p id="save-say" aria-live="polite">You keep every skin you already have here.</p>
+      </form>
     </div>
 
     <!-- how to play -->
@@ -1521,8 +1563,8 @@ body.reeling #hud, body.reeling #touch, body.reeling #end, body.reeling #pause {
   <div class="reel-lines"></div>
   <div id="reel-flash" class="reel-flash"></div>
   <canvas id="reel-paint" class="reel-paint"></canvas>
-  <div id="reel-tag-a" class="plate reel-tag" hidden><span class="name"></span><span class="mini"><i class="fx-was"></i><i class="h"></i></span></div>
-  <div id="reel-tag-b" class="plate reel-tag" hidden><span class="name"></span><span class="mini"><i class="fx-was"></i><i class="h"></i></span></div>
+  <div id="reel-tag-a" class="plate reel-tag" hidden><span class="name"></span><span class="rt-bar"><span class="mini"><i class="g"></i><i class="fx-was"></i><i class="h"></i></span><span class="rt-bits"></span><b class="rt-num"></b></span></div>
+  <div id="reel-tag-b" class="plate reel-tag" hidden><span class="name"></span><span class="rt-bar"><span class="mini"><i class="g"></i><i class="fx-was"></i><i class="h"></i></span><span class="rt-bits"></span><b class="rt-num"></b></span></div>
   <div id="reel-pop" class="reel-pop"></div>
   <div id="reel-dist" class="reel-dist"><b>0</b><span>m</span></div>
   <div id="reel-title" class="reel-title"></div>

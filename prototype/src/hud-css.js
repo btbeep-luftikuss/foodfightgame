@@ -101,14 +101,13 @@ const CSS = `
 @media (max-width: 560px) {
   .pill.fx-getin .seg:last-child { display: none; }
   #hud.fx-teams #feed li:nth-child(n+2) { display: none; } /* (the teams' bar is there) */
-  .touchui .pots { left: auto; right: 8px; transform: none; } .touchui .pots ul { max-width: 190px; }
   .toast, .touchui .toast { top: max(calc(96px + env(safe-area-inset-top, 0px)), var(--fx-team, 0px)); }
   .banner { top: max(calc(126px + env(safe-area-inset-top, 0px)), calc(var(--fx-team, 0px) + 30px)); gap: 3px; } .banner strong { font-size: 30px; } .banner span { font-size: 14px; border-radius: 14px; }
   .fx-title { font-size: 34px; } .fx-title.name { font-size: 27px; }
 }
 @media (max-height: 500px) {
   .banner { top: max(calc(58px + env(safe-area-inset-top, 0px)), var(--fx-team, 0px)); gap: 2px; }
-  .banner strong { font-size: clamp(22px, 5vw, 34px); text-shadow: 2px 3px 0 var(--tomato), 0 0 18px rgba(34, 20, 42, 0.7); }
+  .banner strong { font-size: clamp(20px, 4.1vw, 34px); text-shadow: 2px 3px 0 var(--tomato), 0 0 18px rgba(34, 20, 42, 0.7); }
   .banner span { font-size: 12px; padding: 2px 10px; max-width: calc(100vw - 370px); border-radius: 12px; }
   .toast { top: max(calc(56px + env(safe-area-inset-top, 0px)), var(--fx-team, 0px)); }
   .pots { top: calc(50px + env(safe-area-inset-top, 0px)); }
@@ -119,6 +118,42 @@ const CSS = `
 .touchui .fx-chip.help { padding-left: 11px; }
 .touchui .fx-yum { font-size: 16px; }
 @media (max-height: 500px) { .touchui .fx-chip { max-width: max(220px, calc(100vw - 604px)); font-size: 12px; gap: 5px; } .touchui .fx-chip .who i { display: none; } } /* (clear of the Dash button; the name before the word 'Splatted') */
+
+/* (1.3.4) a phone's teams: one row of coloured plates along the top edge; the rest of the top moves down a little */
+.touchui .pots { top: calc(3px + env(safe-area-inset-top, 0px)); }
+.pots .plates { flex-wrap: nowrap; gap: 4px; padding: 0; max-width: none; background: none; border-radius: 0; }
+.pots .plates li { position: relative; justify-content: center; box-sizing: border-box; width: 34px; height: 15px; overflow: hidden; border-radius: 5px; background: color-mix(in srgb, var(--c) 28%, #22142a); box-shadow: 0 0 0 1.5px var(--ink); }
+.pots .plates li > i { position: absolute; inset: 0; width: auto; height: auto; border-radius: 0; box-shadow: none; background: var(--c); transform-origin: 0 50%; transition: transform 0.25s; }
+.pots .plates li b { position: relative; font-size: 12px; line-height: 15px; color: #fff; text-decoration: none; -webkit-text-stroke: 3px #22142a; paint-order: stroke fill; }
+.pots .plates li.me { width: 42px; box-shadow: 0 0 0 2px #fff; } .pots .plates li.out b { text-decoration: none; }
+.touchui #hud.fx-teams .vitals, .touchui #hud.fx-teams .pill { top: calc(23px + env(safe-area-inset-top, 0px)); }
+.touchui #hud.fx-teams.longpill .vitals { top: calc(62px + env(safe-area-inset-top, 0px)); }
+.touchui #hud.fx-teams .feed { top: calc(62px + env(safe-area-inset-top, 0px)); }
+
+/* (1.3.4) phones: nothing on top of anything else (checked at 360 to 844 wide, in every mode) */
+#nameplates, #floaters { position: absolute; inset: 0; z-index: -1; } /* (names and numbers behind your own bars) */
+.touchui .scores, .touchui .feed { transition: opacity 0.15s; }
+.touchui .vitals { grid-template-columns: minmax(0, 1fr); } .touchui .scores { width: max-content; } .touchui .statuses { width: min(150px, 38vw); } /* (a wide scoreboard stretched your health bar under the pill) */
+.fx-eat { white-space: nowrap; }
+.touchui .tip { left: 10px; right: calc(152px + env(safe-area-inset-right, 0px)); bottom: calc(206px + env(safe-area-inset-bottom, 0px)); width: fit-content; max-width: none; margin-inline: 0 auto; padding: 7px 11px; transform: translateY(8px); } .touchui .tip.on { transform: none; }
+.touchui #hud.mapdown .mm { top: calc(50px + env(safe-area-inset-top, 0px)); } .touchui #hud.mapdown.fx-teams .mm { top: calc(60px + env(safe-area-inset-top, 0px)); }
+@media (max-width: 560px) {
+  .touchui #hud.spectating .feed { max-width: calc(100vw - min(150px, 40vw) - 36px); }
+  .touchui #hud.fx-ban .scores, .touchui #hud.fx-ban .scorebtn { opacity: 0; }
+  .touchui #hud.fx-ban .feed li:nth-child(n+3), .touchui #hud.longpill.fx-ban .feed li:nth-child(n+2) { display: none; }
+  .touchui #hud.longpill .banner { top: calc(150px + env(safe-area-inset-top, 0px)); }
+  .touchui #hud.spectating .banner { top: calc(184px + env(safe-area-inset-top, 0px)); }
+  .touchui #hud:not(.spectating) .feed { max-width: calc(100vw - min(150px, 38vw) - 34px); } .touchui .feed li { text-align: right; }
+  .touchui .tbtn.ladle { right: calc(23px + var(--sr)); bottom: calc(309px + var(--sb)); }
+}
+@media (max-height: 500px) {
+  .touchui .feed li:nth-child(n+3) { display: none; }
+  .touchui #hud.fx-teams .feed { top: calc(54px + env(safe-area-inset-top, 0px)); }
+  .touchui .tip { left: calc(138px + env(safe-area-inset-left, 0px)); right: calc(310px + env(safe-area-inset-right, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px)); margin-inline: auto; }
+  .touchui .tbtn.ladle { right: calc(188px + var(--sr)); bottom: calc(206px + var(--sb)); }
+}
+@media (max-height: 500px) and (max-width: 760px) { .touchui #hud.fx-ban .feed { opacity: 0; } }
+@media (max-width: 560px), (max-height: 500px) { body:has(.fx-kinds:not([hidden])) .spec-card { visibility: hidden; } }
 
 .touchui .chalpop { left: calc(14px + env(safe-area-inset-left, 0px)); right: auto; top: calc(76px + env(safe-area-inset-top, 0px)); max-width: 210px; font-size: 12px; padding: 5px 10px; }
 @media (max-height: 500px) { #hud.spectating .chalpop { left: auto; right: calc(14px + env(safe-area-inset-right, 0px)); top: calc(130px + env(safe-area-inset-top, 0px)) !important; } } /* (under the feed: the map and the watching card are on the left) */

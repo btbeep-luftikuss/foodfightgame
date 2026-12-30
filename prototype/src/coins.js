@@ -66,8 +66,31 @@ export class Wallet {
     let owned = [];
     try { owned = JSON.parse(read('tt-owned') || '[]'); } catch { /* fresh */ }
     this.owned = new Set(Array.isArray(owned) ? owned.filter((id) => SKIN_BY_ID[id]) : []);
+    // (1.3.4) Coins spent on boxes so far, for the save code; for a wallet from before, what its skins cost.
+    const s = parseInt(read('tt-spent'), 10);
+    this.spent = Number.isFinite(s) && s >= 0 ? Math.min(s, 1e7) : [...this.owned].reduce((t, id) => t + boxOf(SKIN_BY_ID[id].pack).price, 0);
     this.onChange = null;
-    if (read('tt-coins') === null) this._save();
+    if (read('tt-coins') === null || read('tt-spent') === null) this._save();
+    // (1.3.4) the game open in two tabs: they share the wallet, instead of the last one to save undoing the other
+    try { addEventListener('storage', (e) => { if (e.key === 'tt-owned' || e.key === null) this._reload(); }); } catch { /* no window */ }
+  }
+  _reload() {
+    const c = parseInt(read('tt-coins'), 10), s = parseInt(read('tt-spent'), 10);
+    if (Number.isFinite(c) && c >= 0) this.coins = Math.min(c, 1e7);
+    if (Number.isFinite(s) && s >= 0) this.spent = Math.min(s, 1e7);
+    try { const o = JSON.parse(read('tt-owned') || '[]'); if (Array.isArray(o)) for (const id of o) if (SKIN_BY_ID[id]) this.owned.add(id); } catch { /* as it was */ }
+    this.onChange?.();
+  }
+  // (1.3.4) Bring in a save code's { coins, spent, owned } (savecode.js): every skin of either; of what was earned and of
+  // what was spent, the higher. Coins had = the welcome gift + earned - spent. → { coins: before, now, skins: new ones }
+  absorb({ coins = 0, spent = 0, owned = [] }) {
+    const before = this.coins, skins = owned.filter((id) => SKIN_BY_ID[id]?.pack && !this.owned.has(id));
+    const had = Math.max(this.coins + this.spent, coins + spent);
+    this.spent = Math.max(this.spent, spent);
+    this.coins = Math.max(0, Math.min(1e7, had - this.spent));
+    for (const id of skins) this.owned.add(id);
+    this._save();
+    return { before, now: this.coins, skins };
   }
   owns(id) { return !!SKIN_BY_ID[id] && (!SKIN_BY_ID[id].pack || this.owned.has(id)); }
   earn(n) { if (n > 0) { this.coins = Math.min(1e7, this.coins + Math.round(n)); this._save(); } }
@@ -77,6 +100,7 @@ export class Wallet {
     if (!B || this.coins < B.price || this.boxDone(packId)) return null;
     const skin = rollBox(packId, rnd), fresh = !this.owned.has(skin.id), refund = fresh ? 0 : DUPE_COINS[skin.rarity];
     this.coins = this.coins - B.price + refund;
+    this.spent += B.price - refund;
     this.owned.add(skin.id);
     this._save();
     return { skin, fresh, refund };
@@ -84,6 +108,7 @@ export class Wallet {
   boxDone(packId) { return packSkins(packId).every((s) => this.owned.has(s.id)); } // (every skin in it: no more opening)
   _save() {
     write('tt-coins', String(this.coins));
+    write('tt-spent', String(this.spent));
     write('tt-owned', JSON.stringify([...this.owned]));
     this.onChange?.();
   }
