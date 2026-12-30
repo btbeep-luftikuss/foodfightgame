@@ -13,7 +13,7 @@ import { Tips } from './tips.js';
 import { FOODS, FOOD_IDS, makeFoodMesh, setFoodShadows } from './foods.js';
 import { SKINS, SKIN_BY_ID, RARITY, PACKS } from './skins.js';
 import { makeCode, readCode } from './savecode.js';
-import { Wallet, Records, nextBox, boxOdds, boxOf, matchReward } from './coins.js';
+import { Wallet, Records, nextBox, boxOf, matchReward, packSkins, DONE_COINS, GIFTS, LEVEL_COINS, FREE_BOX_EVERY, LUCKY } from './coins.js';
 import { ROT, ROT_SIDES } from './arena.js';
 import { titanPreview } from './actors.js';
 import { readable as okColor } from './feel.js';
@@ -344,7 +344,7 @@ async function boot() {
   const panel = document.querySelector('.menu-panel');
   function showScreen(name) {
     for (const el of document.querySelectorAll('.screen')) el.hidden = el.dataset.screen !== name;
-    if (name === 'home') game.renderDaily?.(); // (0.89: the daily challenges, up to date)
+    if (name === 'home') { game.renderDaily?.(); renderGift(); } // (0.89: the daily challenges, up to date)
     const df = document.getElementById('daily-float'); if (df) df.hidden = name !== 'home';
     if (name === 'locker') { $('locker').hidden = false; openStage(); } else { closeStage(); if (tryId) { tryId = null; renderLocker(); } }
     if (name === 'play') placeSettings(false);
@@ -432,17 +432,23 @@ async function boot() {
   };
   // (0.76) Skin boxes, Blooket style: what's in each box and how likely each skin is (tap one to try it on)
   const boxArt = (B, big = false) => `<div class="box-art${big ? ' big' : ''}" style="--b1:${B.color};--b2:${B.color2}"><i class="box-lid"></i><i class="box-body"><img ${pic(B.icon)} alt=""></i></div>`;
+  // (1.4) your level: a chip on the menu, a line with its bar in the Locker
+  const levelChip = (L) => `<span>Level ${L.level}</span><i class="bar"><i style="width:${Math.round(L.k * 100)}%"></i></i>`;
+  const nextReward = (n) => (n % FREE_BOX_EVERY === 0 ? 'a free Skin Box' : `${LEVEL_COINS} coins`);
+  const levelLine = (L) => `<b>Level ${L.level}</b><small>${fmt(L.need - L.have)} coins to level ${L.level + 1}: ${nextReward(L.level + 1)}</small><i class="bar"><i style="width:${Math.round(L.k * 100)}%"></i></i>`;
   const pct = (x) => (x >= 10 ? x.toFixed(0) : x >= 1 ? x.toFixed(1) : x.toFixed(2)).replace(/\.0+$/, '') + '%';
   function renderLocker() {
     lockerGrid.innerHTML = SKINS.filter((s) => wallet.owns(s.id)).map(card).join('');
-    packsEl.innerHTML = '<p class="step-sub"><b>Skin boxes</b> · open one for a random skin; rarer skins turn up less often, and a skin you already have pays coins back</p>' + PACKS.map((B) => {
-      const odds = boxOdds(B.id), have = odds.filter(([sk]) => wallet.owns(sk.id)).length, done = have === odds.length;
+    packsEl.innerHTML = '<p class="step-sub"><b>Skin boxes</b> · open one for a random skin. One you already have pays coins back, and you never get more than 2 of those in a row from a box</p>' + PACKS.map((B) => {
+      const all = packSkins(B.id), odds = new Map(wallet.odds(B.id).map(([sk, x]) => [sk.id, x])), have = all.filter((sk) => wallet.owns(sk.id)).length, done = have === all.length;
+      const sure = wallet.sureIn(B.id), free = wallet.free > 0, poor = !free && wallet.coins < B.price;
       return `<section class="box" data-box="${B.id}" style="--b1:${B.color};--b2:${B.color2}">`
-        + `<div class="box-top">${boxArt(B)}<div class="box-info"><h3>${B.name}</h3><p>${B.desc} <b>${have}/${odds.length} collected</b></p>`
+        + `<div class="box-top">${boxArt(B)}<div class="box-info"><h3>${B.name}</h3><p>${B.desc} <b>${have}/${all.length} collected</b></p>`
         + (done ? '<span class="box-done">Complete! Every skin in this box is yours</span>'
-          : `<button type="button" class="btn" data-open="${B.id}" ${wallet.coins < B.price ? 'disabled' : ''}>Open · ${coins(B.price)}</button>${wallet.coins < B.price ? `<small>${fmt(B.price - wallet.coins)} more coins to go</small>` : ''}`)
+          : `<button type="button" class="btn${free ? ' free' : ''}" data-open="${B.id}" ${poor ? 'disabled' : ''}>${free ? 'Open for free' : `Open · ${coins(B.price)}`}</button>${poor ? `<small>${fmt(B.price - wallet.coins)} more coins to go</small>` : ''}`
+            + `<small class="box-luck${sure || !have ? '' : ' sure'}">${!have ? 'The first one is always a new skin' : sure ? `A new skin for sure ${sure === 1 ? 'within 2 boxes' : `within ${sure + 1} boxes`}` : '★ The next one is a new skin for sure!'}</small>`)
         + '</div></div><div class="box-odds">'
-        + odds.map(([sk, x]) => `<button type="button" data-id="${sk.id}" aria-pressed="false" class="${wallet.owns(sk.id) ? 'got' : ''}${sk.rarity === 'mythic' ? ' mythic' : ''}" style="--rar:${RARITY[sk.rarity].color}" title="${sk.desc}"><img ${pic(`skin:${sk.id}`)} alt=""><b>${sk.name}</b><small>${RARITY[sk.rarity].name} · ${pct(x)}</small></button>`).join('')
+        + all.map((sk) => `<button type="button" data-id="${sk.id}" aria-pressed="false" class="${wallet.owns(sk.id) ? 'got' : ''}${sk.rarity === 'mythic' ? ' mythic' : ''}" style="--rar:${RARITY[sk.rarity].color}" title="${sk.desc}"><img ${pic(`skin:${sk.id}`)} alt=""><b>${sk.name}</b><small>${RARITY[sk.rarity].name}${done ? '' : ` · ${pct(odds.get(sk.id) || 0)}`}</small></button>`).join('')
         + '</div></section>';
     }).join('');
     const shown = tryId || skinId;
@@ -450,13 +456,17 @@ async function boot() {
     const s = SKIN_BY_ID[shown];
     $('locker-now').innerHTML = `${tryId ? 'Trying on' : 'Wearing'} <b style="color:${RARITY[s.rarity].color}">${s.name}</b>: ${s.desc}`;
     if (tryId) {
-      const B = boxOf(s.pack), x = boxOdds(s.pack).find(([sk]) => sk.id === tryId)?.[1] || 0;
+      const B = boxOf(s.pack), x = wallet.odds(s.pack).find(([sk]) => sk.id === tryId)?.[1] || 0, free = wallet.free > 0;
       buyEl.hidden = false;
-      buyEl.innerHTML = `<p>${s.name} is in the <b>${B.name}</b>: a ${pct(x)} chance each time you open it.</p>`
-        + `<button type="button" class="btn" data-open="${B.id}" ${wallet.coins < B.price ? 'disabled' : ''}>Open the ${B.name} · ${coins(B.price)}</button><button type="button" class="btn ghost" data-untry>Back to ${SKIN_BY_ID[skinId].name}</button>`;
+      buyEl.innerHTML = `<p>${s.name} is in the <b>${B.name}</b>: a ${pct(x)} chance in the next one.</p>`
+        + `<button type="button" class="btn" data-open="${B.id}" ${!free && wallet.coins < B.price ? 'disabled' : ''}>Open the ${B.name} · ${free ? 'free' : coins(B.price)}</button><button type="button" class="btn ghost" data-untry>Back to ${SKIN_BY_ID[skinId].name}</button>`;
     } else { buyEl.hidden = true; buyEl.innerHTML = ''; }
     $('locker-coins').innerHTML = coins(wallet.coins);
-    $('home-coins').innerHTML = coins(wallet.coins);
+    $('home-coins').innerHTML = coins(wallet.coins) + (wallet.free ? ` <u class="freebox">${wallet.free > 1 ? `${wallet.free} free boxes` : 'Free box!'}</u>` : '');
+    const lv = wallet.level();
+    $('home-level').innerHTML = levelChip(lv); $('locker-level').innerHTML = levelLine(lv);
+    $('to-boxes').innerHTML = wallet.free ? `Skin Boxes · <b>${wallet.free} free!</b>` : 'Skin Boxes'; $('to-boxes').classList.toggle('ghost', !wallet.free);
+    $('save-free').hidden = !wallet.free;
     $('locker-open').querySelector('span').textContent = `Skins · wearing ${SKIN_BY_ID[skinId].name}`;
   }
   const wear = (id) => {
@@ -511,7 +521,7 @@ async function boot() {
     saveSay(`Welcome back! You got ${names(got)}.${more < 0 ? ` You have ${fmt(r.now)} coins now: the rest was spent on your other device.` : ''}`, 'ok');
     sfx.play('coin', null, 1);
   });
-  wallet.onChange = () => { renderLocker(); renderSave(); };
+  wallet.onChange = () => { renderLocker(); renderSave(); renderGift(); };
   renderLocker(); renderSave();
 
   // (0.76, 0.77) Opening a box. It drops in and lands; you tap it to crack it (three cracks; it cracks
@@ -529,14 +539,14 @@ async function boot() {
   const fxc = { cv: null, x: null, parts: [], raf: 0, last: 0 };
   function fxLoop(now) {
     const { cv, x } = fxc;
-    if (!cv || !boxing) { fxc.raf = 0; return; }
+    if (!cv || !cv.isConnected) { fxc.raf = 0; return; }
     fxc.raf = requestAnimationFrame(fxLoop);
     const dt = Math.min(0.05, (now - (fxc.last || now)) / 1000); fxc.last = now;
     const pr = Math.min(2, devicePixelRatio || 1), W = innerWidth, H = innerHeight;
     if (cv.width !== Math.round(W * pr) || cv.height !== Math.round(H * pr)) { cv.width = Math.round(W * pr); cv.height = Math.round(H * pr); }
     x.setTransform(pr, 0, 0, pr, 0, 0); x.clearRect(0, 0, W, H);
     // a Legendary or Mythic keeps twinkling while it's shown
-    if (boxing.phase === 'shown' && boxing.rank >= 4 && Math.random() < dt * 14) {
+    if (boxing && boxing.phase === 'shown' && boxing.rank >= 4 && Math.random() < dt * 14) {
       const c = boxing.anchor(); spawn(1, c.x + (Math.random() - 0.5) * 260, c.y + (Math.random() - 0.5) * 300, { kind: 'spark', speed: 20, up: 30, colors: boxing.colors, life: 1.2, g: -10 });
     }
     fxc.parts = fxc.parts.filter((p) => (p.age += dt) < p.life);
@@ -544,7 +554,7 @@ async function boot() {
       if (p.kind === 'coin' && p.to) { // a coin homing in on the counter
         const k = Math.min(1, p.age / p.life), e = k * k;
         p.x = p.x0 + (p.to.x - p.x0) * e + Math.sin(k * Math.PI) * p.arc; p.y = p.y0 + (p.to.y - p.y0) * e - Math.sin(k * Math.PI) * 80;
-        if (k > 0.97 && !p.done) { p.done = true; sfx.play('coin', null, 0.5); }
+        if (k > 0.97 && !p.done) { p.done = true; sfx.play('coin', null, 0.5); p.hit?.(); }
       } else { p.vy += p.g * dt; p.vx *= 1 - dt * p.drag; p.vy *= 1 - dt * p.drag; p.x += p.vx * dt; p.y += p.vy * dt; }
       p.rot += p.vr * dt;
       const fade = Math.min(1, (p.life - p.age) / 0.35);
@@ -567,6 +577,12 @@ async function boot() {
         size: size * (0.6 + Math.random() * 0.8), color: colors[(Math.random() * colors.length) | 0], rot: Math.random() * 6, vr: (Math.random() - 0.5) * 14 });
     }
   }
+  // (1.4) coins that fly from one place into a counter
+  function coinShower(n, from, to, hit = null) {
+    for (let i = 0; i < n; i++) fxc.parts.push({ kind: 'coin', x0: from.x + (Math.random() - 0.5) * 120, y0: from.y + (Math.random() - 0.5) * 80, x: from.x, y: from.y, to, arc: (Math.random() - 0.5) * 160,
+      life: 0.7 + i * 0.05, age: 0, size: 7, rot: Math.random() * 6, vr: 9, g: 0, drag: 0, vx: 0, vy: 0, hit });
+  }
+  const buzz = (ms) => { if (input.isTouch) try { navigator.vibrate?.(ms); } catch { /* not allowed */ } };
   const at = (el) => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; };
   const later = (ms, f) => boxing?.timers.push(setTimeout(f, ms));
 
@@ -574,91 +590,127 @@ async function boot() {
     if (boxing) return;
     const B = boxOf(id), before = wallet.coins, got = wallet.openBox(id);
     if (!got) return;
-    const { skin, fresh, refund } = got, R = RARITY[skin.rarity], rank = RANKS.indexOf(skin.rarity);
+    const { skin, fresh, refund, sure, free, done } = got, R = RARITY[skin.rarity], rank = RANKS.indexOf(skin.rarity), all = packSkins(id);
+    // (1.4) the rarities of this box, lowest first: the light climbs them one tap at a time, up to the skin's own
+    const ladder = [...new Set(all.map((k) => RANKS.indexOf(k.rarity)))].sort((x, y) => x - y), climb = ladder.filter((k) => k <= rank);
     const beams = Array.from({ length: 10 }, (_, i) => `<i style="--a:${i * 36 + (i % 2) * 9}deg;--d:${(i % 3) * 0.12}s"></i>`).join('');
+    const start = free ? before : before - B.price, left = wallet.sureIn(id), complete = wallet.boxDone(id);
     boxEl.hidden = false;
     boxEl.className = `box-open r-${skin.rarity} drop`;
     boxEl.style.setProperty('--rar', R.color);
     boxEl.innerHTML = `<div class="bo-dim"></div><div class="bo-flash"></div><div class="bo-coins">${coins(before)}</div>`
+      + `<div class="bo-ladder" aria-hidden="true">${ladder.map((k) => `<i data-k="${k}" style="--rar:${RARITY[RANKS[k]].color}"><span>${RARITY[RANKS[k]].name}</span></i>`).join('')}</div>`
       + '<div class="bo-stage"><div class="bo-reveal"><div class="bo-rays"></div><div class="bo-model"></div>'
       + `<b class="bo-name">${skin.name}</b><span class="bo-rar">${R.name}</span><span class="bo-tag ${fresh ? 'new' : 'dupe'}">${fresh ? 'NEW!' : `Duplicate · +${fmt(refund)} coins`}</span></div>`
       + `<div class="bo-boxwrap" data-lv="0"><div class="bo-beams">${beams}</div>${boxArt(B, true)}`
       + '<svg class="bo-cracks" viewBox="0 0 100 100" aria-hidden="true"><polyline class="c1" points="48,38 42,52 52,60 44,76"/><polyline class="c2" points="22,44 34,56 28,68 38,84 33,96"/><polyline class="c3" points="76,40 66,54 74,64 62,80 70,96"/></svg>'
-      + '<i class="bo-ring"></i></div></div>'
-      + `<p class="bo-hint">${B.name}</p><div class="bo-btns" hidden>`
+      + '<i class="bo-ring"></i></div><b class="bo-up" aria-hidden="true"></b></div>'
+      + `<p class="bo-hint">${sure ? 'This one is a new skin for sure!' : free ? `${B.name}: this one is free!` : B.name}</p>`
+      // (1.4) the skins of this box: which ones you have, the new one last
+      + `<div class="bo-set off"><b>${B.name} ${all.filter((k) => wallet.owns(k.id)).length}/${all.length}</b>${all.map((k) => `<i class="${wallet.owns(k.id) ? 'got' : ''}${fresh && k.id === skin.id ? ' just' : ''}" style="--rar:${RARITY[k.rarity].color}"><img ${pic(`skin:${k.id}`)} alt=""></i>`).join('')}</div>`
+      + '<div class="bo-btns off">'
       + `${fresh ? `<button type="button" class="btn" data-bo="wear">Wear ${skin.name}</button>` : ''}`
-      + `<button type="button" class="btn ${fresh ? 'ghost' : ''}" data-bo="again">Open another · ${coins(B.price)}</button>`
+      + `<button type="button" class="btn ${fresh ? 'ghost' : ''}" data-bo="again">${wallet.free ? 'Open another · free' : `Open another · ${coins(B.price)}`}</button>`
       + '<button type="button" class="btn ghost" data-bo="done">Done</button></div><canvas class="bo-fx"></canvas>';
     const again = boxEl.querySelector('[data-bo="again"]');
-    if (wallet.coins < B.price || wallet.boxDone(id)) { again.disabled = true; if (wallet.boxDone(id)) again.textContent = 'Box complete!'; }
+    if ((!wallet.free && wallet.coins < B.price) || complete) { again.disabled = true; if (complete) again.textContent = 'Box complete!'; }
     fxc.cv = boxEl.querySelector('.bo-fx'); fxc.x = fxc.cv.getContext('2d'); fxc.parts = []; fxc.last = 0;
-    boxing = { id, B, skin, fresh, refund, rank, before, after: wallet.coins, lv: 0, phase: 'drop', timers: [], tapAt: 0,
+    boxing = { id, B, skin, fresh, refund, rank, before, start, after: wallet.coins, done, left, climb, lv: 0, phase: 'drop', timers: [], tapAt: 0,
       colors: rank >= 5 ? RAINBOW.concat('#ffffff') : [R.color, '#ffffff', R.color, '#ffd447'],
       anchor: () => at(boxEl.querySelector('.bo-boxwrap')) };
     if (!fxc.raf) fxc.raf = requestAnimationFrame(fxLoop);
     later(380, () => { sfx.play('boxdrop'); spawn(14, boxing.anchor().x, boxing.anchor().y + 70, { kind: 'conf', speed: 260, up: 60, colors: ['#ffffff88', '#ffffff55'], life: 0.6, size: 4 }); });
-    later(620, () => { boxing.phase = 'idle'; boxEl.classList.remove('drop'); boxEl.classList.add('idle'); boxEl.querySelector('.bo-hint').textContent = 'Tap the box to crack it open!'; autoCrack(); });
+    later(620, () => { boxing.phase = 'idle'; boxEl.classList.remove('drop'); boxEl.classList.add('idle'); boxEl.querySelector('.bo-hint').textContent = 'Tap the box to crack it open!'; autoCrack(1500); });
   }
-  function autoCrack() { const lv = boxing.lv; later(1500, () => { if (boxing && boxing.lv === lv && (boxing.phase === 'idle' || boxing.phase === 'crack')) crack(); }); }
+  function autoCrack(ms = 1150) { const lv = boxing.lv; later(ms, () => { if (boxing && boxing.lv === lv && (boxing.phase === 'idle' || boxing.phase === 'crack')) crack(); }); }
+  // (1.4) Every tap is a chance: the light in the cracks jumps up a rarity ("Epic or better!"), or the box bursts. It never
+  // shows more than what's in it, so an Uncommon is out in two taps and a Mythic keeps climbing for six.
   function crack() {
     const bx = boxing;
     if (!bx || !(bx.phase === 'idle' || bx.phase === 'crack') || performance.now() - bx.tapAt < 220) return;
     bx.tapAt = performance.now();
+    const wrap = boxEl.querySelector('.bo-boxwrap'), c = bx.anchor(), top = bx.lv >= bx.climb.length; // top: as high as it goes, this tap opens it
     bx.lv++; bx.phase = 'crack';
-    // the light climbs toward the real rarity: always green first, the real colour on the last crack
-    const r = bx.rank, cr = r <= 1 ? 1 : Math.min(r, Math.max(1, Math.round(1 + ((bx.lv - 1) * (r - 1)) / 2)));
-    const col = RARITY[RANKS[cr]].color;
-    const wrap = boxEl.querySelector('.bo-boxwrap');
-    wrap.dataset.lv = bx.lv; boxEl.style.setProperty('--crack', col); boxEl.classList.toggle('crack-mythic', cr >= 5);
+    wrap.dataset.lv = Math.min(3, bx.lv); wrap.style.setProperty('--n', bx.lv);
     wrap.classList.remove('hit'); void wrap.offsetWidth; wrap.classList.add('hit');
-    sfx.play(`crack${bx.lv}`);
-    const c = bx.anchor();
-    spawn(8 + bx.lv * 6, c.x, c.y + 20, { kind: 'spark', speed: 300 + bx.lv * 90, up: 120, colors: cr >= 5 ? RAINBOW : [col, '#ffffff'], life: 0.7, g: 500, size: 4 });
-    boxEl.querySelector('.bo-hint').textContent = bx.lv < 3 ? ['', 'Again!', 'One more!'][bx.lv] : '…';
-    if (bx.lv < 3) { autoCrack(); return; }
-    if (r >= 4) { // a big one: hold your breath
-      bx.phase = 'hold'; boxEl.classList.add('hold');
+    sfx.play(`crack${Math.min(6, bx.lv)}`); buzz(10 + bx.lv * 5);
+    const cr = bx.climb[Math.min(bx.lv, bx.climb.length) - 1], R = RARITY[RANKS[cr]];
+    if (!top) {
+      boxEl.style.setProperty('--crack', R.color); boxEl.classList.toggle('crack-mythic', cr >= 5);
+      for (const i of boxEl.querySelectorAll('.bo-ladder i')) { i.classList.toggle('on', +i.dataset.k <= cr); i.classList.toggle('now', +i.dataset.k === cr); }
+      const up = boxEl.querySelector('.bo-up'), last = cr === +boxEl.querySelector('.bo-ladder i:last-child').dataset.k;
+      up.textContent = last ? `${R.name}!!` : `${R.name} or better!`; up.style.color = R.color;
+      up.classList.remove('on'); void up.offsetWidth; up.classList.add('on');
+      sfx.climbN = cr; sfx.play('climb');
+    }
+    spawn(8 + bx.lv * 6, c.x, c.y + 20, { kind: 'spark', speed: 300 + bx.lv * 90, up: 120, colors: cr >= 5 ? RAINBOW : [R.color, '#ffffff'], life: 0.7, g: 500, size: 4 });
+    boxEl.querySelector('.bo-hint').textContent = top ? '…' : ['Tap again!', 'Higher! Tap again!', 'Even higher!', 'It keeps going!', 'One more!'][Math.min(4, bx.lv - 1)];
+    if (!top) { autoCrack(); return; }
+    bx.phase = 'hold';
+    if (bx.rank >= 4) { // a big one: hold your breath
+      boxEl.classList.add('hold');
       sfx.play('boxrise');
       later(1050, burst);
-    } else { bx.phase = 'hold'; later(280, burst); }
+    } else later(200, burst);
   }
   function burst() {
     const bx = boxing;
     if (!bx || bx.phase === 'burst' || bx.phase === 'shown') return;
     bx.phase = 'burst';
-    boxEl.classList.remove('idle', 'hold'); boxEl.classList.add('burst');
-    sfx.play('boxburst');
-    const c = bx.anchor(), big = 1 + Math.max(0, bx.rank - 2) * 0.5;
-    spawn(Math.round(70 * big), c.x, c.y, { kind: 'conf', speed: 900 * Math.min(1.5, big), up: 380, colors: bx.colors, life: 2.6, size: 6 });
-    spawn(Math.round(26 * big), c.x, c.y, { kind: 'spark', speed: 700, up: 200, colors: bx.colors, life: 1.3, g: 200, size: 5 });
+    const big = 1 + Math.max(0, bx.rank - 2) * 0.5, c = bx.anchor(), tease = bx.rank >= 5 ? 1300 : bx.rank >= 4 ? 1100 : bx.rank >= 3 ? 750 : 0;
+    boxEl.classList.remove('idle', 'hold'); boxEl.classList.add('burst'); boxEl.classList.toggle('tease', tease > 0);
+    boxEl.querySelector('.bo-up').classList.remove('on');
+    sfx.play('boxburst'); buzz(bx.rank >= 3 ? [30, 30, 60] : 30);
+    const party = (k) => {
+      spawn(Math.round(70 * big * k), c.x, c.y, { kind: 'conf', speed: 900 * Math.min(1.5, big), up: 380, colors: bx.colors, life: 2.6, size: 6 });
+      spawn(Math.round(26 * big * k), c.x, c.y, { kind: 'spark', speed: 700, up: 200, colors: bx.colors, life: 1.3, g: 200, size: 5 });
+    };
+    party(tease ? 0.35 : 1);
     // the Titan on the live turntable, out of the box (the picture if 3D isn't available)
     const host = boxEl.querySelector('.bo-model');
     if (stage) { host.appendChild(stage.r.domElement); stage.spin = -0.9; stage.vel = 1.2; showOnStage(bx.skin.id); }
     else host.innerHTML = `<img ${pic(`skin:${bx.skin.id}`)} alt="">`;
     later(800, () => { if (boxing === bx) boxEl.querySelector('.bo-boxwrap').style.visibility = 'hidden'; }); // (1.3.8: gone for good, whatever the animations do)
-    later(260, () => {
-      bx.phase = 'shown'; boxEl.classList.add('shown');
+    const hint = boxEl.querySelector('.bo-hint');
+    // (1.4) an Epic or better stands there as a shadow first: who is it?
+    if (tease) later(260, () => { boxEl.classList.add('shown'); hint.textContent = 'Who is it?'; });
+    later(260 + tease, () => {
+      bx.phase = 'shown'; boxEl.classList.add('shown'); boxEl.classList.remove('tease');
+      if (tease) { party(1); if (stage) stage.waveUntil = stage.t + 1.6; }
       sfx.play(`fan${Math.max(1, bx.rank)}`);
-      boxEl.querySelector('.bo-hint').textContent = bx.fresh ? (bx.rank >= 4 ? `WOW! A ${RARITY[bx.skin.rarity].name} skin!` : 'A new skin for your locker!') : 'Already yours: coins back instead!';
+      hint.textContent = bx.fresh ? (bx.rank >= 4 ? `WOW! A ${RARITY[bx.skin.rarity].name} skin!` : 'A new skin for your locker!') : bx.left ? 'Already yours: coins back instead!' : 'Already yours: coins back. The next one is new for sure!';
       if (bx.fresh) tryId = null;
       renderLocker();
     });
+    const pill = boxEl.querySelector('.bo-coins');
     if (!bx.fresh) later(1000, () => { // the refund, coin by coin, into the counter
-      const pill = boxEl.querySelector('.bo-coins'), to = at(pill), from = bx.anchor(), n = Math.min(16, 4 + Math.round(bx.refund / 30));
-      for (let i = 0; i < n; i++) fxc.parts.push({ kind: 'coin', x0: from.x + (Math.random() - 0.5) * 120, y0: from.y + (Math.random() - 0.5) * 80, x: 0, y: 0, to, arc: (Math.random() - 0.5) * 160,
-        life: 0.7 + i * 0.05, age: -i * 0.05, size: 7, rot: Math.random() * 6, vr: 9, g: 0, drag: 0, vx: 0, vy: 0 });
-      const t0 = performance.now(), dur = 700 + n * 50;
-      const tick = () => { if (!boxing) return; const k = Math.min(1, (performance.now() - t0) / dur); pill.innerHTML = coins(Math.round(bx.before - bx.B.price + (bx.after - bx.before + bx.B.price) * k)); if (k < 1) requestAnimationFrame(tick); else pill.classList.add('bump'); };
-      pill.innerHTML = coins(bx.before - bx.B.price); requestAnimationFrame(tick);
+      const n = Math.min(16, 4 + Math.round(bx.refund / 30));
+      coinShower(n, bx.anchor(), at(pill)); countTo(pill, bx.start, bx.start + bx.refund, 700 + n * 50);
     });
-    else later(300, () => { boxEl.querySelector('.bo-coins').innerHTML = coins(bx.after); });
-    later(bx.rank >= 4 ? 1300 : 900, () => { if (boxing === bx) boxEl.querySelector('.bo-btns').hidden = false; });
+    else later(300, () => { pill.innerHTML = coins(bx.start); });
+    const end = tease + (bx.rank >= 4 ? 1000 : 700);
+    later(end, () => { boxEl.querySelector('.bo-set').classList.remove('off'); if (bx.fresh) { sfx.climbN = Math.max(1, bx.rank); sfx.play('climb', null, 0.6); } });
+    if (bx.done) later(end + 700, () => { // (1.4) the last one missing: the box is complete, and a thank-you
+      const set = boxEl.querySelector('.bo-set'), from = at(set);
+      set.classList.add('done'); set.querySelector('b').textContent = `${bx.B.name} complete! +${DONE_COINS} coins`;
+      hint.textContent = 'You have every skin in this box!';
+      sfx.play('levelup'); spawn(90, from.x, from.y, { kind: 'conf', speed: 800, up: 420, colors: RAINBOW, life: 2.4 });
+      coinShower(16, from, at(pill)); countTo(pill, bx.after - DONE_COINS, bx.after, 1500);
+    });
+    later(end + 200 + (bx.done ? 1400 : 0), () => { boxEl.querySelector('.bo-btns').classList.remove('off'); });
+  }
+  // (1.4) a coin counter that counts up to its new number
+  function countTo(el, from, to, ms) {
+    const t0 = performance.now(); el.innerHTML = coins(from);
+    const tick = () => { if (!el.isConnected) return; const k = Math.min(1, (performance.now() - t0) / ms); el.innerHTML = coins(from + (to - from) * k); if (k < 1) requestAnimationFrame(tick); else el.classList.add('bump'); };
+    requestAnimationFrame(tick);
   }
   function closeBox() {
     if (!boxing) return;
     for (const t of boxing.timers) clearTimeout(t);
     if (stage && stage.r.domElement.parentElement !== stage.box) stage.box.appendChild(stage.r.domElement); // (the turntable back in the locker)
     boxing = null; boxEl.hidden = true; boxEl.innerHTML = ''; fxc.parts = []; fxc.cv = null;
+    levelPop(wallet.levelUps());
     renderLocker(); showOnStage(tryId || skinId);
   }
   boxEl.addEventListener('pointerdown', () => { if (boxing && (boxing.phase === 'idle' || boxing.phase === 'crack')) crack(); });
@@ -675,6 +727,61 @@ async function boot() {
     if (e.key === 'Escape' && boxing.phase === 'shown') closeBox();
     else if (e.key === ' ' || e.key === 'Enter') { if (boxing.phase === 'idle' || boxing.phase === 'crack') { e.preventDefault(); crack(); } }
   });
+
+  // (1.4) A level reached outside the end of a match (a challenge, a gift, a box): a line at the top for a moment.
+  const lvPop = $('levelpop'); let lvT = 0;
+  function levelPop(ups, wait = 0) {
+    if (!ups.length) return;
+    const last = ups[ups.length - 1], boxes = ups.filter((u) => u.box).length, paid = ups.reduce((t, u) => t + (u.coins || 0), 0);
+    setTimeout(() => {
+      lvPop.innerHTML = `<small>Level ${last.level}!</small>${[boxes ? (boxes > 1 ? `${boxes} free Skin Boxes` : 'A free Skin Box') : '', paid ? `+${paid} coins` : ''].filter(Boolean).join(' and ')}`;
+      lvPop.classList.add('on'); clearTimeout(lvT); lvT = setTimeout(() => lvPop.classList.remove('on'), 3400);
+      sfx.play('levelup', null, 0.8);
+    }, wait);
+  }
+
+  // (1.4) The daily gift: a card of seven stamps, one for each day you come by. It never starts over: a day missed is just later.
+  const giftEl = $('gift-open'); document.body.appendChild(giftEl);
+  function renderGift() { $('gift-chip').hidden = !wallet.giftReady(); }
+  let gifting = false;
+  function openGift() {
+    if (!wallet.giftReady() || !giftEl.hidden) return;
+    const n = wallet.gift.n;
+    $('gift-coins').innerHTML = coins(wallet.coins);
+    $('gift-card').innerHTML = GIFTS.map((g, i) => `<li class="${i < n ? 'done' : i === n ? 'now' : ''}${g === 'box' ? ' gbox' : ''}"><small>${i + 1}</small>${g === 'box' ? '<b>🎁</b><span>Free box</span>' : `<i class="coin" aria-hidden="true"></i><span>${g}</span>`}<em aria-hidden="true">✓</em></li>`).join('');
+    $('gift-say').textContent = 'Come by on any day for the next stamp. Miss one? Your card waits for you.';
+    $('gift-take').textContent = 'Stamp it!'; $('gift-later').hidden = false; $('gift-later').textContent = 'Later';
+    giftEl.classList.remove('taken'); giftEl.hidden = false; gifting = false;
+    fxc.cv = giftEl.querySelector('.bo-fx'); fxc.x = fxc.cv.getContext('2d'); fxc.parts = []; fxc.last = 0;
+    $('gift-take').focus({ preventScroll: true });
+  }
+  function closeGift() { giftEl.hidden = true; if (fxc.cv && giftEl.contains(fxc.cv)) { fxc.parts = []; fxc.cv = null; } renderGift(); }
+  function takeGift() {
+    const from = wallet.coins, g = wallet.takeGift();
+    if (!g) { closeGift(); return; } // (taken in another tab)
+    const li = $('gift-card').children[g.stamp - 1], c = at(li), pill = $('gift-coins');
+    gifting = true; li.classList.remove('now'); li.classList.add('done', 'just'); giftEl.classList.add('taken');
+    sfx.play('stamp'); buzz(30);
+    if (!fxc.raf) fxc.raf = requestAnimationFrame(fxLoop);
+    spawn(g.box ? 80 : 34, c.x, c.y, { kind: 'conf', speed: g.box ? 760 : 460, up: 260, colors: RAINBOW, life: 1.8, size: 5 });
+    if (g.box) { sfx.play('fan4'); $('gift-say').textContent = 'The card is full: a free Skin Box! It waits in your Locker.'; }
+    else { setTimeout(() => { if (!giftEl.hidden) { coinShower(10, c, at(pill)); countTo(pill, from, from + g.coins, 1100); } }, 250); $('gift-say').textContent = `+${g.coins} coins! ${GIFTS.length - g.stamp} more ${GIFTS.length - g.stamp === 1 ? 'stamp' : 'stamps'} to a free Skin Box.`; }
+    $('gift-take').textContent = g.box ? 'Open it now' : 'Nice!'; $('gift-later').hidden = !g.box;
+    levelPop(wallet.levelUps(), 1500);
+  }
+  $('gift-chip').addEventListener('click', openGift);
+  $('gift-take').addEventListener('click', () => {
+    if (!gifting) { takeGift(); return; }
+    const box = !$('gift-later').hidden; closeGift();
+    if (box) { showScreen('locker'); toBoxes(); }
+  });
+  $('gift-later').addEventListener('click', closeGift);
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !giftEl.hidden) { closeGift(); e.preventDefault(); } });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) renderGift(); }); // (left open over midnight)
+  // the Locker's way to the boxes, past all your skins
+  const toBoxes = () => $('locker-packs').scrollIntoView({ behavior: 'auto', block: 'start' });
+  $('to-boxes').addEventListener('click', toBoxes);
+  renderGift();
 
   // Locker stage: the selected skin on a live turntable (idles, blinks, waves when picked; drag to spin).
   // Its own small renderer, only alive while the Locker is open.
@@ -1162,23 +1269,27 @@ async function boot() {
   });
 
   // Coins: paid once per match (vs bots) or per round played (online), when you're out or it ends.
-  const pay = { due: false, kills: 0, last: null, rows: [] }; // (last, rows: 0.96: this match's coins and the winner card's lines)
+  const pay = { due: false, kills: 0, last: null, rows: [], busy: false }; // (last, rows: 0.96: this match's coins and the winner card's lines)
   const records = new Records();
   const payOut = (placement, won, cut = null) => { // (cut: 1.3.8, the round stopped before its end: no best place, no top 3)
     if (!pay.due || !game.player) return null;
     pay.due = false;
-    const r = matchReward({ kills: Math.max(0, game.player.kills - pay.kills), placement, titans: TITANS, won, top: cut ? cut.top : game.topChef.rank(game.player) });
+    const r = matchReward({ kills: Math.max(0, game.player.kills - pay.kills), placement, titans: TITANS, won, top: cut ? cut.top : game.topChef.rank(game.player), lucky: Math.random() < LUCKY });
+    const was = { coins: wallet.coins, level: wallet.level() }; // (1.4: what the winner card counts up from)
     wallet.earn(r.total);
-    game.stat('play'); if (won) game.stat('wins'); if (placement <= 3 && !cut) game.stat('top3'); // (0.89: the daily challenges)
+    pay.busy = true; game.stat('play'); if (won) game.stat('wins'); if (placement <= 3 && !cut) game.stat('top3'); pay.busy = false; // (0.89: the daily challenges)
     $('end-coins').textContent = `+${fmt(r.total)}`;
-    pay.last = r; pay.rows = matchRows(r, cut ? 99 : placement);
-    const best = pay.rows[0]?.best ? pay.rows[0] : null; // (one line of it on the splatted card: a new best, or the next box)
-    $('end-receipt').innerHTML = best ? `<em class="newbest">New best!</em> ${best.text}` : (({ html, right }) => `${html} · ${right}`)(pay.rows.find((w) => w.id === 'coins'));
+    const ups = wallet.levelUps();
+    pay.last = r; pay.rows = matchRows(r, cut ? 99 : placement, was, ups);
+    if (cut) levelPop(ups, 1500);
+    const best = pay.rows[0]?.best ? pay.rows[0] : null; // (one line of it on the splatted card: a level, a Lucky plate, a new best, or the next box)
+    $('end-receipt').innerHTML = ups.length || r.lucky ? [r.lucky ? '<em class="newbest lucky">Lucky plate!</em> Double coins' : '', ups.length ? `<em class="newbest">Level ${ups[ups.length - 1].level}!</em> ${upsText(ups)}` : ''].filter(Boolean).join(' &nbsp;') : best ? `<em class="newbest">New best!</em> ${best.text}` : (({ html, right }) => `${html} · ${right}`)(pay.rows.find((w) => w.id === 'coins'));
     return r;
   };
   // (0.96) Why to play again, in at most 3 short lines: the number to be proud of (with "New best!"), the coins
   // and the next box, the daily challenge closest to done.
-  function matchRows(r, placement) {
+  const upsText = (ups) => (ups.some((u) => u.box) ? 'A free Skin Box!' : `+${ups.reduce((t, u) => t + u.coins, 0)} coins`);
+  function matchRows(r, placement, was, ups) {
     const run = game.drama.run, rows = [], solo = game.teamSize === 1 && !game.arena.active && !game.pots.active;
     const m = Math.round(run.hit), d = Math.round(run.damage), all = [];
     const add = (k, v, least, icon, text, lower = false) => { if (lower ? v <= least : v >= least) { const was = records.best[k]; all.push({ k, icon, text, best: records.note(k, v, lower), was, ratio: Number.isFinite(was) && was > 0 && v > 0 ? (lower ? was / v : v / was) : 1 }); } };
@@ -1188,10 +1299,13 @@ async function boot() {
     add('damage', d, 100, '💥', `${fmt(d)} damage`);
     if (solo) add('place', placement, 6, '🏁', `Place: #${placement}`, true);
     const pick = all.find((x) => x.best) || all.filter((x) => x.k !== 'place').sort((a, b) => b.ratio - a.ratio)[0]; // (the place is up there already)
-    if (pick) rows.push({ id: 'best', best: pick.best, text: pick.text, html: `${pick.icon} ${pick.text}`, right: pick.best ? '<em class="newbest">New best!</em>' : `<small>best: ${fmt(pick.was)}${pick.k === 'hit' ? ' m' : ''}</small>` });
+    if (pick?.best) rows.push({ id: 'best', best: pick.best, text: pick.text, html: `${pick.icon} ${pick.text}`, right: pick.best ? '<em class="newbest">New best!</em>' : `<small>best: ${fmt(pick.was)}${pick.k === 'hit' ? ' m' : ''}</small>` });
     const nb = nextBox(wallet);
-    rows.push({ id: 'coins', html: `${coins(wallet.coins)}`, right: nb ? `<small>${`${nb.box.name}: ${nb.need > 0 ? `${fmt(nb.need)} to go` : 'you can open one!'}`}</small>` : '', gain: r.total });
-    const c = daily?.closest();
+    rows.push({ id: 'coins', from: was.coins, to: wallet.coins, html: `<i class="coin" aria-hidden="true"></i><span class="tn">${fmt(wallet.coins)}</span>`, right: r.lucky ? '<em class="newbest lucky">Lucky plate: ×2!</em>' : nb ? `<small>${`${nb.box.name}: ${nb.need > 0 ? `${fmt(nb.need)} to go` : 'you can open one!'}`}</small>` : '', gain: r.total });
+    // (1.4) your level and how far to the next; at most three lines: the new best or the challenge
+    const L = wallet.level();
+    rows.push({ id: 'level', from: was.level, to: L, html: `⭐ Level <span class="lv">${L.level}</span>`, right: ups.length ? `<em class="newbest">${upsText(ups)}</em>` : `<small>level ${L.level + 1}: ${nextReward(L.level + 1)}</small>`, bar: L.k, up: ups.length > 0 });
+    const c = pick?.best ? null : daily?.closest();
     if (c) rows.push({ id: 'chal', html: daily.text(c.c), right: `<small>${fmt(c.c.have)} / ${fmt(c.c.goal)} · +${c.c.coins}</small>`, bar: c.k });
     return rows;
   }
@@ -1331,6 +1445,30 @@ async function boot() {
     }
     renderRematch();
     const c = victory.querySelector('.vic-card'); c.style.animation = ''; fitCard(victory, c);
+    if (!again && played) tally(pay.rows);
+  }
+  // (1.4) The winner card pays out: the coins count up with a tick that climbs, then the level's bar fills, over the top if it's a new level.
+  let tallyN = 0;
+  function tally(rows) {
+    const n = ++tallyN, C = rows.find((w) => w.id === 'coins'), L = rows.find((w) => w.id === 'level');
+    const tn = victory.querySelector('.vic-rows .tn'), li = victory.querySelector('.vic-rows .level');
+    if (!C || !L || !tn || !li) return;
+    const bar = li.querySelector('.bar i'), lv = li.querySelector('.lv'), up = L.to.level - L.from.level, right = li.lastElementChild.previousElementSibling;
+    const live = () => n === tallyN && !victory.hidden && tn.isConnected;
+    tn.textContent = fmt(C.from); lv.textContent = L.from.level; bar.style.width = `${L.from.k * 100}%`; if (up) right.style.visibility = 'hidden';
+    const t0 = performance.now() + 650; let tick = 0, lvNow = L.from.level;
+    const step = (now) => {
+      if (n !== tallyN) return;
+      if (!live()) { tn.textContent = fmt(C.to); lv.textContent = L.to.level; bar.style.width = `${L.to.k * 100}%`; right.style.visibility = ''; return; } // (put away halfway: it's all there when it comes back)
+      const k = Math.max(0, Math.min(1, (now - t0) / 950)), q = Math.max(0, Math.min(1, (now - t0 - 700) / 1000));
+      const e = 1 - (1 - k) ** 2, z = L.from.level + L.from.k + (L.to.level + L.to.k - L.from.level - L.from.k) * (1 - (1 - q) ** 2), at0 = Math.min(L.to.level, Math.floor(z + 1e-9));
+      tn.textContent = fmt(C.from + (C.to - C.from) * e);
+      if (k > 0 && k < 1 && now - tick > 62) { tick = now; sfx.tallyK = e; sfx.play('tally'); }
+      bar.style.width = `${Math.min(1, q >= 1 ? L.to.k : z - at0) * 100}%`;
+      if (at0 > lvNow || (q >= 1 && lvNow < L.to.level)) { lvNow = q >= 1 ? L.to.level : at0; lv.textContent = lvNow; li.classList.remove('up'); void li.offsetWidth; li.classList.add('up'); right.style.visibility = ''; sfx.play('levelup'); buzz(40); }
+      if (q < 1) requestAnimationFrame(step); else { tn.textContent = fmt(C.to); right.style.visibility = ''; }
+    };
+    requestAnimationFrame(step);
   }
   // (1.2.1) A card always fits on what you can see of the screen: a little smaller at first, then without what matters least.
   // hid: how much of the page is out of sight above and below (a bar over it, an app that shows only part of it).
@@ -1807,6 +1945,7 @@ async function boot() {
     if (s.height && b.left < s.right && b.right > s.left && b.top < s.bottom && b.bottom > s.top) el.style.top = `${Math.round(s.bottom + 6)}px`;
     el.classList.add('on'); clearTimeout(chalT); chalT = setTimeout(() => el.classList.remove('on'), 3800);
     sfx.play('coin', null, 1); sfx.streakN = 3; sfx.play('streak', null, 0.6);
+    if (!pay.busy) levelPop(wallet.levelUps(), 4000); // (1.4; while a match is being paid its card shows them)
   };
   const renderDaily = () => {
     const all = daily.list.every((c) => c.done);

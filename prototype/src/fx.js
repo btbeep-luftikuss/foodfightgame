@@ -410,9 +410,9 @@ export class FX {
 // (0.96) How long each sound sounds (s): its voice is free again after that. The rest: 0.6.
 const LEN = { berry: 0.1, hit: 0.15, headshot: 0.3, tick: 0.05, coin: 0.18, throw: 0.25, crunch: 0.15, thud: 0.2, squish: 0.24, slam: 0.32, shield: 0.14, dodge: 0.26, skid: 0.14, charge: 0.14,
   splat: 0.45, splatout: 0.55, shatter: 0.4, freeze: 0.55, boom: 0.8, fizz: 0.95, sniff: 0.9, slip: 0.65, whirr: 0.4, spike: 0.22, storm: 1, slosh: 0.45, flame: 0.45, tide: 1.45, tpcharge: 1.4, win: 0.9, streak: 0.7,
-  boxrise: 1.1, boxburst: 0.7, fan1: 1, fan2: 1.1, fan3: 1.6, fan4: 2.1, fan5: 2.6, pickup: 0.15, ouch: 0.35, whizz: 0.24, beep: 0.09, heart: 0.42, splatme: 0.6, combo: 0.5, yum: 0.4, count: 0.35, go: 0.75, final: 1.5, growl: 0.6, snarl: 0.6, maul: 0.62, rake: 0.2, chomp: 0.3, gurgle: 0.9, lose: 1.3, lunch: 1.1, crumble: 0.75 };
+  boxrise: 1.1, boxburst: 0.7, climb: 0.55, tally: 0.09, levelup: 1.5, stamp: 0.3, fan1: 1, fan2: 1.1, fan3: 1.6, fan4: 2.1, fan5: 2.6, pickup: 0.15, ouch: 0.35, whizz: 0.24, beep: 0.09, heart: 0.42, splatme: 0.6, combo: 0.5, yum: 0.4, count: 0.35, go: 0.75, final: 1.5, growl: 0.6, snarl: 0.6, maul: 0.62, rake: 0.2, chomp: 0.3, gurgle: 0.9, lose: 1.3, lunch: 1.1, crumble: 0.75 };
 // Tunes: always at their pitch (every other sound comes out a little different each time).
-const TUNE = new Set(['streak', 'win', 'coin', 'ready', 'headshot', 'boxrise', 'boxburst', 'fan1', 'fan2', 'fan3', 'fan4', 'fan5', 'splatme', 'combo', 'yum', 'count', 'go', 'final', 'lose', 'lunch', 'beep', 'heart', 'tick', 'charge', 'tpcharge', 'pickup']);
+const TUNE = new Set(['streak', 'win', 'coin', 'ready', 'headshot', 'boxrise', 'boxburst', 'climb', 'tally', 'levelup', 'stamp', 'fan1', 'fan2', 'fan3', 'fan4', 'fan5', 'splatme', 'combo', 'yum', 'count', 'go', 'final', 'lose', 'lunch', 'beep', 'heart', 'tick', 'charge', 'tpcharge', 'pickup']);
 // Once in a moment, whoever asks (the match and the feel of it may both).
 const ONCE = new Set(['final', 'lose', 'lunch', 'go', 'win', 'crumble']);
 // What a food sounds like when it lands.
@@ -750,13 +750,34 @@ export class Sfx {
         this._tone(o, t, 0.25, { f0: 140, f1: 50, vol: 0.8 });
         this._noise(o, t, 0.15, { f0: 900, f1: 120, vol: 0.6 });
         break;
-      case 'crack1': case 'crack2': case 'crack3': {
+      case 'crack1': case 'crack2': case 'crack3': case 'crack4': case 'crack5': case 'crack6': { // (1.4: up to six)
         const k = +name[5];
         for (let i = 0; i < 2 + k; i++) this._noise(o, t + i * 0.025, 0.06, { type: 'highpass', f0: 3000 + k * 600, f1: 1800, vol: 0.7 });
         this._tone(o, t, 0.18, { type: 'triangle', f0: 260 * k, f1: 380 * k, vol: 0.35 });
         this._tone(o, t, 0.12, { f0: 120, f1: 60, vol: 0.5 });
         break;
       }
+      case 'climb': { // (1.4) the light in the cracks goes up a rarity (climbN: 1..5): two notes, higher each time, with a shimmer
+        const n = this.climbN || 1, f = 392 * Math.pow(2, [0, 4, 7, 12, 16][n - 1] / 12);
+        this._tone(o, t + 0.03, 0.14, { type: 'triangle', f0: f, f1: f, vol: 0.3 });
+        this._tone(o, t + 0.11, 0.4, { type: 'triangle', f0: f * 1.5, f1: f * 1.5, vol: 0.3 });
+        for (let i = 0; i < n; i++) this._tone(o, t + 0.13 + i * 0.035, 0.25, { type: 'sine', f0: f * (3 + i), f1: f * (3 + i), vol: 0.06 });
+        break;
+      }
+      case 'tally': { // (1.4) coins counting up (tallyK: 0..1 of the way): a tick that climbs
+        const f = 700 * Math.pow(2, this.tallyK || 0);
+        this._tone(o, t, 0.06, { type: 'triangle', f0: f, f1: f, vol: 0.16 });
+        break;
+      }
+      case 'stamp': // (1.4) a stamp on the gift card
+        this._tone(o, t, 0.14, { f0: 190, f1: 60, vol: 0.7 });
+        this._noise(o, t, 0.08, { f0: 1800, f1: 300, vol: 0.5 });
+        break;
+      case 'levelup': // (1.4) a run up and a held chord
+        [392, 523, 659, 784].forEach((f, i) => this._tone(o, t + i * 0.07, 0.2, { type: 'triangle', f0: f, f1: f, vol: 0.24 }));
+        [523, 659, 784, 1047].forEach((f) => this._tone(o, t + 0.3, 1.1, { type: 'triangle', f0: f, f1: f, vol: 0.13 }));
+        for (let i = 0; i < 6; i++) this._tone(o, t + 0.35 + i * 0.05, 0.25, { type: 'sine', f0: 1568 + i * 262, f1: 1568 + i * 262, vol: 0.05 });
+        break;
       case 'boxrise':
         this._tone(o, t, 1.0, { type: 'sawtooth', f0: 160, f1: 1100, vol: 0.12, attack: 0.6 });
         this._tone(o, t, 1.0, { type: 'sine', f0: 320, f1: 2200, vol: 0.18, attack: 0.6 });

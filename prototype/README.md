@@ -63,6 +63,20 @@ You play one Tiny Titan against 11 bots across the whole Grand Kitchen. You drop
 
 ## Run it
 
+**Version 1.4: better Skin Boxes, levels, a daily gift** (`src/coins.js`, `src/main.js`, `src/fx.js`, `src/icons.js`, `index.html`)
+
+Searched first: how other games open a box, luck protection, near-goal effects, and studies of rewards that turn into a chore.
+
+- **Every tap is a chance.** The light in the cracks climbs the box's rarities one tap at a time ("Epic or better!", a row of the rarities on top, a higher sound), then the box bursts: an Uncommon is out in two taps, a Mythic keeps climbing for six. It never shows more than what is in the box. An Epic or better stands there as a shadow for a moment first. Then the box's six skins with the new one lit.
+- **Fair luck** (`DUPES_MOST`): after two duplicates in a row the next one out of that box is a skin you don't have; the box says so, and the chances it shows are the ones it uses. A box of six is complete after 15 boxes at most in the tests, 11 on average. Finishing one pays 300 coins (`DONE_COINS`).
+- **Levels** (`levelOf`): every coin you have ever earned counts, so they come along with the save code. A level pays 50 coins, every third one a free Skin Box. A chip beside the title, a bar in the Locker. Levels a player had already reached when 1.4 came are not paid.
+- **The winner card pays out**: the coins count up with a tick that climbs, the level's bar fills, a new level pops. Still three lines at most. One match in 8 is a Lucky plate: double coins (`LUCKY`).
+- **Daily gift** (`GIFTS`): a stamp for a day you come by, seven to a card, the last a free box. The card never starts over: a missed day costs nothing.
+- **Left out on purpose**: real money, streaks you can lose, offers that run out, near misses that were never real, hidden chances, reminders.
+- With "Reduce motion" the light behind the skin stands still (it wasn't there), and nothing needs an animation to be seen.
+- **Fixed**: coins earned in one tab were lost when the game was open in another and that one saved. Free boxes and the gift card stay on the device (not in the save code).
+- Online: nothing new is sent (`NET_VERSION` stays 88).
+
 **Version 1.3.8: Skin Boxes open again, coins when the host leaves** (`index.html`, `src/main.js`, `src/game.js`, `src/net.js`)
 
 - **An opened Skin Box stayed in front of the skin** on devices with "Reduce motion" on (or Menu and text animations: Less): the rule that takes it away there never applied. It does now, and the box is taken away for good after its burst whatever the animations do. On a phone on its side the words no longer sit on the NEW! label, and all three buttons fit.
