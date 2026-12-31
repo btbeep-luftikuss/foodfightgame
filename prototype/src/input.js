@@ -204,7 +204,7 @@ export class Input {
       this._lost(e);
       // Taps on menus and overlay buttons (death screen, pause) must stay normal taps,
       // so they are neither steering nor cancelled.
-      const ui = (t) => t.target.closest && t.target.closest('.overlay, .menu-panel, select, a, button:not([data-touch-btn])');
+      const ui = (t) => t.target.closest && t.target.closest('.overlay, .menu-panel, .sandbox, .victory, .rematch, select, a, button:not([data-touch-btn])');
       if ([...e.changedTouches].every(ui)) return;
       for (const t of e.changedTouches) {
         if (ui(t)) continue;

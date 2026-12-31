@@ -51,9 +51,11 @@ export class Daily {
     write({ day: this.day, list: this.list });
   }
   text(c) { const P = POOL.find((p) => p[0] === c.stat); return P ? P[1](c.goal) : c.stat; }
+  // (1.4.3) Past midnight: a new three (also for the menu, which showed yesterday's until something counted)
+  refresh() { if (today() !== this.day) this._load(); }
   // Something counted (`stat`, by `n`): progress, and coins for any finished by it.
   note(stat, n = 1) {
-    if (today() !== this.day) this._load(); // (past midnight: a new three)
+    this.refresh();
     let changed = false;
     for (const c of this.list) {
       if (c.done || c.stat !== stat) continue;
@@ -64,7 +66,7 @@ export class Daily {
   }
   // (0.96) The one closest to done (not done yet), with how far it is (0..1); null when all three are.
   closest() {
-    if (today() !== this.day) this._load();
+    this.refresh();
     let best = null;
     for (const c of this.list) { const k = c.have / c.goal; if (!c.done && (!best || k > best.k)) best = { c, k }; }
     return best;

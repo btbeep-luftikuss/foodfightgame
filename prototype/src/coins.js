@@ -33,6 +33,7 @@ export function rollBox(packId, rnd = Math.random(), without = null) {
 // (1.4) Fair luck: after this many duplicates in a row from a box, the next one out of it is a skin you don't have.
 export const DUPES_MOST = 2;
 export const DONE_COINS = 300; // (1.4) every skin of a box: a thank-you
+export const SPARE_COINS = 300; // (1.4.3) a free box when every box is complete: coins instead
 
 // (1.4) Levels. What you have ever earned is your experience, so a level needs no saving of its own and comes along
 // with the save code. A level takes 100 coins earned, each one 40 more than the last, 500 at most.
@@ -65,7 +66,10 @@ export function matchReward({ kills = 0, placement = 12, titans = 12, won = fals
 // note() says whether v beats the best (the first one counts too) and remembers it.
 export class Records {
   constructor() { try { this.best = JSON.parse(read('tt-best') || '{}') || {}; } catch { this.best = {}; } if (typeof this.best !== 'object') this.best = {}; }
+  // (1.4.3) as they are saved now: another tab may have set a better one (an old tab wrote its own over it)
+  reload() { try { const o = JSON.parse(read('tt-best') || 'null'); if (o && typeof o === 'object') Object.assign(this.best, o); } catch { /* as they were */ } }
   note(k, v, lower = false) {
+    this.reload();
     const b = this.best[k], ok = !Number.isFinite(b) || (lower ? v < b : v > b);
     if (ok) { this.best[k] = v; write('tt-best', JSON.stringify(this.best)); }
     return ok;
@@ -99,6 +103,7 @@ export class Wallet {
     const l = parseInt(read('tt-level'), 10);
     this.paid = l >= 1 ? l : this.level().level;
     if (!(l >= 1)) write('tt-level', String(this.paid));
+    if (this._spare()) this._save();
     this.onChange = null;
     if (read('tt-coins') === null || read('tt-spent') === null) this._save();
     // (1.3.4) the game open in two tabs: they share the wallet, instead of the last one to save undoing the other
@@ -115,6 +120,16 @@ export class Wallet {
     this.gift = { day: typeof g?.day === 'string' ? g.day : '', n: g?.n > 0 ? Math.floor(g.n) % GIFTS.length : 0 };
   }
   _saveExtras() { write('tt-free', String(this.free)); write('tt-luck', JSON.stringify(this.dupes)); write('tt-gift', JSON.stringify(this.gift)); write('tt-level', String(this.paid)); }
+  // (1.4.3) Every box complete: there's nothing left to open. Free boxes become coins (how many coins, 0: none did).
+  get allDone() { return PACKS.every((B) => this.boxDone(B.id)); }
+  _spare() {
+    if (!this.free || !this.allDone) return 0;
+    const n = this.free * SPARE_COINS;
+    this.free = 0; this.coins = Math.min(1e7, this.coins + n);
+    return n;
+  }
+  // A free box, or its coins → the coins (0: a box)
+  _freeBox() { if (this.allDone) { this.coins = Math.min(1e7, this.coins + SPARE_COINS); return SPARE_COINS; } this.free = Math.min(99, this.free + 1); return 0; }
   get earned() { return Math.max(0, this.coins + this.spent - STARTER_COINS); }
   level() { return levelOf(this.earned); }
   // Levels reached and not rewarded yet: pays them → [{ level, coins } or { level, box: true }]. (Its own coins count
@@ -122,9 +137,9 @@ export class Wallet {
   levelUps() {
     const out = [];
     while (this.paid < this.level().level && out.length < 50) {
-      const level = ++this.paid, box = level % FREE_BOX_EVERY === 0;
-      if (box) this.free = Math.min(99, this.free + 1); else this.coins = Math.min(1e7, this.coins + LEVEL_COINS);
-      out.push(box ? { level, box } : { level, coins: LEVEL_COINS });
+      const level = ++this.paid; let n = LEVEL_COINS;
+      if (level % FREE_BOX_EVERY === 0) n = this._freeBox(); else this.coins = Math.min(1e7, this.coins + LEVEL_COINS);
+      out.push(n ? { level, coins: n } : { level, box: true });
     }
     if (out.length) this._save();
     return out;
@@ -135,9 +150,10 @@ export class Wallet {
     if (!this.giftReady(day)) return null;
     const g = GIFTS[this.gift.n], stamp = this.gift.n + 1;
     this.gift = { day, n: stamp % GIFTS.length };
-    if (g === 'box') this.free = Math.min(99, this.free + 1); else this.coins = Math.min(1e7, this.coins + g);
+    const n = g === 'box' ? this._freeBox() : g;
+    if (g !== 'box') this.coins = Math.min(1e7, this.coins + g);
     this._save();
-    return g === 'box' ? { box: true, stamp } : { coins: g, stamp };
+    return n ? { coins: n, stamp } : { box: true, stamp };
   }
   // The next box out of here is sure to be a skin you don't have. And how many boxes until that's so (0: this one).
   sureIn(packId) { return packSkins(packId).some((s) => this.owned.has(s.id)) ? DUPES_MOST - this.dupes[packId] : 0; }
@@ -158,13 +174,14 @@ export class Wallet {
     this.spent = Math.max(this.spent, spent);
     this.coins = Math.max(0, Math.min(1e7, had - this.spent));
     for (const id of skins) this.owned.add(id);
+    this._spare(); // (the code may complete the last box)
     this.paid = Math.max(this.paid, this.level().level); // (1.4: those levels were rewarded on the other device)
     this._save();
     return { before, now: this.coins, skins };
   }
   owns(id) { return !!SKIN_BY_ID[id] && (!SKIN_BY_ID[id].pack || this.owned.has(id)); }
   earn(n) { if (n > 0) { this.coins = Math.min(1e7, this.coins + Math.round(n)); this._save(); } }
-  // (0.76) Open a box: { skin, fresh, refund, sure, free, done }, or null (no such box, not enough coins, or nothing left in it).
+  // (0.76) Open a box: { skin, fresh, refund, sure, free, done, spare }, or null (no such box, not enough coins, or nothing left in it).
   // (1.4) sure: it had to be a new one; free: paid with a free box; done: that was the last one missing (its thank-you is paid).
   openBox(packId, rnd = Math.random()) {
     const B = boxOf(packId), free = this.free > 0;
@@ -177,8 +194,9 @@ export class Wallet {
     this.owned.add(skin.id);
     const done = fresh && this.boxDone(packId);
     if (done) this.coins = Math.min(1e7, this.coins + DONE_COINS);
+    const spare = done ? this._spare() : 0; // (the last box of all: free boxes left over)
     this._save();
-    return { skin, fresh, refund, sure, free, done };
+    return { skin, fresh, refund, sure, free, done, spare };
   }
   boxDone(packId) { return packSkins(packId).every((s) => this.owned.has(s.id)); } // (every skin in it: no more opening)
   _save() {

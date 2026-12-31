@@ -63,6 +63,23 @@ You play one Tiny Titan against 11 bots across the whole Grand Kitchen. You drop
 
 ## Run it
 
+**Version 1.4.4: online connection, replays, sound, tips** (`src/net.js`, `src/game.js`, `src/highlights.js`, `src/legendary.js`, `src/rotten.js`, `src/main.js`, `src/fx.js`, `src/tips.js`)
+
+- **A guest whose connection drops for a moment no longer takes the room** when it comes back (`_elect`: nothing is decided while the line is down, nor in the first 3 s after).
+- **A phone that slept through the lobby joins the new match**: every match of a room has a number of its own (`round.match`, the host's clock when it starts), as round numbers start from 0 again after each lobby. `NET_VERSION` 89.
+- Highlight reel: your own best play always stays in the online one; Gone Rotten shows everyone Fresh or Rotten as they were at that moment (`rotHold`); a snipe whose victim burned down later is a splat of its own; the reel's film effects no longer lower the match's picture.
+- A torch's fire or a blender's juice no longer hangs in the air when its Titan leaves.
+- Sound comes back after a call or another app on iPhones (`interrupted`).
+- Tips: "super move" only for a food that has one, "eat your banana" not in Chef's Choice.
+
+**Version 1.4.3: menus and phones** (`src/main.js`, `src/coins.js`, `src/challenges.js`, `src/input.js`, `index.html`)
+
+- **Esc while a Skin Box or the daily gift is open** no longer sends you to the main menu under it. The keys stay with the box (`inert`), and the focus goes to Done, so one Enter too many buys and changes nothing.
+- **The buttons of the Test World's tools work by touch.** Enter on the winner card presses its button, not the chat.
+- **Every box complete**: free boxes become 300 coins each (`SPARE_COINS`), stored ones too.
+- Daily challenges change at midnight on the open menu too (`Daily.refresh`). Records in two tabs no longer undo each other (`Records.reload`).
+- Save code: it says so when you only spent coins on the other device; the note about free boxes is on its own page (it was in the Test World's tools).
+
 **Version 1.4.2: teammates and "PROTECTED"** (`src/game.js` `spared`, `src/actors.js`, `src/projectiles.js`, `src/abilities.js`, `src/utensils.js`, `src/items.js`, `src/legendary.js`, `src/rotten.js`, `src/potwars.js`)
 
 - **What food does besides its damage goes by the damage's rules** (`game.spared`). A freeze, a root, a shove, a slow, a burn, a trip, wear on a cheese shield: nothing from your own team, nothing while you're PROTECTED, nothing from others before the pots are down. Your own blasts and hops, the stove and the soap count as always. Water still washes a teammate off.

@@ -87,7 +87,7 @@ export class Rot {
     this._stinkStep(0);
     this._cards(false); this._marks(null); this._mesh(false); this._lastMesh(null);
     this.game.hud?.mould?.(0);
-    for (const a of this.game.actors || []) { a.rotten = false; a.rotKind = 0; a.riseAt = null; a.rotAt = -99; this.look(a); }
+    for (const a of this.game.actors || []) { a.rotten = false; a.rotKind = 0; a.riseAt = null; a.rotAt = -99; a.rotHold = null; this.look(a); }
   }
 
   // ---------------------------------------------------------------- questions
@@ -509,9 +509,9 @@ export class Rot {
   _puff(pos, n) { this.game.fx.spray('puffs', _v.copy(pos).setY(pos.y + 0.8), n, { speed: 3.5, up: 2.2, colors: PUFF, size: 0.3, life: 0.6, grav: -0.05, drag: 3, grow: 0.5 }); this.game.fx.spray('blobs', _v, n * 2, { speed: 4, up: 3.5, colors: PUFF, size: 0.06, life: 0.8, grav: 0.25, drag: 1.5 }); }
   // Green skin, yellow eyes, mushrooms growing out of them, and their kind's size; or back to who they were.
   look(a) {
-    const want = a.rotten ? 1 + (a.rotKind | 0) : 0;
+    const want = a.rotHold ?? (a.rotten ? 1 + (a.rotKind | 0) : 0); // (1.4.4: rotHold: as a replay shows them, highlights.js)
     if ((a.rotLook || 0) === want || !a.rig) return;
-    const was = a.rotLook || 0, rig = a.rig, K = want ? kindOf(a) : null;
+    const was = a.rotLook || 0, rig = a.rig, K = want ? KINDS[want - 1] || KINDS[1] : null;
     if (!was) a.rotScale = rig.object.scale.x;
     a.rotLook = want;
     dress(rig, a.skinId, K ? { ...a.who, rotten: true, tone: K.tone } : a.who);

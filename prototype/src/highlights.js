@@ -41,6 +41,7 @@ import { barColor } from './hud.js';
 
 const HZ = 15;                // frames a second
 const K = 17;                 // numbers per Titan per frame: x y z yaw pitch vx vy vz flags charge armT held hitFlash utensil health (0..1) glaze (0..1) full health
+const KIND = 12; // (the bits above FL: which kind of Rotten)
 const FL = { alive: 1, ground: 2, glide: 4, dash: 8, trip: 16, frozen: 32, rooted: 64, charging: 128, shield: 256, eating: 512, burning: 1024, rotten: 2048 };
 const KEEP = 9;               // seconds of the latest frames always kept (a throw can fly for 6 s)
 const SNIPE = 30;             // metres: a hit by a throw that flew this far is a snipe
@@ -202,7 +203,7 @@ export class Highlights {
       if (a.shieldUp) f |= FL.shield;
       if (a.eat) f |= FL.eating;
       if (a.isBurning()) f |= FL.burning;
-      if (a.rotten) f |= FL.rotten;
+      if (a.rotten) f |= FL.rotten | (a.rotKind & 7) << KIND; // (1.4.4: which kind)
       buf[o + 8] = f;
       const food = a.selectedFood();
       buf[o + 9] = a.charging && food ? clamp(a.chargeT / Math.max(0.2, food.charge || 1), 0, 1) : 0;
@@ -325,9 +326,9 @@ export class Highlights {
     hit.tk = same ? link.t : t; hit.b = b;
     const air = !killer.onGround;
     const bonus = Math.min(40, dist * 0.8) + (link?.head ? 15 : 0) + (air ? 10 : 0) + (same ? this._trick(link) : 0);
-    // a snipe that knocked them out: a snipe splat
+    // a snipe that knocked them out: a snipe splat (1.4.4: at that moment: one who burned down seconds later is a splat of its own)
     const snipe = link?.pid ? this.moments.find((m) => m.kind === 'snipe' && m.pid === link.pid && m.hits[0].b === b) : null;
-    if (snipe) { snipe.ko = true; snipe.score += 45; snipe.t1 = Math.max(snipe.t1, hit.tk + 2.2); return; }
+    if (snipe && same) { snipe.ko = true; snipe.score += 45; snipe.t1 = Math.max(snipe.t1, hit.tk + 2.2); return; }
     // a double, a triple ...: the same Titan splatted someone a moment ago
     const prev = this.moments.find((m) => m.ko && m.a === a && t - m.hits.at(-1).tk < 4.5);
     if (prev) {
@@ -539,7 +540,10 @@ class Reel {
     this.tl = []; let b = 0;
     const add = (type, beats, o = {}) => { this.tl.push({ type, b0: b, b1: b + beats, ...o }); b += beats; };
     clips.forEach((c, i) => { this._prepare(c); c.plan = this.dir.plan(c, i, i === clips.length - 1, this.live); });
-    if (this.live) while (clips.length > 1 && clips.reduce((n, c) => n + c.plan.beats + VS, 12 - VS) > 60) clips.shift(); // (the room waits for it: 30 seconds at most)
+    if (this.live) while (clips.length > 1 && clips.reduce((n, c) => n + c.plan.beats + VS, 12 - VS) > 60) { // (the room waits for it: 30 seconds at most)
+      const i = opts.mine ? clips.findIndex((c) => c.a !== me) : 0; // (1.4.4: your best play stays: being the smallest it was the first to go)
+      clips.splice(Math.max(0, i), 1);
+    }
     clips.forEach((c, i) => {
       const best = i === clips.length - 1 && clips.length > 1, p = c.plan;
       c.t0 = Math.min(...p.segs.map((x) => x.t0)); c.t1 = Math.max(c.t1, ...p.segs.map((x) => x.t1)); // (what online keeps of the recording)
@@ -653,6 +657,7 @@ class Reel {
     for (const v of this.ag.values()) g.abilities._dropVortex(v);
     for (const m of this.wg.values()) g.utensils.legend._dropWave({ mesh: m });
     for (const a of this.streams) this._endStream(a);
+    for (const a of this.hl.actors) if (a.rotHold != null) { a.rotHold = null; g.arena.rot?.look(a); } // (1.4.4: as they are now)
     this.zg.clear(); this.pg.clear(); this.ag.clear(); this.wg.clear(); this.streams.clear();
   }
   _endStream(a) { a.replayStream = false; const fx = this.g.utensils.legend.fx.get(a); if (fx && !a.streamOn) fx.grp.visible = false; }
@@ -1323,6 +1328,7 @@ class Reel {
   _frame(step, realDt, camera) {
     const g = this.g, hl = this.hl, t = this.t;
     g.time = t;
+    const rot = g.arena.rottenMode ? g.arena.rot : null;
     const [j, k] = hl._at(t), fr = hl.frames, F = fr[j], N = fr[Math.min(j + 1, fr.length - 1)];
     hl.actors.forEach((a, i) => {
       const o = i * K;
@@ -1334,6 +1340,7 @@ class Reel {
       if (hold) { A = B = ko.f.a; flags = A[o + 8]; kk = 0; }
       if (inKo && (t >= ko.tk + KO_HOLD || a.koT > 0)) flags = 0;
       const alive = (flags & FL.alive) !== 0;
+      if (alive && rot) { a.rotHold = flags & FL.rotten ? 1 + (flags >> KIND & 7) : 0; rot.look(a); } // (1.4.4: Gone Rotten: Fresh or Rotten, as they were then)
       if (alive && a.koT > 0) { a.koT = 0; a.body.rotation.set(0, 0, 0); a.body.scale.setScalar(1); }
       a.alive = alive; a.root.visible = alive || a.koT > 0; // (1.0: tumbling away: actors.js _koStep)
       if (alive && !a.root.parent) { g.scene.add(a.root); this.lent.add(a); } // (0.75: they left the room since; here for the replay)

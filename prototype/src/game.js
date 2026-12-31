@@ -239,7 +239,10 @@ export class Game {
     this.mode = cleanMode(rs.mode);
     this.teamSize = cleanSize(rs.team, this.mode);
     const nT = teamCount(this.teamSize);
-    this.round = { id, state: 'drop', t: 0, started: 0, winner: '', joined: false, fresh: false, idle: 0, playAt: 0, score: [0, 0] };
+    // (1.4.4) which match of the room this is: round numbers start from 0 again after every lobby, so a phone that slept
+    // through one took the new match for its old round
+    const match = !this.net.isHost ? this.net.hostRound?.[19] | 0 : id === 0 ? Math.floor(Date.now() / 1000) % 1e6 : this.round?.match | 0;
+    this.round = { id, match, state: 'drop', t: 0, started: 0, winner: '', joined: false, fresh: false, idle: 0, playAt: 0, score: [0, 0] };
     this.arena.start(this.mode); // (first: what the resets share goes out as this round's)
     this._newTide();
     this.surface.reset(); this.projectiles.reset(); this.items.reset(); this.fx.clear(); this.abilities.reset();
@@ -491,8 +494,8 @@ export class Game {
     const net = this.net, rd = net.hostRound, rs = net.hostSettings;
     if (!rd && net.hostLobby?.phase === 0 && this.round.id >= 0) { this.toLobby(); return; } // (0.68) the host took the room back to the lobby
     if (!rd || !rs) return;
-    const [id, st, tx, tz, tr, phase, mode, t, winner, rt, toX, toZ, toR, fresh, playAt, s0, s1, sides, fin] = rd;
-    const came = id !== this.round.id; // (1.4.1: new here)
+    const [id, st, tx, tz, tr, phase, mode, t, winner, rt, toX, toZ, toR, fresh, playAt, s0, s1, sides, fin, match] = rd;
+    const came = id !== this.round.id || match !== this.round.match; // (1.4.1: new here)
     if (came) this.beginRound(id, rs);
     this.round.playAt = playAt; this.round.score = [s0, s1]; // (0.54: the arena clock and the Squads scores)
     const prevMode = this.tide.mode;

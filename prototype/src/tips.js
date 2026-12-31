@@ -2,6 +2,7 @@
 // haven't, how to dash the first time you're hit, the super move when it's ready and unused, a banana when
 // you're hurt and have one...), each shown twice at most (counted on this device), one at a time, a few
 // seconds apart; never in the Test World. Settings: Tips for new players On / Off.
+import { FOODS } from './foods.js';
 const TIPS = {
   throw: ['<b>Click</b> to throw the food in your hand. <b>Hold</b> first to throw harder and further.', 'Hold the <b>aim stick</b> to aim and charge, let go to throw.'],
   grab: ['Run over food to pick it up. <b>1-5</b> or the <b>mouse wheel</b> switch what you hold.', 'Run over food to pick it up. Turn or tap the <b>food plate</b> to switch.'],
@@ -50,12 +51,12 @@ export class Tips {
     const want = []; // (the most urgent first)
     const T = g.tide;
     if (T && T.r < 300 && T.mode === 'shrink' && Math.hypot(P.pos.x - T.x, P.pos.z - T.z) > T.r - 20) want.push('tide');
-    if (P.hp < P.maxHp * 0.5 && P.inv.some((s) => s?.id === 'banana')) want.push('heal');
+    if (P.hp < P.maxHp * 0.5 && g.mode !== 'chef' && P.inv.some((s) => s?.id === 'banana')) want.push('heal');
     if (P.hp < P.maxHp - 20 && (g.mode === 'classic' || g.mode === 'chef') && g.items.pickables().some((it) => it.id === 'heal' && it.pos.distanceTo(P.pos) < 25)) want.push('cross'); // (1.3.6)
     if (m.hurt && !m.dashed) want.push('dash');
     if (!m.threw && since > 2 && sel) want.push('throw');
     if (!P.inv.some(Boolean) || (since > 14 && P.inv.filter(Boolean).length < 2)) { if (g.items.pickables().some((it) => it.id !== 'heal' && it.pos.distanceTo(P.pos) < 14)) want.push('grab'); }
-    if (!m.ulted && since > 20 && sel && g.time >= (P.altReadyAt[sel.id] || 0)) want.push('ult');
+    if (!m.ulted && since > 20 && FOODS[sel?.id]?.alt && FOODS[sel.id].altCd && g.time >= (P.altReadyAt[sel.id] || 0)) want.push('ult'); // (1.4.4: a food that has one)
     if (!P.utensil && g.utensils.pickups?.some((u) => u.pos.distanceTo(P.pos) < 12)) want.push('utensil');
     for (const id of want) if (this.show(id)) break;
   }

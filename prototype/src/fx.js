@@ -425,7 +425,8 @@ export class Sfx {
     this.volume = 0.7;
   }
   unlock() {
-    if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume(); return; }
+    // (1.4.4) whatever stopped it: iPhones say 'interrupted' after a call or another app, and it stayed silent
+    if (this.ctx) { if (this.ctx.state !== 'running' && this.ctx.state !== 'closed') this.ctx.resume()?.catch?.(() => {}); return; }
     try {
       this.ctx = new (window.AudioContext || window.webkitAudioContext)();
       this.master = this.ctx.createGain();

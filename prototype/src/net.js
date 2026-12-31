@@ -95,7 +95,7 @@ const MIN_SENT = 6;     // an event leaves the log once it went out this often a
 const BUDGET = 3900;    // bytes of one player's presence (the claude.ai room refuses over 4096)
 // (0.51) The game's version, in every update: players on different copies of the game (one browser still
 // showing an older one) play by different rules, so each is told to reload. Bump it with every release.
-export const NET_VERSION = 88; // (1.3.6: green crosses from splats, the Top Chef) (1.3.2: Gone Rotten: several zones at once) (1.2: the Pan's swing) (0.98: the bots and the moves) (0.97: Gone Rotten made over) (0.96: the countdown fixes when the fight starts) (0.95: combos, fire that is someone's, the soap's next circle, the Golden Lunchbox) (0.94: the maps built again) (0.90: super moves acted out, 'aa') (0.88: a more crooked Blender) (0.83: the Cucumber; 0.84: cut into slices; 0.85: charged, the swing)
+export const NET_VERSION = 89; // (1.4.4: which match of the room this is) (1.3.6: green crosses from splats, the Top Chef) (1.3.2: Gone Rotten: several zones at once) (1.2: the Pan's swing) (0.98: the bots and the moves) (0.97: Gone Rotten made over) (0.96: the countdown fixes when the fight starts) (0.95: combos, fire that is someone's, the soap's next circle, the Golden Lunchbox) (0.94: the maps built again) (0.90: super moves acted out, 'aa') (0.88: a more crooked Blender) (0.83: the Cucumber; 0.84: cut into slices; 0.85: charged, the swing)
 // What a hit did besides its damage, merged into the claim for it (freezes add up to 3, shoves add up)
 function mergeStatus(a, s) {
   for (const [k, v] of Object.entries(s)) {
@@ -133,7 +133,7 @@ const STATES = ['drop', 'play', 'over'];
 const cleanRD = (rd) => (Array.isArray(rd) ? [num(rd[0], 0, 1e6) | 0, STATES.includes(rd[1]) ? rd[1] : 'play',
   num(rd[2], -300, 300), num(rd[3], -300, 300), num(rd[4], 0, 400, 330), num(rd[5], 0, 10) | 0, rd[6] === 'shrink' ? 'shrink' : 'wait',
   num(rd[7], 0, 120), typeof rd[8] === 'string' && rd[8] ? cleanName(rd[8]).slice(0, 16) : '', num(rd[9], 0, 1e4), num(rd[10], -300, 300), num(rd[11], -300, 300), num(rd[12], 0, 400), rd[13] === 1 ? 1 : 0,
-  num(rd[14], 0, 1e4), num(rd[15], 0, 9999) | 0, num(rd[16], 0, 9999) | 0, num(rd[17], 0, 99) | 0, rd[18] === 1 ? 1 : 0] : null); // (0.54: when the play began, the Squads scores) // (0.95: the most sides there were, the Final Bite)
+  num(rd[14], 0, 1e4), num(rd[15], 0, 9999) | 0, num(rd[16], 0, 9999) | 0, num(rd[17], 0, 99) | 0, rd[18] === 1 ? 1 : 0, num(rd[19], 0, 1e6) | 0] : null); // (1.4.4: rd[19]: which match this is) (0.54: when the play began, the Squads scores) // (0.95: the most sides there were, the Final Bite)
 // (0.44) An id from the room (a food, utensil, skin): plain lower-case words only, so never a name every
 // object has (toString, constructor...) that a table lookup would find.
 const safeId = (v) => (typeof v === 'string' && /^[a-z][a-z0-9-]{0,23}$/.test(v) && v !== 'constructor' ? v : '');
@@ -508,7 +508,7 @@ export class Net {
       msg.rs = { ...this.roomSettings(), since: this.hostSince };
       msg.nx = this.tally(); // (0.68) what the votes say, for the next round
       msg.lb = [R.id >= 0 ? 1 : 0, this.lobbyAt == null ? -1 : r1(Math.max(0, this.lobbyAt - t)), this.lobbyAt == null ? 0 : this.lobbyWhy]; // (0.68) lobby or match; the countdown (0.69: and why)
-      msg.rd = R.id < 0 ? null : [Math.max(0, fin(R.id)), STATES.includes(R.state) ? R.state : 'drop', r2(T.x), r2(T.z), r2(T.r), fin(T.phase), T.mode === 'shrink' ? 'shrink' : 'wait', r2(Math.max(0, T.t)), R.winner || '', r2(R.t), r2(to.x), r2(to.z), r2(to.r), R.fresh ? 1 : 0, r2(R.playAt ?? 0), g.arena.score[0] | 0, g.arena.score[1] | 0, g.maxSides | 0, g.finalBite ? 1 : 0];
+      msg.rd = R.id < 0 ? null : [Math.max(0, fin(R.id)), STATES.includes(R.state) ? R.state : 'drop', r2(T.x), r2(T.z), r2(T.r), fin(T.phase), T.mode === 'shrink' ? 'shrink' : 'wait', r2(Math.max(0, T.t)), R.winner || '', r2(R.t), r2(to.x), r2(to.z), r2(to.r), R.fresh ? 1 : 0, r2(R.playAt ?? 0), g.arena.score[0] | 0, g.arena.score[1] | 0, g.maxSides | 0, g.finalBite ? 1 : 0, R.match | 0];
       // a bot's name, colour and skin only every 10th update (receivers keep them)
       msg.b = this._localBots().map((a) => [a.id, (this.frame + a.id) % 10 ? 0 : [a.name, a.color, a.skinId || 'chef'], ...this._stateOf(a, Math.asin(clamp(a.aimDir.y, -1, 1)))]);
     }
@@ -655,6 +655,9 @@ export class Net {
 
   // Who hosts: whoever has hosted longest; if nobody does, the lowest id takes over.
   _elect(list) {
+    // (1.4.4) My connection is down: I hear nobody, which doesn't mean they left. And just back: a moment to hear who hosts.
+    // (After a few seconds without, a guest hosted its own round, and its later number then took the room from everyone.)
+    if (!this.connected) { this.okAt = performance.now() + 3000; return; }
     const hosts = [];
     for (const peer of list) {
       if (peer.sameTab || peer.kind !== 'viewer' || !this.proxies.has(peer.peer)) continue;
@@ -669,7 +672,7 @@ export class Net {
     if (top && top[0] !== this.myPeer) {
       if (this.isHost) { this.game.cutShort(); this.isHost = false; this.game.round.id = -1; } // someone hosted first: follow them
       // (1.3.8) this round stops here: how I was doing, before the bots go; or it goes on after all (the host was only away for a moment)
-      if (this.hostPeer !== top[0] || top[4] !== this.game.round.id) this.game.noteCut();
+      if (this.hostPeer !== top[0] || top[4] !== this.game.round.id || (cleanRD(top[2].rd)?.[19] | 0) !== this.game.round.match) this.game.noteCut(); // (1.4.4: or it's another match)
       else if (top[2].rd?.[1] === 'play') this.game.cut = null;
       if (this.hostPeer !== top[0]) { this.hostPeer = top[0]; for (const key of [...this.botProxies.keys()]) if (!key.startsWith(`${top[0]}|`)) this._dropBot(key); }
       this.hostSettings = top[3];
@@ -703,7 +706,7 @@ export class Net {
           if (this.game.time - this.floorOff > 3) this.floorAsk = true;
         }
       }
-    } else if (!top && this.myPeer && performance.now() - this.joinedAt > 1500) {
+    } else if (!top && this.myPeer && performance.now() - this.joinedAt > 1500 && performance.now() > (this.okAt || 0)) {
       let lowest = this.myPeer;
       for (const peer of this.proxies.keys()) if (peer < lowest) lowest = peer;
       if (lowest === this.myPeer) { // nobody hosts (a new room, or the host left): I do

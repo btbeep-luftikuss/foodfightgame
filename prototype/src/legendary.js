@@ -147,6 +147,7 @@ export class Legends {
     for (const c of this.clouds) this._dropCloud(c);
     this.clouds.length = 0;
     for (const a of this.game.botActors || []) { a.streamOn = false; a.beamLock = null; }
+    for (const fx of this.fx.values()) fx.grp.visible = false; // (1.4.4)
   }
 
   // ---------------------------------------------------------------- the streams (Blow Torch, Blender)
@@ -572,6 +573,7 @@ export function streamVisuals(L, dt) {
     if (!on) { if (!a.replayStream) { const fx = L.fx.get(a); if (fx) fx.grp.visible = false; } continue; }
     drawStream(L, a, a.utensil, rootOf(a.selected().id), dt, a.streamReach, L.stage(a), g.time);
   }
+  for (const [a, fx] of L.fx) if (fx.grp.visible && !a.replayStream && !g.actors.includes(a)) fx.grp.visible = false; // (1.4.4: they left while firing: it hung in the air)
 }
 // One Titan's cone or beam (also the highlight reels', for a replayed one: reach and ramp stage given then).
 export function drawStream(L, a, u, food, dt, reach, st, t, dir = null) { // dir: (the reels) the recorded aim

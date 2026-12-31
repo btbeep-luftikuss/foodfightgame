@@ -13,7 +13,7 @@ import { Tips } from './tips.js';
 import { FOODS, FOOD_IDS, makeFoodMesh, setFoodShadows } from './foods.js';
 import { SKINS, SKIN_BY_ID, RARITY, PACKS } from './skins.js';
 import { makeCode, readCode } from './savecode.js';
-import { Wallet, Records, nextBox, boxOf, matchReward, packSkins, DONE_COINS, GIFTS, LEVEL_COINS, FREE_BOX_EVERY, LUCKY } from './coins.js';
+import { Wallet, Records, nextBox, boxOf, matchReward, packSkins, DONE_COINS, SPARE_COINS, GIFTS, LEVEL_COINS, FREE_BOX_EVERY, LUCKY } from './coins.js';
 import { ROT, ROT_SIDES } from './arena.js';
 import { titanPreview } from './actors.js';
 import { readable as okColor } from './feel.js';
@@ -357,7 +357,7 @@ async function boot() {
     requestAnimationFrame(() => focus?.focus({ preventScroll: true }));
   }
   for (const b of document.querySelectorAll('[data-go]')) b.addEventListener('click', () => showScreen(b.dataset.go));
-  addEventListener('keydown', (e) => { if (e.code === 'Escape' && !menu.hidden && !playing) showScreen('home'); });
+  addEventListener('keydown', (e) => { if (e.code === 'Escape' && !menu.hidden && !playing && $('box-open').hidden && $('gift-open').hidden) showScreen('home'); }); // (1.4.3: an open box or gift has the Esc for itself)
   // The Start button says what it starts (Chef's Choice needs its foods first).
   function renderStart() {
     const btn = $('play-start'), left = chef.n - chef.pick.length;
@@ -436,7 +436,7 @@ async function boot() {
   const boxArt = (B, big = false) => `<div class="box-art${big ? ' big' : ''}" style="--b1:${B.color};--b2:${B.color2}"><i class="box-lid"></i><i class="box-body"><img ${pic(B.icon)} alt=""></i></div>`;
   // (1.4) your level: a chip on the menu, a line with its bar in the Locker
   const levelChip = (L) => `<span>Level ${L.level}</span><i class="bar"><i style="width:${Math.round(L.k * 100)}%"></i></i>`;
-  const nextReward = (n) => (n % FREE_BOX_EVERY === 0 ? 'a free Skin Box' : `${LEVEL_COINS} coins`);
+  const nextReward = (n) => (n % FREE_BOX_EVERY !== 0 ? `${LEVEL_COINS} coins` : wallet.allDone ? `${SPARE_COINS} coins` : 'a free Skin Box');
   const levelLine = (L) => `<b>Level ${L.level}</b><small>${fmt(L.need - L.have)} coins to level ${L.level + 1}: ${nextReward(L.level + 1)}</small><i class="bar"><i style="width:${Math.round(L.k * 100)}%"></i></i>`;
   const pct = (x) => (x >= 10 ? x.toFixed(0) : x >= 1 ? x.toFixed(1) : x.toFixed(2)).replace(/\.0+$/, '') + '%';
   function renderLocker() {
@@ -520,7 +520,7 @@ async function boot() {
     $('save-enter').value = '';
     if (!more && !r.skins.length) return saveSay('That code works, but everything in it is here already.', 'ok');
     const got = [more > 0 ? `${fmt(more)} coins` : '', ...r.skins.map((id) => SKIN_BY_ID[id].name)].filter(Boolean);
-    saveSay(`Welcome back! You got ${names(got)}.${more < 0 ? ` You have ${fmt(r.now)} coins now: the rest was spent on your other device.` : ''}`, 'ok');
+    saveSay(`Welcome back!${got.length ? ` You got ${names(got)}.` : ''}${more < 0 ? ` You have ${fmt(r.now)} coins now: the rest was spent on your other device.` : ''}`, 'ok');
     sfx.play('coin', null, 1);
   });
   wallet.onChange = () => { renderLocker(); renderSave(); renderGift(); };
@@ -592,12 +592,12 @@ async function boot() {
     if (boxing) return;
     const B = boxOf(id), before = wallet.coins, got = wallet.openBox(id);
     if (!got) return;
-    const { skin, fresh, refund, sure, free, done } = got, R = RARITY[skin.rarity], rank = RANKS.indexOf(skin.rarity), all = packSkins(id);
+    const { skin, fresh, refund, sure, free, done, spare } = got, R = RARITY[skin.rarity], rank = RANKS.indexOf(skin.rarity), all = packSkins(id);
     // (1.4) the rarities of this box, lowest first: the light climbs them one tap at a time, up to the skin's own
     const ladder = [...new Set(all.map((k) => RANKS.indexOf(k.rarity)))].sort((x, y) => x - y), climb = ladder.filter((k) => k <= rank);
     const beams = Array.from({ length: 10 }, (_, i) => `<i style="--a:${i * 36 + (i % 2) * 9}deg;--d:${(i % 3) * 0.12}s"></i>`).join('');
     const start = free ? before : before - B.price, left = wallet.sureIn(id), complete = wallet.boxDone(id);
-    boxEl.hidden = false;
+    boxEl.hidden = false; menu.inert = true; // (1.4.3: the keys stay with the box)
     boxEl.className = `box-open r-${skin.rarity} drop`;
     boxEl.style.setProperty('--rar', R.color);
     boxEl.innerHTML = `<div class="bo-dim"></div><div class="bo-flash"></div><div class="bo-coins">${coins(before)}</div>`
@@ -617,7 +617,7 @@ async function boot() {
     const again = boxEl.querySelector('[data-bo="again"]');
     if ((!wallet.free && wallet.coins < B.price) || complete) { again.disabled = true; if (complete) again.textContent = 'Box complete!'; }
     fxc.cv = boxEl.querySelector('.bo-fx'); fxc.x = fxc.cv.getContext('2d'); fxc.parts = []; fxc.last = 0;
-    boxing = { id, B, skin, fresh, refund, rank, before, start, after: wallet.coins, done, left, climb, lv: 0, phase: 'drop', timers: [], tapAt: 0,
+    boxing = { id, B, skin, fresh, refund, rank, before, start, after: wallet.coins, done, spare, left, climb, lv: 0, phase: 'drop', timers: [], tapAt: 0,
       colors: rank >= 5 ? RAINBOW.concat('#ffffff') : [R.color, '#ffffff', R.color, '#ffd447'],
       anchor: () => at(boxEl.querySelector('.bo-boxwrap')) };
     if (!fxc.raf) fxc.raf = requestAnimationFrame(fxLoop);
@@ -695,11 +695,11 @@ async function boot() {
     if (bx.done) later(end + 700, () => { // (1.4) the last one missing: the box is complete, and a thank-you
       const set = boxEl.querySelector('.bo-set'), from = at(set);
       set.classList.add('done'); set.querySelector('b').textContent = `${bx.B.name} complete! +${DONE_COINS} coins`;
-      hint.textContent = 'You have every skin in this box!';
+      hint.textContent = bx.spare ? `Every skin is yours! Your free boxes turned into ${fmt(bx.spare)} coins` : 'You have every skin in this box!';
       sfx.play('levelup'); spawn(90, from.x, from.y, { kind: 'conf', speed: 800, up: 420, colors: RAINBOW, life: 2.4 });
-      coinShower(16, from, at(pill)); countTo(pill, bx.after - DONE_COINS, bx.after, 1500);
+      coinShower(16, from, at(pill)); countTo(pill, bx.after - DONE_COINS - bx.spare, bx.after, 1500);
     });
-    later(end + 200 + (bx.done ? 1400 : 0), () => { boxEl.querySelector('.bo-btns').classList.remove('off'); });
+    later(end + 200 + (bx.done ? 1400 : 0), () => { boxEl.querySelector('.bo-btns').classList.remove('off'); boxEl.querySelector('[data-bo="done"]').focus({ preventScroll: true }); }); // (1.4.3: Done, so a last Enter too many buys and changes nothing)
   }
   // (1.4) a coin counter that counts up to its new number
   function countTo(el, from, to, ms) {
@@ -711,9 +711,10 @@ async function boot() {
     if (!boxing) return;
     for (const t of boxing.timers) clearTimeout(t);
     if (stage && stage.r.domElement.parentElement !== stage.box) stage.box.appendChild(stage.r.domElement); // (the turntable back in the locker)
-    boxing = null; boxEl.hidden = true; boxEl.innerHTML = ''; fxc.parts = []; fxc.cv = null;
+    const id = boxing.id; boxing = null; boxEl.hidden = true; menu.inert = false; boxEl.innerHTML = ''; fxc.parts = []; fxc.cv = null;
     levelPop(wallet.levelUps());
     renderLocker(); showOnStage(tryId || skinId);
+    packsEl.querySelector(`[data-open="${id}"]`)?.focus({ preventScroll: true });
   }
   boxEl.addEventListener('pointerdown', () => { if (boxing && (boxing.phase === 'idle' || boxing.phase === 'crack')) crack(); });
   boxEl.addEventListener('click', (e) => {
@@ -727,7 +728,7 @@ async function boot() {
   addEventListener('keydown', (e) => {
     if (!boxing) return;
     if (e.key === 'Escape' && boxing.phase === 'shown') closeBox();
-    else if (e.key === ' ' || e.key === 'Enter') { if (boxing.phase === 'idle' || boxing.phase === 'crack') { e.preventDefault(); crack(); } }
+    else if (e.key === ' ' || e.key === 'Enter') { if (e.repeat) e.preventDefault(); else if (boxing.phase === 'idle' || boxing.phase === 'crack') { e.preventDefault(); crack(); } }
   });
 
   // (1.4) A level reached outside the end of a match (a challenge, a gift, a box): a line at the top for a moment.
@@ -750,14 +751,14 @@ async function boot() {
     if (!wallet.giftReady() || !giftEl.hidden) return;
     const n = wallet.gift.n;
     $('gift-coins').innerHTML = coins(wallet.coins);
-    $('gift-card').innerHTML = GIFTS.map((g, i) => `<li class="${i < n ? 'done' : i === n ? 'now' : ''}${g === 'box' ? ' gbox' : ''}"><small>${i + 1}</small>${g === 'box' ? '<b>🎁</b><span>Free box</span>' : `<i class="coin" aria-hidden="true"></i><span>${g}</span>`}<em aria-hidden="true">✓</em></li>`).join('');
+    $('gift-card').innerHTML = GIFTS.map((g, i) => `<li class="${i < n ? 'done' : i === n ? 'now' : ''}${g === 'box' ? ' gbox' : ''}"><small>${i + 1}</small>${g === 'box' && !wallet.allDone ? '<b>🎁</b><span>Free box</span>' : `<i class="coin" aria-hidden="true"></i><span>${g === 'box' ? SPARE_COINS : g}</span>`}<em aria-hidden="true">✓</em></li>`).join('');
     $('gift-say').textContent = 'Come by on any day for the next stamp. Miss one? Your card waits for you.';
     $('gift-take').textContent = 'Stamp it!'; $('gift-later').hidden = false; $('gift-later').textContent = 'Later';
-    giftEl.classList.remove('taken'); giftEl.hidden = false; gifting = false;
+    giftEl.classList.remove('taken'); giftEl.hidden = false; menu.inert = true; gifting = false;
     fxc.cv = giftEl.querySelector('.bo-fx'); fxc.x = fxc.cv.getContext('2d'); fxc.parts = []; fxc.last = 0;
     $('gift-take').focus({ preventScroll: true });
   }
-  function closeGift() { giftEl.hidden = true; if (fxc.cv && giftEl.contains(fxc.cv)) { fxc.parts = []; fxc.cv = null; } renderGift(); }
+  function closeGift() { giftEl.hidden = true; menu.inert = false; if (fxc.cv && giftEl.contains(fxc.cv)) { fxc.parts = []; fxc.cv = null; } renderGift(); }
   function takeGift() {
     const from = wallet.coins, g = wallet.takeGift();
     if (!g) { closeGift(); return; } // (taken in another tab)
@@ -767,7 +768,7 @@ async function boot() {
     if (!fxc.raf) fxc.raf = requestAnimationFrame(fxLoop);
     spawn(g.box ? 80 : 34, c.x, c.y, { kind: 'conf', speed: g.box ? 760 : 460, up: 260, colors: RAINBOW, life: 1.8, size: 5 });
     if (g.box) { sfx.play('fan4'); $('gift-say').textContent = 'The card is full: a free Skin Box! It waits in your Locker.'; }
-    else { setTimeout(() => { if (!giftEl.hidden) { coinShower(10, c, at(pill)); countTo(pill, from, from + g.coins, 1100); } }, 250); $('gift-say').textContent = `+${g.coins} coins! ${GIFTS.length - g.stamp} more ${GIFTS.length - g.stamp === 1 ? 'stamp' : 'stamps'} to a free Skin Box.`; }
+    else { setTimeout(() => { if (!giftEl.hidden) { coinShower(10, c, at(pill)); countTo(pill, from, from + g.coins, 1100); } }, 250); const more = GIFTS.length - g.stamp; $('gift-say').textContent = more ? `+${g.coins} coins! ${more} more ${more === 1 ? 'stamp' : 'stamps'} to ${wallet.allDone ? `${SPARE_COINS} coins` : 'a free Skin Box'}.` : `The card is full: +${g.coins} coins!`; }
     $('gift-take').textContent = g.box ? 'Open it now' : 'Nice!'; $('gift-later').hidden = !g.box;
     levelPop(wallet.levelUps(), 1500);
   }
@@ -779,7 +780,9 @@ async function boot() {
   });
   $('gift-later').addEventListener('click', closeGift);
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && !giftEl.hidden) { closeGift(); e.preventDefault(); } });
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) renderGift(); }); // (left open over midnight)
+  // (left open over midnight. 1.4.3: the daily challenges too, and while you look at it)
+  const newDay = () => { if (!document.hidden && !menu.hidden) { if (giftEl.hidden) renderGift(); game.renderDaily?.(); } };
+  document.addEventListener('visibilitychange', newDay); setInterval(newDay, 60000);
   // the Locker's way to the boxes, past all your skins
   const toBoxes = () => $('locker-packs').scrollIntoView({ behavior: 'auto', block: 'start' });
   $('to-boxes').addEventListener('click', toBoxes);
@@ -1167,7 +1170,7 @@ async function boot() {
   chatbar.addEventListener('submit', (e) => { e.preventDefault(); sendChat(chatIn); closeChat(); });
   for (const el of [chatIn, $('lo-chatin')]) el.addEventListener('keydown', (e) => { e.stopPropagation(); if (e.code === 'Escape' && el === chatIn) closeChat(); }); // (the keys are for the text, not the game)
   addEventListener('keydown', (e) => {
-    if (e.code !== 'Enter' || !playing || !game.online || !chatbar.hidden || !loadout.hidden || !pause.hidden || game.highlights.playing || input.isTouch) return;
+    if (e.code !== 'Enter' || !playing || !game.online || !chatbar.hidden || !loadout.hidden || !pause.hidden || !victory.hidden || game.highlights.playing || input.isTouch) return;
     e.preventDefault();
     input.keys.clear(); input.lmb = false;
     chatbar.hidden = false; chatIn.value = ''; chatIn.focus();
@@ -1305,6 +1308,7 @@ async function boot() {
   // and the next box, the daily challenge closest to done.
   const upsText = (ups) => (ups.some((u) => u.box) ? 'A free Skin Box!' : `+${ups.reduce((t, u) => t + u.coins, 0)} coins`);
   function matchRows(r, placement, was, ups) {
+    records.reload();
     const run = game.drama.run, rows = [], solo = game.teamSize === 1 && !game.arena.active && !game.pots.active;
     const m = Math.round(run.hit), d = Math.round(run.damage), all = [];
     const add = (k, v, least, icon, text, lower = false) => { if (lower ? v <= least : v >= least) { const was = records.best[k]; all.push({ k, icon, text, best: records.note(k, v, lower), was, ratio: Number.isFinite(was) && was > 0 && v > 0 ? (lower ? was / v : v / was) : 1 }); } };
@@ -1963,6 +1967,7 @@ async function boot() {
     if (!pay.busy) levelPop(wallet.levelUps(), 4000); // (1.4; while a match is being paid its card shows them)
   };
   const renderDaily = () => {
+    daily.refresh();
     const all = daily.list.every((c) => c.done);
     const html = `<h3>Daily challenges <small>${all ? `All done! New ones in ${daily.hoursLeft()} h` : `${daily.hoursLeft()} h left`}</small></h3>`
       + daily.list.map((c) => `<div class="ch${c.done ? ' done' : ''}"><span>${c.done ? '✓ ' : ''}${daily.text(c)}</span><em>${c.done ? 'Done' : `${fmt(c.have)} / ${fmt(c.goal)} · +${c.coins}`}</em><span class="bar"><i style="width:${Math.round((c.have / c.goal) * 100)}%"></i></span></div>`).join('');
@@ -1981,7 +1986,8 @@ async function boot() {
     applyTips();
   });
   // (browsers only let a page make sound after a tap or a key: the first one anywhere starts the menu's tune)
-  for (const ev of ['pointerdown', 'keydown', 'touchstart']) addEventListener(ev, () => sfx.unlock(), { passive: true });
+  for (const ev of ['pointerdown', 'keydown', 'touchstart', 'touchend', 'click']) addEventListener(ev, () => sfx.unlock(), { passive: true });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && sfx.ctx) sfx.unlock(); }); // (1.4.4: back from another app or a call)
   // Look sensitivity (1.2): how far fingers and mouse turn the view, nothing else; at once, remembered
   const AIMS = { slow: 0.65, normal: 1, fast: 1.45, faster: 2 };
   let aimPref = 'normal';
@@ -2072,7 +2078,7 @@ async function boot() {
     // (a fence that never says it's done, after 2 s, counts as done: never stop drawing for good)
     while (fences.length && (gl.getSyncParameter(fences[0], gl.SYNC_STATUS) === gl.SIGNALED || now - fenceAt[0] > 2000)) {
       gl.deleteSync(fences.shift()); fenceAt.shift();
-      if (doneAt) gov.frame((now - doneAt) / 1000);
+      if (doneAt && !cinema.on) gov.frame((now - doneAt) / 1000); // (1.4.4: not a reel's: its film effects lowered the match's picture)
       doneAt = now;
     }
     return fences.length >= 2;
