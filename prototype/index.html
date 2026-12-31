@@ -357,6 +357,20 @@ body { background: radial-gradient(120% 90% at 70% 40%, #f7e3bf 0, #dcae7c 55%, 
 @media (max-width: 480px) { .save-code .btn { flex: 1 1 100%; } }
 #save-enter { font-family: ui-monospace, Menlo, Consolas, monospace; text-transform: uppercase; } #save-enter::placeholder { color: rgba(255,244,226,0.3); }
 #save-say.ok { color: #b9ff8f; font-weight: 700; } #save-say.err { color: #ffb3a6; font-weight: 700; } [data-screen="save"] .sub { margin: 0; }
+/* (1.5) accounts */
+.lede-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.accchip { flex: none; display: flex; align-items: center; gap: 6px; max-width: 172px; min-height: 34px; font: inherit; font-weight: 800; font-size: 14px; cursor: pointer; border-radius: 11px; padding: 4px 11px; color: var(--paper); background: var(--ink-2); border: 2px solid var(--paper-dim); } .accchip svg { flex: none; width: 15px; height: 15px; fill: currentColor; } .accchip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.25; } .accchip.on { color: var(--butter); border-color: var(--butter); }
+.ac-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 999px; background: var(--ink); }
+.ac-tabs button { border: 0; border-radius: 999px; padding: 9px 8px; font: inherit; font-weight: 800; font-size: 15px; color: var(--paper-dim); background: transparent; cursor: pointer; } .ac-tabs button[aria-pressed="true"] { background: var(--butter); color: var(--ink); }
+.ac-list { display: flex; flex-wrap: wrap; gap: 7px; } .ac-list[hidden] { display: none; } .ac-list button { font: inherit; font-weight: 800; font-size: 15px; padding: 7px 14px; border-radius: 11px; border: 2px solid var(--paper-dim); background: transparent; color: var(--paper); cursor: pointer; }
+#ac-in label, #ac-edit label { grid-template-columns: minmax(0, 1fr); } .online .ac-pass { display: flex; gap: 6px; } .ac-pass input { flex: 1 1 auto; min-width: 0; } .ac-pass button { flex: none; font: inherit; font-size: 14px; font-weight: 800; padding: 0 12px; border-radius: 10px; border: 2px solid var(--paper-dim); background: transparent; color: var(--paper); cursor: pointer; }
+.online label[hidden] { display: none; } .online label.ac-check { display: flex; align-items: center; gap: 9px; font-size: 14px; letter-spacing: 0; color: var(--paper); cursor: pointer; } .online label.ac-check[hidden] { display: none; } .ac-check input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--butter); }
+.ac-link { justify-self: start; border: 0; padding: 4px 0; background: none; font: inherit; font-size: 14px; font-weight: 700; color: var(--butter); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.online .ac-say:empty { display: none; } .online .ac-say { font-size: 14px; } .online .ac-say.ok { color: #b9ff8f; font-weight: 700; } .online .ac-say.err { color: #ffb3a6; font-weight: 700; }
+.ac-who b { display: block; font-family: var(--display); font-weight: 400; font-size: 34px; line-height: 1.1; color: var(--butter); overflow-wrap: anywhere; } .online .ac-who { font-size: 15px; }
+.ac-acts { display: flex; flex-wrap: wrap; gap: 9px; } .ac-code { display: grid; gap: 9px; padding: 12px; border-radius: 12px; border: 2px dashed var(--butter); background: var(--ink); } .ac-code[hidden] { display: none; }
+.ac-code strong { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 30px; letter-spacing: 0.06em; color: var(--paper); user-select: all; -webkit-user-select: all; }
+#ac-more summary { cursor: pointer; font-weight: 700; font-size: 14px; color: var(--paper-dim); } #ac-edit { display: grid; gap: 10px; margin-top: 10px; }
 /* (0.76) skin boxes, Blooket style */
 .box { display: grid; gap: 10px; margin-top: 8px; padding: 12px; border-radius: 16px; border: 2px solid var(--b1); background: #2a1c33;
   background: linear-gradient(135deg, color-mix(in srgb, var(--b1) 30%, #22142a), #22142a 70%); }
@@ -1304,12 +1318,12 @@ body.reeling #hud, body.reeling #touch, body.reeling #end, body.reeling #pause {
   <div class="menu-panel">
     <!-- home -->
     <div class="screen" data-screen="home">
-      <p class="eyebrow">Prototype 1.4.5 · teammates can freeze you too</p>
+      <p class="eyebrow">Prototype 1.5 · accounts, no email needed</p>
       <div class="title-row">
         <h1 class="title"><span class="big">Tiny Titans</span><span class="small">Food Fight</span></h1>
         <div class="perks"><button id="gift-chip" class="giftchip" type="button" hidden>🎁 Gift</button><button id="home-level" class="lvchip" type="button" data-go="locker" title="Your level: every coin you earn counts"></button></div>
       </div>
-      <p class="lede">You're frog-sized. <b>Food is the only weapon.</b></p>
+      <div class="lede-row"><p class="lede">You're frog-sized. <b>Food is the only weapon.</b></p><button id="home-account" class="accchip" type="button" data-go="account" title="Your account on this device"></button></div>
       <section id="carry-on" class="carry-on" hidden aria-live="polite">
         <p><b id="co-title"></b><span id="co-what"></span></p>
         <button id="co-go" class="btn" type="button">Continue match</button><button id="co-no" class="ghost" type="button">Leave it</button>
@@ -1434,6 +1448,7 @@ body.reeling #hud, body.reeling #touch, body.reeling #end, body.reeling #pause {
         <div id="locker-grid" class="locker-grid" role="group" aria-label="Your skins"></div>
         <div id="locker-packs"></div>
         <div id="box-open" class="box-open" hidden role="dialog" aria-label="Opening a skin box"></div>
+        <button class="btn ghost small save-go" type="button" data-go="account">Account: a username and password for these</button>
         <button class="btn ghost small save-go" type="button" data-go="save">Save code: take these to another device</button>
         <p class="coin-help">Earn coins in every match, vs bots or online: 10 for playing, 15 per splat, up to 44 for lasting, 60 for a win. One match in 8 is a Lucky plate: double coins. Every coin you earn also counts toward your level: a level pays 50 coins, every third one a free Skin Box.</p>
       </div>
@@ -1443,7 +1458,44 @@ body.reeling #hud, body.reeling #touch, body.reeling #end, body.reeling #pause {
     <div class="screen" data-screen="settings" hidden>
       <header class="scr-head"><button class="back" type="button" data-go="home" aria-label="Back to the main menu">‹ Back</button><h2>Settings</h2></header>
       <div id="gfx-menu" class="online gfx"></div>
+      <button class="btn ghost small save-go" type="button" data-go="account">Account: sign in with a username and password</button>
       <button class="btn ghost small save-go" type="button" data-go="save">Save code: your coins and skins on another device</button>
+    </div>
+
+    <!-- (1.5) accounts: a username and a password, no email (accountui.js) -->
+    <div class="screen" data-screen="account" hidden>
+      <header class="scr-head"><button class="back" type="button" data-go="home" aria-label="Back to the main menu">‹ Back</button><h2>Account</h2></header>
+      <section id="ac-me" class="online" hidden>
+        <p class="ac-who"><b id="ac-name"></b><span id="ac-has"></span></p>
+        <div id="ac-code" class="ac-code" hidden>
+          <p><b>Your reset code. Write it down now!</b> It's the only way back in if you forget your password.</p>
+          <strong id="ac-code-is"></strong>
+          <div class="ac-acts"><button id="ac-code-copy" class="btn ghost small" type="button">Copy</button><button id="ac-code-ok" class="btn small" type="button">I wrote it down</button></div>
+        </div>
+        <div class="ac-acts"><button class="btn" type="button" data-go="home">Play</button><button id="ac-out" class="btn ghost" type="button">Sign out</button></div>
+        <details id="ac-more"><summary>Password, reset code, delete</summary>
+          <form id="ac-edit">
+            <label for="ac-old">Your password now<input id="ac-old" type="password" maxlength="64" autocomplete="current-password"></label>
+            <label for="ac-next">New password<input id="ac-next" type="password" maxlength="64" autocomplete="new-password"></label>
+            <button id="ac-change" class="btn small" type="submit">Change password</button>
+            <p>These two need only your password now:</p>
+            <div class="ac-acts"><button id="ac-newcode" class="btn ghost small" type="button">New reset code</button><button id="ac-delete" class="btn ghost small" type="button">Delete account</button></div>
+            <p id="ac-edit-say" class="ac-say" aria-live="polite"></p>
+          </form>
+        </details>
+      </section>
+      <form id="ac-in" class="online">
+        <div class="ac-tabs" role="group" aria-label="Sign in or create an account"><button type="button" data-ac="in" aria-pressed="true">Sign in</button><button type="button" data-ac="new" aria-pressed="false">Create account</button></div>
+        <div id="ac-list" class="ac-list" role="group" aria-label="Accounts on this device"></div>
+        <label for="ac-user">Username<input id="ac-user" name="username" maxlength="14" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"></label>
+        <label for="ac-reset" id="ac-reset-row" hidden>Reset code<input id="ac-reset" maxlength="12" placeholder="XXXX-XXXX" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false"></label>
+        <label for="ac-pass"><span id="ac-pass-name">Password</span><span class="ac-pass"><input id="ac-pass" name="password" type="password" maxlength="64" autocomplete="current-password"><button id="ac-eye" type="button" aria-pressed="false" aria-label="Show the password">Show</button></span></label>
+        <label for="ac-bring" id="ac-bring-row" class="ac-check" hidden><input id="ac-bring" type="checkbox" checked><span id="ac-bring-what"></span></label>
+        <button id="ac-go" class="btn" type="submit">Sign in</button>
+        <p id="ac-say" class="ac-say" aria-live="polite"></p>
+        <button id="ac-forgot" class="ac-link" type="button">Forgot your password?</button>
+      </form>
+      <p class="coin-help">No email and no Google account needed. Your account stays on this device, with its own coins, skins, level and records, so everyone who plays here can have one. Clearing the browser's data deletes it: keep a save code too. <button class="ac-link" type="button" data-go="save">Save code: play on another device</button></p>
     </div>
 
     <!-- (1.3.4) the save code: the optional sign-in, with no account -->

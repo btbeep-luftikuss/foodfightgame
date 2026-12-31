@@ -10,14 +10,15 @@ import { UTENSIL_BY_ID, isLegendary } from './utensils.js';
 import { ROT } from './rotten.js';
 import { TRAITS, BOT_LEVELS } from './bots.js';
 import { MAPS } from './world.js';
+import { key } from './who.js';
 
 const KEY = 'tt-match', ROOM = 'tt-room', V = 1;
 const EVERY = 2500, KEEP_FOR = 3 * 3600e3, ROOM_FOR = 10 * 60e3; // ms: between two notes; how long a match, and a room, are worth going back to
 const TRIES = 3, STEADY = 30; // carried on this often without STEADY seconds of play in between: it's that match that stops the game
 const COUNT = 3.6; // s: a 3, a 2 and a 1
 const r = (v) => Math.round(v * 100) / 100, num = (v, d = 0) => (Number.isFinite(v) ? v : d);
-const read = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
-const write = (k, v) => { try { if (v) localStorage.setItem(k, typeof v === 'string' ? v : JSON.stringify(v)); else localStorage.removeItem(k); return true; } catch { return false; } };
+const read = (k) => { try { return JSON.parse(localStorage.getItem(key(k))); } catch { return null; } };
+const write = (k, v) => { try { if (v) localStorage.setItem(key(k), typeof v === 'string' ? v : JSON.stringify(v)); else localStorage.removeItem(key(k)); return true; } catch { return false; } };
 const xyz = (p) => [r(p.x), r(p.y), r(p.z)], vec = (a) => new THREE.Vector3(num(a?.[0]), num(a?.[1]), num(a?.[2]));
 const plain = (o) => { const n = {}; for (const [k, v] of Object.entries(o || {})) if (v === null || typeof v !== 'object' && typeof v !== 'function') n[k] = typeof v === 'number' ? r(v) : v; return n; };
 
@@ -155,7 +156,7 @@ export class Keeper {
     this.g = game; this.on = on; this.opts = opts; this.more = more; this.room = room;
     this.tries = 0; this.since = 0; this.kept = false;
     setInterval(() => this.keep(), EVERY);
-    addEventListener('storage', (e) => { if (e.key === KEY || e.key === ROOM) news(); }); // (the last page's note can come in after this one has opened)
+    addEventListener('storage', (e) => { if (e.key === key(KEY) || e.key === key(ROOM)) news(); }); // (the last page's note can come in after this one has opened)
     const away = () => this.keep(true);
     addEventListener('pagehide', away); document.addEventListener('visibilitychange', () => { if (document.hidden) away(); });
   }

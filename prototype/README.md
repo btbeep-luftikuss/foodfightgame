@@ -63,6 +63,15 @@ You play one Tiny Titan against 11 bots across the whole Grand Kitchen. You drop
 
 ## Run it
 
+**Version 1.5: accounts with a username and a password** (`src/accounts.js`, `src/accountui.js`, `src/who.js`)
+
+- **No email, no Google.** The button beside "Food is the only weapon" (also in the Locker and Settings): create an account, sign in, sign out. Usernames: 3 to 14 letters, numbers, - or _, upper or lower case all the same. Passwords: 6 characters or more.
+- **Accounts live in the browser of the device they were made on.** The game has no server, and claude.ai's own storage takes only people signed in to claude.ai. So everyone who plays on one device has their own coins, skins, level, gift, records, daily challenges, name and unfinished match. Another device: make an account there and type in the save code.
+- The first account can bring along what the guest had (it moves: the guest starts over). Settings and picked foods belong to the device.
+- **Forgot the password:** a reset code, shown once when the account is made. Change password, new reset code and delete account ask for the password.
+- Kept: PBKDF2 (SHA-256, 600,000 rounds, a random salt each) of the password and of the reset code, never either one itself. It keeps others on the device out; it doesn't hide the coins from someone who digs through the browser's storage.
+- `who.js`: `key('tt-coins')` is `tt-coins` for a guest and `tt-coins:<id>` for an account, so switching copies nothing. Two tabs follow each other in and out.
+
 **Version 1.4.5: teammates' food does to you what anyone's does, except hurt** (`src/game.js` `spared`, `src/actors.js`, `src/abilities.js`, `src/legendary.js`, `src/bots.js`)
 
 - **Freezes, roots, slows, trips, juice, burns and shoves count from your own team too** (1.4.2 had switched them off). Also what never reached a teammate before: every fire, the Ice Storm, the Spike Line, the freeze wave, the torch and the blender (its juice runs on past them), and the tomato slam's slow.

@@ -3,6 +3,7 @@
 // direct hits, splats with a food, long shots, double splats, dashes, super moves, damage, pickups...
 // Kept in browser storage, like the coins; a new day, a new three.
 import { hashStr, seededRandom } from './core.js';
+import { key } from './who.js';
 
 // [stat, text, goals (easy, harder), coins for each]
 const POOL = [
@@ -26,8 +27,8 @@ const ROOT = { grape: 'grapes', melonchunk: 'watermelon', cukeslice: 'cucumber',
 export const foodRoot = (id) => ROOT[id] || id;
 
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
-const read = () => { try { return JSON.parse(localStorage.getItem('tt-daily') || 'null'); } catch { return null; } };
-const write = (v) => { try { localStorage.setItem('tt-daily', JSON.stringify(v)); } catch { /* storage blocked: this visit only */ } };
+const read = () => { try { return JSON.parse(localStorage.getItem(key('tt-daily')) || 'null'); } catch { return null; } };
+const write = (v) => { try { localStorage.setItem(key('tt-daily'), JSON.stringify(v)); } catch { /* storage blocked: this visit only */ } };
 
 export class Daily {
   constructor(wallet) {
@@ -35,7 +36,7 @@ export class Daily {
     this.onDone = null; this.onChange = null;
     this._load();
     // (1.3.7) the game open in two tabs: the same challenges for both (each kept its own count, and one done in both paid twice)
-    try { addEventListener('storage', (e) => { if (e.key === 'tt-daily') { this._load(); this.onChange?.(); } }); } catch { /* no window */ }
+    try { addEventListener('storage', (e) => { if (e.key === key('tt-daily')) { this._load(); this.onChange?.(); } }); } catch { /* no window */ }
   }
   _load() {
     const day = today(), s = read();
@@ -51,6 +52,7 @@ export class Daily {
     write({ day: this.day, list: this.list });
   }
   text(c) { const P = POOL.find((p) => p[0] === c.stat); return P ? P[1](c.goal) : c.stat; }
+  reload() { this._load(); } // (1.5: someone else signed in)
   // (1.4.3) Past midnight: a new three (also for the menu, which showed yesterday's until something counted)
   refresh() { if (today() !== this.day) this._load(); }
   // Something counted (`stat`, by `n`): progress, and coins for any finished by it.

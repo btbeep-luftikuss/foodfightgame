@@ -13,7 +13,7 @@ import { Tips } from './tips.js';
 import { FOODS, FOOD_IDS, makeFoodMesh, setFoodShadows } from './foods.js';
 import { SKINS, SKIN_BY_ID, RARITY, PACKS } from './skins.js';
 import { makeCode, readCode } from './savecode.js';
-import { Wallet, Records, nextBox, boxOf, matchReward, packSkins, DONE_COINS, SPARE_COINS, GIFTS, LEVEL_COINS, FREE_BOX_EVERY, LUCKY } from './coins.js';
+import { Wallet, STARTER_COINS, Records, nextBox, boxOf, matchReward, packSkins, DONE_COINS, SPARE_COINS, GIFTS, LEVEL_COINS, FREE_BOX_EVERY, LUCKY } from './coins.js';
 import { ROT, ROT_SIDES } from './arena.js';
 import { titanPreview } from './actors.js';
 import { readable as okColor } from './feel.js';
@@ -43,6 +43,8 @@ import { Glow, GlowOutput } from './glow.js';
 import { WarmUp } from './warmup.js';
 import { Cinema } from './cinema.js';
 import { Keeper, bringBack, sayIt } from './resume.js';
+import { key } from './who.js';
+import { accountScreen } from './accountui.js';
 
 // Screen-space passes can leave a stray NaN pixel (e.g. right at the camera); bloom would smear it across
 // the whole screen, so it is replaced before bloom runs.
@@ -351,6 +353,7 @@ async function boot() {
     if (name === 'locker') { $('locker').hidden = false; openStage(); } else { closeStage(); if (tryId) { tryId = null; renderLocker(); } }
     if (name === 'play') placeSettings(false);
     if (name === 'save') { renderSave(); saveSay('You keep every skin you already have here.'); $('save-enter').value = ''; }
+    if (name === 'account') account.open();
     if (name === 'online') { placeSettings(true); onlineHelp(); }
     panel.scrollTop = 0;
     const focus = name === 'online' ? $('nick') : document.querySelector(`.screen[data-screen="${name}"] .back`) || $('quick');
@@ -422,9 +425,12 @@ async function boot() {
   const wallet = new Wallet();
   game.wallet = wallet;
   let skinId = 'chef';
-  try { skinId = SKIN_BY_ID[localStorage.getItem('tt-skin')] ? localStorage.getItem('tt-skin') : 'chef'; } catch { /* storage blocked */ }
-  if (!wallet.owns(skinId)) skinId = 'chef';
-  game.playerSkin = skinId;
+  const dress = () => {
+    skinId = 'chef';
+    try { const s = localStorage.getItem(key('tt-skin')); if (SKIN_BY_ID[s] && wallet.owns(s)) skinId = s; } catch { /* storage blocked */ }
+    game.playerSkin = skinId;
+  };
+  dress();
   const fmt = (n) => Math.round(n).toLocaleString('en-US');
   const coins = (n) => `<i class="coin" aria-hidden="true"></i>${fmt(n)}`;
   const lockerGrid = $('locker-grid'), packsEl = $('locker-packs'), buyEl = $('locker-buy');
@@ -473,7 +479,7 @@ async function boot() {
   }
   const wear = (id) => {
     skinId = id; tryId = null; game.playerSkin = id;
-    try { localStorage.setItem('tt-skin', id); } catch { /* storage blocked */ }
+    try { localStorage.setItem(key('tt-skin'), id); } catch { /* storage blocked */ }
   };
   $('locker').addEventListener('click', (e) => {
     const t = e.target.closest('button');
@@ -524,6 +530,19 @@ async function boot() {
     sfx.play('coin', null, 1);
   });
   wallet.onChange = () => { renderLocker(); renderSave(); renderGift(); };
+  // (1.5) Accounts: a username and a password (accounts.js). Someone else plays now: their coins, skin, records, name…
+  const account = accountScreen({
+    has: () => {
+      const n = SKINS.filter((s) => s.pack && wallet.owned.has(s.id)).length, l = wallet.level().level;
+      return wallet.coins === STARTER_COINS && !wallet.spent && !n && !wallet.earned ? '' : [`${fmt(wallet.coins)} coins`, n ? `${n} box skin${n > 1 ? 's' : ''}` : '', `level ${l}`].filter(Boolean).join(', ');
+    },
+    switched: () => {
+      wallet.load(); records.load(); daily.reload(); tryId = null; dress();
+      renderLocker(); renderSave(); renderGift(); renderDaily(); nameMe(); account.chip();
+      if (!playing) renderCarry();
+    },
+    home: () => showScreen('home'), sound: (id) => sfx.play(id, null, 1),
+  });
   renderLocker(); renderSave();
 
   // (0.76, 0.77) Opening a box. It drops in and lands; you tap it to crack it (three cracks; it cracks
@@ -1202,7 +1221,8 @@ async function boot() {
     if (onClaude()) say('', `${how} Here on claude.ai, online play is for people signed in to claude.ai whom you have shared the game with. To play with anyone else, everyone opens the public game page:`, PUBLIC_URL);
     else say('', `${how} To invite friends, send them this page's link and your room code; nobody needs to sign in.`);
   };
-  try { $('nick').value = localStorage.getItem('tt-nick') || ''; } catch { /* storage blocked */ }
+  const nameMe = () => { let n = ''; try { n = localStorage.getItem(key('tt-nick')) || ''; } catch { /* storage blocked */ } $('nick').value = n || account.name(); };
+  nameMe();
   // (0.69) a new room with a fun code nobody else is using (like Among Us's lobby names): straight in
   const CODE_A = ['spicy', 'crispy', 'soggy', 'zesty', 'sticky', 'saucy', 'fizzy', 'sneaky', 'jolly', 'mighty', 'tiny', 'grumpy', 'sizzling', 'frosty', 'bouncy', 'cheesy'];
   const CODE_B = ['tomato', 'carrot', 'banana', 'pickle', 'muffin', 'waffle', 'noodle', 'dumpling', 'pretzel', 'taco', 'melon', 'pancake', 'nacho', 'biscuit', 'cookie', 'grape'];
@@ -1235,7 +1255,7 @@ async function boot() {
       await net.connect(lobby, code, nick, { map: mapId, mode: selMode, team: teamSize, bots: onlineBots, loadout: myFoods(stack), chefFoods: myFoods(chef), utensil: chefUtensil || null });
       // (0.86) gave up waiting and went elsewhere (back to the menu, a match vs bots): don't pull them into the room now
       if (playing || menu.hidden || document.querySelector('.screen[data-screen="online"]')?.hidden) { net.leave().catch(() => {}); return; }
-      try { localStorage.setItem('tt-nick', nick); } catch { /* storage blocked */ }
+      try { localStorage.setItem(key('tt-nick'), nick); } catch { /* storage blocked */ }
       game.startOnline(net);
       net.onChat = (m) => { // (0.68) chat: in the lobby card, else in the feed
         if (!loadout.hidden) renderChat();

@@ -6,6 +6,7 @@
 // The wallet lives on this device (browser storage), like the chosen skin. If storage is blocked it
 // still works, for this visit only.
 import { SKINS, SKIN_BY_ID, PACKS } from './skins.js';
+import { key } from './who.js';
 
 export const STARTER_COINS = 500;  // a welcome gift, enough for a first box
 
@@ -65,7 +66,8 @@ export function matchReward({ kills = 0, placement = 12, titans = 12, won = fals
 // (0.96) Your best numbers so far, on this device: { hit: metres, streak, damage, splats, place (lower is better) }.
 // note() says whether v beats the best (the first one counts too) and remembers it.
 export class Records {
-  constructor() { try { this.best = JSON.parse(read('tt-best') || '{}') || {}; } catch { this.best = {}; } if (typeof this.best !== 'object') this.best = {}; }
+  constructor() { this.load(); }
+  load() { try { this.best = JSON.parse(read('tt-best') || '{}') || {}; } catch { this.best = {}; } if (typeof this.best !== 'object') this.best = {}; }
   // (1.4.3) as they are saved now: another tab may have set a better one (an old tab wrote its own over it)
   reload() { try { const o = JSON.parse(read('tt-best') || 'null'); if (o && typeof o === 'object') Object.assign(this.best, o); } catch { /* as they were */ } }
   note(k, v, lower = false) {
@@ -83,13 +85,23 @@ export function nextBox(wallet) {
 
 // The day here, as text that sorts by date.
 export const dayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-const read = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
-const write = (k, v) => { try { localStorage.setItem(k, v); } catch { /* storage blocked: this visit only */ } };
+const read = (k) => { try { return localStorage.getItem(key(k)); } catch { return null; } }; // (1.5: the signed-in account's own, who.js)
+const write = (k, v) => { try { localStorage.setItem(key(k), v); } catch { /* storage blocked: this visit only */ } };
 
 const KEYS = new Set(['tt-coins', 'tt-spent', 'tt-owned', 'tt-free', 'tt-luck', 'tt-gift', 'tt-level']);
 
 export class Wallet {
   constructor() {
+    this.onChange = null;
+    this.load();
+    // (1.3.4) the game open in two tabs: they share the wallet, instead of the last one to save undoing the other
+    // (1.4: on any part of it. A change of the coins alone went unseen: the other tab then saved its old number over it)
+    let soon = 0;
+    try { addEventListener('storage', (e) => { if (e.key === null || [...KEYS].some((k) => key(k) === e.key)) { clearTimeout(soon); soon = setTimeout(() => this._reload(), 20); } }); } catch { /* no window */ }
+  }
+  // Everything as it's saved (1.5: again, when someone else signs in)
+  load() {
+    const tell = this.onChange; this.onChange = null;
     const c = parseInt(read('tt-coins'), 10);
     this.coins = Number.isFinite(c) && c >= 0 ? Math.min(c, 1e7) : STARTER_COINS;
     let owned = [];
@@ -104,12 +116,8 @@ export class Wallet {
     this.paid = l >= 1 ? l : this.level().level;
     if (!(l >= 1)) write('tt-level', String(this.paid));
     if (this._spare()) this._save();
-    this.onChange = null;
     if (read('tt-coins') === null || read('tt-spent') === null) this._save();
-    // (1.3.4) the game open in two tabs: they share the wallet, instead of the last one to save undoing the other
-    // (1.4: on any part of it. A change of the coins alone went unseen: the other tab then saved its old number over it)
-    let soon = 0;
-    try { addEventListener('storage', (e) => { if (e.key === null || KEYS.has(e.key)) { clearTimeout(soon); soon = setTimeout(() => this._reload(), 20); } }); } catch { /* no window */ }
+    this.onChange = tell;
   }
   // (1.4) free boxes, the duplicates in a row of each box, the gift card
   _extras() {
