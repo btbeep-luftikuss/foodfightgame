@@ -95,7 +95,7 @@ export class Actor {
     this.padUntil = 0; // flying a launch pad's arc
     this.launchedAt = -99; this.launchedUntil = -99; this.launchedFood = null; this.comboAt = -99; // (0.95) sent flying by a blast; the last combo on them (combat.js)
     this.squashAt = -9; // (0.95) a solid hit squashed them
-    this.burnBy = null; this.burnFood = null; // (0.95) who set them alight, with what ('burner': the stove)
+    this.dripAt = 0; this.burnBy = null; this.burnFood = null; // (0.95) who set them alight, with what ('burner': the stove)
     this.snackLeft = 0; this.snackRate = 0; this.snackDmg = 0; // (0.95) health still to come for a splat
     this.hitLog = []; // (0.95) what hit them in the last 10 s
     this.root.visible = true;
@@ -295,7 +295,8 @@ export class Actor {
   // On fire. by: whoever lit it (0.95: its damage and the splat are theirs), with which food. Lit again while
   // still burning by nobody in particular: it stays the first one's fire.
   burn(dur, by = null, foodId = null) {
-    if (this.game.spared(this, by || this.game.hitBy)) return false; // (your own team's fire does nothing, and never takes over an enemy's)
+    if (this.game.spared(this, by || this.game.hitBy)) return false;
+    if (by && this.game.teammates(this, by)) by = null; // (1.4.5: your own team's fire burns like the stove's: nobody's, so it never takes over an enemy's)
     if (this.isRemote) { this.game.net?.noteStatus(this, { b: dur }); return false; } if (this.game.inertHit) return false;
     if (this.isWet()) return;
     if (!this.isBurning()) { this.burnBy = null; this.burnFood = null; }
@@ -339,7 +340,7 @@ export class Actor {
     h.normalize();
     this.vel.x = h.x * 12; this.vel.z = h.z * 12; this.vel.y = 3;
     this.onGround = false;
-    this.lastHitBy = owner; this.lastHitFood = 'peel'; this.lastHitAt = this.game.time;
+    if (!this.game.teammates(this, owner)) { this.lastHitBy = owner; this.lastHitFood = 'peel'; this.lastHitAt = this.game.time; } // (1.4.5: a teammate's peel is no hit: no splat for them)
     return true;
   }
 

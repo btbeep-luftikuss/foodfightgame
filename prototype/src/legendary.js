@@ -217,15 +217,15 @@ export class Legends {
     this._waves(dt);
     this._clouds(dt);
   }
-  // may this game hurt b with a's stream? (each game decides for its own Titans; mine also show my hits)
-  _mayHit(a, b) { return b !== a && b.alive && !(a.isRemote && b.isRemote) && !this.game.teammates(a, b); }
+  // may this game hurt b with a's stream? (1.4.5: mates: the fire lights your own team too) (each game decides for its own Titans; mine also show my hits)
+  _mayHit(a, b, mates = false) { return b !== a && b.alive && !(a.isRemote && b.isRemote) && (mates || !this.game.teammates(a, b)); }
 
   _torch(a, food, from, dir, dt) {
     const g = this.game, B = BAL.torch, tanH = Math.tan(B.half);
     const reach = Math.min(B.range, raycastWorld(from, dir, B.range) + 0.6);
     a.streamReach = reach;
     for (const b of g.actors) {
-      if (!this._mayHit(a, b)) continue;
+      if (!this._mayHit(a, b, true)) continue;
       const c = b.center(_v).sub(from), along = c.dot(dir);
       if (along < 0 || along > reach + 0.5) continue;
       const perp = _w.copy(c).addScaledVector(dir, -along).length();
@@ -276,6 +276,13 @@ export class Legends {
     const gap = a.isBot ? B.botGap : B.gap;
     if (hit) { if (L && now - L.last < gap) { L.t += dt; L.last = now; L.T = hit; } else a.beamLock = { T: hit, t: 0, last: now, drip: 0, acc: 0 }; }
     else if (L && now - L.last > gap) a.beamLock = null;
+    // (1.4.5) the juice runs on past your own team, and does to them what it does (not its damage)
+    for (const b of g.actors) {
+      if (b === a || !b.alive || b.isRemote || !g.teammates(a, b) || now < (b.dripAt || 0) || g.spared(b, a)) continue;
+      const lo = _v.copy(b.pos).setY(b.pos.y + 0.4), hi = _w.copy(b.pos).setY(b.pos.y + 1.75), d = b.center(_c).sub(from).dot(dir);
+      if (d <= 0 || d > a.streamReach || segSegDist2(from, _a, lo, hi) > (0.45 + B.width) ** 2) continue;
+      b.dripAt = now + B.dripEvery; FLAVOR[food]?.(b, dir, a);
+    }
     if (!hit || !this._mayHit(a, hit)) return;
     const R = a.beamLock;
     let dps = 0;
@@ -511,7 +518,7 @@ export class Legends {
       }
       // who it catches: on the ground (or barely off it) where the crest passes. Each game freezes its own Titans.
       for (const b of g.actors) {
-        if (!b.alive || b.isRemote || b === w.owner || w.hit.has(b) || g.teammates(w.owner, b)) continue;
+        if (!b.alive || b.isRemote || b === w.owner || w.hit.has(b)) continue; // (1.4.5: your own team too)
         const d = Math.hypot(b.pos.x - w.x, b.pos.z - w.z);
         if (d < r0 - 0.9 || d > w.r + 0.45) continue;
         const up = b.pos.y - w.y;

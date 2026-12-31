@@ -137,6 +137,7 @@ export class Abilities {
     else if (a.isBot && !a.isRemote && net.isHost) net.event('ab', kind, data, a.id);
   }
   _no(a, msg) { if (a === this.game.player) this.game.hud.toast(msg); return false; }
+  _other(owner, b) { return !!b && b !== owner && b.alive; } // (1.4.5: teammates too: what slows, freezes or burns)
   _foe(owner, b) { return !!b && b !== owner && b.alive && !this.game.teammates(owner, b); }
   // How much of a food a Titan has (Chef's Choice slots never run out).
   has(a, id, n) { return a.inv.some((s) => s && s.id === id && (s.inf || s.count >= n)); }
@@ -171,11 +172,12 @@ export class Abilities {
     const g = this.game, point = _ap.copy(at);
     let hits = 0;
     for (const b of g.actors) {
-      if (!this._foe(owner, b)) continue;
+      if (!this._other(owner, b)) continue;
       const dx = b.pos.x - point.x, dz = b.pos.z - point.z, d = Math.hypot(dx, dz);
       if (d > r + 0.45 || Math.abs(b.pos.y + 0.9 - point.y) > dy + r * 0.25) continue;
       if (!hasLineOfSight(_los.set(point.x, point.y + 0.6, point.z), b.center(_c))) continue;
       const k = 1 - (1 - minK) * clamp(d / r, 0, 1);
+      if (g.teammates(owner, b)) { if (!g.spared(b, owner)) onHit?.(b, k); continue; } // (1.4.5: your own team: what else it does, no hit and no push)
       if (b.shieldUp && g._inFront(b, point)) g.damageShield(b, dmg * k, owner);
       else g.damage(b, dmg * k, owner, foodId);
       hits++;
@@ -309,9 +311,9 @@ export class Abilities {
     if (v.until - now <= 0) { this._dropVortex(v); return false; }
     const k = this.stormLook(v, now, dt);
     if (now > v.sndAt) { v.sndAt = now + 0.9; g.sfx.play('storm', v.pos, 0.8); }
-    // pull every enemy toward the eye of the storm (my Titans only; the others' games pull theirs)
+    // pull everyone but its owner toward the eye of the storm (my Titans only; the others' games pull theirs)
     for (const b of g.actors) {
-      if (!b.alive || b.isRemote || !this._foe(v.owner, b) || g.spared(b, v.owner)) continue;
+      if (!b.alive || b.isRemote || !this._other(v.owner, b) || g.spared(b, v.owner)) continue;
       const dx = v.pos.x - b.pos.x, dz = v.pos.z - b.pos.z, d = Math.hypot(dx, dz);
       if (d > v.r || b.pos.y - v.pos.y > 10 || b.pos.y < v.pos.y - 3) continue;
       const nx = d > 0.01 ? dx / d : 0, nz = d > 0.01 ? dz / d : 0;
@@ -481,7 +483,7 @@ export class Abilities {
     });
     // spikes that are up hurt (and slow) whoever touches them
     for (const b of g.actors) {
-      if (!b.alive || b.isRemote || !this._foe(L.owner, b) || g.spared(b, L.owner)) continue;
+      if (!b.alive || b.isRemote || !this._other(L.owner, b) || g.spared(b, L.owner)) continue;
       for (const sp of L.pts) {
         if (!sp.up || Math.abs(b.pos.y - sp.p.y) > 2.2 || Math.hypot(b.pos.x - sp.p.x, b.pos.z - sp.p.z) > 1.15) continue;
         const acc = (L.acc.get(b) || 0) + 10 * dt;
@@ -660,7 +662,7 @@ export class Abilities {
     if (F.tick <= 0) {
       F.tick = 0.1;
       for (const b of g.actors) {
-        if (!this._foe(a, b)) continue;
+        if (!this._other(a, b)) continue;
         _d.subVectors(b.center(_c), from);
         const dist = _d.length();
         if (dist > 7.5 || _d.dot(dir) / (dist || 1) < 0.85 || !hasLineOfSight(from, _c)) continue;
@@ -704,7 +706,7 @@ export class Abilities {
     if (now > f.until) return false;
     if (Math.random() < dt * 6) g.fx.burst('ember', _c.set(f.pos.x + rand(-f.r, f.r) * 0.6, f.pos.y + 0.4, f.pos.z + rand(-f.r, f.r) * 0.6));
     for (const b of g.actors) {
-      if (!b.alive || b.isRemote || b === f.owner || g.teammates(f.owner, b)) continue;
+      if (!b.alive || b.isRemote || b === f.owner) continue;
       if (Math.abs(b.pos.y - f.pos.y) > 1.5 || Math.hypot(b.pos.x - f.pos.x, b.pos.z - f.pos.z) > f.r) continue;
       const acc = (f.acc.get(b) || 0) + 10 * dt;
       if (acc >= 3) { g.damage(b, acc, f.owner, 'flames', { fire: true }); f.acc.set(b, 0); } else f.acc.set(b, acc);

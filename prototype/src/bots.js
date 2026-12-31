@@ -447,7 +447,21 @@ export class BotBrain {
       if (hasLineOfSight(_p1.set(x, a.pos.y + 1.2, z), _p2.copy(t.pos).setY(t.pos.y + 1))) { this.strafeDir = s; this.strafeT = 1.1; return; }
     }
   }
-  // The traps, fires, webs and spikes near me, those I've noticed: sharper bots notice more, nobody all of them.
+  // (1.4.5) One of my own team in the way of this throw? It would freeze, trip or burn them. (A lob goes over their heads.)
+  _mateInWay(from, to, food) {
+    const g = this.game, a = this.a;
+    if (!(g.teamSize > 1 || g.arena.rottenMode)) return false;
+    const x = to.x - from.x, z = to.z - from.z, l = Math.hypot(x, z);
+    if (l < 1.5) return false;
+    for (const m of g.actors) {
+      if (!m.alive || !g.teammates(a, m)) continue;
+      const mx = m.pos.x - from.x, mz = m.pos.z - from.z, k = (mx * x + mz * z) / (l * l);
+      if (k < 0 || k > 0.96 || Math.abs(mx * z - mz * x) > l * 0.95 || (food.profile === 'lob' && k > 0.2 && k < 0.8)) continue;
+      if (Math.abs(from.y + (to.y - from.y) * k - m.pos.y - 1) < 1.5) return true;
+    }
+    return false;
+  }
+  // The traps, fires, webs and spikes near me (1.4.5: my own team's too: they do the same to me), those I've noticed: sharper bots notice more, nobody all of them.
   _notice() {
     const a = this.a, g = this.game, H = this.haz;
     H.length = 0;
@@ -457,9 +471,9 @@ export class BotBrain {
       if (k === undefined) this.hazKnown.set(o, (k = Math.random() < 0.25 + this.skill * 0.65));
       if (k) H.push({ x: p.x, z: p.z, r });
     };
-    for (const t of g.items.traps) if (t.owner !== a && !g.teammates(a, t.owner)) add(t, t.pos, 1.4);
-    for (const z of g.spikes) if (z.owner !== a && !g.teammates(a, z.owner)) add(z, z.pos, z.r);
-    for (const z of g.utensils.zones) if (z.owner !== a && !g.teammates(a, z.owner)) add(z, z.pos, z.r);
+    for (const t of g.items.traps) if (t.owner !== a) add(t, t.pos, 1.4);
+    for (const z of g.spikes) if (z.owner !== a) add(z, z.pos, z.r);
+    for (const z of g.utensils.zones) if (z.owner !== a) add(z, z.pos, z.r);
   }
   // Round them: the way bends past each one, never stops, and gives up on it after a while (so nobody stands waiting by a peel).
   _round(mv, now, dt) {
@@ -919,7 +933,7 @@ export class BotBrain {
 
       const r = RANGE[slot.id] || [0, 30];
       // (0.98) nothing in the way of it? (1 in 8 throws went into a wall); nor at someone just back in, still protected
-      const gets = slot.id === 'peel' || this._gets(now, slot.id, food, from, speed, _aim), inRange = d <= r[1] * 1.15 && gets && now >= (t.spawnShieldUntil || 0); // no minimum: point-blank throws are fine
+      const gets = slot.id === 'peel' || this._gets(now, slot.id, food, from, speed, _aim) && !this._mateInWay(from, _aim, food), inRange = d <= r[1] * 1.15 && gets && now >= (t.spawnShieldUntil || 0); // no minimum: point-blank throws are fine
       if (gets) this.blockT = Math.max(0, this.blockT - dt * 2); else if ((this.blockT += dt) > 0.4) this._reroute(now, slot.id, t, Math.max(1, t.pos.distanceTo(a.pos)));
       if (slot.id === 'cheese') {
         if (!a.shieldUp && d > 12 && now > this.nextShotAt) { this.pendingAlt = true; this.nextShotAt = now + 1; }

@@ -63,6 +63,14 @@ You play one Tiny Titan against 11 bots across the whole Grand Kitchen. You drop
 
 ## Run it
 
+**Version 1.4.5: teammates' food does to you what anyone's does, except hurt** (`src/game.js` `spared`, `src/actors.js`, `src/abilities.js`, `src/legendary.js`, `src/bots.js`)
+
+- **Freezes, roots, slows, trips, juice, burns and shoves count from your own team too** (1.4.2 had switched them off). Also what never reached a teammate before: every fire, the Ice Storm, the Spike Line, the freeze wave, the torch and the blender (its juice runs on past them), and the tomato slam's slow.
+- Their hits still take no health, and wear no cheese shield. **A teammate's fire burns like the stove's**: it takes some health, stops at 1, belongs to nobody, and never takes over an enemy's. A teammate's peel gives them no splat.
+- PROTECTED (just back in) and Cooking Pot Wars before the pots are down spare you everything, as before.
+- Bots hold a throw while one of their own is in the way (`_mateInWay`), and go round their own team's peels, spikes and webs.
+- Online: a carrot, a berry or a grape tells a teammate's game what else it does (a hit of 0). `NET_VERSION` stays 89.
+
 **Version 1.4.4: online connection, replays, sound, tips** (`src/net.js`, `src/game.js`, `src/highlights.js`, `src/legendary.js`, `src/rotten.js`, `src/main.js`, `src/fx.js`, `src/tips.js`)
 
 - **A guest whose connection drops for a moment no longer takes the room** when it comes back (`_elect`: nothing is decided while the line is down, nor in the first 3 s after).
@@ -82,7 +90,7 @@ You play one Tiny Titan against 11 bots across the whole Grand Kitchen. You drop
 
 **Version 1.4.2: teammates and "PROTECTED"** (`src/game.js` `spared`, `src/actors.js`, `src/projectiles.js`, `src/abilities.js`, `src/utensils.js`, `src/items.js`, `src/legendary.js`, `src/rotten.js`, `src/potwars.js`)
 
-- **What food does besides its damage goes by the damage's rules** (`game.spared`). A freeze, a root, a shove, a slow, a burn, a trip, wear on a cheese shield: nothing from your own team, nothing while you're PROTECTED, nothing from others before the pots are down. Your own blasts and hops, the stove and the soap count as always. Water still washes a teammate off.
+- **What food does besides its damage goes by the damage's rules** (`game.spared`). A freeze, a root, a shove, a slow, a burn, a trip, wear on a cheese shield: nothing from your own team (until 1.4.5), nothing while you're PROTECTED, nothing from others before the pots are down. Your own blasts and hops, the stove and the soap count as always. Water still washes a teammate off.
 - Your team walks over your banana peels, and your vortex, cloud and web leave them alone. Bots know it.
 - Pineapple spikes slow by 15%, once: it added up to half speed at once, and slowed the wet too.
 - The small pot of Cooking Pot Wars no longer stays on a Titan's back in the next match. Gone Rotten: carrying on with a saved match no longer heals the last Fresh one again.

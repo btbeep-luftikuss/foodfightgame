@@ -198,9 +198,9 @@ async function boot() {
   const forOnline = () => settings.classList.contains('online');
   const TEAM_NOTE = {
     1: 'Every Titan for themselves.',
-    2: '6 teams of 2. Teammates can\'t hurt each other; the last team standing wins.',
-    3: '4 teams of 3. Teammates can\'t hurt each other; the last team standing wins.',
-    4: '3 teams of 4. Teammates can\'t hurt each other; the last team standing wins.',
+    2: '6 teams of 2. Teammates can\'t splat each other, but their food can still freeze, slow, trip or burn you. The last team standing wins.',
+    3: '4 teams of 3. Teammates can\'t splat each other, but their food can still freeze, slow, trip or burn you. The last team standing wins.',
+    4: '3 teams of 4. Teammates can\'t splat each other, but their food can still freeze, slow, trip or burn you. The last team standing wins.',
   };
   // (1.3.2) Always two teams, always alone, or Fresh against Rotten.
   const FIXED_TEAMS = new Set(['squads', 'king', 'rotten']);

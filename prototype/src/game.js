@@ -612,12 +612,13 @@ export class Game {
     if (this.arena.rottenMode) return !!a && !!b && a !== b && !!a.rotten === !!b.rotten; // (0.79: Gone Rotten: the Fresh together, the Rotten together)
     return this.teamSize > 1 && !!a && !!b && a !== b && a.team != null && a.team === b.team;
   }
-  // (1.4.2) What food does besides its damage (a freeze, a shove, a slow, a trip) goes by the damage's rules: not to your own
-  // team, not to a Titan who's just back in (PROTECTED), not to others before the pots are down. by: whose food it is; left
-  // out, the one at work right now (hitBy: set while a throw lands). Nobody's (the stove, your own hop): it always counts.
+  // (1.4.2) Who is spared what food does besides its damage (a freeze, a shove, a slow, a trip): a Titan who's just back in
+  // (PROTECTED), and others before the pots are down. by: whose food it is; left out, the one at work right now (hitBy: set
+  // while a throw lands). Nobody's (the stove, your own hop): it always counts. (1.4.5) Your own team is not spared: their food
+  // freezes, slows, trips, pushes and burns you like anyone's; only its damage isn't for you (damage(), damageShield()).
   spared(a, by = this.hitBy) {
     if (!by || by === a) return false;
-    return this.teammates(a, by) || this.time < (a.spawnShieldUntil || 0) || (this.pots.active && this.pots.setup);
+    return this.time < (a.spawnShieldUntil || 0) || (this.pots.active && this.pots.setup);
   }
   nearestEnemy(a, range, from = a.pos) {
     let best = null, bd = range;
@@ -814,7 +815,11 @@ export class Game {
   // flinch, no sound, nothing knocked loose, no fight for the spectator's camera to turn to.
   damage(target, amount, attacker, foodId, opts = {}) {
     if (!target.alive || amount <= 0 || this.state === 'over') return 0;
-    if (this.teammates(target, attacker) || (this.pots.active && this.pots.setup)) return 0; // never your own team; nobody before the pots are down
+    if (this.teammates(target, attacker) || (this.pots.active && this.pots.setup)) { // never your own team; nobody before the pots are down
+      // (1.4.5: online, a teammate's game still hears of my carrot, berry or grape: what else it does to them)
+      if (this.online && target.isRemote && opts.shot && !opts.claimed && SHOOTER_DECIDES.has(foodId) && this.authFor(attacker)) this.net.claimHit(target, attacker, foodId, 0);
+      return 0;
+    }
     if (this.arena.rottenMode && target.rotten) { // (0.79) Gone Rotten: food knocks the Rotten back and slows them (0.97: and it hurts them)
       if (attacker && attacker !== target && !opts.claimed && !opts.dot && amount >= 8 && this.time > (target.bonkAt || 0)) {
         target.bonkAt = this.time + 0.35;
@@ -892,7 +897,7 @@ export class Game {
 
   damageShield(a, amt, attacker) {
     const slot = a.selected();
-    if (!slot || slot.id !== 'cheese' || this.spared(a, attacker)) return; // (1.4.2: a teammate's food wore it down)
+    if (!slot || slot.id !== 'cheese' || this.teammates(a, attacker) || this.spared(a, attacker)) return; // (1.4.2: a teammate's food wore it down)
     this._action(a, attacker);
     slot.hp -= amt;
     a.shieldHp = slot.hp;

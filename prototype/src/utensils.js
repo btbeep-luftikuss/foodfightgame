@@ -1253,7 +1253,7 @@ export class Utensils {
         const dx = a.pos.x - z.pos.x, dz = a.pos.z - z.pos.z;
         const d = Math.hypot(dx, dz);
         if (d > z.r || Math.abs(a.pos.y + 0.9 - z.pos.y) > (z.kind === 'cloud' ? 2.6 : 2.2)) continue;
-        const enemy = a !== z.owner && !g.spared(a, z.owner); // (1.4.2: your team's vortex, cloud and web pulled and slowed you)
+        const enemy = a !== z.owner && !g.spared(a, z.owner); // (1.4.5: your team too: pulled, slowed, burned, not hurt)
         if (z.kind === 'vortex' && enemy) {
           const k = 16 * dt / Math.max(0.6, d);
           a.vel.x -= dx * k; a.vel.z -= dz * k;
