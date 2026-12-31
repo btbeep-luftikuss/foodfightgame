@@ -301,8 +301,9 @@ async function boot() {
   async function toMenu() {
     game.highlights.stop(); keeper.forget(); keeper.leftRoom(); // (1.2: left on purpose)
     $('loadout').hidden = true;
+    pay.due = false; playing = false; // (1.4.1: first: as the others went, a Rotten could be paid for a win on the way out)
     if (game.online) await game.stopOnline();
-    playing = false; input.enabled = false; end.hidden = true; pause.hidden = true; hud.show(false); touch.hidden = true;
+    input.enabled = false; end.hidden = true; pause.hidden = true; hud.show(false); touch.hidden = true;
     game.paused = false; // (0.88: left from the pause card, the match behind the menu stood still, frozen in the air)
     menu.hidden = false; input.exitLock(); renderCarry();
     showScreen('home');
@@ -312,7 +313,8 @@ async function boot() {
   // (1.2) The match goes on after a crash, a reload, a closed tab: a note of it is kept while you play (resume.js), and
   // the menu offers it. Online: the way back to the room.
   const keeper = new Keeper(game, {
-    on: () => playing && !game.online && !!game.player && game.mode !== 'sandbox', opts: () => matchOpts,
+    on: () => playing && !game.online && !!game.player && game.mode !== 'sandbox' && (game.player.alive || game.player.respawnAt > 0 || game.player.waiting), // (1.4.1: not once you're out: it was offered again, to watch)
+    opts: () => matchOpts,
     more: () => ({ paid: pay.due ? 0 : 1 }), room: () => (playing && game.online && game.net ? { code: game.net.roomName, nick: game.net.name } : null),
     news: () => { if (!playing) renderCarry(); },
   });
@@ -1019,7 +1021,7 @@ async function boot() {
     if (!b || b.disabled || !game.net) return;
     game.net.teamPick = +b.dataset.t;
     game.autoTeam = null;
-    if (!game.player.alive) game.player.team = game.myTeam(); // (a pick in the middle of a round counts from the next one)
+    if (!game.player.alive && game.teamOpen()) game.player.team = game.myTeam(); // (a pick in the middle of a round counts from the next one)
     renderLoadout();
   });
   function openLoadout() {
@@ -1280,10 +1282,23 @@ async function boot() {
     pay.busy = true; game.stat('play'); if (won) game.stat('wins'); if (placement <= 3 && !cut) game.stat('top3'); pay.busy = false; // (0.89: the daily challenges)
     $('end-coins').textContent = `+${fmt(r.total)}`;
     const ups = wallet.levelUps();
-    pay.last = r; pay.rows = matchRows(r, cut ? 99 : placement, was, ups);
+    pay.last = r; pay.rows = matchRows(r, cut ? 99 : placement, was, ups); pay.was = was; pay.ups = ups; pay.top3 = placement <= 3;
     if (cut) levelPop(ups, 1500);
     const best = pay.rows[0]?.best ? pay.rows[0] : null; // (one line of it on the splatted card: a level, a Lucky plate, a new best, or the next box)
     $('end-receipt').innerHTML = ups.length || r.lucky ? [r.lucky ? '<em class="newbest lucky">Lucky plate!</em> Double coins' : '', ups.length ? `<em class="newbest">Level ${ups[ups.length - 1].level}!</em> ${upsText(ups)}` : ''].filter(Boolean).join(' &nbsp;') : best ? `<em class="newbest">New best!</em> ${best.text}` : (({ html, right }) => `${html} · ${right}`)(pay.rows.find((w) => w.id === 'coins'));
+    return r;
+  };
+  // (1.4.1) Splatted, paid for that, and then my team won it: the rest of what a win pays, and the win counts.
+  const topUp = () => {
+    const had = pay.last;
+    if (!had || !game.player) return had;
+    const r = matchReward({ kills: Math.max(0, game.player.kills - pay.kills), placement: 1, titans: TITANS, won: true, top: game.topChef.rank(game.player), lucky: had.lucky });
+    wallet.earn(Math.max(0, r.total - had.total)); r.total = Math.max(r.total, had.total);
+    pay.busy = true; game.stat('wins'); if (!pay.top3) game.stat('top3'); pay.busy = false;
+    const ups = pay.ups.concat(wallet.levelUps()), best = pay.rows.find((w) => w.best);
+    $('end-coins').textContent = `+${fmt(r.total)}`;
+    const rows = matchRows(r, 99, pay.was, ups);
+    pay.last = r; pay.ups = ups; pay.rows = best ? [best, ...rows.filter((w) => w.id === 'coins' || w.id === 'level')] : rows;
     return r;
   };
   // (0.96) Why to play again, in at most 3 short lines: the number to be proud of (with "New best!"), the coins
@@ -1553,7 +1568,7 @@ async function boot() {
     if (type === 'joined') { loadout.hidden = true; showTouch(); return; } // online: dropped into a round (0.82: the touch controls back, whatever hid them)
     if (type === 'lobby') { end.hidden = true; hideVictory(); openLoadout(); return; } // (0.68) the room went back to its lobby
     if (!playing || !game.player) {
-      if (type === 'over') setTimeout(() => { if (!playing) game.newMatch(false); }, 5000);
+      const n = game.matchNo; if (type === 'over') setTimeout(() => { if (!playing && game.matchNo === n) game.newMatch(false); }, 5000);
       return;
     }
     if (type === 'playerDown') {
@@ -1575,7 +1590,7 @@ async function boot() {
         : won ? 'Last Bite Standing. The whole kitchen is yours.' : `${data.winner ? data.winner.name : 'Nobody'} took the Last Bite.`;
       $('end-kills').textContent = game.player.kills;
       $('end-place').textContent = `#${game.player.placement || 1}`;
-      const r = payOut(won ? 1 : game.player.placement || 2, !!won) || pay.last;
+      const r = payOut(won ? 1 : game.player.placement || 2, !!won) || (won ? topUp() : pay.last);
       game.drama.onOver(!!won); // (0.96)
       $('spectate').hidden = true;
       // (0.70) the winner screen first; then you choose: the match's highlights, or straight to the card

@@ -342,10 +342,12 @@ export class Game {
     return (this.autoTeam = emptiest(counts, n));
   }
   joinNow() { if (this.online) this._lateJoin(); }
+  // (1.4.1) Once you've dropped into a round your team is fixed till it ends: a splatted player could pick the winning side.
+  teamOpen() { const R = this.round; return !R || R.id < 0 || !R.joined || R.state === 'over'; }
   // Every frame: if I want to play and the round is young enough, drop in.
   _lateJoin() {
     const R = this.round, p = this.player;
-    if (!p.alive && R.id >= 0) p.team = this.myTeam(); // (shared, so the host fills the teams around me)
+    if (!p.alive && R.id >= 0 && this.teamOpen()) p.team = this.myTeam(); // (shared, so the host fills the teams around me)
     if (!this.net.ready || p.alive || R.joined || R.id < 0 || R.state === 'over') return;
     if (this.joinableNow()) this._joinRound();
     else if (!R.toldWait) { R.toldWait = true; this.hud.banner('Round in progress', 'You drop in at the next one. Watch for now.', 3); }
@@ -431,6 +433,7 @@ export class Game {
     const team = !fresh && this.teamSize > 1 ? winningTeam(this) : null;
     const w = fresh ? null : this.actors.find((a) => a.alive && (team == null || a.team === team)) || null;
     const tName = team != null ? TEAMS[team].name : null;
+    if (fresh) this.noteCut(); // (1.4.1: while it's still being played: nobody got coins when everyone who plays was splatted)
     R.state = 'over'; R.t = fresh ? OVER_FOR - 3 : 0; R.winner = tName || (w ? w.name : ''); R.fresh = fresh;
     this.state = 'over';
     this._showRoundOver(w, fresh, tName);
@@ -440,7 +443,7 @@ export class Game {
   // place, my place by splats, how many sides were left. cutShort: the round is gone: coins by that note (main.js).
   noteCut() {
     const R = this.round, P = this.player, A = this.arena;
-    if (!this.online || !P || !R || R.id < 0 || R.state !== 'play' || this.cut?.id === R.id) return;
+    if (!this.online || !P || !R || R.id < 0 || R.state !== 'play' || this.cut?.id === R.id || (this.maxSides < 2 && !A.active && !this.pots.active)) return; // (1.4.1: nobody to play against: nothing to pay)
     const n = this.aliveCount();
     const place = A.king ? Math.max(1, A.ranking().findIndex((r) => r.actor === P) + 1) : A.active ? 2 : P.alive ? Math.max(2, n) : P.placement || n + 1;
     this.cut = { id: R.id, place, top: this.topChef.rank(P), sides: sidesLeft(this) };
@@ -489,7 +492,8 @@ export class Game {
     if (!rd && net.hostLobby?.phase === 0 && this.round.id >= 0) { this.toLobby(); return; } // (0.68) the host took the room back to the lobby
     if (!rd || !rs) return;
     const [id, st, tx, tz, tr, phase, mode, t, winner, rt, toX, toZ, toR, fresh, playAt, s0, s1, sides, fin] = rd;
-    if (id !== this.round.id) this.beginRound(id, rs);
+    const came = id !== this.round.id; // (1.4.1: new here)
+    if (came) this.beginRound(id, rs);
     this.round.playAt = playAt; this.round.score = [s0, s1]; // (0.54: the arena clock and the Squads scores)
     const prevMode = this.tide.mode;
     Object.assign(this.tide, { x: tx, z: tz, r: tr, phase, mode, t, dps: tideDps(phase, mode) }); // (0.44: its damage rate too)
@@ -509,7 +513,9 @@ export class Game {
     const R = this.round;
     R.t = rt;
     if (st !== R.state) {
+      if (st === 'over' && fresh) this.noteCut(); // (1.4.1, see _roundOver)
       R.state = st; this.state = st;
+      if (came && st === 'over' && !fresh) return; // (1.4.1) I came in after it had ended: "Nobody survived!" was wrong, and I wasn't in it
       const tName = this.teamSize > 1 && TEAMS.some((T) => T.name === winner) ? winner : null;
       if (st === 'over' && this.arena.active && !fresh) this._arenaOver(winner);
       else if (st === 'over') this._showRoundOver(fresh ? null : this.actors.find((a) => a.name === winner && a.alive) || (winner === this.player.name && this.player.alive ? this.player : null), !!fresh, fresh ? null : tName);
@@ -568,7 +574,7 @@ export class Game {
 
   async stopOnline() {
     const net = this.net;
-    this.net = null; this.online = false;
+    this.net = null; this.online = false; this.state = 'menu'; // (1.4.1: nothing is decided any more while the others go)
     if (net) await net.leave();
     this.actors = this.botActors;
   }
@@ -602,6 +608,13 @@ export class Game {
   teammates(a, b) {
     if (this.arena.rottenMode) return !!a && !!b && a !== b && !!a.rotten === !!b.rotten; // (0.79: Gone Rotten: the Fresh together, the Rotten together)
     return this.teamSize > 1 && !!a && !!b && a !== b && a.team != null && a.team === b.team;
+  }
+  // (1.4.2) What food does besides its damage (a freeze, a shove, a slow, a trip) goes by the damage's rules: not to your own
+  // team, not to a Titan who's just back in (PROTECTED), not to others before the pots are down. by: whose food it is; left
+  // out, the one at work right now (hitBy: set while a throw lands). Nobody's (the stove, your own hop): it always counts.
+  spared(a, by = this.hitBy) {
+    if (!by || by === a) return false;
+    return this.teammates(a, by) || this.time < (a.spawnShieldUntil || 0) || (this.pots.active && this.pots.setup);
   }
   nearestEnemy(a, range, from = a.pos) {
     let best = null, bd = range;
@@ -653,10 +666,10 @@ export class Game {
       }
       if (left <= 0) { this.scene.remove(z.group); z.group.dispose(); this.spikes.splice(i, 1); continue; }
       for (const a of this.actors) {
-        if (!a.alive || Math.abs(a.pos.y - z.pos.y) > 1.5 || Math.hypot(a.pos.x - z.pos.x, a.pos.z - z.pos.z) > z.r) continue;
+        if (!a.alive || Math.abs(a.pos.y - z.pos.y) > 1.5 || Math.hypot(a.pos.x - z.pos.x, a.pos.z - z.pos.z) > z.r || this.spared(a, z.owner)) continue;
         const acc = (z.acc.get(a) || 0) + z.dps * dt;
         if (acc >= 4) { this.damage(a, acc, z.owner === a ? null : z.owner, 'pineapple'); z.acc.set(a, 0); } else z.acc.set(a, acc);
-        a.sticky.push({ amt: 0.15, until: this.time + 0.3 });
+        this.abilities.slow(a, 'spikefield', 0.15, 0.3); // (1.4.2: once: it stacked up to half speed at once, and slowed the wet too)
       }
     }
   }
@@ -803,7 +816,7 @@ export class Game {
       if (attacker && attacker !== target && !opts.claimed && !opts.dot && amount >= 8 && this.time > (target.bonkAt || 0)) {
         target.bonkAt = this.time + 0.35;
         _v.set(target.pos.x - attacker.pos.x, 0, target.pos.z - attacker.pos.z).normalize().multiplyScalar(Math.min(6, 2 + amount * 0.15)).setY(1.8); // (0.80: a smaller shove, a shorter slow)
-        target.knock(_v); target.addSticky(0.2, 0.7);
+        if (!this.spared(target, attacker)) { target.knock(_v); target.addSticky(0.2, 0.7); }
       }
     }
     if (this.arena.rottenMode && !opts.claimed) amount = this.arena.rot.hit(target, attacker, foodId, amount);
@@ -876,7 +889,7 @@ export class Game {
 
   damageShield(a, amt, attacker) {
     const slot = a.selected();
-    if (!slot || slot.id !== 'cheese') return;
+    if (!slot || slot.id !== 'cheese' || this.spared(a, attacker)) return; // (1.4.2: a teammate's food wore it down)
     this._action(a, attacker);
     slot.hp -= amt;
     a.shieldHp = slot.hp;
@@ -903,7 +916,11 @@ export class Game {
     attacker.foe = target; target.foe = attacker; attacker.foeAt = target.foeAt = this.time;
   }
 
-  splash(point, r, dmg, attacker, foodId, { exclude = null, onHit = null } = {}) {
+  splash(point, r, dmg, attacker, foodId, opts) {
+    const was = this.hitBy; this.hitBy = attacker;
+    try { this._splash(point, r, dmg, attacker, foodId, opts); } finally { this.hitBy = was; }
+  }
+  _splash(point, r, dmg, attacker, foodId, { exclude = null, onHit = null } = {}) {
     for (const a of this.actors) {
       if (!a.alive || a === exclude) continue;
       const c = a.center(_c);
@@ -928,7 +945,7 @@ export class Game {
         if (a.shieldUp && this._inFront(a, point)) this.damageShield(a, dmg * k, owner);
         else this.damage(a, dmg * k, owner, foodId);
       } else if (selfDmg > 0 && !a.isRemote) this.damage(a, dmg * k * selfDmg, null, foodId); // (your own blast: their game decides theirs)
-      if (!a.alive) continue;
+      if (!a.alive || this.spared(a, owner)) continue;
       _d.subVectors(c, point); _d.y = Math.max(_d.y, 0.1);
       _d.normalize(); _d.y = Math.max(_d.y, 0.45); _d.normalize();
       a.knock(_d.multiplyScalar(force * k * (a === owner ? 0.9 : 1) * Math.min(1, Math.sqrt(this.dmgScale)))); // small utensil pieces push less

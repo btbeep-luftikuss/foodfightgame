@@ -397,7 +397,7 @@ export class Rot {
       c.tick += CLOUD.every;
       for (const o of g.actors) {
         if (!o.alive || o.rotten || !g.authFor(o) || Math.hypot(o.pos.x - c.pos.x, o.pos.z - c.pos.z) > CLOUD.r || Math.abs(o.pos.y - c.pos.y) > 3) continue;
-        o.addSticky(0.3, 0.7);
+        if (!g.spared(o, c.by)) o.addSticky(0.3, 0.7);
         g.damage(o, CLOUD.dmg, c.by, 'stink', { dot: true });
       }
     }
@@ -406,6 +406,7 @@ export class Rot {
   // ---------------------------------------------------------------- the last stand
   _lastStand(F, dt, auth) {
     const g = this.game, P = g.player;
+    if (g.state === 'drop') return; // (1.4.2: a match carried on with starts in it: the last one Fresh was healed a second time)
     this.most = this.roles ? Math.max(this.most, F.length) : 0;
     const one = this.roles && g.state === 'play' && F.length === 1 && this.most >= 3 && !g.actors.some((a) => !a.rotten && a.respawnAt && !a.isRemote) ? F[0] : null;
     if (one !== this.lastFor) { this.lastFor = one; this.lastT = 0; }

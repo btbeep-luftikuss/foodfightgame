@@ -49,7 +49,7 @@ export function modify(target, amt, foodId, { time }) {
 
 // A blast or a bat sent this Titan flying (up: how fast, m/s). A second one in the air counts again.
 export function launched(target, up, time, foodId = null) {
-  if (up < LAUNCH_UP) return;
+  if (up < LAUNCH_UP || target.game?.spared?.(target)) return; // (1.4.2: not sent flying at all)
   target.launchedAt = time; target.launchedUntil = time + AIR_TIME; target.launchedFood = foodId;
 }
 

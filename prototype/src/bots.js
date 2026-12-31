@@ -457,7 +457,7 @@ export class BotBrain {
       if (k === undefined) this.hazKnown.set(o, (k = Math.random() < 0.25 + this.skill * 0.65));
       if (k) H.push({ x: p.x, z: p.z, r });
     };
-    for (const t of g.items.traps) if (t.owner !== a) add(t, t.pos, 1.4);
+    for (const t of g.items.traps) if (t.owner !== a && !g.teammates(a, t.owner)) add(t, t.pos, 1.4);
     for (const z of g.spikes) if (z.owner !== a && !g.teammates(a, z.owner)) add(z, z.pos, z.r);
     for (const z of g.utensils.zones) if (z.owner !== a && !g.teammates(a, z.owner)) add(z, z.pos, z.r);
   }

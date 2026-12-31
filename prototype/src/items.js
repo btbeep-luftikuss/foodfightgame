@@ -386,7 +386,7 @@ export class Items {
       const t = this.traps[i];
       if (now > t.until) { this._removeTrap(t); continue; }
       for (const a of game.actors) {
-        if (!a.alive || a.isRemote || a === t.owner || !a.onGround) continue;
+        if (!a.alive || a.isRemote || a === t.owner || !a.onGround || game.spared(a, t.owner)) continue; // (1.4.2: your own team walks over it)
         if (Math.hypot(a.pos.x - t.pos.x, a.pos.z - t.pos.z) < 1.3 && Math.abs(a.pos.y - t.pos.y) < 1) {
           if (a.trip(t.owner)) {
             game.sfx.play('slip', a.pos, 1.2);

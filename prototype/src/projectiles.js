@@ -327,9 +327,9 @@ export class Projectiles {
   // A food's impact, with the thrower's utensil before and after it. Damage dealt inside is
   // scaled by the projectile's utensil multiplier (and crits / peel layers).
   _impact(p, food, hit) {
-    const s = this.game.sfx, was = s.food; // (0.96) its splat sounds like it
-    s.food = foodRoot(p.food);
-    try { return this._impact1(p, food, hit); } finally { s.food = was; }
+    const s = this.game.sfx, was = s.food, by = this.game.hitBy; // (0.96) its splat sounds like it
+    s.food = foodRoot(p.food); this.game.hitBy = p.owner; // (1.4.2, game.js: spared)
+    try { return this._impact1(p, food, hit); } finally { s.food = was; this.game.hitBy = by; }
   }
   _impact1(p, food, hit) {
     // (0.48) someone else's carrot, berry or grape hitting one of my Titans: just the splash here (their

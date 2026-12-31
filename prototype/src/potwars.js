@@ -438,6 +438,7 @@ export class PotWars {
       p.hp = num(e[2], 0, 5000); p.maxHp = num(e[3], 1, 5000, POT_LIFE); p.captures = num(e[4], 0, 20) | 0;
       if (e[1] !== 1 && p.alive && p.placed) this._smash(p, null);
       p.carried = e[1] === 2;
+      if (e[1] === 0) for (const a of g.actors) if (a.carry === i && !a.isRemote) this.setCarry(a, null); // (1.4.1: gone for good: off my back too)
       if (e[1] === 1 && !p.alive && p.placed) this._restore(p);
     });
   }
@@ -524,6 +525,14 @@ export class PotWars {
       const lost = p.carrier && (p.carrier.carry ?? null) !== p.team ? (p.lostAt ??= g.time) : (p.lostAt = null);
       if (p.carried && (!p.carrier || !p.carrier.alive || !g.actors.includes(p.carrier) || (lost != null && g.time - lost > 3))) { p.lostAt = null; this._restore(p); }
     }
+    // (1.4.1) A pot on someone's back that has nowhere to go: their own pot is gone for good, no other pot stands, and nobody
+    // outside their team is up to bring them down. It could never be delivered nor come back: the match never ended.
+    if (this.auth && !this.setup && !this.pots.some((p) => p.alive)) for (const p of this.pots) {
+      const c = p.carried && p.carrier, own = c && this.pots[c.team];
+      if (!own || own.carried || g.actors.some((x) => x.alive && x.team !== c.team)) continue;
+      p.carried = false; p.carrier = null; p.lostAt = null;
+      if (!c.isRemote) this.setCarry(c, null);
+    }
     const P = g.player, sp = g.spectator;
     if (P && !P.alive && P.waiting) { // my pot is on someone's back: watch them
       const c = g.actors.find((x) => x.alive && x.carry === P.team);
@@ -535,9 +544,7 @@ export class PotWars {
       if (!a.alive && a.waiting) { // carried off: back if it comes home, out if it's carried into their pot
         if (mine.alive) { a.waiting = false; a.respawnAt = now + 1.5; }
         else if (!mine.carried) {
-          a.waiting = false;
-          if (a === P && !g.online) g.onMatchEvent?.('playerDown', { killer: a.koBy, placement: a.placement, note: 'Your pot was carried off, so no more respawns.' });
-          else if (a === P) g.hud.banner('Out!', 'Your pot was carried off', 2.6);
+          a.waiting = false; this._out(a);
         }
       }
       if (a.inTurret) { // sitting in the turret: stays put on the lid
@@ -555,11 +562,19 @@ export class PotWars {
         if (mine.alive && Math.hypot(a.pos.x - mine.pos.x, a.pos.z - mine.pos.z) < POT_R + 3 && Math.abs(a.pos.y - mine.pos.y) < 3) this._deliver(a);
       }
       if (!a.alive && a.respawnAt && now >= a.respawnAt && !this.over && g.state !== 'over') {
-        if (mine.alive) this._respawn(a);
-        else { a.respawnAt = 0; a.waiting = mine.carried; }
+        if (mine.alive) { if (a !== P || !g.online || g.net?.ready) this._respawn(a); } // (1.4.1: "Only watching" means it here too)
+        else { a.respawnAt = 0; a.waiting = mine.carried; if (!a.waiting) this._out(a); } // (1.4.1: gone while they waited: that said nothing and paid nothing)
       }
     }
     this._checkWin();
+  }
+
+  // No pot to come back to: out of the match (me: the splatted card, online a word about it).
+  _out(a) {
+    const g = this.game;
+    if (a !== g.player) return;
+    if (!g.online) g.onMatchEvent?.('playerDown', { killer: a.koBy, placement: a.placement, note: 'Your pot was carried off, so no more respawns.' });
+    else g.hud.banner('Out!', 'Your pot was carried off', 2.6);
   }
 
   // Every frame: labels over the pots, the ladle swings.

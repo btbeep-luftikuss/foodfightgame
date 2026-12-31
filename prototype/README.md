@@ -63,6 +63,23 @@ You play one Tiny Titan against 11 bots across the whole Grand Kitchen. You drop
 
 ## Run it
 
+**Version 1.4.2: teammates and "PROTECTED"** (`src/game.js` `spared`, `src/actors.js`, `src/projectiles.js`, `src/abilities.js`, `src/utensils.js`, `src/items.js`, `src/legendary.js`, `src/rotten.js`, `src/potwars.js`)
+
+- **What food does besides its damage goes by the damage's rules** (`game.spared`). A freeze, a root, a shove, a slow, a burn, a trip, wear on a cheese shield: nothing from your own team, nothing while you're PROTECTED, nothing from others before the pots are down. Your own blasts and hops, the stove and the soap count as always. Water still washes a teammate off.
+- Your team walks over your banana peels, and your vortex, cloud and web leave them alone. Bots know it.
+- Pineapple spikes slow by 15%, once: it added up to half speed at once, and slowed the wet too.
+- The small pot of Cooking Pot Wars no longer stays on a Titan's back in the next match. Gone Rotten: carrying on with a saved match no longer heals the last Fresh one again.
+
+**Version 1.4.1: coins that got lost, matches that got stuck** (`src/game.js`, `src/potwars.js`, `src/main.js`)
+
+- **Online, everyone who plays is splatted** and the round starts over: you get your coins for it (`noteCut` came after the round was already marked as over). With nobody to play against there is nothing to pay.
+- **Cooking Pot Wars always ends**: a pot on the back of someone whose own pot is gone, with no pot standing and nobody left to bring them down, is written off.
+- **Teams vs bots**: splatted and paid, and then your team wins: the rest of a win's coins, and the win counts (`topUp`).
+- Leaving a Gone Rotten room no longer pays a win on the way out. A splatted player keeps their team until the round is over (`teamOpen`).
+- Pot Wars: your pot gone while you wait to come back shows the splatted card and pays. "Only watching" keeps you out there too.
+- Coming in after a round has ended no longer says "Nobody survived!". A match you're out of is not offered as "Your match is still here".
+- Online: nothing new is sent (`NET_VERSION` stays 88).
+
 **Version 1.4: better Skin Boxes, levels, a daily gift** (`src/coins.js`, `src/main.js`, `src/fx.js`, `src/icons.js`, `index.html`)
 
 Searched first: how other games open a box, luck protection, near-goal effects, and studies of rewards that turn into a chore.

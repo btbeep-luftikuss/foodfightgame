@@ -123,7 +123,7 @@ export class Abilities {
   batHit(a, t, dir) {
     const g = this.game;
     g.damage(t, 16, a, 'bat');
-    if (!t.alive) return;
+    if (!t.alive || g.spared(t, a)) return;
     t.knock(_v.set(dir.x * 26, 12, dir.z * 26));
     launched(t, 12, g.time, 'bat'); // (0.95: hit them again in the air: a combo)
     if (!t.isRemote) t.knockUntil = g.time + 1.1; // (a long flight: no braking until they land)
@@ -179,7 +179,7 @@ export class Abilities {
       if (b.shieldUp && g._inFront(b, point)) g.damageShield(b, dmg * k, owner);
       else g.damage(b, dmg * k, owner, foodId);
       hits++;
-      if (!b.alive) continue;
+      if (!b.alive || g.spared(b, owner)) continue;
       let nx = d > 0.05 ? dx / d : rand(-1, 1), nz = d > 0.05 ? dz / d : rand(-1, 1);
       if (dir) { nx += dir.x * 1.2; nz += dir.z * 1.2; const l = Math.hypot(nx, nz) || 1; nx /= l; nz /= l; }
       b.knock(_v.set(nx * push * k, up * (0.55 + 0.45 * k), nz * push * k));
@@ -223,7 +223,7 @@ export class Abilities {
     a.vel.set(bx * 7, 7, bz * 7); a.onGround = false; a.knockUntil = g.time + 0.35;
     if (!this.take(a, 'tomato', 1)) { // no second tomato: just a bump
       if (target) {
-        g.damage(target, 8, a, 'tomato'); target.knock(_v.set(T.dir.x * 8, 4, T.dir.z * 8));
+        g.damage(target, 8, a, 'tomato'); if (!g.spared(target, a)) target.knock(_v.set(T.dir.x * 8, 4, T.dir.z * 8));
         if (target.isRemote && g.net) this.send(a, 'tb', [g.net._peerOf(target), r2(T.dir.x), r2(T.dir.z)]); // (0.44) their game decides
       }
       g.sfx.play('thud', point, 1.2);
@@ -311,7 +311,7 @@ export class Abilities {
     if (now > v.sndAt) { v.sndAt = now + 0.9; g.sfx.play('storm', v.pos, 0.8); }
     // pull every enemy toward the eye of the storm (my Titans only; the others' games pull theirs)
     for (const b of g.actors) {
-      if (!b.alive || b.isRemote || !this._foe(v.owner, b)) continue;
+      if (!b.alive || b.isRemote || !this._foe(v.owner, b) || g.spared(b, v.owner)) continue;
       const dx = v.pos.x - b.pos.x, dz = v.pos.z - b.pos.z, d = Math.hypot(dx, dz);
       if (d > v.r || b.pos.y - v.pos.y > 10 || b.pos.y < v.pos.y - 3) continue;
       const nx = d > 0.01 ? dx / d : 0, nz = d > 0.01 ? dz / d : 0;
@@ -423,7 +423,7 @@ export class Abilities {
     for (const b of g.actors) {
       if (!b.alive || b === owner || Math.hypot(b.pos.x - pt.x, b.pos.z - pt.z) > 6.5 || Math.abs(b.pos.y - gy) > 2.5) continue;
       if (this._foe(owner, b)) g.damage(b, 8, owner, 'juice');
-      b.addSticky(0.3, 2.5);
+      if (!g.spared(b, owner)) b.addSticky(0.3, 2.5);
     }
   }
 
@@ -471,7 +471,7 @@ export class Abilities {
         if (dx * dx + dz * dz > 1.8 * 1.8 || Math.abs(b.pos.y - sp.p.y) > 2.5) continue;
         L.hit.add(b);
         g.damage(b, 24, L.owner, 'spikes');
-        if (!b.alive) continue;
+        if (!b.alive || g.spared(b, L.owner)) continue;
         const side = Math.sign(L.dir.x * dz - L.dir.z * dx) || 1; // thrown to the side the Titan is on
         b.knock(_v.set(-L.dir.z * side * 9 + L.dir.x * 5, 12, L.dir.x * side * 9 + L.dir.z * 5));
         launched(b, 12, g.time, 'spikes');
@@ -481,7 +481,7 @@ export class Abilities {
     });
     // spikes that are up hurt (and slow) whoever touches them
     for (const b of g.actors) {
-      if (!b.alive || b.isRemote || !this._foe(L.owner, b)) continue;
+      if (!b.alive || b.isRemote || !this._foe(L.owner, b) || g.spared(b, L.owner)) continue;
       for (const sp of L.pts) {
         if (!sp.up || Math.abs(b.pos.y - sp.p.y) > 2.2 || Math.hypot(b.pos.x - sp.p.x, b.pos.z - sp.p.z) > 1.15) continue;
         const acc = (L.acc.get(b) || 0) + 10 * dt;
@@ -786,7 +786,7 @@ export class Abilities {
       }
       case 'tb': { // (0.44) a tomato dash bumped one of my Titans (no second tomato: no splat)
         const t = typeof d[0] === 'string' ? g.net?._actorOf(d[0]) : null;
-        if (t && !t.isRemote && t.alive) { const v = D(1); g.damage(t, 8, a, 'tomato'); t.knock(v.set(v.x * 8, 4, v.z * 8)); }
+        if (t && !t.isRemote && t.alive) { const v = D(1); g.damage(t, 8, a, 'tomato'); if (!g.spared(t, a)) t.knock(v.set(v.x * 8, 4, v.z * 8)); }
         break;
       }
       default: break;

@@ -286,7 +286,7 @@ export class Legends {
       else g.damage(hit, amt, a, food);
     }
     R.drip -= dt;
-    if (R.drip <= 0 && hit.alive && !hit.isRemote) { R.drip = B.dripEvery; FLAVOR[food]?.(hit, dir, a); }
+    if (R.drip <= 0 && hit.alive && !hit.isRemote) { R.drip = B.dripEvery; if (!g.spared(hit, a)) FLAVOR[food]?.(hit, dir, a); }
   }
   // how far the Blender's ramp is on its target (0, 1, 2), as this game sees it
   stage(a) {
@@ -518,7 +518,7 @@ export class Legends {
         w.hit.add(b);
         if (up > B.jump && !b.onGround) { if (b === g.player) g.hud.toast('Jumped the freeze wave!'); continue; } // jumped it
         g.damage(b, B.dmg, w.owner, w.food);
-        if (b.alive && b.applyHardCC('frozen', B.freeze)) { g.sfx.play('freeze', b.pos); g.fx.burst('ice', b.center(_v), 0.8); g.floatText(b, 'FROZEN', 'slip'); }
+        if (b.alive && !g.spared(b, w.owner) && b.applyHardCC('frozen', B.freeze)) { g.sfx.play('freeze', b.pos); g.fx.burst('ice', b.center(_v), 0.8); g.floatText(b, 'FROZEN', 'slip'); }
       }
       if (w.r >= w.max) { this._dropWave(w); this.waves.splice(i, 1); }
     }

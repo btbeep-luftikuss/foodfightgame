@@ -958,7 +958,7 @@ export class Net {
       list.push(now); log.set(t, list);
       game.damage(t, num(d[2], 0, 800), a, food, { head: d[3] === 1, claimed: true }); // (0.51: hits until their next update, added up)
       const st = d[5] && typeof d[5] === 'object' ? d[5] : null; // what else it did to them
-      if (st && t.alive) {
+      if (st && t.alive && !game.spared(t, a)) { // (1.4.2)
         const n = (v, hi) => num(v, 0, hi);
         if (Array.isArray(st.s)) t.addSticky(n(st.s[0], 1), n(st.s[1], 8));
         if (st.b) t.burn(n(st.b, 8), a, food);

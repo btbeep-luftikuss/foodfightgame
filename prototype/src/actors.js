@@ -71,6 +71,7 @@ export class Actor {
   reset() {
     this.rig?.clearSplats?.(); this.bodySplatAt = 0; // (0.92: a fresh Titan, clean)
     this.alive = true; this.maxHp = MAX_HP; this.hp = MAX_HP; this.glaze = 0; this.kills = 0; this.topChef = false; this.rotten = false; this.rotKind = 0;
+    if (this.carryMesh) { this.root.remove(this.carryMesh); this.carryMesh = null; } // (1.4.2: a small pot stayed on their back in the next match)
     this.carry = null; this.respawnAt = 0; this.ladleT = 0; this.waiting = false; this.inTurret = null; this.netTurret = false;
     this.airJumps = 0; this.airDashes = 0; this.dashT = 0; this.wasDash = false; this.noiseAt = -99; this.fpCam = null; // (0.88: wasDash: no skid on a respawn)
     this.stamina = STAMINA_MAX; this.staminaUsedAt = -99; this.staminaFlash = 0;
@@ -278,11 +279,12 @@ export class Actor {
   }
   heal(n) { this.hp = Math.min(this.maxHp, this.hp + n); }
   addSticky(amt, dur) {
+    if (this.game.spared(this)) return false; // (1.4.2; the same in juice, burn, knock and applyHardCC)
     if (this.isRemote) { this.game.net?.noteStatus(this, { s: [amt, dur] }); return false; } if (this.game.inertHit) return false; // remote Titans are moved by their own player's game
     if (this.isWet()) return;
     this.sticky.push({ amt, until: this.game.time + dur });
   }
-  juice(dur) { if (this.isRemote) { this.game.net?.noteStatus(this, { j: dur }); return false; } if (this.game.inertHit) return false; if (!this.isWet()) this.juicedUntil = Math.max(this.juicedUntil, this.game.time + dur); }
+  juice(dur) { if (this.game.spared(this)) return false; if (this.isRemote) { this.game.net?.noteStatus(this, { j: dur }); return false; } if (this.game.inertHit) return false; if (!this.isWet()) this.juicedUntil = Math.max(this.juicedUntil, this.game.time + dur); }
   setWet(dur) {
     if (this.isRemote) { this.game.net?.noteStatus(this, { w: dur }); return false; } if (this.game.inertHit) return false; // remote Titans are moved by their own player's game
     const t = this.game.time;
@@ -293,14 +295,15 @@ export class Actor {
   // On fire. by: whoever lit it (0.95: its damage and the splat are theirs), with which food. Lit again while
   // still burning by nobody in particular: it stays the first one's fire.
   burn(dur, by = null, foodId = null) {
+    if (this.game.spared(this, by || this.game.hitBy)) return false; // (your own team's fire does nothing, and never takes over an enemy's)
     if (this.isRemote) { this.game.net?.noteStatus(this, { b: dur }); return false; } if (this.game.inertHit) return false;
     if (this.isWet()) return;
-    if (by && by !== this && this.game.teammates(this, by)) return; // (your own team's fire does nothing, and never takes over an enemy's)
     if (!this.isBurning()) { this.burnBy = null; this.burnFood = null; }
     if (by && by !== this) { this.burnBy = by; this.burnFood = foodId || 'chili'; } else if (foodId && !this.burnBy) this.burnFood = foodId;
     this.burnUntil = Math.max(this.burnUntil, this.game.time + dur);
   }
   knock(v) {
+    if (this.game.spared(this)) return false;
     if (this.isRemote) { this.game.net?.noteStatus(this, { k: [v.x, v.y, v.z] }); return false; } if (this.game.inertHit) return false; // remote Titans are moved by their own player's game
     this.vel.add(v);
     if (v.y > 0) this.onGround = false;
@@ -310,6 +313,7 @@ export class Actor {
   // Hard CC with shared diminishing returns: 2nd within 6 s is halved, 3rd is immune,
   // and no more than 2.5 s of hard CC in any 6 s window (GDD 5.4).
   applyHardCC(kind, dur) {
+    if (this.game.spared(this)) return false;
     if (this.isRemote) { this.game.net?.noteStatus(this, { cc: [kind, dur] }); return false; } if (this.game.inertHit) return false; // remote Titans are moved by their own player's game
     const t = this.game.time;
     this.ccLog = this.ccLog.filter((e) => t - e.t < 6);
