@@ -63,6 +63,12 @@ You play one Tiny Titan against 11 bots across the whole Grand Kitchen. You drop
 
 ## Run it
 
+**World board, built and switched off** (`src/board.js`, `src/boardui.js`, `leaderboard/`)
+
+- The best waves of Save the Cake in the world, for crews of 1 to 4: the top 100, your own line marked, your place on the end card. Joining is up to the player, under a name they pick; "Take me off" deletes it.
+- It needs a free Firebase Realtime Database that belongs to whoever runs the game. Until `STORE` in `src/board.js` has its address, the button isn't there and nothing is sent. Setting it up: [leaderboard/README.md](leaderboard/README.md).
+- The page on claude.ai can't reach outside databases, so there the window links to the public page.
+
 **Version 1.7: Last Crumb, a battle for 2 to 4** (`src/brawl.js`, `src/brawl-perks.js`, `src/arena.js`, `src/perks.js`, `src/net.js`)
 
 - **The mode:** everyone for themselves, in short rounds on the counter. The last one standing takes the crumb; three crumbs win the match. Against bots or online; bots fill the empty seats.

@@ -45,6 +45,8 @@ import { Cinema } from './cinema.js';
 import { Keeper, bringBack, sayIt } from './resume.js';
 import { key } from './who.js';
 import { accountScreen } from './accountui.js';
+import { Board } from './board.js';
+import { worldBoard } from './boardui.js';
 
 // Screen-space passes can leave a stray NaN pixel (e.g. right at the camera); bloom would smear it across
 // the whole screen, so it is replaced before bloom runs.
@@ -374,7 +376,7 @@ async function boot() {
     requestAnimationFrame(() => focus?.focus({ preventScroll: true }));
   }
   for (const b of document.querySelectorAll('[data-go]')) b.addEventListener('click', () => showScreen(b.dataset.go));
-  addEventListener('keydown', (e) => { if (e.code === 'Escape' && !menu.hidden && !playing && $('box-open').hidden && $('gift-open').hidden) showScreen('home'); }); // (1.4.3: an open box or gift has the Esc for itself)
+  addEventListener('keydown', (e) => { if (e.code === 'Escape' && !menu.hidden && !playing && $('box-open').hidden && $('gift-open').hidden && $('world').hidden) showScreen('home'); }); // (1.4.3: an open box or gift has the Esc for itself)
   // The Start button says what it starts (Chef's Choice needs its foods first).
   function renderStart() {
     const btn = $('play-start'), left = chef.n - chef.pick.length;
@@ -545,13 +547,30 @@ async function boot() {
   });
   wallet.onChange = () => { renderLocker(); renderSave(); renderGift(); };
   // (1.5) Accounts: a username and a password (accounts.js). Someone else plays now: their coins, skin, records, name…
+  // (1.8) the world board of Save the Cake
+  const cakeBest = (n) => { records.reload(); return records.best[`cake${n}`] || 0; };
+  const board = new Board({ mine: cakeBest });
+  const world = worldBoard({ board, mine: cakeBest, link: window.claude && typeof window.claude.use === 'function' ? PUBLIC_URL : '', sound: (id) => sfx.play(id, null, 0.7),
+    name: () => { let n = ''; try { n = localStorage.getItem(key('tt-nick')) || ''; } catch { /* storage blocked */ } return n || account.name(); } });
+  if (world.link) { const a = $('wb-link').querySelector('a'); a.href = a.textContent = PUBLIC_URL; }
+  $('world-open').hidden = !board.there; $('world-open').addEventListener('click', () => world.open());
+  $('vic-rows').addEventListener('click', (e) => { if (e.target.closest('.wb-bit')) world.open(game.arena.cake.result?.crew); });
+  // a run's place, on its line of the end card
+  function toWorld(K) {
+    if (!board.there || K.late) return; pay.world = world.link ? '' : 'World board'; const mine = pay.rows;
+    board.ran(K, game.online ? game.net.proxies.size + 1 : 1).then((r) => {
+      if (!r || pay.rows !== mine) return;
+      pay.world = r.place ? `🌍 #${r.place} in the world` : r.wait ? `🌍 up in ${r.wait > 90 ? `${Math.ceil(r.wait / 60)} min` : `${r.wait} s`}` : 'World board';
+      const b = $('vic-rows').querySelector('.wb-bit'); if (b) b.textContent = pay.world;
+    });
+  }
   const account = accountScreen({
     has: () => {
       const n = SKINS.filter((s) => s.pack && wallet.owned.has(s.id)).length, l = wallet.level().level;
       return wallet.coins === STARTER_COINS && !wallet.spent && !n && !wallet.earned ? '' : [`${fmt(wallet.coins)} coins`, n ? `${n} box skin${n > 1 ? 's' : ''}` : '', `level ${l}`].filter(Boolean).join(', ');
     },
     switched: () => {
-      wallet.load(); records.load(); daily.reload(); tryId = null; dress();
+      wallet.load(); records.load(); board.load(); daily.reload(); tryId = null; dress();
       renderLocker(); renderSave(); renderGift(); renderDaily(); nameMe(); account.chip();
       if (!playing) renderCarry();
     },
@@ -1323,7 +1342,7 @@ async function boot() {
     pay.busy = true; game.stat('play'); if (won && !K) game.stat('wins'); if (placement <= 3 && !cut && !K) game.stat('top3'); pay.busy = false; // (0.89: the daily challenges)
     $('end-coins').textContent = `+${fmt(r.total)}`;
     const ups = wallet.levelUps();
-    pay.last = r; pay.rows = matchRows(r, cut ? 99 : placement, was, ups); pay.was = was; pay.ups = ups; pay.top3 = placement <= 3;
+    pay.last = r; pay.rows = matchRows(r, cut ? 99 : placement, was, ups); pay.was = was; pay.ups = ups; pay.top3 = placement <= 3; pay.world = ''; if (K) toWorld(K);
     if (cut) levelPop(ups, 1500);
     const best = pay.rows[0]?.best ? pay.rows[0] : null; // (one line of it on the splatted card: a level, a Lucky plate, a new best, or the next box)
     $('end-receipt').innerHTML = ups.length || r.lucky ? [r.lucky ? '<em class="newbest lucky">Lucky plate!</em> Double coins' : '', ups.length ? `<em class="newbest">Level ${ups[ups.length - 1].level}!</em> ${upsText(ups)}` : ''].filter(Boolean).join(' &nbsp;') : best ? `<em class="newbest">New best!</em> ${best.text}` : (({ html, right }) => `${html} · ${right}`)(pay.rows.find((w) => w.id === 'coins'));
@@ -1500,7 +1519,7 @@ async function boot() {
     if (aw.length) $('vic-top').innerHTML = '';
     $('vic-awards').innerHTML = aw.map((w) => `<li${w.actor === P ? ' class="me"' : ''}><em>${w.icon}</em><span>${w.what}</span><b>${who(w.actor)}</b><small>${w.n}</small></li>`).join('');
     $('vic-toph').hidden = !v.top.length || !!aw.length;
-    $('vic-rows').innerHTML = (played ? pay.rows : []).map((w) => `<li class="${w.id}"><span>${w.html}${w.gain ? ` <b>+${fmt(w.gain)}</b>` : ''}</span>${w.right}${w.bar != null ? `<i class="bar"><i style="width:${Math.round(w.bar * 100)}%"></i></i>` : ''}</li>`).join('');
+    $('vic-rows').innerHTML = (played ? pay.rows : []).map((w) => `<li class="${w.id}"><span>${w.html}${w.gain ? ` <b>+${fmt(w.gain)}</b>` : ''}</span>${w.id === 'best' && pay.world ? `<span class="wr">${w.right}<button class="wb-bit" type="button">${esc(pay.world)}</button></span>` : w.right}${w.bar != null ? `<i class="bar"><i style="width:${Math.round(w.bar * 100)}%"></i></i>` : ''}</li>`).join('');
     const has = game.highlights.has('all'), hasMe = !game.online && game.highlights.has('me');
     $('vic-reel').hidden = !has; $('vic-reel-me').hidden = !hasMe;
     // (0.96) offline: play again, the highlights, the menu; online the vote's buttons, the highlights, hide

@@ -2,7 +2,7 @@
 // same names, with the account's id behind them. 'tt-coins' is a guest's, 'tt-coins:a3k9' an account's.
 // Settings (controls, graphics, sound, foods picked) belong to the device and stay as they are.
 
-export const MINE = ['tt-coins', 'tt-spent', 'tt-owned', 'tt-free', 'tt-luck', 'tt-gift', 'tt-level', 'tt-best', 'tt-daily', 'tt-skin', 'tt-nick', 'tt-match', 'tt-room'];
+export const MINE = ['tt-coins', 'tt-spent', 'tt-owned', 'tt-free', 'tt-luck', 'tt-gift', 'tt-level', 'tt-best', 'tt-daily', 'tt-skin', 'tt-nick', 'tt-match', 'tt-room', 'tt-world'];
 export const WHO = 'tt-who';
 
 let who = '';

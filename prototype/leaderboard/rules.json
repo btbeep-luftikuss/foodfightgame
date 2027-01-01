@@ -1,0 +1,31 @@
+{
+  "rules": {
+    "own": {
+      "$id": {
+        ".write": "newData.exists() && (!data.exists() || data.child('k').val() === newData.child('k').val())",
+        ".validate": "$id.matches(/^[a-z0-9]{12}$/) && newData.hasChildren(['k', 't', 'b'])",
+        "k": { ".validate": "newData.isString() && newData.val().matches(/^[a-z0-9]{24}$/)" },
+        "t": { ".validate": "newData.val() === now" },
+        "b": { ".validate": "data.exists() ? newData.val() === data.val() : newData.val() === now" },
+        "$other": { ".validate": false }
+      }
+    },
+    "cake": {
+      "$crew": {
+        ".read": "query.orderByChild === 'o' && query.limitToLast <= 100",
+        ".indexOn": ["o"],
+        "$id": {
+          ".write": "$crew.matches(/^[1-4]$/) && newData.parent().parent().parent().child('own').child($id).child('t').val() === now && (!newData.exists() || (data.exists() && newData.child('o').val() === data.child('o').val()) || ((!data.exists() || newData.child('o').val() > data.child('o').val()) && root.child('own').child($id).child('b').val() <= now - newData.child('w').val() * 5000))",
+          ".validate": "newData.hasChildren(['n', 'w', 's', 'h', 'o', 'd'])",
+          "n": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 14 && !newData.val().contains('<')" },
+          "w": { ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 999 && newData.val() % 1 === 0" },
+          "s": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 99999 && newData.val() <= newData.parent().child('w').val() * 400 && newData.val() % 1 === 0" },
+          "h": { ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 4 && newData.val() % 1 === 0" },
+          "o": { ".validate": "newData.val() === newData.parent().child('w').val() * 100000 + newData.parent().child('s').val()" },
+          "d": { ".validate": "newData.val() === now" },
+          "$other": { ".validate": false }
+        }
+      }
+    }
+  }
+}
