@@ -109,9 +109,9 @@ export class Brawl {
   // My Titans: up again, in their place, as new.
   _stand(a) {
     const g = this.game, keep = { kills: a.kills, team: null, name: a.name, color: a.color, isBot: a.isBot, ownColor: a.ownColor }, P = { perks: a.perks || {}, soup: a.soup };
-    a.reset(); Object.assign(a, keep); if (!a.perks) this.perks.enter(a); a.perks = P.perks; a.biteSet = new Set(); a.spareUsed = 0; this.perks.fit(a);
+    a.reset(); Object.assign(a, keep); if (!a.perks) this.perks.enter(a); a.perks = P.perks; a.spareUsed = 0; this.perks.fit(a);
     const s = this.seatOf(a); a.pos.copy(s); a.pos.y += 0.05; a.vel.set(0, 0, 0); a.onGround = true; a.gliding = false; a.alive = true; a.respawnAt = 0; a.root.visible = true;
-    a.hp = a.maxHp; a.glaze = Math.min(100, 40 * (a.perks.glaze || 0)); a.yaw = Math.atan2(s.x - this.cx, s.z - this.cz); a.spawnShieldUntil = g.time + T_SET;
+    a.hp = a.maxHp; a.glaze = Math.min(100, 40 * (a.perks.glaze || 0) + (a.treat || 0)); a.treat = 0; a.yaw = Math.atan2(s.x - this.cx, s.z - this.cz); a.spawnShieldUntil = g.time + T_SET;
     a.holdPos = s.clone(); this.kit(a); g.fx.burst('jump', a.pos, 1);
     if (!a.isBot) a.name = g.online ? g.net.name : a.name;
     const brain = g.brains.get(a); if (brain) g.brains.set(a, new BotBrain(a, g));
@@ -167,7 +167,7 @@ export class Brawl {
   _next() { this.bout++; if (this.game.online) this._fill(); this._deal(); this._to('set'); }
   _fight(dt, now) {
     const g = this.game;
-    for (const a of g.actors) if (!a.isRemote && a.alive && a.pos.y < this.top - 7) g.kill(a, null, 'edge');
+    for (const a of g.actors) if (!a.isRemote && a.alive && a.pos.y < this.top - 7 && !this.spare(a)) g.kill(a, null, 'edge'); // (1.9.1: Spare Life catches a fall too)
     if (!this.host) return;
     for (const [i, s] of [14, 27].entries()) if (this.t > s && this.crossN <= i) { this.crossN = i + 1; g.items.share(null, 'heal', 50, _c.set(this.cx + rand(-1.5, 1.5), this.top + 24, this.cz + rand(-1.5, 1.5)), _v.set(0, -5, 0)); g.hud.toast('A green cross lands in the middle'); }
     const up = this.inIt().filter((a) => a.alive || (a.isRemote && !a.isBotProxy && this.t < 3.5 && !this.seen?.has(a))); for (const a of up) if (a.alive) (this.seen ||= new Set()).add(a);
@@ -200,7 +200,7 @@ export class Brawl {
     document.documentElement.classList.toggle('crumbset', ph === 'set');
     if (ph !== 'cards' && this.perks.open) this.perks.closed();
     if (ph === 'set') {
-      this.winner = null; this.crossN = 0; this.seen = new Set(); this._ring(0);
+      this.winner = null; this.crossN = 0; this.seen = new Set(); this._ring(0); for (const a of g.actors) a.biteSet = new Map(); // (1.9.1: everyone's: online, First Bite worked in the first round only)
       g.projectiles.reset(); g.surface.reset(); g.abilities.reset(); g.items.reset(); for (const z of g.spikes) g.scene.remove(z.group); g.spikes.length = 0;
       for (const a of this.inIt()) if (!a.isRemote && (a !== P || !g.online || g.net.ready)) { if (a === P && g.online && !g.round.joined) g._joinRound(); this._stand(a); }
       const top = this.roster.filter((e) => e.wins === WINS - 1).map((e) => this.actorOf(e.id)).filter(Boolean), names = this.foods.map((id) => FOODS[id].name).join(', ');
@@ -229,16 +229,38 @@ export class Brawl {
   quiet() { return this.phase !== 'fight' && this.phase !== 'drop'; } // (nothing hurts between rounds)
   // Held in place before a round: look about, no more.
   gate(a, it) { return this.phase === 'set' && it ? { ...it, moveX: 0, moveZ: 0, sprint: false, jump: false, dodge: false, primary: false, alt: false, ladle: false } : it; }
-  // Spare Life: up again at once.
+  // Spare Life: up again at once. (1.9.1: with half your health, two safe seconds and some room; a fall or the soap puts
+  // you back on the counter. It was 70 health on the spot: out again before you knew it, and nothing at all after a fall)
   spare(a) {
-    const g = this.game; if (!a.perks?.spare || a.spareUsed || a.pos.y < this.top - 7) return false;
-    a.spareUsed = 1; a.hp = 70; a.spawnShieldUntil = g.time + 1.2; g.fx.burst('jump', a.pos, 1.6); g.fx.star(a.center(), new THREE.Color('#ff6f91'), 1.6); g.sfx.play('perk', a.pos, 0.9); g.floatText(a, 'SPARE LIFE!', 'heal'); return true;
+    const g = this.game, T = g.tide; if (!a.perks?.spare || a.spareUsed) return false;
+    a.spareUsed = 1; a.hp = Math.round(a.maxHp / 2); a.spawnShieldUntil = g.time + 2;
+    a.burnUntil = a.frozenUntil = a.trippedUntil = 0; a.sticky.length = 0; a.tideAcc = 0;
+    if (a.pos.y < this.top - 2 || Math.hypot(a.pos.x - T.x, a.pos.z - T.z) > T.r - 1) this._back(a);
+    for (const b of g.actors) { // (whoever stands next to you is pushed off)
+      if (b === a || !b.alive) continue; _v.subVectors(b.pos, a.pos); const d = Math.hypot(_v.x, _v.z); if (d > 7 || Math.abs(_v.y) > 3) continue;
+      _v.setY(0); if (d < 0.1) _v.set(1, 0, 0); b.knock(_v.normalize().multiplyScalar(13 - d).setY(5));
+    }
+    this._spared(a); if (g.online) g.net.event('ks', g.round.id, this.idOf(a)); return true;
+  }
+  // Back on the counter: inside the ring, as far from the others as it goes.
+  _back(a) {
+    const g = this.game, F = this.field, T = g.tide, R = clamp(T.r - 3, 2, this.size() * 0.6); let best = -1, far = -1;
+    for (let i = 0; i < 16; i++) for (const k of [0.35, 0.7, 1]) {
+      const c = F.cell(T.x + Math.sin(i / 16 * 6.283) * R * k, T.z + Math.cos(i / 16 * 6.283) * R * k); if (!F.ok(c) || F.cost[c] >= 1.5 || Math.abs(F.h[c] - F.top) > 1.5) continue;
+      let d = 30; for (const b of g.actors) if (b !== a && b.alive) d = Math.min(d, Math.hypot(b.pos.x - F.x(c), b.pos.z - F.z(c))); if (d > far) { far = d; best = c; }
+    }
+    if (best < 0) a.pos.copy(this.seat(0, 1)); else a.pos.set(F.x(best), F.h[best], F.z(best));
+    a.pos.y += 0.05; a.vel.set(0, 0, 0); a.fallTop = a.pos.y; a.onGround = true; a.gliding = false; a.tdash = null; a.smash = null; a.noiseAt = g.time; if (a === g.player) g.camPivotY = a.pos.y;
+  }
+  _spared(a) {
+    const g = this.game; g.fx.burst('jump', a.pos, 1.8); g.fx.star(a.center(_c), new THREE.Color('#ff6f91'), 2); g.sfx.play('spare', a.pos, 1); g.floatText(a, 'SPARE LIFE!', 'heal');
+    if (a === g.player) g.hud.call('SPARE LIFE!', '#ff9fb4', 5, 1.4);
   }
   // Someone went down (every game hears of every one).
   down(victim, killer) {
     const g = this.game, n = victim.perks?.gift || 0;
-    if (killer && killer !== victim && killer.alive && killer.perks?.dessert && g.authFor(killer)) { killer.heal(60 * killer.perks.dessert); g.floatText(killer, `+${60 * killer.perks.dessert}`, 'heal'); }
-    if (n && this.phase === 'fight') { const p = victim.center(new THREE.Vector3()); g.fx.burst('fire', p, 1.5); g.fx.burst('tomato', p, 2); g.sfx.play('boom', p, 1); g.explode(p, 5 + n, 40 + 20 * n, victim, 'gift', 10); }
+    if (killer && killer !== victim && killer.alive && killer.perks?.dessert && g.authFor(killer)) { killer.treat = (killer.treat || 0) + 30 * killer.perks.dessert; killer.heal(60 * killer.perks.dessert); g.floatText(killer, `+${60 * killer.perks.dessert}`, 'heal'); } // (treat, 1.9.1: glaze for the next round; the splat that ends a round healed nobody)
+    if (n && this.phase === 'fight') { const p = victim.center(new THREE.Vector3()); p.y = Math.max(p.y, this.top + 1); g.fx.burst('fire', p, 1.5); g.fx.burst('tomato', p, 2); g.sfx.play('boom', p, 1); g.explode(p, 5 + n, 40 + 20 * n, victim, 'gift', 10); }
   }
   onKill(victim, killer, mine) {
     const g = this.game; victim.respawnAt = g.time + 1e6; this.down(victim, killer);
@@ -281,8 +303,9 @@ export class Brawl {
   // Someone picked a card.
   hear(pr, type, d, peer) {
     const g = this.game, net = g.net; if (type === 'kq' && net.isHost && d[0] === g.round.id && d[1] === this.bout && this.entry(pr.actor)) { this._skip(); return; } // (1.9)
-    if (type !== 'kp' || d[0] !== g.round.id || typeof d[1] !== 'string') return;
-    const top = peer === net.hostPeer && !net.isHost, a = typeof d[2] === 'string' && top && d[2].startsWith(`${peer}|b`) ? net._actorOf(d[2]) : pr.actor; if (!a || !this.perks.wait.has(a)) return; this.perks.wait.delete(a); if (net.isHost) this.perks.give(a, d[1]); else this.perks.say(a, d[1]); // (the host's list says what everyone has: read)
+    if ((type !== 'kp' && type !== 'ks') || d[0] !== g.round.id || typeof d[1] !== 'string') return;
+    const top = peer === net.hostPeer && !net.isHost, whose = (id) => (typeof id === 'string' && top && id.startsWith(`${peer}|b`) ? net._actorOf(id) : pr.actor); if (type === 'ks') { const b = whose(d[1]); if (b?.alive && b.perks?.spare) this._spared(b); return; } // (1.9.1: Spare Life)
+    const a = whose(d[2]); if (!a || !this.perks.wait.has(a)) return; this.perks.wait.delete(a); if (net.isHost) this.perks.give(a, d[1]); else this.perks.say(a, d[1]); // (the host's list says what everyone has: read)
   }
   // The host left: this game runs the match from here.
   takeOver() {

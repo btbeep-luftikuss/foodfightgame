@@ -210,10 +210,10 @@ export class Perks {
     return [...out, ...this._fan(one, more, r, o)];
   }
   // The others of a throw, to the left and right of the first.
-  _fan(one, more, r, o) {
+  _fan(one, more, r, o, k0 = 1) { // (k0: how far they spread)
     const out = [];
     for (let i = 1; i <= more; i++) {
-      const w = (i % 2 ? 1 : -1) * Math.ceil(i / 2) * (o.vel.length() > 40 ? 0.05 : 0.085), c = Math.cos(w), s = Math.sin(w), v = o.vel.clone();
+      const w = (i % 2 ? 1 : -1) * Math.ceil(i / 2) * (o.vel.length() > 40 ? 0.05 : 0.085) * k0, c = Math.cos(w), s = Math.sin(w), v = o.vel.clone();
       v.set(o.vel.x * c - o.vel.z * s, o.vel.y, o.vel.x * s + o.vel.z * c);
       const x = -o.vel.z, z = o.vel.x, l = Math.hypot(x, z) || 1, k = (i % 2 ? 1 : -1) * r * 0.9, pos = o.pos.clone(); pos.x += x / l * k; pos.z += z / l * k;
       out.push({ ...one, more: 0, quiet: 1, pos, vel: v, seek: o.seek ? null : o.seek, retarget: o.seek ? 45 : o.retarget });

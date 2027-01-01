@@ -188,6 +188,8 @@ function aimOf(a) {
   if (d.lengthSq() < 1e-4) forwardOf(a.yaw, d);
   return d.normalize();
 }
+// (1.9.1) What an upgrade gave a throw (perks.js) stays with its pieces: a cut banana, cucumber, melon, cheese or pineapple lost it.
+const UPS = ['kp', 'big', 'turret', 'more', 'quiet', 'bn', 'px', 'home', 'pin', 'bomb'];
 // One piece of a cut-up food. Wheels, melons, bananas and pineapples become chunks thrown
 // along the aim like any other food (a melon can't be cut into little rolling melons).
 function piece(o, a, opts) {
@@ -196,6 +198,7 @@ function piece(o, a, opts) {
   if (pf) {
     const dir = aimOf(a); dir.y += 0.08; dir.normalize();
     q = { food: pf, owner: o.owner, pos: a.handPos(), vel: dir.multiplyScalar(26), gravity: pf === 'bananaslice' ? 0.35 : 1, radius: FOODS[pf].radius, life: 4, spin: 9 };
+    for (const k of UPS) if (o[k] !== undefined) q[k] = o[k];
   } else q = clone(o);
   if (opts.speed) q.vel.multiplyScalar(opts.speed);
   if (opts.jit) jitter(q.vel, opts.jit);
@@ -1138,7 +1141,8 @@ export class Utensils {
     const g = this.game;
     p.done = true;
     const pf = PIECE[p.food] || p.food, pel = isPellet(p);
-    g.explode(p.pos, 2, pel ? 4 : 8, p.owner, ROOT[p.food] || p.food, pel ? 3 : 5);
+    const up = g.arena.perks ? { turret: p.turret, big: p.big } : {}; // (1.9.1: an upgraded food's pieces are too)
+    g.explode(p.pos, 2, (pel ? 4 : 8) * (up.turret || 1), p.owner, ROOT[p.food] || p.food, pel ? 3 : 5);
     g.fx.burst(FX_OF[p.food] || 'dust', p.pos, pel ? 0.5 : 1);
     g.fx.spray('puffs', p.pos, pel ? 4 : 8, { speed: 5, up: 3, colors: [col('#fff3c0'), col('#ffffff')], size: 0.5, life: 0.4, grav: 0.3, grow: 1.2 });
     g.sfx.play('boom', p.pos, pel ? 0.35 : 0.6);
@@ -1146,7 +1150,7 @@ export class Utensils {
     for (let i = 0; i < n; i++) {
       const a = rand(0, Math.PI * 2), s = rand(8, 14);
       g.projectiles.launch({
-        food: pf, owner: p.owner, local: true, u: 'popcorn-popper', x: { m: pel ? 0.6 : 0.4, sc: pf !== p.food ? 1 : 0.5, pp: 1, ...(pf === 'pinechunk' && i % 2 ? { sp: 1 } : {}) },
+        food: pf, owner: p.owner, local: true, ...up, u: 'popcorn-popper', x: { m: pel ? 0.6 : 0.4, sc: pf !== p.food ? 1 : 0.5, pp: 1, ...(pf === 'pinechunk' && i % 2 ? { sp: 1 } : {}) },
         pos: p.pos.clone(), vel: new THREE.Vector3(Math.cos(a) * s + p.vel.x * 0.3, rand(2, 8), Math.sin(a) * s + p.vel.z * 0.3),
         gravity: 1, radius: pf !== p.food ? FOODS[pf].radius : Math.max(0.12, p.radius * 0.6), life: 1.6, spin: 9, charge: p.charge, orient: pf === p.food && p.orient,
       });

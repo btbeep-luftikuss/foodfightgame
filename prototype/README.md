@@ -63,6 +63,25 @@ You play one Tiny Titan against 11 bots across the whole Grand Kitchen. You drop
 
 ## Run it
 
+**Version 1.9.1: Last Crumb's upgrades all do something, a longer Gone Rotten** (`src/brawl-perks.js`, `src/brawl.js`, `src/rotten.js`, `src/utensils.js`)
+
+Every one of the 21 cards was measured, with it and without it, bare-handed and with the utensils, in rounds by bots and in a room of two. 9 were fine as they are. Changed:
+
+- **Spare Life** did nothing when you fell off the table, and otherwise left you with 70 health beside whoever got you: out again after about 6 s. Now: half your health, 2 safe seconds, rivals close by are pushed off, and after a fall or in the soap you're put back on the counter inside the ring, away from the others. It says SPARE LIFE! on your screen; the others see it too (`ks`).
+- **Packed Lunch** healed 8 to 10 health a round. Now 6 a second after 2 quiet seconds (it was 4 after 4): about 30 a round.
+- **Second Dessert** did nothing for two players (the splat ends the round). Every splat now also gives 30 glaze in the next round.
+- **First Bite** counted only one grape or berry of the first throw; now everything that lands in the first 0.4 s. Online it worked in the first round only.
+- **Big Portions** was lost when a utensil cut up a banana, cucumber, melon, cheese or pineapple, and on the pieces of a popped or burst food (`UPS` in `utensils.js`). In Save the Cake too.
+- **Hot Sauce, Brain Freeze, Sticky Fingers, Spiky Crust** ignored hits under 4, so all of a cut-up banana. Now under 2 (`tiny`).
+- **Super Soup** didn't count for the carrot's Teleport. In Save the Cake too.
+- **Double Helping:** the extra food flies closer to the first (`FAN`): from 9 m and more it mostly missed, the banana at any distance.
+- **Parting Gift** went off 7 m below the table after a fall. Now at the edge.
+- Rounds last as long as before: 38 s with four, 27 s with two.
+
+**Gone Rotten** lasts about 3:45 instead of 2:15: 11 zones and then the fridge (it was 6), bites two thirds as hard, every claimed zone gives all the Fresh 45 health wherever they are, and the hurry at the end starts after 190 s (it was 100). Bots on Medium: the Fresh won 50 of 90 (56%, as before), 48% to 63% on each map. Hard is closer (8 of 14; it was 12 of 13). With 3 or 4 Titans zones fill faster, so small games stay about as even as they were.
+
+`NET_VERSION` 94.
+
 **Version 1.9: a bigger table for Save the Cake and Last Crumb, and Skip round** (`src/leaves.js`, `src/brawl.js`, `src/stains.js`, `src/spectator.js`)
 
 - **The table** of each map has a leaf folded out along both long sides, 12 m deep each (the kitchen counter is 88 m across instead of 64), with a jar, a mug and a pile of plates to hide behind. Only in the two modes for a few; in every other mode the leaves are away (`setLeaves`, called by `arena.start`). Made the first time a map needs them. The solid shapes, the bots' map, the splats (`Stains.extend`) and the spectator's map follow.

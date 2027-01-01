@@ -473,7 +473,7 @@ export const FOODS = table({
       game.sfx.play('thud', p.pos, 1.2);
       for (let i = 0; i < 4; i++) {
         const ang = (i / 4) * Math.PI * 2 + rand(-0.4, 0.4);
-        game.projectiles.launch({ food: 'melonchunk', owner: p.owner, local: true, pos: p.pos.clone().setY(p.pos.y + 0.3), vel: new THREE.Vector3(Math.cos(ang) * 9, 8, Math.sin(ang) * 9), gravity: 1, radius: 0.35, life: 3, spin: 9, bounces: 1 });
+        game.projectiles.launch({ food: 'melonchunk', owner: p.owner, local: true, ...(game.arena.perks ? { turret: p.turret, big: p.big } : {}), pos: p.pos.clone().setY(p.pos.y + 0.3), vel: new THREE.Vector3(Math.cos(ang) * 9, 8, Math.sin(ang) * 9), gravity: 1, radius: 0.35, life: 3, spin: 9, bounces: 1 });
       }
     },
   },

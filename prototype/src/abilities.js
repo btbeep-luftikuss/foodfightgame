@@ -546,7 +546,7 @@ export class Abilities {
     const g = this.game;
     if (!a.channel) return;
     a.channel = null;
-    a.altReadyAt.carrot = g.time + 2;
+    a.altReadyAt.carrot = g.time + 2 * (a.soup || 1);
     g.fx.spray('puffs', a.center(_c), 8, { speed: 3, up: 1, colors: [TELE[0]], size: 0.6, life: 0.4, grav: 0, grow: 1.2 });
     g.sfx.play('fizz', a.pos, 0.4);
     if (a === g.player) g.hud.toast(hit ? 'Teleport interrupted: you got hit' : 'Teleport cancelled');
@@ -562,7 +562,7 @@ export class Abilities {
     else vel = (a.isBot ? a.aimDir.clone() : _d.subVectors(a.aimPoint, from).normalize().clone()).multiplyScalar(TP_SPEED);
     a.tpAim = null;
     g.projectiles.launch({ food: 'tpcarrot', owner: a, pos: from, vel, gravity: TP_GRAV, radius: 0.24, orient: true, life: 5, spin: 0, u: '' });
-    a.altReadyAt.carrot = g.time + 6;
+    a.altReadyAt.carrot = g.time + 6 * (a.soup || 1); // (1.9.1: Super Soup counts for this one too)
     g.sfx.play('whoosh', a.pos, 1); g.sfx.play('throw', a.pos, 1.2);
     this.punch(a, { fov: 6, flash: ULT_COLOR.carrot });
     this.send(a, 'tx');

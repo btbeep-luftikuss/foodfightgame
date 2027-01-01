@@ -29,7 +29,10 @@ import { HEAD_C, BONE_REST } from './human.js';
 // goes by how many Fresh are left: pace()), its radius, how fast an empty one fades, how fast a Rotten Titan in it
 // undoes it, seconds before a caught Titan gets up (back), before a burst one is back (burst), the Rotten's colour,
 // how hard their food hits (they'd rather bite), seconds until an untouched zone moves on.
-export const ROT = { zones: 7, open: 2, claim: 10, even: 0.8, radius: 7, decay: 0.6, drain: 0.4, back: 3, burst: 5.5, turn: 6, color: '#86c934', dmg: 0.9, move: 45 };
+// (1.9.1) A longer match, about 3:40 (it was 2:15), as even as before: 11 zones and the fridge (it was 6), softer bites (bite),
+// every claimed zone gives all the Fresh some health back (cheer), and the hurry at the end comes later (late, hurry: s).
+// few: how much faster a zone fills with 3 or 4 Titans, with 5.
+export const ROT = { zones: 12, open: 2, claim: 10, even: 0.8, radius: 7, decay: 0.6, drain: 0.4, back: 3, burst: 5.5, turn: 6, color: '#86c934', dmg: 0.9, move: 45, late: 190, hurry: 60, bite: 0.68, cheer: 45, few: [2.1, 1.3] };
 export const ROT_SIDES = ['The Fresh', 'The Rotten'];
 // hp: health; speed: how fast they run; leap, up, time: the pounce (m/s forward and up, s); cool: s between two;
 // bite: what it does; shove: how hard it throws them (m/s); size; tone: their skin; cap: their mushrooms.
@@ -95,9 +98,9 @@ export class Rot {
   get state() { let k = 0; for (const Z of this.zones) k = Math.max(k, Z.state); return k; }
   zoneOf(a, r = ROT.radius) { return this.zones.find((Z) => Math.hypot(a.pos.x - Z.pos.x, a.pos.z - Z.pos.z) <= r && Math.abs(a.pos.y - Z.pos.y) <= 3) || null; } // the open zone it's in
   fresh() { return this.game.actors.filter((a) => a.alive && !a.rotten); }
-  late() { return clamp((this.arena.clock() - 100) / 50, 0, 1); } // (a long match: zones fill faster and bites hurt more, so it ends)
+  late() { return clamp((this.arena.clock() - ROT.late) / ROT.hurry, 0, 1); } // (a long match: zones fill faster and bites hurt more, so it ends)
   // (1.3.2) The more Fresh are left, the slower a zone fills; the fewer, the faster: it keeps the two sides even.
-  pace() { const n = this.game.actors.length; if (n < 6) return 1.3; /* (a few friends: nobody to split up with) */ const f = Math.min(1, this.freshLeft() / (n - 2)); return 1 / (1 + ROT.even * (f - 0.5)); }
+  pace() { const n = this.game.actors.length; if (n < 6) return ROT.few[n < 5 ? 0 : 1]; /* (a few friends: nobody to split up with) */ const f = Math.min(1, this.freshLeft() / (n - 2)); return 1 / (1 + ROT.even * (f - 0.5)); }
   freshLeft() { let n = 0; for (const a of this.game.actors) if (a.alive && !a.rotten) n++; return n; }
   rottenLeft() { return this.game.actors.filter((a) => a.rotten && (a.alive || a.respawnAt || a.isRemote)).length; }
   stats(a) { let s = this.book.get(a); if (!s) this.book.set(a, (s = { fresh: 0, zone: 0, bites: 0, bursts: 0 })); return s; }
@@ -285,7 +288,7 @@ export class Rot {
       this.seenClaimed = this.claimed;
       if (this.lastZone) this._breeze(this.lastZone);
       g.sfx.play(P && !P.rotten ? 'win' : 'thud', null, 0.7);
-      if (P && this.claimed < ROT.zones - 1) g.hud.banner(`Zone ${this.claimed} of ${ROT.zones} claimed`, P.rotten ? 'The Fresh are getting away: guard the others!' : 'A cold breeze throws the Rotten back. On to another light!', 2.2);
+      if (P && this.claimed < ROT.zones - 1) g.hud.banner(`Zone ${this.claimed} of ${ROT.zones} claimed`, P.rotten ? 'The Fresh are getting away: guard the others!' : 'All the Fresh heal, and the Rotten are thrown back. On to another light!', 2.2);
     }
     if (this.idx > this.seenIdx) {
       const first = this.seenIdx === 0, moved = !first && this.moved > this.seenMoved;
@@ -318,6 +321,8 @@ export class Rot {
         const n = Math.min(60, a.maxHp - a.hp);
         a.heal(60); a.give('tomato', 2);
         if (a === g.player) { if (n > 1) g.feel.yum(n); g.hud.toast('Zone claimed: healed, and 2 tomatoes'); }
+      } else if (!a.rotten && ROT.cheer && a.hp < a.maxHp) { // (1.9.1) the other Fresh, wherever they are
+        const n = Math.min(ROT.cheer, a.maxHp - a.hp); a.heal(ROT.cheer); if (a === g.player && n > 1) g.feel.yum(n);
       }
     }
   }
@@ -355,7 +360,7 @@ export class Rot {
     const g = this.game, K = kindOf(a), P = g.player;
     const at = o.center(_w).clone();
     if (g.time < (o.spawnShieldUntil || 0)) return;
-    g.damage(o, K.bite * (1 + 0.4 * this.late()), a, 'bite');
+    g.damage(o, K.bite * ROT.bite * (1 + 0.4 * this.late()), a, 'bite');
     const close = a === P && g.firstPerson; // (1.3.2: an arm's length from your own eyes: small bits, no smoke in the way)
     g.fx.spray('blobs', at, close ? 22 : 14, { speed: 7, up: 4, colors: PUFF, size: close ? 0.04 : 0.12, life: 0.6 });
     if (!close) g.fx.spray('puffs', at, 5, { speed: 2.5, up: 1.5, colors: PUFF, size: 0.5, life: 0.35, grav: 0, grow: 1.6 });

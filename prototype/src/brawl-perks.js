@@ -13,7 +13,7 @@ export const BRAWL_PERKS = [
   take('sugar', 0, 3, 'Sugar Rush', () => 'Run 10% faster and dash more often', 4),
   take('crust', 0, 4, 'Thick Crust', () => '35 more health', 6),
   take('glaze', 0, 2, 'Honey Glaze', (n) => `Start every round with ${n * 40} glaze over your health`, 6, 'bubble'),
-  take('snack', 0, 2, 'Packed Lunch', (n) => `Heal ${n * 4} a second when nothing has hit you for a while`, 4),
+  take('snack', 0, 2, 'Packed Lunch', (n) => `Heal ${n * 6} a second when nothing has hit you for 2 seconds`, 4),
   take('close', 0, 2, 'Up Close', () => '22% more damage within 8 m', 5),
   take('far', 0, 2, 'Long Shot', () => '22% more damage over 14 m away', 4),
   take('first', 0, 2, 'First Bite', (n) => `Your first hit on each rival counts ${n > 1 ? 'double' : 'half as much again'}`, 5),
@@ -25,18 +25,20 @@ export const BRAWL_PERKS = [
   take('soup', 1, 1, 'Super Soup', () => 'Super moves are ready twice as fast', 6),
   take('thorns', 1, 2, 'Spiky Crust', (n) => `Whoever hurts you gets ${20 * n}% of it back`, 5),
   take('spice', 1, 2, 'Bitter Sweet', () => '25% more damage to rivals who burn, freeze, slip or stick', 4),
-  take('dessert', 1, 2, 'Second Dessert', (n) => `Every splat heals you by ${n * 60}`, 5),
+  take('dessert', 1, 2, 'Second Dessert', (n) => `Every splat heals you by ${n * 60}, and gives you ${n * 30} glaze in the next round`, 5),
   take('double', 2, 2, 'Double Helping', () => 'Every throw is one more food (the extra one hits half as hard)', 9),
-  take('spare', 2, 1, 'Spare Life', () => 'Once a round you get up again with 70 health', 9),
+  take('spare', 2, 1, 'Spare Life', () => 'Once a round you get up again with half your health, even after a fall', 9),
   take('gift', 2, 2, 'Parting Gift', () => 'When you are splatted you blow up', 5, 'cherry'),
 ];
 const BY_ID = Object.fromEntries(BRAWL_PERKS.map((p) => [p.id, p]));
 const THROWN = new Set(['tomato', 'banana', 'carrot', 'ice', 'soda', 'grapes', 'grape', 'blueberry', 'berry', 'chili', 'cookie', 'watermelon', 'pineapple', 'jelly', 'cucumber', 'cheese']);
 const SELF = new Set(['thorns', 'gift', 'roast', 'burning', 'burner', 'tide']);
+const tiny = (food, amt) => amt < (food === 'storm' || food === 'flames' ? 4 : 2); // (1.9.1: it was under 4 for all: a banana or cucumber cut up by a utensil did nothing with half the cards)
+const FAN = 0.3; // (1.9.1: Double Helping: the extra food flies closer to the first, and hits what you aim at)
 
 export class BrawlPerks extends Perks {
   constructor(brawl) { super(brawl, BRAWL_PERKS, BY_ID); }
-  enter(a) { super.enter(a); a.biteSet = new Set(); }
+  enter(a) { super.enter(a); a.biteSet = new Map(); a.treat = 0; }
   _here(a) { return !a.left; } // (1.7: the splatted ones pick too)
   _timeLeft() { return this.cake.cardsFor() - this.cake.t; }
   count(a) { let n = 0; for (const k in a.perks || {}) n += a.perks[k]; return n; }
@@ -67,7 +69,7 @@ export class BrawlPerks extends Perks {
   // Rounds and the rest: healing between hits.
   update(dt, now) {
     const g = this.game;
-    for (const a of g.actors) if (a.alive && !a.isRemote && a.perks?.snack && now - Math.max(a.lastHitAt || -9, a.hurtAt || -9) > 4 && a.hp < a.maxHp && this.cake.phase === 'fight') a.heal(4 * a.perks.snack * dt);
+    for (const a of g.actors) if (a.alive && !a.isRemote && a.perks?.snack && now - Math.max(a.lastHitAt || -9, a.hurtAt || -9) > 2 && a.hp < a.maxHp && this.cake.phase === 'fight') a.heal(6 * a.perks.snack * dt); // (1.9.1: it was 4 after 4 s: 10 health a round)
     if (!this.open) return;
     for (const [a, t] of this.wait) if (t && now >= t) { this.wait.delete(a); const p = this._botPick(a, this.offer(a)); this.give(a, p.id); if (g.online) g.net.event('kp', g.round.id, p.id, g.net._peerOf(a)); }
     this._draw(true);
@@ -77,12 +79,12 @@ export class BrawlPerks extends Perks {
   speed(a) { return 1 + 0.1 * (a.perks?.sugar || 0); }
   transform(o) {
     const P = o.owner?.perks; if (!P || o.local || o.kp || !THROWN.has(o.food)) return null;
-    if (o.remote) return o.more ? [{ ...o, kp: 1 }, ...this._fan({ ...o, kp: 1, turret: (o.turret || 1) * 0.5 }, o.more, o.radius ?? 0.35, o)] : null;
+    if (o.remote) return o.more ? [{ ...o, kp: 1 }, ...this._fan({ ...o, kp: 1, turret: (o.turret || 1) * 0.5 }, o.more, o.radius ?? 0.35, o, FAN)] : null;
     if (!P.double && !P.big) return null;
     const big = P.big || 0, r = o.radius ?? FOODS[o.food]?.radius ?? 0.35, one = { ...o, kp: 1 };
     if (big) { one.radius = r * (1 + 0.14 * big); one.big = 1 + 0.2 * big; one.turret = (o.turret || 1) * (1 + 0.12 * big); }
     const more = P.double || 0; if (!more) return [one];
-    return [{ ...one, ...(this.game.online ? { more } : {}) }, ...this._fan({ ...one, turret: (one.turret || 1) * 0.5 }, more, r, o)];
+    return [{ ...one, ...(this.game.online ? { more } : {}) }, ...this._fan({ ...one, turret: (one.turret || 1) * 0.5 }, more, r, o, FAN)];
   }
   // A hit, before it counts: how much harder it is.
   hit(b, by, food, amt, o) {
@@ -91,16 +93,16 @@ export class BrawlPerks extends Perks {
     if (P.close && d < 8) m += 0.22 * P.close; if (P.far && d > 14) m += 0.22 * P.far;
     if (P.brave) m += (P.brave > 1 ? 0.7 : 0.4) * (1 - clamp(by.hp / (by.maxHp || 200), 0, 1));
     if (P.spice && (b.isBurning() || b.isFrozen() || b.isTripped() || b.slowAmount?.() > 0)) m += 0.25 * P.spice;
-    if (P.first && by.biteSet && !by.biteSet.has(b) && amt >= 5) { by.biteSet.add(b); m += P.first > 1 ? 1 : 0.5; }
+    if (P.first && by.biteSet && !tiny(food, amt)) { const now = this.game.time, t = by.biteSet.get(b) ?? now; by.biteSet.set(b, t); if (now - t < 0.4) m += P.first > 1 ? 1 : 0.5; } // (1.9.1: all of the throw: of a bunch of grapes only one counted)
     return amt * m;
   }
   // Spiky Crust: in the game of whoever gets it back.
-  sting(b, by, food, amt, o) { const n = b.perks?.thorns; if (n && by && by !== b && by.alive && !SELF.has(food) && !o.dot && amt >= 4 && !by.isRemote) this.game.damage(by, amt * 0.2 * n, b, 'thorns'); }
+  sting(b, by, food, amt, o) { const n = b.perks?.thorns; if (n && by && by !== b && by.alive && !SELF.has(food) && !o.dot && !tiny(food, amt) && !by.isRemote) this.game.damage(by, amt * 0.2 * n, b, 'thorns'); }
   // It counted (in the game of whoever was hit).
   landed(b, by, food, amt, o) {
-    const P = by?.perks; if (!P || by === b || SELF.has(food) || o.dot || !b.alive || amt < 4) return;
+    const P = by?.perks; if (!P || by === b || SELF.has(food) || o.dot || !b.alive || tiny(food, amt)) return;
     if (P.hot) b.burn(P.hot > 1 ? 3 : 1.5, by, 'chili');
-    if (P.chill && Math.random() < (P.chill > 1 ? 0.22 : 0.13)) this._freeze(b, 0.9);
+    if (P.chill && Math.random() < (P.chill > 1 ? 0.22 : 0.13) * Math.min(1, amt / 4)) this._freeze(b, 0.9);
     if (P.sticky) b.addSticky(P.sticky > 1 ? 0.4 : 0.25, 1.4);
   }
 }
