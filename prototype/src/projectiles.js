@@ -45,7 +45,7 @@ export class Projectiles {
 
   launch(o) {
     // (1.6) Save the Cake: my power-ups may make one throw several, or bigger; each then goes on its way like any other
-    const mode = this.game.arena?.cakeMode ? this.game.arena.cake : null, more = mode && o.u === undefined ? mode.perks.transform(o) : null;
+    const mode = this.game.arena?.cakeMode ? this.game.arena.cake : null, more = mode && (o.u === undefined || o.more) ? mode.perks.transform(o) : null;
     if (more) { let first = null; for (const q of more) { const p = this.launch(q); first ||= p; } return first; }
     // a carried utensil may rewrite the throw (split it, speed it up, flatten it ...)
     const U = this.game.utensils;
@@ -93,7 +93,7 @@ export class Projectiles {
     if (p.big) p.mesh.scale.multiplyScalar(p.big); // (1.6: Big Portions)
     this.list.push(p);
     const net = this.game.net;
-    if (net && !o.remote && !o.local && (o.owner === this.game.player || (o.owner?.isBot && !o.owner.isRemote && net.isHost))) net.sendThrow(o); // mine, or my bots' (host)
+    if (net && !o.remote && !o.local && !o.quiet && (o.owner === this.game.player || (o.owner?.isBot && !o.owner.isRemote && net.isHost))) net.sendThrow(o); // mine, or my bots' (host)
     return p;
   }
 

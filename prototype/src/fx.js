@@ -835,10 +835,6 @@ export class Sfx {
         this._noise(o, t + 0.17, 0.3, { f0: 2600, f1: 200, vol: 1 });
         this._tone(o, t + 0.17, 0.18, { f0: 170, f1: 55, vol: 0.6 });
         break;
-      case 'stamp': // (1.0) a name slammed onto the screen
-        this._tone(o, t, 0.22, { f0: 150, f1: 48, vol: 0.9 });
-        this._noise(o, t, 0.08, { type: 'bandpass', f0: 2600, f1: 1400, q: 0.8, vol: 0.8 });
-        break;
       case 'storm':
         this._noise(o, t, 0.95, { type: 'bandpass', f0: 280, f1: 720, q: 2, vol: 0.65 });
         this._noise(o, t + 0.2, 0.7, { type: 'bandpass', f0: 1100, f1: 420, q: 3, vol: 0.35 });

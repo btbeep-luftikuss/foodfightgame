@@ -30,6 +30,7 @@ import { TWISTS, RISE, isBoss, planOf, waveOf, toughOf } from './waves.js';
 import { ARMS, CLEAN } from './perk-list.js';
 import { crewThink } from './crew.js';
 import { modify } from './combat.js';
+import { CakeNet } from './cake-net.js';
 import { LEGENDARY_IDS } from './utensils.js';
 
 // lie: s until a dropped slice goes home by itself; reach: how close you have to come to one (m); jelly, alone: s stuck
@@ -77,7 +78,7 @@ export class Cake {
     this.slices = Array.from({ length: SLICES }, (_, i) => ({ i, state: 'home', pos: V(), from: V(), to: V(), yaw: 0, t: 0, by: 0, at: 0, wob: 0, saver: null }));
     this.candy = []; this.candyMesh = null; this.toasts = []; this.rings = []; this.props = null; this.gl = 0;
     this.applying = false; this.on = false; this.direct = null; this.team = {};
-    this.perks = new Perks(this);
+    this.perks = new Perks(this); this.link = new CakeNet(this); // (link: 1.6.1, online)
     this.reset();
   }
   get host() { const g = this.game; return !g.online || !!g.net?.isHost; }
@@ -94,7 +95,7 @@ export class Cake {
     for (const a of this.game.actors || []) { this._loosen(a); a.ride = null; }
     this._show(false); this._marks(null); this._hud(false);
     if (this.col?.enabled) { this.col.enabled = false; this.game.world?.nav?.refresh?.(); }
-    this.on = false; this.from = 0; this.again = null; this.saved = null;
+    this.on = false; this.from = 0; this.again = null; this.saved = null; this.peak = 0; this.cameAt = 0; this.link.reset();
   }
   // The mode starts: the cake on its stand, the bugs' map of the counter, their shapes.
   begin() {
@@ -113,9 +114,11 @@ export class Cake {
     this.swarm.build();
     this._show(true);
     for (const a of g.actors) { this.perks.enter(a); a.ride = null; }
+    if (g.online) return; // (1.6.1: the boxes come once the round's floor is cleared: game.js beginRound)
     this.best = g.cakeBest?.(g.actors.length) || 0;
-    this._box(true); this._box(true);
+    this.boxes2();
   }
+  boxes2() { this._box(true); this._box(true); }
   // (the host's game) A utensil box, close to the cake: waiting there, or by parachute. gold: a Golden Lunchbox.
   _box(landed = false, gold = false) {
     const g = this.game, U = g.utensils; if (!this.host || U.boxes.length > 5) return;
@@ -168,7 +171,24 @@ export class Cake {
     for (const a of g.actors) if (a.rowN && now - a.rowAt > CAKE.chain) a.rowN = 0;
     this.treats.update(dt, now);
     this.perks.update(dt, now);
+    this.link.update(dt, now);
     this._mine(dt, now);
+  }
+
+  // (1.6.1) Who's in the crew: everyone offline; online whoever has dropped in. And how many it was at most.
+  crewNow() { const g = this.game; return g.online ? g.actors.filter((a) => a.alive) : g.actors; }
+  size() { return this.game.online ? (this.peak = Math.min(4, Math.max(this.peak, this.crewNow().length))) || 1 : this.game.actors.length; }
+  tell(b, m) { this.link.tell(b, m); }
+  // (1.6.1) The host left and this game runs it now: the same wave goes on, with what's there.
+  takeOver() {
+    const g = this.game, now = g.time, W = this.W;
+    for (const b of this.swarm.list) { b.net = null; b.rest = b.healAt = undefined; if (b.boss || !b.alive) continue; b.age = Math.max(b.age, 1); if (['climb', 'mount', 'off', 'down', 'dive', 'lock', 'aim', 'bite', 'grab', 'curl', 'roll'].includes(b.state)) { if (['climb', 'mount', 'off', 'down'].includes(b.state) && b.slice < 0) { b.alive = false; continue; } b._to('walk'); } }
+    for (const s of this.slices) if (s.state === 'carried' && !this.swarm.byId.get(s.by)?.alive && !this.mouse.carrier(s.by)) this.drop(s.i, s.pos.x, s.pos.y, s.pos.z);
+    this.crew = this._crewSize(); this.queue.length = 0; this.nextAt = 0; this.lastWorth = 4; this.stress = 0.4; this.goldAt = []; this.champAt = []; this.pulseAt = now; this.slicesAtWave = this.left();
+    const T = toughOf(this.wave), m = this.crew - 1; this.pace = (W.pace || 1) * (1 + 0.04 * m) * T.pace; this.budget = (W.worth || 0) * (1 + 0.95 * m);
+    if (this.phase === 'drop' && this.wave) this.phase = 'ready';
+    if (this.phase === 'boss') { if (this.mouse.bug && !this.mouse.gone) this.mouse.takeOver(now); else this.mouse.gone = true; }
+    if (this.phase === 'cards' && !this.perks.open) this.t = 0;
   }
 
   // ---------------------------------------------------------------- the waves (the host's game)
@@ -203,11 +223,14 @@ export class Cake {
     if (!this.host && TWISTS[P]) { if (this.seen.has(P)) this.seen.clear(); this.seen.add(P); } // (should this become the host's game)
     this.bite = T.dmg; this.grow = T.hp ** 0.5; this.steady = T.steady; for (const a of g.actors) a.spareUsed = 0;
     if (!g.player) return;
-    const boss = isBoss(n), W = this.W, rec = this.best > 0 && n > this.best && !this.record;
+    if (g.online && !this.record) this.best = g.cakeBest?.(this.size()) || 0;
+    const boss = isBoss(n), W = this.W, rec = this.best > 0 && n > this.best && !this.record && !this.late();
     g.feel.event('wave', { title: boss ? `${W.name}!` : `Wave ${n}: ${W.name}`, sub: W.sub, dur: 3.4 });
     g.sfx.play(boss ? 'final' : 'streak', null, 0.7);
     if (rec) { this.record = true; this.recordAt = g.time + 1.5; }
   }
+  // (1.6.1) Dropped in when the crew was well on its way: fun, but not a record.
+  late() { return this.cameAt > 3; }
   _startWave() {
     const W = this.W, T = toughOf(this.wave), n = this.crew = this._crewSize(), m = n - 1;
     this.phase = 'wave'; this.waveT = 0; this.queue.length = 0; this.pulse = 0; this.pulses = W.pulses; this.slicesAtWave = this.left();
@@ -218,7 +241,7 @@ export class Cake {
     const c = W.champs || 0; this.champAt = Array.from({ length: c }, (_, i) => 1 + Math.min(W.pulses - 2, ((i + Math.random()) / c * (W.pulses - 1)) | 0)); // (from the second pulse on, spread out)
     this.game.sfx.play('go', null, 0.8);
   }
-  _crewSize() { let n = 0; for (const a of this.game.actors) if (!a.left && (a.alive || a.isBot || a === this.game.player)) n++; return clamp(n, 1, 6); }
+  _crewSize() { let n = 0; for (const a of this.game.actors) if (!a.left && (a.alive || (!this.game.online && (a.isBot || a === this.game.player)))) n++; return clamp(n, 1, 6); }
   _worth() { let n = 0; for (const b of this.swarm.list) if (b.alive && !b.K.runs) n += b.K.worth * (b.champ ? 3 : 1); return n; }
   // The next pulse, when it's time: the crew has (nearly) cleared the last one, or it has gone on long enough. How the
   // most stressed of them is doing decides how long the breather is and how much comes next.
@@ -392,10 +415,10 @@ export class Cake {
   hurt(b, amt, by, food, o = {}) {
     const g = this.game;
     if (!b.alive || amt <= 0 || g.state === 'over' || b.state === 'climb' && b.age < 0.15) return 0;
-    if (g.online && !this.applying) { if (by ? !g.authFor(by) : !this.host) return 0; }
+    if (g.online && !this.applying && !o.net) { if (by ? !g.authFor(by) : !this.host) return 0; }
     if (by?.isBug) by = null;
     if (!o.raw) amt *= g.dmgScale;
-    const me = by && by === g.player, now = g.time, mine = !!by && !this.applying, ice = b.isFrozen();
+    const me = by && by === g.player, now = g.time, mine = !!by && !this.applying && !o.net, ice = b.isFrozen();
     b.iced = ice && !o.dot; // (any hit breaks the ice: what the upgrades want to know about it)
     if (b.boss) return this.mouse.hurt(amt, by, food, o);
     if (b.rolled() && !o.dot && !o.through) { amt *= 0.2; this._clink(b, me, now); } // (a rolled-up roly-poly)
@@ -403,7 +426,7 @@ export class Cake {
       const dx = b.pos.x - (o.x ?? by.pos.x), dz = b.pos.z - (o.z ?? by.pos.z); if (this.swarm.capped(b, dx, dz)) { this._cap(b, amt, by); amt *= 0.25; }
     }
     let crit = !!o.head;
-    if (!o.dot && mine) { const m = modify(b, amt, food, { time: now }); amt = m.amt; if (m.broke) { b.frozenUntil = 0; g._iceBreaks(b); } if (m.combo && me && BUGS[b.kind].worth >= TOUGH) g.hud.call(m.combo.label, m.combo.color, 2, 0.9); }
+    if (!o.dot && mine) { const m = modify(b, amt, food, { time: now }); amt = m.amt; if (m.broke) { b.frozenUntil = 0; g._iceBreaks(b); if (!this.host) this.tell(b, ['i']); } if (m.combo && me && BUGS[b.kind].worth >= TOUGH) g.hud.call(m.combo.label, m.combo.color, 2, 0.9); }
     const k = mine ? this.perks.power(b, by, food, o) : null; if (k) { amt *= k.m; crit ||= k.crit; }
     if (b === this.direct && !o.dot) { amt = Math.max(amt, Math.min(b.hp, b.K.hp * 1.55 * (k ? k.m : 1))); if (food === 'ice') this._frost(b); } // (projectiles.js: one good hit does it, as long as they aren't too tough)
     if (k && by.perks.finish && amt < b.hp && b.hp - amt < CLEAN(by.perks.finish) * b.maxHp) { amt = b.hp; if (b.K.worth >= TOUGH) g.fx.star(b.center(_v), RAINBOW[1], 1.4); } // (Clean Plate)
@@ -451,7 +474,7 @@ export class Cake {
   down(b, by, food, amt = 20, o = {}) {
     if (!b.alive) return;
     const g = this.game, me = !!by && by === g.player, K = b.K, now = g.time;
-    b.alive = false;
+    b.alive = false; if (!this.host) this.link.splat(b);
     if (by) { const s = this.stats(by); s.splats++; by.kills = s.splats; if (food === 'stomp') s.stomps++; by.rowN = (by.rowN || 0) + 1; by.rowAt = now; }
     if (me) {
       this.chain++; this.chainT = CAKE.chain; const s = this.stats(by); s.chain = Math.max(s.chain, this.chain);
@@ -462,7 +485,7 @@ export class Cake {
     if (b.kind === 'kernel') this.pops.push({ t: 0.09, x: b.pos.x, y: b.pos.y, z: b.pos.z, by, r: 4.4, dmg: 45 * this.grow, food: 'popcorn', fx: 1 });
     if (b.kind === 'gold') { g.sfx.play('coins', b.pos, 1); g.fx.star(b.center(_v), GOLD[0], 1.6); if (g.player) this._earn(15, 'Golden bug!'); }
     if (b.champ) { g.fx.star(b.center(_v), GOLD[0], 2.6); g.fx.spray('chunks', _v, 16, { speed: 8, up: 10, colors: GOLD, size: 0.16, life: 1.2 }); g.sfx.play('coins', b.pos, 0.7); }
-    if (by && !this.applying) this.perks.onSplat(b, by, food);
+    if (by && g.authFor(by)) this.perks.onSplat(b, by, food); // (1.6.1: also when the host's game was the first to see it go)
     if (this.host) {
       if (b.slice >= 0) { const i = b.slice; b.slice = -1; this.drop(i, b.pos.x, b.pos.y, b.pos.z, by); }
       if (g.online) g.net.event('kd', g.round.id, b.id, by ? g.net._peerOf(by) : '', food || '', Math.round(amt));
@@ -591,6 +614,7 @@ export class Cake {
     const g = this.game, F = this.field, play = g.state === 'play';
     for (const a of g.actors) {
       const J = a.jelly, P = a.perks || NONE;
+      if (J && a.isRemote) { J.wob = Math.max(0, J.wob - dt * 2); const by = a.alive && g.actors.some((o) => o !== a && o.alive && !o.jelly && flat(o.pos, a.pos) < CAKE.near); J.free = clamp(J.free + (by ? dt : -dt * 0.4), 0, CAKE.free); continue; } // (1.6.1: how far along they are, to look at)
       if (!a.alive || !g.authFor(a)) continue;
       if (play && (a.ride || a.pos.y < F.top - CAKE.falls && !a.gliding)) this._ride(a, dt, now);
       if (J) {
@@ -679,7 +703,7 @@ export class Cake {
       case 'doors': this.doorsAt = g.time; this.doorsNow = d.map((i) => F.doors[i]).filter(Boolean); for (const o of this.doorsNow) for (let k = 0; k < 3; k++) g.fx.burst('dust', _v.set(o.x + rand(-1.5, 1.5), o.y + 0.1, o.z + rand(-1.5, 1.5)), 0.8); g.sfx.play('skitter', this.doorsNow[0] ? _v.set(this.doorsNow[0].x, this.doorsNow[0].y, this.doorsNow[0].z) : null, 0.9); break;
       case 'clear': this._clear(d[0], d[1], d[2]); break;
       case 'boss': this.phase = 'boss'; this.mouse = this.big[d[0]] || this.big.mouse; break;
-      case 'cards': this.perks.dealt(); break;
+      case 'cards': if (!this.host) this.t = CAKE.pick; this.perks.dealt(); break;
       case 'cardsoff': this.perks.closed(); break;
       case 'party': this.party(); break;
       case 'slices': { let n = d[0]; for (const s of this.slices) if (s.state === 'lost' && n-- > 0) { s.pos.set(this.pos.x, this.pos.y + 9, this.pos.z); this._slice(s, 'fly'); } break; }
@@ -785,27 +809,28 @@ export class Cake {
   }
   // What it came to: how far the crew got, and who did what best.
   settle() {
-    const w = Math.max(1, this.wave); let n = 0; for (const a of this.game.actors) n += this.stats(a).splats;
-    this.result = { wave: w, title: titleFor(w - 1), record: this.record, before: this.best, won: this.record || this.beaten > 0, bosses: this.beaten, splats: n, crew: this.game.actors.length, time: Math.round(this.playT), coins: this.coins, awards: this._awards() };
+    const w = Math.max(1, this.wave); let n = 0; for (const a of this.crewNow()) n += this.stats(a).splats;
+    this.result = { wave: w, title: titleFor(w - 1), record: this.record, before: this.best, won: this.record || this.beaten > 0, bosses: this.beaten, splats: n, crew: this.size(), late: this.late(), time: Math.round(this.playT), coins: this.coins, awards: this._awards() };
     return this.result;
   }
   announce() {
     const g = this.game, R = this.result, P = g.player; if (!R) return;
-    const order = [...g.actors].sort((a, b) => this.stats(b).splats - this.stats(a).splats); order.forEach((a, i) => { a.placement = i + 1; });
+    const order = [...this.crewNow()].sort((a, b) => this.stats(b).splats - this.stats(a).splats); order.forEach((a, i) => { a.placement = i + 1; });
     for (const a of g.actors) this._loosen(a);
-    this._marks(null); this.perks.closed(); g.highlights.stopRecording();
+    this._marks(null); if (this.perks.open) this.perks.closed(); g.highlights.stopRecording();
     for (const b of this.swarm.list) b.goal.copy(this.pos);
     g.sfx.play(R.won ? 'win' : 'lose', null, 0.8);
     const text = R.record ? `Your best yet: wave ${R.wave}!` : `You reached wave ${R.wave}.${R.before > R.wave ? ` Your best is wave ${R.before}.` : ''}`;
-    if (P) g.hud.banner(R.record ? 'New record!' : 'The cake is gone', text, 4, R.won ? 'win' : 'lose');
+    if (P) g.hud.banner(R.record ? 'New record!' : 'The cake is gone', g.online && !P.alive ? `The crew reached wave ${R.wave}` : text, 4, R.won ? 'win' : 'lose');
+    if (g.online) { g.onMatchEvent?.('roundOver', { won: R.won, placement: R.won ? 1 : P?.placement || 2, winner: R.won ? P || order[0] : null, team: null, draw: false, text, cake: R }); return; } // (1.6.1)
     g.onMatchEvent?.('over', { winner: R.won ? P || order[0] : null, team: null, won: R.won, text, cake: R });
   }
   // One for each: what they were best at.
   _awards() {
-    const g = this.game, s = (n) => (n === 1 ? '' : 's'), ICO = { frees: '🤝', saves: '🍰', boss: '👊', stomps: '👟', treats: '🎁', chain: '🔥', splats: '🐞' }, L = [['frees', 'Best friend', (n) => `freed ${n} time${s(n)}`], ['saves', 'Slice saver', (n) => `${n} slice${s(n)} saved`], ['boss', 'Boss buster', (n) => `${Math.round(n)} damage to the big ones`], ['stomps', 'Bouncer', (n) => `${n} bug${s(n)} jumped on`], ['treats', 'Treat hunter', (n) => `${n} treat${s(n)} picked up`], ['chain', 'On a roll', (n) => `${n} splats in a row`], ['splats', 'Bug basher', (n) => `${n} splats`]];
-    const out = new Map(), left = [...g.actors];
-    for (const [k, title, say] of L) { let best = null; for (const a of left) if (this.stats(a)[k] > 0 && (!best || this.stats(a)[k] > this.stats(best)[k])) best = a; if (!best || (k !== 'splats' && k !== 'chain' && g.actors.some((o) => o !== best && this.stats(o)[k] >= this.stats(best)[k]))) continue; out.set(best, { icon: ICO[k], title, say: say(this.stats(best)[k]) }); left.splice(left.indexOf(best), 1); if (!left.length) break; }
-    for (const a of left) out.set(a, { icon: '🧁', title: 'Crew member', say: `${this.stats(a).splats} splats` });
+    const g = this.game, s = (n) => (n === 1 ? '' : 's'), ICO = { frees: '🤝', saves: '🍰', boss: '👊', stomps: '👟', treats: '🎁', chain: '🔥', splats: '🐞' }, L = [['frees', 'Best friend', (n) => `freed ${n} time${s(n)}`], ['saves', 'Slice saver', (n) => `${n} slice${s(n)} saved`], ['boss', 'Boss buster', (n) => `${Math.round(n)} damage to the big ones`], ['stomps', 'Bouncer', (n) => `${n} bug${s(n)} jumped on`], ['treats', 'Treat hunter', (n) => `${n} treat${s(n)} picked up`], ['chain', 'On a roll', (n) => `${n} splats in a row`], ['splats', 'Bug basher', (n) => `${n} splat${s(n)}`]];
+    const A = this.crewNow(), out = new Map(), left = [...A];
+    for (const [k, title, say] of L) { let best = null; for (const a of left) if (this.stats(a)[k] >= (k === 'chain' ? 3 : 1) && (!best || this.stats(a)[k] > this.stats(best)[k])) best = a; if (!best || (k !== 'splats' && k !== 'chain' && A.some((o) => o !== best && this.stats(o)[k] >= this.stats(best)[k]))) continue; out.set(best, { icon: ICO[k], title, say: say(this.stats(best)[k]) }); left.splice(left.indexOf(best), 1); if (!left.length) break; }
+    for (const a of left) out.set(a, { icon: '🧁', title: 'Crew member', say: `${this.stats(a).splats} splat${s(this.stats(a).splats)}` });
     return out;
   }
 

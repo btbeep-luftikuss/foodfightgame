@@ -220,7 +220,7 @@ html.calm .fx-perks .row button::after { content: none; }
 .fx-perks.done .row button { opacity: 0.16; } .fx-perks.done .row button.on { opacity: 1; transform: translateY(-8px) scale(1.08); border-color: #fff; box-shadow: 0 0 0 4px var(--c), 0 8px 26px var(--c); }
 @media (max-width: 600px), (max-height: 540px) {
   .fx-perks { gap: 7px; } .fx-perks p { font-size: 22px; -webkit-text-stroke-width: 5px; } .fx-perks .row { gap: 6px; }
-  .fx-perks .row button { width: min(148px, 31.5vw); padding: 0 5px 8px; gap: 3px; border-width: 3px; border-radius: 15px; font-size: 12px; line-height: 1.18; } .fx-perks em { margin: 0 -5px 2px; padding: 2px 2px 3px; font-size: 10.5px; letter-spacing: 0.02em; } .fx-perks .row kbd { left: 5px; top: 22px; }
+  .fx-perks .row button { width: min(148px, 30.4vw); padding: 0 5px 8px; gap: 3px; border-width: 3px; border-radius: 15px; font-size: 12px; line-height: 1.18; } .fx-perks em { margin: 0 -5px 2px; padding: 2px 2px 3px; font-size: 10.5px; letter-spacing: 0.02em; } .fx-perks .row kbd { left: 5px; top: 22px; }
   .fx-perks .row img { width: 46px; height: 46px; } .fx-perks b { font-size: 17px; } .fx-perks .lv { gap: 3px; } .fx-perks .lv s { width: 8px; height: 8px; } .fx-perks .row u { font-size: 10.5px; }
   .fx-perks .foot { min-height: 34px; gap: 9px; } .fx-perks .shuf { padding: 6px 11px; font-size: 14px; } .fx-perks small { font-size: 12px; }
   .fx-perks .own { gap: 4px; max-width: 340px; } .fx-perks .own span { width: 24px; height: 24px; border-radius: 7px; } .fx-perks .own img { width: 20px; height: 20px; margin: 2px; }

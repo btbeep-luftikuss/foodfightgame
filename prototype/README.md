@@ -63,6 +63,18 @@ You play one Tiny Titan against 11 bots across the whole Grand Kitchen. You drop
 
 ## Run it
 
+**Version 1.6.1: Save the Cake online, and jelly that bounces with a utensil** (`src/cake-net.js`, `src/cake.js`, `src/net.js`, `src/game.js`, `src/utensils.js`)
+
+- **Save the Cake is in the online rooms**, so every mode is. The room votes how big the crew is (just us, 2, 3, 4); bots fill it and make way when a friend drops in. Four play at a time; anyone over that watches and steps in when there's room, and goes first next round.
+- **How:** the host's game runs the waves, the bosses and the cake, and shares all of it as one short line of text (`CakeNet.snapshot`, `read`), at most 30 times a second. Everyone's own game decides what their food hits and tells the host (`tell`, `hear`). It stays under the 3900 bytes a player may share, with the most bugs there can be on a slower device (26).
+- **Coming in late** you get about as many upgrades as the others have by then. Joining after wave 3 is no record.
+- **The host leaves:** the run goes on from where it is in someone else's game (`takeOver`); it used to be a new round in the other modes, and still is there.
+- After the cards come up online there are 25 s to pick; then one is picked for you.
+- **Jelly sets off the utensil's area effect on every bounce** (whisk, ice, rain clouds, fire and so on), not only where it ends. Patches of one cube on top of each other hurt as one. The Legendary Popcorn Popper's giant jelly still bursts where it lands first.
+- Fixed: on a phone held upright the third upgrade card slipped onto a second row.
+- Online rooms of version 1.6 and before don't mix with this one (`NET_VERSION` 90).
+- Tested with two to five pages in one pretend room on one computer (a real connection between two houses wasn't): the same bugs, slices and waves on all of them, a boss, freeing each other, late joining, the host leaving, the end card and the rematch.
+
 **Version 1.6: Save the Cake** (`src/cake.js`, `src/waves.js`, `src/bugs.js`, `src/perks.js`, `src/bosses.js`)
 
 - **A new mode for 1 to 4**, together against endless waves of hungry bugs. They climb up and carry off the cake's ten slices; splat a thief and its slice flies home. When the last slice is over the edge, the run is over. One difficulty for everyone; more of you means more bugs. Bots fill the crew; alone is fine too.

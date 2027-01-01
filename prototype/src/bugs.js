@@ -390,6 +390,7 @@ export class Swarm {
     b.pos.x += (x - b.pos.x) * k; b.pos.y += (y - b.pos.y) * k; b.pos.z += (z - b.pos.z) * k;
     b.vel.set(N.vx, 0, N.vz); b.yaw = angleLerp(b.yaw, N.yaw, k);
     const v = Math.hypot(N.vx, N.vz), up = b.state === 'climb';
+    b.windup = b.state === 'aim' || b.state === 'lock' ? 1 : 0; if (b.state === 'curl') b.spin += dt * (6 + 22 * b.t); else if (b.state === 'roll') b.spin += v * dt / (0.74 * b.size); // (1.6.1)
     b.gait = up ? 1 : b.K.air ? 0.25 : clamp(v / 2.2, 0, 1); b.phase += (up ? 13 : b.K.air ? 5 : v * b.K.step / b.size * 1.6) * dt;
     b.pitch = up ? 1.25 : b.state === 'dive' || b.state === 'down' ? -1 : b.state === 'lock' ? -0.5 : Math.max(0, b.pitch - dt * 6);
   }

@@ -245,6 +245,7 @@ export class Game {
     const match = !this.net.isHost ? this.net.hostRound?.[19] | 0 : id === 0 ? Math.floor(Date.now() / 1000) % 1e6 : this.round?.match | 0;
     this.round = { id, match, state: 'drop', t: 0, started: 0, winner: '', joined: false, fresh: false, idle: 0, playAt: 0, score: [0, 0] };
     this.arena.start(this.mode); // (first: what the resets share goes out as this round's)
+    if (this.arena.cakeMode) { this.player.reset(); this.player.alive = false; this.player.hide(); this.arena.cake.begin(); } // (1.6.1)
     this._newTide();
     this.surface.reset(); this.projectiles.reset(); this.items.reset(); this.fx.clear(); this.abilities.reset();
     this.world.resetRound(); this.camfx.reset(); this.ghosts.clear(); this.feel.reset(); this.drama.reset(); this.streak = null; this.utensils.reset(); this.slickAt = 0;
@@ -268,14 +269,15 @@ export class Game {
         for (const pr of this.net.proxies.values()) if (pr.ready && pr.actor.team != null && pr.actor.team < nT) counts[pr.actor.team]++;
         for (let t = 0; t < nT; t++) for (let k = counts[t]; k < this.teamSize; k++) botTeams.push(t);
       }
-      const n = rs.bots === 'off' ? 0 : nT ? Math.min(TITANS - 1, botTeams.length) : Math.max(0, Math.min(TITANS - 1, 10 - humans));
+      const n = CREW[this.mode] ? clamp(rs.team - humans, 0, 3) : rs.bots === 'off' ? 0 : nT ? Math.min(TITANS - 1, botTeams.length) : Math.max(0, Math.min(TITANS - 1, 10 - humans));
       const names = [...BOT_NAMES].sort(() => Math.random() - 0.5);
+      if (this.arena.cakeMode) { this.botLevel = this.arena.cake.rules.bots; this.arena.cake.boxes2(); } // (1.6.1)
       for (let i = 1; i <= n; i++) {
         const a = this.botActors[i];
         a.reset(); a.isBot = true; a.applySkin(randomSkinId()); a.name = names[i];
         a.team = nT ? botTeams[i - 1] : null;
         if (a.team != null) a.color = TEAMS[a.team].color;
-        this._dropIn(a, a.team != null ? teamHome(this.world, nT, a.team) : null);
+        this._dropIn(a, a.team != null ? teamHome(this.world, nT, a.team) : null, this.arena.cakeMode ? this.arena.cake.seat(humans + i - 1, humans + n) : null);
         this._kitOut(a, this.endless ? randomFoods(this.net.chefFoods?.length || 3, this.mode === 'cake' ? NOT_CREW : null) : random3(), Math.random() < 0.6 && this.mode !== 'king' ? randomUtensilId() : null); // bots bring a loadout too (no utensils in King of the Utensil)
         this.brains.set(a, new BotBrain(a, this));
         bots.push(a);
@@ -291,6 +293,7 @@ export class Game {
     if (this.mode === 'pots') this.pots.start(); else this.pots.clear();
     this.spectator.newRound();
     this.highlights.start(); // (0.38) the round's highlight reel
+    if (this.arena.cakeMode) this.highlights.stopRecording(); // (1.6.1)
     this.net.flushLater(); // (0.44) floor food and utensils for this round that came before it started here
     this.onMatchEvent?.('start');
   }
@@ -308,14 +311,16 @@ export class Game {
     p.applySkin(this.playerSkin);
     p.team = this.myTeam();
     if (p.team != null) p.color = TEAMS[p.team].color;
-    this._dropIn(p, p.team != null ? teamHome(this.world, teamCount(this.teamSize), p.team) : this.world.playerRegion);
+    let seat = null; // (1.6.1) Save the Cake: round the cake, each in their own place
+    if (this.arena.cakeMode) { const all = [net.myPeer || '', ...net.proxies.keys()].sort(), n = Math.max(2, this.arena.cake.crewNow().length + 1); seat = this.arena.cake.seat(all.indexOf(net.myPeer || ''), n); }
+    this._dropIn(p, p.team != null ? teamHome(this.world, teamCount(this.teamSize), p.team) : this.world.playerRegion, seat);
     if (this.pots.active) { this.pots._setHp(p); p.potRole = 'guard'; }
     this._kitOut(p, this.endless ? (net.chefFoods?.length ? net.chefFoods : random3()) : net.loadout?.length === 3 ? net.loadout : random3(), net.utensil);
     this.input.yaw = p.yaw; this.input.pitch = -0.25;
     this.camPivotY = p.pos.y;
     R.joined = true;
     const chef = this.mode === 'chef';
-    const what = this.mode === 'rotten' ? 'Gone Rotten: claim the zones, get to the fridge' : this.mode === 'king' ? 'King of the Utensil: grab a Legendary in the middle' : this.mode === 'squads' ? `Squads: ${TEAMS[p.team]?.name || ''}, splat the other team` : chef ? "Chef's Choice: your 3 foods never run out" : 'Drop in and grab food';
+    const what = this.mode === 'cake' ? 'Save the Cake: splat the bugs before they carry it off' : this.mode === 'rotten' ? 'Gone Rotten: claim the zones, get to the fridge' : this.mode === 'king' ? 'King of the Utensil: grab a Legendary in the middle' : this.mode === 'squads' ? `Squads: ${TEAMS[p.team]?.name || ''}, splat the other team` : chef ? "Chef's Choice: your 3 foods never run out" : 'Drop in and grab food';
     this.hud.banner(`Round ${R.id + 1}`, R.state === 'drop' ? what : this.arena.active ? `Joining: ${what}` : 'Dropping in late: watch out below', 2.4);
     this.onMatchEvent?.('joined');
   }
@@ -324,6 +329,11 @@ export class Game {
   joinableNow() {
     const R = this.round;
     if (!this.online || !R || R.id < 0 || R.state === 'over' || R.joined || this.player?.alive) return false;
+    if (this.arena.cakeMode) { // (1.6.1) any time, while there's room (a bot makes way); more than four of us: turns, one further each round
+      const net = this.net, me = net.myPeer || '', all = [me, ...net.proxies.keys()].sort(), turn = (id) => (all.indexOf(id) + Math.max(0, this.round.id)) % all.length; let ahead = this._crewHumans();
+      for (const [id, pr] of net.proxies) if (pr.ready && !pr.actor.alive && turn(id) < turn(me)) ahead++;
+      return ahead < 4;
+    }
     if (this.arena.active) return this.mode !== 'squads' || this.net.squadTeam() != null; // (Squads, King of the Utensil: join any time, everyone respawns; Squads once the host has put me in a team)
     if (!this.pots.active) return R.t < LATE_JOIN;
     const pot = this.pots.pots[this.myTeam()];
@@ -354,10 +364,26 @@ export class Game {
     if (!p.alive && R.id >= 0 && this.teamOpen()) p.team = this.myTeam(); // (shared, so the host fills the teams around me)
     if (!this.net.ready || p.alive || R.joined || R.id < 0 || R.state === 'over') return;
     if (this.joinableNow()) this._joinRound();
-    else if (!R.toldWait) { R.toldWait = true; this.hud.banner('Round in progress', 'You drop in at the next one. Watch for now.', 3); }
+    else if (!R.toldWait) { R.toldWait = true; if (this.arena.cakeMode) this.hud.banner('The crew is full', 'You drop in as soon as there is room. Watch for now.', 3); else this.hud.banner('Round in progress', 'You drop in at the next one. Watch for now.', 3); }
   }
-  _dropIn(a, region) {
-    const spot = this.world.randomOpenSpot(region, 6);
+  // (1.6.1) Players in the crew right now (not the bots).
+  _crewHumans() { let n = 0; for (const a of this.actors) if (a.alive && !a.isBotProxy && (a.isRemote || a === this.player)) n++; return n; }
+  // (host, once a second) Bots fill the crew up to the size the room chose; they make way for players.
+  _crewFill() {
+    const net = this.net, rs = net.roomSettings(), cake = this.arena.cake; let humans = this.player.alive || net.ready ? 1 : 0;
+    for (const pr of net.proxies.values()) if (pr.actor.alive || pr.ready) humans++;
+    const want = clamp((rs.team | 0 || 1) - humans, 0, 3), bots = this.actors.filter((a) => a.isBot && !a.isRemote);
+    if (bots.length > want) {
+      const a = bots.at(-1); cake._loosen(a); this.fx.burst('dust', a.pos, 1.5); a.alive = false; a.hide(); this.brains.delete(a); this.actors.splice(this.actors.indexOf(a), 1);
+    } else if (bots.length < want) {
+      const a = this.botActors.slice(1).find((b) => !this.actors.includes(b)); if (!a) return;
+      a.reset(); a.isBot = true; a.applySkin(randomSkinId()); a.name = BOT_NAMES.filter((n) => !this.actors.some((o) => o.name === n))[(Math.random() * 20) | 0] || 'Crumb'; a.team = null; a.kills = 0;
+      this._dropIn(a, null, cake.seat((Math.random() * 6) | 0, 6)); this._kitOut(a, randomFoods(3, NOT_CREW), Math.random() < 0.6 ? randomUtensilId() : null);
+      this.brains.set(a, new BotBrain(a, this)); this.actors.push(a); cake.perks.enter(a); if (cake.wave > 1) cake.perks.catchUp(a, cake.wave - 1); cake.link.mineAt = this.time + 1;
+    }
+  }
+  _dropIn(a, region, seat = null) {
+    const spot = seat || this.world.randomOpenSpot(region, 6);
     a.pos.set(spot.x, spot.y + 30 + rand(0, 7), spot.z);
     a.yaw = Math.atan2(spot.x, spot.z);
     a.gliding = true; a.onGround = false; a.alive = true; a.root.visible = true;
@@ -455,12 +481,13 @@ export class Game {
   cutShort() {
     this.noteCut();
     const C = this.cut; this.cut = null;
-    if (C && C.id === this.round?.id) this.onMatchEvent?.('cut', C);
+    if (C && C.id === this.round?.id) { if (this.arena.cakeMode && this.round.joined && !this.arena.cake.result) this.arena.cake.settle(); this.onMatchEvent?.('cut', C); } // (1.6.1: how far we got)
   }
   // (0.86) Online: the host left mid-game and I host now; their bots left with them: a fresh round in 3 s.
   // (1.3.8) Only one side was left without the host: that one won it. True: it's over like any other round.
   hostTookOver() {
     if (this.round.state === 'play' && this.cut?.id === this.round.id && this.cut.sides === 1 && this.maxSides > 1 && !this.arena.active) { this.cut = null; this._roundOver(); return true; }
+    if (this.arena.cakeMode && this.round.state !== 'over' && !this.arena.cake.result) { this.cut = null; this.arena.cake.takeOver(); return true; } // (1.6.1: Save the Cake goes on as it was)
     this.cutShort();
     Object.assign(this.round, { state: 'over', t: OVER_FOR - 3, winner: '', fresh: true });
     this.state = 'over';
@@ -528,6 +555,12 @@ export class Game {
   // (0.54) An online Squads or King round ends (the host decided: the clock ran out): who won, coins.
   _arenaOver(name = null) {
     const R = this.round, rank = this.arena.ranking(), P = this.player;
+    if (this.arena.cakeMode) { // (1.6.1) no cake left: how far the crew got
+      const C = this.arena.cake;
+      if (this.net?.isHost) { R.state = 'over'; R.t = 0; R.winner = ''; R.fresh = false; }
+      this.state = 'over'; C.link.final(); if (!C.result) C.settle(); C.announce();
+      return;
+    }
     if (this.arena.rottenMode) { // (0.79) Gone Rotten: a side wins (the host says which)
       const win = name ?? (this.arena.rot.winner === 'fresh' ? ROT_SIDES[0] : ROT_SIDES[1]);
       this.arena.rot.winner ||= win === ROT_SIDES[0] ? 'fresh' : 'rotten'; // (0.97: a guest's game knows it too)

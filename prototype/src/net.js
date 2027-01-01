@@ -71,7 +71,7 @@ import { clamp, rand, FLOOR_BOUNDS, hashStr, forwardOf } from './core.js';
 import { FOODS, FOOD_IDS, SHOOTER_DECIDES } from './foods.js';
 import { Actor } from './actors.js';
 import { UTENSIL_BY_ID, UTENSIL_IDS } from './utensils.js';
-import { TEAMS, cleanSize } from './teams.js';
+import { TEAMS, CREW, cleanSize } from './teams.js';
 import { ROT } from './arena.js';
 import { KINDS } from './rotten.js';
 import { p2pLobby } from './p2p.js';
@@ -79,7 +79,7 @@ import { p2pLobby } from './p2p.js';
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 const COLORS = ['#ff9a1f', '#6fc2ff', '#9be15d', '#c38bff', '#ff6f91', '#4fd1c5', '#ffcf3a', '#ff7b54', '#8fa8ff', '#e0a0ff', '#63e6a5', '#f2f2f2'];
-const FLAG = { charging: 1, shield: 2, frozen: 4, rooted: 8, tripped: 16, burning: 32, wet: 64, gliding: 128, eating: 256, dashing: 512, juiced: 1024, ground: 2048, ladle: 4096, turret: 8192, stream: 16384, guard: 32768, rotten: 65536, kind1: 131072, kind2: 262144 }; // (0.79: rotten: Gone Rotten, an imposter) // (0.54: stream: a Legendary torch or blender in use; guard: spawn protection)
+const FLAG = { charging: 1, shield: 2, frozen: 4, rooted: 8, tripped: 16, burning: 32, wet: 64, gliding: 128, eating: 256, dashing: 512, juiced: 1024, ground: 2048, ladle: 4096, turret: 8192, stream: 16384, guard: 32768, rotten: 65536, kind1: 131072, kind2: 262144, jelly: 524288 }; // (1.6.1: jelly: Save the Cake) // (0.79: rotten: Gone Rotten, an imposter) // (0.54: stream: a Legendary torch or blender in use; guard: spawn protection)
 const SEND_EVERY = 1 / 30, SEND_LOW = 1 / 10; // (0.45: Low internet)
 // The Online connection setting (0.45), remembered: 'auto', 'normal' or 'low'.
 export function netPref() {
@@ -95,7 +95,7 @@ const MIN_SENT = 6;     // an event leaves the log once it went out this often a
 const BUDGET = 3900;    // bytes of one player's presence (the claude.ai room refuses over 4096)
 // (0.51) The game's version, in every update: players on different copies of the game (one browser still
 // showing an older one) play by different rules, so each is told to reload. Bump it with every release.
-export const NET_VERSION = 89; // (1.4.4: which match of the room this is) (1.3.6: green crosses from splats, the Top Chef) (1.3.2: Gone Rotten: several zones at once) (1.2: the Pan's swing) (0.98: the bots and the moves) (0.97: Gone Rotten made over) (0.96: the countdown fixes when the fight starts) (0.95: combos, fire that is someone's, the soap's next circle, the Golden Lunchbox) (0.94: the maps built again) (0.90: super moves acted out, 'aa') (0.88: a more crooked Blender) (0.83: the Cucumber; 0.84: cut into slices; 0.85: charged, the swing)
+export const NET_VERSION = 90; // (1.6.1: Save the Cake) (1.4.4: which match of the room this is) (1.3.6: green crosses from splats, the Top Chef) (1.3.2: Gone Rotten: several zones at once) (1.2: the Pan's swing) (0.98: the bots and the moves) (0.97: Gone Rotten made over) (0.96: the countdown fixes when the fight starts) (0.95: combos, fire that is someone's, the soap's next circle, the Golden Lunchbox) (0.94: the maps built again) (0.90: super moves acted out, 'aa') (0.88: a more crooked Blender) (0.83: the Cucumber; 0.84: cut into slices; 0.85: charged, the swing)
 // What a hit did besides its damage, merged into the claim for it (freezes add up to 3, shoves add up)
 function mergeStatus(a, s) {
   for (const [k, v] of Object.entries(s)) {
@@ -113,11 +113,14 @@ const FLOOR_EVENTS = new Set(['it', 'ut', 'ub', 'g', 'ug']); // (0.44)
 const floorKeys = (g) => [...g.items.floorKeys(), ...g.utensils.floorKeys()];
 const digest = (keys) => { let h = 0; for (const k of keys) h = (h + hashStr(k)) >>> 0; return [keys.length, h]; };
 const MAPS_OK = ['kitchen', 'backyard', 'restaurant'], BOTS_OK = ['off', 'easy', 'medium', 'hard'];
-const MODES_OK = ['classic', 'chef', 'pots', 'squads', 'king', 'rotten']; // (0.79: Gone Rotten)
+// (1.6.1) The team size; in a mode for a few how big the crew is (bots fill it up)
+const sizeOf = (v, mode) => (CREW[mode] ? clamp(+v | 0 || CREW[mode][2], CREW[mode][0], CREW[mode][1]) : cleanSize(v, mode));
+const CAKE_EVENTS = new Set(['ke', 'kd', 'kt', 'ks', 'kb', 'kj', 'kp', 'kq']);
+const MODES_OK = ['classic', 'cake', 'chef', 'pots', 'squads', 'king', 'rotten']; // (0.79: Gone Rotten)
 const cleanRS = (rs) => { // eslint-disable-line arrow-body-style
   if (!rs || typeof rs !== 'object') return null;
   const mode = MODES_OK.includes(rs.mode) ? rs.mode : 'classic';
-  return { map: MAPS_OK.includes(rs.map) ? rs.map : 'kitchen', mode, team: cleanSize(rs.team, mode), bots: BOTS_OK.includes(rs.bots) ? rs.bots : 'medium', since: num(rs.since, 0, 1e15) };
+  return { map: MAPS_OK.includes(rs.map) ? rs.map : 'kitchen', mode, team: sizeOf(rs.team, mode), bots: BOTS_OK.includes(rs.bots) ? rs.bots : 'medium', since: num(rs.since, 0, 1e15) };
 };
 // (0.68) A player's votes in the lobby: [mode, map, team size, bots] ('' or 0: no vote)
 const cleanVotes = (v) => (Array.isArray(v) ? { mode: MODES_OK.includes(v[0]) || v[0] === '?' ? v[0] : '', map: MAPS_OK.includes(v[1]) || v[1] === '?' ? v[1] : '', team: [1, 2, 3, 4].includes(v[2]) ? v[2] : 0, bots: BOTS_OK.includes(v[3]) ? v[3] : '' } : { mode: '', map: '', team: 0, bots: '' });
@@ -126,7 +129,7 @@ export const VOTE_OPTIONS = { mode: [...MODES_OK, '?'], map: [...MAPS_OK, '?'], 
 const cleanNext = (rs) => {
   if (!rs || typeof rs !== 'object') return null;
   const mode = MODES_OK.includes(rs.mode) || rs.mode === '?' ? rs.mode : 'classic';
-  return { map: MAPS_OK.includes(rs.map) || rs.map === '?' ? rs.map : 'kitchen', mode, team: mode === '?' ? ([1, 2, 3, 4].includes(+rs.team) ? +rs.team : 1) : cleanSize(rs.team, mode), bots: BOTS_OK.includes(rs.bots) ? rs.bots : 'medium' };
+  return { map: MAPS_OK.includes(rs.map) || rs.map === '?' ? rs.map : 'kitchen', mode, team: mode === '?' ? ([1, 2, 3, 4].includes(+rs.team) ? +rs.team : 1) : sizeOf(rs.team, mode), bots: BOTS_OK.includes(rs.bots) ? rs.bots : 'medium' };
 };
 const cleanChat = (s) => String(s || '').replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2060-\u206f]/g, '').replace(/\s+/g, ' ').trim().slice(0, 140);
 const STATES = ['drop', 'play', 'over'];
@@ -430,6 +433,7 @@ export class Net {
     };
     put('g', o.gravity); put('r', o.radius ?? FOODS[o.food]?.radius); put('l', o.life); put('o', !!o.orient); put('rl', !!o.roll);
     put('c', o.charge); put('cv', o.curve); put('b', o.bounces); put('fu', o.fuse); put('sk', o.seek ? this._peerOf(o.seek) : '');
+    put('bg', o.big); put('bn', o.bn); put('px', o.px); put('hm', o.home); put('pn', o.pin); put('bo', o.bomb); put('mo', o.more); // (1.6.1: Save the Cake's upgrades)
     put('tu', o.turn); put('rt', o.retarget); put('sh', !!o.shootable); put('br', o.bruise); put('sp', o.spin);
     if (o.u) { t.u = o.u; t.x = roundAll(o.x || {}); } // utensil-boosted throw
     if (o.owner && o.owner !== this.game.player) t.ow = o.owner.id; // one of my bots threw it
@@ -499,6 +503,7 @@ export class Net {
     msg.tm = this.isHost && g.mode === 'squads' ? this._squadTeams() : null; // (0.54) Squads: which team each player is on
     const RT = g.arena.rot; // (0.79) Gone Rotten: the zone, its claim, and who the host made an imposter
     msg.rz = this.isHost && g.arena.rottenMode && g.round.id >= 0 && RT ? [g.round.id, RT.roles ? 1 : 0, RT.zones.map((Z) => [Z.id, r2(Z.pos.x), r2(Z.pos.y), r2(Z.pos.z), r2(Z.prog), Z.state | 0]), RT.claimed | 0, RT.idx | 0, RT.doneId | 0, RT.moved | 0, RT.assigned.slice(-6)] : null;
+    msg.kz = this.isHost && g.arena.cakeMode ? g.arena.cake.link.snapshot() : null; // (1.6.1) Save the Cake: all of it, as it is now
     if (!this.isHost && t > (this.honeyT || 0)) {
       this.honeyT = t + 0.5;
       H.forEach((h, i) => { if (h.owed >= 1) { this.event('hd', i, Math.round(h.owed)); h.sent = (h.sent || 0) + h.owed; h.sentAt = t; h.owed = 0; } });
@@ -585,6 +590,7 @@ export class Net {
     if (p.inTurret) f |= FLAG.turret;
     if (p.streamOn) f |= FLAG.stream;
     if (t < (p.spawnShieldUntil || 0)) f |= FLAG.guard;
+    if (p.jelly) f |= FLAG.jelly;
     if (p.rotten) f |= FLAG.rotten | (p.rotKind & 1 ? FLAG.kind1 : 0) | (p.rotKind & 2 ? FLAG.kind2 : 0); // (0.97: and which kind)
     return [r2(p.pos.x), r2(p.pos.y), r2(p.pos.z), r1(p.vel.x), r1(p.vel.y), r1(p.vel.z), r2(p.yaw), r2(pitch),
       Math.round(fin(p.hp)), Math.round(fin(p.glaze)), p.alive ? 1 : 0, p.selected()?.id || '', f, fin(p.kills), r1(Math.min(99, t - p.noiseAt)), p.utensil || '', invCode(p), kitCode(p), p.team ?? -1, p.carry ?? -1];
@@ -683,6 +689,7 @@ export class Net {
       this.hostNext = cleanNext(top[2].nx); // (0.68) the votes, as the host counts them
       const lb = top[2].lb;
       this.hostLobby = Array.isArray(lb) ? { phase: lb[0] === 1 ? 1 : 0, count: num(lb[1], -1, 60, -1), why: num(lb[2], 0, 3) | 0 } : null;
+      if (top[2].kz && this.game.arena.cakeMode) this.game.arena.cake.link.read(top[2].kz); // (1.6.1)
       const tm = top[2].tm; // (0.54) Squads: the teams the host split the players into
       this.hostTeams = tm && typeof tm === 'object' && !Array.isArray(tm) ? tm : null;
       this._syncBots(top[0], top[2].b);
@@ -870,7 +877,7 @@ export class Net {
     }
     const held = FOOD_IDS.includes(s[11]) && !FOODS[s[11]].hidden ? s[11] : null;
     if ((a.inv[0]?.id || null) !== held) { a.inv[0] = held ? { id: held, count: 1 } : null; a.sel = 0; a._refreshHeld(); }
-    const f = num(s[12], 0, (1 << 19) - 1) | 0;
+    const f = num(s[12], 0, (1 << 20) - 1) | 0;
     const soon = now + 0.3;
     a.charging = !!(f & FLAG.charging); if (a.charging) a.chargeT += 1 / 30; else a.chargeT = 0;
     a.shieldUp = !!(f & FLAG.shield);
@@ -894,7 +901,8 @@ export class Net {
     a.team = game.teamSize > 1 && tm >= 0 ? tm : null;
     if (f & FLAG.rotten && game.state === 'play' && game.arena.rottenMode) { if (!a.rotten) a.rotAt = now; a.rotten = true; a.rotKind = (f & FLAG.kind1 ? 1 : 0) | (f & FLAG.kind2 ? 2 : 0); } // (0.79: once Rotten, Rotten for the round)
     a.color = a.rotten ? ROT.color : a.team != null ? TEAMS[a.team].color : a.ownColor || a.color;
-    a.maxHp = game.pots.active ? 75 : a.rotten ? KINDS[a.rotKind].hp : 200;
+    a.maxHp = game.pots.active ? 75 : a.rotten ? KINDS[a.rotKind].hp : 200 + (game.arena.cakeMode ? 60 * (a.perks?.crust || 0) : 0);
+    if (game.arena.cakeMode || a.jelly) game.arena.cake.link.stuck(a, !!(f & FLAG.jelly) && alive && game.arena.cakeMode); // (1.6.1)
     const carry = num(s[19], -1, TEAMS.length - 1, -1) | 0;
     game.pots.setCarry(a, game.pots.active && a.alive && carry >= 0 ? carry : null);
     if (f & FLAG.ladle && !(a.ladleT > 0)) a.ladleT = 0.3;
@@ -913,6 +921,7 @@ export class Net {
       return;
     }
     let a = pr.actor;
+    if (CAKE_EVENTS.has(type)) { if (game.arena.cakeMode) game.arena.cake.link.hear(pr, type, d, peer); return; } // (1.6.1)
     if (type === 'ch') { // (0.68) a chat message (plain text, at most 5 every 4 s from one player)
       const t = cleanChat(d[0]), now = this.game.time;
       pr.chatTimes = (pr.chatTimes || []).filter((x) => now - x < 4);
@@ -941,6 +950,7 @@ export class Net {
         orient: !!o.o, roll: !!o.rl, charge: num(o.c, 0, 1, 1), curve: num(o.cv, -5, 5), bounces: num(o.b, 0, 6) | 0,
         fuse: num(o.fu, 0, 5), seek, turn: num(o.tu, 0, 6), retarget: num(o.rt, 0, 60), shootable: !!o.sh, bruise: num(o.br, 0, 3) | 0, spin: num(o.sp, 0, 30),
         turret: o.tm ? num(o.tm, 1, 4, 1) : 0,
+        ...(game.arena.cakeMode ? { big: num(o.bg, 0, 9), bn: num(o.bn, 0, 12) | 0, px: num(o.px, 0, 9) | 0, home: num(o.hm, 0, 9), pin: o.pn ? 1 : 0, bomb: num(o.bo, 0, 2) | 0, more: num(o.mo, 0, 12) | 0 } : {}),
       });
       a.armT = 0.3;
     } else if (type === 'p' || type === 'r') {

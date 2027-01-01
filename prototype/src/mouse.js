@@ -47,6 +47,8 @@ export class Mouse {
     const now = this.game.time; this.stealAt = now + 13; this.callAt = now + 17; this.turns = 0; this.lastPlan = '';
     this._do('enter', s.x, s.y, s.z, s.x, s.y, s.z, 1.5, hp);
   }
+  // (1.6.1) The host left: it goes on from what it's doing, in this game now.
+  takeOver(now) { this._open(); this.tier = this.cake.W.tier || 0; this.fury = Math.min(1.5, 1 + 0.06 * this.tier); this.stealAt = now + 9; this.callAt = now + 12; this.turns = 0; this.lastPlan = ''; this.plan = []; this.cough = this.bug.maxHp * BOSS.cough; this.rageDue = !this.rage && this.bug.hp <= this.bug.maxHp * 0.5; }
   // Where there's room for it: every square with open counter all round.
   _open() {
     const F = this.cake.field, C = this.cake.pos; if (this.openOf === F) return; this.openOf = F; this.open = [];
@@ -205,13 +207,13 @@ export class Mouse {
   hurt(amt, by, food, o = {}) {
     const b = this.bug, g = this.game, C = this.cake, s = this.st; if (!b?.alive || s.name === 'enter' || s.name === 'dead') return 0;
     const me = by && by === g.player, now = g.time; let crit = !!o.head;
-    if (!C.applying) {
+    if (!C.applying && !o.net) {
       const soft = this._soft(s); if (by && !o.dot) amt *= FAIR[food] || 1; amt *= this._weary() * soft; if (soft <= 0.3 && !o.dot) this._clink(by, now);
       if (crit) amt *= BOSS.nose; if (this.kit.id === 'mouse' && this.rage && o.y > b.pos.y + 4) { amt *= 1.3; crit = true; }
       const k = by ? C.perks.power(b, by, food, o) : null; if (k) { amt *= k.m; crit ||= k.crit; }
     }
     b.hp -= amt; b.flash = o.dot ? Math.max(b.flash, 0.25) : 1; b.hurtAt = now; if (!o.dot) this.squash = Math.max(this.squash, clamp(amt / 90, 0.12, 0.5));
-    if (by) { b.lastHitBy = by; b.lastHitAt = now; C.stats(by).boss += amt; if (!C.applying && !o.dot) C.perks.onHit(b, by, food, o); }
+    if (by) { b.lastHitBy = by; b.lastHitAt = now; C.stats(by).boss += amt; if (!C.applying && !o.dot && !o.net) C.perks.onHit(b, by, food, o); }
     if (me) { g.hud.number(b, amt, o.dot ? 'burn' : crit ? 'crit' : 'dmg', !!o.dot || amt < 9); if (!o.dot) { g.hud.hitmarker(crit, false); g.sfx.play(crit ? 'headshot' : `hit:${Math.round(amt)}`, null, 0.8); if (amt >= 24 && performance.now() - (this.stopAt || 0) > 160) { this.stopAt = performance.now(); g.feel._stop(clamp(14 + amt * 0.5, 24, 60)); } } }
     if (!C.host) { if (!C.applying && by) C.tell(b, ['h', Math.round(amt * 10) / 10, food || '']); return amt; }
     this.cough -= amt; C._gain(amt / 45);

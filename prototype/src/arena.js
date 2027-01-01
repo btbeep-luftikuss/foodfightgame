@@ -25,13 +25,12 @@ import * as THREE from 'three';
 import { rand, groundHeight } from './core.js';
 import { FOOD_IDS, pickupAmmo } from './foods.js';
 import { LEGENDARY_IDS, UTENSIL_BY_ID, isLegendary } from './utensils.js';
-import { TEAMS } from './teams.js';
+import { TEAMS, CREW } from './teams.js';
 import { Rot, ROT, ROT_SIDES } from './rotten.js';
 import { Cake } from './cake.js';
 
 export const ARENA_MODES = new Set(['squads', 'king', 'rotten', 'cake']);
-// (1.6) The modes for a few: how many Titans, from, to, and to begin with.
-export const CREW = { cake: [1, 4, 2] };
+export { CREW };
 export { ROT, ROT_SIDES }; // (Gone Rotten: rotten.js)
 export const MATCH_LEN = 240, OVERTIME = 60, RESPAWN = 4, SPAWN_SHIELD = 2, LEGEND_IDLE = 30;
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

@@ -291,7 +291,7 @@ async function boot() {
   // The settings block lives in whichever screen is open: Play vs bots or Play online.
   const placeSettings = (online) => {
     if (online) $('online-settings').appendChild(settings); else $('play-settings').appendChild(settings);
-    settings.classList.toggle('online', online); if (online && CREW[selMode]) selMode = 'classic'; // (1.6: not online yet)
+    settings.classList.toggle('online', online);
     syncLevel();
   };
   game.onMapChange = () => { applyQuality(qKey); warmUp?.map(); }; // fog distance, shadows and atmosphere for the new map
@@ -897,7 +897,7 @@ async function boot() {
   try { const n = +localStorage.getItem('tt-chefn'); if (n >= 1 && n <= 4) chef.n = n; } catch { /* storage blocked */ }
   chef.pick = readPick(chef.key, chef.n) || []; stack.pick = readPick(stack.key, 3) || chef.pick.slice(0, 3);
   // which of the two the online card shows: what the room plays (next)
-  const onCard = () => { const net = game.net; return net && (net.inLobby() ? net.nextSettings() : net.roomSettings()).mode === 'chef' ? chef : stack; };
+  const onCard = () => { const net = game.net, m = net && (net.inLobby() ? net.nextSettings() : net.roomSettings()).mode; return m === 'chef' || m === 'cake' ? chef : stack; };
   const foodGrids = [$('chef-grid'), $('lo-foods')], picksOf = (grid) => (grid === foodGrids[0] ? chef : onCard());
   const countRows = [$('chef-n'), $('lo-chef-n')];
   const foodHtml = FOOD_IDS.map((id) => `<button type="button" data-id="${id}" aria-pressed="false"><img ${pic(id)} alt=""><span>${FOODS[id].name}</span><small>${FOODS[id].role.replace(/ · (heal|snack)$/, '')}</small></button>`).join('');
@@ -1007,15 +1007,15 @@ async function boot() {
     $('lo-count').textContent = left > 0 ? `${left} more to pick` : 'all set'; $('lo-chef-row').hidden = L !== chef;
     const head = L === chef ? `Pick ${L.n === 1 ? 'your food' : `${L.n} foods`}: ${L.n === 1 ? 'it never runs' : 'they never run'} out` : 'Pick 3 foods'; if ($('lo-foods-h').textContent !== head) $('lo-foods-h').textContent = head;
     const bots = rs.bots === 'off' ? 'no bots' : `${rs.bots[0].toUpperCase()}${rs.bots.slice(1)} bots`;
-    const mode = rs.mode === 'chef' ? "Chef's Choice: bring 1 to 4 foods that never run out" : rs.mode === 'pots' ? 'Cooking Pot Wars: you start with a stack of each; guard your pot, smash theirs'
+    const mode = rs.mode === 'cake' ? 'Save the Cake: 1 to 4 of you against endless waves of hungry bugs; 1 to 4 foods that never run out, and upgrades after every wave' : rs.mode === 'chef' ? "Chef's Choice: bring 1 to 4 foods that never run out" : rs.mode === 'pots' ? 'Cooking Pot Wars: you start with a stack of each; guard your pot, smash theirs'
       : rs.mode === 'squads' ? 'Squads: two teams, the most team splats in 4 minutes wins; you respawn'
       : rs.mode === 'king' ? 'King of the Utensil: two Legendary utensils in the middle, no other utensils; the most splats in 4 minutes wins; you respawn'
       : rs.mode === 'rotten' ? 'Gone Rotten: the Rotten hunt everyone and whoever they catch joins them; the Fresh claim zones, two open at a time, and get into the fridge'
       : 'Classic: you start with a stack of each, and find more';
-    const size = cleanSize(rs.team, rs.mode), lobby = net.inLobby();
+    const size = cleanSize(rs.team, rs.mode), lobby = net.inLobby(), few = CREW[rs.mode], crewed = few ? (rs.team > net.people().length ? `${rs.team} in the crew, bots fill up` : few[1] < net.people().length ? `${few[1]} at a time, you take turns` : 'just you') : ''; // (1.6.1)
     const room = rs.mode === '?' || rs.map === '?'
-      ? `${lobby ? 'Next match: ' : ''}${rs.map === '?' ? 'a surprise map' : MAPS[rs.map]?.name || 'The Grand Kitchen'} · ${rs.mode === '?' ? 'a surprise mode' : rs.mode === 'king' || rs.mode === 'rotten' ? MODE_NAME[rs.mode] : TEAM_LABEL[size]} · ${bots}.${rs.mode === '?' ? '' : ` ${mode}.`}`
-      : `${lobby ? 'Next match: ' : ''}${MAPS[rs.map]?.name || 'The Grand Kitchen'}${rs.mode === 'king' || rs.mode === 'rotten' ? '' : ` · ${TEAM_LABEL[size]}`} · ${bots}. ${mode}.`;
+      ? few ? `${lobby ? 'Next match: ' : ''}a surprise map · ${crewed}. ${mode}.` : `${lobby ? 'Next match: ' : ''}${rs.map === '?' ? 'a surprise map' : MAPS[rs.map]?.name || 'The Grand Kitchen'} · ${rs.mode === '?' ? 'a surprise mode' : rs.mode === 'king' || rs.mode === 'rotten' ? MODE_NAME[rs.mode] : TEAM_LABEL[size]} · ${bots}.${rs.mode === '?' ? '' : ` ${mode}.`}`
+      : few ? `${lobby ? 'Next match: ' : ''}${MAPS[rs.map]?.name || 'The Grand Kitchen'} · ${crewed}. ${mode}.` : `${lobby ? 'Next match: ' : ''}${MAPS[rs.map]?.name || 'The Grand Kitchen'}${rs.mode === 'king' || rs.mode === 'rotten' ? '' : ` · ${TEAM_LABEL[size]}`} · ${bots}. ${mode}.`;
     if ($('lo-room').innerHTML !== room) $('lo-room').innerHTML = room;
     renderLobby();
     renderLoTeams(rs.mode === 'squads' ? (lobby ? 6 : 1) : size, lobby); // (Squads: the host splits everyone into two teams; 0.68: in the lobby you can pick a side)
@@ -1025,7 +1025,7 @@ async function boot() {
     if (lobby) note = net.ready ? 'You are ready: you drop in when the match starts.' : 'Pick your foods and press Ready.';
     else if (!R) note = 'Finding the room…';
     else if (game.player?.alive) note = 'You are in this round: a new pick counts from your next drop.';
-    else if (game.joinableNow()) note = 'A round is starting: press Ready to drop in now.';
+    else if (game.joinableNow()) note = game.arena.cakeMode && game.arena.cake.wave > 1 ? `They're at wave ${game.arena.cake.wave}: press Ready to help. You get upgrades to catch up.` : 'A round is starting: press Ready to drop in now.';
     else if (R.state === 'over') note = 'The next round starts in a few seconds.';
     else note = 'A round is on: you drop in at the next one (watch until then).';
     if ($('lo-note').textContent !== note) $('lo-note').textContent = note;
@@ -1082,11 +1082,12 @@ async function boot() {
   // (0.68) The room lobby: who's here, the votes on the game, the chat; the host starts the match (or it
   // starts by itself once everyone's ready) and can take everyone back to the lobby.
   const VOTE_LABEL = {
-    mode: { classic: 'Classic', chef: "Chef's Choice", pots: 'Pot Wars', squads: 'Squads', king: 'King of the Utensil', rotten: 'Gone Rotten', '?': '🎲 Surprise me' },
+    mode: { classic: 'Classic', cake: 'Save the Cake', chef: "Chef's Choice", pots: 'Pot Wars', squads: 'Squads', king: 'King of the Utensil', rotten: 'Gone Rotten', '?': '🎲 Surprise me' },
     map: { ...Object.fromEntries(VOTE_OPTIONS.map.filter((id) => id !== '?').map((id) => [id, MAPS[id]?.name.replace(/^The /, '') || id])), '?': '🎲 Surprise me' },
     team: { 1: 'Solo', 2: 'Duos', 3: 'Trios', 4: 'Quads' },
     bots: { off: 'No bots', easy: 'Easy', medium: 'Medium', hard: 'Hard' },
   };
+  const CREW_LABEL = { 1: 'Just us', 2: '2', 3: '3', 4: '4' }; // (1.6.1: how big the crew is, in a mode for a few: bots fill it up)
   const VOTE_TITLE = { mode: 'Mode', map: 'Map', team: 'Teams', bots: 'Bots' };
   let chatShown = -1;
   function renderLobby() {
@@ -1112,10 +1113,10 @@ async function boot() {
       return `<li${lobby && !p.ready ? ' class="wait"' : ''}><span class="dot" style="background:${/^#[0-9a-f]{6}$/i.test(p.color) ? p.color : '#f2f2f2'}"></span><span class="nm">${esc(p.name)}${p.me ? ' (you)' : ''}</span>${p.host || (p.me && net.isHost) ? '<span class="tag host">host</span>' : ''}${T ? `<span class="tag team" style="--c:${T.color}">${T.short}</span>` : ''}<span class="tag${p.ready ? ' ok' : ''}">${p.ready ? 'ready' : lobby ? 'not ready' : 'watching'}</span></li>`;
     }).join('');
     if ($('lo-players').innerHTML !== ph) $('lo-players').innerHTML = ph;
-    const fixedTeams = FIXED_TEAMS.has(next.mode); // (1.3.2: no vote on teams there) (a surprise mode: the size you vote for, where it applies)
-    const vh = Object.entries(VOTE_OPTIONS).filter(([k]) => k !== 'team' || !fixedTeams).map(([k, opts]) => `<div class="lo-vrow"><span>${VOTE_TITLE[k]}</span><div>${opts.map((o) => {
+    const fixedTeams = FIXED_TEAMS.has(next.mode), few = CREW[next.mode]; // (1.3.2: no vote on teams there) (a surprise mode: the size you vote for, where it applies)
+    const vh = Object.entries(VOTE_OPTIONS).filter(([k]) => (k !== 'team' || !fixedTeams || few) && (k !== 'bots' || !few)).map(([k, opts]) => `<div class="lo-vrow"><span>${few && k === 'team' ? 'Crew' : VOTE_TITLE[k]}</span><div>${opts.map((o) => {
       const n = counts[k][o] || 0, off = k === 'team' && next.mode === 'pots' && o === 1;
-      return `<button type="button" data-vk="${k}" data-vv="${o}" aria-pressed="${net.votes[k] === o}" class="${next[k] === o ? 'win' : ''}"${off ? ' disabled' : ''}>${VOTE_LABEL[k][o]}${n ? `<b>${n}</b>` : ''}</button>`;
+      return `<button type="button" data-vk="${k}" data-vv="${o}" aria-pressed="${net.votes[k] === o}" class="${next[k] === o ? 'win' : ''}"${off ? ' disabled' : ''}>${few && k === 'team' ? CREW_LABEL[o] : VOTE_LABEL[k][o]}${n ? `<b>${n}</b>` : ''}</button>`;
     }).join('')}</div></div>`).join('');
     if ($('lo-votes').innerHTML !== vh) $('lo-votes').innerHTML = vh;
     $('lo-start').hidden = !(net.isHost && lobby);
@@ -1264,7 +1265,7 @@ async function boot() {
       const net = new Net(game);
       const nick = $('nick').value || 'Titan';
       // what I'd host with (if the room has no host yet); joiners take the room's settings
-      await net.connect(lobby, code, nick, { map: mapId, mode: selMode, team: teamSize, bots: onlineBots, loadout: myFoods(stack), chefFoods: myFoods(chef), utensil: chefUtensil || null });
+      await net.connect(lobby, code, nick, { map: mapId, mode: selMode, team: CREW[selMode] ? crew[selMode] : teamSize, bots: onlineBots, loadout: myFoods(stack), chefFoods: myFoods(chef), utensil: chefUtensil || null });
       // (0.86) gave up waiting and went elsewhere (back to the menu, a match vs bots): don't pull them into the room now
       if (playing || menu.hidden || document.querySelector('.screen[data-screen="online"]')?.hidden) { net.leave().catch(() => {}); return; }
       try { localStorage.setItem(key('tt-nick'), nick); } catch { /* storage blocked */ }
@@ -1345,7 +1346,7 @@ async function boot() {
     const run = game.drama.run, rows = [], K = game.arena.cakeMode ? game.arena.cake.result : null, solo = game.teamSize === 1 && !game.arena.active && !game.pots.active && !K;
     const m = Math.round(run.hit), d = Math.round(run.damage), all = [];
     const add = (k, v, least, icon, text, lower = false) => { if (lower ? v <= least : v >= least) { const was = records.best[k]; all.push({ k, icon, text, best: records.note(k, v, lower), was, ratio: Number.isFinite(was) && was > 0 && v > 0 ? (lower ? was / v : v / was) : 1 }); } };
-    if (K) { const k = `cake${K.crew}`, old = records.best[k], best = records.note(k, K.wave); rows.push({ id: 'best', best, html: `🎂 Wave ${K.wave}`, text: `Wave ${K.wave}`, right: best ? `<em class="newbest">New best!</em>` : `<small>best ${K.crew === 1 ? 'alone' : `with ${K.crew}`}: wave ${old}</small>` }); }
+    if (K) { const k = `cake${K.crew}`, old = records.best[k], best = !K.late && records.note(k, K.wave); rows.push({ id: 'best', best, html: `🎂 Wave ${K.wave}`, text: `Wave ${K.wave}`, right: K.late ? '<small>you came in late: no record</small>' : best ? `<em class="newbest">New best!</em>` : `<small>best ${K.crew === 1 ? 'alone' : `with ${K.crew}`}: wave ${old}</small>` }); }
     else {
     add('hit', m, 15, '🎯', `Longest hit: ${m} m`);
     add('streak', run.streak, 2, '🔥', `${run.streak} splats in a row`);

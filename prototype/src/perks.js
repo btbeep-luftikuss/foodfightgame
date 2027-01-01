@@ -108,12 +108,19 @@ export class Perks {
     if (a !== g.player) g.hud.feed(`<b style="color:${a.color}">${esc(a.name)}</b> <em>${how} ${p.name}</em>`, false);
     if (p.r === 3 && g.player) g.hud.call(a === g.player ? `${p.name.toUpperCase()}!` : `${a.name} has ${p.name}!`, RARITY[3].color, 4, 1.8);
   }
-  remote(a, id) { this.wait.delete(a); this.give(a, id); }
+  remote(a, id, present = false) { if (!present) this.wait.delete(a); this.give(a, id, present ? 'unwrapped' : 'picked'); } // (1.6.1: theirs, online)
   // A present is opened: one level more of something you have (or something new).
   gift(a) {
     const g = this.game, up = PERKS.filter((p) => p.r < 3 && p.id !== 'slice' && this.level(a, p) > 0 && this.level(a, p) < p.max), L = up.length ? up : this._pool(a, 0), p = L[(Math.random() * L.length) | 0]; if (!p) return null;
     this.give(a, p.id, 'unwrapped'); if (g.online) g.net.event('kp', g.round.id, p.id, a.isBot ? g.net._peerOf(a) : undefined, 1);
     return p;
+  }
+  // (1.6.1) Dropped in late: about as many upgrades as the others have by now, picked for it, without a word.
+  catchUp(a, n) {
+    for (let i = 0; i < Math.min(30, n); i++) {
+      const L = this.offer(a).filter((p) => !p.team && p.id !== 'slice'); if (!L.length) continue; const p = this._botPick(a, L);
+      a.perks[p.id] = Math.min(p.max, (a.perks[p.id] || 0) + 1); if (p.id === 'crust') { a.maxHp += 60; a.hp = a.maxHp; } if (p.id === 'soup') a.soup = SOUP(a.perks.soup);
+    }
   }
   // Has everyone picked? (left: s until the rest are picked for; on your own nobody hurries you)
   done(left) {
@@ -170,7 +177,7 @@ export class Perks {
       const names = [...this.wait.keys()].filter((a) => a !== g.player && a.alive && !a.left).map((a) => a.name), t = names.length ? `Waiting for ${names.slice(0, 2).join(' and ')}` : '';
       if (small.textContent !== t) small.textContent = t;
       if (g.time > (this.offAt || 0)) el.hidden = true;
-    } else if (this.mine && g.online) { const s = Math.max(0, Math.ceil(this.cake.t)), t = `Pick one: ${s} s`; if (s <= 12) { const p = el.querySelector('p'); if (p.textContent !== t) p.textContent = t; } }
+    } else if (this.mine && g.online) { const s = Math.max(0, Math.ceil(this.cake.t)), t = s <= 12 && s > 0 ? `Pick one: ${s} s` : s ? 'Pick one!' : '', p = el.querySelector('p'); if (t && p.textContent !== t) p.textContent = t; }
   }
 
   // ---------------------------------------------------------------- what they do
@@ -184,7 +191,8 @@ export class Perks {
   }
   // A throw, before it's thrown: the same one bigger, more of them, one that jumps on or blows up. (null: as it is)
   transform(o) {
-    const a = o.owner, P = a?.perks; if (!P || o.remote || o.local || o.kp || !THROWN.has(o.food)) return null;
+    const a = o.owner, P = a?.perks; if (!P || o.local || o.kp || !THROWN.has(o.food)) return null;
+    if (o.remote) return o.more ? [{ ...o, kp: 1 }, ...this._fan({ ...o, kp: 1 }, o.more, o.radius ?? 0.35, o)] : null; // (1.6.1: as it left their hand; the others are like the first)
     const g = this.game, C = this.cake, now = g.time, party = C.frenzyT > 0 ? 1 : 0, more = (P.double || 0) + party + (now < a.feastUntil ? 2 : 0), big = (P.big || 0) + party, bn = (P.bounce || 0) + (P.pinball ? 3 : 0);
     let bomb = 0;
     if (now - a.throwAt > 0.03) { // (all that leaves the hand at once is one throw)
@@ -196,11 +204,17 @@ export class Perks {
     const r = o.radius ?? FOODS[o.food]?.radius ?? 0.35, one = { ...o, kp: 1, bn, px: P.pierce || 0, home: P.homing || 0, pin: P.pinball ? 1 : 0 };
     if (big) { one.radius = r * (1 + 0.2 * big); one.big = 1 + 0.24 * big; one.turret = (o.turret || 1) * (1 + 0.2 * big); }
     const out = [bomb ? { ...one, bomb, big: (one.big || 1) * (bomb > 1 ? 1.7 : 1.15), radius: (one.radius ?? r) * (bomb > 1 ? 1.6 : 1) } : one];
+    if (this.game.online) out[0].more = more; // (1.6.1: one message for all of them)
+    return [...out, ...this._fan(one, more, r, o)];
+  }
+  // The others of a throw, to the left and right of the first.
+  _fan(one, more, r, o) {
+    const out = [];
     for (let i = 1; i <= more; i++) {
       const w = (i % 2 ? 1 : -1) * Math.ceil(i / 2) * (o.vel.length() > 40 ? 0.05 : 0.085), c = Math.cos(w), s = Math.sin(w), v = o.vel.clone();
       v.set(o.vel.x * c - o.vel.z * s, o.vel.y, o.vel.x * s + o.vel.z * c);
       const x = -o.vel.z, z = o.vel.x, l = Math.hypot(x, z) || 1, k = (i % 2 ? 1 : -1) * r * 0.9, pos = o.pos.clone(); pos.x += x / l * k; pos.z += z / l * k;
-      out.push({ ...one, pos, vel: v, seek: o.seek ? null : o.seek, retarget: o.seek ? 45 : o.retarget });
+      out.push({ ...one, more: 0, quiet: 1, pos, vel: v, seek: o.seek ? null : o.seek, retarget: o.seek ? 45 : o.retarget });
     }
     return out;
   }

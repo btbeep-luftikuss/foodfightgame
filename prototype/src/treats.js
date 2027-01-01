@@ -69,7 +69,7 @@ export class Treats {
     else if (q.kind === 'cream') {
       g.sfx.play('cream', q.pos, 1.4); g.fx.shake(0.25); g.fx.spray('blobs', _v, 40, { speed: 15, up: 9, colors: CREAM, size: 0.34, life: 1, grav: 0.8 }); g.fx.spray('puffs', _v, 10, { speed: 8, up: 4, colors: CREAM, size: 1, life: 0.5, grav: 0, grow: 1.8 });
       for (let k = 0; k < 7; k++) { const an = k / 7 * 6.283, r = rand(3, 9); g.world.paintSplat(q.pos.x + Math.cos(an) * r, q.pos.y, q.pos.z + Math.sin(an) * r, rand(1.1, 1.9), 'banana'); }
-      if (C.host) for (const b of [...C.targets()]) if (b.alive && b.state !== 'climb') C.hurt(b, b.boss ? b.maxHp * 0.035 : b.tiny ? 1e5 : b.maxHp * 0.25 + 30 * C.grow, a, 'cream', { raw: true, through: true });
+      if (C.host) for (const b of [...C.targets()]) if (b.alive && b.state !== 'climb') C.hurt(b, b.boss ? b.maxHp * 0.035 : b.tiny ? 1e5 : b.maxHp * 0.25 + 30 * C.grow, a, 'cream', { raw: true, through: true, net: !!a && !g.authFor(a) });
     } else if (q.kind === 'magnet') {
       g.sfx.play('magnet', C.pos, 1); if (C.host) { for (const s of C.slices) if (s.state === 'carried' || s.state === 'loose') { const b = C.swarm.byId.get(s.by); if (s.state === 'carried' && !b) continue; if (b) { b.slice = -1; b._to('walk'); b.trip(); } s.saver = null; C._slice(s, 'fly', { by: 0 }); } C.event('slices', 1); }
     } else if (q.kind === 'feast') { g.sfx.play('yum', null, 1); for (const o of g.actors) if (o.alive && g.authFor(o)) { if (o.jelly) C.own(() => C.free(o, a)); o.heal(o.maxHp); o.spawnShieldUntil = Math.max(o.spawnShieldUntil || 0, now + 2); g.fx.burst('juice', o.center(_v), 0.8); } }

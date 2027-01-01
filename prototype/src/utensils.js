@@ -494,9 +494,10 @@ const RULES = {
       return [{ ...clone(o), x: { m: 0.85, fb: 2, ...(I.kind === 'pellet' ? { ps: 1 } : {}) } }];
     },
     pre(p, hit, U) {
-      if (!(hit.world && hit.top && p.x.fb > 0)) return false;
+      const jel = p.food === 'jelly' && !(p.x.fb > 0) && p.bounces > 0; // (1.6.1: jelly keeps bouncing after those two: a splash each time)
+      if (!(hit.world && hit.top && (p.x.fb > 0 || jel))) return false;
       const g = U.game, pt = hit.point;
-      p.x.fb--;
+      if (jel) p.bounces--; else p.x.fb--;
       g.splash(pt, 2.4, p.x.ps ? 3 : 12, p.owner, ROOT[p.food] || p.food, {});
       if (!p.x.ps || Math.random() < 0.3) g.world.paintSplat(pt.x, pt.y, pt.z, 1.4, 'soda');
       g.fx.burst('ember', pt, p.x.ps ? 0.4 : 1); if (!p.x.ps) g.fx.burst('dust', pt, 0.6);
@@ -585,6 +586,7 @@ const RULES = {
       const mx = p.x.mx;
       if (!mx || !FOODS[mx]?.impact) return;
       U.once(p, 'mix', () => {
+        if (p.uAgain) U.game.dmgScale *= 0.5; // (1.6.1: jelly's later bounces: the second food again, half as hard)
         if (mx === 'carrot' && !hit.actor) { U.game.fx.burst('carrot', hit.point); return; } // carrots stick in walls: skip the decor
         const q = { ...p, food: mx, hitSet: new Set(), x: {}, u: '', charge: 1, bounces: 0, phase: 'out', mesh: p.mesh };
         FOODS[mx].impact(q, { ...hit, point: hit.point.clone() }, U.game);
@@ -1110,7 +1112,10 @@ export class Utensils {
   }
   post(p, hit) {
     const R = RULES[p.u];
-    if (R?.post) R.post(p, hit, this);
+    if (!R?.post) return;
+    // (1.6.1) jelly bounces: whatever the utensil leaves where food lands (a web, ice, a cloud, a vortex...), it leaves at every bounce
+    if (p.food === 'jelly' && p.uOnce && p.life - (p.uOnceAt || 0) > 0.12) { p.uOnce = null; p.uAgain = true; }
+    R.post(p, hit, this);
   }
   bounced(p) { // wall ricochet (Rolling Pin, Spatula)
     if (p.hl) p.hl.bank++; // (a bank shot, for the highlight reels)
@@ -1125,7 +1130,7 @@ export class Utensils {
   once(p, key, fn) {
     p.uOnce ||= {};
     if (p.uOnce[key]) return;
-    p.uOnce[key] = true;
+    p.uOnce[key] = true; p.uOnceAt = p.life;
     fn();
   }
 
@@ -1180,6 +1185,7 @@ export class Utensils {
       z.wind = new THREE.Vector3(Math.cos(a) * 1.3, 0, Math.sin(a) * 1.3);
       pos.y = Math.max(pos.y, gy + 1.2);
     }
+    if (p.food === 'jelly') z.hits = p.zoneHits ||= new Map(); // (1.6.1: one cube's zones overlap: they hurt as one)
     this.zoneMesh(z);
     if (kind === 'vortex') g.sfx.play('whirr', pos, 1);
     if (kind === 'web') z.activeAt = g.time + 0.5;
@@ -1254,11 +1260,13 @@ export class Utensils {
         const d = Math.hypot(dx, dz);
         if (d > z.r || Math.abs(a.pos.y + 0.9 - z.pos.y) > (z.kind === 'cloud' ? 2.6 : 2.2)) continue;
         const enemy = a !== z.owner && !g.spared(a, z.owner); // (1.4.5: your team too: pulled, slowed, burned, not hurt)
+        const fresh = tick && !(z.hits && t - (z.hits.get(a) ?? -9) < 0.45);
+        if (fresh && z.hits && enemy) z.hits.set(a, t);
         if (z.kind === 'vortex' && enemy) {
           const k = 16 * dt / Math.max(0.6, d);
           a.vel.x -= dx * k; a.vel.z -= dz * k;
-          if (tick) { g.damage(a, 4, z.owner, z.food); a.addSticky(0.1, 0.6); }
-        } else if (z.kind === 'cloud' && enemy && tick) {
+          if (fresh) { g.damage(a, 4, z.owner, z.food); a.addSticky(0.1, 0.6); }
+        } else if (z.kind === 'cloud' && enemy && fresh) {
           g.damage(a, 3, z.owner, z.food);
           a.addSticky(z.food === 'ice' ? 0.3 : 0.15, 1);
           if (z.food === 'chili') a.burn(1.5, z.owner, z.food);
