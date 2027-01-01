@@ -53,6 +53,7 @@ export function note(g, opts, extra = {}) {
     sick: R.sick.map(at), told: !!R.told, pick: R.pick, last: at(R.last), lastT: r(num(R.lastT)), most: R.most, moved: r(num(R.moved)), pickAt: left(R.pickAt),
     book: [...R.book].map(([a, s]) => [at(a), plain(s)]).filter((e) => e[0] >= 0),
   };
+  if (A.cakeMode && A.cake.saved) S.cake = A.cake.saved; // (1.6: as it was before this wave)
   if (P.active) S.pots = {
     setup: P.setup ? left(P.setupUntil) : -1, raid: left(P.raidAllAt), over: !!P.over,
     list: P.pots.map((p) => ({ placed: !!p.placed, p: xyz(p.pos), on: p.alive ? 1 : 0, carried: !!p.carried, by: at(p.carrier), h: r(p.hp), m: p.maxHp, cap: p.captures, menu: p.menu, voted: !!p.voted, spit: left(p.spitAt) })),
@@ -61,7 +62,7 @@ export function note(g, opts, extra = {}) {
 }
 
 // ---- and back
-const good = (S) => S && S.v === V && MAPS[S.map] && Array.isArray(S.who) && S.who.length > 1 && S.tide && Date.now() - S.at < KEEP_FOR && Date.now() >= S.at - 60e3;
+const good = (S) => S && S.v === V && MAPS[S.map] && Array.isArray(S.who) && S.who.length > (S.mode === 'cake' ? 0 : 1) && (S.mode !== 'cake' || S.cake) && S.tide && Date.now() - S.at < KEEP_FOR && Date.now() >= S.at - 60e3;
 export function bringBack(g, S) {
   const wasLevel = g.botLevel;
   g.botLevel = BOT_LEVELS[S.level] ? S.level : g.botLevel;
@@ -121,6 +122,7 @@ export function bringBack(g, S) {
     R.book = new Map(q.book.map(([i, s]) => [by(i), { ...R.stats(by(i)), ...s }]));
     if (R.finale) R.fridgeT = 5;
   }
+  if (S.cake && A.cakeMode) A.cake.load(S.cake);
   if (S.pots && g.pots.active) {
     const P = g.pots;
     P.setup = setup; P.wasSetup = setup; P.setupUntil = go + Math.max(0, S.pots.setup); P.raidAllAt = go + S.pots.raid; P.menuAt = go;
@@ -146,6 +148,7 @@ export function bringBack(g, S) {
 // What the menu says about it: "Classic · Kitchen · 7 left · 2 splats".
 export function sayIt(S, modeName, mapName) {
   const n = S.who.filter((a) => a.on).length, k = S.who[0].k, left = S.arena && S.mode !== 'rotten' ? Math.max(0, 240 - S.arena.t) : 0;
+  if (S.cake) return `${modeName} · ${mapName} · wave ${S.cake.n} · ${10 - S.cake.lost} slices`;
   const how = S.mode === 'rotten' ? (S.rot.claimed >= ROT.zones - 1 ? 'the fridge' : `zone ${S.rot.claimed + 1} of ${ROT.zones - 1}`) : S.arena ? `${Math.floor(left / 60)}:${String(Math.floor(left % 60)).padStart(2, '0')} to go` : `${n} left`;
   return `${modeName} · ${mapName} · ${how} · ${k} splat${k === 1 ? '' : 's'}`;
 }

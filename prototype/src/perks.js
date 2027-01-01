@@ -37,6 +37,14 @@ export class Perks {
   // All of a Titan's (and the crew's), the rarest first: [upgrade, level].
   list(a) { return PERKS.map((p) => [p, this.level(a, p)]).filter(([p, n]) => n && p.id !== 'slice').sort((x, y) => y[0].r - x[0].r || y[1] - x[1]); }
 
+  // (carrying on with a run, resume.js: everyone's upgrades as they were, without a word)
+  bring(A, each, team, shuffles) {
+    const ok = (o) => Object.entries(o || {}).filter(([id, n]) => PERK_BY_ID[id] && n > 0).map(([id, n]) => [id, Math.min(PERK_BY_ID[id].max, n | 0)]);
+    A.forEach((a, i) => { this.enter(a); a.perks = Object.fromEntries(ok(each[i])); if (a.perks.soup) a.soup = SOUP(a.perks.soup); });
+    Object.assign(this.cake.team, Object.fromEntries(ok(team))); this.shuffles = clamp(shuffles | 0, 0, SHUFFLES);
+    if (this.cake.team.toast) { this.cake.toasters = this.cake.team.toast; this.cake._toastersShow(); }
+  }
+
   // ---------------------------------------------------------------- picking
   // (the host's game) A wave is done: everyone gets three cards.
   deal(wave) { this.cake.event('cards', wave); }
@@ -146,9 +154,9 @@ export class Perks {
   }
   _draw(on, taken = -1) {
     const g = this.game;
-    if (!on || !g.player) { if (this.el && !this.el.hidden) this.el.hidden = true; return; }
+    if (!on || !g.player) { if (this.el && !this.el.hidden) { this.el.hidden = true; document.documentElement.classList.remove('picking'); } return; }
     if (!this.el) this._make();
-    const el = this.el, small = el.querySelector('small');
+    const el = this.el, small = el.querySelector('small'); document.documentElement.classList.toggle('picking', this.mine);
     if (this.mine && (el.hidden || this.drawn !== this.choice)) {
       this.drawn = this.choice; el.hidden = false; el.classList.remove('done');
       el.querySelector('p').textContent = 'Pick an upgrade';

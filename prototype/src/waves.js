@@ -71,7 +71,7 @@ export function waveOf(n, id = 'first', a = '', b = '') {
 // How tough it is by wave n: health (it grows by a share, so no crew holds out for ever), how quick they are and how often
 // they have a go at you, how hard they bite, and how well they keep their feet (steady: how much of a knock, a freeze or
 // something sticky gets to them).
-export const RISE = { hp: [[3, 1], [6, 1.06], [10, 1.22], [15, 1.32], [20, 1.4], [999, 1.45]], pace: 0.035, top: 2.1, fury: 0.05, dmg: 0.08, steady: 0.09 };
+export const RISE = { hp: [[3, 1], [6, 1.06], [10, 1.22], [15, 1.32], [20, 1.4], [999, 1.45]], pace: 0.035, top: 2.1, fury: 0.05, dmg: 0.12, steady: 0.09 };
 export function toughOf(n, T = RISE) {
   let hp = 1; for (let i = 1; i <= n; i++) hp *= T.hp.find(([to]) => i <= to)[1];
   const k = Math.max(0, n - 5); return { hp, pace: Math.min(T.top, 1 + T.pace * k), fury: Math.min(2.2, 1 + T.fury * k), dmg: 1 + T.dmg * k, steady: 1 / (1 + T.steady * Math.max(0, n - 6)) };

@@ -225,6 +225,7 @@ html.calm .fx-perks .row button::after { content: none; }
   .fx-perks .foot { min-height: 34px; gap: 9px; } .fx-perks .shuf { padding: 6px 11px; font-size: 14px; } .fx-perks small { font-size: 12px; }
   .fx-perks .own { gap: 4px; max-width: 340px; } .fx-perks .own span { width: 24px; height: 24px; border-radius: 7px; } .fx-perks .own img { width: 20px; height: 20px; margin: 2px; }
 }
+html.picking :is(#banner, #tip, #toast) { visibility: hidden; }
 @media (max-height: 540px) { .fx-perks .own { display: none; } }
 
 #hud.spectating .fx-arcs, #hud.spectating .fx-marks, #hud.spectating .fx-call, #hud.spectating .fx-mould, #hud.spectating .fx-edge, #hud.spectating .fx-low, #hud.spectating .fx-eat { display: none !important; }

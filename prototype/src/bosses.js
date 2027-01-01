@@ -84,7 +84,7 @@ export class Roly extends Mouse {
   }
   _own(k) {
     const p = this.bug.pos, C = this.cake, P2 = this.rage;
-    if (k === 'cakeaim') { const dx = p.x - C.pos.x, dz = p.z - C.pos.z, l = Math.hypot(dx, dz) || 1, r = C.field.hole + R_BALL; this.end = { x: C.pos.x + dx / l * r, y: C.field.top, z: C.pos.z + dz / l * r }; const c = C.field.near(this.end.x, this.end.z); if (c >= 0) this.end.y = C.field.h[c]; this._do('aim', p.x, p.y, p.z, this.end.x, this.end.y, this.end.z, P2 ? 1 : 1.3); if (this.game.player) this.toCake = true; return true; }
+    if (k === 'cakeaim') { const dx = p.x - C.pos.x, dz = p.z - C.pos.z, l = Math.hypot(dx, dz) || 1, r = C.field.hole + R_BALL; this.end = { x: C.pos.x + dx / l * r, y: C.field.top, z: C.pos.z + dz / l * r }; const c = C.field.near(this.end.x, this.end.z); if (c >= 0) this.end.y = C.field.h[c]; this._do('aim', p.x, p.y, p.z, this.end.x, this.end.y, this.end.z, P2 ? 1 : 1.3); return true; }
     if (k === 'crash') { const e = this.end; this._do('crash', p.x, p.y, p.z, e.x, e.y, e.z, Math.max(0.2, Math.hypot(e.x - p.x, e.z - p.z) / 24)); return true; }
     if (k === 'dizzy') { this._do('dizzy', p.x, p.y, p.z, p.x, p.y, p.z, P2 ? 4.4 : 5); return true; }
     if (k === 'aim') { const t = this._prey(Math.random() < 0.4) || { pos: C.pos, vel: { x: 0, z: 0 } }, e = this._lane(p, t.pos.x + t.vel.x * 0.4, t.pos.z + t.vel.z * 0.4); this._do('aim', p.x, p.y, p.z, e.x, e.y, e.z, P2 ? 0.7 : 0.9); this.end = e; return true; }
@@ -93,6 +93,7 @@ export class Roly extends Mouse {
   _act(s, dt) {
     const b = this.bug, g = this.game;
     if (this._rolled(s) && s.name !== 'enter') { this.turn = (this.turn || 0) + dt * (s.name === 'aim' ? 5 + 24 * clamp(s.t / s.dur, 0, 1) : s.name === 'hop' ? 7 : BOSS.charge.v / R_BALL); if (s.name === 'aim' && Math.random() < dt * 24) g.fx.burst('dust', _w.set(b.pos.x + rand(-1.6, 1.6), b.pos.y + 0.1, b.pos.z + rand(-1.6, 1.6)), 0.7); }
+    if (s.name === 'aim' && !s.said) { s.said = true; const C = this.cake; if (g.player && Math.hypot(s.tx - C.pos.x, s.tz - C.pos.z) < C.field.hole + R_BALL + 1.5) g.hud.call('IT\'S ROLLING INTO THE CAKE!', '#ff8a7a', 3, 1.4); }
     if (s.name === 'crash' && s.t >= s.dur && !s.hitIt) { s.hitIt = true; g.sfx.play('slam', b.pos, 1.5); this._shake(0.6); if (this.cake.host) for (let i = 0; i < (this.rage ? 2 : 1); i++) this.cake.bump(b); }
   }
   _head(out) { const f = forwardOf(this.bug.yaw, _w), b = this.bug; return out.set(b.pos.x + f.x * 2.4, b.pos.y + 2.8, b.pos.z + f.z * 2.4); }

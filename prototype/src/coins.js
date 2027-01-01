@@ -63,6 +63,13 @@ export function matchReward({ kills = 0, placement = 12, titans = 12, won = fals
   return { lines, total: lucky ? sum * 2 : sum, top: best, lucky };
 }
 
+// (1.6) Save the Cake pays as you go: coins after every wave (and for a golden bug). At the end: for playing, and for
+// getting further than ever. total: all of the run's; extra: what comes on top now.
+export function cakeReward({ coins = 0, record = false, before = 0 }) {
+  const extra = 10 + (record && before ? 40 : 0);
+  return { lines: [['Waves', coins], ['Played', 10], ...(extra > 10 ? [['New record', 40]] : [])], total: coins + extra, extra, top: null, lucky: false };
+}
+
 // (0.96) Your best numbers so far, on this device: { hit: metres, streak, damage, splats, place (lower is better) }.
 // note() says whether v beats the best (the first one counts too) and remembers it.
 export class Records {

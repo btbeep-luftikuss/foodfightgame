@@ -13,6 +13,8 @@ const TIPS = {
   tide: ['The <b>Soap Tide</b> hurts. Follow the <b>blue bubble arrow</b> to safety.', 'The <b>Soap Tide</b> hurts. Follow the <b>blue bubble arrow</b> to safety.'],
   utensil: ['A <b>utensil</b> is close: walk over it. It changes how your food flies (<b>6-8</b> switch).', 'A <b>utensil</b> is close: walk over it. It changes how your food flies.'],
 };
+TIPS.thief = ['A bug has a <b>slice</b>! Splat it and the slice <b>flies home</b>.', 'A bug has a <b>slice</b>! Splat it and the slice <b>flies home</b>.']; // (1.6)
+TIPS.stuck = ['A friend is stuck in <b>jelly</b>: throw food at them to <b>free them</b>.', 'A friend is stuck in <b>jelly</b>: throw food at them to <b>free them</b>.'];
 const MAX_SEEN = 2, SHOW = 5.5, GAP = 9;
 
 export class Tips {
@@ -49,13 +51,16 @@ export class Tips {
     if (this.showT > 0 || now < this.nextAt || m.landedAt == null) return;
     const since = now - m.landedAt, sel = P.selected();
     const want = []; // (the most urgent first)
-    const T = g.tide;
-    if (T && T.r < 300 && T.mode === 'shrink' && Math.hypot(P.pos.x - T.x, P.pos.z - T.z) > T.r - 20) want.push('tide');
+    const T = g.tide, C = g.arena.cakeMode ? g.arena.cake : null;
+    if (C?.perks.mine) return;
+    if (C && g.actors.some((a) => a !== P && a.alive && a.jelly)) want.push('stuck');
+    if (C && C.slices.some((s) => s.state === 'carried')) want.push('thief');
+    if (T && !C && T.r < 300 && T.mode === 'shrink' && Math.hypot(P.pos.x - T.x, P.pos.z - T.z) > T.r - 20) want.push('tide');
     if (P.hp < P.maxHp * 0.5 && !g.endless && P.inv.some((s) => s?.id === 'banana')) want.push('heal');
     if (P.hp < P.maxHp - 20 && (g.mode === 'classic' || g.endless) && g.items.pickables().some((it) => it.id === 'heal' && it.pos.distanceTo(P.pos) < 25)) want.push('cross'); // (1.3.6)
     if (m.hurt && !m.dashed) want.push('dash');
     if (!m.threw && since > 2 && sel) want.push('throw');
-    if (!P.inv.some(Boolean) || (since > 14 && P.inv.filter(Boolean).length < 2)) { if (g.items.pickables().some((it) => it.id !== 'heal' && it.pos.distanceTo(P.pos) < 14)) want.push('grab'); }
+    if (!C && (!P.inv.some(Boolean) || (since > 14 && P.inv.filter(Boolean).length < 2))) { if (g.items.pickables().some((it) => it.id !== 'heal' && it.pos.distanceTo(P.pos) < 14)) want.push('grab'); }
     if (!m.ulted && since > 20 && FOODS[sel?.id]?.alt && FOODS[sel.id].altCd && g.time >= (P.altReadyAt[sel.id] || 0)) want.push('ult'); // (1.4.4: a food that has one)
     if (!P.utensil && g.utensils.pickups?.some((u) => u.pos.distanceTo(P.pos) < 12)) want.push('utensil');
     for (const id of want) if (this.show(id)) break;

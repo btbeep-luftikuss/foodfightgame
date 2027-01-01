@@ -63,6 +63,14 @@ You play one Tiny Titan against 11 bots across the whole Grand Kitchen. You drop
 
 ## Run it
 
+**Version 1.6: Save the Cake** (`src/cake.js`, `src/waves.js`, `src/bugs.js`, `src/perks.js`, `src/bosses.js`)
+
+- **A new mode for 1 to 4**, together against endless waves of hungry bugs. They climb up and carry off the cake's ten slices; splat a thief and its slice flies home. When the last slice is over the edge, the run is over. One difficulty for everyone; more of you means more bugs. Bots fill the crew; alone is fine too.
+- **Waves** rise, peak and ease off, with a twist now and then, treats in between, and a boss every fifth one: the Mouse, the Queen, then Big Roly, each announcing what it does and each with an opening to hit.
+- **Upgrades:** after every wave pick one of three (or shuffle). 61 of them in four rarities; the same one again makes it stronger, some are for the whole crew, and pairs of the right ones turn into a super upgrade. The chances are written under the cards.
+- **Knocked down** you sit in jelly: a friend's throws free you, or a few seconds pass.
+- Your foods never run out (picked like in Chef's Choice). Coins after every wave, your best wave for each crew size is kept, and a run can be picked up again after the page went away (`src/resume.js`, from the start of the wave).
+
 **Version 1.5.1: highlights with more of the action** (`src/director.js`, `src/highlights.js`)
 
 - **Who hit whom is only told for the last play.** The other plays have no card before them and no line at the bottom; the splat on the lens goes straight into the next play. The names and health bars over the two Titans stay.

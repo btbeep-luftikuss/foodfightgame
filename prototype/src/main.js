@@ -13,8 +13,8 @@ import { Tips } from './tips.js';
 import { FOODS, FOOD_IDS, makeFoodMesh, setFoodShadows } from './foods.js';
 import { SKINS, SKIN_BY_ID, RARITY, PACKS } from './skins.js';
 import { makeCode, readCode } from './savecode.js';
-import { Wallet, STARTER_COINS, Records, nextBox, boxOf, matchReward, packSkins, DONE_COINS, SPARE_COINS, GIFTS, LEVEL_COINS, FREE_BOX_EVERY, LUCKY } from './coins.js';
-import { ROT, ROT_SIDES } from './arena.js';
+import { Wallet, STARTER_COINS, Records, nextBox, boxOf, matchReward, cakeReward, packSkins, DONE_COINS, SPARE_COINS, GIFTS, LEVEL_COINS, FREE_BOX_EVERY, LUCKY } from './coins.js';
+import { ROT, ROT_SIDES, CREW } from './arena.js';
 import { titanPreview } from './actors.js';
 import { readable as okColor } from './feel.js';
 import { TITANS } from './game.js';
@@ -181,16 +181,20 @@ async function boot() {
     $('pause-lobby').hidden = !game.online; $('chatbar').hidden = true; // (0.68: the room lobby and chat, online)
     if (lock && !input.isTouch) input.requestLock(true);
   }
-  const MODE_NAME = { classic: 'Classic', chef: "Chef's Choice", pots: 'Cooking Pot Wars', squads: 'Squads', king: 'King of the Utensil', rotten: 'Gone Rotten' };
+  const MODE_NAME = { classic: 'Classic', chef: "Chef's Choice", pots: 'Cooking Pot Wars', squads: 'Squads', king: 'King of the Utensil', rotten: 'Gone Rotten', cake: 'Save the Cake' };
+  const records = new Records();
+  game.cakeBest = (n) => { records.reload(); return records.best[`cake${n}`] || 0; }; // (1.6)
   let matchOpts = {}; // what "Play again" repeats
   // Match settings, remembered between visits and shared by Play vs bots and Play online: mode, team
   // size, map, bot difficulty (online rooms can also have no bots: onlineBots 'off'), your team.
   let botLevel = 'medium', onlineBots = 'medium', selMode = 'classic', teamSize = 1, myTeamPick = -1;
+  const crew = { cake: CREW.cake[2] }; // (1.6) how many of you, in the modes for a few
   let pickedSize = 1, potSize = 3; // the team size picked for Classic and Chef's Choice, and (1.3.2) Cooking Pot Wars' own: a look at that mode put you in Trios everywhere
   try {
     const v = localStorage.getItem('tt-bots'); if (BOT_LEVELS[v]) botLevel = v;
     const o = localStorage.getItem('tt-online-bots'); if (BOT_LEVELS[o] || o === 'off') onlineBots = o;
-    const m = localStorage.getItem('tt-mode') || localStorage.getItem('tt-online-mode'); if (['classic', 'chef', 'pots', 'squads', 'king', 'rotten'].includes(m)) selMode = m;
+    const m = localStorage.getItem('tt-mode') || localStorage.getItem('tt-online-mode'); if (MODE_NAME[m]) selMode = m;
+    for (const k in crew) { const n = +localStorage.getItem(`tt-crew-${k}`); if (n >= CREW[k][0] && n <= CREW[k][1]) crew[k] = n; }
     pickedSize = cleanSize(localStorage.getItem('tt-team')); potSize = cleanSize(localStorage.getItem('tt-team-pots'), 'pots');
     myTeamPick = Number(localStorage.getItem('tt-myteam') ?? -1);
     if (!Number.isInteger(myTeamPick)) myTeamPick = -1;
@@ -205,7 +209,7 @@ async function boot() {
     4: '3 teams of 4. Teammates can\'t splat each other, but their food can still freeze, slow, trip or burn you. The last team standing wins.',
   };
   // (1.3.2) Always two teams, always alone, or Fresh against Rotten.
-  const FIXED_TEAMS = new Set(['squads', 'king', 'rotten']);
+  const FIXED_TEAMS = new Set(['squads', 'king', 'rotten', 'cake']);
   // (0.96) The rules of the picked mode, under the cards.
   const MODE_RULES = {
     classic: 'Grab food as you go: it lies all over the map, and bananas heal. Splatted Titans drop a green cross (+30 health), and whoever has the most splats hits harder. The Soap Tide closes in from the edges. The last one standing wins.',
@@ -215,6 +219,10 @@ async function boot() {
     king: 'Two Legendary utensils land in the middle. Fight over them: steal one, keep it, splat everyone. You come back when splatted. The most splats in 4 minutes wins.',
     rotten: 'Two of you turn Rotten and hunt the rest. Stay Fresh: claim the zones (two are open at a time), then get into the fridge. Caught? You get up Rotten: pick a kind, pounce, and hunt your old friends. Food bursts the Rotten, but they come back.',
   };
+  MODE_RULES.cake = 'Hungry bugs want your cake. Splat them before they carry its ten slices off. The waves never stop and keep getting harder, with a big boss every fifth one. After each wave you pick an upgrade: stack them, and mix two into a super one. How far can you get?';
+  const bots = (n) => `${n} bot${n === 1 ? '' : 's'}`;
+  const CREW_NOTE = { cake: (n) => `${n === 1 ? 'You alone: fewer bugs come.' : `You and ${bots(n - 1)}. More of you, more bugs.`} ${records.best[`cake${n}`] ? `Your best with ${n === 1 ? 'just you' : n}: wave ${records.best[`cake${n}`]}.` : 'Every run starts easy.'}` };
+  const ownFoods = () => selMode === 'chef' || selMode === 'cake'; // (the modes where you bring foods that never run out)
   const syncLevel = () => {
     const lv = forOnline() ? onlineBots : botLevel;
     teamSize = cleanSize(selMode === 'pots' ? potSize : pickedSize, selMode); // (0.54: Squads always two teams, King always solo; the pick stays for the other modes)
@@ -229,9 +237,12 @@ async function boot() {
     });
     if (!fixed) $('team-note').textContent = TEAM_NOTE[teamSize];
     $('map-note').textContent = MAPS[mapId].blurb;
+    const few = CREW[selMode]; // (1.6) a mode for a few: how many; one difficulty for everyone
+    $('crew-row').hidden = $('crew-note').hidden = !few; $('bots-row').hidden = $('botlevel-note').hidden = !!few;
+    if (few) { for (const b of document.querySelectorAll('#crewsize button')) { b.hidden = +b.dataset.crew < few[0] || +b.dataset.crew > few[1]; b.setAttribute('aria-pressed', String(+b.dataset.crew === crew[selMode])); } $('crew-note').textContent = CREW_NOTE[selMode](crew[selMode]); $('step-arena').textContent = '2 · Crew and arena'; }
     renderTeamPick();
     $('mode-rules').textContent = MODE_RULES[selMode]; // (0.96: the cards say it in a few words, this says it all)
-    $('chef').hidden = selMode !== 'chef';
+    $('chef').hidden = !ownFoods();
     $('potmenu-row').hidden = selMode !== 'pots';
     renderStart(); renderQuick();
   };
@@ -261,6 +272,7 @@ async function boot() {
   const pickMode = (m) => { selMode = m; save('tt-mode', selMode); syncLevel(); };
   $('onlinemode').addEventListener('click', (e) => { const b = e.target.closest('button[data-mode]'); if (b) pickMode(b.dataset.mode); });
   for (const b of document.querySelectorAll('.modes .mode')) b.addEventListener('click', () => pickMode(b.dataset.mode));
+  $('crewsize').addEventListener('click', (e) => { const b = e.target.closest('button[data-crew]'); if (b) { crew[selMode] = +b.dataset.crew; save(`tt-crew-${selMode}`, crew[selMode]); syncLevel(); } });
   $('teamsize').addEventListener('click', (e) => {
     const b = e.target.closest('button[data-team]');
     if (!b || b.disabled) return;
@@ -279,7 +291,7 @@ async function boot() {
   // The settings block lives in whichever screen is open: Play vs bots or Play online.
   const placeSettings = (online) => {
     if (online) $('online-settings').appendChild(settings); else $('play-settings').appendChild(settings);
-    settings.classList.toggle('online', online);
+    settings.classList.toggle('online', online); if (online && CREW[selMode]) selMode = 'classic'; // (1.6: not online yet)
     syncLevel();
   };
   game.onMapChange = () => { applyQuality(qKey); warmUp?.map(); }; // fog distance, shadows and atmosphere for the new map
@@ -366,21 +378,21 @@ async function boot() {
     const btn = $('play-start'), left = chef.n - chef.pick.length;
     const name = MODE_NAME[selMode];
     const potLeft = selMode === 'pots' ? 5 - potPick.length : 0;
-    btn.disabled = (selMode === 'chef' && left > 0) || potLeft > 0;
+    btn.disabled = (ownFoods() && left > 0) || potLeft > 0;
     btn.textContent = potLeft > 0 ? `Pick ${potLeft} more food${potLeft > 1 ? 's' : ''} for your pot` : btn.disabled ? `Pick ${left} more food${left > 1 ? 's' : ''}` : `Start ${name}${teamSize > 1 && teamSize < 6 ? ` · ${TEAM_LABEL[teamSize]}` : ''}`;
   }
   // (0.96) PLAY on the first screen: one tap, and you're gliding in with the mode, map and teams you had last
   // time (foods still to pick are picked for you).
   const MAP_SHORT = { kitchen: 'Kitchen', backyard: 'Backyard', restaurant: 'Restaurant' };
   function renderQuick() {
-    $('quick-what').textContent = `${MODE_NAME[selMode]} · ${MAP_SHORT[mapId] || MAPS[mapId].name}${FIXED_TEAMS.has(selMode) ? '' : ` · ${TEAM_LABEL[teamSize]}`}`;
+    $('quick-what').textContent = `${MODE_NAME[selMode]} · ${MAP_SHORT[mapId] || MAPS[mapId].name}${CREW[selMode] ? ` · ${crew[selMode] === 1 ? 'Just me' : `${crew[selMode]} of you`}` : FIXED_TEAMS.has(selMode) ? '' : ` · ${TEAM_LABEL[teamSize]}`}`;
   }
   const fillUp = (have, n) => [...have, ...[...FOOD_IDS].filter((id) => !have.includes(id)).sort(() => Math.random() - 0.5)].slice(0, n);
-  $('quick').addEventListener('click', () => start({ mode: selMode, team: teamSize, myTeam: myTeamPick, potMenu: fillUp(potPick, 5), ...(selMode === 'chef' ? { loadout: fillUp(chef.pick, chef.n), utensil: chefUtensil || null } : {}) }));
+  $('quick').addEventListener('click', () => start({ mode: selMode, team: teamSize, myTeam: myTeamPick, potMenu: fillUp(potPick, 5), crew: crew[selMode], ...(ownFoods() ? { loadout: fillUp(chef.pick, chef.n), utensil: chefUtensil || null } : {}) }));
   $('play-start').addEventListener('click', () => {
-    if (selMode === 'chef' && chef.pick.length !== chef.n) return;
+    if (ownFoods() && chef.pick.length !== chef.n) return;
     if (selMode === 'pots' && potPick.length !== 5) return;
-    start({ mode: selMode, team: teamSize, myTeam: myTeamPick, potMenu: [...potPick], ...(selMode === 'chef' ? { loadout: [...chef.pick], utensil: chefUtensil || null } : {}) });
+    start({ mode: selMode, team: teamSize, myTeam: myTeamPick, potMenu: [...potPick], crew: crew[selMode], ...(ownFoods() ? { loadout: [...chef.pick], utensil: chefUtensil || null } : {}) });
   });
   $('again').addEventListener('click', () => start());
 
@@ -1295,14 +1307,15 @@ async function boot() {
 
   // Coins: paid once per match (vs bots) or per round played (online), when you're out or it ends.
   const pay = { due: false, kills: 0, last: null, rows: [], busy: false }; // (last, rows: 0.96: this match's coins and the winner card's lines)
-  const records = new Records();
+
   const payOut = (placement, won, cut = null) => { // (cut: 1.3.8, the round stopped before its end: no best place, no top 3)
     if (!pay.due || !game.player) return null;
     pay.due = false;
-    const r = matchReward({ kills: Math.max(0, game.player.kills - pay.kills), placement, titans: TITANS, won, top: cut ? cut.top : game.topChef.rank(game.player), lucky: Math.random() < LUCKY });
+    const K = game.arena.cakeMode ? game.arena.cake.result : null; // (1.6: that mode pays wave by wave; here's what comes on top)
+    const r = K ? cakeReward(K) : matchReward({ kills: Math.max(0, game.player.kills - pay.kills), placement, titans: TITANS, won, top: cut ? cut.top : game.topChef.rank(game.player), lucky: Math.random() < LUCKY });
     const was = { coins: wallet.coins, level: wallet.level() }; // (1.4: what the winner card counts up from)
-    wallet.earn(r.total);
-    pay.busy = true; game.stat('play'); if (won) game.stat('wins'); if (placement <= 3 && !cut) game.stat('top3'); pay.busy = false; // (0.89: the daily challenges)
+    if (K) { was.coins -= K.coins; wallet.earn(r.extra); } else wallet.earn(r.total);
+    pay.busy = true; game.stat('play'); if (won && !K) game.stat('wins'); if (placement <= 3 && !cut && !K) game.stat('top3'); pay.busy = false; // (0.89: the daily challenges)
     $('end-coins').textContent = `+${fmt(r.total)}`;
     const ups = wallet.levelUps();
     pay.last = r; pay.rows = matchRows(r, cut ? 99 : placement, was, ups); pay.was = was; pay.ups = ups; pay.top3 = placement <= 3;
@@ -1329,14 +1342,17 @@ async function boot() {
   const upsText = (ups) => (ups.some((u) => u.box) ? 'A free Skin Box!' : `+${ups.reduce((t, u) => t + u.coins, 0)} coins`);
   function matchRows(r, placement, was, ups) {
     records.reload();
-    const run = game.drama.run, rows = [], solo = game.teamSize === 1 && !game.arena.active && !game.pots.active;
+    const run = game.drama.run, rows = [], K = game.arena.cakeMode ? game.arena.cake.result : null, solo = game.teamSize === 1 && !game.arena.active && !game.pots.active && !K;
     const m = Math.round(run.hit), d = Math.round(run.damage), all = [];
     const add = (k, v, least, icon, text, lower = false) => { if (lower ? v <= least : v >= least) { const was = records.best[k]; all.push({ k, icon, text, best: records.note(k, v, lower), was, ratio: Number.isFinite(was) && was > 0 && v > 0 ? (lower ? was / v : v / was) : 1 }); } };
+    if (K) { const k = `cake${K.crew}`, old = records.best[k], best = records.note(k, K.wave); rows.push({ id: 'best', best, html: `🎂 Wave ${K.wave}`, text: `Wave ${K.wave}`, right: best ? `<em class="newbest">New best!</em>` : `<small>best ${K.crew === 1 ? 'alone' : `with ${K.crew}`}: wave ${old}</small>` }); }
+    else {
     add('hit', m, 15, '🎯', `Longest hit: ${m} m`);
     add('streak', run.streak, 2, '🔥', `${run.streak} splats in a row`);
     add('splats', run.splats, 2, '🍅', `${run.splats} splats`);
     add('damage', d, 100, '💥', `${fmt(d)} damage`);
     if (solo) add('place', placement, 6, '🏁', `Place: #${placement}`, true);
+    }
     const pick = all.find((x) => x.best) || all.filter((x) => x.k !== 'place').sort((a, b) => b.ratio - a.ratio)[0]; // (the place is up there already)
     if (pick?.best) rows.push({ id: 'best', best: pick.best, text: pick.text, html: `${pick.icon} ${pick.text}`, right: pick.best ? '<em class="newbest">New best!</em>' : `<small>best: ${fmt(pick.was)}${pick.k === 'hit' ? ' m' : ''}</small>` });
     const nb = nextBox(wallet);
@@ -1344,7 +1360,7 @@ async function boot() {
     // (1.4) your level and how far to the next; at most three lines: the new best or the challenge
     const L = wallet.level();
     rows.push({ id: 'level', from: was.level, to: L, html: `⭐ Level <span class="lv">${L.level}</span>`, right: ups.length ? `<em class="newbest">${upsText(ups)}</em>` : `<small>level ${L.level + 1}: ${nextReward(L.level + 1)}</small>`, bar: L.k, up: ups.length > 0 });
-    const c = pick?.best ? null : daily?.closest();
+    const c = pick?.best || K ? null : daily?.closest();
     if (c) rows.push({ id: 'chal', html: daily.text(c.c), right: `<small>${fmt(c.c.have)} / ${fmt(c.c.goal)} · +${c.c.coins}</small>`, bar: c.k });
     return rows;
   }
@@ -1398,6 +1414,11 @@ async function boot() {
     const titans = g.actors.filter((a) => a === P || a.isBot || a.isRemote);
     const tIndex = (name) => TEAMS.findIndex((T) => T.name === name);
     let title, sub, color = '#ffd447', members = [], draw = !!data.draw, won = !!data.won;
+    if (data.cake) { // (1.6) Save the Cake: how far you got
+      const K = data.cake; title = `Wave ${K.wave}!`; color = K.record ? '#ffd447' : '#ff9fc6'; draw = false;
+      sub = `${K.record ? 'New record · ' : ''}${K.title} · ${Math.floor(K.time / 60)}:${String(K.time % 60).padStart(2, '0')}${K.bosses ? ` · ${K.bosses} boss${K.bosses === 1 ? '' : 'es'} beaten` : ''}`;
+      return { title, sub, color, members, top: [], draw, won, mode: MODE_NAME.cake };
+    }
     if (A.active && A.rottenMode) { // (0.79) Gone Rotten: a side wins
       const side = data.team === ROT_SIDES[1] || (!data.team && A.rot.winner === 'rotten') ? 1 : 0;
       title = `${ROT_SIDES[side]} win!`; color = side ? ROT.color : '#7fd6ff';
@@ -1463,7 +1484,8 @@ async function boot() {
     const played = !!coinsR, splats = `${P?.kills || 0} splat${P?.kills === 1 ? '' : 's'}${coinsR?.top ? ` · ★ ${coinsR.top[0]}: +${coinsR.top[1]} coins` : ''}`, A = game.arena; // (1.3.6: and what the most splats paid)
     const place = !lost || game.pots.active || (A.active && !A.king) ? 0 : game.teamSize > 1 ? game.drama.run.teamPlace || 2 : data.placement || P?.placement || 2;
     $('vic-you').textContent = !P ? '' : !played ? 'You watched this one' : place ? `${game.teamSize > 1 ? 'Your team' : 'You'} came #${place} · ${splats}` : !v.won ? `You: ${splats}` : P.kills && !A.king ? splats : '';
-    const aw = A.active && A.rottenMode ? A.rot.awards() : []; // (0.97: Gone Rotten: who did what, instead of the top splatters)
+    if (data.cake) $('vic-you').textContent = played ? data.cake.record ? `You got further than ever${data.cake.before ? `: your best was wave ${data.cake.before}` : ''}!` : data.cake.before > data.cake.wave ? `Your best is wave ${data.cake.before}` : data.cake.before ? 'As far as your best!' : 'Your first run: now beat it!' : 'You watched this one';
+    const aw = data.cake ? [...data.cake.awards].map(([actor, w]) => ({ actor, icon: w.icon, what: w.title, n: w.say })) : A.active && A.rottenMode ? A.rot.awards() : []; // (0.97: Gone Rotten: who did what, instead of the top splatters)
     if (aw.length) $('vic-top').innerHTML = '';
     $('vic-awards').innerHTML = aw.map((w) => `<li${w.actor === P ? ' class="me"' : ''}><em>${w.icon}</em><span>${w.what}</span><b>${who(w.actor)}</b><small>${w.n}</small></li>`).join('');
     $('vic-toph').hidden = !v.top.length || !!aw.length;
@@ -1474,6 +1496,7 @@ async function boot() {
     $('vic-play').hidden = $('vic-menu').hidden = game.online;
     $('vic-go').hidden = !game.online;
     $('vic-vote').hidden = !game.online;
+    victory.classList.toggle('cake', !!data.cake); $('vic-trophy').textContent = data.cake ? '🎂' : '🏆';
     victory.classList.toggle('vic-lone', v.top.length === 1 && v.top[0] === P);
     victory.hidden = false; touch.hidden = true; input.exitLock(); document.body.classList.add('winner');
     victory.scrollTop = 0;
@@ -1596,7 +1619,7 @@ async function boot() {
       return;
     }
     if (type === 'playerDown') {
-      renderLoss(game.drama.loss);
+      renderLoss(game.drama.loss); $('end-place-l').textContent = 'Place';
       $('end-title').textContent = 'Splatted!';
       $('end-sub').textContent = data.note || ''; $('end-sub').hidden = !data.note;
       $('end-kills').textContent = game.player.kills;
@@ -1613,7 +1636,8 @@ async function boot() {
       $('end-sub').textContent = data.team ? `${data.team} wins${game.mode === 'pots' ? ' Cooking Pot Wars' : ''}${won ? '! Your team took it.' : '.'}`
         : won ? 'Last Bite Standing. The whole kitchen is yours.' : `${data.winner ? data.winner.name : 'Nobody'} took the Last Bite.`;
       $('end-kills').textContent = game.player.kills;
-      $('end-place').textContent = `#${game.player.placement || 1}`;
+      $('end-place').textContent = data.cake ? data.cake.wave : `#${game.player.placement || 1}`; $('end-place-l').textContent = data.cake ? 'Wave' : 'Place';
+      if (data.cake) { $('end-title').textContent = won ? 'Well fought!' : 'The cake is gone'; $('end-sub').textContent = data.text; $('end-kills').textContent = game.arena.cake.stats(game.player).splats; }
       const r = payOut(won ? 1 : game.player.placement || 2, !!won) || (won ? topUp() : pay.last);
       game.drama.onOver(!!won); // (0.96)
       $('spectate').hidden = true;

@@ -94,7 +94,7 @@ export class Cake {
     for (const a of this.game.actors || []) { this._loosen(a); a.ride = null; }
     this._show(false); this._marks(null); this._hud(false);
     if (this.col?.enabled) { this.col.enabled = false; this.game.world?.nav?.refresh?.(); }
-    this.on = false;
+    this.on = false; this.from = 0; this.again = null; this.saved = null;
   }
   // The mode starts: the cake on its stand, the bugs' map of the counter, their shapes.
   begin() {
@@ -175,14 +175,27 @@ export class Cake {
   _host(dt, now) {
     const P = this.phase; this.t -= dt;
     if (!this.left()) { this.finish(); return; }
-    if (P === 'drop') { this.wave = Math.max(1, this.startAt) - 1; this._next(4.5); }
+    if (P === 'drop') { this.wave = Math.max(1, this.from || this.startAt) - 1; this._next(4.5); }
     else if (P === 'ready') { if (this.t <= 0) { if (isBoss(this.wave)) this._bossIn(); else this._startWave(); } }
     else if (P === 'wave') this._direct(dt, now);
     else if (P === 'boss') { this._drain(now); if (this.mouse.gone) this._cleared(); }
     else if (P === 'clear') { if (this.t <= 0) { this.phase = 'cards'; this.t = CAKE.pick; this.perks.deal(this.wave); } }
     else if (P === 'cards') { if (this.perks.done(this.t)) { this.perks.close(); this._next(isBoss(this.wave + 1) ? 5 : 4); } }
   }
-  _next(t) { const n = this.wave + 1; this.event('wave', n, ...(this.forcePlan || planOf(n, this.seen))); this.phase = 'ready'; this.t = t; }
+  _next(t) { const n = this.wave + 1; this.event('wave', n, ...(this.again || this.forcePlan || planOf(n, this.seen))); this.again = null; this.phase = 'ready'; this.t = t; this.saved = this.game.online ? null : this._save(); }
+  // The run as it is before a wave, and back to it: to carry on with after the page went away (resume.js).
+  _save() {
+    const A = this.game.actors;
+    return { n: this.wave, plan: this.plan, seen: [...this.seen], lost: this.lost(), team: { ...this.team }, perks: A.map((a) => ({ ...a.perks })), sh: this.perks.shuffles, coins: this.coins, beaten: this.beaten, book: A.map((a) => ({ ...this.stats(a) })), time: Math.round(this.playT), meter: Math.round(this.meter * 100) / 100, rec: this.record ? 1 : 0 };
+  }
+  load(S) {
+    const A = this.game.actors;
+    this.from = Math.max(1, S.n | 0); this.again = Array.isArray(S.plan) ? S.plan : null; this.seen = new Set(S.seen || []);
+    for (let i = 0; i < S.lost && i < SLICES - 1; i++) this.slices[SLICES - 1 - i].state = 'lost';
+    this.perks.bring(A, S.perks || [], S.team || {}, S.sh);
+    Object.assign(this, { coins: S.coins || 0, beaten: S.beaten || 0, playT: S.time || 0, meter: S.meter || 0, record: !!S.rec });
+    A.forEach((a, i) => Object.assign(this.stats(a), S.book?.[i])); this.saved = S;
+  }
   // (every game) The next wave: what it's made of, how tough it is, and everyone's told.
   _wave([n, ...plan]) {
     const g = this.game, T = toughOf(n), P = plan[0];
@@ -789,10 +802,10 @@ export class Cake {
   }
   // One for each: what they were best at.
   _awards() {
-    const g = this.game, s = (n) => (n === 1 ? '' : 's'), L = [['frees', 'Best friend', (n) => `freed ${n} time${s(n)}`], ['saves', 'Slice saver', (n) => `${n} slice${s(n)} saved`], ['boss', 'Boss buster', (n) => `${Math.round(n)} damage to the big ones`], ['stomps', 'Bouncer', (n) => `${n} bug${s(n)} jumped on`], ['treats', 'Treat hunter', (n) => `${n} treat${s(n)} picked up`], ['chain', 'On a roll', (n) => `${n} splats in a row`], ['splats', 'Bug basher', (n) => `${n} splats`]];
+    const g = this.game, s = (n) => (n === 1 ? '' : 's'), ICO = { frees: '🤝', saves: '🍰', boss: '👊', stomps: '👟', treats: '🎁', chain: '🔥', splats: '🐞' }, L = [['frees', 'Best friend', (n) => `freed ${n} time${s(n)}`], ['saves', 'Slice saver', (n) => `${n} slice${s(n)} saved`], ['boss', 'Boss buster', (n) => `${Math.round(n)} damage to the big ones`], ['stomps', 'Bouncer', (n) => `${n} bug${s(n)} jumped on`], ['treats', 'Treat hunter', (n) => `${n} treat${s(n)} picked up`], ['chain', 'On a roll', (n) => `${n} splats in a row`], ['splats', 'Bug basher', (n) => `${n} splats`]];
     const out = new Map(), left = [...g.actors];
-    for (const [k, title, say] of L) { let best = null; for (const a of left) if (this.stats(a)[k] > 0 && (!best || this.stats(a)[k] > this.stats(best)[k])) best = a; if (!best || (k !== 'splats' && k !== 'chain' && g.actors.some((o) => o !== best && this.stats(o)[k] >= this.stats(best)[k]))) continue; out.set(best, { title, say: say(this.stats(best)[k]) }); left.splice(left.indexOf(best), 1); if (!left.length) break; }
-    for (const a of left) out.set(a, { title: 'Crew member', say: `${this.stats(a).splats} splats` });
+    for (const [k, title, say] of L) { let best = null; for (const a of left) if (this.stats(a)[k] > 0 && (!best || this.stats(a)[k] > this.stats(best)[k])) best = a; if (!best || (k !== 'splats' && k !== 'chain' && g.actors.some((o) => o !== best && this.stats(o)[k] >= this.stats(best)[k]))) continue; out.set(best, { icon: ICO[k], title, say: say(this.stats(best)[k]) }); left.splice(left.indexOf(best), 1); if (!left.length) break; }
+    for (const a of left) out.set(a, { icon: '🧁', title: 'Crew member', say: `${this.stats(a).splats} splats` });
     return out;
   }
 
