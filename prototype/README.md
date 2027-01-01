@@ -63,6 +63,8 @@ You play one Tiny Titan against 11 bots across the whole Grand Kitchen. You drop
 
 ## Run it
 
+**Version 1.7.1:** the Alt button of the touch controls is bigger (64 px, was 54; 60, was 50, on a phone held upright), round the same middle, and every label fits in it. Nothing else moved.
+
 **World board, built and switched off** (`src/board.js`, `src/boardui.js`, `leaderboard/`)
 
 - The best waves of Save the Cake in the world, for crews of 1 to 4: the top 100, your own line marked, your place on the end card. Joining is up to the player, under a name they pick; "Take me off" deletes it.
