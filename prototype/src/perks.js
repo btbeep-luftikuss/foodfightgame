@@ -27,7 +27,7 @@ export class Perks {
   constructor(cake, defs = PERKS, byId = PERK_BY_ID) { this.cake = cake; this.defs = defs; this.byId = byId; this.game = cake.game; this.el = null; this.wait = new Map(); this.things = new Things(this); this.reset(); }
   reset() {
     this.open = false; this.choice = null; this.mine = false; this.wait.clear(); this.at = 0; this.shuffles = 1; this.odds = null;
-    for (const a of this.game.actors || []) if (a.perks) { this.enter(a); a.perks = null; }
+    const g = this.game; for (const a of new Set([...(g.botActors || []), ...(g.actors || [])])) if (a.perks) { this.enter(a); a.perks = null; } // (1.9.2: the bots that made way for a player too: they stayed quicker in every mode after)
     this.things.clear(); this._draw(false);
   }
   // A Titan joins the crew: with nothing yet.
@@ -216,7 +216,7 @@ export class Perks {
       const w = (i % 2 ? 1 : -1) * Math.ceil(i / 2) * (o.vel.length() > 40 ? 0.05 : 0.085) * k0, c = Math.cos(w), s = Math.sin(w), v = o.vel.clone();
       v.set(o.vel.x * c - o.vel.z * s, o.vel.y, o.vel.x * s + o.vel.z * c);
       const x = -o.vel.z, z = o.vel.x, l = Math.hypot(x, z) || 1, k = (i % 2 ? 1 : -1) * r * 0.9, pos = o.pos.clone(); pos.x += x / l * k; pos.z += z / l * k;
-      out.push({ ...one, more: 0, quiet: 1, pos, vel: v, seek: o.seek ? null : o.seek, retarget: o.seek ? 45 : o.retarget });
+      out.push({ ...one, more: 0, quiet: 1, ck: 0, pos, vel: v, seek: o.seek ? null : o.seek, retarget: o.seek ? 45 : o.retarget });
     }
     return out;
   }

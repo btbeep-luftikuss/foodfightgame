@@ -63,6 +63,21 @@ You play one Tiny Titan against 11 bots across the whole Grand Kitchen. You drop
 
 ## Run it
 
+**Version 1.9.2: 26 bugs fixed, nothing about how it plays changed**
+
+Each was made to happen in 1.9.1 or read in its code, then checked in this version.
+
+- **Lost progress:** leaving an online room no longer deletes the match against bots you could carry on with (`toMenu`). After Continue match, bots that come back have the level you picked (`resume.js`; they were Medium).
+- **Rooms:** leaving while the room was finding a new middle left a connection behind that kept its code, and whoever joined reached nobody (`p2p.js`, `closed`). Guests get no vote while a round nobody won starts again; when the host leaves between two rounds, the winner and the vote stay up (`hostTookOver`). Last Crumb: no free crumb when the host leaves in the count-in. The pause card no longer lies over the lobby, Enter gets you back into an open chat line, and only a name you typed is kept as yours.
+- **The same on every screen online:** a full carrot flies the way it was thrown (its speed was cut to 150 m/s in each direction). A dash shakes a pineapple off in every game (`dg`). Only two cookies in the air everywhere: they're numbered, and the one that crumbles is named (`ck`).
+- **Bots and maps:** a bot that made way for a player loses its upgrades (`Perks.reset`). Not one in four is called Crumb (`freeName`). Launch pads under the fold-out leaves throw you up through them (`leaves.past`).
+- **Menus:** Tab and Space work on the pause, end, winner and lobby cards. On a small phone held sideways the upgrade cards no longer cover the names to follow.
+- **Highlights:** Next on a card shows the play it's about (it ended the reel). "Double dodge" only if both are in the picture. No stray tracer, and the right launch pad's arrow makes way for the camera (`world.film`).
+- **Memory:** the Test World's recording stops at 90 moments. High's second shadow picture is given back on Medium and Low. So are the rings, beams and spikes of a round that's over.
+- **World board** (still off): its name box and list can be touched on a phone after a match; deleting an account takes your line off it first.
+- Left as they are, because fixing them changes the game: the Pan throws a diced melon or cheese ball back at full strength, and a Teleport carrot hit back takes the Pan's holder along.
+- `NET_VERSION` is still 94: 1.9.1 and 1.9.2 play together.
+
 **Version 1.9.1: Last Crumb's upgrades all do something, a longer Gone Rotten** (`src/brawl-perks.js`, `src/brawl.js`, `src/rotten.js`, `src/utensils.js`)
 
 Every one of the 21 cards was measured, with it and without it, bare-handed and with the utensils, in rounds by bots and in a room of two. 9 were fine as they are. Changed:

@@ -90,9 +90,11 @@ export async function newReset(pass) {
   const code = newCode();
   return change(me().id, { rs: await seal(code) }) ? { code: nice(code) } : { error: 'storage' };
 }
-export async function remove(pass) {
+// first: what has to be done before (off the world board, 1.9.2: the key to its line there goes with the account). False: not now.
+export async function remove(pass, first) {
   const error = await sure(pass);
   if (error) return { error };
+  if (first && !(await first())) return { error: 'board' };
   const id = current();
   saveAll(all().filter((a) => a.id !== id)); go('');
   for (const k of MINE) put(keyOf(k, id), null);

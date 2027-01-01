@@ -10,11 +10,12 @@ const SAY = {
   namelength: `A username has ${A.NAME[0]} to ${A.NAME[1]} letters or numbers.`, nameletters: 'Only letters, numbers, - and _ in a username, no spaces.',
   passlength: `A password needs at least ${A.PASS[0]} characters.`, passname: 'Pick a password that isn\'t your username.',
   taken: 'Someone on this device has that username already. Pick another one.',
+  board: 'Your name couldn\'t be taken off the world board: no connection. The account is still here. Try again when you\'re online.',
   wrong: 'That password isn\'t right.', wrongcode: 'That reset code isn\'t right. Check it letter by letter.',
 };
 
 // o: { has: () => what a guest has, in words ('' for nothing yet), switched: () => everything shown again for whoever plays now,
-//      home: () => back to the main menu, sound: (id) => … }
+//      leave: () => off the world board, did it work?, home: () => back to the main menu, sound: (id) => … }
 export function accountScreen(o) {
   let mode = 'in', busy = false, askDelete = false;
   const say = (el, text, how = '') => { el.textContent = text; el.className = `ac-say ${how}`; };
@@ -88,7 +89,7 @@ export function accountScreen(o) {
     const pass = $('ac-old').value, out = $('ac-edit-say');
     if (b.id === 'ac-delete' && pass && !askDelete) { askDelete = true; b.textContent = 'Yes, delete it'; return say(out, `This deletes ${A.me()?.name || 'the account'} for good: ${o.has() || 'everything in it'}. Tap again to do it.`, 'err'); }
     say(out, 'One moment…');
-    const r = await work(b, () => (b.id === 'ac-change' ? A.newPassword(pass, $('ac-next').value) : b.id === 'ac-newcode' ? A.newReset(pass) : A.remove(pass)));
+    const r = await work(b, () => (b.id === 'ac-change' ? A.newPassword(pass, $('ac-next').value) : b.id === 'ac-newcode' ? A.newReset(pass) : A.remove(pass, o.leave)));
     if (!r) return;
     askDelete = false; $('ac-delete').textContent = 'Delete account';
     if (r.error) return say(out, r.error === 'passlength' ? `The new password needs at least ${A.PASS[0]} characters.` : r.error === 'nopass' ? (pass ? 'Type a new password too.' : SAY.nopass) : SAY[r.error] || SAY.wrong, 'err');

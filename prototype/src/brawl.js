@@ -14,7 +14,7 @@ import { clamp, lerp, rand, groundHeight } from './core.js';
 import { FOODS } from './foods.js';
 import { UTENSIL_BY_ID, UTENSILS } from './utensils.js';
 import { Field } from './bug-field.js';
-import { BotBrain, BOT_NAMES } from './bots.js';
+import { BotBrain } from './bots.js';
 import { randomSkinId } from './skins.js';
 import { BrawlPerks, BRAWL_PERKS } from './brawl-perks.js';
 
@@ -87,7 +87,7 @@ export class Brawl {
     while (R.length > size) { const i = R.findLastIndex(isBot); if (i < 0) break; const a = this.actorOf(R[i].id); R.splice(i, 1); if (a) { a.alive = false; a.respawnAt = 0; a.hide(); g.brains.delete(a); g.actors.splice(g.actors.indexOf(a), 1); } }
     while (R.length < size) {
       const a = g.botActors.slice(1).find((b) => !g.actors.includes(b)); if (!a) break;
-      a.reset(); a.isBot = true; a.alive = false; a.hide(); a.applySkin(randomSkinId()); a.team = null; a.name = BOT_NAMES.filter((n) => !g.actors.some((o) => o.name === n))[(Math.random() * 20) | 0] || 'Crumb';
+      a.reset(); a.isBot = true; a.alive = false; a.hide(); a.applySkin(randomSkinId()); a.team = null; a.name = g.freeName();
       g.actors.push(a); R.push({ id: this.idOf(a), wins: 0 }); fresh(a);
     }
   }
@@ -201,7 +201,7 @@ export class Brawl {
     if (ph !== 'cards' && this.perks.open) this.perks.closed();
     if (ph === 'set') {
       this.winner = null; this.crossN = 0; this.seen = new Set(); this._ring(0); for (const a of g.actors) a.biteSet = new Map(); // (1.9.1: everyone's: online, First Bite worked in the first round only)
-      g.projectiles.reset(); g.surface.reset(); g.abilities.reset(); g.items.reset(); for (const z of g.spikes) g.scene.remove(z.group); g.spikes.length = 0;
+      g.projectiles.reset(); g.surface.reset(); g.abilities.reset(); g.items.reset(); g.clearSpikes();
       for (const a of this.inIt()) if (!a.isRemote && (a !== P || !g.online || g.net.ready)) { if (a === P && g.online && !g.round.joined) g._joinRound(); this._stand(a); }
       const top = this.roster.filter((e) => e.wins === WINS - 1).map((e) => this.actorOf(e.id)).filter(Boolean), names = this.foods.map((id) => FOODS[id].name).join(', ');
       g.hud.banner(top.length ? (top.includes(P) ? 'Your match point!' : 'Match point!') : `Round ${this.bout}`, `${names}${this.toy ? ` and the ${UTENSIL_BY_ID[this.toy].name}` : ''}`, T_SET);
@@ -312,6 +312,6 @@ export class Brawl {
     const g = this.game, me = g.net.myPeer;
     this.roster = this.roster.filter((e) => { const a = this.actorOf(e.id); return a && (e.id === me || g.net.proxies.has(e.id) || (e.id.startsWith(`${me}|b`) && g.actors.includes(a))); }); // (the other game's bots went with it)
     this.winner = this.winner && this.game.actors.includes(this.winner) ? this.winner : null; if (this.phase === 'done' || (this.phase === 'won' && !this.winner)) this.champion = null;
-    if (this.roster.length < 2 && this.phase === 'fight') { this.winner = null; this._to('won'); } // (alone: the next round, with bots)
+    if (this.roster.length < 2 && (this.phase === 'fight' || this.phase === 'set')) { /* (1.9.2: in the count-in too: the crumb was a present) */ this.winner = null; this._to('won'); } // (alone: the next round, with bots)
   }
 }

@@ -406,7 +406,8 @@ export class Highlights {
       const me = this.idx.get(this.game.player);
       let w = -1;
       this.moments.forEach((x, i) => { if (x.a !== me && (w < 0 || x.score < this.moments[w].score)) w = i; });
-      if (w >= 0) this.moments.splice(w, 1);
+      if (w < 0) this.moments.forEach((x, i) => { if (w < 0 || x.score < this.moments[w].score) w = i; }); // (1.9.2: all yours, in the Test World: the weakest of them, or it grew for as long as you practised)
+      this.moments.splice(w, 1);
     }
   }
 
@@ -433,7 +434,8 @@ export class Highlights {
       if (out.some((o) => Math.min(o.t1, m.t1) - Math.max(o.t0, m.t0) > 0.4 * Math.min(o.t1 - o.t0, m.t1 - m.t0))) continue; // overlaps a chosen one
       if (m.kind === 'dodge' ? kinds.dodge >= 1 : !m.ko && (kinds[m.kind] || 0) >= 3) continue; // (splats can fill a reel)
       kinds[m.kind] = (kinds[m.kind] || 0) + 1;
-      out.push({ ...m, hits: m.hits.map((h) => ({ ...h })), t0: Math.max(m.t0, first), t1: Math.min(m.t1, last) });
+      const hits = m.hits.filter((h) => m.kind !== 'dodge' || h.tk - m.hits[0].tk <= 0.8).map((h) => ({ ...h })), cut = hits.length < m.hits.length; // (1.9.2: a second dodge later than that isn't in the picture: not a double one)
+      out.push({ ...m, hits, count: cut ? hits.length : m.count, t0: Math.max(m.t0, first), t1: Math.min(cut ? hits.at(-1).tk + 1.8 : m.t1, last) });
     }
     out.sort((p, q) => rank(q) - rank(p) || p.score - q.score); // best last: a splat closes the reel when there is one
     return out;
@@ -664,7 +666,7 @@ class Reel {
   }
   _endStream(a) { a.replayStream = false; const fx = this.g.utensils.legend.fx.get(a); if (fx && !a.streamOn) fx.grp.visible = false; }
   _drop(m) { // a replayed food (and its utensil coat) back to the pools
-    this.g.utensils.releaseAttach(m.userData.att); m.userData.att = null; m.userData.uv = null;
+    this.g.utensils.releaseAttach(m.userData.att); m.userData.att = null; m.userData.uv = null; m.userData.prevPos = null; // (1.9.2: no tracer from where the last one was)
     this.g.projectiles.releaseMesh(m.userData.food, m);
   }
   _restore() {
@@ -706,8 +708,8 @@ class Reel {
     this.done(quiet);
   }
   skip() { this.finish(); }
-  next() { // (1.0) the next play, there and then, its beat with it
-    const now = this.tl[this.at]; let i = this.at + 1; while (now.type !== 'title' && i < this.tl.length && this.tl[i].type !== 'end' && this.tl[i].i === now.i) i++;
+  next() { // (1.0) the next play, there and then, its beat with it (1.9.2: from a card: the play it's about)
+    const now = this.tl[this.at]; let i = this.at + 1; while (now.type === 'clip' && i < this.tl.length && this.tl[i].type !== 'end' && this.tl[i].i === now.i) i++;
     if (this.tl[this.at].type === 'end' || i >= this.tl.length || this.tl[i].type === 'end') { this.finish(); return; }
     this.beat = this.tl[i].b0; this.g.music?.seek?.(this.beat);
     this._enter(i);

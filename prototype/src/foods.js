@@ -423,7 +423,7 @@ export const FOODS = table({
     release(a, c, game) {
       const mine = game.projectiles.list.filter((p) => p.food === 'cookie' && p.owner === a && !p.done);
       const cake = game.arena.cakeMode; // (1.6: quicker, and more of them, after the bugs)
-      if (mine.length >= (cake ? 6 : 2)) { mine[0].done = true; game.fx.burst('crumb', mine[0].pos); } // max 2 cookies in the air
+      if (mine.length >= (cake ? 6 : 2)) { mine[0].done = true; game.fx.burst('crumb', mine[0].pos); if (game.online) game.net?.event('ck', mine[0].ck, ...(a === game.player ? [] : [a.id])); } // max 2 cookies in the air (1.9.2: the others are told)
       const dir = a.aimDir.clone(); dir.y = Math.max(dir.y, 0.15); dir.normalize();
       game.projectiles.launch({ food: 'cookie', owner: a, pos: a.handPos(), vel: dir.multiplyScalar(this.speed * (cake ? 1.7 : 1)), gravity: 0, life: 12, spin: 5, seek: game.nearestEnemy(a, 30), turn: cake ? 5 : 1.6, retarget: 30, shootable: !cake });
       a.consume(1);

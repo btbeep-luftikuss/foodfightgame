@@ -240,6 +240,7 @@ html.calm .fx-perks .row button::after { content: none; }
   .fx-perks .own { gap: 4px; max-width: 340px; } .fx-perks .own span { width: 24px; height: 24px; border-radius: 7px; } .fx-perks .own img { width: 20px; height: 20px; margin: 2px; }
 }
 html.picking :is(#banner, #tip, #toast, #spec-card) { visibility: hidden; }
+@media (max-height: 360px) and (max-width: 700px) { html.picking #spec-names { visibility: hidden; } }
 @media (max-height: 540px) { .fx-perks .own { display: none; } }
 
 #hud.spectating .fx-arcs, #hud.spectating .fx-marks, #hud.spectating .fx-call, #hud.spectating .fx-mould, #hud.spectating .fx-edge, #hud.spectating .fx-low, #hud.spectating .fx-eat { display: none !important; }

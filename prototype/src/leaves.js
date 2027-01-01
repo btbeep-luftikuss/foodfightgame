@@ -12,12 +12,12 @@ const TABLES = { kitchen: { z: 32, x: 55, t: 2.2 }, backyard: { z: 34, x: 66, t:
 const OAK = ['#d59a58', '#c98c4c', '#dda563', '#c58646'];
 
 function make(W) {
-  const T = TABLES[W.mapId], m = W._kit(), L = { meshes: [], cols: [], on: false }, tmp = new THREE.Group();
+  const T = TABLES[W.mapId], m = W._kit(), L = { meshes: [], cols: [], slabs: [], on: false, past(on) { for (const c of this.slabs) c.enabled = !on; } } /* (past, 1.9.2: flung up by a launch pad you go through them from below: you bumped your head and fell back on the pad) */, tmp = new THREE.Group();
   const put = (g, mat, x, y, z, cast = true) => { const o = new THREE.Mesh(g, mat); o.position.set(x, y, z); o.castShadow = cast; o.receiveShadow = true; o.userData.world = o.userData.leaf = true; tmp.add(o); return o; };
   const solid = (c) => { L.cols.push(c); return c; };
   for (const s of [-1, 1]) {
     const z0 = T.z - 0.25, d = DEEP + 0.25, zc = s * (z0 + d / 2), w = T.x * 2;
-    solid(addBox(-T.x, T.x, Math.min(s * (T.z - 1), s * (T.z + DEEP)), Math.max(s * (T.z - 1), s * (T.z + DEEP)), -T.t, 0, { surface: 'wood', counter: true }));
+    L.slabs.push(solid(addBox(-T.x, T.x, Math.min(s * (T.z - 1), s * (T.z + DEEP)), Math.max(s * (T.z - 1), s * (T.z + DEEP)), -T.t, 0, { surface: 'wood', counter: true })));
     if (W.mapId === 'kitchen') put(plank(chip(w, T.t, d, 0.5, 2), '#f2dcc0', { ox: 23, oz: s * 9 }), m.wood, 0, -T.t / 2, zc);
     else if (W.mapId === 'backyard') for (let i = 0; i < 2; i++) {
       const pw = d / 2, c = OAK[i + (s > 0 ? 2 : 0)];

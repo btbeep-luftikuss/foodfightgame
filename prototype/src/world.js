@@ -2335,11 +2335,13 @@ export class World {
   // clock: seconds into the round (online the host's round clock, so every game's burners agree)
   // (1.0) For a highlight reel's camera: without the bounce pads' arrows that `hide` says are in its way (null: all back).
   film(hide) {
-    const M = this.padMeshes?.arrow, off = this._padOff ||= []; if (!M) return;
-    this.pads.forEach((p, i) => {
-      if (hide?.(p, F + 1.9)) { if (!off[i]) { M.getMatrixAt(i, off[i] = new THREE.Matrix4()); M.setMatrixAt(i, _gone); M.instanceMatrix.needsUpdate = true; } }
-      else if (off[i]) { M.setMatrixAt(i, off[i]); off[i] = null; M.instanceMatrix.needsUpdate = true; }
-    });
+    const M = this.padMeshes?.arrow; if (!M || (!hide && !this._padHid)) return; this._padHid = !!hide;
+    this.pads.forEach((p, i) => (hide?.(p, F + 1.9) ? M.setMatrixAt(i, _gone) : this._padArrow(M, p, i))); // (1.9.2: all of them, each time: lite.js changes their places in the list, so the wrong one went)
+    M.instanceMatrix.needsUpdate = true;
+  }
+  _padArrow(M, p, i) {
+    const t = this._padT || 0, q = this._aq ||= new THREE.Quaternion(), v = this._av ||= new THREE.Vector3(), s = this._as ||= new THREE.Vector3(1, 1, 1), up = this._up ||= new THREE.Vector3(0, 1, 0);
+    M.setMatrixAt(i, (this._am ||= new THREE.Matrix4()).compose(v.set(p.x, F + 1.8 + Math.sin(t * 3 + p.x) * 0.3, p.z), q.setFromAxisAngle(up, t + p.x), s));
   }
   update(dt, now, fx, sfx, clock = null) {
     this.clock = clock ?? (this.clock || 0) + dt;
@@ -2373,15 +2375,14 @@ export class World {
       if (Math.random() < dt * 1.5) fx.burst('honey', new THREE.Vector3(h.x + rand(-1, 1), h.y + 0.3, h.z + rand(-1, 1)));
     }
     const PM = this.padMeshes, m4 = this._pm ||= new THREE.Matrix4(), q = this._pq ||= new THREE.Quaternion(), v = this._pv ||= new THREE.Vector3(), s = this._ps ||= new THREE.Vector3();
-    const up = this._up ||= new THREE.Vector3(0, 1, 0);
+    this._padT = now;
     this.pads.forEach((p, i) => {
       p.pulse = Math.max(0, p.pulse - dt * 3);
       q.identity();
       PM.base.setMatrixAt(i, m4.compose(v.set(p.x, F + 0.4, p.z), q, s.set(1, 1 - p.pulse * 0.5, 1)));
       const rs = 1 + 0.08 * Math.sin(now * 4) + p.pulse * 0.4;
       PM.ring.setMatrixAt(i, m4.compose(v.set(p.x, F + 0.9, p.z), q, s.set(rs, rs, rs)));
-      q.setFromAxisAngle(up, now + p.x);
-      PM.arrow.setMatrixAt(i, m4.compose(v.set(p.x, F + 1.8 + Math.sin(now * 3 + p.x) * 0.3, p.z), q, s.set(1, 1, 1)));
+      this._padArrow(PM.arrow, p, i);
     });
     for (const k in PM) PM[k].instanceMatrix.needsUpdate = true;
     const L = this.landmark;

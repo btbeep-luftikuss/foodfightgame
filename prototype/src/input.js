@@ -82,9 +82,11 @@ export class Input {
     this.isTouch = touchControls();
     document.documentElement.classList.toggle('touchui', this.isTouch); // the touch layout in the CSS hangs off this
 
+    const card = () => ['pause', 'end', 'victory', 'loadout'].some((id) => document.getElementById(id)?.hidden === false);
     addEventListener('keydown', (e) => {
       if (!this.enabled) return;
       if (e.target?.closest?.('input, textarea, select')) return; // (0.68: typing in the chat, not playing)
+      if ((e.code === 'Tab' || (e.code === 'Space' && e.target?.closest?.('button, a'))) && card()) return; // (1.9.2: a card is up: they're for its buttons)
       if (['Space', 'ArrowUp', 'ArrowDown', 'Tab'].includes(e.code)) e.preventDefault();
       if (e.repeat) return;
       this.keys.add(e.code);
@@ -204,7 +206,7 @@ export class Input {
       this._lost(e);
       // Taps on menus and overlay buttons (death screen, pause) must stay normal taps,
       // so they are neither steering nor cancelled.
-      const ui = (t) => t.target.closest && t.target.closest('.overlay, .menu-panel, .sandbox, .victory, .rematch, select, a, button:not([data-touch-btn])');
+      const ui = (t) => t.target.closest && t.target.closest('.overlay, .menu-panel, .sandbox, .victory, .rematch, .gift-open, select, a, button:not([data-touch-btn])');
       if ([...e.changedTouches].every(ui)) return;
       for (const t of e.changedTouches) {
         if (ui(t)) continue;

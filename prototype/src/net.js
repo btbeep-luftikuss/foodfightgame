@@ -473,6 +473,7 @@ export class Net {
     if (o.u) { t.u = o.u; t.x = roundAll(o.x || {}); } // utensil-boosted throw
     if (o.owner && o.owner !== this.game.player) t.ow = o.owner.id; // one of my bots threw it
     if (o.turret) t.tm = r2(o.turret); // fired from a pot's turret
+    if (o.ck) t.ck = o.ck; // (1.9.2) which cookie it is
     this.event('t', t);
   }
 
@@ -925,7 +926,8 @@ export class Net {
     a.wetUntil = f & FLAG.wet ? soon : 0;
     a.gliding = !!(f & FLAG.gliding);
     a.juicedUntil = f & FLAG.juiced ? soon : 0;
-    a.dashT = f & FLAG.dashing ? 0.1 : 0;
+    const dash = !!(f & FLAG.dashing); if (dash && !a.netDash) a.lastDodgeAt = now; a.netDash = dash; // (1.9.2: a dash shakes a pineapple off them here too)
+    a.dashT = dash ? 0.1 : 0;
     a.onGround = !!(f & FLAG.ground);
     a.eat = f & FLAG.eating ? (a.eat || { end: Infinity, done: () => {}, dmg: 0 }) : null;
     a.kills = Math.max(0, (num(s[13], 0, 9999) | 0) - (num(s[20], 0, 9999) | 0)); // (s[20]: a player on 1.3.6 sends all their splats in the room, and here how many were from the rounds before)
@@ -983,14 +985,21 @@ export class Net {
       const ux = o.u ? game.utensils.sanitize(String(o.u), o.x) : null;
       game.projectiles.launch({
         ...(ux ? { u: String(o.u), x: ux } : { u: '' }),
-        food: o.f, owner: a, remote: true, pos: v3(o.p, -300, 300), vel: v3(o.v, -150, 150),
+        food: o.f, owner: a, remote: true, pos: v3(o.p, -300, 300), vel: v3(o.v, -600, 600), /* (1.9.2: it was 150: a full carrot flew off to the side here) */
         gravity: num(o.g, -1, 3, 1), radius: num(o.r, 0.05, 1.5, 0.35), life: num(o.l, 0.1, 12, 6),
         orient: !!o.o, roll: !!o.rl, charge: num(o.c, 0, 1, 1), curve: num(o.cv, -5, 5), bounces: num(o.b, 0, 6) | 0,
         fuse: num(o.fu, 0, 5), seek, turn: num(o.tu, 0, 6), retarget: num(o.rt, 0, 60), shootable: !!o.sh, bruise: num(o.br, 0, 3) | 0, spin: num(o.sp, 0, 30),
-        turret: o.tm ? num(o.tm, 1, 4, 1) : 0,
+        turret: o.tm ? num(o.tm, 1, 4, 1) : 0, ck: num(o.ck, 0, 1e9) | 0,
         ...(game.arena.perks ? { big: num(o.bg, 0, 9), bn: num(o.bn, 0, 12) | 0, px: num(o.px, 0, 9) | 0, home: num(o.hm, 0, 9), pin: o.pn ? 1 : 0, bomb: num(o.bo, 0, 2) | 0, more: num(o.mo, 0, 12) | 0 } : {}),
       });
       a.armT = 0.3;
+    } else if (type === 'dg') { // (1.9.2) their dash shook a pineapple off
+      if (d[0] != null) { a = botOf(d[0]); if (!a) return; }
+      a.lastDodgeAt = game.time;
+    } else if (type === 'ck') { // (1.9.2) their oldest cookie crumbled (two in the air at most): here too
+      if (d[1] != null) { a = botOf(d[1]); if (!a) return; }
+      const n = num(d[0], 0, 1e9) | 0, c = game.projectiles.list.find((p) => p.food === 'cookie' && p.owner === a && !p.done && p.ck === n);
+      if (c) { c.done = true; game.fx.burst('crumb', c.pos); }
     } else if (type === 'p' || type === 'r') {
       if (d[3] != null) { a = botOf(d[3]); if (!a) return; }
       const at = new THREE.Vector3(num(d[0], -300, 300), num(d[1], -40, 120), num(d[2], -300, 300));

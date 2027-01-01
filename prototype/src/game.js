@@ -251,8 +251,7 @@ export class Game {
     this._newTide();
     this.surface.reset(); this.projectiles.reset(); this.items.reset(); this.fx.clear(); this.abilities.reset();
     this.world.resetRound(); this.camfx.reset(); this.ghosts.clear(); this.feel.reset(); this.drama.reset(); this.streak = null; this.utensils.reset(); this.slickAt = 0;
-    for (const z of this.spikes) this.scene.remove(z.group);
-    this.spikes.length = 0;
+    this.clearSpikes();
     this.state = 'drop'; this.stateT = 0; this.winner = null;
     // host: tide from the start, bots (they fill the room up to 10 Titans with the players who play)
     this.brains.clear();
@@ -415,11 +414,13 @@ export class Game {
       const a = bots.at(-1); cake._loosen(a); this.fx.burst('dust', a.pos, 1.5); a.alive = false; a.hide(); this.brains.delete(a); this.actors.splice(this.actors.indexOf(a), 1);
     } else if (bots.length < want) {
       const a = this.botActors.slice(1).find((b) => !this.actors.includes(b)); if (!a) return;
-      a.reset(); a.isBot = true; a.applySkin(randomSkinId()); a.name = BOT_NAMES.filter((n) => !this.actors.some((o) => o.name === n))[(Math.random() * 20) | 0] || 'Crumb'; a.team = null; a.kills = 0;
+      a.reset(); a.isBot = true; a.applySkin(randomSkinId()); a.name = this.freeName(); a.team = null; a.kills = 0;
       this._dropIn(a, null, cake.seat((Math.random() * 6) | 0, 6)); this._kitOut(a, randomFoods(3, NOT_CREW), Math.random() < 0.6 ? randomUtensilId() : null);
       this.brains.set(a, new BotBrain(a, this)); this.actors.push(a); cake.perks.enter(a); if (cake.wave > 1) cake.perks.catchUp(a, cake.wave - 1); cake.link.mineAt = this.time + 1;
     }
   }
+  // A bot's name nobody here has. (1.9.2: one in four was called Crumb)
+  freeName() { const L = BOT_NAMES.filter((n) => !this.actors.some((o) => o.name === n)); return L[(Math.random() * L.length) | 0] || 'Crumb'; }
   _dropIn(a, region, seat = null) {
     const spot = seat || this.world.randomOpenSpot(region, 6);
     a.pos.set(spot.x, spot.y + 30 + rand(0, 7), spot.z);
@@ -525,6 +526,7 @@ export class Game {
   // (0.86) Online: the host left mid-game and I host now; their bots left with them: a fresh round in 3 s.
   // (1.3.8) Only one side was left without the host: that one won it. True: it's over like any other round.
   hostTookOver() {
+    if (this.round.state === 'over' && this.round.id >= 0) { this.cutShort(); return true; } // (1.9.2) between rounds: who won and the vote stay up, and it goes on from there
     if (this.round.state === 'play' && this.cut?.id === this.round.id && this.cut.sides === 1 && this.maxSides > 1 && !this.arena.active) { this.cut = null; this._roundOver(); return true; }
     if (this.arena.cakeMode && this.round.state !== 'over' && !this.arena.cake.result) { this.cut = null; this.arena.cake.takeOver(); return true; } // (1.6.1: Save the Cake goes on as it was)
     if (this.arena.crumbMode && this.round.state !== 'over') { this.cut = null; this.arena.crumb.takeOver(); return true; } // (1.7)
@@ -587,7 +589,7 @@ export class Game {
     R.t = rt;
     if (st !== R.state) {
       if (st === 'over' && fresh) this.noteCut(); // (1.4.1, see _roundOver)
-      R.state = st; this.state = st;
+      R.state = st; this.state = st; R.fresh = !!fresh; R.winner = winner || ''; // (1.9.2: no vote while a round nobody won starts again)
       if (came && st === 'over' && !fresh) return; // (1.4.1) I came in after it had ended: "Nobody survived!" was wrong, and I wasn't in it
       const tName = this.teamSize > 1 && TEAMS.some((T) => T.name === winner) ? winner : null;
       if (st === 'over' && this.arena.active && !fresh) this._arenaOver(winner);
@@ -635,8 +637,7 @@ export class Game {
   setMap(id) {
     if (!MAPS[id] || this.world.mapId === id) return false;
     this.projectiles.reset(); this.items.reset(); this.surface.reset(); this.abilities.reset();
-    for (const z of this.spikes) this.scene.remove(z.group);
-    this.spikes.length = 0;
+    this.clearSpikes();
     this.world.dispose();
     this.world = new World(this.scene, this.renderer, this.quality, id);
     this.items.setSpawners(this.world.spawnPoints);
@@ -747,6 +748,7 @@ export class Game {
     this.scene.add(group);
     this.spikes.push({ pos: pos.clone(), r, until: this.time + dur, born: this.time, dps, owner, group, acc: new Map() });
   }
+  clearSpikes() { for (const z of this.spikes) { this.scene.remove(z.group); z.group.dispose(); } this.spikes.length = 0; }
   _spikeStep(dt) {
     for (let i = this.spikes.length - 1; i >= 0; i--) {
       const z = this.spikes[i];
@@ -892,8 +894,7 @@ export class Game {
     Object.assign(this.tide, { x: 0, z: 0, r: 330, dps: 2, phase: 0, mode: 'wait', t: TIDE_PHASES[0].wait });
     this._nextCircle();
     this.world.setTide(0, 0, 330);
-    for (const z of this.spikes) this.scene.remove(z.group);
-    this.spikes.length = 0;
+    this.clearSpikes();
     this.items.fillSpawners(this.time);
     this.state = 'drop'; this.stateT = 0;
     this.endAt = 0; this.winner = null;

@@ -84,7 +84,7 @@ export class Projectiles {
       bounces: o.bounces ?? 0, seek: o.seek ?? null, turn: o.turn ?? 0, retarget: o.retarget ?? 0, shootable: !!o.shootable,
       fuse: o.fuse ?? 0, attached: null, stuck: false, stuckAt: 0, speed: o.vel.length(),
       mesh: this.getMesh(o.food),
-      u: o.u || '', x: o.x || {}, turret: o.turret || 0, big: o.big || 0, bn: o.bn || 0, bomb: o.bomb | 0, px: o.px || 0, home: o.home || 0, pin: o.pin || 0,
+      u: o.u || '', x: o.x || {}, turret: o.turret || 0, big: o.big || 0, bn: o.bn || 0, bomb: o.bomb | 0, px: o.px || 0, home: o.home || 0, pin: o.pin || 0, ck: o.ck || 0,
     };
     p.mesh.position.copy(p.pos);
     if (!o.local && (!p.turret || o.kp)) this._leave(p);
@@ -93,7 +93,10 @@ export class Projectiles {
     if (p.big) p.mesh.scale.multiplyScalar(p.big); // (1.6: Big Portions)
     this.list.push(p);
     const net = this.game.net;
-    if (net && !o.remote && !o.local && !o.quiet && (o.owner === this.game.player || (o.owner?.isBot && !o.owner.isRemote && net.isHost))) net.sendThrow(o); // mine, or my bots' (host)
+    if (net && !o.remote && !o.local && !o.quiet && (o.owner === this.game.player || (o.owner?.isBot && !o.owner.isRemote && net.isHost))) { // mine, or my bots' (host)
+      if (o.food === 'cookie') o = { ...o, ck: p.ck = this.cookieN = (this.cookieN || 0) + 1 }; // (1.9.2: numbered, so that the others know which one crumbles)
+      net.sendThrow(o);
+    }
     return p;
   }
 
@@ -258,6 +261,7 @@ export class Projectiles {
       // Dashing, getting Wet or being splatted shakes it off (GDD: sticky bombs are always removable)
       if (!a.alive || a.lastDodgeAt > p.stuckAt || a.isWet()) {
         p.attached = null; p.stuck = true;
+        if (game.online && a.alive && !a.isRemote && a.lastDodgeAt > p.stuckAt) game.net?.event('dg', ...(a === game.player ? [] : [a.id])); // (1.9.2: the others see it come off too, however short the dash)
         p.pos.y = groundHeight(p.pos.x, p.pos.z, p.pos.y + 0.5) + 0.4;
       } else {
         forwardOf(a.yaw, _f);

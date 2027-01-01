@@ -64,7 +64,6 @@ export function note(g, opts, extra = {}) {
 // ---- and back
 const good = (S) => S && S.v === V && MAPS[S.map] && Array.isArray(S.who) && S.who.length > (S.mode === 'cake' ? 0 : 1) && (S.mode !== 'cake' || S.cake) && S.tide && Date.now() - S.at < KEEP_FOR && Date.now() >= S.at - 60e3;
 export function bringBack(g, S) {
-  const wasLevel = g.botLevel;
   g.botLevel = BOT_LEVELS[S.level] ? S.level : g.botLevel;
   const me = S.who[0], opts = { ...S.opts, mode: S.mode, team: S.team, myTeam: me.t ?? -1, ...(S.loadout ? { loadout: S.loadout } : {}), ...(S.potMenu ? { potMenu: S.potMenu } : {}) };
   g.newMatch(true, opts);
@@ -141,7 +140,7 @@ export function bringBack(g, S) {
   g.input.yaw = me1.yaw; g.input.pitch = -0.12; g.camPivotY = me1.pos.y;
   g.hud.banner('Welcome back!', 'Your match goes on in 3', 2.2);
   for (const a of g.actors) a._refreshHeld();
-  g.botLevel = wasLevel; // (the bots keep theirs; the menu's choice stays yours)
+  // (1.9.2: the level stays the match's: whoever came back after a splat was Medium. The menu's choice is main.js's own)
   return { ...opts, map: S.map };
 }
 

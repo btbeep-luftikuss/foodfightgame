@@ -317,7 +317,7 @@ async function boot() {
     if ((opts.map || mapId) === game.world.mapId) { loadingFor++; document.documentElement.classList.remove('busy'); go(); } else whileLoading(go, opts.map || mapId, opts.mode === 'sandbox' ? 'Try anything' : MODE_NAME[opts.mode] || 'Food Fight');
   }
   async function toMenu() {
-    game.highlights.stop(); keeper.forget(); keeper.leftRoom(); // (1.2: left on purpose)
+    game.highlights.stop(); if (playing && !game.online) keeper.forget(); keeper.leftRoom(); // (1.2: left on purpose; 1.9.2: leaving a room took the saved match against bots with it)
     $('loadout').hidden = true;
     pay.due = false; playing = false; // (1.4.1: first: as the others went, a Rotten could be paid for a win on the way out)
     if (game.online) await game.stopOnline();
@@ -336,7 +336,7 @@ async function boot() {
     more: () => ({ paid: pay.due ? 0 : 1 }), room: () => (playing && game.online && game.net ? { code: game.net.roomName, nick: game.net.name } : null),
     news: () => { if (!playing) renderCarry(); },
   });
-  let found = null, lookT = 0;
+  let found = null, lookT = 0, lentNick = ''; // (lentNick: a name put back for you, not one you typed)
   function renderCarry() {
     found = keeper.find(); if (found?.live) { found = null; clearTimeout(lookT); lookT = setTimeout(() => { if (!playing) renderCarry(); }, 3200); } // (another tab may be playing it right now)
     const box = $('carry-on'), S = found?.match, Q = found?.room;
@@ -349,7 +349,7 @@ async function boot() {
   }
   $('co-no').addEventListener('click', () => { keeper.forget(); keeper.leftRoom(); renderCarry(); });
   $('co-go').addEventListener('click', () => {
-    if (found?.room) { const Q = found.room; keeper.leftRoom(); showScreen('online'); $('roomcode').value = Q.code; if (Q.nick) $('nick').value = Q.nick; $('online').requestSubmit(); renderCarry(); return; }
+    if (found?.room) { const Q = found.room; keeper.leftRoom(); showScreen('online'); $('roomcode').value = Q.code; if (Q.nick) $('nick').value = lentNick = Q.nick; $('online').requestSubmit(); renderCarry(); return; }
     const S = found?.match; if (!S) return;
     sfx.unlock(); keeper.again(S); found = null; $('carry-on').hidden = true; $('menu-error').hidden = true;
     const go = () => {
@@ -575,6 +575,7 @@ async function boot() {
       if (!playing) renderCarry();
     },
     home: () => showScreen('home'), sound: (id) => sfx.play(id, null, 1),
+    leave: async () => !board.there || board.leave(), // (1.9.2: before it's deleted: its line on the world board)
   });
   renderLocker(); renderSave();
 
@@ -1226,9 +1227,10 @@ async function boot() {
   chatbar.addEventListener('submit', (e) => { e.preventDefault(); sendChat(chatIn); closeChat(); });
   for (const el of [chatIn, $('lo-chatin')]) el.addEventListener('keydown', (e) => { e.stopPropagation(); if (e.code === 'Escape' && el === chatIn) closeChat(); }); // (the keys are for the text, not the game)
   addEventListener('keydown', (e) => {
-    if (e.code !== 'Enter' || !playing || !game.online || !chatbar.hidden || !loadout.hidden || !pause.hidden || !victory.hidden || game.highlights.playing || input.isTouch || game.net?.open) return;
+    if (e.code !== 'Enter' || !playing || !game.online || !loadout.hidden || !pause.hidden || !victory.hidden || game.highlights.playing || input.isTouch || game.net?.open) return;
     e.preventDefault();
     input.keys.clear(); input.lmb = false;
+    if (!chatbar.hidden) { chatIn.focus(); return; } // (1.9.2: open, but a click elsewhere took the keys from it)
     chatbar.hidden = false; chatIn.value = ''; chatIn.focus();
   });
   $('lo-leave').addEventListener('click', toMenu);
@@ -1332,7 +1334,8 @@ async function boot() {
       if (pub) await findOpen(connect, OPEN[pub] ? pub : 'any'); else await connect(code);
       // (0.86) gave up waiting and went elsewhere (back to the menu, a match vs bots): don't pull them into the room now
       if (playing || menu.hidden || document.querySelector('.screen[data-screen="online"]')?.hidden) { net.leave().catch(() => {}); return; }
-      if (typed || !net.open) try { localStorage.setItem(key('tt-nick'), nick); } catch { /* storage blocked */ }
+      if (typed && typed !== lentNick) try { localStorage.setItem(key('tt-nick'), nick); } catch { /* storage blocked */ } // (1.9.2: only a name you typed: 'Titan' was kept as yours)
+      if (lentNick) { lentNick = ''; nameMe(); }
       game.startOnline(net);
       net.onChat = (m) => { // (0.68) chat: in the lobby card, else in the feed
         if (!loadout.hidden) renderChat();
@@ -1356,7 +1359,7 @@ async function boot() {
     } finally { clearTimeout(slow); btn.disabled = $('open-go').disabled = $('online-create').disabled = false; }
   });
   $('spectate').addEventListener('click', () => { end.hidden = true; });
-  $('resume').addEventListener('click', () => { pause.hidden = true; game.paused = false; if (!input.isTouch && !game.spectator.active) input.requestLock(true); });
+  $('resume').addEventListener('click', () => { pause.hidden = true; game.paused = false; if (!input.isTouch && !game.spectator.active && loadout.hidden) input.requestLock(true); });
   input.wantLock = () => playing && !game.paused && pause.hidden && end.hidden && loadout.hidden && $('sandbox').hidden && $('victory').hidden && !game.spectator.active && !input.isTouch && !game.highlights.playing; // (not under a reel: Esc skips it, and would unlock the mouse into the pause menu)
   input.blockClicks = () => game.spectator.active || !loadout.hidden || !!game.highlights.playing || !$('sandbox').hidden || !$('victory').hidden; // clicks there are for the spectator bar, the card, the reel's buttons
 
@@ -1688,7 +1691,7 @@ async function boot() {
     }
     if (type === 'joined') { loadout.hidden = true; showTouch(); return; } // online: dropped into a round (0.82: the touch controls back, whatever hid them)
     if (type === 'autoready') { giveNet(); loadout.hidden = true; return; } // (1.8)
-    if (type === 'lobby') { end.hidden = true; hideVictory(); openLoadout(); return; } // (0.68) the room went back to its lobby
+    if (type === 'lobby') { end.hidden = pause.hidden = true; game.paused = false; hideVictory(); openLoadout(); return; } /* (1.9.2: the pause card stayed on top of it) */ // (0.68) the room went back to its lobby
     if (!playing || !game.player) {
       const n = game.matchNo; if (type === 'over') setTimeout(() => { if (!playing && game.matchNo === n) game.newMatch(false); }, 5000);
       return;
@@ -1876,6 +1879,7 @@ async function boot() {
       sun.shadow.mapSize.set(quality.shadows, quality.shadows);
       sun.shadow.map?.dispose(); sun.shadow.map = null;
     }
+    if (!quality.dynamicShadows) shadowKeeper.drop(); // (1.9.2: only High uses its second picture, up to 80 MB)
     renderer.shadowMap.needsUpdate = true;
     setFoodShadows(quality.dynamicShadows);
     for (const a of game.actors.concat(game.botActors)) {

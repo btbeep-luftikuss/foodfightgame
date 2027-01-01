@@ -1544,10 +1544,11 @@ export class Utensils {
   }
 
   // ------------------------------------------------------------------ loose utensils on the floor
+  _offFloor(it) { this.game.scene.remove(it.model, it.ring, ...(it.extra || [])); it.ring.geometry.dispose(); it.ring.material.dispose(); for (const o of it.extra || []) o.material.dispose(); } // (1.9.2: its light beam was never given back, nor its ring between rounds)
   // Nothing of it left on the map.
   wipe() {
     const g = this.game;
-    for (const it of this.pickups) g.scene.remove(it.model, it.ring, ...(it.extra || []));
+    for (const it of this.pickups) this._offFloor(it);
     this.pickups.length = 0;
     for (const z of this.zones) this._dropZone(z);
     this.zones.length = 0;
@@ -1623,8 +1624,7 @@ export class Utensils {
     const i = this.pickups.findIndex((x) => x.key === key);
     if (i < 0) { this.gone?.add(key); return; }
     const it = this.pickups[i];
-    this.game.scene.remove(it.model, it.ring, ...(it.extra || []));
-    it.ring.geometry.dispose(); it.ring.material.dispose();
+    this._offFloor(it);
     this.pickups.splice(i, 1);
     this.game.fx.spray('puffs', _v.copy(it.pos).setY(it.pos.y + 1.4), 8, { speed: 3, up: 2, colors: [col(UTENSIL_BY_ID[it.id].color), col('#ffffff')], size: 0.4, life: 0.4, grav: 0, grow: 1 });
   }
@@ -1664,8 +1664,7 @@ export class Utensils {
           if (a === g.player && t > (this.fullToldAt || 0)) { this.fullToldAt = t + 5; g.hud.toast('Your utensil kit is full: take one in hand (6, 7, 8) to swap it'); }
           continue;
         }
-        g.scene.remove(it.model, it.ring, ...(it.extra || []));
-        it.ring.geometry.dispose(); it.ring.material.dispose();
+        this._offFloor(it);
         this.pickups.splice(i, 1);
         if (g.online && it.key) { g.net.event('ug', g.round.id, it.key); this.gone.add(it.key); this.took.add(it.key); }
         const old = this.give(a, it.id);

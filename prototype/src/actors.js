@@ -511,6 +511,7 @@ export class Actor {
       if ((F.left -= dt) <= 0 || this.onGround) this.padFix = null;
     }
     // (0.31) falling fast, a step can pass right through a ledge's top: land on it, don't get shoved off its side
+    const past = W.leaves?.on && now < this.padUntil && this.vel.y > 0; if (past) W.leaves.past(true); // (1.9.2)
     const n = resolveHorizontal(this.pos, RADIUS, HEIGHT, STEP + Math.max(0, prevY - this.pos.y));
     if (n) {
       const d = this.vel.x * n.x + this.vel.z * n.z;
@@ -518,7 +519,7 @@ export class Actor {
       else if (d < 0) { this.vel.x -= n.x * d; this.vel.z -= n.z * d; }
     }
 
-    const gh = groundHeight(this.pos.x, this.pos.z, Math.max(prevY, this.pos.y));
+    const gh = groundHeight(this.pos.x, this.pos.z, Math.max(prevY, this.pos.y)); if (past) W.leaves.past(false);
     if (this.pos.y <= gh) {
       if (!this.onGround) this._land(this.fallTop - gh, gh);
       this.pos.y = gh; this.vel.y = Math.max(0, this.vel.y); this.onGround = true; this.padUntil = 0;

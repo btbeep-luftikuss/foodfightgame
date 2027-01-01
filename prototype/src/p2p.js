@@ -219,6 +219,7 @@ class P2PRoom {
         p.destroy(); done(e.type === 'unavailable-id' ? 'taken' : 'fatal');
       });
     });
+    if (this.closed) { this.hub?.destroy(); this.hub = null; return 'fatal'; } // (1.9.2: left meanwhile: it kept the room's id till the page closed, and whoever joined reached nobody)
     if (asHub === 'ok') { this._becomeHub(); return 'ok'; }
     if (asHub === 'fatal') return 'fatal';
     return this._joinHub();
@@ -247,6 +248,7 @@ class P2PRoom {
       });
       if (!ok) return 'fatal';
     }
+    if (this.closed) { this.client?.destroy(); this.client = null; return 'fatal'; }
     this.triedHub = true;
     return new Promise((resolve) => {
       const c = this.client.connect(this.hubId, { reliable: false, serialization: 'json', metadata: { new: this.back ? 0 : 1 } });
