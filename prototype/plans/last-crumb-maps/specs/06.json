@@ -1,0 +1,2948 @@
+{
+ "n": 6,
+ "id": "sink-or-swim",
+ "name": "Sink or Swim",
+ "setting": "A ship galley double sink, mid washing-up, full of dishes",
+ "tagline": "Hit a tap: its sink fills, slows waders and floats up the prize!",
+ "story": "The cook was halfway through the washing-up when a big wave hit, and he ran to rescue the soup. Two sinks, two taps, and nobody is minding either of them.",
+ "skeleton": "Figure 8 inside a ring: two sunken sinks joined by two tunnels round a dry middle island, a high counter all the way round and a jumping line above it",
+ "backdrop": "#2d4f6b",
+ "palette": [
+  "#b9c9d1",
+  "#b97f4b",
+  "#e3b23c",
+  "#1f4e79",
+  "#ffd23f",
+  "#d8483b"
+ ],
+ "floors": [
+  {
+   "id": "sinkP",
+   "label": "Red Sink",
+   "shape": "box",
+   "x": -11,
+   "z": 0,
+   "w": 22,
+   "d": 24,
+   "y": 0,
+   "color": "#c9b3b0",
+   "look": "brushed steel with a rosy shine, a round plughole with a brass ring, soap film in the rounded corners",
+   "thick": 2
+  },
+  {
+   "id": "sinkS",
+   "label": "Blue Sink",
+   "shape": "box",
+   "x": 11,
+   "z": 0,
+   "w": 22,
+   "d": 24,
+   "y": 0,
+   "color": "#9db8cc",
+   "look": "brushed steel with a cool blue shine, a round plughole with a brass ring, soap film in the rounded corners",
+   "thick": 2
+  },
+  {
+   "id": "island",
+   "label": "Draining island",
+   "shape": "box",
+   "x": 0,
+   "z": 0,
+   "w": 12,
+   "d": 12,
+   "y": 1.8,
+   "color": "#f6edd8",
+   "look": "ribbed cream enamel draining board, always dry",
+   "thick": 1.8
+  },
+  {
+   "id": "counterN",
+   "label": "Galley counter",
+   "shape": "box",
+   "x": 0,
+   "z": -16.5,
+   "w": 44,
+   "d": 9,
+   "y": 3,
+   "color": "#b97f4b",
+   "look": "oiled teak planks; a rolled steel sink rim along the inner edge",
+   "thick": 4
+  },
+  {
+   "id": "rackN",
+   "label": "Kettle Rack",
+   "shape": "box",
+   "x": 0,
+   "z": -9,
+   "w": 10,
+   "d": 6,
+   "y": 3.6,
+   "color": "#e9eef0",
+   "look": "white wire rack on legs: a bridge above, a tunnel below",
+   "thick": 0.6
+  },
+  {
+   "id": "counterS",
+   "label": "Galley counter",
+   "shape": "box",
+   "x": 0,
+   "z": 16.5,
+   "w": 44,
+   "d": 9,
+   "y": 3,
+   "color": "#b97f4b",
+   "look": "oiled teak planks; a rolled steel sink rim along the inner edge",
+   "thick": 4
+  },
+  {
+   "id": "rackS",
+   "label": "Pot Rack",
+   "shape": "box",
+   "x": 0,
+   "z": 9,
+   "w": 10,
+   "d": 6,
+   "y": 3.6,
+   "color": "#e9eef0",
+   "look": "white wire rack on legs: a bridge above, a tunnel below",
+   "thick": 0.6
+  },
+  {
+   "id": "sideP",
+   "label": "Red tap counter",
+   "shape": "box",
+   "x": -26,
+   "z": 0,
+   "w": 8,
+   "d": 23,
+   "y": 3,
+   "color": "#a56f40",
+   "look": "teak planks, red stripe along the sink edge",
+   "thick": 4
+  },
+  {
+   "id": "sideS",
+   "label": "Blue tap counter",
+   "shape": "box",
+   "x": 26,
+   "z": 0,
+   "w": 8,
+   "d": 23,
+   "y": 3,
+   "color": "#a56f40",
+   "look": "teak planks, blue stripe along the sink edge",
+   "thick": 4
+  },
+  {
+   "id": "tray0",
+   "label": "Serving tray",
+   "shape": "cyl",
+   "x": -25,
+   "z": -16,
+   "r": 6.5,
+   "y": 3.05,
+   "color": "#b9c9d1",
+   "look": "round metal tray with a bright yellow edge line; starts here",
+   "thick": 3
+  },
+  {
+   "id": "tray1",
+   "label": "Serving tray",
+   "shape": "cyl",
+   "x": 25,
+   "z": -16,
+   "r": 6.5,
+   "y": 3.05,
+   "color": "#d9c58c",
+   "look": "round metal tray with a bright yellow edge line; starts here",
+   "thick": 3
+  },
+  {
+   "id": "tray2",
+   "label": "Serving tray",
+   "shape": "cyl",
+   "x": -25,
+   "z": 16,
+   "r": 6.5,
+   "y": 3.05,
+   "color": "#d9c58c",
+   "look": "round metal tray with a bright yellow edge line; starts here",
+   "thick": 3
+  },
+  {
+   "id": "tray3",
+   "label": "Serving tray",
+   "shape": "cyl",
+   "x": 25,
+   "z": 16,
+   "r": 6.5,
+   "y": 3.05,
+   "color": "#b9c9d1",
+   "look": "round metal tray with a bright yellow edge line; starts here",
+   "thick": 3
+  }
+ ],
+ "solids": [
+  {
+   "id": "tapP",
+   "label": "Red Tap",
+   "shape": "cyl",
+   "x": -27.6,
+   "z": 0,
+   "r": 1.5,
+   "y": 3,
+   "color": "#e3b23c",
+   "look": "fat brass pillar tap; a red star-shaped wheel, big letter R",
+   "h": 6.2,
+   "no_stand": true
+  },
+  {
+   "id": "spoutP",
+   "label": "Tap spout",
+   "shape": "box",
+   "x": -22,
+   "z": 0,
+   "w": 8.4,
+   "d": 1.7,
+   "y": 7.6,
+   "color": "#e3b23c",
+   "look": "brass spout you can walk along like a diving board; a round nozzle under its tip (looks only) points into the glass jar",
+   "h": 1
+  },
+  {
+   "id": "riserP",
+   "label": "Spray hose",
+   "shape": "cyl",
+   "x": -27.6,
+   "z": 0,
+   "r": 0.55,
+   "y": 9.2,
+   "color": "#dfe6ea",
+   "look": "steel spring hose rising out of the tap",
+   "h": 5.4,
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "archP",
+   "label": "Spray hose arch",
+   "shape": "box",
+   "x": -20.1,
+   "z": 0,
+   "w": 15.8,
+   "d": 0.9,
+   "y": 14.6,
+   "color": "#dfe6ea",
+   "look": "the spring hose bends in one big round arch over the sink (box underneath, a curved tube on top); nobody can stand on it",
+   "h": 0.9,
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "crookP",
+   "label": "Spray head",
+   "shape": "box",
+   "x": -12.6,
+   "z": -1.45,
+   "w": 0.9,
+   "d": 3.8,
+   "y": 14.2,
+   "color": "#d8483b",
+   "look": "the spray head at the end of the hose, in the colour of its tap; the lid hangs from it on a chain (looks only)",
+   "h": 0.9,
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "lidP",
+   "label": "Hanging pan lid",
+   "shape": "cyl",
+   "x": -12.6,
+   "z": -3.4,
+   "r": 2.3,
+   "y": 6.2,
+   "color": "#d98b5f",
+   "look": "a flat copper lid on a chain",
+   "h": 0.4
+  },
+  {
+   "id": "glassP",
+   "label": "Glass jar",
+   "shape": "cyl",
+   "x": -18.2,
+   "z": 0,
+   "r": 1.1,
+   "y": 0,
+   "color": "#a9dcec",
+   "look": "tall thick glass right under the tap. Dry: the utensil lies at the bottom, behind glass. Full: it bobs on top, level with the counter",
+   "h": 3
+  },
+  {
+   "id": "bowlP",
+   "label": "Bowl boat",
+   "shape": "cyl",
+   "x": -13,
+   "z": 0,
+   "r": 2.9,
+   "y": 0,
+   "color": "#f08a5d",
+   "look": "a wide, flat baking bowl: on the ground when dry, a boat when wet",
+   "h": 0.6
+  },
+  {
+   "id": "gripPN",
+   "label": "Bowl handle",
+   "shape": "box",
+   "x": -13,
+   "z": -2.55,
+   "w": 4,
+   "d": 0.6,
+   "y": 0.6,
+   "color": "#d96f42",
+   "look": "waist-high handle: cover against the long counters, open to the tap and to the island",
+   "h": 1.2,
+   "minor": true
+  },
+  {
+   "id": "gripPS",
+   "label": "Bowl handle",
+   "shape": "box",
+   "x": -13,
+   "z": 2.55,
+   "w": 4,
+   "d": 0.6,
+   "y": 0.6,
+   "color": "#d96f42",
+   "look": "waist-high handle: cover against the long counters, open to the tap and to the island",
+   "h": 1.2,
+   "minor": true
+  },
+  {
+   "id": "istepP0",
+   "label": "Soap-dish step",
+   "shape": "box",
+   "x": -7.8,
+   "z": 0,
+   "w": 1.2,
+   "d": 5,
+   "y": 0,
+   "color": "#fff3c9",
+   "look": "ribbed soap dish stairs",
+   "h": 0.6,
+   "minor": true
+  },
+  {
+   "id": "istepP1",
+   "label": "Soap-dish step",
+   "shape": "box",
+   "x": -6.6,
+   "z": 0,
+   "w": 1.2,
+   "d": 5,
+   "y": 0,
+   "color": "#fff3c9",
+   "look": "ribbed soap dish stairs",
+   "h": 1.2,
+   "minor": true
+  },
+  {
+   "id": "tapS",
+   "label": "Blue Tap",
+   "shape": "cyl",
+   "x": 27.6,
+   "z": 0,
+   "r": 1.5,
+   "y": 3,
+   "color": "#e3b23c",
+   "look": "fat brass pillar tap; a blue four-armed wheel, big letter B",
+   "h": 6.2,
+   "no_stand": true
+  },
+  {
+   "id": "spoutS",
+   "label": "Tap spout",
+   "shape": "box",
+   "x": 22,
+   "z": 0,
+   "w": 8.4,
+   "d": 1.7,
+   "y": 7.6,
+   "color": "#e3b23c",
+   "look": "brass spout you can walk along like a diving board; a round nozzle under its tip (looks only) points into the glass jar",
+   "h": 1
+  },
+  {
+   "id": "riserS",
+   "label": "Spray hose",
+   "shape": "cyl",
+   "x": 27.6,
+   "z": 0,
+   "r": 0.55,
+   "y": 9.2,
+   "color": "#dfe6ea",
+   "look": "steel spring hose rising out of the tap",
+   "h": 5.4,
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "archS",
+   "label": "Spray hose arch",
+   "shape": "box",
+   "x": 20.1,
+   "z": 0,
+   "w": 15.8,
+   "d": 0.9,
+   "y": 14.6,
+   "color": "#dfe6ea",
+   "look": "the spring hose bends in one big round arch over the sink (box underneath, a curved tube on top); nobody can stand on it",
+   "h": 0.9,
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "crookS",
+   "label": "Spray head",
+   "shape": "box",
+   "x": 12.6,
+   "z": 1.45,
+   "w": 0.9,
+   "d": 3.8,
+   "y": 14.2,
+   "color": "#2f7fd0",
+   "look": "the spray head at the end of the hose, in the colour of its tap; the lid hangs from it on a chain (looks only)",
+   "h": 0.9,
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "lidS",
+   "label": "Hanging pan lid",
+   "shape": "cyl",
+   "x": 12.6,
+   "z": 3.4,
+   "r": 2.3,
+   "y": 6.2,
+   "color": "#d98b5f",
+   "look": "a flat copper lid on a chain",
+   "h": 0.4
+  },
+  {
+   "id": "glassS",
+   "label": "Glass jar",
+   "shape": "cyl",
+   "x": 18.2,
+   "z": 0,
+   "r": 1.1,
+   "y": 0,
+   "color": "#a9dcec",
+   "look": "tall thick glass right under the tap. Dry: the utensil lies at the bottom, behind glass. Full: it bobs on top, level with the counter",
+   "h": 3
+  },
+  {
+   "id": "bowlS",
+   "label": "Bowl boat",
+   "shape": "cyl",
+   "x": 13,
+   "z": 0,
+   "r": 2.9,
+   "y": 0,
+   "color": "#6cc3b0",
+   "look": "a wide, flat baking bowl: on the ground when dry, a boat when wet",
+   "h": 0.6
+  },
+  {
+   "id": "gripSN",
+   "label": "Bowl handle",
+   "shape": "box",
+   "x": 13,
+   "z": -2.55,
+   "w": 4,
+   "d": 0.6,
+   "y": 0.6,
+   "color": "#4aa593",
+   "look": "waist-high handle: cover against the long counters, open to the tap and to the island",
+   "h": 1.2,
+   "minor": true
+  },
+  {
+   "id": "gripSS",
+   "label": "Bowl handle",
+   "shape": "box",
+   "x": 13,
+   "z": 2.55,
+   "w": 4,
+   "d": 0.6,
+   "y": 0.6,
+   "color": "#4aa593",
+   "look": "waist-high handle: cover against the long counters, open to the tap and to the island",
+   "h": 1.2,
+   "minor": true
+  },
+  {
+   "id": "istepS0",
+   "label": "Soap-dish step",
+   "shape": "box",
+   "x": 7.8,
+   "z": 0,
+   "w": 1.2,
+   "d": 5,
+   "y": 0,
+   "color": "#fff3c9",
+   "look": "ribbed soap dish stairs",
+   "h": 0.6,
+   "minor": true
+  },
+  {
+   "id": "istepS1",
+   "label": "Soap-dish step",
+   "shape": "box",
+   "x": 6.6,
+   "z": 0,
+   "w": 1.2,
+   "d": 5,
+   "y": 0,
+   "color": "#fff3c9",
+   "look": "ribbed soap dish stairs",
+   "h": 1.2,
+   "minor": true
+  },
+  {
+   "id": "kettle",
+   "label": "Ship's kettle",
+   "shape": "cyl",
+   "x": 0,
+   "z": -17.6,
+   "r": 2.6,
+   "y": 3,
+   "color": "#1f4e79",
+   "look": "navy enamel kettle with white specks, flat lid",
+   "h": 3.6
+  },
+  {
+   "id": "stockpot",
+   "label": "Stockpot",
+   "shape": "cyl",
+   "x": 0,
+   "z": 17.6,
+   "r": 2.6,
+   "y": 3,
+   "color": "#c9563f",
+   "look": "dented red stockpot, flat lid",
+   "h": 3.6
+  },
+  {
+   "id": "mug0a",
+   "label": "Captain's Mug",
+   "shape": "box",
+   "x": -19.6,
+   "z": -17.5,
+   "w": 4.4,
+   "d": 0.5,
+   "y": 3,
+   "color": "#2c6fad",
+   "look": "side of a tipped-over enamel mug, its handle sticking up behind",
+   "h": 2.8,
+   "minor": false
+  },
+  {
+   "id": "mug0b",
+   "label": "Captain's Mug",
+   "shape": "box",
+   "x": -19.6,
+   "z": -13.5,
+   "w": 4.4,
+   "d": 0.5,
+   "y": 3,
+   "color": "#2c6fad",
+   "look": "side of a tipped-over enamel mug, its handle sticking up behind",
+   "h": 2.8,
+   "minor": true
+  },
+  {
+   "id": "mug0r",
+   "label": "Captain's Mug (roof)",
+   "shape": "box",
+   "x": -19.6,
+   "z": -15.5,
+   "w": 4.4,
+   "d": 4.5,
+   "y": 5.8,
+   "color": "#2c6fad",
+   "look": "round on the outside; you can stand on it",
+   "h": 0.5,
+   "minor": true
+  },
+  {
+   "id": "stair00",
+   "label": "Baking-tin stairs",
+   "shape": "box",
+   "x": -20.4,
+   "z": -11,
+   "w": 3.2,
+   "d": 2,
+   "y": 0,
+   "color": "#7f929c",
+   "look": "upturned baking tins, a staircase out of the sink onto the tap counter",
+   "h": 2.4,
+   "minor": true
+  },
+  {
+   "id": "stair01",
+   "label": "Baking-tin stairs",
+   "shape": "box",
+   "x": -20.4,
+   "z": -9,
+   "w": 3.2,
+   "d": 2,
+   "y": 0,
+   "color": "#8d9fa8",
+   "look": "upturned baking tins, a staircase out of the sink onto the tap counter",
+   "h": 1.8,
+   "minor": true
+  },
+  {
+   "id": "stair02",
+   "label": "Baking-tin stairs",
+   "shape": "box",
+   "x": -20.4,
+   "z": -7,
+   "w": 3.2,
+   "d": 2,
+   "y": 0,
+   "color": "#9babb3",
+   "look": "upturned baking tins, a staircase out of the sink onto the tap counter",
+   "h": 1.2,
+   "minor": false
+  },
+  {
+   "id": "stair03",
+   "label": "Baking-tin stairs",
+   "shape": "box",
+   "x": -20.4,
+   "z": -5,
+   "w": 3.2,
+   "d": 2,
+   "y": 0,
+   "color": "#a9b7be",
+   "look": "upturned baking tins, a staircase out of the sink onto the tap counter",
+   "h": 0.6,
+   "minor": true
+  },
+  {
+   "id": "shelf0",
+   "label": "Spice shelf",
+   "shape": "box",
+   "x": -12,
+   "z": -18.6,
+   "w": 9.6,
+   "d": 3.8,
+   "y": 6.2,
+   "color": "#8a5a34",
+   "look": "teak shelf on iron brackets",
+   "h": 0.4
+  },
+  {
+   "id": "hull0",
+   "label": "Porthole wall",
+   "shape": "box",
+   "x": -12,
+   "z": -20.75,
+   "w": 9.6,
+   "d": 0.5,
+   "y": 3,
+   "color": "#3d6f94",
+   "look": "riveted ship wall up to just above the shelf, two round portholes with sea outside",
+   "h": 4.4,
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "jar0",
+   "label": "Salt jar",
+   "shape": "cyl",
+   "x": -12,
+   "z": -19,
+   "r": 0.85,
+   "y": 6.6,
+   "color": "#f4f4ef",
+   "look": "squat spice jar, low cover",
+   "h": 1.2,
+   "minor": true
+  },
+  {
+   "id": "pstack0",
+   "label": "Clean plates",
+   "shape": "cyl",
+   "x": -5.9,
+   "z": -19,
+   "r": 1.3,
+   "y": 3,
+   "color": "#fdfaf0",
+   "look": "stack of dinner plates with a blue line, a step up",
+   "h": 2.3
+  },
+  {
+   "id": "bottle0",
+   "label": "Lemon wash bottle",
+   "shape": "cyl",
+   "x": -27.9,
+   "z": -6.4,
+   "r": 1.4,
+   "y": 3,
+   "color": "#f5e04a",
+   "look": "chubby dish-wash bottle, flat cap",
+   "h": 3.2
+  },
+  {
+   "id": "brush0",
+   "label": "Scrub brush",
+   "shape": "box",
+   "x": -23.4,
+   "z": -4.6,
+   "w": 1.1,
+   "d": 3,
+   "y": 3,
+   "color": "#e9d3a1",
+   "look": "big wooden scrubbing brush standing on its side: full cover on the tap counter",
+   "h": 2.2,
+   "minor": true
+  },
+  {
+   "id": "sponge0",
+   "label": "Sponge raft",
+   "shape": "box",
+   "x": -13.2,
+   "z": -7.2,
+   "w": 4.4,
+   "d": 3.4,
+   "y": 0,
+   "color": "#ffd23f",
+   "look": "fat sponge, green scrub side on top: cover when dry, raft when wet",
+   "h": 1.8
+  },
+  {
+   "id": "pan0a",
+   "label": "Leaning pans",
+   "shape": "cyl",
+   "x": -9.6,
+   "z": -4,
+   "r": 1.5,
+   "y": 0,
+   "color": "#55626b",
+   "look": "the lowest pan of a leaning stack, handle pointing away",
+   "h": 1.2
+  },
+  {
+   "id": "pan0b",
+   "label": "Leaning pans",
+   "shape": "cyl",
+   "x": -8.2,
+   "z": -6.7,
+   "r": 1.5,
+   "y": 0,
+   "color": "#6f7f89",
+   "look": "the rest of the leaning pan stack: step up to the rack",
+   "h": 3,
+   "minor": true
+  },
+  {
+   "id": "leg0",
+   "label": "Rack leg",
+   "shape": "box",
+   "x": -4.7,
+   "z": -7,
+   "w": 0.5,
+   "d": 2,
+   "y": 0,
+   "color": "#dfe6e8",
+   "look": "wide wire leg with a cutlery holder, hides part of the tunnel mouth",
+   "h": 3,
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "towel0",
+   "label": "Tea towel",
+   "shape": "box",
+   "x": -12,
+   "z": -16.8,
+   "w": 6,
+   "d": 0.3,
+   "y": 3,
+   "color": "#e8635a",
+   "look": "striped towel hanging from the shelf down to the counter: a hideout behind it, open at both ends",
+   "h": 3.2,
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "egg0",
+   "label": "Egg cup",
+   "shape": "cyl",
+   "x": -2.6,
+   "z": -2.6,
+   "r": 0.75,
+   "y": 1.8,
+   "color": "#ffb3a0",
+   "look": "egg cup, the only low cover inside the last ring",
+   "h": 1.2,
+   "minor": true
+  },
+  {
+   "id": "plate0",
+   "label": "Standing plate",
+   "shape": "box",
+   "x": -2.6,
+   "z": -9,
+   "w": 0.5,
+   "d": 4.2,
+   "y": 3.6,
+   "color": "#4f8fc0",
+   "look": "big blue-rimmed plate standing in the rack",
+   "h": 2.8,
+   "no_stand": true,
+   "minor": true
+  },
+  {
+   "id": "sugar0",
+   "label": "Sugar lumps",
+   "shape": "box",
+   "x": -23,
+   "z": -20.3,
+   "w": 2.4,
+   "d": 1.5,
+   "y": 3.05,
+   "color": "#ffffff",
+   "look": "low cover beside the start, against snipers on the shelf",
+   "h": 1.3,
+   "minor": true
+  },
+  {
+   "id": "mug1a",
+   "label": "Tea Tin",
+   "shape": "box",
+   "x": 19.6,
+   "z": -17.5,
+   "w": 4.4,
+   "d": 0.5,
+   "y": 3,
+   "color": "#f2c230",
+   "look": "side of a square tin lying on its side, lid gone, gold stripes",
+   "h": 2.8,
+   "minor": false
+  },
+  {
+   "id": "mug1b",
+   "label": "Tea Tin",
+   "shape": "box",
+   "x": 19.6,
+   "z": -13.5,
+   "w": 4.4,
+   "d": 0.5,
+   "y": 3,
+   "color": "#f2c230",
+   "look": "side of a square tin lying on its side, lid gone, gold stripes",
+   "h": 2.8,
+   "minor": true
+  },
+  {
+   "id": "mug1r",
+   "label": "Tea Tin (roof)",
+   "shape": "box",
+   "x": 19.6,
+   "z": -15.5,
+   "w": 4.4,
+   "d": 4.5,
+   "y": 5.8,
+   "color": "#f2c230",
+   "look": "flat, with a gold stripe on the outside; you can stand on it",
+   "h": 0.5,
+   "minor": true
+  },
+  {
+   "id": "stair10",
+   "label": "Baking-tin stairs",
+   "shape": "box",
+   "x": 20.4,
+   "z": -11,
+   "w": 3.2,
+   "d": 2,
+   "y": 0,
+   "color": "#7f929c",
+   "look": "upturned baking tins, a staircase out of the sink onto the tap counter",
+   "h": 2.4,
+   "minor": true
+  },
+  {
+   "id": "stair11",
+   "label": "Baking-tin stairs",
+   "shape": "box",
+   "x": 20.4,
+   "z": -9,
+   "w": 3.2,
+   "d": 2,
+   "y": 0,
+   "color": "#8d9fa8",
+   "look": "upturned baking tins, a staircase out of the sink onto the tap counter",
+   "h": 1.8,
+   "minor": true
+  },
+  {
+   "id": "stair12",
+   "label": "Baking-tin stairs",
+   "shape": "box",
+   "x": 20.4,
+   "z": -7,
+   "w": 3.2,
+   "d": 2,
+   "y": 0,
+   "color": "#9babb3",
+   "look": "upturned baking tins, a staircase out of the sink onto the tap counter",
+   "h": 1.2,
+   "minor": false
+  },
+  {
+   "id": "stair13",
+   "label": "Baking-tin stairs",
+   "shape": "box",
+   "x": 20.4,
+   "z": -5,
+   "w": 3.2,
+   "d": 2,
+   "y": 0,
+   "color": "#a9b7be",
+   "look": "upturned baking tins, a staircase out of the sink onto the tap counter",
+   "h": 0.6,
+   "minor": true
+  },
+  {
+   "id": "shelf1",
+   "label": "Spice shelf",
+   "shape": "box",
+   "x": 12,
+   "z": -18.6,
+   "w": 9.6,
+   "d": 3.8,
+   "y": 6.2,
+   "color": "#8a5a34",
+   "look": "teak shelf on iron brackets",
+   "h": 0.4
+  },
+  {
+   "id": "hull1",
+   "label": "Porthole wall",
+   "shape": "box",
+   "x": 12,
+   "z": -20.75,
+   "w": 9.6,
+   "d": 0.5,
+   "y": 3,
+   "color": "#3d6f94",
+   "look": "riveted ship wall up to just above the shelf, two round portholes with sea outside",
+   "h": 4.4,
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "pstack1",
+   "label": "Clean plates",
+   "shape": "cyl",
+   "x": 5.9,
+   "z": -19,
+   "r": 1.3,
+   "y": 3,
+   "color": "#fdfaf0",
+   "look": "stack of dinner plates with a blue line, a step up",
+   "h": 2.3
+  },
+  {
+   "id": "bottle1",
+   "label": "Mint wash bottle",
+   "shape": "cyl",
+   "x": 27.9,
+   "z": -6.4,
+   "r": 1.4,
+   "y": 3,
+   "color": "#63d1a5",
+   "look": "chubby dish-wash bottle, flat cap",
+   "h": 3.2
+  },
+  {
+   "id": "brush1",
+   "label": "Scrub brush",
+   "shape": "box",
+   "x": 23.4,
+   "z": -4.6,
+   "w": 1.1,
+   "d": 3,
+   "y": 3,
+   "color": "#e9d3a1",
+   "look": "big wooden scrubbing brush standing on its side: full cover on the tap counter",
+   "h": 2.2,
+   "minor": true
+  },
+  {
+   "id": "sponge1",
+   "label": "Sponge raft",
+   "shape": "box",
+   "x": 13.2,
+   "z": -7.2,
+   "w": 4.4,
+   "d": 3.4,
+   "y": 0,
+   "color": "#ff9ec4",
+   "look": "fat sponge, green scrub side on top: cover when dry, raft when wet",
+   "h": 1.8
+  },
+  {
+   "id": "col1a",
+   "label": "Colander side",
+   "shape": "box",
+   "x": 7.0,
+   "z": -5.5,
+   "w": 0.4,
+   "d": 2.8,
+   "y": 0,
+   "color": "#f2a13c",
+   "look": "side of an upside-down enamel colander, full of little holes",
+   "h": 2.7,
+   "minor": true
+  },
+  {
+   "id": "col1b",
+   "label": "Colander side",
+   "shape": "box",
+   "x": 10.4,
+   "z": -5.5,
+   "w": 0.4,
+   "d": 2.8,
+   "y": 0,
+   "color": "#f2a13c",
+   "look": "side of an upside-down enamel colander, full of little holes",
+   "h": 2.7,
+   "minor": true
+  },
+  {
+   "id": "col1r",
+   "label": "Colander",
+   "shape": "cyl",
+   "x": 8.7,
+   "z": -5.5,
+   "r": 2.2,
+   "y": 2.7,
+   "color": "#f2a13c",
+   "look": "top of the upside-down colander: hide under it, or step from it to the rack",
+   "h": 0.5
+  },
+  {
+   "id": "leg1",
+   "label": "Rack leg",
+   "shape": "box",
+   "x": 4.7,
+   "z": -7,
+   "w": 0.5,
+   "d": 2,
+   "y": 0,
+   "color": "#dfe6e8",
+   "look": "wide wire leg with a cutlery holder, hides part of the tunnel mouth",
+   "h": 3,
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "towel1",
+   "label": "Tea towel",
+   "shape": "box",
+   "x": 12,
+   "z": -16.8,
+   "w": 6,
+   "d": 0.3,
+   "y": 3,
+   "color": "#f0c04a",
+   "look": "striped towel hanging from the shelf down to the counter: a hideout behind it, open at both ends",
+   "h": 3.2,
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "sugar1",
+   "label": "Butter block",
+   "shape": "box",
+   "x": 23,
+   "z": -20.3,
+   "w": 2.4,
+   "d": 1.5,
+   "y": 3.05,
+   "color": "#ffe27a",
+   "look": "low cover beside the start, against snipers on the shelf",
+   "h": 1.3,
+   "minor": true
+  },
+  {
+   "id": "mug2a",
+   "label": "Biscuit Tin",
+   "shape": "box",
+   "x": -19.6,
+   "z": 17.5,
+   "w": 4.4,
+   "d": 0.5,
+   "y": 3,
+   "color": "#d8574a",
+   "look": "side of a square tin lying on its side, lid gone, gold stripes",
+   "h": 2.8,
+   "minor": false
+  },
+  {
+   "id": "mug2b",
+   "label": "Biscuit Tin",
+   "shape": "box",
+   "x": -19.6,
+   "z": 13.5,
+   "w": 4.4,
+   "d": 0.5,
+   "y": 3,
+   "color": "#d8574a",
+   "look": "side of a square tin lying on its side, lid gone, gold stripes",
+   "h": 2.8,
+   "minor": true
+  },
+  {
+   "id": "mug2r",
+   "label": "Biscuit Tin (roof)",
+   "shape": "box",
+   "x": -19.6,
+   "z": 15.5,
+   "w": 4.4,
+   "d": 4.5,
+   "y": 5.8,
+   "color": "#d8574a",
+   "look": "flat, with a gold stripe on the outside; you can stand on it",
+   "h": 0.5,
+   "minor": true
+  },
+  {
+   "id": "stair20",
+   "label": "Baking-tin stairs",
+   "shape": "box",
+   "x": -20.4,
+   "z": 11,
+   "w": 3.2,
+   "d": 2,
+   "y": 0,
+   "color": "#7f929c",
+   "look": "upturned baking tins, a staircase out of the sink onto the tap counter",
+   "h": 2.4,
+   "minor": true
+  },
+  {
+   "id": "stair21",
+   "label": "Baking-tin stairs",
+   "shape": "box",
+   "x": -20.4,
+   "z": 9,
+   "w": 3.2,
+   "d": 2,
+   "y": 0,
+   "color": "#8d9fa8",
+   "look": "upturned baking tins, a staircase out of the sink onto the tap counter",
+   "h": 1.8,
+   "minor": true
+  },
+  {
+   "id": "stair22",
+   "label": "Baking-tin stairs",
+   "shape": "box",
+   "x": -20.4,
+   "z": 7,
+   "w": 3.2,
+   "d": 2,
+   "y": 0,
+   "color": "#9babb3",
+   "look": "upturned baking tins, a staircase out of the sink onto the tap counter",
+   "h": 1.2,
+   "minor": false
+  },
+  {
+   "id": "stair23",
+   "label": "Baking-tin stairs",
+   "shape": "box",
+   "x": -20.4,
+   "z": 5,
+   "w": 3.2,
+   "d": 2,
+   "y": 0,
+   "color": "#a9b7be",
+   "look": "upturned baking tins, a staircase out of the sink onto the tap counter",
+   "h": 0.6,
+   "minor": true
+  },
+  {
+   "id": "shelf2",
+   "label": "Spice shelf",
+   "shape": "box",
+   "x": -12,
+   "z": 18.6,
+   "w": 9.6,
+   "d": 3.8,
+   "y": 6.2,
+   "color": "#8a5a34",
+   "look": "teak shelf on iron brackets",
+   "h": 0.4
+  },
+  {
+   "id": "hull2",
+   "label": "Porthole wall",
+   "shape": "box",
+   "x": -12,
+   "z": 20.75,
+   "w": 9.6,
+   "d": 0.5,
+   "y": 3,
+   "color": "#3d6f94",
+   "look": "riveted ship wall up to just above the shelf, two round portholes with sea outside",
+   "h": 4.4,
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "pstack2",
+   "label": "Clean plates",
+   "shape": "cyl",
+   "x": -5.9,
+   "z": 19,
+   "r": 1.3,
+   "y": 3,
+   "color": "#fdfaf0",
+   "look": "stack of dinner plates with a blue line, a step up",
+   "h": 2.3
+  },
+  {
+   "id": "bottle2",
+   "label": "Mint wash bottle",
+   "shape": "cyl",
+   "x": -27.9,
+   "z": 6.4,
+   "r": 1.4,
+   "y": 3,
+   "color": "#63d1a5",
+   "look": "chubby dish-wash bottle, flat cap",
+   "h": 3.2
+  },
+  {
+   "id": "brush2",
+   "label": "Scrub brush",
+   "shape": "box",
+   "x": -23.4,
+   "z": 4.6,
+   "w": 1.1,
+   "d": 3,
+   "y": 3,
+   "color": "#e9d3a1",
+   "look": "big wooden scrubbing brush standing on its side: full cover on the tap counter",
+   "h": 2.2,
+   "minor": true
+  },
+  {
+   "id": "sponge2",
+   "label": "Sponge raft",
+   "shape": "box",
+   "x": -13.2,
+   "z": 7.2,
+   "w": 4.4,
+   "d": 3.4,
+   "y": 0,
+   "color": "#ffd23f",
+   "look": "fat sponge, green scrub side on top: cover when dry, raft when wet",
+   "h": 1.8
+  },
+  {
+   "id": "col2a",
+   "label": "Colander side",
+   "shape": "box",
+   "x": -7.0,
+   "z": 5.5,
+   "w": 0.4,
+   "d": 2.8,
+   "y": 0,
+   "color": "#a98be0",
+   "look": "side of an upside-down enamel colander, full of little holes",
+   "h": 2.7,
+   "minor": true
+  },
+  {
+   "id": "col2b",
+   "label": "Colander side",
+   "shape": "box",
+   "x": -10.4,
+   "z": 5.5,
+   "w": 0.4,
+   "d": 2.8,
+   "y": 0,
+   "color": "#a98be0",
+   "look": "side of an upside-down enamel colander, full of little holes",
+   "h": 2.7,
+   "minor": true
+  },
+  {
+   "id": "col2r",
+   "label": "Colander",
+   "shape": "cyl",
+   "x": -8.7,
+   "z": 5.5,
+   "r": 2.2,
+   "y": 2.7,
+   "color": "#a98be0",
+   "look": "top of the upside-down colander: hide under it, or step from it to the rack",
+   "h": 0.5
+  },
+  {
+   "id": "leg2",
+   "label": "Rack leg",
+   "shape": "box",
+   "x": -4.7,
+   "z": 7,
+   "w": 0.5,
+   "d": 2,
+   "y": 0,
+   "color": "#dfe6e8",
+   "look": "wide wire leg with a cutlery holder, hides part of the tunnel mouth",
+   "h": 3,
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "towel2",
+   "label": "Tea towel",
+   "shape": "box",
+   "x": -12,
+   "z": 16.8,
+   "w": 6,
+   "d": 0.3,
+   "y": 3,
+   "color": "#4d9bd1",
+   "look": "striped towel hanging from the shelf down to the counter: a hideout behind it, open at both ends",
+   "h": 3.2,
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "sugar2",
+   "label": "Soap bar",
+   "shape": "box",
+   "x": -23,
+   "z": 20.3,
+   "w": 2.4,
+   "d": 1.5,
+   "y": 3.05,
+   "color": "#f6b3cf",
+   "look": "low cover beside the start, against snipers on the shelf",
+   "h": 1.3,
+   "minor": true
+  },
+  {
+   "id": "mug3a",
+   "label": "Parrot Mug",
+   "shape": "box",
+   "x": 19.6,
+   "z": 17.5,
+   "w": 4.4,
+   "d": 0.5,
+   "y": 3,
+   "color": "#3aa37a",
+   "look": "side of a tipped-over enamel mug, its handle sticking up behind",
+   "h": 2.8,
+   "minor": false
+  },
+  {
+   "id": "mug3b",
+   "label": "Parrot Mug",
+   "shape": "box",
+   "x": 19.6,
+   "z": 13.5,
+   "w": 4.4,
+   "d": 0.5,
+   "y": 3,
+   "color": "#3aa37a",
+   "look": "side of a tipped-over enamel mug, its handle sticking up behind",
+   "h": 2.8,
+   "minor": true
+  },
+  {
+   "id": "mug3r",
+   "label": "Parrot Mug (roof)",
+   "shape": "box",
+   "x": 19.6,
+   "z": 15.5,
+   "w": 4.4,
+   "d": 4.5,
+   "y": 5.8,
+   "color": "#3aa37a",
+   "look": "round on the outside; you can stand on it",
+   "h": 0.5,
+   "minor": true
+  },
+  {
+   "id": "stair30",
+   "label": "Baking-tin stairs",
+   "shape": "box",
+   "x": 20.4,
+   "z": 11,
+   "w": 3.2,
+   "d": 2,
+   "y": 0,
+   "color": "#7f929c",
+   "look": "upturned baking tins, a staircase out of the sink onto the tap counter",
+   "h": 2.4,
+   "minor": true
+  },
+  {
+   "id": "stair31",
+   "label": "Baking-tin stairs",
+   "shape": "box",
+   "x": 20.4,
+   "z": 9,
+   "w": 3.2,
+   "d": 2,
+   "y": 0,
+   "color": "#8d9fa8",
+   "look": "upturned baking tins, a staircase out of the sink onto the tap counter",
+   "h": 1.8,
+   "minor": true
+  },
+  {
+   "id": "stair32",
+   "label": "Baking-tin stairs",
+   "shape": "box",
+   "x": 20.4,
+   "z": 7,
+   "w": 3.2,
+   "d": 2,
+   "y": 0,
+   "color": "#9babb3",
+   "look": "upturned baking tins, a staircase out of the sink onto the tap counter",
+   "h": 1.2,
+   "minor": false
+  },
+  {
+   "id": "stair33",
+   "label": "Baking-tin stairs",
+   "shape": "box",
+   "x": 20.4,
+   "z": 5,
+   "w": 3.2,
+   "d": 2,
+   "y": 0,
+   "color": "#a9b7be",
+   "look": "upturned baking tins, a staircase out of the sink onto the tap counter",
+   "h": 0.6,
+   "minor": true
+  },
+  {
+   "id": "shelf3",
+   "label": "Spice shelf",
+   "shape": "box",
+   "x": 12,
+   "z": 18.6,
+   "w": 9.6,
+   "d": 3.8,
+   "y": 6.2,
+   "color": "#8a5a34",
+   "look": "teak shelf on iron brackets",
+   "h": 0.4
+  },
+  {
+   "id": "hull3",
+   "label": "Porthole wall",
+   "shape": "box",
+   "x": 12,
+   "z": 20.75,
+   "w": 9.6,
+   "d": 0.5,
+   "y": 3,
+   "color": "#3d6f94",
+   "look": "riveted ship wall up to just above the shelf, two round portholes with sea outside",
+   "h": 4.4,
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "jar3",
+   "label": "Paprika jar",
+   "shape": "cyl",
+   "x": 12,
+   "z": 19,
+   "r": 0.85,
+   "y": 6.6,
+   "color": "#c43d27",
+   "look": "squat spice jar, low cover",
+   "h": 1.2,
+   "minor": true
+  },
+  {
+   "id": "pstack3",
+   "label": "Clean plates",
+   "shape": "cyl",
+   "x": 5.9,
+   "z": 19,
+   "r": 1.3,
+   "y": 3,
+   "color": "#fdfaf0",
+   "look": "stack of dinner plates with a blue line, a step up",
+   "h": 2.3
+  },
+  {
+   "id": "bottle3",
+   "label": "Lemon wash bottle",
+   "shape": "cyl",
+   "x": 27.9,
+   "z": 6.4,
+   "r": 1.4,
+   "y": 3,
+   "color": "#f5e04a",
+   "look": "chubby dish-wash bottle, flat cap",
+   "h": 3.2
+  },
+  {
+   "id": "brush3",
+   "label": "Scrub brush",
+   "shape": "box",
+   "x": 23.4,
+   "z": 4.6,
+   "w": 1.1,
+   "d": 3,
+   "y": 3,
+   "color": "#e9d3a1",
+   "look": "big wooden scrubbing brush standing on its side: full cover on the tap counter",
+   "h": 2.2,
+   "minor": true
+  },
+  {
+   "id": "sponge3",
+   "label": "Sponge raft",
+   "shape": "box",
+   "x": 13.2,
+   "z": 7.2,
+   "w": 4.4,
+   "d": 3.4,
+   "y": 0,
+   "color": "#ff9ec4",
+   "look": "fat sponge, green scrub side on top: cover when dry, raft when wet",
+   "h": 1.8
+  },
+  {
+   "id": "pan3a",
+   "label": "Leaning pans",
+   "shape": "cyl",
+   "x": 9.6,
+   "z": 4,
+   "r": 1.5,
+   "y": 0,
+   "color": "#55626b",
+   "look": "the lowest pan of a leaning stack, handle pointing away",
+   "h": 1.2
+  },
+  {
+   "id": "pan3b",
+   "label": "Leaning pans",
+   "shape": "cyl",
+   "x": 8.2,
+   "z": 6.7,
+   "r": 1.5,
+   "y": 0,
+   "color": "#6f7f89",
+   "look": "the rest of the leaning pan stack: step up to the rack",
+   "h": 3,
+   "minor": true
+  },
+  {
+   "id": "leg3",
+   "label": "Rack leg",
+   "shape": "box",
+   "x": 4.7,
+   "z": 7,
+   "w": 0.5,
+   "d": 2,
+   "y": 0,
+   "color": "#dfe6e8",
+   "look": "wide wire leg with a cutlery holder, hides part of the tunnel mouth",
+   "h": 3,
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "towel3",
+   "label": "Tea towel",
+   "shape": "box",
+   "x": 12,
+   "z": 16.8,
+   "w": 6,
+   "d": 0.3,
+   "y": 3,
+   "color": "#58b083",
+   "look": "striped towel hanging from the shelf down to the counter: a hideout behind it, open at both ends",
+   "h": 3.2,
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "egg3",
+   "label": "Egg cup",
+   "shape": "cyl",
+   "x": 2.6,
+   "z": 2.6,
+   "r": 0.75,
+   "y": 1.8,
+   "color": "#ffb3a0",
+   "look": "egg cup, the only low cover inside the last ring",
+   "h": 1.2,
+   "minor": true
+  },
+  {
+   "id": "plate3",
+   "label": "Standing plate",
+   "shape": "box",
+   "x": 2.6,
+   "z": 9,
+   "w": 0.5,
+   "d": 4.2,
+   "y": 3.6,
+   "color": "#4f8fc0",
+   "look": "big blue-rimmed plate standing in the rack",
+   "h": 2.8,
+   "no_stand": true,
+   "minor": true
+  },
+  {
+   "id": "sugar3",
+   "label": "Sugar lumps",
+   "shape": "box",
+   "x": 23,
+   "z": 20.3,
+   "w": 2.4,
+   "d": 1.5,
+   "y": 3.05,
+   "color": "#ffffff",
+   "look": "low cover beside the start, against snipers on the shelf",
+   "h": 1.3,
+   "minor": true
+  }
+ ],
+ "zones": [
+  {
+   "id": "chainP",
+   "label": "Lid chain",
+   "shape": "cyl",
+   "x": -12.6,
+   "z": -3.4,
+   "r": 0.12,
+   "y": 6.6,
+   "h": 7.6,
+   "effect": "looks only: you and food pass through it",
+   "color": "#c8d2d8",
+   "minor": true
+  },
+  {
+   "id": "waterP",
+   "label": "Flood water, Red Sink",
+   "shape": "box",
+   "x": -11,
+   "z": 0,
+   "w": 22,
+   "d": 24,
+   "y": 0,
+   "effect": "pink rose-soap water 1.5 m deep while this tap runs: 60% speed, no dash, no double jump, jumps of 2.2 m; puts fire out. A dashed outline until then. It ends at the rubber flap in the middle of each tunnel",
+   "color": "#e58fb4",
+   "minor": true
+  },
+  {
+   "id": "valveP",
+   "label": "Red Tap wheel: hit it with food",
+   "shape": "cyl",
+   "x": -27.6,
+   "z": 0,
+   "r": 2.2,
+   "y": 5,
+   "h": 1.8,
+   "effect": "switch: any food that hits floods the sink below this tap; a hit while it runs drains it again",
+   "color": "#d8483b",
+   "minor": true
+  },
+  {
+   "id": "plugP",
+   "label": "Plughole",
+   "shape": "cyl",
+   "x": -17.2,
+   "z": -3.1,
+   "r": 1.25,
+   "y": 0,
+   "h": 0.12,
+   "effect": "looks only: the water swirls down here",
+   "color": "#26323c",
+   "minor": true
+  },
+  {
+   "id": "rimXP",
+   "label": "Steel rim",
+   "shape": "box",
+   "x": -22.25,
+   "z": 0,
+   "w": 0.5,
+   "d": 24.5,
+   "y": 3,
+   "color": "#eef4f7",
+   "look": "",
+   "h": 0.1,
+   "effect": "looks only: shiny rolled edge, shows where the drop is",
+   "minor": true
+  },
+  {
+   "id": "chainS",
+   "label": "Lid chain",
+   "shape": "cyl",
+   "x": 12.6,
+   "z": 3.4,
+   "r": 0.12,
+   "y": 6.6,
+   "h": 7.6,
+   "effect": "looks only: you and food pass through it",
+   "color": "#c8d2d8",
+   "minor": true
+  },
+  {
+   "id": "waterS",
+   "label": "Flood water, Blue Sink",
+   "shape": "box",
+   "x": 11,
+   "z": 0,
+   "w": 22,
+   "d": 24,
+   "y": 0,
+   "effect": "clear blue water 1.5 m deep while this tap runs: 60% speed, no dash, no double jump, jumps of 2.2 m; puts fire out. A dashed outline until then. It ends at the rubber flap in the middle of each tunnel",
+   "color": "#3f93ea",
+   "minor": true
+  },
+  {
+   "id": "valveS",
+   "label": "Blue Tap wheel: hit it with food",
+   "shape": "cyl",
+   "x": 27.6,
+   "z": 0,
+   "r": 2.2,
+   "y": 5,
+   "h": 1.8,
+   "effect": "switch: any food that hits floods the sink below this tap; a hit while it runs drains it again",
+   "color": "#2f7fd0",
+   "minor": true
+  },
+  {
+   "id": "plugS",
+   "label": "Plughole",
+   "shape": "cyl",
+   "x": 17.2,
+   "z": 3.1,
+   "r": 1.25,
+   "y": 0,
+   "h": 0.12,
+   "effect": "looks only: the water swirls down here",
+   "color": "#26323c",
+   "minor": true
+  },
+  {
+   "id": "rimXS",
+   "label": "Steel rim",
+   "shape": "box",
+   "x": 22.25,
+   "z": 0,
+   "w": 0.5,
+   "d": 24.5,
+   "y": 3,
+   "color": "#eef4f7",
+   "look": "",
+   "h": 0.1,
+   "effect": "looks only: shiny rolled edge, shows where the drop is",
+   "minor": true
+  },
+  {
+   "id": "rimZN",
+   "label": "Steel rim",
+   "shape": "box",
+   "x": 0,
+   "z": -12.25,
+   "w": 44,
+   "d": 0.5,
+   "y": 3,
+   "color": "#eef4f7",
+   "look": "",
+   "h": 0.1,
+   "effect": "looks only: shiny rolled edge, shows where the drop is",
+   "minor": true
+  },
+  {
+   "id": "flapN",
+   "label": "Rubber flap",
+   "shape": "box",
+   "x": 0,
+   "z": -9,
+   "w": 0.3,
+   "d": 6,
+   "y": 0,
+   "color": "#3b4a57",
+   "look": "",
+   "h": 3,
+   "effect": "soft: striped rubber curtain in the middle of the tunnel. It holds the water back; Titans and food go through, eyes do not",
+   "minor": true
+  },
+  {
+   "id": "rimZS",
+   "label": "Steel rim",
+   "shape": "box",
+   "x": 0,
+   "z": 12.25,
+   "w": 44,
+   "d": 0.5,
+   "y": 3,
+   "color": "#eef4f7",
+   "look": "",
+   "h": 0.1,
+   "effect": "looks only: shiny rolled edge, shows where the drop is",
+   "minor": true
+  },
+  {
+   "id": "flapS",
+   "label": "Rubber flap",
+   "shape": "box",
+   "x": 0,
+   "z": 9,
+   "w": 0.3,
+   "d": 6,
+   "y": 0,
+   "color": "#3b4a57",
+   "look": "",
+   "h": 3,
+   "effect": "soft: striped rubber curtain in the middle of the tunnel. It holds the water back; Titans and food go through, eyes do not",
+   "minor": true
+  },
+  {
+   "id": "herb0",
+   "label": "Parsley pot",
+   "shape": "cyl",
+   "x": -9,
+   "z": -14.2,
+   "r": 1.5,
+   "y": 3,
+   "h": 2.2,
+   "effect": "soft: walk through it, it hides you",
+   "color": "#4caf50",
+   "minor": true
+  },
+  {
+   "id": "foam1",
+   "label": "Foam heap",
+   "shape": "cyl",
+   "x": 9.7,
+   "z": -10.3,
+   "r": 1.5,
+   "y": 0,
+   "h": 2.2,
+   "effect": "soft: a heap of soap bubbles that hides you; floats up with the water",
+   "color": "#ffffff",
+   "minor": true
+  },
+  {
+   "id": "herb1",
+   "label": "Parsley pot",
+   "shape": "cyl",
+   "x": 9,
+   "z": -14.2,
+   "r": 1.5,
+   "y": 3,
+   "h": 2.2,
+   "effect": "soft: walk through it, it hides you",
+   "color": "#4caf50",
+   "minor": true
+  },
+  {
+   "id": "foam2",
+   "label": "Foam heap",
+   "shape": "cyl",
+   "x": -9.7,
+   "z": 10.3,
+   "r": 1.5,
+   "y": 0,
+   "h": 2.2,
+   "effect": "soft: a heap of soap bubbles that hides you; floats up with the water",
+   "color": "#ffffff",
+   "minor": true
+  },
+  {
+   "id": "herb2",
+   "label": "Parsley pot",
+   "shape": "cyl",
+   "x": -9,
+   "z": 14.2,
+   "r": 1.5,
+   "y": 3,
+   "h": 2.2,
+   "effect": "soft: walk through it, it hides you",
+   "color": "#4caf50",
+   "minor": true
+  },
+  {
+   "id": "herb3",
+   "label": "Parsley pot",
+   "shape": "cyl",
+   "x": 9,
+   "z": 14.2,
+   "r": 1.5,
+   "y": 3,
+   "h": 2.2,
+   "effect": "soft: walk through it, it hides you",
+   "color": "#4caf50",
+   "minor": true
+  }
+ ],
+ "links": [],
+ "gimmick": {
+  "name": "Run the tap",
+  "what": "Each sink has its own tap. Hit its wheel with food and that sink fills to chest height for 9 s. Waders are slow (60%), cannot dash, and jump too low for the counter. Two sponges and the bowl float up as rafts, and the utensil in the glass jar bobs up to the top: this is the only way to get it. Hit the running tap again and it drains at once. The ship has one pump, so only one sink can be full at a time.",
+  "trigger": "Food hits the big wheel on a tap, from any side and any distance. The two wheels are 55 m apart; each sink sees both.",
+  "parts": [
+   "valveP",
+   "valveS",
+   "waterP",
+   "waterS",
+   "sponge0",
+   "sponge1",
+   "sponge2",
+   "sponge3",
+   "bowlP",
+   "bowlS",
+   "glassP",
+   "glassS"
+  ],
+  "timetable": {
+   "first": 5,
+   "warn": 1.5,
+   "on": 9,
+   "off": 9
+  },
+  "telegraph": "The wheel spins and squeaks, the hose arch shakes, and a thick dashed line with wave marks runs round the whole sink edge for 1.5 s while a thin stream starts. Then water and rafts rise together in 1 s. 2 s before the end the plug gurgles and the rafts wobble. The wheels have a letter (R or B) and a different shape, so colour is never the only sign. While the pump rests both wheels hang loose with a small clock ring that fills up.",
+  "advantage": [
+   "Prize hunter (short): only a full sink lets you have the jar's utensil. Wait in the bowl, hit the tap, ride up and step across: the high handles cover you from both long counters.",
+   "Hunted runner (mid): hit the tap, step on a sponge and ride it. Your chaser is left wading, without a dash, while you hop off onto the counter.",
+   "Sniper on the far counter (long): flood the sink a fight is in. Waders leave by the island, a raft or the tin stairs, never by the counter: aim there and wait.",
+   "Brawler (short): flood when somebody heals in the tunnel. His half fills up to the rubber flap, so he walks out at the dry end, where you are.",
+   "Burning player (any range): a flooded sink puts fire out at once. Your own tap is the cure for chili and the blow torch."
+  ],
+  "counter": "Move on the first squeak: 1.5 s is about 12 m of sprint, enough for the nearest sponge, stair or the island. If you do get wet, you can still hop onto a sponge, the bowl or the island. Or hit the running tap again (from 3 s after the water is up): it drains in 1 s. Rafts have no roof, so riders are targets. Running the other tap first locks this one until the pump has rested.",
+  "risk": "The wheel squeaks and everybody looks. Rafts and the utensil are there for your enemies too, and the food you threw is gone. When it drains, a rider ends up in the middle of the sink, the lowest place there is.",
+  "online": "One message per use: tap R or B, fill or drain, and the clock time. Everyone works out warning, water height and raft height from it. Two hits at once: the earlier clock time wins, then red. The room owner's word is final.",
+  "fallback": "With the tap switched off the utensils simply lie on top of the jars. Sponges are cover, the bowl is a low stage, and every place can be reached.",
+  "numbers": {
+   "damage": 0,
+   "push": 0,
+   "wade_speed": "60% (3.4 m/s walking, 5.1 sprinting)",
+   "wade_jump_m": 2.2,
+   "wade_double_jump": "none",
+   "wade_dash": "none",
+   "water_depth_m": 1.5,
+   "rise_seconds": 1,
+   "drain_seconds": 1,
+   "sponge_top_m": "1.8 dry, 2.4 wet",
+   "bowl_floor_m": "0.6 dry, 2.4 wet",
+   "jar_top_m": 3,
+   "drain_hit_after_seconds": 3,
+   "reset_seconds": 9,
+   "floor_share": "about 17% of all standing room"
+  }
+ },
+ "states": [
+  {
+   "name": "Red Sink full",
+   "hide": [],
+   "show": [],
+   "dy": {
+    "sponge0": 0.6,
+    "sponge2": 0.6,
+    "bowlP": 1.8,
+    "gripPN": 1.8,
+    "gripPS": 1.8
+   },
+   "move": {}
+  },
+  {
+   "name": "Blue Sink full",
+   "hide": [],
+   "show": [],
+   "dy": {
+    "sponge1": 0.6,
+    "sponge3": 0.6,
+    "bowlS": 1.8,
+    "gripSN": 1.8,
+    "gripSS": 1.8
+   },
+   "move": {}
+  }
+ ],
+ "spawns4": [
+  [
+   -26.5,
+   -17.5,
+   3.05
+  ],
+  [
+   26.5,
+   17.5,
+   3.05
+  ],
+  [
+   -26.5,
+   17.5,
+   3.05
+  ],
+  [
+   26.5,
+   -17.5,
+   3.05
+  ]
+ ],
+ "spawns2": [
+  [
+   -26.5,
+   -17.5,
+   3.05
+  ],
+  [
+   26.5,
+   17.5,
+   3.05
+  ]
+ ],
+ "food": [
+  {
+   "id": "c00",
+   "x": -25.5,
+   "z": -12.6,
+   "y": 3.05,
+   "tier": "common",
+   "refill": 7
+  },
+  {
+   "id": "c01",
+   "x": -13.5,
+   "z": -14.6,
+   "y": 3,
+   "tier": "common",
+   "refill": 9
+  },
+  {
+   "id": "c02",
+   "x": -13.2,
+   "z": -7.2,
+   "y": 1.8,
+   "tier": "common",
+   "refill": 10,
+   "why": "rides up with the sponge"
+  },
+  {
+   "id": "c10",
+   "x": 25.5,
+   "z": -12.6,
+   "y": 3.05,
+   "tier": "common",
+   "refill": 7
+  },
+  {
+   "id": "c11",
+   "x": 13.5,
+   "z": -14.6,
+   "y": 3,
+   "tier": "common",
+   "refill": 9
+  },
+  {
+   "id": "c12",
+   "x": 13.2,
+   "z": -7.2,
+   "y": 1.8,
+   "tier": "common",
+   "refill": 10,
+   "why": "rides up with the sponge"
+  },
+  {
+   "id": "c20",
+   "x": -25.5,
+   "z": 12.6,
+   "y": 3.05,
+   "tier": "common",
+   "refill": 7
+  },
+  {
+   "id": "c21",
+   "x": -13.5,
+   "z": 14.6,
+   "y": 3,
+   "tier": "common",
+   "refill": 9
+  },
+  {
+   "id": "c22",
+   "x": -13.2,
+   "z": 7.2,
+   "y": 1.8,
+   "tier": "common",
+   "refill": 10,
+   "why": "rides up with the sponge"
+  },
+  {
+   "id": "c30",
+   "x": 25.5,
+   "z": 12.6,
+   "y": 3.05,
+   "tier": "common",
+   "refill": 7
+  },
+  {
+   "id": "c31",
+   "x": 13.5,
+   "z": 14.6,
+   "y": 3,
+   "tier": "common",
+   "refill": 9
+  },
+  {
+   "id": "c32",
+   "x": 13.2,
+   "z": 7.2,
+   "y": 1.8,
+   "tier": "common",
+   "refill": 10,
+   "why": "rides up with the sponge"
+  },
+  {
+   "id": "cnP",
+   "x": -12.6,
+   "z": -3.4,
+   "y": 6.6,
+   "tier": "common",
+   "refill": 8,
+   "only": [
+    "ice",
+    "tomato",
+    "soda"
+   ],
+   "why": "on the hanging lid, right above the water they work best on"
+  },
+  {
+   "id": "utP",
+   "x": -18.2,
+   "z": 0,
+   "y": 3,
+   "tier": "utensil",
+   "refill": 20,
+   "why": "the flood is the key: it floats up in the glass jar and can only be taken while this sink is full. Dry, it lies behind glass for all to see"
+  },
+  {
+   "id": "ciP",
+   "x": 1.5,
+   "z": -3.6,
+   "y": 1.8,
+   "tier": "common",
+   "refill": 9
+  },
+  {
+   "id": "healP",
+   "x": -1.6,
+   "z": -9,
+   "y": 0,
+   "tier": "heal",
+   "refill": 22,
+   "why": "in the tunnel under the rack: two ways in, and this sink's flood reaches it"
+  },
+  {
+   "id": "cnS",
+   "x": 12.6,
+   "z": 3.4,
+   "y": 6.6,
+   "tier": "common",
+   "refill": 8,
+   "only": [
+    "ice",
+    "tomato",
+    "soda"
+   ],
+   "why": "on the hanging lid, right above the water they work best on"
+  },
+  {
+   "id": "utS",
+   "x": 18.2,
+   "z": 0,
+   "y": 3,
+   "tier": "utensil",
+   "refill": 20,
+   "why": "the flood is the key: it floats up in the glass jar and can only be taken while this sink is full. Dry, it lies behind glass for all to see"
+  },
+  {
+   "id": "ciS",
+   "x": -1.5,
+   "z": 3.6,
+   "y": 1.8,
+   "tier": "common",
+   "refill": 9
+  },
+  {
+   "id": "healS",
+   "x": 1.6,
+   "z": 9,
+   "y": 0,
+   "tier": "heal",
+   "refill": 22,
+   "why": "in the tunnel under the rack: two ways in, and this sink's flood reaches it"
+  },
+  {
+   "id": "powN",
+   "x": 0,
+   "z": -17.6,
+   "y": 6.6,
+   "tier": "power",
+   "refill": 18,
+   "only": [
+    "cucumber",
+    "watermelon"
+   ],
+   "why": "on the kettle, in everyone's view"
+  },
+  {
+   "id": "powS",
+   "x": 0,
+   "z": 17.6,
+   "y": 6.6,
+   "tier": "power",
+   "refill": 18,
+   "only": [
+    "cucumber",
+    "watermelon"
+   ],
+   "why": "on the stockpot, same as the kettle"
+  }
+ ],
+ "foodWeights": {
+  "tomato": 12,
+  "carrot": 12,
+  "banana": 11,
+  "soda": 10,
+  "ice": 12,
+  "blueberry": 9,
+  "grapes": 9,
+  "jelly": 5,
+  "cheese": 5,
+  "chili": 4,
+  "cookie": 4,
+  "cucumber": 4,
+  "watermelon": 3
+ },
+ "featuredFoods": [
+  {
+   "food": "ice",
+   "why": "Wet Titans stay frozen longer (1.8 s instead of 1.2), and a wader has nowhere to dodge. On a full sink the ice patch lies on top of the water as a short, slick path."
+  },
+  {
+   "food": "soda",
+   "why": "A soda jump takes you from the sink straight to a shelf, and its blast knocks raft riders into the water."
+  },
+  {
+   "food": "banana",
+   "why": "The tap key that comes back: it turns round at the wheel and flies home to your hand."
+  }
+ ],
+ "utensils": [
+  "ice-cream-machine",
+  "spoon",
+  "rolling-pin",
+  "whisk",
+  "blender",
+  "peeler",
+  "toaster"
+ ],
+ "spots": {
+  "hide": [
+   {
+    "label": "Inside the Captain's Mug",
+    "at": [
+     -19.5,
+     -15.5,
+     3
+    ],
+    "why": "Roof and two walls, open at both ends; a bouncing food reaches right through."
+   },
+   {
+    "label": "Inside the Biscuit Tin",
+    "at": [
+     -19.5,
+     15.5,
+     3
+    ],
+    "why": "Same on the stockpot side; listen for steps on the roof."
+   },
+   {
+    "label": "Kettle tunnel corner",
+    "at": [
+     1.5,
+     -6.7,
+     0
+    ],
+    "why": "Dark corner against the island wall: rack leg on one side, rubber flap on the other. The Blue Tap floods it."
+   },
+   {
+    "label": "Pot tunnel corner",
+    "at": [
+     -1.5,
+     6.7,
+     0
+    ],
+    "why": "The same corner on the stockpot side. People walk straight through the flap, and the Red Tap floods it."
+   },
+   {
+    "label": "Under the colander",
+    "at": [
+     8.7,
+     -5.5,
+     0
+    ],
+    "why": "Roof and two sides, open at both ends, in the middle of the sink. The worst place to be when the tap runs."
+   },
+   {
+    "label": "Behind the tea towel",
+    "at": [
+     12.5,
+     -18.6,
+     3
+    ],
+    "why": "Shelf above, ship wall behind, towel in front. Out to the left or right; feet on planks give you away."
+   },
+   {
+    "label": "In the foam heap",
+    "at": [
+     -9.7,
+     10.3,
+     0
+    ],
+    "soft": true,
+    "why": "Bubbles at the tunnel mouth. Any splash hits you in there."
+   },
+   {
+    "label": "In the parsley",
+    "at": [
+     -9,
+     14.2,
+     3
+    ],
+    "soft": true,
+    "why": "Beside the rack bridge, good for an ambush; any splash hits you."
+   }
+  ],
+  "run": [
+   {
+    "label": "Rim Run",
+    "path": [
+     [
+      -25,
+      -12,
+      3.05
+     ],
+     [
+      -25.2,
+      0,
+      3
+     ],
+     [
+      -25,
+      12,
+      3.05
+     ],
+     [
+      -20,
+      15.5,
+      3
+     ],
+     [
+      -10,
+      14,
+      3
+     ],
+     [
+      0,
+      13.6,
+      3
+     ],
+     [
+      10,
+      14,
+      3
+     ],
+     [
+      20,
+      15.5,
+      3
+     ],
+     [
+      25,
+      12,
+      3.05
+     ],
+     [
+      25.2,
+      0,
+      3
+     ],
+     [
+      25,
+      -12,
+      3.05
+     ],
+     [
+      20,
+      -15.5,
+      3
+     ],
+     [
+      10,
+      -14,
+      3
+     ],
+     [
+      0,
+      -13.6,
+      3
+     ],
+     [
+      -10,
+      -14,
+      3
+     ],
+     [
+      -20,
+      -15.5,
+      3
+     ],
+     [
+      -25,
+      -12,
+      3.05
+     ]
+    ],
+    "why": "The full round of the counter, through two mugs and two tins and under both spouts. Every corner breaks the view."
+   },
+   {
+    "label": "The Eight",
+    "path": [
+     [
+      0,
+      -9.8,
+      0
+     ],
+     [
+      -10,
+      -10.4,
+      0
+     ],
+     [
+      -15.6,
+      -10.3,
+      0
+     ],
+     [
+      -17.1,
+      -7,
+      0
+     ],
+     [
+      -17.1,
+      -3.5,
+      0
+     ],
+     [
+      -16.7,
+      0,
+      0
+     ],
+     [
+      -17.1,
+      3.5,
+      0
+     ],
+     [
+      -17.1,
+      7,
+      0
+     ],
+     [
+      -15.6,
+      10.3,
+      0
+     ],
+     [
+      -10,
+      10.4,
+      0
+     ],
+     [
+      0,
+      9.8,
+      0
+     ],
+     [
+      10,
+      10.4,
+      0
+     ],
+     [
+      15.6,
+      10.3,
+      0
+     ],
+     [
+      17.1,
+      7,
+      0
+     ],
+     [
+      17.1,
+      3.5,
+      0
+     ],
+     [
+      16.7,
+      0,
+      0
+     ],
+     [
+      17.1,
+      -3.5,
+      0
+     ],
+     [
+      17.1,
+      -7,
+      0
+     ],
+     [
+      15.6,
+      -10.3,
+      0
+     ],
+     [
+      10,
+      -10.4,
+      0
+     ],
+     [
+      0,
+      -9.8,
+      0
+     ]
+    ],
+    "why": "The low line through both sinks and both tunnels, behind every sponge. Fastest on the map until somebody runs a tap."
+   }
+  ],
+  "snipe": [
+   {
+    "label": "Salt Shelf",
+    "at": [
+     -10,
+     -17.6,
+     6.6
+    ],
+    "ways_up": "Clean plates, the mug's roof, or over the kettle lid",
+    "beaten_by": "People come unseen behind the tea towel under the shelf; one small jar is the only cover, and the next shelf shoots straight along yours."
+   },
+   {
+    "label": "Paprika Shelf",
+    "at": [
+     10,
+     17.6,
+     6.6
+    ],
+    "ways_up": "Clean plates, the mug's roof, or over the stockpot lid",
+    "beaten_by": "The same: a splash from below, a soda jump, or someone over the pot."
+   },
+   {
+    "label": "Red Diving Board",
+    "at": [
+     -20,
+     0,
+     8.6
+    ],
+    "ways_up": "Wash bottle then jump, from both sides; or a double jump from the tap counter",
+    "beaten_by": "No cover at all and the narrowest perch: any push drops you in the sink."
+   }
+  ],
+  "jump": [
+   {
+    "label": "High Line, kettle side",
+    "path": [
+     [
+      -25,
+      -14,
+      3.05
+     ],
+     [
+      -19.6,
+      -15.5,
+      6.3
+     ],
+     [
+      -15,
+      -17.8,
+      6.6
+     ],
+     [
+      -7.9,
+      -17.8,
+      6.6
+     ],
+     [
+      -2,
+      -17.6,
+      6.6
+     ],
+     [
+      2,
+      -17.6,
+      6.6
+     ],
+     [
+      7.9,
+      -17.8,
+      6.6
+     ],
+     [
+      15,
+      -17.8,
+      6.6
+     ],
+     [
+      19.6,
+      -15.5,
+      6.3
+     ],
+     [
+      25,
+      -14,
+      3.05
+     ]
+    ],
+    "leads_to": "The power food on the kettle, and the shortest way along that side"
+   },
+   {
+    "label": "High Line, pot side",
+    "path": [
+     [
+      25,
+      14,
+      3.05
+     ],
+     [
+      19.6,
+      15.5,
+      6.3
+     ],
+     [
+      15,
+      17.8,
+      6.6
+     ],
+     [
+      7.9,
+      17.8,
+      6.6
+     ],
+     [
+      2,
+      17.6,
+      6.6
+     ],
+     [
+      -2,
+      17.6,
+      6.6
+     ],
+     [
+      -7.9,
+      17.8,
+      6.6
+     ],
+     [
+      -15,
+      17.8,
+      6.6
+     ],
+     [
+      -19.6,
+      15.5,
+      6.3
+     ],
+     [
+      -25,
+      14,
+      3.05
+     ]
+    ],
+    "leads_to": "The power food on the stockpot"
+   },
+   {
+    "label": "The Diver",
+    "path": [
+     [
+      -27,
+      -9,
+      3
+     ],
+     [
+      -27.9,
+      -6.4,
+      6.2
+     ],
+     [
+      -22,
+      0,
+      8.6
+     ],
+     [
+      -18.6,
+      0,
+      8.6
+     ],
+     [
+      -12.6,
+      -3.4,
+      6.6
+     ],
+     [
+      -5.2,
+      -3,
+      1.8
+     ]
+    ],
+    "leads_to": "The water food on the hanging lid, then a dive to the island: over the whole sink with dry feet"
+   },
+   {
+    "label": "The Ferry",
+    "path": [
+     [
+      -23,
+      0,
+      3
+     ],
+     [
+      -18.2,
+      0,
+      3
+     ],
+     [
+      -13,
+      0,
+      0.6
+     ],
+     [
+      -7.8,
+      0,
+      0.6
+     ],
+     [
+      -5,
+      0,
+      1.8
+     ]
+    ],
+    "leads_to": "Tap counter, jar, bowl, island: nearly level while the sink is full, and the utensil is on the way"
+   },
+   {
+    "label": "Stepping Sponges",
+    "path": [
+     [
+      13.2,
+      -13,
+      3
+     ],
+     [
+      13.2,
+      -7.2,
+      1.8
+     ],
+     [
+      13,
+      0,
+      0.6
+     ],
+     [
+      13.2,
+      7.2,
+      1.8
+     ],
+     [
+      13.2,
+      13,
+      3
+     ]
+    ],
+    "leads_to": "Across the Blue Sink in four hops of about 3 m; dry feet while it is full, a wet slip if you miss"
+   },
+   {
+    "label": "Pan Stairs",
+    "path": [
+     [
+      -13.2,
+      -7.2,
+      1.8
+     ],
+     [
+      -9.6,
+      -4,
+      1.2
+     ],
+     [
+      -8.2,
+      -6.7,
+      3
+     ],
+     [
+      -4,
+      -8,
+      3.6
+     ],
+     [
+      -3,
+      -13,
+      3
+     ]
+    ],
+    "leads_to": "Up onto the rack bridge, out of a filling sink, and on to the kettle"
+   }
+  ]
+ },
+ "ranges": {
+  "short": {
+   "where": "The tunnels under the racks, and the colander: a roof, two ends, no room to dodge",
+   "from": [
+    -3.5,
+    -10,
+    0
+   ],
+   "to": [
+    3.5,
+    -10.5,
+    0
+   ],
+   "who_wins": "Grapes, blueberry and cheese; the flap in the middle hides who is coming",
+   "how_to_beat": "Throw a splash in at the end, go round over the rack and drop in behind them, or flood their half"
+  },
+  "mid": {
+   "where": "Inside one sink, between bowl, sponges, pans, colander and tin stairs",
+   "from": [
+    -17,
+    -3,
+    0
+   ],
+   "to": [
+    -8.9,
+    3.6,
+    0
+   ],
+   "who_wins": "Tomato, banana, ice and soda over the low bowl",
+   "how_to_beat": "Take the counter above, or run the tap while they are down there"
+  },
+  "long": {
+   "where": "The two long counters, from mug to tin past the rack",
+   "from": [
+    -14,
+    -13.4,
+    3
+   ],
+   "to": [
+    14,
+    -13.4,
+    3
+   ],
+   "who_wins": "Carrot and cucumber: 28 m, straight, nothing low in the line",
+   "how_to_beat": "Come up by a sponge, out of the parsley or off the rack: three side ways on each half"
+  }
+ },
+ "soap": {
+  "x": 0,
+  "z": 0,
+  "start": 36,
+  "why": "Ends on the draining island: flat, solid, never wet, the same run for everybody, two egg cups to dodge round. Last useful tap call: about 33 s. The ring is then about 9 m wide from its middle, and the water closes one side of the island just as people arrive. After that the island decides it dry. Keep one food for that call."
+ },
+ "callouts": [
+  {
+   "label": "Red Tap",
+   "x": -27,
+   "z": 3.2
+  },
+  {
+   "label": "Blue Tap",
+   "x": 27,
+   "z": 3.2
+  },
+  {
+   "label": "Salt Shelf",
+   "x": -12,
+   "z": -21.4
+  },
+  {
+   "label": "Paprika Shelf",
+   "x": 12,
+   "z": 22.6
+  },
+  {
+   "label": "Island",
+   "x": 0,
+   "z": 0.6
+  },
+  {
+   "label": "Kettle Rack",
+   "x": 0,
+   "z": -10.9
+  },
+  {
+   "label": "Pot Rack",
+   "x": 0,
+   "z": 11.9
+  },
+  {
+   "label": "Captain's Mug",
+   "x": -21,
+   "z": -12
+  },
+  {
+   "label": "Parrot Mug",
+   "x": 21,
+   "z": 13.1
+  },
+  {
+   "label": "Colander",
+   "x": 9.2,
+   "z": -2.9
+  }
+ ],
+ "how_to_win": [
+  "Keep one cheap food for the tap. Water that comes when YOU want it is worth more than one more splash. A banana even comes back.",
+  "Hear the squeak? Get on a sponge, not out of the sink: you come up nearly level with the counter.",
+  "Want the jar's utensil? Be in the bowl BEFORE the water comes, or someone on the tap counter hops over first.",
+  "Save a food for 33 s: flood one side of the island and everybody comes in from the other.",
+  "The shelves see far but hide little. Two shots, then move on over the kettle."
+ ],
+ "a_round": "0 s: four Titans drop on the trays. Mia grabs a banana beside her mug, Bo runs through his tin to the shelf. 6 s: Bo is up on the shelf beside the kettle and hits Zed on the tin stairs. 11 s: Zed ducks into the tunnel and heals; the soap starts to creep in. 14 s: Mia stands in the red bowl and throws the banana at the Red Tap: squeak, dashed line, and the banana flies home. 16.5 s: the sink is full. Zed wades out of the tunnel, no dash, makes for the stairs; Bo is waiting for that: out. 18 s: Mia steps from the bowl to the glass jar: the peeler is hers. 20 s: Kim hits the running tap, the sink drains, and Mia is down on the steel. She runs up the pans to the rack. 27 s: Kim comes along the High Line with a cucumber and blows Bo off the shelf. 33 s: Kim floods the Blue Sink behind her and hops to the island. 39 s: soap all round, two egg cups between them. 42 s: Kim jumps, Mia waits for the landing and throws three peeled carrots. 44 s: point for Mia, and she keeps the peeler for the next round.",
+ "two_players": "Starts on opposite trays (A and B), which are exact half-turns of each other. Everything stays, but half of the common food spots rest (one of each pair), so you meet sooner at the jars. The pump rests 8 s instead of 9.",
+ "bots": "Each raft has two fixed shapes for the walking net, down and up, switched on and off; bots never plan on one that is moving. Water costs them 2.5 times more than floor. On the squeak a bot in that sink goes to the nearest stairs or island side. A bot with a spare common food and a clear view runs a tap when an enemy (and not itself) is in that sink, at most once every 20 s, and misses now and then. It drains a tap only if it is wading itself. Bots do not use the sponge and bowl hops, the jar, the lid or the diving board; only the best ones use the High Line.",
+ "build_notes": "ORDER: 1 floors and tin stairs, 2 pots, mugs, tins, racks, 3 food and starts, 4 head clamp, 5 water and wading, 6 rafts and jars, 7 looks. EXISTS: water (puts fire out), parts that switch on and off, lifts worked out from the clock, ice rink. NEW: switch hit by food (shared with other maps; a banana turns to its way back when it hits one). WADING must not use the normal slow: being Wet clears and blocks every slow. Give actors.js its own numbers worked out from depth: when feet are more than 0.6 m under water, speed x0.6, jump speed 9.4 m/s (2.2 m), no dash, no double jump. HEIGHTS are chosen round the engine's 0.6 m step-up: a wader lands on up to 2.8 m. So rafts at 2.4 and the island at 1.8 work, the counter and the jar at 3.0 do not, and a raft rider just steps up to both. Keep these numbers together. HEAD CLAMP needed in actors.js: stop an upward jump at the underside of a solid, or a jump behind the towel, in the mugs, tunnels and colander or under the lid slides you out sideways. RAFTS: bowl and its two handles are one group; jar and lid stay fixed. The gap under a raised sponge is 0.6 m and under the bowl 1.8 m, less than a body, so nobody can be under one when it comes down. Loose food floats; food on sponges rides along. THE JAR'S UTENSIL can be picked up only from water-up to drain start; its spot is on top, the dry one is a picture behind glass. Water stops at the rubber flap at x = 0 in both tunnels. WALKING NET: two fixed shapes per raft, see bots. Set the map's top to 1.8 (the island). SOAP RING: on this map show only the tall bubble wall, white with an orange edge, not the flat line on the floor (floors lie at 0, 1.8 and 3); the flood is smooth pink (red tap) or blue water without a foam edge, so nobody mixes them up. Mugs, bowl, colander, hose arch and the rounded sink corners are boxes and cylinders underneath with round pictures on top. Chains, rims and plugholes are looks only. SYMMETRY: half-turn. Within each sink one side has the leaning pans, the other the colander and foam, so you always know where you are; starts 1 and 2 are on the pan sides, 3 and 4 on the colander sides, and their runs to food, prizes and island are equal.",
+ "balance_risks": [
+  "Most players who hear the squeak will get out; the flood mainly decides where they come out. If nobody ever gets caught, give it a 1.2 s warning; if waders lose more than 60% of their fights, wading goes to 70%.",
+  "The High Line could be safe for too long: take the spice jars away first, then lower the shelves by half a metre.",
+  "Both heals lie in the tunnels: if people camp there, one heal moves to the island.",
+  "Whoever runs the tap may lose the jar to somebody waiting on the tap counter. If that happens too often, move the jar 1 m towards the bowl.",
+  "Two players could keep both taps busy: the shared pump and its 9 s rest are the brake, raise to 12 s if needed."
+ ]
+}

@@ -1,0 +1,3197 @@
+{
+ "n": 2,
+ "id": "lazy-susan",
+ "name": "The Lazy Susan",
+ "setting": "a big round banquet table with many dishes",
+ "tagline": "Ride the table. Hit a brass bumper: it turns back and serves the food!",
+ "story": "The family party went out to the balcony for the fireworks and left forty dishes behind. Somebody gave the lazy Susan one last push, and the smallest guests took over the table.",
+ "skeleton": "ring in a ring: outer road, turning inner ring and red middle, tied together by eight openings (round silhouette)",
+ "backdrop": "#4a3350",
+ "palette": [
+  "#f4e6cf",
+  "#f2b632",
+  "#7fc9b4",
+  "#8e2f4a",
+  "#cfd9e2",
+  "#d9924a"
+ ],
+ "floors": [
+  {
+   "id": "rim",
+   "label": "Gold table rim",
+   "shape": "cyl",
+   "x": 0,
+   "z": 0,
+   "r": 31.6,
+   "y": -0.05,
+   "thick": 2.2,
+   "color": "#f2b632",
+   "look": "bright gold braid all round the edge: past it you fall"
+  },
+  {
+   "id": "table",
+   "label": "Banquet table",
+   "shape": "cyl",
+   "x": 0,
+   "z": 0,
+   "r": 30.7,
+   "y": 0,
+   "thick": 2,
+   "color": "#f4e6cf",
+   "look": "ivory tablecloth, faint woven vine pattern, a few crumbs, wine rings and a gold stitched circle 1.5 m outside the glass"
+  },
+  {
+   "id": "susan",
+   "label": "Lazy Susan",
+   "shape": "cyl",
+   "x": 0,
+   "z": 0,
+   "r": 15,
+   "y": 0.4,
+   "thick": 0.4,
+   "color": "#7fc9b4",
+   "look": "jade glass disc with a gold lip and eight big arrow inlays that point the way it turns"
+  },
+  {
+   "id": "hub",
+   "label": "Red Middle",
+   "shape": "cyl",
+   "x": 0,
+   "z": 0,
+   "r": 5,
+   "y": 0.44,
+   "thick": 0.44,
+   "color": "#8e2f4a",
+   "look": "dark red enamel plate with a gold ring: never turns"
+  },
+  {
+   "id": "setting_se",
+   "label": "Dinner plate",
+   "shape": "cyl",
+   "x": 20.6,
+   "z": 18.6,
+   "r": 3.5,
+   "y": 0.05,
+   "thick": 0.05,
+   "color": "#f7b7a3",
+   "look": "a flat dinner plate painted into a place setting, one colour for each start"
+  },
+  {
+   "id": "setting_sw",
+   "label": "Dinner plate",
+   "shape": "cyl",
+   "x": -20.6,
+   "z": 18.6,
+   "r": 3.5,
+   "y": 0.05,
+   "thick": 0.05,
+   "color": "#9fc7ea",
+   "look": "a flat dinner plate painted into a place setting, one colour for each start"
+  },
+  {
+   "id": "setting_nw",
+   "label": "Dinner plate",
+   "shape": "cyl",
+   "x": -20.6,
+   "z": -18.6,
+   "r": 3.5,
+   "y": 0.05,
+   "thick": 0.05,
+   "color": "#f6d98a",
+   "look": "a flat dinner plate painted into a place setting, one colour for each start"
+  },
+  {
+   "id": "setting_ne",
+   "label": "Dinner plate",
+   "shape": "cyl",
+   "x": 20.6,
+   "z": -18.6,
+   "r": 3.5,
+   "y": 0.05,
+   "thick": 0.05,
+   "color": "#b9dca0",
+   "look": "a flat dinner plate painted into a place setting, one colour for each start"
+  },
+  {
+   "id": "tray_se",
+   "label": "Silver tray",
+   "shape": "box",
+   "x": 23,
+   "z": 9.6,
+   "w": 8,
+   "d": 6,
+   "y": 3.2,
+   "thick": 0.4,
+   "color": "#cfd9e2",
+   "look": "polished tray with a raised edge, resting on glasses"
+  },
+  {
+   "id": "tray_sw",
+   "label": "Bread board",
+   "shape": "box",
+   "x": -23,
+   "z": 9.6,
+   "w": 8,
+   "d": 6,
+   "y": 3.2,
+   "thick": 0.4,
+   "color": "#b9783f",
+   "look": "oak board on jam jars"
+  },
+  {
+   "id": "tray_nw",
+   "label": "Silver tray",
+   "shape": "box",
+   "x": -23,
+   "z": -9.6,
+   "w": 8,
+   "d": 6,
+   "y": 3.2,
+   "thick": 0.4,
+   "color": "#cfd9e2",
+   "look": "polished tray with a raised edge, resting on glasses"
+  },
+  {
+   "id": "tray_ne",
+   "label": "Bread board",
+   "shape": "box",
+   "x": 23,
+   "z": -9.6,
+   "w": 8,
+   "d": 6,
+   "y": 3.2,
+   "thick": 0.4,
+   "color": "#b9783f",
+   "look": "oak board on jam jars"
+  },
+  {
+   "id": "bridge_s",
+   "label": "Baguette Bridge",
+   "shape": "box",
+   "x": 0,
+   "z": 23.55,
+   "w": 3.2,
+   "d": 5.7,
+   "y": 3.25,
+   "thick": 0.5,
+   "color": "#d9924a",
+   "look": "a split baguette laid from the tureen to the ice bucket, crumbs falling when someone runs on it"
+  },
+  {
+   "id": "bridge_n",
+   "label": "Breadstick Bridge",
+   "shape": "box",
+   "x": 0,
+   "z": -23.55,
+   "w": 3.2,
+   "d": 5.7,
+   "y": 3.25,
+   "thick": 0.5,
+   "color": "#c9a25a",
+   "look": "a raft of breadsticks tied with a chive"
+  }
+ ],
+ "solids": [
+  {
+   "id": "puff1",
+   "label": "Cream puff tower",
+   "shape": "cyl",
+   "x": -23.2,
+   "z": 0,
+   "r": 3.6,
+   "y": 0.0,
+   "h": 1.8,
+   "color": "#e0a04f",
+   "look": "rows of golden cream puffs with caramel threads"
+  },
+  {
+   "id": "puff2",
+   "label": "Puff tier",
+   "shape": "cyl",
+   "x": -23.2,
+   "z": 0,
+   "r": 3.2,
+   "y": 1.8,
+   "h": 1.8,
+   "color": "#e9b365",
+   "look": "rows of golden cream puffs with caramel threads",
+   "minor": true
+  },
+  {
+   "id": "puff3",
+   "label": "Puff tier",
+   "shape": "cyl",
+   "x": -23.2,
+   "z": 0,
+   "r": 1.4,
+   "y": 3.6,
+   "h": 1.8,
+   "color": "#f0c67f",
+   "look": "rows of golden cream puffs with caramel threads",
+   "minor": true
+  },
+  {
+   "id": "puff4",
+   "label": "Puff on top",
+   "shape": "cyl",
+   "x": -23.2,
+   "z": 0,
+   "r": 0.8,
+   "y": 5.4,
+   "h": 1.8,
+   "color": "#fff0d2",
+   "look": "rows of golden cream puffs with caramel threads",
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "cake1",
+   "label": "Cake tower",
+   "shape": "cyl",
+   "x": 23.2,
+   "z": 0,
+   "r": 3.6,
+   "y": 0,
+   "h": 1.8,
+   "color": "#f29cb0",
+   "look": "bottom tier of a pink celebration cake, piped cream swags"
+  },
+  {
+   "id": "cake2",
+   "label": "Cake tier",
+   "shape": "cyl",
+   "x": 23.2,
+   "z": 0,
+   "r": 3.2,
+   "y": 1.8,
+   "h": 1.8,
+   "color": "#fbe3ea",
+   "minor": true,
+   "look": "white icing"
+  },
+  {
+   "id": "cake3",
+   "label": "Cake tier",
+   "shape": "cyl",
+   "x": 23.2,
+   "z": 0,
+   "r": 1.4,
+   "y": 3.6,
+   "h": 1.8,
+   "color": "#f29cb0",
+   "minor": true,
+   "look": "pink icing"
+  },
+  {
+   "id": "cake4",
+   "label": "Candle",
+   "shape": "cyl",
+   "x": 23.2,
+   "z": 0,
+   "r": 0.8,
+   "y": 5.4,
+   "h": 3,
+   "color": "#ffe9a8",
+   "minor": true,
+   "no_stand": true,
+   "look": "one fat birthday candle with a calm flame: the landmark of the map"
+  },
+  {
+   "id": "napkin_se",
+   "label": "Napkin wall",
+   "shape": "box",
+   "x": 19.5,
+   "z": 9.6,
+   "w": 0.9,
+   "d": 5.4,
+   "y": 0,
+   "h": 2.8,
+   "color": "#c44f6b",
+   "look": "a starched red napkin folded into a wall"
+  },
+  {
+   "id": "screen_se",
+   "label": "Wall fold",
+   "shape": "box",
+   "x": 21.3,
+   "z": 12.25,
+   "w": 2.7,
+   "d": 0.6,
+   "y": 0,
+   "h": 2.8,
+   "color": "#c44f6b",
+   "minor": true,
+   "look": "the folded end of the same wall"
+  },
+  {
+   "id": "leg1_se",
+   "label": "Wine glass",
+   "shape": "cyl",
+   "x": 26.5,
+   "z": 7.2,
+   "r": 0.5,
+   "y": 0,
+   "h": 2.8,
+   "color": "#dceaf0",
+   "minor": true,
+   "look": "holds up the corner of the tray"
+  },
+  {
+   "id": "leg2_se",
+   "label": "Wine glass",
+   "shape": "cyl",
+   "x": 26.5,
+   "z": 12,
+   "r": 0.5,
+   "y": 0,
+   "h": 2.8,
+   "color": "#dceaf0",
+   "minor": true,
+   "look": "holds up the corner of the tray"
+  },
+  {
+   "id": "sugar1_se",
+   "label": "Sugar cube",
+   "shape": "box",
+   "x": 25.2,
+   "z": 15.4,
+   "w": 2,
+   "d": 2,
+   "y": 0,
+   "h": 1.1,
+   "color": "#ffffff",
+   "minor": true,
+   "look": "rough white sugar"
+  },
+  {
+   "id": "sugar2_se",
+   "label": "Sugar stack",
+   "shape": "box",
+   "x": 22.9,
+   "z": 14,
+   "w": 2.2,
+   "d": 2,
+   "y": 0,
+   "h": 2.2,
+   "color": "#fff7ea",
+   "minor": true,
+   "look": "two cubes high"
+  },
+  {
+   "id": "jar_se",
+   "label": "Water jug",
+   "shape": "cyl",
+   "x": 16.2,
+   "z": 15,
+   "r": 2.1,
+   "y": 0,
+   "h": 4.3,
+   "color": "#8fd0e8",
+   "look": "fat blue glass jug, lemon slices inside"
+  },
+  {
+   "id": "lid_se",
+   "label": "Jug lid",
+   "shape": "cyl",
+   "x": 16.2,
+   "z": 15,
+   "r": 1.6,
+   "y": 4.3,
+   "h": 0.3,
+   "color": "#f2b632",
+   "minor": true,
+   "look": "gold lid you can stand on"
+  },
+  {
+   "id": "step_se",
+   "label": "Water glass",
+   "shape": "cyl",
+   "x": 15.2,
+   "z": 18.7,
+   "r": 1.3,
+   "y": 0,
+   "h": 2.2,
+   "color": "#dff2f8",
+   "minor": true,
+   "look": "a glass turned upside down: the step up to the jug"
+  },
+  {
+   "id": "bowl_se",
+   "label": "Olive bowl",
+   "shape": "cyl",
+   "x": 7.9,
+   "z": 18.2,
+   "r": 1.8,
+   "y": 0,
+   "h": 1.2,
+   "color": "#7d8f3c",
+   "look": "low bowl, heaped: crouching people are covered, standing people can throw over"
+  },
+  {
+   "id": "bell_se",
+   "label": "Brass bumper",
+   "shape": "cyl",
+   "x": 11.9,
+   "z": 11.9,
+   "r": 0.9,
+   "y": 0,
+   "h": 1.7,
+   "color": "#e8701c",
+   "look": "a round brass buffer with an orange enamel cap and a white ring target on all sides; dips and rings when hit"
+  },
+  {
+   "id": "bottle_se",
+   "label": "Red wine bottle",
+   "shape": "cyl",
+   "x": 10.3,
+   "z": 19.5,
+   "r": 0.85,
+   "y": 0,
+   "h": 6,
+   "color": "#3d5a3a",
+   "minor": true,
+   "no_stand": true,
+   "look": "tall bottle with a paper label; shuts part of the view from the bridges"
+  },
+  {
+   "id": "roll_se",
+   "label": "Bread roll",
+   "shape": "cyl",
+   "x": 3.6,
+   "z": 28,
+   "r": 1.2,
+   "y": 0,
+   "h": 1.6,
+   "color": "#d9924a",
+   "minor": true,
+   "look": "a crusty roll: the step up to the bridge"
+  },
+  {
+   "id": "napkin_sw",
+   "label": "Folded menu",
+   "shape": "box",
+   "x": -19.5,
+   "z": 9.6,
+   "w": 0.9,
+   "d": 5.4,
+   "y": 0,
+   "h": 2.8,
+   "color": "#5d7fb5",
+   "look": "a standing menu card"
+  },
+  {
+   "id": "screen_sw",
+   "label": "Wall fold",
+   "shape": "box",
+   "x": -21.3,
+   "z": 12.25,
+   "w": 2.7,
+   "d": 0.6,
+   "y": 0,
+   "h": 2.8,
+   "color": "#5d7fb5",
+   "minor": true,
+   "look": "the folded end of the same wall"
+  },
+  {
+   "id": "leg1_sw",
+   "label": "Jam jar",
+   "shape": "cyl",
+   "x": -26.5,
+   "z": 7.2,
+   "r": 0.5,
+   "y": 0,
+   "h": 2.8,
+   "color": "#b5395a",
+   "minor": true,
+   "look": "holds up the corner of the tray"
+  },
+  {
+   "id": "leg2_sw",
+   "label": "Jam jar",
+   "shape": "cyl",
+   "x": -26.5,
+   "z": 12,
+   "r": 0.5,
+   "y": 0,
+   "h": 2.8,
+   "color": "#b5395a",
+   "minor": true,
+   "look": "holds up the corner of the tray"
+  },
+  {
+   "id": "sugar1_sw",
+   "label": "Sugar cube",
+   "shape": "box",
+   "x": -25.2,
+   "z": 15.4,
+   "w": 2,
+   "d": 2,
+   "y": 0,
+   "h": 1.1,
+   "color": "#ffffff",
+   "minor": true,
+   "look": "rough white sugar"
+  },
+  {
+   "id": "sugar2_sw",
+   "label": "Sugar stack",
+   "shape": "box",
+   "x": -22.9,
+   "z": 14,
+   "w": 2.2,
+   "d": 2,
+   "y": 0,
+   "h": 2.2,
+   "color": "#fff7ea",
+   "minor": true,
+   "look": "two cubes high"
+  },
+  {
+   "id": "jar_sw",
+   "label": "Fruit stand",
+   "shape": "cyl",
+   "x": -16.2,
+   "z": 15,
+   "r": 2.6,
+   "y": 0,
+   "h": 1.2,
+   "color": "#f3c9d6",
+   "look": "lower plate of a pink porcelain fruit stand"
+  },
+  {
+   "id": "fruit_sw",
+   "label": "Orange pile",
+   "shape": "cyl",
+   "x": -16.2,
+   "z": 15,
+   "r": 1.3,
+   "y": 1.2,
+   "h": 2.7,
+   "color": "#f08a24",
+   "minor": true,
+   "look": "oranges piled round the post"
+  },
+  {
+   "id": "shelf_sw",
+   "label": "Top shelf",
+   "shape": "cyl",
+   "x": -16.2,
+   "z": 15,
+   "r": 2.1,
+   "y": 3.9,
+   "h": 0.4,
+   "color": "#f3c9d6",
+   "minor": true,
+   "look": "upper plate with a gold edge: stand on it or under it"
+  },
+  {
+   "id": "step_sw",
+   "label": "Big apple",
+   "shape": "cyl",
+   "x": -15.2,
+   "z": 19,
+   "r": 1.3,
+   "y": 0,
+   "h": 2.2,
+   "color": "#c9302f",
+   "minor": true,
+   "look": "a red apple with a flat top, rolled off the stand"
+  },
+  {
+   "id": "bowl_sw",
+   "label": "Cherry bowl",
+   "shape": "cyl",
+   "x": -7.9,
+   "z": 18.2,
+   "r": 1.8,
+   "y": 0,
+   "h": 1.2,
+   "color": "#c22f45",
+   "look": "low bowl, heaped: crouching people are covered, standing people can throw over"
+  },
+  {
+   "id": "bell_sw",
+   "label": "Brass bumper",
+   "shape": "cyl",
+   "x": -11.9,
+   "z": 11.9,
+   "r": 0.9,
+   "y": 0,
+   "h": 1.7,
+   "color": "#e8701c",
+   "look": "a round brass buffer with an orange enamel cap and a white ring target on all sides; dips and rings when hit"
+  },
+  {
+   "id": "bottle_sw",
+   "label": "Olive oil bottle",
+   "shape": "cyl",
+   "x": -10.3,
+   "z": 19.5,
+   "r": 0.85,
+   "y": 0,
+   "h": 6,
+   "color": "#a89a2c",
+   "minor": true,
+   "no_stand": true,
+   "look": "tall bottle with a paper label; shuts part of the view from the bridges"
+  },
+  {
+   "id": "roll_sw",
+   "label": "Bread roll",
+   "shape": "cyl",
+   "x": -3.6,
+   "z": 28,
+   "r": 1.2,
+   "y": 0,
+   "h": 1.6,
+   "color": "#d9924a",
+   "minor": true,
+   "look": "a crusty roll: the step up to the bridge"
+  },
+  {
+   "id": "napkin_nw",
+   "label": "Napkin wall",
+   "shape": "box",
+   "x": -19.5,
+   "z": -9.6,
+   "w": 0.9,
+   "d": 5.4,
+   "y": 0,
+   "h": 2.8,
+   "color": "#c44f6b",
+   "look": "a starched red napkin folded into a wall"
+  },
+  {
+   "id": "screen_nw",
+   "label": "Wall fold",
+   "shape": "box",
+   "x": -21.3,
+   "z": -12.25,
+   "w": 2.7,
+   "d": 0.6,
+   "y": 0,
+   "h": 2.8,
+   "color": "#c44f6b",
+   "minor": true,
+   "look": "the folded end of the same wall"
+  },
+  {
+   "id": "leg1_nw",
+   "label": "Wine glass",
+   "shape": "cyl",
+   "x": -26.5,
+   "z": -7.2,
+   "r": 0.5,
+   "y": 0,
+   "h": 2.8,
+   "color": "#dceaf0",
+   "minor": true,
+   "look": "holds up the corner of the tray"
+  },
+  {
+   "id": "leg2_nw",
+   "label": "Wine glass",
+   "shape": "cyl",
+   "x": -26.5,
+   "z": -12,
+   "r": 0.5,
+   "y": 0,
+   "h": 2.8,
+   "color": "#dceaf0",
+   "minor": true,
+   "look": "holds up the corner of the tray"
+  },
+  {
+   "id": "sugar1_nw",
+   "label": "Sugar cube",
+   "shape": "box",
+   "x": -25.2,
+   "z": -15.4,
+   "w": 2,
+   "d": 2,
+   "y": 0,
+   "h": 1.1,
+   "color": "#ffffff",
+   "minor": true,
+   "look": "rough white sugar"
+  },
+  {
+   "id": "sugar2_nw",
+   "label": "Sugar stack",
+   "shape": "box",
+   "x": -22.9,
+   "z": -14,
+   "w": 2.2,
+   "d": 2,
+   "y": 0,
+   "h": 2.2,
+   "color": "#fff7ea",
+   "minor": true,
+   "look": "two cubes high"
+  },
+  {
+   "id": "jar_nw",
+   "label": "Coffee pot",
+   "shape": "cyl",
+   "x": -16.2,
+   "z": -15,
+   "r": 2.1,
+   "y": 0,
+   "h": 4.3,
+   "color": "#3f6f8f",
+   "look": "blue enamel pot, white speckles, warm steam from the spout"
+  },
+  {
+   "id": "lid_nw",
+   "label": "Pot lid",
+   "shape": "cyl",
+   "x": -16.2,
+   "z": -15,
+   "r": 1.4,
+   "y": 4.3,
+   "h": 0.5,
+   "color": "#f2b632",
+   "minor": true,
+   "look": "brass lid"
+  },
+  {
+   "id": "spout_nw",
+   "label": "Pot spout",
+   "shape": "box",
+   "x": -13.7,
+   "z": -15,
+   "w": 1.6,
+   "d": 0.9,
+   "y": 3,
+   "h": 1.5,
+   "color": "#3f6f8f",
+   "minor": true,
+   "no_stand": true,
+   "look": "spout pointing at the table: shows which side you are on"
+  },
+  {
+   "id": "step_nw",
+   "label": "Coffee cup",
+   "shape": "cyl",
+   "x": -15.2,
+   "z": -18.7,
+   "r": 1.3,
+   "y": 0,
+   "h": 2.2,
+   "color": "#f7f3ea",
+   "minor": true,
+   "look": "a cup turned over on its saucer: the step up to the pot"
+  },
+  {
+   "id": "bowl_nw",
+   "label": "Nut bowl",
+   "shape": "cyl",
+   "x": -7.9,
+   "z": -18.2,
+   "r": 1.8,
+   "y": 0,
+   "h": 1.2,
+   "color": "#a8743f",
+   "look": "low bowl, heaped: crouching people are covered, standing people can throw over"
+  },
+  {
+   "id": "bell_nw",
+   "label": "Brass bumper",
+   "shape": "cyl",
+   "x": -11.9,
+   "z": -11.9,
+   "r": 0.9,
+   "y": 0,
+   "h": 1.7,
+   "color": "#e8701c",
+   "look": "a round brass buffer with an orange enamel cap and a white ring target on all sides; dips and rings when hit"
+  },
+  {
+   "id": "bottle_nw",
+   "label": "Grape juice bottle",
+   "shape": "cyl",
+   "x": -10.3,
+   "z": -19.5,
+   "r": 0.85,
+   "y": 0,
+   "h": 6,
+   "color": "#5b3a78",
+   "minor": true,
+   "no_stand": true,
+   "look": "tall bottle with a paper label; shuts part of the view from the bridges"
+  },
+  {
+   "id": "roll_nw",
+   "label": "Bread roll",
+   "shape": "cyl",
+   "x": -3.6,
+   "z": -28,
+   "r": 1.2,
+   "y": 0,
+   "h": 1.6,
+   "color": "#d9924a",
+   "minor": true,
+   "look": "a crusty roll: the step up to the bridge"
+  },
+  {
+   "id": "napkin_ne",
+   "label": "Folded menu",
+   "shape": "box",
+   "x": 19.5,
+   "z": -9.6,
+   "w": 0.9,
+   "d": 5.4,
+   "y": 0,
+   "h": 2.8,
+   "color": "#5d7fb5",
+   "look": "a standing menu card"
+  },
+  {
+   "id": "screen_ne",
+   "label": "Wall fold",
+   "shape": "box",
+   "x": 21.3,
+   "z": -12.25,
+   "w": 2.7,
+   "d": 0.6,
+   "y": 0,
+   "h": 2.8,
+   "color": "#5d7fb5",
+   "minor": true,
+   "look": "the folded end of the same wall"
+  },
+  {
+   "id": "leg1_ne",
+   "label": "Jam jar",
+   "shape": "cyl",
+   "x": 26.5,
+   "z": -7.2,
+   "r": 0.5,
+   "y": 0,
+   "h": 2.8,
+   "color": "#b5395a",
+   "minor": true,
+   "look": "holds up the corner of the tray"
+  },
+  {
+   "id": "leg2_ne",
+   "label": "Jam jar",
+   "shape": "cyl",
+   "x": 26.5,
+   "z": -12,
+   "r": 0.5,
+   "y": 0,
+   "h": 2.8,
+   "color": "#b5395a",
+   "minor": true,
+   "look": "holds up the corner of the tray"
+  },
+  {
+   "id": "sugar1_ne",
+   "label": "Sugar cube",
+   "shape": "box",
+   "x": 25.2,
+   "z": -15.4,
+   "w": 2,
+   "d": 2,
+   "y": 0,
+   "h": 1.1,
+   "color": "#ffffff",
+   "minor": true,
+   "look": "rough white sugar"
+  },
+  {
+   "id": "sugar2_ne",
+   "label": "Sugar stack",
+   "shape": "box",
+   "x": 22.9,
+   "z": -14,
+   "w": 2.2,
+   "d": 2,
+   "y": 0,
+   "h": 2.2,
+   "color": "#fff7ea",
+   "minor": true,
+   "look": "two cubes high"
+  },
+  {
+   "id": "jar_ne",
+   "label": "Wine cooler",
+   "shape": "cyl",
+   "x": 16.2,
+   "z": -15,
+   "r": 2.1,
+   "y": 0,
+   "h": 3.2,
+   "color": "#c3ced8",
+   "look": "silver bucket full of ice, drops on the outside; the ice is a ledge"
+  },
+  {
+   "id": "neck_ne",
+   "label": "Cooler bottle",
+   "shape": "cyl",
+   "x": 16.2,
+   "z": -15,
+   "r": 0.95,
+   "y": 3.2,
+   "h": 3.8,
+   "color": "#2f6b46",
+   "minor": true,
+   "no_stand": true,
+   "look": "green bottle with gold foil standing 7 m high"
+  },
+  {
+   "id": "step_ne",
+   "label": "Cheese wheel",
+   "shape": "cyl",
+   "x": 15.2,
+   "z": -18.7,
+   "r": 1.3,
+   "y": 0,
+   "h": 2.2,
+   "color": "#f4c542",
+   "minor": true,
+   "look": "a small cheese wheel: the step up to the cooler"
+  },
+  {
+   "id": "bowl_ne",
+   "label": "Pea bowl",
+   "shape": "cyl",
+   "x": 7.9,
+   "z": -18.2,
+   "r": 1.8,
+   "y": 0,
+   "h": 1.2,
+   "color": "#62b04f",
+   "look": "low bowl, heaped: crouching people are covered, standing people can throw over"
+  },
+  {
+   "id": "bell_ne",
+   "label": "Brass bumper",
+   "shape": "cyl",
+   "x": 11.9,
+   "z": -11.9,
+   "r": 0.9,
+   "y": 0,
+   "h": 1.7,
+   "color": "#e8701c",
+   "look": "a round brass buffer with an orange enamel cap and a white ring target on all sides; dips and rings when hit"
+  },
+  {
+   "id": "bottle_ne",
+   "label": "Lemonade bottle",
+   "shape": "cyl",
+   "x": 10.3,
+   "z": -19.5,
+   "r": 0.85,
+   "y": 0,
+   "h": 6,
+   "color": "#d8d66a",
+   "minor": true,
+   "no_stand": true,
+   "look": "tall bottle with a paper label; shuts part of the view from the bridges"
+  },
+  {
+   "id": "roll_ne",
+   "label": "Bread roll",
+   "shape": "cyl",
+   "x": 3.6,
+   "z": -28,
+   "r": 1.2,
+   "y": 0,
+   "h": 1.6,
+   "color": "#d9924a",
+   "minor": true,
+   "look": "a crusty roll: the step up to the bridge"
+  },
+  {
+   "id": "tureen_s",
+   "label": "Soup tureen",
+   "shape": "cyl",
+   "x": 0,
+   "z": 18.3,
+   "r": 2.6,
+   "y": 0,
+   "h": 3.2,
+   "color": "#f7f3ea",
+   "look": "white porcelain tureen with blue flowers; flat lid to stand on"
+  },
+  {
+   "id": "bucket_s",
+   "label": "Ice bucket",
+   "shape": "cyl",
+   "x": 0,
+   "z": 28.2,
+   "r": 2,
+   "y": 0,
+   "h": 3.2,
+   "color": "#b9cbd8",
+   "look": "holds the far end of the bridge"
+  },
+  {
+   "id": "tureen_n",
+   "label": "Stew pot",
+   "shape": "cyl",
+   "x": 0,
+   "z": -18.3,
+   "r": 2.6,
+   "y": 0,
+   "h": 3.2,
+   "color": "#d4572f",
+   "look": "orange enamel pot with a flat lid"
+  },
+  {
+   "id": "bucket_n",
+   "label": "Flower pot",
+   "shape": "cyl",
+   "x": 0,
+   "z": -28.2,
+   "r": 2,
+   "y": 0,
+   "h": 3.2,
+   "color": "#4f9a78",
+   "look": "holds the far end of the bridge"
+  },
+  {
+   "id": "crust_s",
+   "label": "Bread roll",
+   "shape": "cyl",
+   "x": 0.85,
+   "z": 21.6,
+   "r": 0.72,
+   "y": 3.25,
+   "h": 1.1,
+   "color": "#e8b06a",
+   "minor": true,
+   "look": "a small roll on the bridge: half cover against the other bridge, no cover from below or behind"
+  },
+  {
+   "id": "crust_n",
+   "label": "Bread roll",
+   "shape": "cyl",
+   "x": -0.85,
+   "z": -21.6,
+   "r": 0.72,
+   "y": 3.25,
+   "h": 1.1,
+   "color": "#e8b06a",
+   "minor": true,
+   "look": "a small roll on the bridge: half cover against the other bridge, no cover from below or behind"
+  },
+  {
+   "id": "basket_in_se",
+   "label": "Bread basket",
+   "shape": "box",
+   "x": 9,
+   "z": 26.55,
+   "w": 4.4,
+   "d": 0.4,
+   "y": 0,
+   "h": 2.7,
+   "color": "#a8713d",
+   "look": "woven willow side"
+  },
+  {
+   "id": "basket_out_se",
+   "label": "Basket side",
+   "shape": "box",
+   "x": 9,
+   "z": 29.35,
+   "w": 2.6,
+   "d": 0.4,
+   "y": 0,
+   "h": 2.7,
+   "color": "#a8713d",
+   "minor": true,
+   "look": "woven willow side"
+  },
+  {
+   "id": "basket_top_se",
+   "label": "Basket roof",
+   "shape": "box",
+   "x": 9,
+   "z": 27.95,
+   "w": 4.4,
+   "d": 3.2,
+   "y": 2.7,
+   "h": 0.4,
+   "color": "#c48a4e",
+   "minor": true,
+   "look": "the upturned bottom of a basket, a checked cloth over it"
+  },
+  {
+   "id": "basket_in_nw",
+   "label": "Bread basket",
+   "shape": "box",
+   "x": -9,
+   "z": -26.55,
+   "w": 4.4,
+   "d": 0.4,
+   "y": 0,
+   "h": 2.7,
+   "color": "#a8713d",
+   "look": "woven willow side"
+  },
+  {
+   "id": "basket_out_nw",
+   "label": "Basket side",
+   "shape": "box",
+   "x": -9,
+   "z": -29.35,
+   "w": 2.6,
+   "d": 0.4,
+   "y": 0,
+   "h": 2.7,
+   "color": "#a8713d",
+   "minor": true,
+   "look": "woven willow side"
+  },
+  {
+   "id": "basket_top_nw",
+   "label": "Basket roof",
+   "shape": "box",
+   "x": -9,
+   "z": -27.95,
+   "w": 4.4,
+   "d": 3.2,
+   "y": 2.7,
+   "h": 0.4,
+   "color": "#c48a4e",
+   "minor": true,
+   "look": "the upturned bottom of a basket, a checked cloth over it"
+  },
+  {
+   "id": "toast1_sw",
+   "label": "Toast slice",
+   "shape": "box",
+   "x": -7.9,
+   "z": 28,
+   "w": 1.6,
+   "d": 2.8,
+   "y": 0,
+   "h": 2.4,
+   "color": "#c98a3c",
+   "look": "thick toast standing in a silver rack; flat top to run along"
+  },
+  {
+   "id": "toast2_sw",
+   "label": "Toast slice",
+   "shape": "box",
+   "x": -12.5,
+   "z": 26,
+   "w": 1.6,
+   "d": 2.8,
+   "y": 0,
+   "h": 2.4,
+   "color": "#c98a3c",
+   "minor": true,
+   "look": "second slice, 3 m further: a gap to slip through"
+  },
+  {
+   "id": "toast1_ne",
+   "label": "Toast slice",
+   "shape": "box",
+   "x": 7.9,
+   "z": -28,
+   "w": 1.6,
+   "d": 2.8,
+   "y": 0,
+   "h": 2.4,
+   "color": "#c98a3c",
+   "look": "thick toast standing in a silver rack; flat top to run along"
+  },
+  {
+   "id": "toast2_ne",
+   "label": "Toast slice",
+   "shape": "box",
+   "x": 12.5,
+   "z": -26,
+   "w": 1.6,
+   "d": 2.8,
+   "y": 0,
+   "h": 2.4,
+   "color": "#c98a3c",
+   "minor": true,
+   "look": "second slice, 3 m further: a gap to slip through"
+  },
+  {
+   "id": "cl0_e",
+   "label": "Cloche wall",
+   "shape": "cyl",
+   "x": 13.19,
+   "z": -0.93,
+   "r": 0.95,
+   "y": 0.4,
+   "h": 2.9,
+   "color": "#bcc9d4",
+   "minor": true,
+   "look": "curved silver dome side; two round pieces drawn as one wall"
+  },
+  {
+   "id": "cl1_e",
+   "label": "Cloche wall",
+   "shape": "cyl",
+   "x": 13.19,
+   "z": 0.93,
+   "r": 0.95,
+   "y": 0.4,
+   "h": 2.9,
+   "color": "#bcc9d4",
+   "minor": true,
+   "look": "curved silver dome side; two round pieces drawn as one wall"
+  },
+  {
+   "id": "cl2_e",
+   "label": "Cloche wall",
+   "shape": "cyl",
+   "x": 7.81,
+   "z": 0.93,
+   "r": 0.95,
+   "y": 0.4,
+   "h": 2.9,
+   "color": "#bcc9d4",
+   "minor": true,
+   "look": "curved silver dome side; two round pieces drawn as one wall"
+  },
+  {
+   "id": "cl3_e",
+   "label": "Cloche wall",
+   "shape": "cyl",
+   "x": 7.81,
+   "z": -0.93,
+   "r": 0.95,
+   "y": 0.4,
+   "h": 2.9,
+   "color": "#bcc9d4",
+   "minor": true,
+   "look": "curved silver dome side; two round pieces drawn as one wall"
+  },
+  {
+   "id": "cloche_e",
+   "label": "Silver cloche",
+   "shape": "cyl",
+   "x": 10.5,
+   "z": 0.0,
+   "r": 3.6,
+   "y": 3.3,
+   "h": 0.4,
+   "color": "#dbe5ec",
+   "look": "shining dome open on two sides. Hit it with food and it is a gong: a clear DONG when empty, a dull thud when somebody is inside"
+  },
+  {
+   "id": "knob_e",
+   "label": "Cloche knob",
+   "shape": "cyl",
+   "x": 10.5,
+   "z": 0.0,
+   "r": 0.55,
+   "y": 3.7,
+   "h": 0.7,
+   "color": "#f2b632",
+   "minor": true,
+   "no_stand": true,
+   "look": "gold knob to duck behind"
+  },
+  {
+   "id": "cl0_w",
+   "label": "Cloche wall",
+   "shape": "cyl",
+   "x": -13.19,
+   "z": 0.93,
+   "r": 0.95,
+   "y": 0.4,
+   "h": 2.9,
+   "color": "#bcc9d4",
+   "minor": true,
+   "look": "curved silver dome side; two round pieces drawn as one wall"
+  },
+  {
+   "id": "cl1_w",
+   "label": "Cloche wall",
+   "shape": "cyl",
+   "x": -13.19,
+   "z": -0.93,
+   "r": 0.95,
+   "y": 0.4,
+   "h": 2.9,
+   "color": "#bcc9d4",
+   "minor": true,
+   "look": "curved silver dome side; two round pieces drawn as one wall"
+  },
+  {
+   "id": "cl2_w",
+   "label": "Cloche wall",
+   "shape": "cyl",
+   "x": -7.81,
+   "z": -0.93,
+   "r": 0.95,
+   "y": 0.4,
+   "h": 2.9,
+   "color": "#bcc9d4",
+   "minor": true,
+   "look": "curved silver dome side; two round pieces drawn as one wall"
+  },
+  {
+   "id": "cl3_w",
+   "label": "Cloche wall",
+   "shape": "cyl",
+   "x": -7.81,
+   "z": 0.93,
+   "r": 0.95,
+   "y": 0.4,
+   "h": 2.9,
+   "color": "#bcc9d4",
+   "minor": true,
+   "look": "curved silver dome side; two round pieces drawn as one wall"
+  },
+  {
+   "id": "cloche_w",
+   "label": "Silver cloche",
+   "shape": "cyl",
+   "x": -10.5,
+   "z": 0.0,
+   "r": 3.6,
+   "y": 3.3,
+   "h": 0.4,
+   "color": "#dbe5ec",
+   "look": "shining dome open on two sides. Hit it with food and it is a gong: a clear DONG when empty, a dull thud when somebody is inside"
+  },
+  {
+   "id": "knob_w",
+   "label": "Cloche knob",
+   "shape": "cyl",
+   "x": -10.5,
+   "z": 0.0,
+   "r": 0.55,
+   "y": 3.7,
+   "h": 0.7,
+   "color": "#f2b632",
+   "minor": true,
+   "no_stand": true,
+   "look": "gold knob to duck behind"
+  },
+  {
+   "id": "pud_s",
+   "label": "Plum pudding",
+   "shape": "cyl",
+   "x": 0.0,
+   "z": 10.6,
+   "r": 2.1,
+   "y": 0.4,
+   "h": 2.8,
+   "color": "#6b3b34",
+   "look": "big rideable dish with a flat garnish on top: the best food stands on it"
+  },
+  {
+   "id": "ram_sa",
+   "label": "Sauce pot",
+   "shape": "cyl",
+   "x": 3.55,
+   "z": 10.31,
+   "r": 1.05,
+   "y": 0.4,
+   "h": 1.3,
+   "color": "#f2efe6",
+   "minor": true,
+   "look": "step up to the dish"
+  },
+  {
+   "id": "ram_sb",
+   "label": "Sauce pot",
+   "shape": "cyl",
+   "x": -3.55,
+   "z": 10.31,
+   "r": 1.05,
+   "y": 0.4,
+   "h": 1.3,
+   "color": "#f2efe6",
+   "minor": true,
+   "look": "step up to the dish"
+  },
+  {
+   "id": "pud_n",
+   "label": "Roast turkey",
+   "shape": "cyl",
+   "x": -0.0,
+   "z": -10.6,
+   "r": 2.1,
+   "y": 0.4,
+   "h": 2.8,
+   "color": "#c47a35",
+   "look": "big rideable dish with a flat garnish on top: the best food stands on it"
+  },
+  {
+   "id": "ram_na",
+   "label": "Sauce pot",
+   "shape": "cyl",
+   "x": -3.55,
+   "z": -10.31,
+   "r": 1.05,
+   "y": 0.4,
+   "h": 1.3,
+   "color": "#8d4b2c",
+   "minor": true,
+   "look": "step up to the dish"
+  },
+  {
+   "id": "ram_nb",
+   "label": "Sauce pot",
+   "shape": "cyl",
+   "x": 3.55,
+   "z": -10.31,
+   "r": 1.05,
+   "y": 0.4,
+   "h": 1.3,
+   "color": "#8d4b2c",
+   "minor": true,
+   "look": "step up to the dish"
+  },
+  {
+   "id": "dip0",
+   "label": "Mustard dip",
+   "shape": "cyl",
+   "x": 5.3,
+   "z": 5.3,
+   "r": 1.45,
+   "y": 0.4,
+   "h": 1.2,
+   "color": "#eebf2d",
+   "minor": true,
+   "look": "low bowl of dip, moving low cover"
+  },
+  {
+   "id": "dip1",
+   "label": "Berry dip",
+   "shape": "cyl",
+   "x": -5.3,
+   "z": 5.3,
+   "r": 1.45,
+   "y": 0.4,
+   "h": 1.2,
+   "color": "#9b3d86",
+   "minor": true,
+   "look": "low bowl of dip, moving low cover"
+  },
+  {
+   "id": "dip2",
+   "label": "Mint dip",
+   "shape": "cyl",
+   "x": -5.3,
+   "z": -5.3,
+   "r": 1.45,
+   "y": 0.4,
+   "h": 1.2,
+   "color": "#63c293",
+   "minor": true,
+   "look": "low bowl of dip, moving low cover"
+  },
+  {
+   "id": "dip3",
+   "label": "Cheese dip",
+   "shape": "cyl",
+   "x": 5.3,
+   "z": -5.3,
+   "r": 1.45,
+   "y": 0.4,
+   "h": 1.2,
+   "color": "#f6a93b",
+   "minor": true,
+   "look": "low bowl of dip, moving low cover"
+  },
+  {
+   "id": "salt",
+   "label": "Salt shaker",
+   "shape": "cyl",
+   "x": -4.1,
+   "z": 0,
+   "r": 0.7,
+   "y": 0.44,
+   "h": 1.2,
+   "color": "#ffffff",
+   "minor": true,
+   "look": "short glass shaker"
+  },
+  {
+   "id": "pepper",
+   "label": "Pepper pot",
+   "shape": "cyl",
+   "x": 4.1,
+   "z": 0,
+   "r": 0.7,
+   "y": 0.44,
+   "h": 1.2,
+   "color": "#3c3a40",
+   "minor": true,
+   "look": "short black pot"
+  }
+ ],
+ "zones": [
+  {
+   "id": "ring_se",
+   "label": "Bumper ring",
+   "shape": "cyl",
+   "x": 11.9,
+   "z": 11.9,
+   "r": 1.75,
+   "y": 0,
+   "h": 0.1,
+   "effect": "mark on the cloth round the bumper: orange = ready, grey and filling up = resting",
+   "color": "#ff6a00",
+   "minor": true
+  },
+  {
+   "id": "ring_sw",
+   "label": "Bumper ring",
+   "shape": "cyl",
+   "x": -11.9,
+   "z": 11.9,
+   "r": 1.75,
+   "y": 0,
+   "h": 0.1,
+   "effect": "mark on the cloth round the bumper: orange = ready, grey and filling up = resting",
+   "color": "#ff6a00",
+   "minor": true
+  },
+  {
+   "id": "ring_nw",
+   "label": "Bumper ring",
+   "shape": "cyl",
+   "x": -11.9,
+   "z": -11.9,
+   "r": 1.75,
+   "y": 0,
+   "h": 0.1,
+   "effect": "mark on the cloth round the bumper: orange = ready, grey and filling up = resting",
+   "color": "#ff6a00",
+   "minor": true
+  },
+  {
+   "id": "ring_ne",
+   "label": "Bumper ring",
+   "shape": "cyl",
+   "x": 11.9,
+   "z": -11.9,
+   "r": 1.75,
+   "y": 0,
+   "h": 0.1,
+   "effect": "mark on the cloth round the bumper: orange = ready, grey and filling up = resting",
+   "color": "#ff6a00",
+   "minor": true
+  },
+  {
+   "id": "knife_blade",
+   "label": "Silver knife",
+   "shape": "box",
+   "x": -5.5,
+   "z": 23.9,
+   "w": 17,
+   "d": 1.4,
+   "y": 0,
+   "h": 0.06,
+   "effect": "flat picture on the cloth: no effect, shows the way of the lane",
+   "color": "#9fb2c0",
+   "minor": true
+  },
+  {
+   "id": "knife_handle",
+   "label": "Knife handle",
+   "shape": "box",
+   "x": 8.2,
+   "z": 23.9,
+   "w": 10.3,
+   "d": 1.1,
+   "y": 0,
+   "h": 0.06,
+   "effect": "flat picture on the cloth: no effect, shows the way of the lane",
+   "color": "#6d4a3a",
+   "minor": true
+  },
+  {
+   "id": "fork_handle",
+   "label": "Silver fork",
+   "shape": "box",
+   "x": -5,
+   "z": -23.9,
+   "w": 17,
+   "d": 0.9,
+   "y": 0,
+   "h": 0.06,
+   "effect": "flat picture on the cloth: no effect, shows the way of the lane",
+   "color": "#9fb2c0",
+   "minor": true
+  },
+  {
+   "id": "fork_neck",
+   "label": "Fork neck",
+   "shape": "box",
+   "x": 4.6,
+   "z": -23.9,
+   "w": 2.2,
+   "d": 2.9,
+   "y": 0,
+   "h": 0.06,
+   "effect": "flat picture on the cloth: no effect, shows the way of the lane",
+   "color": "#9fb2c0",
+   "minor": true
+  },
+  {
+   "id": "tine0",
+   "label": "Fork tine",
+   "shape": "box",
+   "x": 9,
+   "z": -25.05,
+   "w": 6.6,
+   "d": 0.55,
+   "y": 0,
+   "h": 0.06,
+   "effect": "flat picture on the cloth: no effect, shows the way of the lane",
+   "color": "#9fb2c0",
+   "minor": true
+  },
+  {
+   "id": "tine1",
+   "label": "Fork tine",
+   "shape": "box",
+   "x": 9,
+   "z": -23.900000000000002,
+   "w": 6.6,
+   "d": 0.55,
+   "y": 0,
+   "h": 0.06,
+   "effect": "flat picture on the cloth: no effect, shows the way of the lane",
+   "color": "#9fb2c0",
+   "minor": true
+  },
+  {
+   "id": "tine2",
+   "label": "Fork tine",
+   "shape": "box",
+   "x": 9,
+   "z": -22.75,
+   "w": 6.6,
+   "d": 0.55,
+   "y": 0,
+   "h": 0.06,
+   "effect": "flat picture on the cloth: no effect, shows the way of the lane",
+   "color": "#9fb2c0",
+   "minor": true
+  },
+  {
+   "id": "salad_sw",
+   "label": "Salad bush",
+   "shape": "cyl",
+   "x": -4.6,
+   "z": 20.2,
+   "r": 2.3,
+   "y": 0,
+   "h": 2.2,
+   "effect": "soft leaves: walk through, hides you, throws pass",
+   "color": "#4fae3f"
+  },
+  {
+   "id": "salad_ne",
+   "label": "Salad bush",
+   "shape": "cyl",
+   "x": 4.6,
+   "z": -20.2,
+   "r": 2.3,
+   "y": 0,
+   "h": 2.2,
+   "effect": "soft leaves: walk through, hides you, throws pass",
+   "color": "#4fae3f"
+  },
+  {
+   "id": "serve",
+   "label": "Serving ring",
+   "shape": "cyl",
+   "x": 0,
+   "z": 0,
+   "r": 16.5,
+   "y": 0,
+   "h": 0.03,
+   "effect": "gold stitched circle on the cloth: served food and traps slide out to here",
+   "color": "#fff2c4",
+   "minor": true
+  },
+  {
+   "id": "turn",
+   "label": "Turning part (the middle stays still)",
+   "shape": "cyl",
+   "x": 0,
+   "z": 0,
+   "r": 15.3,
+   "y": 0.4,
+   "h": 0.05,
+   "effect": "belt: carries people, food, traps and dishes round at 0.25 rad/s (3.7 m/s at the lip, 2.6 m/s halfway)",
+   "color": "#7fd6bd",
+   "minor": true
+  },
+  {
+   "id": "still",
+   "label": "Still part",
+   "shape": "cyl",
+   "x": 0,
+   "z": 0,
+   "r": 5,
+   "y": 0.44,
+   "h": 0.06,
+   "effect": "the red middle: never turns",
+   "color": "#a8304f",
+   "minor": true
+  }
+ ],
+ "links": [],
+ "gimmick": {
+  "name": "The turning table",
+  "what": "The glass disc turns all the time and carries people, dishes, food and traps. Hit any of the four brass bumpers with food: after 1.2 s the disc turns the other way, and at that instant all loose food, both prizes and all jelly, peels and pineapples on it slide straight out on to the cloth. Whoever has the prize dish in front of them gets served. People, dishes, ice and what is under a cloche stay on.",
+  "trigger": "any thrown food that touches a brass bumper (all four do the same; they stand still, almost 24 m and more apart, and can be hit from every side). Stepping on a bumper does nothing. Bumpers and prize lids wake together at 6 s.",
+  "parts": [
+   "susan",
+   "turn",
+   "serve",
+   "prize_s",
+   "prize_n",
+   "bell_se",
+   "bell_sw",
+   "bell_nw",
+   "bell_ne",
+   "cl0_e",
+   "cl1_e",
+   "cl2_e",
+   "cl3_e",
+   "cloche_e",
+   "knob_e",
+   "cl0_w",
+   "cl1_w",
+   "cl2_w",
+   "cl3_w",
+   "cloche_w",
+   "knob_w",
+   "pud_s",
+   "ram_sa",
+   "ram_sb",
+   "pud_n",
+   "ram_na",
+   "ram_nb",
+   "dip0",
+   "dip1",
+   "dip2",
+   "dip3"
+  ],
+  "timetable": {
+   "first": 4,
+   "warn": 1.2,
+   "on": 0,
+   "off": 8,
+   "note": "starts turning softly at 4 s. At 6 s the two prize lids pop and the bumpers wake. A hit: 1.2 s of braking and warning, then everything loose slides out in 0.5 s while the disc takes 1 s to get up to speed the other way. After that all bumpers sink to half height (still low cover) and rest for 8 s, then rise with a ping. Way at the start: the other way round in every new round (4 players)."
+  },
+  "telegraph": "Bumper dips and rings; all eight arrows in the glass fold and point the other way; the dishes rattle and the disc brakes for 1.2 s. From the first instant each thing that will slide has a gold line to a drawn ring with its picture at the exact place where it will stop. The sound of turning is a low hum that goes up in pitch one way and down the other. Resting bumpers are sunk and grey with a ring that fills up.",
+  "advantage": [
+   "Room service (any range): hit a bumper when the pudding or the turkey is about to pass YOU. The pineapple slides off the dish, over the lip and stops in front of your feet, even with a rival standing next to it up there.",
+   "Trojan ride (short): step into a silver cloche, pick up the food inside, ride a quarter turn in 6.3 s and walk out behind someone who never saw you cross.",
+   "Serve a trap (short, mid): leave a jelly or a pineapple on the glass. It rides round to people who camp at the lip; a bumper hit throws it out 2 to 6 m, right where they stand.",
+   "Pull the cover away (long): someone hides behind a riding dish? Hit a bumper as the dish passes the gap: it turns back and leaves your carrot a clear line.",
+   "Bus stop (mid): ride on the turkey, the pudding or a cloche roof and hop to the tureen lid and the bridge, without climbing where people wait."
+  ],
+  "counter": "The 1.2 s warning shows everybody where the prize will land: be there first, or take it from the dish before it slides. Walk against the ride (2.6 m/s halfway against your 5.6), step to the red middle or off the lip. A cloche: throw food at it and listen (DONG = empty, thud = somebody in), then a splash through either door. Served traps lie on the cloth for everyone, their owner too.",
+  "risk": "The hit costs one food and its ring gives your place away. Hit too early or too late and you serve the prize to somebody else. After it nobody can turn the table for 8 s, so all can read where you will be.",
+  "online": "The host keeps a short list of turns [time, way]. A bumper hit sends one small message; every game works out the angle, and where each loose thing slides to, from the list and the round clock. First hit to reach the host wins, the others fall in the rest time. Each game carries only its own Titan.",
+  "fallback": "If it is off, the disc stands still: a fair ring map with cover in the middle, mirrored both ways. Everything can still be reached.",
+  "numbers": {
+   "slide_to_m_from_middle": 16.5,
+   "slide_s": 0.5,
+   "slide_stop": "at the first fixed thing (bumper, tureen, stew pot), always past the lip at 15",
+   "lids_and_bumpers_wake_s": 6,
+   "turn_rad_per_s": 0.25,
+   "full_turn_s": 25.1,
+   "speed_at_lip": 3.7,
+   "speed_halfway": 2.6,
+   "brake_s": 1.2,
+   "speed_up_s": 1,
+   "rest_s": 8,
+   "damage": 0,
+   "push": "none beyond the ride",
+   "bumper_health": "any hit"
+  }
+ },
+ "states": [
+  {
+   "name": "an eighth turn",
+   "hide": [],
+   "show": [],
+   "dy": {},
+   "move": {
+    "cl0_e": [
+     -3.21,
+     9.6
+    ],
+    "cl1_e": [
+     -4.52,
+     9.05
+    ],
+    "cl2_e": [
+     -2.95,
+     5.25
+    ],
+    "cl3_e": [
+     -1.63,
+     5.79
+    ],
+    "cloche_e": [
+     -3.08,
+     7.42
+    ],
+    "knob_e": [
+     -3.08,
+     7.42
+    ],
+    "cl0_w": [
+     3.21,
+     -9.6
+    ],
+    "cl1_w": [
+     4.52,
+     -9.05
+    ],
+    "cl2_w": [
+     2.95,
+     -5.25
+    ],
+    "cl3_w": [
+     1.63,
+     -5.79
+    ],
+    "cloche_w": [
+     3.08,
+     -7.42
+    ],
+    "knob_w": [
+     3.08,
+     -7.42
+    ],
+    "pud_s": [
+     -7.5,
+     -3.1
+    ],
+    "ram_sa": [
+     -8.33,
+     -0.51
+    ],
+    "ram_sb": [
+     -6.25,
+     -5.53
+    ],
+    "pud_n": [
+     7.5,
+     3.1
+    ],
+    "ram_na": [
+     8.33,
+     0.51
+    ],
+    "ram_nb": [
+     6.25,
+     5.53
+    ],
+    "dip0": [
+     -5.3,
+     2.2
+    ],
+    "dip1": [
+     -2.2,
+     -5.3
+    ],
+    "dip2": [
+     5.3,
+     -2.2
+    ],
+    "dip3": [
+     2.2,
+     5.3
+    ],
+    "ride_s": [
+     -8.45,
+     -5.81
+    ],
+    "cloche_food_e": [
+     -3.08,
+     7.42
+    ],
+    "prize_s": [
+     -7.5,
+     -3.1
+    ],
+    "ride_n": [
+     8.45,
+     5.81
+    ],
+    "cloche_food_w": [
+     3.08,
+     -7.42
+    ],
+    "prize_n": [
+     7.5,
+     3.1
+    ]
+   }
+  },
+  {
+   "name": "a quarter turn",
+   "hide": [],
+   "show": [],
+   "dy": {},
+   "move": {
+    "cl0_e": [
+     -12.26,
+     14.12
+    ],
+    "cl1_e": [
+     -14.12,
+     12.26
+    ],
+    "cl2_e": [
+     -8.74,
+     6.88
+    ],
+    "cl3_e": [
+     -6.88,
+     8.74
+    ],
+    "cloche_e": [
+     -10.5,
+     10.5
+    ],
+    "knob_e": [
+     -10.5,
+     10.5
+    ],
+    "cl0_w": [
+     12.26,
+     -14.12
+    ],
+    "cl1_w": [
+     14.12,
+     -12.26
+    ],
+    "cl2_w": [
+     8.74,
+     -6.88
+    ],
+    "cl3_w": [
+     6.88,
+     -8.74
+    ],
+    "cloche_w": [
+     10.5,
+     -10.5
+    ],
+    "knob_w": [
+     10.5,
+     -10.5
+    ],
+    "pud_s": [
+     -10.6,
+     -10.6
+    ],
+    "ram_sa": [
+     -13.86,
+     -6.76
+    ],
+    "ram_sb": [
+     -6.76,
+     -13.86
+    ],
+    "pud_n": [
+     10.6,
+     10.6
+    ],
+    "ram_na": [
+     13.86,
+     6.76
+    ],
+    "ram_nb": [
+     6.76,
+     13.86
+    ],
+    "dip0": [
+     -10.6,
+     0.0
+    ],
+    "dip1": [
+     0.0,
+     -10.6
+    ],
+    "dip2": [
+     10.6,
+     0.0
+    ],
+    "dip3": [
+     0.0,
+     10.6
+    ],
+    "ride_s": [
+     -10.32,
+     -15.9
+    ],
+    "cloche_food_e": [
+     -10.5,
+     10.5
+    ],
+    "prize_s": [
+     -10.6,
+     -10.6
+    ],
+    "ride_n": [
+     10.32,
+     15.9
+    ],
+    "cloche_food_w": [
+     10.5,
+     -10.5
+    ],
+    "prize_n": [
+     10.6,
+     10.6
+    ]
+   }
+  },
+  {
+   "name": "a third of a turn back, bumpers sunk and resting",
+   "hide": [],
+   "show": [],
+   "dy": {
+    "bell_se": -0.85,
+    "bell_sw": -0.85,
+    "bell_nw": -0.85,
+    "bell_ne": -0.85
+   },
+   "move": {
+    "cl0_e": [
+     -20.59,
+     -10.03
+    ],
+    "cl1_e": [
+     -18.98,
+     -12.82
+    ],
+    "cl2_e": [
+     -10.91,
+     -8.16
+    ],
+    "cl3_e": [
+     -12.52,
+     -5.37
+    ],
+    "cloche_e": [
+     -15.75,
+     -9.09
+    ],
+    "knob_e": [
+     -15.75,
+     -9.09
+    ],
+    "cl0_w": [
+     20.59,
+     10.03
+    ],
+    "cl1_w": [
+     18.98,
+     12.82
+    ],
+    "cl2_w": [
+     10.91,
+     8.16
+    ],
+    "cl3_w": [
+     12.52,
+     5.37
+    ],
+    "cloche_w": [
+     15.75,
+     9.09
+    ],
+    "knob_w": [
+     15.75,
+     9.09
+    ],
+    "pud_s": [
+     9.18,
+     -15.9
+    ],
+    "ram_sa": [
+     3.6,
+     -18.54
+    ],
+    "ram_sb": [
+     14.25,
+     -12.39
+    ],
+    "pud_n": [
+     -9.18,
+     15.9
+    ],
+    "ram_na": [
+     -3.6,
+     18.54
+    ],
+    "ram_nb": [
+     -14.25,
+     12.39
+    ],
+    "dip0": [
+     -3.36,
+     -12.54
+    ],
+    "dip1": [
+     12.54,
+     -3.36
+    ],
+    "dip2": [
+     3.36,
+     12.54
+    ],
+    "dip3": [
+     -12.54,
+     3.36
+    ],
+    "ride_s": [
+     15.54,
+     -17.25
+    ],
+    "cloche_food_e": [
+     -15.75,
+     -9.09
+    ],
+    "prize_s": [
+     9.18,
+     -15.9
+    ],
+    "ride_n": [
+     -15.54,
+     17.25
+    ],
+    "cloche_food_w": [
+     15.75,
+     9.09
+    ],
+    "prize_n": [
+     -9.18,
+     15.9
+    ]
+   }
+  }
+ ],
+ "spawns4": [
+  [
+   -20.6,
+   18.6,
+   0.05
+  ],
+  [
+   20.6,
+   -18.6,
+   0.05
+  ],
+  [
+   -20.6,
+   -18.6,
+   0.05
+  ],
+  [
+   20.6,
+   18.6,
+   0.05
+  ]
+ ],
+ "spawns2": [
+  [
+   -20.6,
+   18.6,
+   0.05
+  ],
+  [
+   20.6,
+   -18.6,
+   0.05
+  ]
+ ],
+ "food": [
+  {
+   "id": "start_se",
+   "x": 17.4,
+   "z": 21.8,
+   "y": 0,
+   "tier": "common",
+   "refill": 9,
+   "why": "first bite, one step round your plate"
+  },
+  {
+   "id": "under_se",
+   "x": 24.2,
+   "z": 9.6,
+   "y": 0,
+   "tier": "common",
+   "refill": 11,
+   "only": [
+    "grapes",
+    "blueberry",
+    "cheese",
+    "jelly"
+   ],
+   "why": "close-up food where the close fights are"
+  },
+  {
+   "id": "start_sw",
+   "x": -17.4,
+   "z": 21.8,
+   "y": 0,
+   "tier": "common",
+   "refill": 9,
+   "why": "first bite, one step round your plate"
+  },
+  {
+   "id": "under_sw",
+   "x": -24.2,
+   "z": 9.6,
+   "y": 0,
+   "tier": "common",
+   "refill": 11,
+   "only": [
+    "grapes",
+    "blueberry",
+    "cheese",
+    "jelly"
+   ],
+   "why": "close-up food where the close fights are"
+  },
+  {
+   "id": "start_nw",
+   "x": -17.4,
+   "z": -21.8,
+   "y": 0,
+   "tier": "common",
+   "refill": 9,
+   "why": "first bite, one step round your plate"
+  },
+  {
+   "id": "under_nw",
+   "x": -24.2,
+   "z": -9.6,
+   "y": 0,
+   "tier": "common",
+   "refill": 11,
+   "only": [
+    "grapes",
+    "blueberry",
+    "cheese",
+    "jelly"
+   ],
+   "why": "close-up food where the close fights are"
+  },
+  {
+   "id": "start_ne",
+   "x": 17.4,
+   "z": -21.8,
+   "y": 0,
+   "tier": "common",
+   "refill": 9,
+   "why": "first bite, one step round your plate"
+  },
+  {
+   "id": "under_ne",
+   "x": 24.2,
+   "z": -9.6,
+   "y": 0,
+   "tier": "common",
+   "refill": 11,
+   "only": [
+    "grapes",
+    "blueberry",
+    "cheese",
+    "jelly"
+   ],
+   "why": "close-up food where the close fights are"
+  },
+  {
+   "id": "lane_s",
+   "x": 0,
+   "z": 24.6,
+   "y": 0,
+   "tier": "common",
+   "refill": 12,
+   "only": [
+    "carrot",
+    "cucumber"
+   ],
+   "why": "long-range food under the bridge, in the middle of the long lane: you must cross the lane to get it"
+  },
+  {
+   "id": "bridge_food_s",
+   "x": -0.6,
+   "z": 23.6,
+   "y": 3.25,
+   "tier": "common",
+   "refill": 12,
+   "only": [
+    "tomato",
+    "ice",
+    "chili",
+    "banana"
+   ],
+   "why": "the reason to climb the bridge: a good throw down, but no long-range food up here"
+  },
+  {
+   "id": "ride_s",
+   "x": -2.79,
+   "z": 13.11,
+   "y": 0.4,
+   "tier": "common",
+   "refill": 9,
+   "only": [
+    "jelly",
+    "tomato",
+    "ice",
+    "soda"
+   ],
+   "why": "rides at the lip and is served with the prize"
+  },
+  {
+   "id": "cloche_food_e",
+   "x": 10.5,
+   "z": 0,
+   "y": 0.4,
+   "tier": "common",
+   "refill": 12,
+   "only": [
+    "jelly",
+    "pineapple",
+    "grapes"
+   ],
+   "why": "the reason to step in: close-up food and riding traps. The dome walls keep it from being served"
+  },
+  {
+   "id": "prize_s",
+   "x": 0,
+   "z": 10.6,
+   "y": 3.1999999999999997,
+   "tier": "power",
+   "refill": 18,
+   "only": [
+    "pineapple",
+    "watermelon",
+    "cucumber"
+   ],
+   "opens": 6,
+   "why": "on top of a riding dish under a small silver lid that pops at 6 s, when the table is already turning: everybody sees it come round"
+  },
+  {
+   "id": "lane_n",
+   "x": 0,
+   "z": -24.6,
+   "y": 0,
+   "tier": "common",
+   "refill": 12,
+   "only": [
+    "carrot",
+    "cucumber"
+   ],
+   "why": "long-range food under the bridge, in the middle of the long lane: you must cross the lane to get it"
+  },
+  {
+   "id": "bridge_food_n",
+   "x": 0.6,
+   "z": -23.6,
+   "y": 3.25,
+   "tier": "common",
+   "refill": 12,
+   "only": [
+    "tomato",
+    "ice",
+    "chili",
+    "banana"
+   ],
+   "why": "the reason to climb the bridge: a good throw down, but no long-range food up here"
+  },
+  {
+   "id": "ride_n",
+   "x": 2.79,
+   "z": -13.11,
+   "y": 0.4,
+   "tier": "common",
+   "refill": 9,
+   "only": [
+    "jelly",
+    "tomato",
+    "ice",
+    "soda"
+   ],
+   "why": "rides at the lip and is served with the prize"
+  },
+  {
+   "id": "cloche_food_w",
+   "x": -10.5,
+   "z": 0,
+   "y": 0.4,
+   "tier": "common",
+   "refill": 12,
+   "only": [
+    "jelly",
+    "pineapple",
+    "grapes"
+   ],
+   "why": "the reason to step in: close-up food and riding traps. The dome walls keep it from being served"
+  },
+  {
+   "id": "prize_n",
+   "x": 0,
+   "z": -10.6,
+   "y": 3.1999999999999997,
+   "tier": "power",
+   "refill": 18,
+   "only": [
+    "pineapple",
+    "watermelon",
+    "cucumber"
+   ],
+   "opens": 6,
+   "why": "on top of a riding dish under a small silver lid that pops at 6 s, when the table is already turning: everybody sees it come round"
+  },
+  {
+   "id": "box",
+   "x": 0,
+   "z": 0,
+   "y": 0.44,
+   "tier": "utensil",
+   "refill": 20,
+   "why": "the red middle: the same way for everyone. Only one on purpose: a second could not be as fair, and it brings people on to the table"
+  },
+  {
+   "id": "heal_e",
+   "x": 28.6,
+   "z": 0,
+   "y": 0,
+   "tier": "heal",
+   "refill": 20,
+   "why": "behind the cake, out of the snipers' sight"
+  },
+  {
+   "id": "heal_w",
+   "x": -28.6,
+   "z": 0,
+   "y": 0,
+   "tier": "heal",
+   "refill": 20,
+   "why": "behind the cream puffs"
+  }
+ ],
+ "foodWeights": {
+  "tomato": 15,
+  "banana": 10,
+  "carrot": 13,
+  "jelly": 11,
+  "blueberry": 9,
+  "ice": 9,
+  "soda": 7,
+  "grapes": 7,
+  "cheese": 5,
+  "pineapple": 5,
+  "cucumber": 4,
+  "chili": 2,
+  "watermelon": 2,
+  "cookie": 1
+ },
+ "featuredFoods": [
+  {
+   "food": "jelly",
+   "why": "on the glass it becomes a riding trap that visits people who camp at the lip; a bumper hit serves it on to the cloth under them"
+  },
+  {
+   "food": "pineapple",
+   "why": "stuck to a riding dish it is a bomb delivered by the table; lying loose it can be served"
+  },
+  {
+   "food": "ice",
+   "why": "its slippery patch is frozen to the glass: it rides round, stays on when the food is served, and comes back when the table turns"
+  }
+ ],
+ "utensils": [
+  "rolling-pin",
+  "whisk",
+  "ice-cream-machine",
+  "spatula",
+  "pan",
+  "blow-torch",
+  "cotton-candy-machine"
+ ],
+ "spots": {
+  "hide": [
+   {
+    "label": "Inside the cloche",
+    "at": [
+     10.5,
+     0,
+     0.4
+    ],
+    "why": "the only hiding place that travels; walls, a roof 2.9 m up, two doors 3.5 m wide facing along the turn. People in front of a door see right in, and a throw at the dome tells by its sound that you are home."
+   },
+   {
+    "label": "Under the silver tray",
+    "at": [
+     21.6,
+     9.4,
+     0
+    ],
+    "why": "napkin wall on two sides, tray on top; open to the outer road and to the cake"
+   },
+   {
+    "label": "Under the bread board",
+    "at": [
+     -21.6,
+     9.4,
+     0
+    ],
+    "why": "the same on the cream puff side, behind the menu card"
+   },
+   {
+    "label": "In the bread basket",
+    "at": [
+     9,
+     28.1,
+     0
+    ],
+    "why": "a tunnel beside the knife lane: in one end, out at the other; it has its back to the edge, so a shove hurts"
+   },
+   {
+    "label": "In the south salad",
+    "at": [
+     -3.6,
+     20.9,
+     0
+    ],
+    "soft": true,
+    "why": "right beside Knife Lane, between the tureen and the cherry bowl: jump out at whoever runs past. Leaves stop nothing: one burst of grapes tells"
+   },
+   {
+    "label": "In the north salad",
+    "at": [
+     3.6,
+     -20.9,
+     0
+    ],
+    "soft": true,
+    "why": "the same beside Fork Lane, between the stew pot and the pea bowl"
+   },
+   {
+    "label": "Behind the toast",
+    "at": [
+     -10,
+     28.2,
+     0
+    ],
+    "why": "two thick slices with a 3 m gap between them; open to the lane on one side and along the rim on the other"
+   },
+   {
+    "label": "Behind the cake",
+    "at": [
+     28.3,
+     1.5,
+     0
+    ],
+    "why": "with the heal cross; two ways in and the edge behind you"
+   }
+  ],
+  "run": [
+   {
+    "label": "Round the Rim",
+    "path": [
+     [
+      20,
+      21.5,
+      0
+     ],
+     [
+      26.9,
+      11,
+      0
+     ],
+     [
+      28.9,
+      4,
+      0
+     ],
+     [
+      28.9,
+      -4,
+      0
+     ],
+     [
+      26.9,
+      -11,
+      0
+     ],
+     [
+      20,
+      -21.5,
+      0
+     ],
+     [
+      12,
+      -24.5,
+      0
+     ],
+     [
+      0,
+      -24.2,
+      0
+     ],
+     [
+      -12,
+      -24.5,
+      0
+     ],
+     [
+      -20,
+      -21.5,
+      0
+     ],
+     [
+      -26.5,
+      -10,
+      0
+     ],
+     [
+      -28.9,
+      0,
+      0
+     ],
+     [
+      -26.5,
+      10,
+      0
+     ],
+     [
+      -20,
+      21.5,
+      0
+     ],
+     [
+      -12,
+      24.5,
+      0
+     ],
+     [
+      0,
+      24.2,
+      0
+     ],
+     [
+      12,
+      24.5,
+      0
+     ],
+     [
+      20,
+      21.5,
+      0
+     ]
+    ],
+    "why": "the big loop: under four trays, behind both towers and under both bridges. Whoever chases you loses sight of you every two seconds."
+   },
+   {
+    "label": "Inner lip",
+    "path": [
+     [
+      17.2,
+      0,
+      0
+     ],
+     [
+      16.6,
+      6,
+      0
+     ],
+     [
+      14.3,
+      11.2,
+      0
+     ],
+     [
+      10.5,
+      15.3,
+      0
+     ],
+     [
+      4.5,
+      17,
+      0
+     ],
+     [
+      3.5,
+      21.5,
+      0
+     ],
+     [
+      -3.5,
+      21.5,
+      0
+     ],
+     [
+      -4.5,
+      17,
+      0
+     ],
+     [
+      -10.5,
+      15.3,
+      0
+     ],
+     [
+      -14.3,
+      11.2,
+      0
+     ],
+     [
+      -16.6,
+      6,
+      0
+     ],
+     [
+      -17.2,
+      0,
+      0
+     ]
+    ],
+    "why": "the short loop beside the glass. Step on it when it goes your way: sprint plus ride is about 12 m/s."
+   }
+  ],
+  "snipe": [
+   {
+    "label": "Baguette Bridge",
+    "at": [
+     0,
+     23,
+     3.25
+    ],
+    "ways_up": "bread rolls and the ice bucket on the edge side; from a passing dish over the tureen lid; straight up by double jump",
+    "beaten_by": "only one 1.1 m roll on top, good against the far side only; two tall bottles shut part of the view; people come unseen along the lane under it, or ride in beside the tureen"
+   },
+   {
+    "label": "Breadstick Bridge",
+    "at": [
+     0,
+     -23,
+     3.25
+    ],
+    "ways_up": "bread rolls and the flower pot; from a passing dish over the stew pot; double jump",
+    "beaten_by": "same: one small roll, blind straight below, and the other bridge looks at you"
+   },
+   {
+    "label": "Cake ledge",
+    "at": [
+     20.9,
+     0,
+     3.6
+    ],
+    "ways_up": "tier by tier from any side; from either tray with one hop",
+    "beaten_by": "the ledge is 1.8 m wide and bare; the cake itself hides everyone coming round behind it; a cloche passes 8 m away every 12 s"
+   },
+   {
+    "label": "Cream puff ledge",
+    "at": [
+     -20.9,
+     0,
+     3.6
+    ],
+    "ways_up": "tier by tier; from either board",
+    "beaten_by": "the same on the west side"
+   }
+  ],
+  "jump": [
+   {
+    "label": "Over the cake",
+    "path": [
+     [
+      25.2,
+      15.4,
+      1.1
+     ],
+     [
+      22.9,
+      14,
+      2.2
+     ],
+     [
+      22.5,
+      10.5,
+      3.2
+     ],
+     [
+      22.5,
+      7.2,
+      3.2
+     ],
+     [
+      22.5,
+      2.2,
+      3.6
+     ],
+     [
+      20.9,
+      0,
+      3.6
+     ],
+     [
+      22.5,
+      -2.2,
+      3.6
+     ],
+     [
+      22.5,
+      -7.2,
+      3.2
+     ],
+     [
+      22.9,
+      -14,
+      2.2
+     ],
+     [
+      25.2,
+      -15.4,
+      1.1
+     ]
+    ],
+    "leads_to": "the whole east side without touching the table: a start-to-start shortcut with the cake ledge in the middle"
+   },
+   {
+    "label": "Over the cream puffs",
+    "path": [
+     [
+      -25.2,
+      15.4,
+      1.1
+     ],
+     [
+      -22.9,
+      14,
+      2.2
+     ],
+     [
+      -22.5,
+      10.5,
+      3.2
+     ],
+     [
+      -22.5,
+      7.2,
+      3.2
+     ],
+     [
+      -22.5,
+      2.2,
+      3.6
+     ],
+     [
+      -20.9,
+      0,
+      3.6
+     ],
+     [
+      -22.5,
+      -2.2,
+      3.6
+     ],
+     [
+      -22.5,
+      -7.2,
+      3.2
+     ],
+     [
+      -22.9,
+      -14,
+      2.2
+     ],
+     [
+      -25.2,
+      -15.4,
+      1.1
+     ]
+    ],
+    "leads_to": "the same over the west side"
+   },
+   {
+    "label": "Pudding to bridge",
+    "path": [
+     [
+      3.55,
+      10.3,
+      1.7000000000000002
+     ],
+     [
+      0,
+      10.6,
+      3.1999999999999997
+     ],
+     [
+      0,
+      17,
+      3.2
+     ],
+     [
+      -0.8,
+      22.6,
+      3.25
+     ],
+     [
+      0,
+      28.2,
+      3.2
+     ],
+     [
+      3.6,
+      28,
+      1.6
+     ]
+    ],
+    "leads_to": "the prize on the pudding, then over the lip and the long lane to the bridge. The hop is open for about 3 s each time a tall dish or a cloche roof passes the tureen: every 6 s"
+   },
+   {
+    "label": "Turkey to bridge",
+    "path": [
+     [
+      -3.55,
+      -10.3,
+      1.7000000000000002
+     ],
+     [
+      0,
+      -10.6,
+      3.1999999999999997
+     ],
+     [
+      0,
+      -17,
+      3.2
+     ],
+     [
+      0.8,
+      -22.6,
+      3.25
+     ],
+     [
+      0,
+      -28.2,
+      3.2
+     ],
+     [
+      -3.6,
+      -28,
+      1.6
+     ]
+    ],
+    "leads_to": "the prize on the turkey and the north bridge"
+   },
+   {
+    "label": "Up the fruit stand",
+    "path": [
+     [
+      -15.2,
+      19,
+      2.2
+     ],
+     [
+      -16.2,
+      15,
+      4.3
+     ],
+     [
+      -22.9,
+      14,
+      2.2
+     ],
+     [
+      -22.5,
+      10.5,
+      3.2
+     ],
+     [
+      -22.5,
+      7.2,
+      3.2
+     ],
+     [
+      -20.9,
+      0,
+      3.6
+     ]
+    ],
+    "leads_to": "from the plate over the top shelf to the tray and the cream puff ledge. The jug, the coffee pot and the cooler work the same way in their corners"
+   },
+   {
+    "label": "Toast walk",
+    "path": [
+     [
+      -12.5,
+      26,
+      2.4
+     ],
+     [
+      -7.9,
+      28,
+      2.4
+     ],
+     [
+      -3.6,
+      28,
+      1.6
+     ],
+     [
+      0,
+      28.2,
+      3.2
+     ],
+     [
+      0.0,
+      23.5,
+      3.25
+     ]
+    ],
+    "leads_to": "along the rim on to the Baguette Bridge, out of sight of the middle; the north side has the same"
+   }
+  ]
+ },
+ "ranges": {
+  "short": {
+   "where": "the two side pockets: under the trays, round the towers and inside the cloches",
+   "from": [
+    21.5,
+    9.5,
+    0
+   ],
+   "to": [
+    25.5,
+    5,
+    0
+   ],
+   "who_wins": "grapes, blueberry, cheese and jelly: everything is 3 to 5 m away",
+   "how_to_beat": "stay out at the lip and throw a splash under the tray, or drop on them from the tray edge"
+  },
+  "mid": {
+   "where": "the turning ring: cover rides past with gaps of 8 m",
+   "from": [
+    2,
+    4,
+    0.4
+   ],
+   "to": [
+    9.5,
+    15.5,
+    0
+   ],
+   "who_wins": "tomato, banana, soda and ice, and whoever reads which gap opens next",
+   "how_to_beat": "let a dish come between you, or reverse the table so their cover leaves"
+  },
+  "long": {
+   "where": "Knife Lane (south) and Fork Lane (north): 32 m straight, under a bridge",
+   "from": [
+    -16,
+    23,
+    0
+   ],
+   "to": [
+    16,
+    23,
+    0
+   ],
+   "who_wins": "carrot and cucumber, found in the middle of the lane",
+   "how_to_beat": "three side openings on the inner side, a salad beside the pots, a basket or the toast on the outer side, and the bridge passing over it"
+  }
+ },
+ "soap": {
+  "x": 0,
+  "z": 0,
+  "start": 32,
+  "stops": [
+   {
+    "r": 6.5,
+    "seconds": 4
+   },
+   {
+    "r": 4.5,
+    "seconds": 1
+   }
+  ],
+  "why": "the red middle never moves and is the same way for everybody. The ring first stops for 4 s at 6.5 m: the outer 1.5 m of that is still turning glass, so dips slide past as low cover, traps ride in and a bumper hit still serves them out. Then it goes on to 4.5 m, waits 1 s and shuts in 9 s. The 4 s are taken from the usual 5 s wait, so a round is never longer than 51 s."
+ },
+ "callouts": [
+  {
+   "label": "Pink Cake",
+   "x": 23.2,
+   "z": -4.5
+  },
+  {
+   "label": "Cream Puffs",
+   "x": -23.2,
+   "z": -4.5
+  },
+  {
+   "label": "Red Middle",
+   "x": 0,
+   "z": 2.6
+  },
+  {
+   "label": "Knife Lane",
+   "x": -7,
+   "z": 26.2
+  },
+  {
+   "label": "Baguette",
+   "x": 0,
+   "z": 32.6
+  },
+  {
+   "label": "Breadsticks",
+   "x": 0,
+   "z": -31.6
+  },
+  {
+   "label": "Bread Basket",
+   "x": 12,
+   "z": 32
+  },
+  {
+   "label": "Fruit Stand",
+   "x": -18.3,
+   "z": 12.6
+  },
+  {
+   "label": "Coffee Pot",
+   "x": -18.3,
+   "z": -11.6
+  },
+  {
+   "label": "Wine Cooler",
+   "x": 18.8,
+   "z": -11.6
+  }
+ ],
+ "how_to_win": [
+  "Look at the arrows before you step on: the table is your legs when it goes your way.",
+  "Keep one cheap food for a bumper. Throw it when the prize dish is about to pass you.",
+  "When a bumper rings, look for the gold rings on the cloth: food lands there in a second.",
+  "Not sure about a cloche? Throw at it. DONG is empty, a thud is not.",
+  "Be at the red middle early: the outer ring of it still turns until the soap moves on."
+ ],
+ "a_round": "0 s: four plates, four starts. Mia (south-east) takes two tomatoes, Bo (south-west) a banana. 4 s: a hum, the glass starts to turn clockwise. 6 s: pop, the two prize lids fly off. 8 s: the pudding comes past the corner of Bo, he hops over the sauce pot and has the pineapple. 12 s: the turkey carries a bot towards Mia, the bot is climbing up for the watermelon. She throws a tomato at the bumper: ding! Gold rings on the cloth, the disc brakes. 13.5 s: the table turns back, the watermelon slides off over the lip to her feet, and the bot rides away with empty hands. 20 s: soap at 22 m. Mia steps into the cloche as it passes and takes the jelly inside. 24 s: she rides past the cake and walks out behind a carrot bot who watches the wrong side: out. 28 s: Bo throws at the cloche: DONG, empty. So where is she? 35 s: the soap stops at 6.5 m. Mia drops the jelly on the turning edge, it rides round to Bo: stuck. He hits a bumper, the jelly slides away over the lip. 39 s: the soap moves on. 42 s: Bo sticks his pineapple next to the pepper pot, Mia rolls the watermelon through it. 45 s: point for Mia, and she keeps her last tomato.",
+ "two_players": "Starts A and B lie across the table. Only one prize is served per round, pudding and turkey in turn, and the utensil box is in the middle: everything good is on the disc, so both must come. The disc always starts against the clock and the one lid pops at 7.4 s, just when that dish has turned 42 degrees and is equally far from both starts. Bumpers rest 6 s in place of 8, as fewer people hit them. Cloches, other food and soap stay the same.",
+ "bots": "Path map: leave all riding pieces AND the riding food spots (ride_, prize_, cloche_food_) out of the fixed grid, because it reads shapes once and never sees them move. The disc is plain floor there. Riding pieces are moving blocks: look 1 s ahead. A riding food goal = its place on the clock, worked out again every 0.5 s, reached by walking to the lip nearest to where it will be and jumping up from there. Served food on the cloth is a normal goal. For aim and steering add the ride speed (0.25 x distance from the middle). Use: a bot rides if the way it turns brings it within 60 degrees of its target; with 2 or more foods it hits the nearest bumper when a full prize dish will be within 30 degrees of it 1.2 s later, at most once in 15 s; it puts jelly on the glass. Survive: leaves the cloche when food lands within 3 m, runs from a landing ring that shows a trap, goes to the middle when the soap is under 18 m. Easy bots never touch the bumpers and fetch no riding food.",
+ "build_notes": "Order: 1 table, rim, red middle and fixed pieces (plain boxes and cylinders; the cutlery is only a picture on the cloth). 2 disc: one still cylinder for the floor, plus a sideways push for anyone on it or on a riding piece: 0.25 x distance from the middle. 3 riding cylinders (22): place from the angle each step. Register each once in a shape box covering the whole ring (0 to 15 m), or it stops colliding when it leaves its 8 m grid cell. They stay 6.05 to 14.2 m from the middle, 1 m or more from the red middle and 0.8 m from the lip, with open cloth outside it, so nobody is squeezed. Draw all of them under ONE turning group (one rotation, one moving object); each cloche is one dome mesh over its 4 wall cylinders. 4 bumpers as food targets, list of turns in the net code. 5 food and prizes on the disc store angle and distance. Then jelly, peel, pineapple, last the ice patch. Splats and other leftovers fade when the disc turns. 6 the serve: at the turn each loose thing moves along its own spoke to 16.5 m in 0.5 s and stops before the first fixed thing; the spot refills the usual time after the served food was taken. 7 lids: prize foods can not be taken before 6 s (field \"opens\"). NEEDED FROM THE SHARED WORK: (a) ceilings: today a jump under a tray, shelf, basket or cloche roof throws you out sideways, so the head must be stopped in actors.js before this map is playable; (b) soap with two stops (field \"stops\"). Risky: step 5 and the camera in the cloche (pull it in; the dome goes see-through only for the one inside). Never turn the camera with the disc. The states show the disc after an eighth, a quarter and a third of a turn back; resting bumpers sink from 1.7 to 0.85 m and stay low cover. Curved looks (dome, cake, toast) are for the eyes over the plain shapes.",
+ "balance_risks": [
+  "The cloche could become a camp: if people stay in over 10 s on average, take the food out of it.",
+  "Sprint plus ride is fast (about 12 m/s at the lip): drop the turn to 0.22 if carrots never hit.",
+  "Two players could ping-pong the bumpers: the rest of 8 s is the control, raise it to 10.",
+  "If people only wait beside a bumper for the dish, let the bumpers rest 10 s or make the prize stop nearer to the lip.",
+  "Ledges on the towers see much: they have no food, keep it so."
+ ]
+}

@@ -1,0 +1,4809 @@
+{
+ "n": 5,
+ "id": "teacup-tunnels",
+ "name": "Teacup Tunnels",
+ "setting": "A garden tea party on two round tables, after everyone ran from the rain",
+ "tagline": "Same colour, same tunnel: run or throw in. Hit a cup to shut it!",
+ "story": "One big raindrop and the whole party ran indoors. The cups tipped over with their saucers behind them, a pot lid lost its knob, the pots are still hot, and the tea in each cup somehow runs into another.",
+ "skeleton": "Figure 8 round two teapots, crossed by a straight run through the middle; the cups join the lane ends into one endless track",
+ "backdrop": "#8fb5a4",
+ "palette": [
+  "#f7dfe0",
+  "#d8eed9",
+  "#3f7fe0",
+  "#f2b81f",
+  "#ec6b9c",
+  "#d8263f"
+ ],
+ "floors": [
+  {
+   "id": "hemW",
+   "label": "Red hem",
+   "shape": "cyl",
+   "x": -12,
+   "z": 0,
+   "y": -0.04,
+   "thick": 1.2,
+   "color": "#d8263f",
+   "look": "cherry-red crochet hem of the rose cloth: the edge you can fall off",
+   "r": 18.5
+  },
+  {
+   "id": "hemE",
+   "label": "Red hem",
+   "shape": "cyl",
+   "x": 12,
+   "z": 0,
+   "y": -0.01,
+   "thick": 1.2,
+   "color": "#d8263f",
+   "look": "cherry-red crochet hem of the mint cloth: the edge you can fall off",
+   "r": 18.5
+  },
+  {
+   "id": "hemNN",
+   "label": "Red hem",
+   "shape": "box",
+   "x": 0,
+   "z": -15.9,
+   "y": -0.01,
+   "thick": 1.2,
+   "color": "#d8263f",
+   "look": "cherry-red hem of the napkin",
+   "w": 13,
+   "d": 7.6
+  },
+  {
+   "id": "hemNS",
+   "label": "Red hem",
+   "shape": "box",
+   "x": 0,
+   "z": 15.9,
+   "y": -0.01,
+   "thick": 1.2,
+   "color": "#d8263f",
+   "look": "cherry-red hem of the napkin",
+   "w": 13,
+   "d": 7.6
+  },
+  {
+   "id": "tabW",
+   "label": "Rose table",
+   "shape": "cyl",
+   "x": -12,
+   "z": 0,
+   "y": 0,
+   "thick": 1.6,
+   "color": "#f7dfe0",
+   "look": "round garden table under a pink gingham cloth, damp from the rain",
+   "r": 18
+  },
+  {
+   "id": "tabE",
+   "label": "Mint table",
+   "shape": "cyl",
+   "x": 12,
+   "z": 0,
+   "y": 0.03,
+   "thick": 1.6,
+   "color": "#d8eed9",
+   "look": "round garden table under a mint gingham cloth, damp from the rain",
+   "r": 18
+  },
+  {
+   "id": "napN",
+   "label": "Lace napkin",
+   "shape": "box",
+   "x": 0,
+   "z": -15.9,
+   "y": 0.05,
+   "thick": 1.6,
+   "color": "#fff3c9",
+   "look": "folded lace napkin laid over the gap between the tables",
+   "w": 12,
+   "d": 6.6
+  },
+  {
+   "id": "napS",
+   "label": "Lace napkin",
+   "shape": "box",
+   "x": 0,
+   "z": 15.9,
+   "y": 0.05,
+   "thick": 1.6,
+   "color": "#fff3c9",
+   "look": "folded lace napkin laid over the gap between the tables",
+   "w": 12,
+   "d": 6.6
+  },
+  {
+   "id": "hemPNW",
+   "label": "Red hem",
+   "shape": "cyl",
+   "x": -24.6,
+   "z": -10,
+   "y": -0.02,
+   "thick": 0.7,
+   "color": "#d8263f",
+   "look": "cherry-red painted rim of the plate where it hangs over the drop",
+   "r": 5.4
+  },
+  {
+   "id": "plaNW",
+   "label": "Cake plate",
+   "shape": "cyl",
+   "x": -24.6,
+   "z": -10,
+   "y": 0.2,
+   "thick": 0.8,
+   "color": "#cfe0fb",
+   "look": "flat cake plate tinted in the colour of the cup that lies on it",
+   "r": 4.9
+  },
+  {
+   "id": "hemPSE",
+   "label": "Red hem",
+   "shape": "cyl",
+   "x": 24.6,
+   "z": 10,
+   "y": -0.02,
+   "thick": 0.7,
+   "color": "#d8263f",
+   "look": "cherry-red painted rim of the plate where it hangs over the drop",
+   "r": 5.4
+  },
+  {
+   "id": "plaSE",
+   "label": "Cake plate",
+   "shape": "cyl",
+   "x": 24.6,
+   "z": 10,
+   "y": 0.2,
+   "thick": 0.8,
+   "color": "#cfe0fb",
+   "look": "flat cake plate tinted in the colour of the cup that lies on it",
+   "r": 4.9
+  },
+  {
+   "id": "hemPNE",
+   "label": "Red hem",
+   "shape": "cyl",
+   "x": 24.6,
+   "z": -10,
+   "y": -0.02,
+   "thick": 0.7,
+   "color": "#d8263f",
+   "look": "cherry-red painted rim of the plate where it hangs over the drop",
+   "r": 5.4
+  },
+  {
+   "id": "plaNE",
+   "label": "Cake plate",
+   "shape": "cyl",
+   "x": 24.6,
+   "z": -10,
+   "y": 0.2,
+   "thick": 0.8,
+   "color": "#fdeebb",
+   "look": "flat cake plate tinted in the colour of the cup that lies on it",
+   "r": 4.9
+  },
+  {
+   "id": "hemPSW",
+   "label": "Red hem",
+   "shape": "cyl",
+   "x": -24.6,
+   "z": 10,
+   "y": -0.02,
+   "thick": 0.7,
+   "color": "#d8263f",
+   "look": "cherry-red painted rim of the plate where it hangs over the drop",
+   "r": 5.4
+  },
+  {
+   "id": "plaSW",
+   "label": "Cake plate",
+   "shape": "cyl",
+   "x": -24.6,
+   "z": 10,
+   "y": 0.2,
+   "thick": 0.8,
+   "color": "#fdeebb",
+   "look": "flat cake plate tinted in the colour of the cup that lies on it",
+   "r": 4.9
+  },
+  {
+   "id": "warmW",
+   "label": "Rose Pot warmer",
+   "shape": "cyl",
+   "x": -12,
+   "z": 0,
+   "y": 2.85,
+   "thick": 0.25,
+   "color": "#e9c46a",
+   "look": "round brass warmer plate on two legs and a closed front; a ledge runs all round the pot",
+   "r": 6
+  },
+  {
+   "id": "warmE",
+   "label": "Mint Pot warmer",
+   "shape": "cyl",
+   "x": 12,
+   "z": 0,
+   "y": 2.85,
+   "thick": 0.25,
+   "color": "#e9c46a",
+   "look": "round brass warmer plate on two legs and a closed front; a ledge runs all round the pot",
+   "r": 6
+  },
+  {
+   "id": "deckW",
+   "label": "Picnic hamper top",
+   "shape": "box",
+   "x": -25.8,
+   "z": 0,
+   "y": 3.7,
+   "thick": 0.4,
+   "color": "#b9834a",
+   "look": "picnic hamper seen from above: wicker, leather straps, cloth spilling out",
+   "w": 6.6,
+   "d": 11
+  },
+  {
+   "id": "deckE",
+   "label": "Scone box top",
+   "shape": "box",
+   "x": 25.8,
+   "z": 0,
+   "y": 3.7,
+   "thick": 0.4,
+   "color": "#e58fb0",
+   "look": "scone box seen from above: pink card scone box with a ribbon, lid flipped up",
+   "w": 6.6,
+   "d": 11
+  }
+ ],
+ "solids": [
+  {
+   "id": "blueN_l",
+   "label": "Top Blue cup side",
+   "shape": "box",
+   "x": -24.1,
+   "z": -7.85,
+   "y": 0.2,
+   "h": 2.6,
+   "color": "#3f7fe0",
+   "look": "belly of a round china teacup lying on its side; drawn as ONE smooth round cup, gold lip at the mouth, star on the saucer behind",
+   "w": 3.6,
+   "d": 0.7,
+   "minor": true
+  },
+  {
+   "id": "blueN_r",
+   "label": "Top Blue cup side",
+   "shape": "box",
+   "x": -24.1,
+   "z": -12.15,
+   "y": 0.2,
+   "h": 2.6,
+   "color": "#3f7fe0",
+   "look": "belly of a round china teacup lying on its side; drawn as ONE smooth round cup, gold lip at the mouth, star on the saucer behind",
+   "w": 3.6,
+   "d": 0.7,
+   "minor": true
+  },
+  {
+   "id": "blueN_sho",
+   "label": "Top Blue cup shoulder",
+   "shape": "box",
+   "x": -24.1,
+   "z": -10,
+   "y": 2.8,
+   "h": 0.6,
+   "color": "#3f7fe0",
+   "look": "belly of a round china teacup lying on its side; drawn as ONE smooth round cup, gold lip at the mouth, star on the saucer behind",
+   "w": 3.6,
+   "d": 4.1,
+   "minor": true
+  },
+  {
+   "id": "blueN_cro",
+   "label": "Top Blue cup",
+   "shape": "box",
+   "x": -24.1,
+   "z": -10,
+   "y": 3.4,
+   "h": 0.5,
+   "color": "#3f7fe0",
+   "look": "belly of a round china teacup lying on its side; drawn as ONE smooth round cup, gold lip at the mouth, star on the saucer behind; you can stand on it",
+   "w": 3.6,
+   "d": 2.9,
+   "minor": true
+  },
+  {
+   "id": "blueN_han",
+   "label": "Top Blue cup handle",
+   "shape": "cyl",
+   "x": -24.2,
+   "z": -12.95,
+   "y": 1.2,
+   "h": 0.6,
+   "color": "#3f7fe0",
+   "look": "the round handle, a ring sticking out at the side with a hole for a finger; a step up to the roof",
+   "r": 1.05,
+   "minor": true
+  },
+  {
+   "id": "blueN_sau",
+   "label": "Top Blue cup saucer",
+   "shape": "box",
+   "x": -26.15,
+   "z": -10,
+   "y": 0.2,
+   "h": 6.2,
+   "color": "#fff6e0",
+   "look": "the saucer, upright behind the cup it fell with; drawn as one round disc 6.2 m high; the cup foot rests against it; a big painted star looks over the roof, on both faces",
+   "w": 0.5,
+   "d": 4.0,
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "blueN_sat",
+   "label": "Top Blue cup saucer rim",
+   "shape": "box",
+   "x": -26.15,
+   "z": -10,
+   "y": 1.4,
+   "h": 3.8,
+   "color": "#fff6e0",
+   "look": "the wide middle of the round saucer",
+   "w": 0.56,
+   "d": 5.9,
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "blueN_skin",
+   "label": "Cream skin",
+   "shape": "box",
+   "x": -24.9,
+   "z": -10,
+   "y": 0.2,
+   "h": 2.6,
+   "color": "#fff9ec",
+   "look": "thick cream skin over the tea: the cup is shut",
+   "w": 0.16,
+   "d": 3.6,
+   "minor": true,
+   "off_at_start": true
+  },
+  {
+   "id": "blueS_l",
+   "label": "Low Blue cup side",
+   "shape": "box",
+   "x": 24.1,
+   "z": 7.85,
+   "y": 0.2,
+   "h": 2.6,
+   "color": "#3f7fe0",
+   "look": "belly of a round china teacup lying on its side; drawn as ONE smooth round cup, gold lip at the mouth, star on the saucer behind",
+   "w": 3.6,
+   "d": 0.7,
+   "minor": true
+  },
+  {
+   "id": "blueS_r",
+   "label": "Low Blue cup side",
+   "shape": "box",
+   "x": 24.1,
+   "z": 12.15,
+   "y": 0.2,
+   "h": 2.6,
+   "color": "#3f7fe0",
+   "look": "belly of a round china teacup lying on its side; drawn as ONE smooth round cup, gold lip at the mouth, star on the saucer behind",
+   "w": 3.6,
+   "d": 0.7,
+   "minor": true
+  },
+  {
+   "id": "blueS_sho",
+   "label": "Low Blue cup shoulder",
+   "shape": "box",
+   "x": 24.1,
+   "z": 10,
+   "y": 2.8,
+   "h": 0.6,
+   "color": "#3f7fe0",
+   "look": "belly of a round china teacup lying on its side; drawn as ONE smooth round cup, gold lip at the mouth, star on the saucer behind",
+   "w": 3.6,
+   "d": 4.1,
+   "minor": true
+  },
+  {
+   "id": "blueS_cro",
+   "label": "Low Blue cup",
+   "shape": "box",
+   "x": 24.1,
+   "z": 10,
+   "y": 3.4,
+   "h": 0.5,
+   "color": "#3f7fe0",
+   "look": "belly of a round china teacup lying on its side; drawn as ONE smooth round cup, gold lip at the mouth, star on the saucer behind; you can stand on it",
+   "w": 3.6,
+   "d": 2.9,
+   "minor": true
+  },
+  {
+   "id": "blueS_han",
+   "label": "Low Blue cup handle",
+   "shape": "cyl",
+   "x": 24.2,
+   "z": 12.95,
+   "y": 1.2,
+   "h": 0.6,
+   "color": "#3f7fe0",
+   "look": "the round handle, a ring sticking out at the side with a hole for a finger; a step up to the roof",
+   "r": 1.05,
+   "minor": true
+  },
+  {
+   "id": "blueS_sau",
+   "label": "Low Blue cup saucer",
+   "shape": "box",
+   "x": 26.15,
+   "z": 10,
+   "y": 0.2,
+   "h": 6.2,
+   "color": "#fff6e0",
+   "look": "the saucer, upright behind the cup it fell with; drawn as one round disc 6.2 m high; the cup foot rests against it; a big painted star looks over the roof, on both faces",
+   "w": 0.5,
+   "d": 4.0,
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "blueS_sat",
+   "label": "Low Blue cup saucer rim",
+   "shape": "box",
+   "x": 26.15,
+   "z": 10,
+   "y": 1.4,
+   "h": 3.8,
+   "color": "#fff6e0",
+   "look": "the wide middle of the round saucer",
+   "w": 0.56,
+   "d": 5.9,
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "blueS_skin",
+   "label": "Cream skin",
+   "shape": "box",
+   "x": 24.9,
+   "z": 10,
+   "y": 0.2,
+   "h": 2.6,
+   "color": "#fff9ec",
+   "look": "thick cream skin over the tea: the cup is shut",
+   "w": 0.16,
+   "d": 3.6,
+   "minor": true,
+   "off_at_start": true
+  },
+  {
+   "id": "yelN_l",
+   "label": "Top Yellow cup side",
+   "shape": "box",
+   "x": 24.1,
+   "z": -7.85,
+   "y": 0.2,
+   "h": 2.6,
+   "color": "#f2b81f",
+   "look": "belly of a round china teacup lying on its side; drawn as ONE smooth round cup, gold lip at the mouth, moon on the saucer behind",
+   "w": 3.6,
+   "d": 0.7,
+   "minor": true
+  },
+  {
+   "id": "yelN_r",
+   "label": "Top Yellow cup side",
+   "shape": "box",
+   "x": 24.1,
+   "z": -12.15,
+   "y": 0.2,
+   "h": 2.6,
+   "color": "#f2b81f",
+   "look": "belly of a round china teacup lying on its side; drawn as ONE smooth round cup, gold lip at the mouth, moon on the saucer behind",
+   "w": 3.6,
+   "d": 0.7,
+   "minor": true
+  },
+  {
+   "id": "yelN_sho",
+   "label": "Top Yellow cup shoulder",
+   "shape": "box",
+   "x": 24.1,
+   "z": -10,
+   "y": 2.8,
+   "h": 0.6,
+   "color": "#f2b81f",
+   "look": "belly of a round china teacup lying on its side; drawn as ONE smooth round cup, gold lip at the mouth, moon on the saucer behind",
+   "w": 3.6,
+   "d": 4.1,
+   "minor": true
+  },
+  {
+   "id": "yelN_cro",
+   "label": "Top Yellow cup",
+   "shape": "box",
+   "x": 24.1,
+   "z": -10,
+   "y": 3.4,
+   "h": 0.5,
+   "color": "#f2b81f",
+   "look": "belly of a round china teacup lying on its side; drawn as ONE smooth round cup, gold lip at the mouth, moon on the saucer behind; you can stand on it",
+   "w": 3.6,
+   "d": 2.9,
+   "minor": true
+  },
+  {
+   "id": "yelN_han",
+   "label": "Top Yellow cup handle",
+   "shape": "cyl",
+   "x": 24.2,
+   "z": -12.95,
+   "y": 1.2,
+   "h": 0.6,
+   "color": "#f2b81f",
+   "look": "the round handle, a ring sticking out at the side with a hole for a finger; a step up to the roof",
+   "r": 1.05,
+   "minor": true
+  },
+  {
+   "id": "yelN_sau",
+   "label": "Top Yellow cup saucer",
+   "shape": "box",
+   "x": 26.15,
+   "z": -10,
+   "y": 0.2,
+   "h": 6.2,
+   "color": "#fff6e0",
+   "look": "the saucer, upright behind the cup it fell with; drawn as one round disc 6.2 m high; the cup foot rests against it; a big painted moon looks over the roof, on both faces",
+   "w": 0.5,
+   "d": 4.0,
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "yelN_sat",
+   "label": "Top Yellow cup saucer rim",
+   "shape": "box",
+   "x": 26.15,
+   "z": -10,
+   "y": 1.4,
+   "h": 3.8,
+   "color": "#fff6e0",
+   "look": "the wide middle of the round saucer",
+   "w": 0.56,
+   "d": 5.9,
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "yelN_skin",
+   "label": "Cream skin",
+   "shape": "box",
+   "x": 24.9,
+   "z": -10,
+   "y": 0.2,
+   "h": 2.6,
+   "color": "#fff9ec",
+   "look": "thick cream skin over the tea: the cup is shut",
+   "w": 0.16,
+   "d": 3.6,
+   "minor": true,
+   "off_at_start": true
+  },
+  {
+   "id": "yelS_l",
+   "label": "Low Yellow cup side",
+   "shape": "box",
+   "x": -24.1,
+   "z": 7.85,
+   "y": 0.2,
+   "h": 2.6,
+   "color": "#f2b81f",
+   "look": "belly of a round china teacup lying on its side; drawn as ONE smooth round cup, gold lip at the mouth, moon on the saucer behind",
+   "w": 3.6,
+   "d": 0.7,
+   "minor": true
+  },
+  {
+   "id": "yelS_r",
+   "label": "Low Yellow cup side",
+   "shape": "box",
+   "x": -24.1,
+   "z": 12.15,
+   "y": 0.2,
+   "h": 2.6,
+   "color": "#f2b81f",
+   "look": "belly of a round china teacup lying on its side; drawn as ONE smooth round cup, gold lip at the mouth, moon on the saucer behind",
+   "w": 3.6,
+   "d": 0.7,
+   "minor": true
+  },
+  {
+   "id": "yelS_sho",
+   "label": "Low Yellow cup shoulder",
+   "shape": "box",
+   "x": -24.1,
+   "z": 10,
+   "y": 2.8,
+   "h": 0.6,
+   "color": "#f2b81f",
+   "look": "belly of a round china teacup lying on its side; drawn as ONE smooth round cup, gold lip at the mouth, moon on the saucer behind",
+   "w": 3.6,
+   "d": 4.1,
+   "minor": true
+  },
+  {
+   "id": "yelS_cro",
+   "label": "Low Yellow cup",
+   "shape": "box",
+   "x": -24.1,
+   "z": 10,
+   "y": 3.4,
+   "h": 0.5,
+   "color": "#f2b81f",
+   "look": "belly of a round china teacup lying on its side; drawn as ONE smooth round cup, gold lip at the mouth, moon on the saucer behind; you can stand on it",
+   "w": 3.6,
+   "d": 2.9,
+   "minor": true
+  },
+  {
+   "id": "yelS_han",
+   "label": "Low Yellow cup handle",
+   "shape": "cyl",
+   "x": -24.2,
+   "z": 12.95,
+   "y": 1.2,
+   "h": 0.6,
+   "color": "#f2b81f",
+   "look": "the round handle, a ring sticking out at the side with a hole for a finger; a step up to the roof",
+   "r": 1.05,
+   "minor": true
+  },
+  {
+   "id": "yelS_sau",
+   "label": "Low Yellow cup saucer",
+   "shape": "box",
+   "x": -26.15,
+   "z": 10,
+   "y": 0.2,
+   "h": 6.2,
+   "color": "#fff6e0",
+   "look": "the saucer, upright behind the cup it fell with; drawn as one round disc 6.2 m high; the cup foot rests against it; a big painted moon looks over the roof, on both faces",
+   "w": 0.5,
+   "d": 4.0,
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "yelS_sat",
+   "label": "Low Yellow cup saucer rim",
+   "shape": "box",
+   "x": -26.15,
+   "z": 10,
+   "y": 1.4,
+   "h": 3.8,
+   "color": "#fff6e0",
+   "look": "the wide middle of the round saucer",
+   "w": 0.56,
+   "d": 5.9,
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "yelS_skin",
+   "label": "Cream skin",
+   "shape": "box",
+   "x": -24.9,
+   "z": 10,
+   "y": 0.2,
+   "h": 2.6,
+   "color": "#fff9ec",
+   "look": "thick cream skin over the tea: the cup is shut",
+   "w": 0.16,
+   "d": 3.6,
+   "minor": true,
+   "off_at_start": true
+  },
+  {
+   "id": "pinkN_l",
+   "label": "Top Pink cup side",
+   "shape": "box",
+   "x": -2.15,
+   "z": -15.4,
+   "y": 0.05,
+   "h": 2.6,
+   "color": "#ec6b9c",
+   "look": "belly of a round china teacup lying on its side; drawn as ONE smooth round cup, gold lip at the mouth, heart on the saucer behind",
+   "w": 0.7,
+   "d": 3.6,
+   "minor": true
+  },
+  {
+   "id": "pinkN_r",
+   "label": "Top Pink cup side",
+   "shape": "box",
+   "x": 2.15,
+   "z": -15.4,
+   "y": 0.05,
+   "h": 2.6,
+   "color": "#ec6b9c",
+   "look": "belly of a round china teacup lying on its side; drawn as ONE smooth round cup, gold lip at the mouth, heart on the saucer behind",
+   "w": 0.7,
+   "d": 3.6,
+   "minor": true
+  },
+  {
+   "id": "pinkN_sho",
+   "label": "Top Pink cup shoulder",
+   "shape": "box",
+   "x": 0,
+   "z": -15.4,
+   "y": 2.65,
+   "h": 0.6,
+   "color": "#ec6b9c",
+   "look": "belly of a round china teacup lying on its side; drawn as ONE smooth round cup, gold lip at the mouth, heart on the saucer behind",
+   "w": 4.1,
+   "d": 3.6,
+   "minor": true
+  },
+  {
+   "id": "pinkN_cro",
+   "label": "Top Pink cup",
+   "shape": "box",
+   "x": 0,
+   "z": -15.4,
+   "y": 3.25,
+   "h": 0.5,
+   "color": "#ec6b9c",
+   "look": "belly of a round china teacup lying on its side; drawn as ONE smooth round cup, gold lip at the mouth, heart on the saucer behind; you can stand on it",
+   "w": 2.9,
+   "d": 3.6,
+   "minor": true
+  },
+  {
+   "id": "pinkN_han",
+   "label": "Top Pink cup handle",
+   "shape": "cyl",
+   "x": 2.95,
+   "z": -15.5,
+   "y": 1.05,
+   "h": 0.6,
+   "color": "#ec6b9c",
+   "look": "the round handle, a ring sticking out at the side with a hole for a finger; a step up to the roof",
+   "r": 1.05,
+   "minor": true
+  },
+  {
+   "id": "pinkN_sau",
+   "label": "Top Pink cup saucer",
+   "shape": "box",
+   "x": 0,
+   "z": -17.45,
+   "y": 0.05,
+   "h": 6.2,
+   "color": "#fff6e0",
+   "look": "the saucer, upright behind the cup it fell with; drawn as one round disc 6.2 m high; the cup foot rests against it; a big painted heart looks over the roof, on both faces",
+   "w": 4.0,
+   "d": 0.5,
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "pinkN_sat",
+   "label": "Top Pink cup saucer rim",
+   "shape": "box",
+   "x": 0,
+   "z": -17.45,
+   "y": 1.25,
+   "h": 3.8,
+   "color": "#fff6e0",
+   "look": "the wide middle of the round saucer",
+   "w": 5.9,
+   "d": 0.56,
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "pinkN_skin",
+   "label": "Cream skin",
+   "shape": "box",
+   "x": 0,
+   "z": -16.2,
+   "y": 0.05,
+   "h": 2.6,
+   "color": "#fff9ec",
+   "look": "thick cream skin over the tea: the cup is shut",
+   "w": 3.6,
+   "d": 0.16,
+   "minor": true,
+   "off_at_start": true
+  },
+  {
+   "id": "pinkS_l",
+   "label": "Low Pink cup side",
+   "shape": "box",
+   "x": -2.15,
+   "z": 15.4,
+   "y": 0.05,
+   "h": 2.6,
+   "color": "#ec6b9c",
+   "look": "belly of a round china teacup lying on its side; drawn as ONE smooth round cup, gold lip at the mouth, heart on the saucer behind",
+   "w": 0.7,
+   "d": 3.6,
+   "minor": true
+  },
+  {
+   "id": "pinkS_r",
+   "label": "Low Pink cup side",
+   "shape": "box",
+   "x": 2.15,
+   "z": 15.4,
+   "y": 0.05,
+   "h": 2.6,
+   "color": "#ec6b9c",
+   "look": "belly of a round china teacup lying on its side; drawn as ONE smooth round cup, gold lip at the mouth, heart on the saucer behind",
+   "w": 0.7,
+   "d": 3.6,
+   "minor": true
+  },
+  {
+   "id": "pinkS_sho",
+   "label": "Low Pink cup shoulder",
+   "shape": "box",
+   "x": 0,
+   "z": 15.4,
+   "y": 2.65,
+   "h": 0.6,
+   "color": "#ec6b9c",
+   "look": "belly of a round china teacup lying on its side; drawn as ONE smooth round cup, gold lip at the mouth, heart on the saucer behind",
+   "w": 4.1,
+   "d": 3.6,
+   "minor": true
+  },
+  {
+   "id": "pinkS_cro",
+   "label": "Low Pink cup",
+   "shape": "box",
+   "x": 0,
+   "z": 15.4,
+   "y": 3.25,
+   "h": 0.5,
+   "color": "#ec6b9c",
+   "look": "belly of a round china teacup lying on its side; drawn as ONE smooth round cup, gold lip at the mouth, heart on the saucer behind; you can stand on it",
+   "w": 2.9,
+   "d": 3.6,
+   "minor": true
+  },
+  {
+   "id": "pinkS_han",
+   "label": "Low Pink cup handle",
+   "shape": "cyl",
+   "x": 2.95,
+   "z": 15.5,
+   "y": 1.05,
+   "h": 0.6,
+   "color": "#ec6b9c",
+   "look": "the round handle, a ring sticking out at the side with a hole for a finger; a step up to the roof",
+   "r": 1.05,
+   "minor": true
+  },
+  {
+   "id": "pinkS_sau",
+   "label": "Low Pink cup saucer",
+   "shape": "box",
+   "x": 0,
+   "z": 17.45,
+   "y": 0.05,
+   "h": 6.2,
+   "color": "#fff6e0",
+   "look": "the saucer, upright behind the cup it fell with; drawn as one round disc 6.2 m high; the cup foot rests against it; a big painted heart looks over the roof, on both faces",
+   "w": 4.0,
+   "d": 0.5,
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "pinkS_sat",
+   "label": "Low Pink cup saucer rim",
+   "shape": "box",
+   "x": 0,
+   "z": 17.45,
+   "y": 1.25,
+   "h": 3.8,
+   "color": "#fff6e0",
+   "look": "the wide middle of the round saucer",
+   "w": 5.9,
+   "d": 0.56,
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "pinkS_skin",
+   "label": "Cream skin",
+   "shape": "box",
+   "x": 0,
+   "z": 16.2,
+   "y": 0.05,
+   "h": 2.6,
+   "color": "#fff9ec",
+   "look": "thick cream skin over the tea: the cup is shut",
+   "w": 3.6,
+   "d": 0.16,
+   "minor": true,
+   "off_at_start": true
+  },
+  {
+   "id": "froW",
+   "label": "Rose Pot warmer front",
+   "shape": "box",
+   "x": -7.9,
+   "z": 0,
+   "y": 0,
+   "h": 2.6,
+   "color": "#b98a3c",
+   "look": "brass front with small cut-out hearts glowing from the tea light",
+   "w": 1,
+   "d": 7.4,
+   "minor": true
+  },
+  {
+   "id": "legWN",
+   "label": "Warmer leg",
+   "shape": "box",
+   "x": -15.7,
+   "z": -3.7,
+   "y": 0,
+   "h": 2.6,
+   "color": "#b98a3c",
+   "look": "brass leg with cut-out hearts glowing from the tea light",
+   "w": 2.2,
+   "d": 1.4,
+   "minor": true
+  },
+  {
+   "id": "legWS",
+   "label": "Warmer leg",
+   "shape": "box",
+   "x": -15.7,
+   "z": 3.7,
+   "y": 0,
+   "h": 2.6,
+   "color": "#b98a3c",
+   "look": "brass leg with cut-out hearts glowing from the tea light",
+   "w": 2.2,
+   "d": 1.4,
+   "minor": true
+  },
+  {
+   "id": "potW",
+   "label": "Rose Pot",
+   "shape": "cyl",
+   "x": -12,
+   "z": 0,
+   "y": 2.85,
+   "h": 3.55,
+   "color": "#d9577c",
+   "look": "fat round china pot with roses, steam from the spout",
+   "r": 4.4
+  },
+  {
+   "id": "shoW",
+   "label": "Rose Pot shoulder",
+   "shape": "cyl",
+   "x": -12,
+   "z": 0,
+   "y": 6.4,
+   "h": 0.9,
+   "color": "#f4a9bd",
+   "look": "the pot narrowing in",
+   "r": 3.3,
+   "minor": true
+  },
+  {
+   "id": "lidW",
+   "label": "Rose Pot lid",
+   "shape": "cyl",
+   "x": -12,
+   "z": 0,
+   "y": 7.3,
+   "h": 0.8,
+   "color": "#d9577c",
+   "look": "round lid, gold edge; the knob has broken off and a power food lies in its place",
+   "r": 2.3,
+   "minor": true
+  },
+  {
+   "id": "spoW",
+   "label": "Rose Pot spout",
+   "shape": "box",
+   "x": -6.1,
+   "z": 0,
+   "y": 5.0,
+   "h": 1.1,
+   "color": "#f4a9bd",
+   "look": "the spout reaches out over the crossing like a diving board; a drop hangs from the tip",
+   "w": 3.4,
+   "d": 1.6,
+   "minor": true
+  },
+  {
+   "id": "ha1W",
+   "label": "Rose Pot handle foot",
+   "shape": "box",
+   "x": -17.5,
+   "z": 0,
+   "y": 3.9,
+   "h": 0.7,
+   "color": "#f4a9bd",
+   "look": "wide low end of the handle, leaf shaped: a step onto the pot",
+   "w": 2.4,
+   "d": 4,
+   "minor": true
+  },
+  {
+   "id": "ha2W",
+   "label": "Rose Pot handle bow",
+   "shape": "box",
+   "x": -18.9,
+   "z": 0,
+   "y": 3.9,
+   "h": 2.6,
+   "color": "#f4a9bd",
+   "look": "the bow of the handle; drawn with a thin curl back to the pot above it",
+   "w": 0.7,
+   "d": 0.9,
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "froE",
+   "label": "Mint Pot warmer front",
+   "shape": "box",
+   "x": 7.9,
+   "z": 0,
+   "y": 0,
+   "h": 2.6,
+   "color": "#b98a3c",
+   "look": "brass front with small cut-out hearts glowing from the tea light",
+   "w": 1,
+   "d": 7.4,
+   "minor": true
+  },
+  {
+   "id": "legEN",
+   "label": "Warmer leg",
+   "shape": "box",
+   "x": 15.7,
+   "z": -3.7,
+   "y": 0,
+   "h": 2.6,
+   "color": "#b98a3c",
+   "look": "brass leg with cut-out hearts glowing from the tea light",
+   "w": 2.2,
+   "d": 1.4,
+   "minor": true
+  },
+  {
+   "id": "legES",
+   "label": "Warmer leg",
+   "shape": "box",
+   "x": 15.7,
+   "z": 3.7,
+   "y": 0,
+   "h": 2.6,
+   "color": "#b98a3c",
+   "look": "brass leg with cut-out hearts glowing from the tea light",
+   "w": 2.2,
+   "d": 1.4,
+   "minor": true
+  },
+  {
+   "id": "potE",
+   "label": "Mint Pot",
+   "shape": "cyl",
+   "x": 12,
+   "z": 0,
+   "y": 2.85,
+   "h": 3.55,
+   "color": "#3fa58f",
+   "look": "fat round china pot with roses, steam from the spout",
+   "r": 4.4
+  },
+  {
+   "id": "shoE",
+   "label": "Mint Pot shoulder",
+   "shape": "cyl",
+   "x": 12,
+   "z": 0,
+   "y": 6.4,
+   "h": 0.9,
+   "color": "#a6dccd",
+   "look": "the pot narrowing in",
+   "r": 3.3,
+   "minor": true
+  },
+  {
+   "id": "lidE",
+   "label": "Mint Pot lid",
+   "shape": "cyl",
+   "x": 12,
+   "z": 0,
+   "y": 7.3,
+   "h": 0.8,
+   "color": "#3fa58f",
+   "look": "round lid, gold edge; the knob has broken off and a power food lies in its place",
+   "r": 2.3,
+   "minor": true
+  },
+  {
+   "id": "spoE",
+   "label": "Mint Pot spout",
+   "shape": "box",
+   "x": 6.1,
+   "z": 0,
+   "y": 5.0,
+   "h": 1.1,
+   "color": "#a6dccd",
+   "look": "the spout reaches out over the crossing like a diving board; a drop hangs from the tip",
+   "w": 3.4,
+   "d": 1.6,
+   "minor": true
+  },
+  {
+   "id": "ha1E",
+   "label": "Mint Pot handle foot",
+   "shape": "box",
+   "x": 17.5,
+   "z": 0,
+   "y": 3.9,
+   "h": 0.7,
+   "color": "#a6dccd",
+   "look": "wide low end of the handle, leaf shaped: a step onto the pot",
+   "w": 2.4,
+   "d": 4,
+   "minor": true
+  },
+  {
+   "id": "ha2E",
+   "label": "Mint Pot handle bow",
+   "shape": "box",
+   "x": 18.9,
+   "z": 0,
+   "y": 3.9,
+   "h": 2.6,
+   "color": "#a6dccd",
+   "look": "the bow of the handle; drawn with a thin curl back to the pot above it",
+   "w": 0.7,
+   "d": 0.9,
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "dbkW",
+   "label": "Picnic hamper back and lid",
+   "shape": "box",
+   "x": -28.8,
+   "z": 0,
+   "y": 0,
+   "h": 6,
+   "color": "#8f5f31",
+   "look": "wicker, leather straps, cloth spilling out; the lid stands open behind you",
+   "w": 0.6,
+   "d": 10.4,
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "dmdW",
+   "label": "Picnic hamper front",
+   "shape": "box",
+   "x": -22.8,
+   "z": 0,
+   "y": 0,
+   "h": 3.3,
+   "color": "#8f5f31",
+   "look": "wicker, leather straps, cloth spilling out; a big label tied on",
+   "w": 0.6,
+   "d": 4,
+   "minor": true
+  },
+  {
+   "id": "st1WN",
+   "label": "Sugar cube step",
+   "shape": "box",
+   "x": -23.3,
+   "z": -6.45,
+   "y": 0,
+   "h": 1.3,
+   "color": "#ffffff",
+   "look": "two sugar cubes, a bit melted by the rain",
+   "w": 2.2,
+   "d": 1.9,
+   "minor": true
+  },
+  {
+   "id": "st2WN",
+   "label": "Sugar cube step",
+   "shape": "box",
+   "x": -25.5,
+   "z": -6.45,
+   "y": 0,
+   "h": 2.5,
+   "color": "#f4f4f4",
+   "look": "a taller stack of sugar cubes",
+   "w": 2.2,
+   "d": 1.9,
+   "minor": true
+  },
+  {
+   "id": "st1WS",
+   "label": "Sugar cube step",
+   "shape": "box",
+   "x": -23.3,
+   "z": 6.45,
+   "y": 0,
+   "h": 1.3,
+   "color": "#ffffff",
+   "look": "two sugar cubes, a bit melted by the rain",
+   "w": 2.2,
+   "d": 1.9,
+   "minor": true
+  },
+  {
+   "id": "st2WS",
+   "label": "Sugar cube step",
+   "shape": "box",
+   "x": -25.5,
+   "z": 6.45,
+   "y": 0,
+   "h": 2.5,
+   "color": "#f4f4f4",
+   "look": "a taller stack of sugar cubes",
+   "w": 2.2,
+   "d": 1.9,
+   "minor": true
+  },
+  {
+   "id": "dbkE",
+   "label": "Scone box back and lid",
+   "shape": "box",
+   "x": 28.8,
+   "z": 0,
+   "y": 0,
+   "h": 6,
+   "color": "#b85a80",
+   "look": "pink card scone box with a ribbon, lid flipped up; the lid stands open behind you",
+   "w": 0.6,
+   "d": 10.4,
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "dmdE",
+   "label": "Scone box front",
+   "shape": "box",
+   "x": 22.8,
+   "z": 0,
+   "y": 0,
+   "h": 3.3,
+   "color": "#b85a80",
+   "look": "pink card scone box with a ribbon, lid flipped up; a big label tied on",
+   "w": 0.6,
+   "d": 4,
+   "minor": true
+  },
+  {
+   "id": "st1EN",
+   "label": "Sugar cube step",
+   "shape": "box",
+   "x": 23.3,
+   "z": -6.45,
+   "y": 0,
+   "h": 1.3,
+   "color": "#ffffff",
+   "look": "two sugar cubes, a bit melted by the rain",
+   "w": 2.2,
+   "d": 1.9,
+   "minor": true
+  },
+  {
+   "id": "st2EN",
+   "label": "Sugar cube step",
+   "shape": "box",
+   "x": 25.5,
+   "z": -6.45,
+   "y": 0,
+   "h": 2.5,
+   "color": "#f4f4f4",
+   "look": "a taller stack of sugar cubes",
+   "w": 2.2,
+   "d": 1.9,
+   "minor": true
+  },
+  {
+   "id": "st1ES",
+   "label": "Sugar cube step",
+   "shape": "box",
+   "x": 23.3,
+   "z": 6.45,
+   "y": 0,
+   "h": 1.3,
+   "color": "#ffffff",
+   "look": "two sugar cubes, a bit melted by the rain",
+   "w": 2.2,
+   "d": 1.9,
+   "minor": true
+  },
+  {
+   "id": "st2ES",
+   "label": "Sugar cube step",
+   "shape": "box",
+   "x": 25.5,
+   "z": 6.45,
+   "y": 0,
+   "h": 2.5,
+   "color": "#f4f4f4",
+   "look": "a taller stack of sugar cubes",
+   "w": 2.2,
+   "d": 1.9,
+   "minor": true
+  },
+  {
+   "id": "sanda",
+   "label": "Sandwich stack",
+   "shape": "box",
+   "x": -14,
+   "z": -12.9,
+   "y": 0,
+   "h": 2.6,
+   "color": "#f3e2b3",
+   "look": "cucumber sandwiches on edge, green line of cucumber",
+   "w": 4.6,
+   "d": 1.3
+  },
+  {
+   "id": "sandb",
+   "label": "Sandwich stack",
+   "shape": "box",
+   "x": 14,
+   "z": 12.9,
+   "y": 0,
+   "h": 2.6,
+   "color": "#f3e2b3",
+   "look": "cucumber sandwiches on edge, green line of cucumber",
+   "w": 4.6,
+   "d": 1.3
+  },
+  {
+   "id": "jama",
+   "label": "Jam jar",
+   "shape": "cyl",
+   "x": -7.4,
+   "z": -13.9,
+   "y": 0,
+   "h": 3.7,
+   "color": "#b3203a",
+   "look": "strawberry jam jar with a checked cloth cap",
+   "r": 1.7
+  },
+  {
+   "id": "jamb",
+   "label": "Jam jar",
+   "shape": "cyl",
+   "x": 7.4,
+   "z": 13.9,
+   "y": 0,
+   "h": 3.7,
+   "color": "#b3203a",
+   "look": "strawberry jam jar with a checked cloth cap",
+   "r": 1.7
+  },
+  {
+   "id": "maca",
+   "label": "Macaroons",
+   "shape": "cyl",
+   "x": -19,
+   "z": -14,
+   "y": 0,
+   "h": 1.25,
+   "color": "#c9a0e8",
+   "look": "two fat lilac macaroons",
+   "r": 1.3
+  },
+  {
+   "id": "macb",
+   "label": "Macaroons",
+   "shape": "cyl",
+   "x": 19,
+   "z": 14,
+   "y": 0,
+   "h": 1.25,
+   "color": "#c9a0e8",
+   "look": "two fat lilac macaroons",
+   "r": 1.3
+  },
+  {
+   "id": "gina",
+   "label": "Ginger biscuits",
+   "shape": "cyl",
+   "x": -11,
+   "z": -8.4,
+   "y": 0,
+   "h": 1.2,
+   "color": "#b9783a",
+   "look": "a short pile of round biscuits",
+   "r": 1.2
+  },
+  {
+   "id": "ginb",
+   "label": "Ginger biscuits",
+   "shape": "cyl",
+   "x": 11,
+   "z": 8.4,
+   "y": 0,
+   "h": 1.2,
+   "color": "#b9783a",
+   "look": "a short pile of round biscuits",
+   "r": 1.2
+  },
+  {
+   "id": "suga",
+   "label": "Sugar bowl",
+   "shape": "cyl",
+   "x": -5.4,
+   "z": -7.2,
+   "y": 0,
+   "h": 3.0,
+   "color": "#f7f3ff",
+   "look": "china bowl heaped with sugar, two little ears",
+   "r": 1.6
+  },
+  {
+   "id": "sugb",
+   "label": "Sugar bowl",
+   "shape": "cyl",
+   "x": 5.4,
+   "z": 7.2,
+   "y": 0,
+   "h": 3.0,
+   "color": "#f7f3ff",
+   "look": "china bowl heaped with sugar, two little ears",
+   "r": 1.6
+  },
+  {
+   "id": "scoa",
+   "label": "Scone tower",
+   "shape": "cyl",
+   "x": 14,
+   "z": -13.1,
+   "y": 0,
+   "h": 2.9,
+   "color": "#d9a35b",
+   "look": "split scones with clotted cream between",
+   "r": 1.7
+  },
+  {
+   "id": "scob",
+   "label": "Scone tower",
+   "shape": "cyl",
+   "x": -14,
+   "z": 13.1,
+   "y": 0,
+   "h": 2.9,
+   "color": "#d9a35b",
+   "look": "split scones with clotted cream between",
+   "r": 1.7
+  },
+  {
+   "id": "milka",
+   "label": "Milk jug",
+   "shape": "cyl",
+   "x": 7.4,
+   "z": -13.9,
+   "y": 0,
+   "h": 4.0,
+   "color": "#fdfdfd",
+   "look": "white milk jug with a blue band",
+   "r": 1.7
+  },
+  {
+   "id": "milkb",
+   "label": "Milk jug",
+   "shape": "cyl",
+   "x": -7.4,
+   "z": 13.9,
+   "y": 0,
+   "h": 4.0,
+   "color": "#fdfdfd",
+   "look": "white milk jug with a blue band",
+   "r": 1.7
+  },
+  {
+   "id": "cuba",
+   "label": "Sugar cubes",
+   "shape": "box",
+   "x": 19,
+   "z": -14,
+   "y": 0,
+   "h": 1.2,
+   "color": "#ffffff",
+   "look": "spilled sugar cubes",
+   "w": 2.3,
+   "d": 2
+  },
+  {
+   "id": "cubb",
+   "label": "Sugar cubes",
+   "shape": "box",
+   "x": -19,
+   "z": 14,
+   "y": 0,
+   "h": 1.2,
+   "color": "#ffffff",
+   "look": "spilled sugar cubes",
+   "w": 2.3,
+   "d": 2
+  },
+  {
+   "id": "tina",
+   "label": "Tea tin",
+   "shape": "box",
+   "x": 10.5,
+   "z": -8,
+   "y": 0,
+   "h": 3.2,
+   "color": "#2f6d62",
+   "look": "square tea tin with a gold label, pushed up to the pot: a step to the ledge, and the lane beside it stays open",
+   "w": 2.4,
+   "d": 2.4
+  },
+  {
+   "id": "tinb",
+   "label": "Tea tin",
+   "shape": "box",
+   "x": -10.5,
+   "z": 8,
+   "y": 0,
+   "h": 3.2,
+   "color": "#2f6d62",
+   "look": "square tea tin with a gold label, pushed up to the pot: a step to the ledge, and the lane beside it stays open",
+   "w": 2.4,
+   "d": 2.4
+  },
+  {
+   "id": "bera",
+   "label": "Strawberry",
+   "shape": "cyl",
+   "x": 2.6,
+   "z": -3.2,
+   "y": 0,
+   "h": 1.2,
+   "color": "#e23b4e",
+   "look": "a fat dropped strawberry: the only cover in the last ring",
+   "r": 1.1
+  },
+  {
+   "id": "berb",
+   "label": "Strawberry",
+   "shape": "cyl",
+   "x": -2.6,
+   "z": 3.2,
+   "y": 0,
+   "h": 1.2,
+   "color": "#e23b4e",
+   "look": "a fat dropped strawberry: the only cover in the last ring",
+   "r": 1.1
+  },
+  {
+   "id": "peta",
+   "label": "Petits fours",
+   "shape": "box",
+   "x": -21.4,
+   "z": -3.9,
+   "y": 0,
+   "h": 1.2,
+   "color": "#ffc4d6",
+   "look": "little iced cakes in a row: stop here on the run behind the pot",
+   "w": 1.7,
+   "d": 2
+  },
+  {
+   "id": "petb",
+   "label": "Petits fours",
+   "shape": "box",
+   "x": 21.4,
+   "z": 3.9,
+   "y": 0,
+   "h": 1.2,
+   "color": "#ffc4d6",
+   "look": "little iced cakes in a row: stop here on the run behind the pot",
+   "w": 1.7,
+   "d": 2
+  }
+ ],
+ "zones": [
+  {
+   "id": "blueN",
+   "label": "Top Blue cup (star)",
+   "shape": "box",
+   "x": -24.9,
+   "z": -10,
+   "w": 0.3,
+   "d": 3.6,
+   "y": 0.2,
+   "h": 2.6,
+   "effect": "portal to the other star cup",
+   "color": "#3f7fe0"
+  },
+  {
+   "id": "blueS",
+   "label": "Low Blue cup (star)",
+   "shape": "box",
+   "x": 24.9,
+   "z": 10,
+   "w": 0.3,
+   "d": 3.6,
+   "y": 0.2,
+   "h": 2.6,
+   "effect": "portal to the other star cup",
+   "color": "#3f7fe0"
+  },
+  {
+   "id": "yelN",
+   "label": "Top Yellow cup (moon)",
+   "shape": "box",
+   "x": 24.9,
+   "z": -10,
+   "w": 0.3,
+   "d": 3.6,
+   "y": 0.2,
+   "h": 2.6,
+   "effect": "portal to the other moon cup",
+   "color": "#f2b81f"
+  },
+  {
+   "id": "yelS",
+   "label": "Low Yellow cup (moon)",
+   "shape": "box",
+   "x": -24.9,
+   "z": 10,
+   "w": 0.3,
+   "d": 3.6,
+   "y": 0.2,
+   "h": 2.6,
+   "effect": "portal to the other moon cup",
+   "color": "#f2b81f"
+  },
+  {
+   "id": "pinkN",
+   "label": "Top Pink cup (heart)",
+   "shape": "box",
+   "x": 0,
+   "z": -16.2,
+   "w": 3.6,
+   "d": 0.3,
+   "y": 0.05,
+   "h": 2.6,
+   "effect": "portal to the other heart cup",
+   "color": "#ec6b9c"
+  },
+  {
+   "id": "pinkS",
+   "label": "Low Pink cup (heart)",
+   "shape": "box",
+   "x": 0,
+   "z": 16.2,
+   "w": 3.6,
+   "d": 0.3,
+   "y": 0.05,
+   "h": 2.6,
+   "effect": "portal to the other heart cup",
+   "color": "#ec6b9c"
+  },
+  {
+   "id": "minta",
+   "label": "Mint bush",
+   "shape": "cyl",
+   "x": 18.9,
+   "z": -6.2,
+   "r": 2.1,
+   "y": 0,
+   "h": 2.3,
+   "effect": "soft hiding place: walk through, hides you",
+   "color": "#3f9b4a"
+  },
+  {
+   "id": "mintb",
+   "label": "Mint bush",
+   "shape": "cyl",
+   "x": -18.9,
+   "z": 6.2,
+   "r": 2.1,
+   "y": 0,
+   "h": 2.3,
+   "effect": "soft hiding place: walk through, hides you",
+   "color": "#3f9b4a"
+  },
+  {
+   "id": "doily",
+   "label": "Lace doily",
+   "shape": "cyl",
+   "x": 0,
+   "z": 0,
+   "r": 5.2,
+   "y": 0.05,
+   "minor": true,
+   "effect": "none: marks the crossing and the middle of the last ring",
+   "color": "#fffaf0"
+  },
+  {
+   "id": "blueN_rd0",
+   "label": "Saucer curve",
+   "shape": "box",
+   "x": -26.15,
+   "z": -10,
+   "w": 0.5,
+   "d": 5.1,
+   "y": 0.75,
+   "h": 0.65,
+   "effect": "none: paint only, rounds the saucer off",
+   "color": "#fff6e0",
+   "minor": true
+  },
+  {
+   "id": "blueN_rd1",
+   "label": "Saucer curve",
+   "shape": "box",
+   "x": -26.15,
+   "z": -10,
+   "w": 0.5,
+   "d": 5.1,
+   "y": 5.2,
+   "h": 0.65,
+   "effect": "none: paint only, rounds the saucer off",
+   "color": "#fff6e0",
+   "minor": true
+  },
+  {
+   "id": "blueN_rd2",
+   "label": "Saucer curve",
+   "shape": "box",
+   "x": -26.15,
+   "z": -10,
+   "w": 0.5,
+   "d": 2.6,
+   "y": 6.4,
+   "h": 0.25,
+   "effect": "none: paint only, rounds the saucer off",
+   "color": "#fff6e0",
+   "minor": true
+  },
+  {
+   "id": "blueN_cr0",
+   "label": "Cup curve",
+   "shape": "box",
+   "x": -24.1,
+   "z": -10,
+   "w": 3.6,
+   "d": 4.65,
+   "y": 2.8,
+   "h": 0.35,
+   "effect": "none: paint only, rounds the cup off",
+   "color": "#3f7fe0",
+   "minor": true
+  },
+  {
+   "id": "blueN_cr2",
+   "label": "Cup curve",
+   "shape": "box",
+   "x": -24.1,
+   "z": -10,
+   "w": 3.5,
+   "d": 1.7,
+   "y": 3.9,
+   "h": 0.12,
+   "effect": "none: paint only, rounds the cup off",
+   "color": "#3f7fe0",
+   "minor": true
+  },
+  {
+   "id": "blueN_cr1",
+   "label": "Cup curve",
+   "shape": "box",
+   "x": -24.1,
+   "z": -10,
+   "w": 3.6,
+   "d": 3.55,
+   "y": 3.4,
+   "h": 0.28,
+   "effect": "none: paint only, rounds the cup off",
+   "color": "#3f7fe0",
+   "minor": true
+  },
+  {
+   "id": "blueN_in",
+   "label": "Dark inside",
+   "shape": "box",
+   "x": -23.5,
+   "z": -10,
+   "w": 2.2,
+   "d": 3.6,
+   "y": 0.2,
+   "h": 2.55,
+   "effect": "none: paint only, the dark hollow of the cup",
+   "color": "#1d120c",
+   "minor": true
+  },
+  {
+   "id": "blueN_lip",
+   "label": "Gold lip",
+   "shape": "box",
+   "x": -22.2,
+   "z": -10,
+   "w": 0.3,
+   "d": 4.3,
+   "y": 2.8,
+   "h": 0.75,
+   "effect": "none: paint only, gold line round the mouth",
+   "color": "#ffc931",
+   "minor": true
+  },
+  {
+   "id": "blueN_lipa",
+   "label": "Gold lip",
+   "shape": "box",
+   "x": -22.2,
+   "z": -7.85,
+   "w": 0.3,
+   "d": 0.8,
+   "y": 0.2,
+   "h": 2.6,
+   "effect": "none: paint only, gold line round the mouth",
+   "color": "#ffc931",
+   "minor": true
+  },
+  {
+   "id": "blueN_lipb",
+   "label": "Gold lip",
+   "shape": "box",
+   "x": -22.2,
+   "z": -12.15,
+   "w": 0.3,
+   "d": 0.8,
+   "y": 0.2,
+   "h": 2.6,
+   "effect": "none: paint only, gold line round the mouth",
+   "color": "#ffc931",
+   "minor": true
+  },
+  {
+   "id": "blueN_up0",
+   "label": "Painted star",
+   "shape": "box",
+   "x": -26.15,
+   "z": -10.0,
+   "w": 0.62,
+   "d": 0.34,
+   "y": 5.96,
+   "h": 0.34,
+   "effect": "none: paint only, star on both faces of the saucer, 2.4 m high",
+   "color": "#1747b0",
+   "minor": true
+  },
+  {
+   "id": "blueN_fl0",
+   "label": "Stitched star",
+   "shape": "box",
+   "x": -18.1,
+   "z": -11.35,
+   "w": 0.45,
+   "d": 0.45,
+   "y": 0.06,
+   "minor": true,
+   "effect": "none: paint only, star in cross-stitch on the cloth in front of the mouth",
+   "color": "#1747b0"
+  },
+  {
+   "id": "blueN_up1",
+   "label": "Painted star",
+   "shape": "box",
+   "x": -26.15,
+   "z": -10.0,
+   "w": 0.62,
+   "d": 1.02,
+   "y": 5.62,
+   "h": 0.34,
+   "effect": "none: paint only, star on both faces of the saucer, 2.4 m high",
+   "color": "#1747b0",
+   "minor": true
+  },
+  {
+   "id": "blueN_fl1",
+   "label": "Stitched star",
+   "shape": "box",
+   "x": -18.1,
+   "z": -10.9,
+   "w": 1.35,
+   "d": 0.45,
+   "y": 0.06,
+   "minor": true,
+   "effect": "none: paint only, star in cross-stitch on the cloth in front of the mouth",
+   "color": "#1747b0"
+  },
+  {
+   "id": "blueN_up2",
+   "label": "Painted star",
+   "shape": "box",
+   "x": -26.15,
+   "z": -10.0,
+   "w": 0.62,
+   "d": 2.38,
+   "y": 5.28,
+   "h": 0.34,
+   "effect": "none: paint only, star on both faces of the saucer, 2.4 m high",
+   "color": "#1747b0",
+   "minor": true
+  },
+  {
+   "id": "blueN_fl2",
+   "label": "Stitched star",
+   "shape": "box",
+   "x": -18.1,
+   "z": -10.45,
+   "w": 3.15,
+   "d": 0.45,
+   "y": 0.06,
+   "minor": true,
+   "effect": "none: paint only, star in cross-stitch on the cloth in front of the mouth",
+   "color": "#1747b0"
+  },
+  {
+   "id": "blueN_up3",
+   "label": "Painted star",
+   "shape": "box",
+   "x": -26.15,
+   "z": -10.0,
+   "w": 0.62,
+   "d": 1.7,
+   "y": 4.6,
+   "h": 0.68,
+   "effect": "none: paint only, star on both faces of the saucer, 2.4 m high",
+   "color": "#1747b0",
+   "minor": true
+  },
+  {
+   "id": "blueN_fl3",
+   "label": "Stitched star",
+   "shape": "box",
+   "x": -18.1,
+   "z": -9.78,
+   "w": 2.25,
+   "d": 0.9,
+   "y": 0.06,
+   "minor": true,
+   "effect": "none: paint only, star in cross-stitch on the cloth in front of the mouth",
+   "color": "#1747b0"
+  },
+  {
+   "id": "blueN_up4",
+   "label": "Painted star",
+   "shape": "box",
+   "x": -26.15,
+   "z": -9.49,
+   "w": 0.62,
+   "d": 0.68,
+   "y": 4.26,
+   "h": 0.34,
+   "effect": "none: paint only, star on both faces of the saucer, 2.4 m high",
+   "color": "#1747b0",
+   "minor": true
+  },
+  {
+   "id": "blueN_fl4",
+   "label": "Stitched star",
+   "shape": "box",
+   "x": -18.78,
+   "z": -9.1,
+   "w": 0.9,
+   "d": 0.45,
+   "y": 0.06,
+   "minor": true,
+   "effect": "none: paint only, star in cross-stitch on the cloth in front of the mouth",
+   "color": "#1747b0"
+  },
+  {
+   "id": "blueN_up5",
+   "label": "Painted star",
+   "shape": "box",
+   "x": -26.15,
+   "z": -10.51,
+   "w": 0.62,
+   "d": 0.68,
+   "y": 4.26,
+   "h": 0.34,
+   "effect": "none: paint only, star on both faces of the saucer, 2.4 m high",
+   "color": "#1747b0",
+   "minor": true
+  },
+  {
+   "id": "blueN_fl5",
+   "label": "Stitched star",
+   "shape": "box",
+   "x": -17.43,
+   "z": -9.1,
+   "w": 0.9,
+   "d": 0.45,
+   "y": 0.06,
+   "minor": true,
+   "effect": "none: paint only, star in cross-stitch on the cloth in front of the mouth",
+   "color": "#1747b0"
+  },
+  {
+   "id": "blueN_up6",
+   "label": "Painted star",
+   "shape": "box",
+   "x": -26.15,
+   "z": -9.32,
+   "w": 0.62,
+   "d": 0.34,
+   "y": 3.92,
+   "h": 0.34,
+   "effect": "none: paint only, star on both faces of the saucer, 2.4 m high",
+   "color": "#1747b0",
+   "minor": true
+  },
+  {
+   "id": "blueN_fl6",
+   "label": "Stitched star",
+   "shape": "box",
+   "x": -19.0,
+   "z": -8.65,
+   "w": 0.45,
+   "d": 0.45,
+   "y": 0.06,
+   "minor": true,
+   "effect": "none: paint only, star in cross-stitch on the cloth in front of the mouth",
+   "color": "#1747b0"
+  },
+  {
+   "id": "blueN_up7",
+   "label": "Painted star",
+   "shape": "box",
+   "x": -26.15,
+   "z": -10.68,
+   "w": 0.62,
+   "d": 0.34,
+   "y": 3.92,
+   "h": 0.34,
+   "effect": "none: paint only, star on both faces of the saucer, 2.4 m high",
+   "color": "#1747b0",
+   "minor": true
+  },
+  {
+   "id": "blueN_fl7",
+   "label": "Stitched star",
+   "shape": "box",
+   "x": -17.2,
+   "z": -8.65,
+   "w": 0.45,
+   "d": 0.45,
+   "y": 0.06,
+   "minor": true,
+   "effect": "none: paint only, star in cross-stitch on the cloth in front of the mouth",
+   "color": "#1747b0"
+  },
+  {
+   "id": "blueS_rd0",
+   "label": "Saucer curve",
+   "shape": "box",
+   "x": 26.15,
+   "z": 10,
+   "w": 0.5,
+   "d": 5.1,
+   "y": 0.75,
+   "h": 0.65,
+   "effect": "none: paint only, rounds the saucer off",
+   "color": "#fff6e0",
+   "minor": true
+  },
+  {
+   "id": "blueS_rd1",
+   "label": "Saucer curve",
+   "shape": "box",
+   "x": 26.15,
+   "z": 10,
+   "w": 0.5,
+   "d": 5.1,
+   "y": 5.2,
+   "h": 0.65,
+   "effect": "none: paint only, rounds the saucer off",
+   "color": "#fff6e0",
+   "minor": true
+  },
+  {
+   "id": "blueS_rd2",
+   "label": "Saucer curve",
+   "shape": "box",
+   "x": 26.15,
+   "z": 10,
+   "w": 0.5,
+   "d": 2.6,
+   "y": 6.4,
+   "h": 0.25,
+   "effect": "none: paint only, rounds the saucer off",
+   "color": "#fff6e0",
+   "minor": true
+  },
+  {
+   "id": "blueS_cr0",
+   "label": "Cup curve",
+   "shape": "box",
+   "x": 24.1,
+   "z": 10,
+   "w": 3.6,
+   "d": 4.65,
+   "y": 2.8,
+   "h": 0.35,
+   "effect": "none: paint only, rounds the cup off",
+   "color": "#3f7fe0",
+   "minor": true
+  },
+  {
+   "id": "blueS_cr2",
+   "label": "Cup curve",
+   "shape": "box",
+   "x": 24.1,
+   "z": 10,
+   "w": 3.5,
+   "d": 1.7,
+   "y": 3.9,
+   "h": 0.12,
+   "effect": "none: paint only, rounds the cup off",
+   "color": "#3f7fe0",
+   "minor": true
+  },
+  {
+   "id": "blueS_cr1",
+   "label": "Cup curve",
+   "shape": "box",
+   "x": 24.1,
+   "z": 10,
+   "w": 3.6,
+   "d": 3.55,
+   "y": 3.4,
+   "h": 0.28,
+   "effect": "none: paint only, rounds the cup off",
+   "color": "#3f7fe0",
+   "minor": true
+  },
+  {
+   "id": "blueS_in",
+   "label": "Dark inside",
+   "shape": "box",
+   "x": 23.5,
+   "z": 10,
+   "w": 2.2,
+   "d": 3.6,
+   "y": 0.2,
+   "h": 2.55,
+   "effect": "none: paint only, the dark hollow of the cup",
+   "color": "#1d120c",
+   "minor": true
+  },
+  {
+   "id": "blueS_lip",
+   "label": "Gold lip",
+   "shape": "box",
+   "x": 22.2,
+   "z": 10,
+   "w": 0.3,
+   "d": 4.3,
+   "y": 2.8,
+   "h": 0.75,
+   "effect": "none: paint only, gold line round the mouth",
+   "color": "#ffc931",
+   "minor": true
+  },
+  {
+   "id": "blueS_lipa",
+   "label": "Gold lip",
+   "shape": "box",
+   "x": 22.2,
+   "z": 7.85,
+   "w": 0.3,
+   "d": 0.8,
+   "y": 0.2,
+   "h": 2.6,
+   "effect": "none: paint only, gold line round the mouth",
+   "color": "#ffc931",
+   "minor": true
+  },
+  {
+   "id": "blueS_lipb",
+   "label": "Gold lip",
+   "shape": "box",
+   "x": 22.2,
+   "z": 12.15,
+   "w": 0.3,
+   "d": 0.8,
+   "y": 0.2,
+   "h": 2.6,
+   "effect": "none: paint only, gold line round the mouth",
+   "color": "#ffc931",
+   "minor": true
+  },
+  {
+   "id": "blueS_up0",
+   "label": "Painted star",
+   "shape": "box",
+   "x": 26.15,
+   "z": 10.0,
+   "w": 0.62,
+   "d": 0.34,
+   "y": 5.96,
+   "h": 0.34,
+   "effect": "none: paint only, star on both faces of the saucer, 2.4 m high",
+   "color": "#1747b0",
+   "minor": true
+  },
+  {
+   "id": "blueS_fl0",
+   "label": "Stitched star",
+   "shape": "box",
+   "x": 18.1,
+   "z": 8.65,
+   "w": 0.45,
+   "d": 0.45,
+   "y": 0.06,
+   "minor": true,
+   "effect": "none: paint only, star in cross-stitch on the cloth in front of the mouth",
+   "color": "#1747b0"
+  },
+  {
+   "id": "blueS_up1",
+   "label": "Painted star",
+   "shape": "box",
+   "x": 26.15,
+   "z": 10.0,
+   "w": 0.62,
+   "d": 1.02,
+   "y": 5.62,
+   "h": 0.34,
+   "effect": "none: paint only, star on both faces of the saucer, 2.4 m high",
+   "color": "#1747b0",
+   "minor": true
+  },
+  {
+   "id": "blueS_fl1",
+   "label": "Stitched star",
+   "shape": "box",
+   "x": 18.1,
+   "z": 9.1,
+   "w": 1.35,
+   "d": 0.45,
+   "y": 0.06,
+   "minor": true,
+   "effect": "none: paint only, star in cross-stitch on the cloth in front of the mouth",
+   "color": "#1747b0"
+  },
+  {
+   "id": "blueS_up2",
+   "label": "Painted star",
+   "shape": "box",
+   "x": 26.15,
+   "z": 10.0,
+   "w": 0.62,
+   "d": 2.38,
+   "y": 5.28,
+   "h": 0.34,
+   "effect": "none: paint only, star on both faces of the saucer, 2.4 m high",
+   "color": "#1747b0",
+   "minor": true
+  },
+  {
+   "id": "blueS_fl2",
+   "label": "Stitched star",
+   "shape": "box",
+   "x": 18.1,
+   "z": 9.55,
+   "w": 3.15,
+   "d": 0.45,
+   "y": 0.06,
+   "minor": true,
+   "effect": "none: paint only, star in cross-stitch on the cloth in front of the mouth",
+   "color": "#1747b0"
+  },
+  {
+   "id": "blueS_up3",
+   "label": "Painted star",
+   "shape": "box",
+   "x": 26.15,
+   "z": 10.0,
+   "w": 0.62,
+   "d": 1.7,
+   "y": 4.6,
+   "h": 0.68,
+   "effect": "none: paint only, star on both faces of the saucer, 2.4 m high",
+   "color": "#1747b0",
+   "minor": true
+  },
+  {
+   "id": "blueS_fl3",
+   "label": "Stitched star",
+   "shape": "box",
+   "x": 18.1,
+   "z": 10.22,
+   "w": 2.25,
+   "d": 0.9,
+   "y": 0.06,
+   "minor": true,
+   "effect": "none: paint only, star in cross-stitch on the cloth in front of the mouth",
+   "color": "#1747b0"
+  },
+  {
+   "id": "blueS_up4",
+   "label": "Painted star",
+   "shape": "box",
+   "x": 26.15,
+   "z": 9.49,
+   "w": 0.62,
+   "d": 0.68,
+   "y": 4.26,
+   "h": 0.34,
+   "effect": "none: paint only, star on both faces of the saucer, 2.4 m high",
+   "color": "#1747b0",
+   "minor": true
+  },
+  {
+   "id": "blueS_fl4",
+   "label": "Stitched star",
+   "shape": "box",
+   "x": 17.43,
+   "z": 10.9,
+   "w": 0.9,
+   "d": 0.45,
+   "y": 0.06,
+   "minor": true,
+   "effect": "none: paint only, star in cross-stitch on the cloth in front of the mouth",
+   "color": "#1747b0"
+  },
+  {
+   "id": "blueS_up5",
+   "label": "Painted star",
+   "shape": "box",
+   "x": 26.15,
+   "z": 10.51,
+   "w": 0.62,
+   "d": 0.68,
+   "y": 4.26,
+   "h": 0.34,
+   "effect": "none: paint only, star on both faces of the saucer, 2.4 m high",
+   "color": "#1747b0",
+   "minor": true
+  },
+  {
+   "id": "blueS_fl5",
+   "label": "Stitched star",
+   "shape": "box",
+   "x": 18.78,
+   "z": 10.9,
+   "w": 0.9,
+   "d": 0.45,
+   "y": 0.06,
+   "minor": true,
+   "effect": "none: paint only, star in cross-stitch on the cloth in front of the mouth",
+   "color": "#1747b0"
+  },
+  {
+   "id": "blueS_up6",
+   "label": "Painted star",
+   "shape": "box",
+   "x": 26.15,
+   "z": 9.32,
+   "w": 0.62,
+   "d": 0.34,
+   "y": 3.92,
+   "h": 0.34,
+   "effect": "none: paint only, star on both faces of the saucer, 2.4 m high",
+   "color": "#1747b0",
+   "minor": true
+  },
+  {
+   "id": "blueS_fl6",
+   "label": "Stitched star",
+   "shape": "box",
+   "x": 17.2,
+   "z": 11.35,
+   "w": 0.45,
+   "d": 0.45,
+   "y": 0.06,
+   "minor": true,
+   "effect": "none: paint only, star in cross-stitch on the cloth in front of the mouth",
+   "color": "#1747b0"
+  },
+  {
+   "id": "blueS_up7",
+   "label": "Painted star",
+   "shape": "box",
+   "x": 26.15,
+   "z": 10.68,
+   "w": 0.62,
+   "d": 0.34,
+   "y": 3.92,
+   "h": 0.34,
+   "effect": "none: paint only, star on both faces of the saucer, 2.4 m high",
+   "color": "#1747b0",
+   "minor": true
+  },
+  {
+   "id": "blueS_fl7",
+   "label": "Stitched star",
+   "shape": "box",
+   "x": 19.0,
+   "z": 11.35,
+   "w": 0.45,
+   "d": 0.45,
+   "y": 0.06,
+   "minor": true,
+   "effect": "none: paint only, star in cross-stitch on the cloth in front of the mouth",
+   "color": "#1747b0"
+  },
+  {
+   "id": "yelN_rd0",
+   "label": "Saucer curve",
+   "shape": "box",
+   "x": 26.15,
+   "z": -10,
+   "w": 0.5,
+   "d": 5.1,
+   "y": 0.75,
+   "h": 0.65,
+   "effect": "none: paint only, rounds the saucer off",
+   "color": "#fff6e0",
+   "minor": true
+  },
+  {
+   "id": "yelN_rd1",
+   "label": "Saucer curve",
+   "shape": "box",
+   "x": 26.15,
+   "z": -10,
+   "w": 0.5,
+   "d": 5.1,
+   "y": 5.2,
+   "h": 0.65,
+   "effect": "none: paint only, rounds the saucer off",
+   "color": "#fff6e0",
+   "minor": true
+  },
+  {
+   "id": "yelN_rd2",
+   "label": "Saucer curve",
+   "shape": "box",
+   "x": 26.15,
+   "z": -10,
+   "w": 0.5,
+   "d": 2.6,
+   "y": 6.4,
+   "h": 0.25,
+   "effect": "none: paint only, rounds the saucer off",
+   "color": "#fff6e0",
+   "minor": true
+  },
+  {
+   "id": "yelN_cr0",
+   "label": "Cup curve",
+   "shape": "box",
+   "x": 24.1,
+   "z": -10,
+   "w": 3.6,
+   "d": 4.65,
+   "y": 2.8,
+   "h": 0.35,
+   "effect": "none: paint only, rounds the cup off",
+   "color": "#f2b81f",
+   "minor": true
+  },
+  {
+   "id": "yelN_cr2",
+   "label": "Cup curve",
+   "shape": "box",
+   "x": 24.1,
+   "z": -10,
+   "w": 3.5,
+   "d": 1.7,
+   "y": 3.9,
+   "h": 0.12,
+   "effect": "none: paint only, rounds the cup off",
+   "color": "#f2b81f",
+   "minor": true
+  },
+  {
+   "id": "yelN_cr1",
+   "label": "Cup curve",
+   "shape": "box",
+   "x": 24.1,
+   "z": -10,
+   "w": 3.6,
+   "d": 3.55,
+   "y": 3.4,
+   "h": 0.28,
+   "effect": "none: paint only, rounds the cup off",
+   "color": "#f2b81f",
+   "minor": true
+  },
+  {
+   "id": "yelN_in",
+   "label": "Dark inside",
+   "shape": "box",
+   "x": 23.5,
+   "z": -10,
+   "w": 2.2,
+   "d": 3.6,
+   "y": 0.2,
+   "h": 2.55,
+   "effect": "none: paint only, the dark hollow of the cup",
+   "color": "#1d120c",
+   "minor": true
+  },
+  {
+   "id": "yelN_lip",
+   "label": "Gold lip",
+   "shape": "box",
+   "x": 22.2,
+   "z": -10,
+   "w": 0.3,
+   "d": 4.3,
+   "y": 2.8,
+   "h": 0.75,
+   "effect": "none: paint only, gold line round the mouth",
+   "color": "#ffc931",
+   "minor": true
+  },
+  {
+   "id": "yelN_lipa",
+   "label": "Gold lip",
+   "shape": "box",
+   "x": 22.2,
+   "z": -7.85,
+   "w": 0.3,
+   "d": 0.8,
+   "y": 0.2,
+   "h": 2.6,
+   "effect": "none: paint only, gold line round the mouth",
+   "color": "#ffc931",
+   "minor": true
+  },
+  {
+   "id": "yelN_lipb",
+   "label": "Gold lip",
+   "shape": "box",
+   "x": 22.2,
+   "z": -12.15,
+   "w": 0.3,
+   "d": 0.8,
+   "y": 0.2,
+   "h": 2.6,
+   "effect": "none: paint only, gold line round the mouth",
+   "color": "#ffc931",
+   "minor": true
+  },
+  {
+   "id": "yelN_up0",
+   "label": "Painted moon",
+   "shape": "box",
+   "x": 26.15,
+   "z": -10.0,
+   "w": 0.62,
+   "d": 1.02,
+   "y": 5.96,
+   "h": 0.34,
+   "effect": "none: paint only, moon on both faces of the saucer, 2.4 m high",
+   "color": "#a86400",
+   "minor": true
+  },
+  {
+   "id": "yelN_fl0",
+   "label": "Stitched moon",
+   "shape": "box",
+   "x": 18.1,
+   "z": -11.35,
+   "w": 1.35,
+   "d": 0.45,
+   "y": 0.06,
+   "minor": true,
+   "effect": "none: paint only, moon in cross-stitch on the cloth in front of the mouth",
+   "color": "#a86400"
+  },
+  {
+   "id": "yelN_up1",
+   "label": "Painted moon",
+   "shape": "box",
+   "x": 26.15,
+   "z": -9.66,
+   "w": 0.62,
+   "d": 1.02,
+   "y": 5.62,
+   "h": 0.34,
+   "effect": "none: paint only, moon on both faces of the saucer, 2.4 m high",
+   "color": "#a86400",
+   "minor": true
+  },
+  {
+   "id": "yelN_fl1",
+   "label": "Stitched moon",
+   "shape": "box",
+   "x": 17.65,
+   "z": -10.9,
+   "w": 1.35,
+   "d": 0.45,
+   "y": 0.06,
+   "minor": true,
+   "effect": "none: paint only, moon in cross-stitch on the cloth in front of the mouth",
+   "color": "#a86400"
+  },
+  {
+   "id": "yelN_up2",
+   "label": "Painted moon",
+   "shape": "box",
+   "x": 26.15,
+   "z": -9.32,
+   "w": 0.62,
+   "d": 1.02,
+   "y": 4.6,
+   "h": 1.02,
+   "effect": "none: paint only, moon on both faces of the saucer, 2.4 m high",
+   "color": "#a86400",
+   "minor": true
+  },
+  {
+   "id": "yelN_fl2",
+   "label": "Stitched moon",
+   "shape": "box",
+   "x": 17.2,
+   "z": -10.0,
+   "w": 1.35,
+   "d": 1.35,
+   "y": 0.06,
+   "minor": true,
+   "effect": "none: paint only, moon in cross-stitch on the cloth in front of the mouth",
+   "color": "#a86400"
+  },
+  {
+   "id": "yelN_up3",
+   "label": "Painted moon",
+   "shape": "box",
+   "x": 26.15,
+   "z": -11.02,
+   "w": 0.62,
+   "d": 0.34,
+   "y": 4.6,
+   "h": 0.34,
+   "effect": "none: paint only, moon on both faces of the saucer, 2.4 m high",
+   "color": "#a86400",
+   "minor": true
+  },
+  {
+   "id": "yelN_fl3",
+   "label": "Stitched moon",
+   "shape": "box",
+   "x": 19.45,
+   "z": -9.55,
+   "w": 0.45,
+   "d": 0.45,
+   "y": 0.06,
+   "minor": true,
+   "effect": "none: paint only, moon in cross-stitch on the cloth in front of the mouth",
+   "color": "#a86400"
+  },
+  {
+   "id": "yelN_up4",
+   "label": "Painted moon",
+   "shape": "box",
+   "x": 26.15,
+   "z": -10.17,
+   "w": 0.62,
+   "d": 2.04,
+   "y": 4.26,
+   "h": 0.34,
+   "effect": "none: paint only, moon on both faces of the saucer, 2.4 m high",
+   "color": "#a86400",
+   "minor": true
+  },
+  {
+   "id": "yelN_fl4",
+   "label": "Stitched moon",
+   "shape": "box",
+   "x": 18.33,
+   "z": -9.1,
+   "w": 2.7,
+   "d": 0.45,
+   "y": 0.06,
+   "minor": true,
+   "effect": "none: paint only, moon in cross-stitch on the cloth in front of the mouth",
+   "color": "#a86400"
+  },
+  {
+   "id": "yelN_up5",
+   "label": "Painted moon",
+   "shape": "box",
+   "x": 26.15,
+   "z": -10.17,
+   "w": 0.62,
+   "d": 1.36,
+   "y": 3.92,
+   "h": 0.34,
+   "effect": "none: paint only, moon on both faces of the saucer, 2.4 m high",
+   "color": "#a86400",
+   "minor": true
+  },
+  {
+   "id": "yelN_fl5",
+   "label": "Stitched moon",
+   "shape": "box",
+   "x": 18.33,
+   "z": -8.65,
+   "w": 1.8,
+   "d": 0.45,
+   "y": 0.06,
+   "minor": true,
+   "effect": "none: paint only, moon in cross-stitch on the cloth in front of the mouth",
+   "color": "#a86400"
+  },
+  {
+   "id": "yelS_rd0",
+   "label": "Saucer curve",
+   "shape": "box",
+   "x": -26.15,
+   "z": 10,
+   "w": 0.5,
+   "d": 5.1,
+   "y": 0.75,
+   "h": 0.65,
+   "effect": "none: paint only, rounds the saucer off",
+   "color": "#fff6e0",
+   "minor": true
+  },
+  {
+   "id": "yelS_rd1",
+   "label": "Saucer curve",
+   "shape": "box",
+   "x": -26.15,
+   "z": 10,
+   "w": 0.5,
+   "d": 5.1,
+   "y": 5.2,
+   "h": 0.65,
+   "effect": "none: paint only, rounds the saucer off",
+   "color": "#fff6e0",
+   "minor": true
+  },
+  {
+   "id": "yelS_rd2",
+   "label": "Saucer curve",
+   "shape": "box",
+   "x": -26.15,
+   "z": 10,
+   "w": 0.5,
+   "d": 2.6,
+   "y": 6.4,
+   "h": 0.25,
+   "effect": "none: paint only, rounds the saucer off",
+   "color": "#fff6e0",
+   "minor": true
+  },
+  {
+   "id": "yelS_cr0",
+   "label": "Cup curve",
+   "shape": "box",
+   "x": -24.1,
+   "z": 10,
+   "w": 3.6,
+   "d": 4.65,
+   "y": 2.8,
+   "h": 0.35,
+   "effect": "none: paint only, rounds the cup off",
+   "color": "#f2b81f",
+   "minor": true
+  },
+  {
+   "id": "yelS_cr2",
+   "label": "Cup curve",
+   "shape": "box",
+   "x": -24.1,
+   "z": 10,
+   "w": 3.5,
+   "d": 1.7,
+   "y": 3.9,
+   "h": 0.12,
+   "effect": "none: paint only, rounds the cup off",
+   "color": "#f2b81f",
+   "minor": true
+  },
+  {
+   "id": "yelS_cr1",
+   "label": "Cup curve",
+   "shape": "box",
+   "x": -24.1,
+   "z": 10,
+   "w": 3.6,
+   "d": 3.55,
+   "y": 3.4,
+   "h": 0.28,
+   "effect": "none: paint only, rounds the cup off",
+   "color": "#f2b81f",
+   "minor": true
+  },
+  {
+   "id": "yelS_in",
+   "label": "Dark inside",
+   "shape": "box",
+   "x": -23.5,
+   "z": 10,
+   "w": 2.2,
+   "d": 3.6,
+   "y": 0.2,
+   "h": 2.55,
+   "effect": "none: paint only, the dark hollow of the cup",
+   "color": "#1d120c",
+   "minor": true
+  },
+  {
+   "id": "yelS_lip",
+   "label": "Gold lip",
+   "shape": "box",
+   "x": -22.2,
+   "z": 10,
+   "w": 0.3,
+   "d": 4.3,
+   "y": 2.8,
+   "h": 0.75,
+   "effect": "none: paint only, gold line round the mouth",
+   "color": "#ffc931",
+   "minor": true
+  },
+  {
+   "id": "yelS_lipa",
+   "label": "Gold lip",
+   "shape": "box",
+   "x": -22.2,
+   "z": 7.85,
+   "w": 0.3,
+   "d": 0.8,
+   "y": 0.2,
+   "h": 2.6,
+   "effect": "none: paint only, gold line round the mouth",
+   "color": "#ffc931",
+   "minor": true
+  },
+  {
+   "id": "yelS_lipb",
+   "label": "Gold lip",
+   "shape": "box",
+   "x": -22.2,
+   "z": 12.15,
+   "w": 0.3,
+   "d": 0.8,
+   "y": 0.2,
+   "h": 2.6,
+   "effect": "none: paint only, gold line round the mouth",
+   "color": "#ffc931",
+   "minor": true
+  },
+  {
+   "id": "yelS_up0",
+   "label": "Painted moon",
+   "shape": "box",
+   "x": -26.15,
+   "z": 10.0,
+   "w": 0.62,
+   "d": 1.02,
+   "y": 5.96,
+   "h": 0.34,
+   "effect": "none: paint only, moon on both faces of the saucer, 2.4 m high",
+   "color": "#a86400",
+   "minor": true
+  },
+  {
+   "id": "yelS_fl0",
+   "label": "Stitched moon",
+   "shape": "box",
+   "x": -18.1,
+   "z": 8.65,
+   "w": 1.35,
+   "d": 0.45,
+   "y": 0.06,
+   "minor": true,
+   "effect": "none: paint only, moon in cross-stitch on the cloth in front of the mouth",
+   "color": "#a86400"
+  },
+  {
+   "id": "yelS_up1",
+   "label": "Painted moon",
+   "shape": "box",
+   "x": -26.15,
+   "z": 9.66,
+   "w": 0.62,
+   "d": 1.02,
+   "y": 5.62,
+   "h": 0.34,
+   "effect": "none: paint only, moon on both faces of the saucer, 2.4 m high",
+   "color": "#a86400",
+   "minor": true
+  },
+  {
+   "id": "yelS_fl1",
+   "label": "Stitched moon",
+   "shape": "box",
+   "x": -18.55,
+   "z": 9.1,
+   "w": 1.35,
+   "d": 0.45,
+   "y": 0.06,
+   "minor": true,
+   "effect": "none: paint only, moon in cross-stitch on the cloth in front of the mouth",
+   "color": "#a86400"
+  },
+  {
+   "id": "yelS_up2",
+   "label": "Painted moon",
+   "shape": "box",
+   "x": -26.15,
+   "z": 9.32,
+   "w": 0.62,
+   "d": 1.02,
+   "y": 4.6,
+   "h": 1.02,
+   "effect": "none: paint only, moon on both faces of the saucer, 2.4 m high",
+   "color": "#a86400",
+   "minor": true
+  },
+  {
+   "id": "yelS_fl2",
+   "label": "Stitched moon",
+   "shape": "box",
+   "x": -19.0,
+   "z": 10.0,
+   "w": 1.35,
+   "d": 1.35,
+   "y": 0.06,
+   "minor": true,
+   "effect": "none: paint only, moon in cross-stitch on the cloth in front of the mouth",
+   "color": "#a86400"
+  },
+  {
+   "id": "yelS_up3",
+   "label": "Painted moon",
+   "shape": "box",
+   "x": -26.15,
+   "z": 11.02,
+   "w": 0.62,
+   "d": 0.34,
+   "y": 4.6,
+   "h": 0.34,
+   "effect": "none: paint only, moon on both faces of the saucer, 2.4 m high",
+   "color": "#a86400",
+   "minor": true
+  },
+  {
+   "id": "yelS_fl3",
+   "label": "Stitched moon",
+   "shape": "box",
+   "x": -16.75,
+   "z": 10.45,
+   "w": 0.45,
+   "d": 0.45,
+   "y": 0.06,
+   "minor": true,
+   "effect": "none: paint only, moon in cross-stitch on the cloth in front of the mouth",
+   "color": "#a86400"
+  },
+  {
+   "id": "yelS_up4",
+   "label": "Painted moon",
+   "shape": "box",
+   "x": -26.15,
+   "z": 10.17,
+   "w": 0.62,
+   "d": 2.04,
+   "y": 4.26,
+   "h": 0.34,
+   "effect": "none: paint only, moon on both faces of the saucer, 2.4 m high",
+   "color": "#a86400",
+   "minor": true
+  },
+  {
+   "id": "yelS_fl4",
+   "label": "Stitched moon",
+   "shape": "box",
+   "x": -17.88,
+   "z": 10.9,
+   "w": 2.7,
+   "d": 0.45,
+   "y": 0.06,
+   "minor": true,
+   "effect": "none: paint only, moon in cross-stitch on the cloth in front of the mouth",
+   "color": "#a86400"
+  },
+  {
+   "id": "yelS_up5",
+   "label": "Painted moon",
+   "shape": "box",
+   "x": -26.15,
+   "z": 10.17,
+   "w": 0.62,
+   "d": 1.36,
+   "y": 3.92,
+   "h": 0.34,
+   "effect": "none: paint only, moon on both faces of the saucer, 2.4 m high",
+   "color": "#a86400",
+   "minor": true
+  },
+  {
+   "id": "yelS_fl5",
+   "label": "Stitched moon",
+   "shape": "box",
+   "x": -17.88,
+   "z": 11.35,
+   "w": 1.8,
+   "d": 0.45,
+   "y": 0.06,
+   "minor": true,
+   "effect": "none: paint only, moon in cross-stitch on the cloth in front of the mouth",
+   "color": "#a86400"
+  },
+  {
+   "id": "pinkN_rd0",
+   "label": "Saucer curve",
+   "shape": "box",
+   "x": 0,
+   "z": -17.45,
+   "w": 5.1,
+   "d": 0.5,
+   "y": 0.6,
+   "h": 0.65,
+   "effect": "none: paint only, rounds the saucer off",
+   "color": "#fff6e0",
+   "minor": true
+  },
+  {
+   "id": "pinkN_rd1",
+   "label": "Saucer curve",
+   "shape": "box",
+   "x": 0,
+   "z": -17.45,
+   "w": 5.1,
+   "d": 0.5,
+   "y": 5.05,
+   "h": 0.65,
+   "effect": "none: paint only, rounds the saucer off",
+   "color": "#fff6e0",
+   "minor": true
+  },
+  {
+   "id": "pinkN_rd2",
+   "label": "Saucer curve",
+   "shape": "box",
+   "x": 0,
+   "z": -17.45,
+   "w": 2.6,
+   "d": 0.5,
+   "y": 6.25,
+   "h": 0.25,
+   "effect": "none: paint only, rounds the saucer off",
+   "color": "#fff6e0",
+   "minor": true
+  },
+  {
+   "id": "pinkN_cr0",
+   "label": "Cup curve",
+   "shape": "box",
+   "x": 0,
+   "z": -15.4,
+   "w": 4.65,
+   "d": 3.6,
+   "y": 2.65,
+   "h": 0.35,
+   "effect": "none: paint only, rounds the cup off",
+   "color": "#ec6b9c",
+   "minor": true
+  },
+  {
+   "id": "pinkN_cr2",
+   "label": "Cup curve",
+   "shape": "box",
+   "x": 0,
+   "z": -15.4,
+   "w": 1.7,
+   "d": 3.5,
+   "y": 3.75,
+   "h": 0.12,
+   "effect": "none: paint only, rounds the cup off",
+   "color": "#ec6b9c",
+   "minor": true
+  },
+  {
+   "id": "pinkN_cr1",
+   "label": "Cup curve",
+   "shape": "box",
+   "x": 0,
+   "z": -15.4,
+   "w": 3.55,
+   "d": 3.6,
+   "y": 3.25,
+   "h": 0.28,
+   "effect": "none: paint only, rounds the cup off",
+   "color": "#ec6b9c",
+   "minor": true
+  },
+  {
+   "id": "pinkN_in",
+   "label": "Dark inside",
+   "shape": "box",
+   "x": 0,
+   "z": -14.8,
+   "w": 3.6,
+   "d": 2.2,
+   "y": 0.05,
+   "h": 2.55,
+   "effect": "none: paint only, the dark hollow of the cup",
+   "color": "#1d120c",
+   "minor": true
+  },
+  {
+   "id": "pinkN_lip",
+   "label": "Gold lip",
+   "shape": "box",
+   "x": 0,
+   "z": -13.5,
+   "w": 4.3,
+   "d": 0.3,
+   "y": 2.65,
+   "h": 0.75,
+   "effect": "none: paint only, gold line round the mouth",
+   "color": "#ffc931",
+   "minor": true
+  },
+  {
+   "id": "pinkN_lipa",
+   "label": "Gold lip",
+   "shape": "box",
+   "x": -2.15,
+   "z": -13.5,
+   "w": 0.8,
+   "d": 0.3,
+   "y": 0.05,
+   "h": 2.6,
+   "effect": "none: paint only, gold line round the mouth",
+   "color": "#ffc931",
+   "minor": true
+  },
+  {
+   "id": "pinkN_lipb",
+   "label": "Gold lip",
+   "shape": "box",
+   "x": 2.15,
+   "z": -13.5,
+   "w": 0.8,
+   "d": 0.3,
+   "y": 0.05,
+   "h": 2.6,
+   "effect": "none: paint only, gold line round the mouth",
+   "color": "#ffc931",
+   "minor": true
+  },
+  {
+   "id": "pinkN_up0",
+   "label": "Painted heart",
+   "shape": "box",
+   "x": -0.51,
+   "z": -17.45,
+   "w": 0.68,
+   "d": 0.62,
+   "y": 5.81,
+   "h": 0.34,
+   "effect": "none: paint only, heart on both faces of the saucer, 2.4 m high",
+   "color": "#c21d62",
+   "minor": true
+  },
+  {
+   "id": "pinkN_fl0",
+   "label": "Stitched heart",
+   "shape": "box",
+   "x": -0.68,
+   "z": -13.15,
+   "w": 0.9,
+   "d": 0.45,
+   "y": 0.06,
+   "minor": true,
+   "effect": "none: paint only, heart in cross-stitch on the cloth in front of the mouth",
+   "color": "#c21d62"
+  },
+  {
+   "id": "pinkN_up1",
+   "label": "Painted heart",
+   "shape": "box",
+   "x": 0.51,
+   "z": -17.45,
+   "w": 0.68,
+   "d": 0.62,
+   "y": 5.81,
+   "h": 0.34,
+   "effect": "none: paint only, heart on both faces of the saucer, 2.4 m high",
+   "color": "#c21d62",
+   "minor": true
+  },
+  {
+   "id": "pinkN_fl1",
+   "label": "Stitched heart",
+   "shape": "box",
+   "x": 0.68,
+   "z": -13.15,
+   "w": 0.9,
+   "d": 0.45,
+   "y": 0.06,
+   "minor": true,
+   "effect": "none: paint only, heart in cross-stitch on the cloth in front of the mouth",
+   "color": "#c21d62"
+  },
+  {
+   "id": "pinkN_up2",
+   "label": "Painted heart",
+   "shape": "box",
+   "x": 0.0,
+   "z": -17.45,
+   "w": 2.38,
+   "d": 0.62,
+   "y": 5.13,
+   "h": 0.68,
+   "effect": "none: paint only, heart on both faces of the saucer, 2.4 m high",
+   "color": "#c21d62",
+   "minor": true
+  },
+  {
+   "id": "pinkN_fl2",
+   "label": "Stitched heart",
+   "shape": "box",
+   "x": 0.0,
+   "z": -12.48,
+   "w": 3.15,
+   "d": 0.9,
+   "y": 0.06,
+   "minor": true,
+   "effect": "none: paint only, heart in cross-stitch on the cloth in front of the mouth",
+   "color": "#c21d62"
+  },
+  {
+   "id": "pinkN_up3",
+   "label": "Painted heart",
+   "shape": "box",
+   "x": 0.0,
+   "z": -17.45,
+   "w": 1.7,
+   "d": 0.62,
+   "y": 4.79,
+   "h": 0.34,
+   "effect": "none: paint only, heart on both faces of the saucer, 2.4 m high",
+   "color": "#c21d62",
+   "minor": true
+  },
+  {
+   "id": "pinkN_fl3",
+   "label": "Stitched heart",
+   "shape": "box",
+   "x": 0.0,
+   "z": -11.8,
+   "w": 2.25,
+   "d": 0.45,
+   "y": 0.06,
+   "minor": true,
+   "effect": "none: paint only, heart in cross-stitch on the cloth in front of the mouth",
+   "color": "#c21d62"
+  },
+  {
+   "id": "pinkN_up4",
+   "label": "Painted heart",
+   "shape": "box",
+   "x": 0.0,
+   "z": -17.45,
+   "w": 1.02,
+   "d": 0.62,
+   "y": 4.45,
+   "h": 0.34,
+   "effect": "none: paint only, heart on both faces of the saucer, 2.4 m high",
+   "color": "#c21d62",
+   "minor": true
+  },
+  {
+   "id": "pinkN_fl4",
+   "label": "Stitched heart",
+   "shape": "box",
+   "x": 0.0,
+   "z": -11.35,
+   "w": 1.35,
+   "d": 0.45,
+   "y": 0.06,
+   "minor": true,
+   "effect": "none: paint only, heart in cross-stitch on the cloth in front of the mouth",
+   "color": "#c21d62"
+  },
+  {
+   "id": "pinkN_up5",
+   "label": "Painted heart",
+   "shape": "box",
+   "x": 0.0,
+   "z": -17.45,
+   "w": 0.34,
+   "d": 0.62,
+   "y": 4.11,
+   "h": 0.34,
+   "effect": "none: paint only, heart on both faces of the saucer, 2.4 m high",
+   "color": "#c21d62",
+   "minor": true
+  },
+  {
+   "id": "pinkN_fl5",
+   "label": "Stitched heart",
+   "shape": "box",
+   "x": 0.0,
+   "z": -10.9,
+   "w": 0.45,
+   "d": 0.45,
+   "y": 0.06,
+   "minor": true,
+   "effect": "none: paint only, heart in cross-stitch on the cloth in front of the mouth",
+   "color": "#c21d62"
+  },
+  {
+   "id": "pinkS_rd0",
+   "label": "Saucer curve",
+   "shape": "box",
+   "x": 0,
+   "z": 17.45,
+   "w": 5.1,
+   "d": 0.5,
+   "y": 0.6,
+   "h": 0.65,
+   "effect": "none: paint only, rounds the saucer off",
+   "color": "#fff6e0",
+   "minor": true
+  },
+  {
+   "id": "pinkS_rd1",
+   "label": "Saucer curve",
+   "shape": "box",
+   "x": 0,
+   "z": 17.45,
+   "w": 5.1,
+   "d": 0.5,
+   "y": 5.05,
+   "h": 0.65,
+   "effect": "none: paint only, rounds the saucer off",
+   "color": "#fff6e0",
+   "minor": true
+  },
+  {
+   "id": "pinkS_rd2",
+   "label": "Saucer curve",
+   "shape": "box",
+   "x": 0,
+   "z": 17.45,
+   "w": 2.6,
+   "d": 0.5,
+   "y": 6.25,
+   "h": 0.25,
+   "effect": "none: paint only, rounds the saucer off",
+   "color": "#fff6e0",
+   "minor": true
+  },
+  {
+   "id": "pinkS_cr0",
+   "label": "Cup curve",
+   "shape": "box",
+   "x": 0,
+   "z": 15.4,
+   "w": 4.65,
+   "d": 3.6,
+   "y": 2.65,
+   "h": 0.35,
+   "effect": "none: paint only, rounds the cup off",
+   "color": "#ec6b9c",
+   "minor": true
+  },
+  {
+   "id": "pinkS_cr2",
+   "label": "Cup curve",
+   "shape": "box",
+   "x": 0,
+   "z": 15.4,
+   "w": 1.7,
+   "d": 3.5,
+   "y": 3.75,
+   "h": 0.12,
+   "effect": "none: paint only, rounds the cup off",
+   "color": "#ec6b9c",
+   "minor": true
+  },
+  {
+   "id": "pinkS_cr1",
+   "label": "Cup curve",
+   "shape": "box",
+   "x": 0,
+   "z": 15.4,
+   "w": 3.55,
+   "d": 3.6,
+   "y": 3.25,
+   "h": 0.28,
+   "effect": "none: paint only, rounds the cup off",
+   "color": "#ec6b9c",
+   "minor": true
+  },
+  {
+   "id": "pinkS_in",
+   "label": "Dark inside",
+   "shape": "box",
+   "x": 0,
+   "z": 14.8,
+   "w": 3.6,
+   "d": 2.2,
+   "y": 0.05,
+   "h": 2.55,
+   "effect": "none: paint only, the dark hollow of the cup",
+   "color": "#1d120c",
+   "minor": true
+  },
+  {
+   "id": "pinkS_lip",
+   "label": "Gold lip",
+   "shape": "box",
+   "x": 0,
+   "z": 13.5,
+   "w": 4.3,
+   "d": 0.3,
+   "y": 2.65,
+   "h": 0.75,
+   "effect": "none: paint only, gold line round the mouth",
+   "color": "#ffc931",
+   "minor": true
+  },
+  {
+   "id": "pinkS_lipa",
+   "label": "Gold lip",
+   "shape": "box",
+   "x": -2.15,
+   "z": 13.5,
+   "w": 0.8,
+   "d": 0.3,
+   "y": 0.05,
+   "h": 2.6,
+   "effect": "none: paint only, gold line round the mouth",
+   "color": "#ffc931",
+   "minor": true
+  },
+  {
+   "id": "pinkS_lipb",
+   "label": "Gold lip",
+   "shape": "box",
+   "x": 2.15,
+   "z": 13.5,
+   "w": 0.8,
+   "d": 0.3,
+   "y": 0.05,
+   "h": 2.6,
+   "effect": "none: paint only, gold line round the mouth",
+   "color": "#ffc931",
+   "minor": true
+  },
+  {
+   "id": "pinkS_up0",
+   "label": "Painted heart",
+   "shape": "box",
+   "x": -0.51,
+   "z": 17.45,
+   "w": 0.68,
+   "d": 0.62,
+   "y": 5.81,
+   "h": 0.34,
+   "effect": "none: paint only, heart on both faces of the saucer, 2.4 m high",
+   "color": "#c21d62",
+   "minor": true
+  },
+  {
+   "id": "pinkS_fl0",
+   "label": "Stitched heart",
+   "shape": "box",
+   "x": -0.68,
+   "z": 10.45,
+   "w": 0.9,
+   "d": 0.45,
+   "y": 0.06,
+   "minor": true,
+   "effect": "none: paint only, heart in cross-stitch on the cloth in front of the mouth",
+   "color": "#c21d62"
+  },
+  {
+   "id": "pinkS_up1",
+   "label": "Painted heart",
+   "shape": "box",
+   "x": 0.51,
+   "z": 17.45,
+   "w": 0.68,
+   "d": 0.62,
+   "y": 5.81,
+   "h": 0.34,
+   "effect": "none: paint only, heart on both faces of the saucer, 2.4 m high",
+   "color": "#c21d62",
+   "minor": true
+  },
+  {
+   "id": "pinkS_fl1",
+   "label": "Stitched heart",
+   "shape": "box",
+   "x": 0.68,
+   "z": 10.45,
+   "w": 0.9,
+   "d": 0.45,
+   "y": 0.06,
+   "minor": true,
+   "effect": "none: paint only, heart in cross-stitch on the cloth in front of the mouth",
+   "color": "#c21d62"
+  },
+  {
+   "id": "pinkS_up2",
+   "label": "Painted heart",
+   "shape": "box",
+   "x": 0.0,
+   "z": 17.45,
+   "w": 2.38,
+   "d": 0.62,
+   "y": 5.13,
+   "h": 0.68,
+   "effect": "none: paint only, heart on both faces of the saucer, 2.4 m high",
+   "color": "#c21d62",
+   "minor": true
+  },
+  {
+   "id": "pinkS_fl2",
+   "label": "Stitched heart",
+   "shape": "box",
+   "x": 0.0,
+   "z": 11.12,
+   "w": 3.15,
+   "d": 0.9,
+   "y": 0.06,
+   "minor": true,
+   "effect": "none: paint only, heart in cross-stitch on the cloth in front of the mouth",
+   "color": "#c21d62"
+  },
+  {
+   "id": "pinkS_up3",
+   "label": "Painted heart",
+   "shape": "box",
+   "x": 0.0,
+   "z": 17.45,
+   "w": 1.7,
+   "d": 0.62,
+   "y": 4.79,
+   "h": 0.34,
+   "effect": "none: paint only, heart on both faces of the saucer, 2.4 m high",
+   "color": "#c21d62",
+   "minor": true
+  },
+  {
+   "id": "pinkS_fl3",
+   "label": "Stitched heart",
+   "shape": "box",
+   "x": 0.0,
+   "z": 11.8,
+   "w": 2.25,
+   "d": 0.45,
+   "y": 0.06,
+   "minor": true,
+   "effect": "none: paint only, heart in cross-stitch on the cloth in front of the mouth",
+   "color": "#c21d62"
+  },
+  {
+   "id": "pinkS_up4",
+   "label": "Painted heart",
+   "shape": "box",
+   "x": 0.0,
+   "z": 17.45,
+   "w": 1.02,
+   "d": 0.62,
+   "y": 4.45,
+   "h": 0.34,
+   "effect": "none: paint only, heart on both faces of the saucer, 2.4 m high",
+   "color": "#c21d62",
+   "minor": true
+  },
+  {
+   "id": "pinkS_fl4",
+   "label": "Stitched heart",
+   "shape": "box",
+   "x": 0.0,
+   "z": 12.25,
+   "w": 1.35,
+   "d": 0.45,
+   "y": 0.06,
+   "minor": true,
+   "effect": "none: paint only, heart in cross-stitch on the cloth in front of the mouth",
+   "color": "#c21d62"
+  },
+  {
+   "id": "pinkS_up5",
+   "label": "Painted heart",
+   "shape": "box",
+   "x": 0.0,
+   "z": 17.45,
+   "w": 0.34,
+   "d": 0.62,
+   "y": 4.11,
+   "h": 0.34,
+   "effect": "none: paint only, heart on both faces of the saucer, 2.4 m high",
+   "color": "#c21d62",
+   "minor": true
+  },
+  {
+   "id": "pinkS_fl5",
+   "label": "Stitched heart",
+   "shape": "box",
+   "x": 0.0,
+   "z": 12.7,
+   "w": 0.45,
+   "d": 0.45,
+   "y": 0.06,
+   "minor": true,
+   "effect": "none: paint only, heart in cross-stitch on the cloth in front of the mouth",
+   "color": "#c21d62"
+  },
+  {
+   "id": "puda",
+   "label": "Spilled tea",
+   "shape": "cyl",
+   "x": 21,
+   "z": -10,
+   "r": 1.25,
+   "y": 0.2,
+   "minor": true,
+   "effect": "water: puts fire out; a loud splash, heard 20 m away, whenever a Titan or food comes out of the Yellow mouth",
+   "color": "#b9742e"
+  },
+  {
+   "id": "pudb",
+   "label": "Spilled tea",
+   "shape": "cyl",
+   "x": -21,
+   "z": 10,
+   "r": 1.25,
+   "y": 0.2,
+   "minor": true,
+   "effect": "water: puts fire out; a loud splash, heard 20 m away, whenever a Titan or food comes out of the Yellow mouth",
+   "color": "#b9742e"
+  }
+ ],
+ "links": [
+  {
+   "label": "Blue cups (star)",
+   "how": "portal",
+   "from_xyz": [
+    -24,
+    -10,
+    0.2
+   ],
+   "to_xyz": [
+    24,
+    10,
+    0.2
+   ],
+   "seconds": 0.3,
+   "both_ways": true,
+   "color": "#3f7fe0",
+   "style": "solid line",
+   "sign": "star"
+  },
+  {
+   "label": "Yellow cups (moon)",
+   "how": "portal",
+   "from_xyz": [
+    24,
+    -10,
+    0.2
+   ],
+   "to_xyz": [
+    -24,
+    10,
+    0.2
+   ],
+   "seconds": 0.3,
+   "both_ways": true,
+   "color": "#f2b81f",
+   "style": "dashes",
+   "sign": "moon"
+  },
+  {
+   "label": "Pink cups (heart)",
+   "how": "portal",
+   "from_xyz": [
+    0,
+    15.5,
+    0.05
+   ],
+   "to_xyz": [
+    0,
+    -15.5,
+    0.05
+   ],
+   "seconds": 0.3,
+   "both_ways": true,
+   "color": "#ec6b9c",
+   "style": "dots",
+   "sign": "heart"
+  }
+ ],
+ "gimmick": {
+  "name": "Tipped teacups",
+  "what": "Run or throw into a teacup: out of its twin you go. Three pairs: Blue (star), Yellow (moon), Pink (heart). The twin always lies at the opposite end of the map and looks the other way, so you KEEP YOUR DIRECTION: run west into one, run west out of the other; the camera never turns. Food keeps its speed and the distance it has flown, so a cucumber rocket keeps growing. Hit the china and the pair shuts: cream shoots in from the rim at once and stops Titans after 0.3 s; food still gets through the swirl until 1 s, then a thick skin keeps everything out for 4 s. Each pair has its own temper: Blue is the quiet long way, Yellow splashes loudly in spilled tea, Pink is the short one that stays useful to the end. Throw IN to use it, throw AT it to shut it.",
+  "trigger": "Walk or throw into the tea. Hit the china with food to shut that pair: sides, roof, handle and saucer, from any side and distance, also the walls from inside the cup. Only the tea itself lets food through.",
+  "parts": [
+   "blueN",
+   "blueS",
+   "yelN",
+   "yelS",
+   "pinkN",
+   "pinkS",
+   "blueN_skin",
+   "blueS_skin",
+   "yelN_skin",
+   "yelS_skin",
+   "pinkN_skin",
+   "pinkS_skin"
+  ],
+  "timetable": {
+   "first": 5,
+   "warn": 1,
+   "on": 4,
+   "off": 10
+  },
+  "telegraph": "Until 5 s the tea is still and grey-brown; then it bubbles and glows in its colour with its star, moon or heart. The same sign stands 2.4 m high on the upright saucer above each cup and is stitched on the cloth in front of each mouth. Before somebody or something comes out, the twin bulges, gurgles and throws its sign on the floor in front for 0.3 s. Somebody within 8 m of the far mouth shows as a dark shape in the tea. Shutting: china rings at both ends and in the same moment cream closes in from the rim; at 0.3 s a thin white film is across (Titans stop, food still breaks through), at 1 s it is thick and still. For the last second the skin bubbles. After that the sign on the saucer stays grey until the pair can be shut again.",
+  "advantage": [
+   "Sniper, long range: from the north lane throw a carrot into Top Blue. It comes out of Low Blue and flies on along the south lane, into the back of somebody who watches the other way.",
+   "Runner, all ranges: dash into a cup and throw at the china wall beside you while you come out; no need to turn. 0.3 s later no Titan gets through. Whoever was more than about 4.5 m behind has the long way round (about 6 s); the dash wins you 3 m of that. Turning round first costs half a second: then you need 7 m.",
+   "Brawler, short range: roll a watermelon through Pink and run round the crossing. Your enemy gets the melon from one side and you from the other.",
+   "Cucumber, long range: fire it from the far end of a lane into a cup. It has already flown 20 m or more when it comes out, so it lands at close to full strength in what looks like a close fight.",
+   "Trapper, short and mid: put jelly on the floor in front of the twin, then make somebody flee into your cup."
+  ],
+  "counter": "Listen for the gurgle and step out of the strip in front of the mouth. Hit the cup: shut for 4 s. Throw back in: the tunnel works both ways, and the thrower stands right in line with it. The Yellow mouths splash for everybody to hear. A chaser close on your heels (under 4 m) comes through with you.",
+  "risk": "You come out without protection in a place you could only half see, in line with the mouth. Your own food can come back and hit you. A miss by half a metre shuts your own way out. Shutting a cup costs you the food you threw. You cannot use any cup again for 3 s.",
+  "online": "Cups are open by the clock from 5 s. Going through is worked out by the one who goes (and by the thrower for food): a fixed shift of position, same speed. Only \"pair N shut at time t\" is sent, by whoever hit it; the first one counts, everyone plays it from the clock.",
+  "fallback": "With the cups off they are six china shelters with roofs and tall saucers: hiding places and steps of the roof route. The figure 8, both lanes and the crossing work the same, lanes simply end at a cup.",
+  "numbers": {
+   "first_open_s": 5,
+   "travel_s": 0.3,
+   "person_wait_s": 3,
+   "shut_stops_titans_after_s": 0.3,
+   "shut_stops_food_after_s": 1,
+   "shut_s": 4,
+   "lockout_lead_m_throwing_from_inside": 4.5,
+   "lockout_lead_m_turning_first": 7,
+   "cannot_be_shut_again_s": 10,
+   "damage_by_cup": 0,
+   "speed_kept_percent": 100,
+   "food_passes_max": 2,
+   "tea_plane_outer_cups_x": 24.9,
+   "tea_plane_pink_cups_z": 16.2,
+   "shift_between_blue_teas": [
+    49.8,
+    20
+   ],
+   "shift_between_yellow_teas": [
+    -49.8,
+    20
+   ],
+   "shift_between_pink_teas": [
+    0,
+    32.4
+   ],
+   "mouth_width_m": 3.6,
+   "inside_height_m": 2.6,
+   "puddle_heard_m": 20,
+   "soap": "once the soap reaches a cup, only food goes through that pair"
+  }
+ },
+ "states": [
+  {
+   "name": "Blue shut",
+   "hide": [],
+   "show": [
+    "blueN_skin",
+    "blueS_skin"
+   ]
+  },
+  {
+   "name": "Yellow shut",
+   "hide": [],
+   "show": [
+    "yelN_skin",
+    "yelS_skin"
+   ]
+  },
+  {
+   "name": "Pink shut",
+   "hide": [],
+   "show": [
+    "pinkN_skin",
+    "pinkS_skin"
+   ]
+  }
+ ],
+ "spawns4": [
+  [
+   -13.5,
+   -15,
+   0
+  ],
+  [
+   13.5,
+   15,
+   0
+  ],
+  [
+   14.5,
+   -15.5,
+   0
+  ],
+  [
+   -14.5,
+   15.5,
+   0
+  ]
+ ],
+ "spawns2": [
+  [
+   -13.5,
+   -15,
+   0
+  ],
+  [
+   13.5,
+   15,
+   0
+  ]
+ ],
+ "food": [
+  {
+   "id": "c1",
+   "x": -17.5,
+   "z": -12.5,
+   "y": 0,
+   "tier": "common",
+   "refill": 7,
+   "why": "first bite: 4 m from every start"
+  },
+  {
+   "id": "d1",
+   "x": -9.5,
+   "z": -10.6,
+   "y": 0,
+   "tier": "common",
+   "refill": 8,
+   "only": [
+    "carrot",
+    "cucumber",
+    "banana",
+    "tomato"
+   ],
+   "why": "lane food: things worth throwing far and into a cup"
+  },
+  {
+   "id": "c2",
+   "x": -17.5,
+   "z": 12.5,
+   "y": 0,
+   "tier": "common",
+   "refill": 7,
+   "why": "first bite: 4 m from every start"
+  },
+  {
+   "id": "d2",
+   "x": -11.5,
+   "z": 10.6,
+   "y": 0,
+   "tier": "common",
+   "refill": 8,
+   "only": [
+    "carrot",
+    "cucumber",
+    "banana",
+    "tomato"
+   ],
+   "why": "lane food: things worth throwing far and into a cup"
+  },
+  {
+   "id": "c3",
+   "x": 17.5,
+   "z": -12.5,
+   "y": 0,
+   "tier": "common",
+   "refill": 7,
+   "why": "first bite: 4 m from every start"
+  },
+  {
+   "id": "d3",
+   "x": 11.5,
+   "z": -10.6,
+   "y": 0,
+   "tier": "common",
+   "refill": 8,
+   "only": [
+    "carrot",
+    "cucumber",
+    "banana",
+    "tomato"
+   ],
+   "why": "lane food: things worth throwing far and into a cup"
+  },
+  {
+   "id": "c4",
+   "x": 17.5,
+   "z": 12.5,
+   "y": 0,
+   "tier": "common",
+   "refill": 7,
+   "why": "first bite: 4 m from every start"
+  },
+  {
+   "id": "d4",
+   "x": 9.5,
+   "z": 10.6,
+   "y": 0,
+   "tier": "common",
+   "refill": 8,
+   "only": [
+    "carrot",
+    "cucumber",
+    "banana",
+    "tomato"
+   ],
+   "why": "lane food: things worth throwing far and into a cup"
+  },
+  {
+   "id": "deck_fW",
+   "x": -26,
+   "z": 0,
+   "y": 3.7,
+   "tier": "common",
+   "refill": 10,
+   "only": [
+    "tomato",
+    "blueberry",
+    "soda"
+   ],
+   "why": "keeps a sniper busy, but never the best food"
+  },
+  {
+   "id": "ring_fW",
+   "x": -20.3,
+   "z": 0,
+   "y": 0,
+   "tier": "common",
+   "refill": 8,
+   "why": "behind the pot"
+  },
+  {
+   "id": "ledge_fW",
+   "x": -11.5,
+   "z": 5.5,
+   "y": 2.85,
+   "tier": "common",
+   "refill": 10,
+   "only": [
+    "grapes",
+    "blueberry",
+    "cheese"
+   ],
+   "why": "small prize of the tea tin hop: close-up food right above the fight for the utensil"
+  },
+  {
+   "id": "pink_fN",
+   "x": 0,
+   "z": -9.4,
+   "y": 0,
+   "tier": "common",
+   "refill": 9,
+   "only": [
+    "watermelon",
+    "jelly",
+    "grapes",
+    "cheese"
+   ],
+   "why": "right in front of a Pink cup: roll it in"
+  },
+  {
+   "id": "deck_fE",
+   "x": 26,
+   "z": 0,
+   "y": 3.7,
+   "tier": "common",
+   "refill": 10,
+   "only": [
+    "tomato",
+    "blueberry",
+    "soda"
+   ],
+   "why": "keeps a sniper busy, but never the best food"
+  },
+  {
+   "id": "ring_fE",
+   "x": 20.3,
+   "z": 0,
+   "y": 0,
+   "tier": "common",
+   "refill": 8,
+   "why": "behind the pot"
+  },
+  {
+   "id": "ledge_fE",
+   "x": 11.5,
+   "z": -5.5,
+   "y": 2.85,
+   "tier": "common",
+   "refill": 10,
+   "only": [
+    "grapes",
+    "blueberry",
+    "cheese"
+   ],
+   "why": "small prize of the tea tin hop: close-up food right above the fight for the utensil"
+  },
+  {
+   "id": "pink_fS",
+   "x": 0,
+   "z": 9.4,
+   "y": 0,
+   "tier": "common",
+   "refill": 9,
+   "only": [
+    "watermelon",
+    "jelly",
+    "grapes",
+    "cheese"
+   ],
+   "why": "right in front of a Pink cup: roll it in"
+  },
+  {
+   "id": "best",
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "tier": "power",
+   "refill": 16,
+   "only": [
+    "watermelon",
+    "cucumber",
+    "chili"
+   ],
+   "why": "under both spouts, same run for all four; both Pink cups look straight at it"
+  },
+  {
+   "id": "topW",
+   "x": -12,
+   "z": 0,
+   "y": 8.1,
+   "tier": "power",
+   "refill": 20,
+   "only": [
+    "cucumber",
+    "pineapple"
+   ],
+   "why": "where the knob broke off: no cover at all up here, but the goal of the climb and the start of the leap to the middle"
+  },
+  {
+   "id": "topE",
+   "x": 12,
+   "z": 0,
+   "y": 8.1,
+   "tier": "power",
+   "refill": 20,
+   "only": [
+    "cucumber",
+    "pineapple"
+   ],
+   "why": "where the knob broke off: no cover at all up here, but the goal of the climb and the start of the leap to the middle"
+  },
+  {
+   "id": "boxW",
+   "x": -12,
+   "z": 0,
+   "y": 0,
+   "tier": "utensil",
+   "refill": 20,
+   "why": "in the glow under the pot: a close fight for it"
+  },
+  {
+   "id": "boxE",
+   "x": 12,
+   "z": 0,
+   "y": 0,
+   "tier": "utensil",
+   "refill": 20,
+   "why": "in the glow under the pot: a close fight for it"
+  },
+  {
+   "id": "healN",
+   "x": 0,
+   "z": -15.4,
+   "y": 3.75,
+   "tier": "heal",
+   "refill": 18,
+   "why": "on a Pink cup, seen from both pots and the lane: healing costs you cover"
+  },
+  {
+   "id": "healS",
+   "x": 0,
+   "z": 15.4,
+   "y": 3.75,
+   "tier": "heal",
+   "refill": 18,
+   "why": "on a Pink cup, seen from both pots and the lane: healing costs you cover"
+  }
+ ],
+ "foodWeights": {
+  "tomato": 13,
+  "carrot": 7,
+  "cucumber": 9,
+  "watermelon": 8,
+  "banana": 12,
+  "blueberry": 13,
+  "jelly": 6,
+  "grapes": 10,
+  "soda": 7,
+  "ice": 5,
+  "cheese": 5,
+  "chili": 3,
+  "cookie": 2
+ },
+ "featuredFoods": [
+  {
+   "food": "cucumber",
+   "why": "Gets stronger the farther it flies, and the distance counts on through a cup: two lanes joined make the longest shot in the game. Three times as common as in Classic, while the carrot is half as common: on this small, close map the far shots come through the cups."
+  },
+  {
+   "food": "watermelon",
+   "why": "Rolls. A cup lies on the floor, so a melon rolls straight in and out at the other end: a slow bomb with a gurgle for warning."
+  },
+  {
+   "food": "banana",
+   "why": "Flies back the way it came, through the cup too: it can hit on the way out and again on the way home. Eaten, it heals the runner who used the cup to get away."
+  }
+ ],
+ "utensils": [
+  "rolling-pin",
+  "whisk",
+  "spatula",
+  "ice-cream-machine",
+  "cotton-candy-machine",
+  "peeler"
+ ],
+ "spots": {
+  "hide": [
+   {
+    "label": "Inside Top Blue",
+    "at": [
+     -23.2,
+     -10,
+     0.2
+    ],
+    "why": "Walls and a roof; way out by the mouth or through the tea. A throw from the twin reaches you."
+   },
+   {
+    "label": "Behind the star saucer",
+    "at": [
+     -27.8,
+     -10,
+     0.2
+    ],
+    "why": "A strip of plate 2.5 m deep behind the upright saucer, open at both ends. Nobody on the tables sees you; the drop is at your back."
+   },
+   {
+    "label": "Under the Rose Pot",
+    "at": [
+     -13.4,
+     2,
+     0
+    ],
+    "why": "In the glow of the tea light, three ways in, closed towards the crossing; the utensil lies here. A bounce off a leg finds you."
+   },
+   {
+    "label": "Inside the scone box",
+    "at": [
+     26,
+     0,
+     0
+    ],
+    "why": "Low room behind the front panel, two wide ways out. The soap comes here first."
+   },
+   {
+    "label": "Inside the hamper",
+    "at": [
+     -26,
+     0,
+     0
+    ],
+    "why": "The same on the rose side: you hear who walks on the wicker above you."
+   },
+   {
+    "label": "Mint bush",
+    "at": [
+     18.9,
+     -6.2,
+     0
+    ],
+    "soft": true,
+    "why": "Walk through it, it only hides you; leaves shake when you move. Waits beside the Yellow mouth."
+   },
+   {
+    "label": "Behind the sandwiches",
+    "at": [
+     -15.2,
+     -14.4,
+     0
+    ],
+    "why": "Nobody in the lane or on the pots sees you; open to both sides."
+   }
+  ],
+  "run": [
+   {
+    "label": "The figure 8",
+    "path": [
+     [
+      -16.5,
+      -7.8,
+      0
+     ],
+     [
+      -14.5,
+      -10.7,
+      0
+     ],
+     [
+      -8.5,
+      -10.7,
+      0
+     ],
+     [
+      -2.6,
+      -9.6,
+      0
+     ],
+     [
+      -1.2,
+      -4,
+      0
+     ],
+     [
+      1.2,
+      4,
+      0
+     ],
+     [
+      2.6,
+      9.6,
+      0
+     ],
+     [
+      8.5,
+      10.7,
+      0
+     ],
+     [
+      14.5,
+      10.7,
+      0
+     ],
+     [
+      16.5,
+      7.8,
+      0
+     ],
+     [
+      19.6,
+      4,
+      0
+     ],
+     [
+      19.6,
+      -4,
+      0
+     ],
+     [
+      16.2,
+      -7.8,
+      0
+     ],
+     [
+      14,
+      -10.7,
+      0
+     ],
+     [
+      8.5,
+      -10.7,
+      0
+     ],
+     [
+      2.6,
+      -9.6,
+      0
+     ],
+     [
+      0.3,
+      -3,
+      0
+     ],
+     [
+      -0.3,
+      3,
+      0
+     ],
+     [
+      -2.6,
+      9.6,
+      0
+     ],
+     [
+      -8.5,
+      10.7,
+      0
+     ],
+     [
+      -14,
+      10.7,
+      0
+     ],
+     [
+      -16.2,
+      7.8,
+      0
+     ],
+     [
+      -19.6,
+      4,
+      0
+     ],
+     [
+      -19.6,
+      -4,
+      0
+     ],
+     [
+      -16.5,
+      -7.8,
+      0
+     ]
+    ],
+    "why": "Round both pots, under both handles, through both mint bushes and across the middle. A pot is between you and the chaser after every bend."
+   },
+   {
+    "label": "North lane, both cups",
+    "path": [
+     [
+      16.5,
+      -10.6,
+      0
+     ],
+     [
+      8,
+      -10.7,
+      0
+     ],
+     [
+      -8,
+      -10.7,
+      0
+     ],
+     [
+      -16.5,
+      -10.6,
+      0
+     ]
+    ],
+    "why": "One half of the endless lane: west into Top Blue, out of Low Blue, still going west. Shut the cup from inside and the chase is over."
+   },
+   {
+    "label": "South lane, both cups",
+    "path": [
+     [
+      16.5,
+      10.6,
+      0
+     ],
+     [
+      8,
+      10.7,
+      0
+     ],
+     [
+      -8,
+      10.7,
+      0
+     ],
+     [
+      -16.5,
+      10.6,
+      0
+     ]
+    ],
+    "why": "The other half: west into Low Yellow, splash, out of Top Yellow, and you are back in the north lane. 100 m without ever turning."
+   },
+   {
+    "label": "Straight through Pink",
+    "path": [
+     [
+      0,
+      -15,
+      0.05
+     ],
+     [
+      0,
+      -5,
+      0
+     ],
+     [
+      0,
+      5,
+      0
+     ],
+     [
+      0,
+      15,
+      0.05
+     ]
+    ],
+    "why": "30 m and back to where you began: over the best food, between the strawberries, under the spouts. Everybody hears the gurgle."
+   }
+  ],
+  "snipe": [
+   {
+    "label": "Hamper top",
+    "at": [
+     -24,
+     -4,
+     3.7
+    ],
+    "ways_up": "Sugar cube steps at both ends, or over the handle of the Rose Pot",
+    "beaten_by": "The steps and the room below hide whoever comes; the Top Blue cup opens right beside it; no cover but the lid behind you."
+   },
+   {
+    "label": "Scone box top",
+    "at": [
+     24,
+     4,
+     3.7
+    ],
+    "ways_up": "Sugar cube steps at both ends, or over the handle of the Mint Pot",
+    "beaten_by": "Same: from below, out of the Low Blue cup beside it, or from the pot above."
+   },
+   {
+    "label": "Rose Pot lid",
+    "at": [
+     -12,
+     1.5,
+     8.1
+    ],
+    "ways_up": "Handle from the hamper, or tea tin or sugar bowl, warmer ledge, pot",
+    "beaten_by": "A lid 4.6 m wide with no cover, seen from both lanes: one shove and you are down. The way up on the far side is out of your sight."
+   },
+   {
+    "label": "Milk jug",
+    "at": [
+     7.4,
+     -13.9,
+     4.0
+    ],
+    "ways_up": "Jump from the scones or the Top Pink cup, or a double jump from the cloth",
+    "beaten_by": "Room for one pair of feet. Food out of Top Pink or round the jug hits you from the side, and the tin hides whoever walks up."
+   }
+  ],
+  "jump": [
+   {
+    "label": "Over the Rose Pot",
+    "path": [
+     [
+      -23.3,
+      -6.45,
+      1.3
+     ],
+     [
+      -25.5,
+      -6.45,
+      2.5
+     ],
+     [
+      -24,
+      -2,
+      3.7
+     ],
+     [
+      -17.5,
+      1.3,
+      4.6
+     ],
+     [
+      -15.6,
+      1.3,
+      6.4
+     ],
+     [
+      -12,
+      1.2,
+      8.1
+     ],
+     [
+      -6,
+      0,
+      6.1
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "leads_to": "Hamper, handle, pot, the power food on the lid, then out along the spout like a diving board and down onto the best food."
+   },
+   {
+    "label": "The roof route",
+    "path": [
+     [
+      -19,
+      -14,
+      1.25
+     ],
+     [
+      -14,
+      -12.9,
+      2.6
+     ],
+     [
+      -7.4,
+      -13.9,
+      3.7
+     ],
+     [
+      0,
+      -15.4,
+      3.75
+     ],
+     [
+      7.4,
+      -13.9,
+      4
+     ],
+     [
+      14,
+      -13.1,
+      2.9
+     ],
+     [
+      19,
+      -14,
+      1.2
+     ],
+     [
+      24,
+      -10,
+      3.9
+     ]
+    ],
+    "leads_to": "The heal cross on the Pink cup, and the whole north side without touching the cloth."
+   },
+   {
+    "label": "Sugar bowl hop",
+    "path": [
+     [
+      11,
+      8.4,
+      1.2
+     ],
+     [
+      5.4,
+      7.2,
+      3
+     ],
+     [
+      8.5,
+      4,
+      2.9
+     ],
+     [
+      8.9,
+      1.5,
+      6.4
+     ],
+     [
+      12,
+      1.5,
+      8.1
+     ]
+    ],
+    "leads_to": "The ledge round the pot: a second floor of the figure 8, 3 m up, above whoever fights for the utensil; then the lid."
+   },
+   {
+    "label": "Tea tin hop",
+    "path": [
+     [
+      19,
+      -14,
+      1.2
+     ],
+     [
+      14,
+      -13.1,
+      2.9
+     ],
+     [
+      10.5,
+      -8,
+      3.2
+     ],
+     [
+      11,
+      -5.4,
+      2.9
+     ],
+     [
+      12,
+      -3.8,
+      6.4
+     ],
+     [
+      12,
+      -1.3,
+      8.1
+     ]
+    ],
+    "leads_to": "A bite on the ledge half way, the power food on the Mint lid at the top. Starts 3 and 4 are nearest to this one, starts 1 and 2 to the sugar bowls."
+   }
+  ]
+ },
+ "ranges": {
+  "short": {
+   "where": "Under a teapot, between the warmer legs",
+   "from": [
+    -12,
+    -2,
+    0
+   ],
+   "to": [
+    -12,
+    3,
+    0
+   ],
+   "who_wins": "Grapes, blueberries, jelly, and whoever gets the utensil",
+   "how_to_beat": "Three ways out: leave and throw in from the side, or wait above on the ledge."
+  },
+  "mid": {
+   "where": "The crossing between the pots, with sugar bowls and strawberries",
+   "from": [
+    -1.5,
+    -9.5,
+    0
+   ],
+   "to": [
+    1.5,
+    5.5,
+    0
+   ],
+   "who_wins": "Tomato, banana and soda; anyone with a Pink cup behind their enemy",
+   "how_to_beat": "Keep off the line between the two Pink mouths; go round a pot."
+  },
+  "long": {
+   "where": "The north and south lanes: from any outer mouth 22 m to the crossing and beyond, and on through the cup. Blue side and Yellow side have the same line.",
+   "from": [
+    -21,
+    -10.4,
+    0.2
+   ],
+   "to": [
+    6,
+    -10.6,
+    0
+   ],
+   "who_wins": "Carrot and cucumber; the lids and the jugs look down on it",
+   "how_to_beat": "Side ways in at the sandwiches, round the pot and at the crossing, biscuits and bowls to stop behind, or a shot out of the cup from behind."
+  }
+ },
+ "soap": {
+  "x": 0,
+  "z": 0,
+  "start": 38,
+  "why": "The crossing is flat and the same way from all starts. The soap shuts people out of the outer cups at about 20 s and of the Pink ones at about 28 s; food still flies through Pink, so in the last ring you can throw away from your enemy and hit them in the back. The two strawberries stand just off that line: cover or back shot, you choose."
+ },
+ "callouts": [
+  {
+   "label": "★ Top Blue",
+   "x": -24.5,
+   "z": -16.4
+  },
+  {
+   "label": "★ Low Blue",
+   "x": 24.5,
+   "z": 17.6
+  },
+  {
+   "label": "☾ Top Yellow",
+   "x": 24.5,
+   "z": -16.4
+  },
+  {
+   "label": "☾ Low Yellow",
+   "x": -24.5,
+   "z": 17.6
+  },
+  {
+   "label": "♥ Top Pink",
+   "x": 0,
+   "z": -20.6
+  },
+  {
+   "label": "♥ Low Pink",
+   "x": 0,
+   "z": 21.6
+  },
+  {
+   "label": "Rose Pot",
+   "x": -12,
+   "z": -6.4
+  },
+  {
+   "label": "Mint Pot",
+   "x": 13,
+   "z": 7
+  },
+  {
+   "label": "Hamper",
+   "x": -26,
+   "z": 3.4
+  },
+  {
+   "label": "Scone Box",
+   "x": 26,
+   "z": -2.6
+  }
+ ],
+ "how_to_win": [
+  "Same colour, same sign, same direction: run west in, you run west out.",
+  "Throw INTO a cup to shoot across the map, AT a cup to shut it for 4 s.",
+  "Chased? Dash in and hit the cup wall beside you: 0.3 s later nobody follows.",
+  "Carry one cucumber into the next round: a lane plus a cup is the longest shot in the game.",
+  "Hear a gurgle or a splash? Step to the side of the mouth, then throw back in.",
+  "In the last ring, look for the Pink cup behind you. Your enemy is looking for it too."
+ ],
+ "a_round": "0 s: four starts behind sandwiches and scones, a common food four metres away. 3 s: Ana climbs the hamper; Ben goes under the Rose Pot for the whisk. 5 s: the tea begins to glow. 8 s: Ana sees Cem in the far south lane, but the pot is in the way. She drops to the lane and throws a carrot into Top Blue; it leaves Low Blue and hits Cem in the back. 13 s: Cem runs into Low Blue after her, pops out of Top Blue behind her and she flees over the handle onto the pot, and takes the pineapple from the lid. 20 s: soap takes the outer cups. Dee eats on top of the Pink cup, gets a tomato for it and falls back to the crossing. 26 s: Ben rolls a watermelon into Top Pink; it gurgles out of Low Pink and Cem jumps it, straight into Ben's whisk vortex: out. 31 s: Dee's tomato slows Ben and the soap gets him. 36 s: last ring, Ana against Dee. Dee turns her back and throws a banana into Pink. Ana hears the gurgle, hits the cup too late, and the banana gets her on its way home.",
+ "two_players": "Starts 1 and 2, half a turn apart. All three pairs stay. The power foods on the two pot lids first appear at 15 s. Food refills a quarter slower, the best food comes at 8 s instead of at once, so the first fight is about the cups. Seeing the dark shape in the tea matters more: there is only one person it can be.",
+ "bots": "They know the cups as links of 0.3 s in their path map and take one when it saves 2 s or more, never into soap. They throw into a cup if an enemy stands within 2 m of the line out of its twin and under 25 m in all (easy bots: never; hard: after 0.6 s of aiming). Fleeing with food in hand and a lead of 5 m, they throw at the cup wall as they come out, one time in three. On a gurgle or splash within 10 m they step sideways. They cross the lanes on the floor and use the sugar steps; the roof route and pot lids only hard bots try.",
+ "build_notes": "Order: 1 floors, pots, hamper and scone box as boxes, play the figure 8 without cups. 2 portal for Titans: the tea plane is at x = 24.9 (Pink: z = 16.2), 1 m in front of the saucer, so a body (0.45 m) and a melon (0.8 m) really reach it. When the middle of the body crosses it outwards, add the fixed shift; no turning, because both mouths of a pair look at each other. You land on the other plane: set a one-pass latch in the same step (no portal until you have left the cup or 3 s are over), or you bounce back. The landing spot is clear: 2.6 m of free cup in front, 1 m behind. Send the new position at once, not with the next update; others snap it (over 10 m). Ease the camera over 0.25 s to the new place, never through walls. 3 ceilings: the engine has none yet (shared fix): a jump in a cup, under a pot or in the hamper must stop the head at the roof (head clamp in actors.js), else it throws people out at the back. 4 the same shift for food in the host and on screens: cut the line of the step at the tea plane, so that a fast carrot cannot skip it; keep flown distance; no more than 2 cups per food, then it splashes; homing chili looks for a new target after it. 5 shutting: cup solids report a food hit, from inside too; skins stand on the tea plane, solid for Titans from 0.3 s, for food from 1 s. Whoever stands between skin and saucer is pushed 1 m out of the mouth. 6 rolling food needs no help at the plate: it climbs steps up to 0.6 m. 7 bots: the pads they know work only on the room floor and in a 3.4 m circle; give each cup its own small entry (one cell, height 0.2, both ways, off while shut or soaked). 8 last of all the dark shape in the tea: it needs a second drawing of a far Titan. Look: lay one smooth round cup over the five china boxes (belly 5 m wide, gold lip, dark hollow, ring handle at the side) and one round saucer 6.2 m high over the two upright boxes. Zones with the effect none: paint only are decals and colours, no physics, and do not count as shapes. On the plan draw the three links in their own colour and style. Turn the starts by one place each round, so everybody gets every cup. Risky: banana on its way back (let it remember the cup it took), splash at the plane (it stays on its own side).",
+ "balance_risks": [
+  "Waiting at an exit: the 0.3 s gurgle, the dark shape and shutting should be enough; if not, widen the shape to 12 m.",
+  "Misses shut cups by accident too often: then only hits on the saucer with the sign count.",
+  "The hamper sniper with a Blue cup beside it: if too strong, move its food down.",
+  "Three climbs end on a lid with a power food: if everybody goes up, refill it every 30 s instead of 20.",
+  "People going round and round for ever: the 3 s wait and the soap at 20 s end it; raise the wait to 4 s if needed."
+ ]
+}

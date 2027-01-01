@@ -1,0 +1,4020 @@
+{
+ "n": 3,
+ "id": "last-plate-sushi",
+ "name": "Last Plate Sushi",
+ "setting": "A conveyor-belt sushi bar at rush hour",
+ "tagline": "Ring a bell with food: the belt stops and its gold plate opens!",
+ "story": "Friday night, every seat taken, and the order bell has not stopped for an hour. The chef stepped out for more rice; the belt kept going, and the Titans climbed on.",
+ "skeleton": "Racetrack: a moving belt loop round an island, a guest counter loop round that, and a third loop overhead (shelves, stacks, tunnel roofs). Two chopstick bridges, two service ledges under the shelves, four corner landings and the tunnel doors tie them together.",
+ "backdrop": "#b9cf8a",
+ "palette": [
+  "#d8342f",
+  "#e3b778",
+  "#4b5261",
+  "#f2c14a",
+  "#fff4dc",
+  "#9ccb54"
+ ],
+ "floors": [
+  {
+   "id": "rimL0",
+   "label": "Counter rim",
+   "shape": "box",
+   "x": 0,
+   "z": -18.5,
+   "w": 42,
+   "d": 9,
+   "y": 0,
+   "color": "#d8342f",
+   "thick": 1.6,
+   "look": "bright red lacquer lip: the edge"
+  },
+  {
+   "id": "rimE0",
+   "label": "Counter rim",
+   "shape": "box",
+   "x": -25,
+   "z": 0,
+   "w": 10,
+   "d": 28,
+   "y": 0,
+   "color": "#d8342f",
+   "thick": 1.6
+  },
+  {
+   "id": "rimC00",
+   "label": "Counter rim",
+   "shape": "cyl",
+   "x": -21,
+   "z": -14,
+   "r": 9,
+   "y": 0,
+   "color": "#d8342f",
+   "thick": 1.6
+  },
+  {
+   "id": "rimC02",
+   "label": "Counter rim",
+   "shape": "cyl",
+   "x": -21,
+   "z": 14,
+   "r": 9,
+   "y": 0,
+   "color": "#d8342f",
+   "thick": 1.6
+  },
+  {
+   "id": "rimL2",
+   "label": "Counter rim",
+   "shape": "box",
+   "x": 0,
+   "z": 18.5,
+   "w": 42,
+   "d": 9,
+   "y": 0,
+   "color": "#d8342f",
+   "thick": 1.6,
+   "look": "bright red lacquer lip: the edge"
+  },
+  {
+   "id": "rimE2",
+   "label": "Counter rim",
+   "shape": "box",
+   "x": 25,
+   "z": 0,
+   "w": 10,
+   "d": 28,
+   "y": 0,
+   "color": "#d8342f",
+   "thick": 1.6
+  },
+  {
+   "id": "rimC20",
+   "label": "Counter rim",
+   "shape": "cyl",
+   "x": 21,
+   "z": -14,
+   "r": 9,
+   "y": 0,
+   "color": "#d8342f",
+   "thick": 1.6
+  },
+  {
+   "id": "rimC22",
+   "label": "Counter rim",
+   "shape": "cyl",
+   "x": 21,
+   "z": 14,
+   "r": 9,
+   "y": 0,
+   "color": "#d8342f",
+   "thick": 1.6
+  },
+  {
+   "id": "ctrL0",
+   "label": "Guest counter",
+   "shape": "box",
+   "x": 0,
+   "z": -18.5,
+   "w": 42,
+   "d": 8,
+   "y": 0.03,
+   "color": "#e3b778",
+   "thick": 1.2,
+   "look": "pale cypress wood, worn smooth"
+  },
+  {
+   "id": "ctrE0",
+   "label": "End counter",
+   "shape": "box",
+   "x": -25,
+   "z": 0,
+   "w": 9,
+   "d": 29,
+   "y": 0.03,
+   "color": "#e3b778",
+   "thick": 1.2,
+   "look": "pale cypress wood"
+  },
+  {
+   "id": "ctrC00",
+   "label": "Round corner",
+   "shape": "cyl",
+   "x": -21,
+   "z": -14,
+   "r": 8.5,
+   "y": 0.03,
+   "color": "#e3b778",
+   "thick": 1.2
+  },
+  {
+   "id": "ctrC02",
+   "label": "Round corner",
+   "shape": "cyl",
+   "x": -21,
+   "z": 14,
+   "r": 8.5,
+   "y": 0.03,
+   "color": "#e3b778",
+   "thick": 1.2
+  },
+  {
+   "id": "join00",
+   "label": "Corner landing",
+   "shape": "box",
+   "x": -17.5,
+   "z": -12.5,
+   "w": 7,
+   "d": 3.4,
+   "y": 0.03,
+   "color": "#e3b778",
+   "thick": 1.2
+  },
+  {
+   "id": "join02",
+   "label": "Corner landing",
+   "shape": "box",
+   "x": -17.5,
+   "z": 12.5,
+   "w": 7,
+   "d": 3.4,
+   "y": 0.03,
+   "color": "#e3b778",
+   "thick": 1.2
+  },
+  {
+   "id": "ctrL2",
+   "label": "Guest counter",
+   "shape": "box",
+   "x": 0,
+   "z": 18.5,
+   "w": 42,
+   "d": 8,
+   "y": 0.03,
+   "color": "#e3b778",
+   "thick": 1.2,
+   "look": "pale cypress wood, worn smooth"
+  },
+  {
+   "id": "ctrE2",
+   "label": "End counter",
+   "shape": "box",
+   "x": 25,
+   "z": 0,
+   "w": 9,
+   "d": 29,
+   "y": 0.03,
+   "color": "#e3b778",
+   "thick": 1.2,
+   "look": "pale cypress wood"
+  },
+  {
+   "id": "ctrC20",
+   "label": "Round corner",
+   "shape": "cyl",
+   "x": 21,
+   "z": -14,
+   "r": 8.5,
+   "y": 0.03,
+   "color": "#e3b778",
+   "thick": 1.2
+  },
+  {
+   "id": "ctrC22",
+   "label": "Round corner",
+   "shape": "cyl",
+   "x": 21,
+   "z": 14,
+   "r": 8.5,
+   "y": 0.03,
+   "color": "#e3b778",
+   "thick": 1.2
+  },
+  {
+   "id": "join20",
+   "label": "Corner landing",
+   "shape": "box",
+   "x": 17.5,
+   "z": -12.5,
+   "w": 7,
+   "d": 3.4,
+   "y": 0.03,
+   "color": "#e3b778",
+   "thick": 1.2
+  },
+  {
+   "id": "join22",
+   "label": "Corner landing",
+   "shape": "box",
+   "x": 17.5,
+   "z": 12.5,
+   "w": 7,
+   "d": 3.4,
+   "y": 0.03,
+   "color": "#e3b778",
+   "thick": 1.2
+  },
+  {
+   "id": "island",
+   "label": "Chef's island",
+   "shape": "box",
+   "x": 0,
+   "z": 0,
+   "w": 32,
+   "d": 14,
+   "y": 0,
+   "color": "#f0d9a8",
+   "thick": 1.6,
+   "look": "the chef's big cutting board, knife marks all over"
+  },
+  {
+   "id": "chop0",
+   "label": "Chopstick bridge",
+   "shape": "box",
+   "x": 0,
+   "z": -12.5,
+   "w": 4.6,
+   "d": 4,
+   "y": 0.04,
+   "color": "#c43d2c",
+   "thick": 0.5,
+   "look": "two flat red chopsticks side by side over the gap"
+  },
+  {
+   "id": "chop2",
+   "label": "Chopstick bridge",
+   "shape": "box",
+   "x": 0,
+   "z": 12.5,
+   "w": 4.6,
+   "d": 4,
+   "y": 0.04,
+   "color": "#c43d2c",
+   "thick": 0.5,
+   "look": "two flat red chopsticks side by side over the gap"
+  },
+  {
+   "id": "beltL0",
+   "label": "Belt, long side",
+   "shape": "box",
+   "x": 0,
+   "z": -9,
+   "w": 40,
+   "d": 4,
+   "y": 0.4,
+   "color": "#4b5261",
+   "thick": 1,
+   "look": "dark rubber belt with pale half-moon slats and yellow edges"
+  },
+  {
+   "id": "beltE0",
+   "label": "Belt, tunnel side",
+   "shape": "box",
+   "x": -18,
+   "z": 0,
+   "w": 4,
+   "d": 14,
+   "y": 0.4,
+   "color": "#4b5261",
+   "thick": 1
+  },
+  {
+   "id": "beltL2",
+   "label": "Belt, long side",
+   "shape": "box",
+   "x": 0,
+   "z": 9,
+   "w": 40,
+   "d": 4,
+   "y": 0.4,
+   "color": "#4b5261",
+   "thick": 1,
+   "look": "dark rubber belt with pale half-moon slats and yellow edges"
+  },
+  {
+   "id": "beltE2",
+   "label": "Belt, tunnel side",
+   "shape": "box",
+   "x": 18,
+   "z": 0,
+   "w": 4,
+   "d": 14,
+   "y": 0.4,
+   "color": "#4b5261",
+   "thick": 1
+  },
+  {
+   "id": "shW1",
+   "label": "Soy Shelf",
+   "shape": "box",
+   "x": -7.5,
+   "z": -13,
+   "w": 9.5,
+   "d": 5,
+   "y": 3.9,
+   "color": "#8c4a2f",
+   "thick": 0.4,
+   "look": "dark shelf above the bar, gold edge"
+  },
+  {
+   "id": "shW2",
+   "label": "Sake Shelf",
+   "shape": "box",
+   "x": 7.5,
+   "z": 13,
+   "w": 9.5,
+   "d": 5,
+   "y": 3.9,
+   "color": "#8c4a2f",
+   "thick": 0.4,
+   "look": "dark shelf above the bar, gold edge"
+  },
+  {
+   "id": "shE1",
+   "label": "Soy Shelf",
+   "shape": "box",
+   "x": 7.5,
+   "z": -13,
+   "w": 9.5,
+   "d": 5,
+   "y": 3.9,
+   "color": "#9a5536",
+   "thick": 0.4,
+   "look": "dark shelf above the bar, gold edge"
+  },
+  {
+   "id": "shE2",
+   "label": "Sake Shelf",
+   "shape": "box",
+   "x": -7.5,
+   "z": 13,
+   "w": 9.5,
+   "d": 5,
+   "y": 3.9,
+   "color": "#9a5536",
+   "thick": 0.4,
+   "look": "dark shelf above the bar, gold edge"
+  },
+  {
+   "id": "led1",
+   "label": "Service Ledge",
+   "shape": "box",
+   "x": -7.5,
+   "z": -12.75,
+   "w": 9,
+   "d": 3.5,
+   "y": 0,
+   "color": "#cf9a58",
+   "thick": 1,
+   "look": "narrow wooden work ledge under the shelf; the only way through below"
+  },
+  {
+   "id": "led2",
+   "label": "Service Ledge",
+   "shape": "box",
+   "x": 7.5,
+   "z": 12.75,
+   "w": 9,
+   "d": 3.5,
+   "y": 0,
+   "color": "#cf9a58",
+   "thick": 1,
+   "look": "narrow wooden work ledge under the shelf; the only way through below"
+  }
+ ],
+ "solids": [
+  {
+   "id": "tR1",
+   "label": "Kitchen tunnel roof",
+   "shape": "box",
+   "x": -18,
+   "z": 0,
+   "w": 5.4,
+   "d": 10,
+   "y": 3.6,
+   "color": "#b9382f",
+   "h": 0.4,
+   "look": "flat tiled roof; flat enough to run over"
+  },
+  {
+   "id": "tR2",
+   "label": "Dish-wash tunnel roof",
+   "shape": "box",
+   "x": 18,
+   "z": 0,
+   "w": 5.4,
+   "d": 10,
+   "y": 3.6,
+   "color": "#2f7f8d",
+   "h": 0.4,
+   "look": "flat tiled roof; flat enough to run over"
+  },
+  {
+   "id": "tIa1",
+   "label": "Tunnel wall",
+   "shape": "box",
+   "x": -15.65,
+   "z": -3.5,
+   "w": 0.7,
+   "d": 3,
+   "y": 0,
+   "color": "#f6e6c4",
+   "h": 3.6,
+   "minor": true,
+   "look": "paper screen in a wood frame"
+  },
+  {
+   "id": "tIa2",
+   "label": "Tunnel wall",
+   "shape": "box",
+   "x": 15.65,
+   "z": 3.5,
+   "w": 0.7,
+   "d": 3,
+   "y": 0,
+   "color": "#d6ecec",
+   "h": 3.6,
+   "minor": true,
+   "look": "paper screen in a wood frame"
+  },
+  {
+   "id": "tOa1",
+   "label": "Tunnel wall",
+   "shape": "box",
+   "x": -20.35,
+   "z": -3.5,
+   "w": 0.7,
+   "d": 3,
+   "y": 0,
+   "color": "#f6e6c4",
+   "h": 3.6,
+   "minor": true
+  },
+  {
+   "id": "tOa2",
+   "label": "Tunnel wall",
+   "shape": "box",
+   "x": 20.35,
+   "z": 3.5,
+   "w": 0.7,
+   "d": 3,
+   "y": 0,
+   "color": "#d6ecec",
+   "h": 3.6,
+   "minor": true
+  },
+  {
+   "id": "tIb1",
+   "label": "Tunnel wall",
+   "shape": "box",
+   "x": -15.65,
+   "z": 3.5,
+   "w": 0.7,
+   "d": 3,
+   "y": 0,
+   "color": "#f6e6c4",
+   "h": 3.6,
+   "minor": true,
+   "look": "paper screen in a wood frame"
+  },
+  {
+   "id": "tIb2",
+   "label": "Tunnel wall",
+   "shape": "box",
+   "x": 15.65,
+   "z": -3.5,
+   "w": 0.7,
+   "d": 3,
+   "y": 0,
+   "color": "#d6ecec",
+   "h": 3.6,
+   "minor": true,
+   "look": "paper screen in a wood frame"
+  },
+  {
+   "id": "tOb1",
+   "label": "Tunnel wall",
+   "shape": "box",
+   "x": -20.35,
+   "z": 3.5,
+   "w": 0.7,
+   "d": 3,
+   "y": 0,
+   "color": "#f6e6c4",
+   "h": 3.6,
+   "minor": true
+  },
+  {
+   "id": "tOb2",
+   "label": "Tunnel wall",
+   "shape": "box",
+   "x": 20.35,
+   "z": -3.5,
+   "w": 0.7,
+   "d": 3,
+   "y": 0,
+   "color": "#d6ecec",
+   "h": 3.6,
+   "minor": true
+  },
+  {
+   "id": "bp1",
+   "label": "Bell post",
+   "shape": "cyl",
+   "x": -18,
+   "z": 0,
+   "r": 0.3,
+   "y": 4.0,
+   "color": "#2b2f3a",
+   "h": 1.3,
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "bp2",
+   "label": "Bell post",
+   "shape": "cyl",
+   "x": 18,
+   "z": 0,
+   "r": 0.3,
+   "y": 4.0,
+   "color": "#2b2f3a",
+   "h": 1.3,
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "bell1",
+   "label": "Kitchen Bell",
+   "shape": "cyl",
+   "x": -18,
+   "z": 0,
+   "r": 1.05,
+   "y": 5.3,
+   "color": "#f2c14a",
+   "h": 1.1,
+   "no_stand": true,
+   "look": "big brass counter bell with a red knob, lamps under it: lit = a gold plate waits below"
+  },
+  {
+   "id": "bell2",
+   "label": "Dish-wash Bell",
+   "shape": "cyl",
+   "x": 18,
+   "z": 0,
+   "r": 1.05,
+   "y": 5.3,
+   "color": "#f2c14a",
+   "h": 1.1,
+   "no_stand": true,
+   "look": "big brass counter bell with a red knob, lamps under it: lit = a gold plate waits below"
+  },
+  {
+   "id": "beN1",
+   "label": "Bento Box wall",
+   "shape": "box",
+   "x": -9.5,
+   "z": -2.75,
+   "w": 6,
+   "d": 0.5,
+   "y": 0,
+   "color": "#1f2430",
+   "h": 3,
+   "minor": true
+  },
+  {
+   "id": "beN2",
+   "label": "Steamer wall",
+   "shape": "box",
+   "x": 9.5,
+   "z": 2.75,
+   "w": 6,
+   "d": 0.5,
+   "y": 0,
+   "color": "#c9a25a",
+   "h": 3,
+   "minor": true
+  },
+  {
+   "id": "beS1",
+   "label": "Bento Box wall",
+   "shape": "box",
+   "x": -11.25,
+   "z": 2.75,
+   "w": 2.5,
+   "d": 0.5,
+   "y": 0,
+   "color": "#1f2430",
+   "h": 3,
+   "minor": true
+  },
+  {
+   "id": "beS2",
+   "label": "Steamer wall",
+   "shape": "box",
+   "x": 11.25,
+   "z": -2.75,
+   "w": 2.5,
+   "d": 0.5,
+   "y": 0,
+   "color": "#c9a25a",
+   "h": 3,
+   "minor": true
+  },
+  {
+   "id": "beE1",
+   "label": "Bento Box low wall",
+   "shape": "box",
+   "x": -6.75,
+   "z": 0,
+   "w": 0.5,
+   "d": 5,
+   "y": 0,
+   "color": "#1f2430",
+   "h": 1.2,
+   "minor": true,
+   "look": "throw slot above it, too low to climb through"
+  },
+  {
+   "id": "beE2",
+   "label": "Steamer low wall",
+   "shape": "box",
+   "x": 6.75,
+   "z": 0,
+   "w": 0.5,
+   "d": 5,
+   "y": 0,
+   "color": "#c9a25a",
+   "h": 1.2,
+   "minor": true,
+   "look": "throw slot above it, too low to climb through"
+  },
+  {
+   "id": "beW1",
+   "label": "Bento Box wall",
+   "shape": "box",
+   "x": -12.25,
+   "z": -1.75,
+   "w": 0.5,
+   "d": 1.5,
+   "y": 0,
+   "color": "#1f2430",
+   "h": 3,
+   "minor": true
+  },
+  {
+   "id": "beW2",
+   "label": "Steamer wall",
+   "shape": "box",
+   "x": 12.25,
+   "z": 1.75,
+   "w": 0.5,
+   "d": 1.5,
+   "y": 0,
+   "color": "#c9a25a",
+   "h": 3,
+   "minor": true
+  },
+  {
+   "id": "beP1",
+   "label": "Bento Box post",
+   "shape": "box",
+   "x": -6.75,
+   "z": 2.75,
+   "w": 0.5,
+   "d": 0.5,
+   "y": 0,
+   "color": "#1f2430",
+   "h": 3,
+   "minor": true
+  },
+  {
+   "id": "beP2",
+   "label": "Steamer post",
+   "shape": "box",
+   "x": 6.75,
+   "z": -2.75,
+   "w": 0.5,
+   "d": 0.5,
+   "y": 0,
+   "color": "#c9a25a",
+   "h": 3,
+   "minor": true
+  },
+  {
+   "id": "beR1",
+   "label": "Bento Box",
+   "shape": "box",
+   "x": -9.5,
+   "z": 0,
+   "w": 6,
+   "d": 6,
+   "y": 3,
+   "color": "#b3261e",
+   "h": 0.4,
+   "look": "lid you can stand on"
+  },
+  {
+   "id": "beR2",
+   "label": "Steamer",
+   "shape": "box",
+   "x": 9.5,
+   "z": 0,
+   "w": 6,
+   "d": 6,
+   "y": 3,
+   "color": "#e2c07a",
+   "h": 0.4,
+   "look": "lid you can stand on"
+  },
+  {
+   "id": "ps1",
+   "label": "Plate stack",
+   "shape": "cyl",
+   "x": -13.6,
+   "z": -5.5,
+   "r": 1.4,
+   "y": 0,
+   "color": "#3f6fb0",
+   "h": 3
+  },
+  {
+   "id": "ps2",
+   "label": "Plate stack",
+   "shape": "cyl",
+   "x": 13.6,
+   "z": 5.5,
+   "r": 1.4,
+   "y": 0,
+   "color": "#d8658a",
+   "h": 3
+  },
+  {
+   "id": "bs1",
+   "label": "Bowl stack",
+   "shape": "cyl",
+   "x": -13.6,
+   "z": 5.5,
+   "r": 1.4,
+   "y": 0,
+   "color": "#d8342f",
+   "h": 3
+  },
+  {
+   "id": "bs2",
+   "label": "Bowl stack",
+   "shape": "cyl",
+   "x": 13.6,
+   "z": -5.5,
+   "r": 1.4,
+   "y": 0,
+   "color": "#4a3550",
+   "h": 3
+  },
+  {
+   "id": "kb1",
+   "label": "Knife Block",
+   "shape": "box",
+   "x": -5.6,
+   "z": -5.3,
+   "w": 2.6,
+   "d": 2,
+   "y": 0,
+   "color": "#8a5a34",
+   "h": 3.2
+  },
+  {
+   "id": "kb2",
+   "label": "Wasabi Crate",
+   "shape": "box",
+   "x": 5.6,
+   "z": 5.3,
+   "w": 2.6,
+   "d": 2,
+   "y": 0,
+   "color": "#6f9a3c",
+   "h": 3.2
+  },
+  {
+   "id": "pot1",
+   "label": "Miso Pot",
+   "shape": "cyl",
+   "x": 5.6,
+   "z": -5,
+   "r": 1.6,
+   "y": 0,
+   "color": "#5a2f5c",
+   "h": 2.8
+  },
+  {
+   "id": "pot2",
+   "label": "Rice Cooker",
+   "shape": "cyl",
+   "x": -5.6,
+   "z": 5,
+   "r": 1.6,
+   "y": 0,
+   "color": "#eef2f4",
+   "h": 2.8
+  },
+  {
+   "id": "was1",
+   "label": "Wasabi mound",
+   "shape": "cyl",
+   "x": 2.1,
+   "z": -5.7,
+   "r": 1.1,
+   "y": 0,
+   "color": "#9ccb54",
+   "h": 1
+  },
+  {
+   "id": "was2",
+   "label": "Ginger heap",
+   "shape": "cyl",
+   "x": -2.1,
+   "z": 5.7,
+   "r": 1.1,
+   "y": 0,
+   "color": "#f7a8a0",
+   "h": 1
+  },
+  {
+   "id": "soy1",
+   "label": "Soy Bottle",
+   "shape": "cyl",
+   "x": -10,
+   "z": -17.4,
+   "r": 1.9,
+   "y": 0,
+   "color": "#3a1c14",
+   "h": 4.6,
+   "no_stand": true
+  },
+  {
+   "id": "soy2",
+   "label": "Lucky Cat",
+   "shape": "cyl",
+   "x": 10,
+   "z": 17.4,
+   "r": 1.9,
+   "y": 0,
+   "color": "#fff4dc",
+   "h": 4.6,
+   "no_stand": true
+  },
+  {
+   "id": "soyn1",
+   "label": "Bottle neck",
+   "shape": "cyl",
+   "x": -10,
+   "z": -17.4,
+   "r": 0.95,
+   "y": 4.6,
+   "color": "#3a1c14",
+   "h": 1.9,
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "soyn2",
+   "label": "Cat head",
+   "shape": "cyl",
+   "x": 10,
+   "z": 17.4,
+   "r": 0.95,
+   "y": 4.6,
+   "color": "#fff4dc",
+   "h": 1.9,
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "paw",
+   "label": "Waving paw",
+   "shape": "cyl",
+   "x": 11.9,
+   "z": 16.5,
+   "r": 0.55,
+   "y": 3.2,
+   "color": "#fff4dc",
+   "h": 3.6,
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "bow1",
+   "label": "Miso bowl",
+   "shape": "cyl",
+   "x": -14.6,
+   "z": -16,
+   "r": 1.7,
+   "y": 0,
+   "color": "#7b1f1f",
+   "h": 1.5
+  },
+  {
+   "id": "bow2",
+   "label": "Rice bowl",
+   "shape": "cyl",
+   "x": 14.6,
+   "z": 16,
+   "r": 1.7,
+   "y": 0,
+   "color": "#3f6fb0",
+   "h": 1.5
+  },
+  {
+   "id": "mk0",
+   "label": "Egg Roll",
+   "shape": "cyl",
+   "x": 16.8,
+   "z": -14.5,
+   "r": 1.15,
+   "y": 0,
+   "color": "#f7cf57",
+   "h": 1.2000000000000002,
+   "look": "one thick slice of yellow egg roll: the first step",
+   "minor": true
+  },
+  {
+   "id": "nr0",
+   "label": "Nigiri Steps",
+   "shape": "box",
+   "x": -16.8,
+   "z": 14.5,
+   "w": 2.1999999999999997,
+   "d": 1.9999999999999998,
+   "y": 0,
+   "color": "#fff4dc",
+   "h": 0.6500000000000001,
+   "minor": true
+  },
+  {
+   "id": "nf0",
+   "label": "Nigiri Steps",
+   "shape": "box",
+   "x": -16.8,
+   "z": 14.5,
+   "w": 2.4499999999999997,
+   "d": 2.1999999999999997,
+   "y": 0.6500000000000001,
+   "color": "#ff8a5c",
+   "h": 0.55,
+   "minor": true
+  },
+  {
+   "id": "mk1",
+   "label": "Maki Steps",
+   "shape": "cyl",
+   "x": 14.2,
+   "z": -16,
+   "r": 1.5,
+   "y": 0,
+   "color": "#23392f",
+   "h": 2.3,
+   "look": "seaweed roll, rice and filling on top"
+  },
+  {
+   "id": "mr1",
+   "label": "Rice top",
+   "shape": "cyl",
+   "x": 14.2,
+   "z": -16,
+   "r": 1.28,
+   "y": 2.3,
+   "color": "#fff4dc",
+   "h": 0.1,
+   "minor": true
+  },
+  {
+   "id": "nr1",
+   "label": "Nigiri Steps",
+   "shape": "box",
+   "x": -14.2,
+   "z": 16,
+   "w": 2.9,
+   "d": 2.7,
+   "y": 0,
+   "color": "#fff4dc",
+   "h": 1.8499999999999999,
+   "minor": true
+  },
+  {
+   "id": "nf1",
+   "label": "Nigiri Steps",
+   "shape": "box",
+   "x": -14.2,
+   "z": 16,
+   "w": 3.15,
+   "d": 2.9,
+   "y": 1.8499999999999999,
+   "color": "#f05a4a",
+   "h": 0.55
+  },
+  {
+   "id": "mk2",
+   "label": "Maki Steps",
+   "shape": "cyl",
+   "x": 10.2,
+   "z": -17.6,
+   "r": 1.5,
+   "y": 0,
+   "color": "#23392f",
+   "h": 3.2,
+   "look": "seaweed roll, rice and filling on top",
+   "minor": true
+  },
+  {
+   "id": "mr2",
+   "label": "Rice top",
+   "shape": "cyl",
+   "x": 10.2,
+   "z": -17.6,
+   "r": 1.28,
+   "y": 3.2,
+   "color": "#fff4dc",
+   "h": 0.1,
+   "minor": true
+  },
+  {
+   "id": "nr2",
+   "label": "Nigiri Steps",
+   "shape": "box",
+   "x": -10.2,
+   "z": 17.6,
+   "w": 2.9,
+   "d": 2.7,
+   "y": 0,
+   "color": "#fff4dc",
+   "h": 2.75,
+   "minor": true
+  },
+  {
+   "id": "nf2",
+   "label": "Nigiri Steps",
+   "shape": "box",
+   "x": -10.2,
+   "z": 17.6,
+   "w": 3.15,
+   "d": 2.9,
+   "y": 2.75,
+   "color": "#ffb27a",
+   "h": 0.55,
+   "minor": true
+  },
+  {
+   "id": "nap1",
+   "label": "Napkin Box",
+   "shape": "box",
+   "x": -20.6,
+   "z": -20.5,
+   "w": 2.4,
+   "d": 3.6,
+   "y": 0,
+   "color": "#3f6fb0",
+   "h": 3
+  },
+  {
+   "id": "nap2",
+   "label": "Tissue Box",
+   "shape": "box",
+   "x": 20.6,
+   "z": 20.5,
+   "w": 2.4,
+   "d": 3.6,
+   "y": 0,
+   "color": "#d8658a",
+   "h": 3
+  },
+  {
+   "id": "til1",
+   "label": "Order pad",
+   "shape": "box",
+   "x": 20.6,
+   "z": -20.5,
+   "w": 2.4,
+   "d": 3.6,
+   "y": 0,
+   "color": "#f3e9d2",
+   "h": 3
+  },
+  {
+   "id": "til2",
+   "label": "Toothpick Box",
+   "shape": "box",
+   "x": -20.6,
+   "z": 20.5,
+   "w": 2.4,
+   "d": 3.6,
+   "y": 0,
+   "color": "#c98a3d",
+   "h": 3
+  },
+  {
+   "id": "sd1",
+   "label": "Soy dish",
+   "shape": "box",
+   "x": -3.5,
+   "z": -18.4,
+   "w": 2.6,
+   "d": 1.8,
+   "y": 0,
+   "color": "#f7f2e6",
+   "h": 1.15
+  },
+  {
+   "id": "sd2",
+   "label": "Soy dish",
+   "shape": "box",
+   "x": 3.5,
+   "z": 18.4,
+   "w": 2.6,
+   "d": 1.8,
+   "y": 0,
+   "color": "#3f6fb0",
+   "h": 1.15
+  },
+  {
+   "id": "cad1",
+   "label": "Tea Caddy",
+   "shape": "cyl",
+   "x": 4,
+   "z": -17.2,
+   "r": 1.25,
+   "y": 0,
+   "color": "#3f8f86",
+   "h": 2.6,
+   "look": "round tin with a flat lid"
+  },
+  {
+   "id": "cad2",
+   "label": "Pickle Tub",
+   "shape": "cyl",
+   "x": -4,
+   "z": 17.2,
+   "r": 1.25,
+   "y": 0,
+   "color": "#d9822b",
+   "h": 2.6,
+   "look": "round tin with a flat lid"
+  },
+  {
+   "id": "legi1",
+   "label": "Shelf leg",
+   "shape": "box",
+   "x": -7.5,
+   "z": -11.3,
+   "w": 0.5,
+   "d": 0.4,
+   "y": 0,
+   "color": "#6b3622",
+   "h": 3.5,
+   "minor": true,
+   "look": "stands on the Service Ledge"
+  },
+  {
+   "id": "legi2",
+   "label": "Shelf leg",
+   "shape": "box",
+   "x": 7.5,
+   "z": 11.3,
+   "w": 0.5,
+   "d": 0.4,
+   "y": 0,
+   "color": "#6b3622",
+   "h": 3.5,
+   "minor": true,
+   "look": "stands on the Service Ledge"
+  },
+  {
+   "id": "lego1",
+   "label": "Shelf leg",
+   "shape": "box",
+   "x": 7.5,
+   "z": -11.25,
+   "w": 0.5,
+   "d": 0.4,
+   "y": -0.6,
+   "color": "#6b3622",
+   "h": 4.1,
+   "minor": true,
+   "look": "bolted to the belt's side frame, over the gap"
+  },
+  {
+   "id": "lego2",
+   "label": "Shelf leg",
+   "shape": "box",
+   "x": -7.5,
+   "z": 11.25,
+   "w": 0.5,
+   "d": 0.4,
+   "y": -0.6,
+   "color": "#6b3622",
+   "h": 4.1,
+   "minor": true,
+   "look": "bolted to the belt's side frame, over the gap"
+  },
+  {
+   "id": "leg01",
+   "label": "Shelf leg",
+   "shape": "box",
+   "x": -7.5,
+   "z": -15,
+   "w": 0.5,
+   "d": 0.5,
+   "y": 0,
+   "color": "#6b3622",
+   "h": 3.5,
+   "minor": true
+  },
+  {
+   "id": "leg02",
+   "label": "Shelf leg",
+   "shape": "box",
+   "x": 7.5,
+   "z": 15,
+   "w": 0.5,
+   "d": 0.5,
+   "y": 0,
+   "color": "#6b3622",
+   "h": 3.5,
+   "minor": true
+  },
+  {
+   "id": "leg11",
+   "label": "Shelf leg",
+   "shape": "box",
+   "x": 7.5,
+   "z": -15,
+   "w": 0.5,
+   "d": 0.5,
+   "y": 0,
+   "color": "#6b3622",
+   "h": 3.5,
+   "minor": true
+  },
+  {
+   "id": "leg12",
+   "label": "Shelf leg",
+   "shape": "box",
+   "x": -7.5,
+   "z": 15,
+   "w": 0.5,
+   "d": 0.5,
+   "y": 0,
+   "color": "#6b3622",
+   "h": 3.5,
+   "minor": true
+  },
+  {
+   "id": "mug1",
+   "label": "Green Tea",
+   "shape": "cyl",
+   "x": -25.3,
+   "z": -8.2,
+   "r": 2,
+   "y": 0,
+   "color": "#5e8f6a",
+   "h": 3.8
+  },
+  {
+   "id": "mug2",
+   "label": "Barley Tea",
+   "shape": "cyl",
+   "x": 25.3,
+   "z": 8.2,
+   "r": 2,
+   "y": 0,
+   "color": "#b0653f",
+   "h": 3.8
+  },
+  {
+   "id": "tbo1",
+   "label": "Tempura Basket wall",
+   "shape": "box",
+   "x": 28.5,
+   "z": -7.2,
+   "w": 0.5,
+   "d": 5,
+   "y": 0,
+   "color": "#b98a45",
+   "h": 2.9,
+   "minor": true
+  },
+  {
+   "id": "tbo2",
+   "label": "Edamame Crate wall",
+   "shape": "box",
+   "x": -28.5,
+   "z": 7.2,
+   "w": 0.5,
+   "d": 5,
+   "y": 0,
+   "color": "#7a5634",
+   "h": 2.9,
+   "minor": true
+  },
+  {
+   "id": "tba1",
+   "label": "Tempura Basket wall",
+   "shape": "box",
+   "x": 25.1,
+   "z": -9.45,
+   "w": 2.2,
+   "d": 0.5,
+   "y": 0,
+   "color": "#b98a45",
+   "h": 2.9,
+   "minor": true
+  },
+  {
+   "id": "tba2",
+   "label": "Edamame Crate wall",
+   "shape": "box",
+   "x": -25.1,
+   "z": 9.45,
+   "w": 2.2,
+   "d": 0.5,
+   "y": 0,
+   "color": "#7a5634",
+   "h": 2.9,
+   "minor": true
+  },
+  {
+   "id": "tbb1",
+   "label": "Tempura Basket wall",
+   "shape": "box",
+   "x": 24.25,
+   "z": -4.95,
+   "w": 2,
+   "d": 0.5,
+   "y": 0,
+   "color": "#b98a45",
+   "h": 2.9,
+   "minor": true
+  },
+  {
+   "id": "tbb2",
+   "label": "Edamame Crate wall",
+   "shape": "box",
+   "x": -24.25,
+   "z": 4.95,
+   "w": 2,
+   "d": 0.5,
+   "y": 0,
+   "color": "#7a5634",
+   "h": 2.9,
+   "minor": true
+  },
+  {
+   "id": "tbr1",
+   "label": "Tempura Basket",
+   "shape": "box",
+   "x": 26,
+   "z": -7.2,
+   "w": 5.5,
+   "d": 5,
+   "y": 2.9,
+   "color": "#f0b64e",
+   "h": 0.4
+  },
+  {
+   "id": "tbr2",
+   "label": "Edamame Crate",
+   "shape": "box",
+   "x": -26,
+   "z": 7.2,
+   "w": 5.5,
+   "d": 5,
+   "y": 2.9,
+   "color": "#7fb04a",
+   "h": 0.4
+  },
+  {
+   "id": "menu",
+   "label": "Menu Board",
+   "shape": "box",
+   "x": -24.2,
+   "z": -0.8,
+   "w": 0.8,
+   "d": 5,
+   "y": 0,
+   "color": "#2b2f3a",
+   "h": 3.5,
+   "look": "black board, chalk fish prices"
+  },
+  {
+   "id": "boat",
+   "label": "Sushi Boat",
+   "shape": "box",
+   "x": 25,
+   "z": 0.8,
+   "w": 2.4,
+   "d": 5.2,
+   "y": 0,
+   "color": "#a8693a",
+   "h": 1.1,
+   "look": "wooden serving boat, loaded with fish"
+  },
+  {
+   "id": "boac",
+   "label": "Boat load",
+   "shape": "box",
+   "x": 25,
+   "z": 0.8,
+   "w": 1.4,
+   "d": 2.6,
+   "y": 1.1,
+   "color": "#ff8a5c",
+   "h": 1.5,
+   "minor": true
+  },
+  {
+   "id": "bow4",
+   "label": "Boat end",
+   "shape": "box",
+   "x": 25,
+   "z": -1.15,
+   "w": 1.8,
+   "d": 1.3,
+   "y": 1.1,
+   "color": "#8a5230",
+   "h": 2.4,
+   "minor": true
+  },
+  {
+   "id": "bow6",
+   "label": "Boat end",
+   "shape": "box",
+   "x": 25,
+   "z": 2.75,
+   "w": 1.8,
+   "d": 1.3,
+   "y": 1.1,
+   "color": "#8a5230",
+   "h": 2.4,
+   "minor": true
+  },
+  {
+   "id": "lt02",
+   "label": "Paper lantern",
+   "shape": "cyl",
+   "x": -28.2,
+   "z": 13.2,
+   "r": 0.95,
+   "y": 4.2,
+   "color": "#ff5a3c",
+   "h": 1.9,
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "lt20",
+   "label": "Paper lantern",
+   "shape": "cyl",
+   "x": 28.2,
+   "z": -13.2,
+   "r": 0.95,
+   "y": 4.2,
+   "color": "#ff5a3c",
+   "h": 1.9,
+   "minor": true,
+   "no_stand": true
+  }
+ ],
+ "zones": [
+  {
+   "id": "chopl0",
+   "label": "Line between the chopsticks",
+   "shape": "box",
+   "x": 0,
+   "z": -12.5,
+   "w": 0.16,
+   "d": 4,
+   "y": 0.06,
+   "color": "#2b2f3a",
+   "effect": "looks only",
+   "h": 0.03,
+   "minor": true
+  },
+  {
+   "id": "chopl2",
+   "label": "Line between the chopsticks",
+   "shape": "box",
+   "x": 0,
+   "z": 12.5,
+   "w": 0.16,
+   "d": 4,
+   "y": 0.06,
+   "color": "#2b2f3a",
+   "effect": "looks only",
+   "h": 0.03,
+   "minor": true
+  },
+  {
+   "id": "bk1",
+   "label": "Bell knob",
+   "shape": "cyl",
+   "x": -18,
+   "z": 0,
+   "r": 0.3,
+   "y": 6.4,
+   "color": "#d8342f",
+   "h": 0.4,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "bk2",
+   "label": "Bell knob",
+   "shape": "cyl",
+   "x": 18,
+   "z": 0,
+   "r": 0.3,
+   "y": 6.4,
+   "color": "#d8342f",
+   "h": 0.4,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "stp51",
+   "label": "Plate rims",
+   "shape": "cyl",
+   "x": -13.6,
+   "z": -5.5,
+   "r": 1.5,
+   "y": 0.5,
+   "color": "#fff4dc",
+   "h": 0.3,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "stp52",
+   "label": "Plate rims",
+   "shape": "cyl",
+   "x": 13.6,
+   "z": 5.5,
+   "r": 1.5,
+   "y": 0.5,
+   "color": "#fff4dc",
+   "h": 0.3,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "stp131",
+   "label": "Plate rims",
+   "shape": "cyl",
+   "x": -13.6,
+   "z": -5.5,
+   "r": 1.5,
+   "y": 1.3,
+   "color": "#fff4dc",
+   "h": 0.3,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "stp132",
+   "label": "Plate rims",
+   "shape": "cyl",
+   "x": 13.6,
+   "z": 5.5,
+   "r": 1.5,
+   "y": 1.3,
+   "color": "#fff4dc",
+   "h": 0.3,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "stp211",
+   "label": "Plate rims",
+   "shape": "cyl",
+   "x": -13.6,
+   "z": -5.5,
+   "r": 1.5,
+   "y": 2.1,
+   "color": "#fff4dc",
+   "h": 0.3,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "stp212",
+   "label": "Plate rims",
+   "shape": "cyl",
+   "x": 13.6,
+   "z": 5.5,
+   "r": 1.5,
+   "y": 2.1,
+   "color": "#fff4dc",
+   "h": 0.3,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "stq51",
+   "label": "Plate rims",
+   "shape": "cyl",
+   "x": -13.6,
+   "z": 5.5,
+   "r": 1.5,
+   "y": 0.5,
+   "color": "#fff4dc",
+   "h": 0.3,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "stq52",
+   "label": "Plate rims",
+   "shape": "cyl",
+   "x": 13.6,
+   "z": -5.5,
+   "r": 1.5,
+   "y": 0.5,
+   "color": "#fff4dc",
+   "h": 0.3,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "stq131",
+   "label": "Plate rims",
+   "shape": "cyl",
+   "x": -13.6,
+   "z": 5.5,
+   "r": 1.5,
+   "y": 1.3,
+   "color": "#fff4dc",
+   "h": 0.3,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "stq132",
+   "label": "Plate rims",
+   "shape": "cyl",
+   "x": 13.6,
+   "z": -5.5,
+   "r": 1.5,
+   "y": 1.3,
+   "color": "#fff4dc",
+   "h": 0.3,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "stq211",
+   "label": "Plate rims",
+   "shape": "cyl",
+   "x": -13.6,
+   "z": 5.5,
+   "r": 1.5,
+   "y": 2.1,
+   "color": "#fff4dc",
+   "h": 0.3,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "stq212",
+   "label": "Plate rims",
+   "shape": "cyl",
+   "x": 13.6,
+   "z": -5.5,
+   "r": 1.5,
+   "y": 2.1,
+   "color": "#fff4dc",
+   "h": 0.3,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "kh01",
+   "label": "Knife handle",
+   "shape": "cyl",
+   "x": -6.4,
+   "z": -5.3,
+   "r": 0.25,
+   "y": 3.2,
+   "color": "#2b2f3a",
+   "h": 0.9,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "kh02",
+   "label": "Knife handle",
+   "shape": "cyl",
+   "x": 6.4,
+   "z": 5.3,
+   "r": 0.25,
+   "y": 3.2,
+   "color": "#c9ee8a",
+   "h": 0.9,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "kh11",
+   "label": "Knife handle",
+   "shape": "cyl",
+   "x": -5.6000000000000005,
+   "z": -5.3,
+   "r": 0.25,
+   "y": 3.2,
+   "color": "#2b2f3a",
+   "h": 1.2,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "kh12",
+   "label": "Knife handle",
+   "shape": "cyl",
+   "x": 5.6000000000000005,
+   "z": 5.3,
+   "r": 0.25,
+   "y": 3.2,
+   "color": "#c9ee8a",
+   "h": 1.2,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "kh21",
+   "label": "Knife handle",
+   "shape": "cyl",
+   "x": -4.800000000000001,
+   "z": -5.3,
+   "r": 0.25,
+   "y": 3.2,
+   "color": "#2b2f3a",
+   "h": 0.9,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "kh22",
+   "label": "Knife handle",
+   "shape": "cyl",
+   "x": 4.800000000000001,
+   "z": 5.3,
+   "r": 0.25,
+   "y": 3.2,
+   "color": "#c9ee8a",
+   "h": 0.9,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "poti1",
+   "label": "Lid",
+   "shape": "cyl",
+   "x": 5.6,
+   "z": -5,
+   "r": 1.2,
+   "y": 2.8,
+   "color": "#f2c14a",
+   "h": 0.15,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "poti2",
+   "label": "Lid",
+   "shape": "cyl",
+   "x": -5.6,
+   "z": 5,
+   "r": 1.2,
+   "y": 2.8,
+   "color": "#d8342f",
+   "h": 0.15,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "soyl1",
+   "label": "Label / collar",
+   "shape": "cyl",
+   "x": -10,
+   "z": -17.4,
+   "r": 2.02,
+   "y": 1.5,
+   "color": "#fff4dc",
+   "h": 1.3,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "soyl2",
+   "label": "Label / collar",
+   "shape": "cyl",
+   "x": 10,
+   "z": 17.4,
+   "r": 2.02,
+   "y": 1.5,
+   "color": "#d8342f",
+   "h": 1.3,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "soyc",
+   "label": "Bottle cap",
+   "shape": "cyl",
+   "x": -10,
+   "z": -17.4,
+   "r": 1.1,
+   "y": 6.5,
+   "color": "#d8342f",
+   "h": 0.6,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "ear0",
+   "label": "Cat ear",
+   "shape": "cyl",
+   "x": 9.4,
+   "z": 17.4,
+   "r": 0.28,
+   "y": 6.5,
+   "color": "#d8342f",
+   "h": 0.75,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "ear2",
+   "label": "Cat ear",
+   "shape": "cyl",
+   "x": 10.6,
+   "z": 17.4,
+   "r": 0.28,
+   "y": 6.5,
+   "color": "#d8342f",
+   "h": 0.75,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "bowi1",
+   "label": "Filling of the bowl",
+   "shape": "cyl",
+   "x": -14.6,
+   "z": -16,
+   "r": 1.35,
+   "y": 1.5,
+   "color": "#e8b55a",
+   "h": 0.2,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "bowi2",
+   "label": "Filling of the bowl",
+   "shape": "cyl",
+   "x": 14.6,
+   "z": 16,
+   "r": 1.35,
+   "y": 1.5,
+   "color": "#fff4dc",
+   "h": 0.2,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "mc0",
+   "label": "Filling",
+   "shape": "cyl",
+   "x": 16.8,
+   "z": -14.5,
+   "r": 0.5,
+   "y": 1.35,
+   "color": "#23392f",
+   "h": 0.12,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "mc1",
+   "label": "Filling",
+   "shape": "cyl",
+   "x": 14.2,
+   "z": -16,
+   "r": 0.5,
+   "y": 2.55,
+   "color": "#9ccb54",
+   "h": 0.12,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "mc2",
+   "label": "Filling",
+   "shape": "cyl",
+   "x": 10.2,
+   "z": -17.6,
+   "r": 0.5,
+   "y": 3.45,
+   "color": "#ff8a5c",
+   "h": 0.12,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "cadl1",
+   "label": "Label on the tin",
+   "shape": "cyl",
+   "x": 4,
+   "z": -17.2,
+   "r": 1.3,
+   "y": 0.8,
+   "color": "#fff4dc",
+   "h": 0.9,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "cadl2",
+   "label": "Label on the tin",
+   "shape": "cyl",
+   "x": -4,
+   "z": 17.2,
+   "r": 1.3,
+   "y": 0.8,
+   "color": "#fff4dc",
+   "h": 0.9,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "tea1",
+   "label": "Tea",
+   "shape": "cyl",
+   "x": -25.3,
+   "z": -8.2,
+   "r": 1.7,
+   "y": 3.8,
+   "color": "#b8d66a",
+   "h": 0.12,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "tea2",
+   "label": "Tea",
+   "shape": "cyl",
+   "x": 25.3,
+   "z": 8.2,
+   "r": 1.7,
+   "y": 3.8,
+   "color": "#e0a04a",
+   "h": 0.12,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "nsa1",
+   "label": "Shop-door curtain",
+   "shape": "box",
+   "x": -24.2,
+   "z": -4.75,
+   "w": 0.3,
+   "d": 2.9,
+   "y": 0,
+   "color": "#3a5fa8",
+   "effect": "soft: walk and throw through it; it hides the heal corner behind",
+   "h": 3,
+   "soft": true,
+   "minor": true
+  },
+  {
+   "id": "nsa2",
+   "label": "Shop-door curtain",
+   "shape": "box",
+   "x": 24.2,
+   "z": 4.75,
+   "w": 0.3,
+   "d": 2.9,
+   "y": 0,
+   "color": "#2f9aa0",
+   "effect": "soft: walk and throw through it; it hides the heal corner behind",
+   "h": 3,
+   "soft": true,
+   "minor": true
+  },
+  {
+   "id": "nsb1",
+   "label": "Shop-door curtain",
+   "shape": "box",
+   "x": -24.2,
+   "z": 3.2,
+   "w": 0.3,
+   "d": 2.9,
+   "y": 0,
+   "color": "#3a5fa8",
+   "effect": "soft: walk and throw through it; it hides the heal corner behind",
+   "h": 3,
+   "soft": true,
+   "minor": true
+  },
+  {
+   "id": "nsb2",
+   "label": "Shop-door curtain",
+   "shape": "box",
+   "x": 24.2,
+   "z": -3.2,
+   "w": 0.3,
+   "d": 2.9,
+   "y": 0,
+   "color": "#2f9aa0",
+   "effect": "soft: walk and throw through it; it hides the heal corner behind",
+   "h": 3,
+   "soft": true,
+   "minor": true
+  },
+  {
+   "id": "lp02",
+   "label": "Lantern post",
+   "shape": "cyl",
+   "x": -28.2,
+   "z": 13.2,
+   "r": 0.3,
+   "y": 0,
+   "color": "#2b2f3a",
+   "h": 4.2,
+   "minor": true,
+   "effect": "looks only: thin pole, no collision"
+  },
+  {
+   "id": "lp20",
+   "label": "Lantern post",
+   "shape": "cyl",
+   "x": 28.2,
+   "z": -13.2,
+   "r": 0.3,
+   "y": 0,
+   "color": "#2b2f3a",
+   "h": 4.2,
+   "minor": true,
+   "effect": "looks only: thin pole, no collision"
+  },
+  {
+   "id": "zL0",
+   "label": "Belt, long side",
+   "shape": "box",
+   "x": 0,
+   "z": -9,
+   "w": 32,
+   "d": 3.4,
+   "y": 0.4,
+   "color": "#7f8aa0",
+   "effect": "belt: carries people, plates, peels and jelly clockwise at 3 m/s from 5 s on; stands still for 4 s after a bell (to the right)",
+   "dir": [
+    1,
+    0
+   ],
+   "speed": 3,
+   "minor": true
+  },
+  {
+   "id": "zE0",
+   "label": "Belt, tunnel side",
+   "shape": "box",
+   "x": -18,
+   "z": 0,
+   "w": 3.4,
+   "d": 14,
+   "y": 0.4,
+   "color": "#7f8aa0",
+   "effect": "belt: carries people, plates, peels and jelly clockwise at 3 m/s from 5 s on; stands still for 4 s after a bell",
+   "dir": [
+    0,
+    -1
+   ],
+   "speed": 3,
+   "minor": true
+  },
+  {
+   "id": "zC00",
+   "label": "Belt corner",
+   "shape": "box",
+   "x": -18,
+   "z": -9,
+   "w": 4,
+   "d": 4,
+   "y": 0.4,
+   "color": "#a5b0c4",
+   "effect": "belt: carries people, plates, peels and jelly clockwise at 3 m/s from 5 s on; stands still for 4 s after a bell; the whole square pushes: first half along the old side, second half along the new one, so nobody gets stuck in the outer corner",
+   "speed": 3,
+   "minor": true
+  },
+  {
+   "id": "edge00",
+   "label": "Belt edge",
+   "shape": "box",
+   "x": 0,
+   "z": -10.85,
+   "w": 32,
+   "d": 0.25,
+   "y": 0.42,
+   "color": "#ffd23a",
+   "effect": "looks only: yellow safety line",
+   "minor": true
+  },
+  {
+   "id": "nor00",
+   "label": "Noren curtain",
+   "shape": "box",
+   "x": -18,
+   "z": -5,
+   "w": 4,
+   "d": 0.3,
+   "y": 0.4,
+   "color": "#3a5fa8",
+   "effect": "soft: you walk, ride and throw through it; it only hides what is inside",
+   "h": 3.1,
+   "soft": true,
+   "minor": true
+  },
+  {
+   "id": "zC02",
+   "label": "Belt corner",
+   "shape": "box",
+   "x": -18,
+   "z": 9,
+   "w": 4,
+   "d": 4,
+   "y": 0.4,
+   "color": "#a5b0c4",
+   "effect": "belt: carries people, plates, peels and jelly clockwise at 3 m/s from 5 s on; stands still for 4 s after a bell; the whole square pushes: first half along the old side, second half along the new one, so nobody gets stuck in the outer corner",
+   "speed": 3,
+   "minor": true
+  },
+  {
+   "id": "edge02",
+   "label": "Belt edge",
+   "shape": "box",
+   "x": 0,
+   "z": -7.15,
+   "w": 32,
+   "d": 0.25,
+   "y": 0.42,
+   "color": "#ffd23a",
+   "effect": "looks only: yellow safety line",
+   "minor": true
+  },
+  {
+   "id": "nor02",
+   "label": "Noren curtain",
+   "shape": "box",
+   "x": -18,
+   "z": 5,
+   "w": 4,
+   "d": 0.3,
+   "y": 0.4,
+   "color": "#3a5fa8",
+   "effect": "soft: you walk, ride and throw through it; it only hides what is inside",
+   "h": 3.1,
+   "soft": true,
+   "minor": true
+  },
+  {
+   "id": "zL2",
+   "label": "Belt, long side",
+   "shape": "box",
+   "x": 0,
+   "z": 9,
+   "w": 32,
+   "d": 3.4,
+   "y": 0.4,
+   "color": "#7f8aa0",
+   "effect": "belt: carries people, plates, peels and jelly clockwise at 3 m/s from 5 s on; stands still for 4 s after a bell (to the left)",
+   "dir": [
+    -1,
+    0
+   ],
+   "speed": 3,
+   "minor": true
+  },
+  {
+   "id": "zE2",
+   "label": "Belt, tunnel side",
+   "shape": "box",
+   "x": 18,
+   "z": 0,
+   "w": 3.4,
+   "d": 14,
+   "y": 0.4,
+   "color": "#7f8aa0",
+   "effect": "belt: carries people, plates, peels and jelly clockwise at 3 m/s from 5 s on; stands still for 4 s after a bell",
+   "dir": [
+    0,
+    1
+   ],
+   "speed": 3,
+   "minor": true
+  },
+  {
+   "id": "zC20",
+   "label": "Belt corner",
+   "shape": "box",
+   "x": 18,
+   "z": -9,
+   "w": 4,
+   "d": 4,
+   "y": 0.4,
+   "color": "#a5b0c4",
+   "effect": "belt: carries people, plates, peels and jelly clockwise at 3 m/s from 5 s on; stands still for 4 s after a bell; the whole square pushes: first half along the old side, second half along the new one, so nobody gets stuck in the outer corner",
+   "speed": 3,
+   "minor": true
+  },
+  {
+   "id": "edge20",
+   "label": "Belt edge",
+   "shape": "box",
+   "x": 0,
+   "z": 7.15,
+   "w": 32,
+   "d": 0.25,
+   "y": 0.42,
+   "color": "#ffd23a",
+   "effect": "looks only: yellow safety line",
+   "minor": true
+  },
+  {
+   "id": "nor20",
+   "label": "Noren curtain",
+   "shape": "box",
+   "x": 18,
+   "z": -5,
+   "w": 4,
+   "d": 0.3,
+   "y": 0.4,
+   "color": "#2f9aa0",
+   "effect": "soft: you walk, ride and throw through it; it only hides what is inside",
+   "h": 3.1,
+   "soft": true,
+   "minor": true
+  },
+  {
+   "id": "zC22",
+   "label": "Belt corner",
+   "shape": "box",
+   "x": 18,
+   "z": 9,
+   "w": 4,
+   "d": 4,
+   "y": 0.4,
+   "color": "#a5b0c4",
+   "effect": "belt: carries people, plates, peels and jelly clockwise at 3 m/s from 5 s on; stands still for 4 s after a bell; the whole square pushes: first half along the old side, second half along the new one, so nobody gets stuck in the outer corner",
+   "speed": 3,
+   "minor": true
+  },
+  {
+   "id": "edge22",
+   "label": "Belt edge",
+   "shape": "box",
+   "x": 0,
+   "z": 10.85,
+   "w": 32,
+   "d": 0.25,
+   "y": 0.42,
+   "color": "#ffd23a",
+   "effect": "looks only: yellow safety line",
+   "minor": true
+  },
+  {
+   "id": "nor22",
+   "label": "Noren curtain",
+   "shape": "box",
+   "x": 18,
+   "z": 5,
+   "w": 4,
+   "d": 0.3,
+   "y": 0.4,
+   "color": "#2f9aa0",
+   "effect": "soft: you walk, ride and throw through it; it only hides what is inside",
+   "h": 3.1,
+   "soft": true,
+   "minor": true
+  },
+  {
+   "id": "slat00",
+   "label": "Belt slat",
+   "shape": "box",
+   "x": -14,
+   "z": -9,
+   "w": 0.18,
+   "d": 3.2,
+   "y": 0.43,
+   "color": "#dfe6f2",
+   "effect": "looks only: moves with the belt",
+   "minor": true
+  },
+  {
+   "id": "slat01",
+   "label": "Belt slat",
+   "shape": "box",
+   "x": -12,
+   "z": -9,
+   "w": 0.18,
+   "d": 3.2,
+   "y": 0.43,
+   "color": "#dfe6f2",
+   "effect": "looks only: moves with the belt",
+   "minor": true
+  },
+  {
+   "id": "slat02",
+   "label": "Belt slat",
+   "shape": "box",
+   "x": -10,
+   "z": -9,
+   "w": 0.18,
+   "d": 3.2,
+   "y": 0.43,
+   "color": "#dfe6f2",
+   "effect": "looks only: moves with the belt",
+   "minor": true
+  },
+  {
+   "id": "slat03",
+   "label": "Belt slat",
+   "shape": "box",
+   "x": -8,
+   "z": -9,
+   "w": 0.18,
+   "d": 3.2,
+   "y": 0.43,
+   "color": "#dfe6f2",
+   "effect": "looks only: moves with the belt",
+   "minor": true
+  },
+  {
+   "id": "slat04",
+   "label": "Belt slat",
+   "shape": "box",
+   "x": -6,
+   "z": -9,
+   "w": 0.18,
+   "d": 3.2,
+   "y": 0.43,
+   "color": "#dfe6f2",
+   "effect": "looks only: moves with the belt",
+   "minor": true
+  },
+  {
+   "id": "slat05",
+   "label": "Belt slat",
+   "shape": "box",
+   "x": -4,
+   "z": -9,
+   "w": 0.18,
+   "d": 3.2,
+   "y": 0.43,
+   "color": "#dfe6f2",
+   "effect": "looks only: moves with the belt",
+   "minor": true
+  },
+  {
+   "id": "slat06",
+   "label": "Belt slat",
+   "shape": "box",
+   "x": -2,
+   "z": -9,
+   "w": 0.18,
+   "d": 3.2,
+   "y": 0.43,
+   "color": "#dfe6f2",
+   "effect": "looks only: moves with the belt",
+   "minor": true
+  },
+  {
+   "id": "slat07",
+   "label": "Belt slat",
+   "shape": "box",
+   "x": 0,
+   "z": -9,
+   "w": 0.18,
+   "d": 3.2,
+   "y": 0.43,
+   "color": "#dfe6f2",
+   "effect": "looks only: moves with the belt",
+   "minor": true
+  },
+  {
+   "id": "slat08",
+   "label": "Belt slat",
+   "shape": "box",
+   "x": 2,
+   "z": -9,
+   "w": 0.18,
+   "d": 3.2,
+   "y": 0.43,
+   "color": "#dfe6f2",
+   "effect": "looks only: moves with the belt",
+   "minor": true
+  },
+  {
+   "id": "slat09",
+   "label": "Belt slat",
+   "shape": "box",
+   "x": 4,
+   "z": -9,
+   "w": 0.18,
+   "d": 3.2,
+   "y": 0.43,
+   "color": "#dfe6f2",
+   "effect": "looks only: moves with the belt",
+   "minor": true
+  },
+  {
+   "id": "slat010",
+   "label": "Belt slat",
+   "shape": "box",
+   "x": 6,
+   "z": -9,
+   "w": 0.18,
+   "d": 3.2,
+   "y": 0.43,
+   "color": "#dfe6f2",
+   "effect": "looks only: moves with the belt",
+   "minor": true
+  },
+  {
+   "id": "slat011",
+   "label": "Belt slat",
+   "shape": "box",
+   "x": 8,
+   "z": -9,
+   "w": 0.18,
+   "d": 3.2,
+   "y": 0.43,
+   "color": "#dfe6f2",
+   "effect": "looks only: moves with the belt",
+   "minor": true
+  },
+  {
+   "id": "slat012",
+   "label": "Belt slat",
+   "shape": "box",
+   "x": 10,
+   "z": -9,
+   "w": 0.18,
+   "d": 3.2,
+   "y": 0.43,
+   "color": "#dfe6f2",
+   "effect": "looks only: moves with the belt",
+   "minor": true
+  },
+  {
+   "id": "slat013",
+   "label": "Belt slat",
+   "shape": "box",
+   "x": 12,
+   "z": -9,
+   "w": 0.18,
+   "d": 3.2,
+   "y": 0.43,
+   "color": "#dfe6f2",
+   "effect": "looks only: moves with the belt",
+   "minor": true
+  },
+  {
+   "id": "slat014",
+   "label": "Belt slat",
+   "shape": "box",
+   "x": 14,
+   "z": -9,
+   "w": 0.18,
+   "d": 3.2,
+   "y": 0.43,
+   "color": "#dfe6f2",
+   "effect": "looks only: moves with the belt",
+   "minor": true
+  },
+  {
+   "id": "slat20",
+   "label": "Belt slat",
+   "shape": "box",
+   "x": -14,
+   "z": 9,
+   "w": 0.18,
+   "d": 3.2,
+   "y": 0.43,
+   "color": "#dfe6f2",
+   "effect": "looks only: moves with the belt",
+   "minor": true
+  },
+  {
+   "id": "slat21",
+   "label": "Belt slat",
+   "shape": "box",
+   "x": -12,
+   "z": 9,
+   "w": 0.18,
+   "d": 3.2,
+   "y": 0.43,
+   "color": "#dfe6f2",
+   "effect": "looks only: moves with the belt",
+   "minor": true
+  },
+  {
+   "id": "slat22",
+   "label": "Belt slat",
+   "shape": "box",
+   "x": -10,
+   "z": 9,
+   "w": 0.18,
+   "d": 3.2,
+   "y": 0.43,
+   "color": "#dfe6f2",
+   "effect": "looks only: moves with the belt",
+   "minor": true
+  },
+  {
+   "id": "slat23",
+   "label": "Belt slat",
+   "shape": "box",
+   "x": -8,
+   "z": 9,
+   "w": 0.18,
+   "d": 3.2,
+   "y": 0.43,
+   "color": "#dfe6f2",
+   "effect": "looks only: moves with the belt",
+   "minor": true
+  },
+  {
+   "id": "slat24",
+   "label": "Belt slat",
+   "shape": "box",
+   "x": -6,
+   "z": 9,
+   "w": 0.18,
+   "d": 3.2,
+   "y": 0.43,
+   "color": "#dfe6f2",
+   "effect": "looks only: moves with the belt",
+   "minor": true
+  },
+  {
+   "id": "slat25",
+   "label": "Belt slat",
+   "shape": "box",
+   "x": -4,
+   "z": 9,
+   "w": 0.18,
+   "d": 3.2,
+   "y": 0.43,
+   "color": "#dfe6f2",
+   "effect": "looks only: moves with the belt",
+   "minor": true
+  },
+  {
+   "id": "slat26",
+   "label": "Belt slat",
+   "shape": "box",
+   "x": -2,
+   "z": 9,
+   "w": 0.18,
+   "d": 3.2,
+   "y": 0.43,
+   "color": "#dfe6f2",
+   "effect": "looks only: moves with the belt",
+   "minor": true
+  },
+  {
+   "id": "slat27",
+   "label": "Belt slat",
+   "shape": "box",
+   "x": 0,
+   "z": 9,
+   "w": 0.18,
+   "d": 3.2,
+   "y": 0.43,
+   "color": "#dfe6f2",
+   "effect": "looks only: moves with the belt",
+   "minor": true
+  },
+  {
+   "id": "slat28",
+   "label": "Belt slat",
+   "shape": "box",
+   "x": 2,
+   "z": 9,
+   "w": 0.18,
+   "d": 3.2,
+   "y": 0.43,
+   "color": "#dfe6f2",
+   "effect": "looks only: moves with the belt",
+   "minor": true
+  },
+  {
+   "id": "slat29",
+   "label": "Belt slat",
+   "shape": "box",
+   "x": 4,
+   "z": 9,
+   "w": 0.18,
+   "d": 3.2,
+   "y": 0.43,
+   "color": "#dfe6f2",
+   "effect": "looks only: moves with the belt",
+   "minor": true
+  },
+  {
+   "id": "slat210",
+   "label": "Belt slat",
+   "shape": "box",
+   "x": 6,
+   "z": 9,
+   "w": 0.18,
+   "d": 3.2,
+   "y": 0.43,
+   "color": "#dfe6f2",
+   "effect": "looks only: moves with the belt",
+   "minor": true
+  },
+  {
+   "id": "slat211",
+   "label": "Belt slat",
+   "shape": "box",
+   "x": 8,
+   "z": 9,
+   "w": 0.18,
+   "d": 3.2,
+   "y": 0.43,
+   "color": "#dfe6f2",
+   "effect": "looks only: moves with the belt",
+   "minor": true
+  },
+  {
+   "id": "slat212",
+   "label": "Belt slat",
+   "shape": "box",
+   "x": 10,
+   "z": 9,
+   "w": 0.18,
+   "d": 3.2,
+   "y": 0.43,
+   "color": "#dfe6f2",
+   "effect": "looks only: moves with the belt",
+   "minor": true
+  },
+  {
+   "id": "slat213",
+   "label": "Belt slat",
+   "shape": "box",
+   "x": 12,
+   "z": 9,
+   "w": 0.18,
+   "d": 3.2,
+   "y": 0.43,
+   "color": "#dfe6f2",
+   "effect": "looks only: moves with the belt",
+   "minor": true
+  },
+  {
+   "id": "slat214",
+   "label": "Belt slat",
+   "shape": "box",
+   "x": 14,
+   "z": 9,
+   "w": 0.18,
+   "d": 3.2,
+   "y": 0.43,
+   "color": "#dfe6f2",
+   "effect": "looks only: moves with the belt",
+   "minor": true
+  },
+  {
+   "id": "goldw15a1",
+   "label": "Gold shelf edge",
+   "shape": "box",
+   "x": -7.5,
+   "z": -15.4,
+   "w": 9.5,
+   "d": 0.3,
+   "y": 3.92,
+   "color": "#f2c14a",
+   "h": 0.15,
+   "minor": true,
+   "effect": "looks only: marks the drop"
+  },
+  {
+   "id": "goldw15a2",
+   "label": "Gold shelf edge",
+   "shape": "box",
+   "x": 7.5,
+   "z": 15.4,
+   "w": 9.5,
+   "d": 0.3,
+   "y": 3.92,
+   "color": "#f2c14a",
+   "h": 0.15,
+   "minor": true,
+   "effect": "looks only: marks the drop"
+  },
+  {
+   "id": "goldw10a1",
+   "label": "Gold shelf edge",
+   "shape": "box",
+   "x": -7.5,
+   "z": -10.6,
+   "w": 9.5,
+   "d": 0.3,
+   "y": 3.92,
+   "color": "#f2c14a",
+   "h": 0.15,
+   "minor": true,
+   "effect": "looks only: marks the drop"
+  },
+  {
+   "id": "goldw10a2",
+   "label": "Gold shelf edge",
+   "shape": "box",
+   "x": 7.5,
+   "z": 10.6,
+   "w": 9.5,
+   "d": 0.3,
+   "y": 3.92,
+   "color": "#f2c14a",
+   "h": 0.15,
+   "minor": true,
+   "effect": "looks only: marks the drop"
+  },
+  {
+   "id": "golde15a1",
+   "label": "Gold shelf edge",
+   "shape": "box",
+   "x": 7.5,
+   "z": -15.4,
+   "w": 9.5,
+   "d": 0.3,
+   "y": 3.92,
+   "color": "#f2c14a",
+   "h": 0.15,
+   "minor": true,
+   "effect": "looks only: marks the drop"
+  },
+  {
+   "id": "golde15a2",
+   "label": "Gold shelf edge",
+   "shape": "box",
+   "x": -7.5,
+   "z": 15.4,
+   "w": 9.5,
+   "d": 0.3,
+   "y": 3.92,
+   "color": "#f2c14a",
+   "h": 0.15,
+   "minor": true,
+   "effect": "looks only: marks the drop"
+  },
+  {
+   "id": "golde10a1",
+   "label": "Gold shelf edge",
+   "shape": "box",
+   "x": 7.5,
+   "z": -10.6,
+   "w": 9.5,
+   "d": 0.3,
+   "y": 3.92,
+   "color": "#f2c14a",
+   "h": 0.15,
+   "minor": true,
+   "effect": "looks only: marks the drop"
+  },
+  {
+   "id": "golde10a2",
+   "label": "Gold shelf edge",
+   "shape": "box",
+   "x": -7.5,
+   "z": 10.6,
+   "w": 9.5,
+   "d": 0.3,
+   "y": 3.92,
+   "color": "#f2c14a",
+   "h": 0.15,
+   "minor": true,
+   "effect": "looks only: marks the drop"
+  },
+  {
+   "id": "nuA1",
+   "label": "Shelf curtain",
+   "shape": "box",
+   "x": -7.5,
+   "z": -10.75,
+   "w": 8.5,
+   "d": 0.2,
+   "y": 0.4,
+   "color": "#3a5fa8",
+   "effect": "soft: hangs from the shelf along the belt; walk and throw through it, it hides the Service Ledge behind",
+   "h": 3.1,
+   "soft": true,
+   "minor": true
+  },
+  {
+   "id": "nuA2",
+   "label": "Shelf curtain",
+   "shape": "box",
+   "x": 7.5,
+   "z": 10.75,
+   "w": 8.5,
+   "d": 0.2,
+   "y": 0.4,
+   "color": "#c9543f",
+   "effect": "soft: hangs from the shelf along the belt; walk and throw through it, it hides the Service Ledge behind",
+   "h": 3.1,
+   "soft": true,
+   "minor": true
+  },
+  {
+   "id": "nuB1",
+   "label": "Shelf curtain",
+   "shape": "box",
+   "x": -9.2,
+   "z": -15.3,
+   "w": 4.6,
+   "d": 0.2,
+   "y": 0.9,
+   "color": "#3a5fa8",
+   "effect": "soft: hangs from the shelf on the guest side; the other half is open",
+   "h": 2.6,
+   "soft": true,
+   "minor": true
+  },
+  {
+   "id": "nuB2",
+   "label": "Shelf curtain",
+   "shape": "box",
+   "x": 9.2,
+   "z": 15.3,
+   "w": 4.6,
+   "d": 0.2,
+   "y": 0.9,
+   "color": "#c9543f",
+   "effect": "soft: hangs from the shelf on the guest side; the other half is open",
+   "h": 2.6,
+   "soft": true,
+   "minor": true
+  },
+  {
+   "id": "pl0",
+   "label": "Plate",
+   "shape": "cyl",
+   "x": -10,
+   "z": -9,
+   "r": 1.1,
+   "y": 0.45,
+   "color": "#d8342f",
+   "effect": "plate that rides the belt with one common food; refilled inside a tunnel",
+   "minor": true
+  },
+  {
+   "id": "pl1",
+   "label": "Plate",
+   "shape": "cyl",
+   "x": 10,
+   "z": -9,
+   "r": 1.1,
+   "y": 0.45,
+   "color": "#3f6fb0",
+   "effect": "plate that rides the belt with one common food; refilled inside a tunnel",
+   "minor": true
+  },
+  {
+   "id": "pl2",
+   "label": "Plate",
+   "shape": "cyl",
+   "x": 10,
+   "z": 9,
+   "r": 1.1,
+   "y": 0.45,
+   "color": "#f2c14a",
+   "effect": "plate that rides the belt with one common food; refilled inside a tunnel",
+   "minor": true
+  },
+  {
+   "id": "pl3",
+   "label": "Plate",
+   "shape": "cyl",
+   "x": -10,
+   "z": 9,
+   "r": 1.1,
+   "y": 0.45,
+   "color": "#5fb58a",
+   "effect": "plate that rides the belt with one common food; refilled inside a tunnel",
+   "minor": true
+  },
+  {
+   "id": "sp0",
+   "label": "Chef's Special plate",
+   "shape": "cyl",
+   "x": -18,
+   "z": 0,
+   "r": 1.45,
+   "y": 0.45,
+   "color": "#f2c14a",
+   "effect": "gold plate with one power food. Stands still over the belt in the middle of its tunnel under a lid until this tunnel's bell is rung; after the 4 s stop it rides out with the belt",
+   "h": 0.12,
+   "minor": true
+  },
+  {
+   "id": "lid0",
+   "label": "Red lacquer lid",
+   "shape": "cyl",
+   "x": -18,
+   "z": 0,
+   "r": 1.2,
+   "y": 0.6,
+   "color": "#d8342f",
+   "effect": "closed from 0 s: food cannot be taken and the lid cannot be broken. Flips open when the bell of this tunnel stops the belt. No collision",
+   "h": 1.0,
+   "minor": true
+  },
+  {
+   "id": "sp2",
+   "label": "Chef's Special plate",
+   "shape": "cyl",
+   "x": 18,
+   "z": 0,
+   "r": 1.45,
+   "y": 0.45,
+   "color": "#f2c14a",
+   "effect": "gold plate with one power food. Stands still over the belt in the middle of its tunnel under a lid until this tunnel's bell is rung; after the 4 s stop it rides out with the belt",
+   "h": 0.12,
+   "minor": true
+  },
+  {
+   "id": "lid2",
+   "label": "Red lacquer lid",
+   "shape": "cyl",
+   "x": 18,
+   "z": 0,
+   "r": 1.2,
+   "y": 0.6,
+   "color": "#d8342f",
+   "effect": "closed from 0 s: food cannot be taken and the lid cannot be broken. Flips open when the bell of this tunnel stops the belt. No collision",
+   "h": 1.0,
+   "minor": true
+  },
+  {
+   "id": "last",
+   "label": "Last Order hatch",
+   "shape": "cyl",
+   "x": 0,
+   "z": 0,
+   "r": 1.3,
+   "y": 0.02,
+   "color": "#f2c14a",
+   "effect": "flat round hatch, no step. From 26 s one ring of either bell sends the last gold plate up here",
+   "h": 0.03,
+   "minor": true
+  },
+  {
+   "id": "wak1",
+   "label": "Seaweed Salad",
+   "shape": "cyl",
+   "x": 2.8,
+   "z": -20.2,
+   "r": 2.1,
+   "y": 0,
+   "color": "#2f8f5b",
+   "effect": "soft: walk through it, it only hides you",
+   "h": 2.1,
+   "soft": true,
+   "minor": true
+  },
+  {
+   "id": "wak2",
+   "label": "Shiso Patch",
+   "shape": "cyl",
+   "x": -2.8,
+   "z": 20.2,
+   "r": 2.1,
+   "y": 0,
+   "color": "#4aa84a",
+   "effect": "soft: walk through it, it only hides you",
+   "h": 2.1,
+   "soft": true,
+   "minor": true
+  }
+ ],
+ "links": [],
+ "gimmick": {
+  "name": "The Belt and the Two Order Bells",
+  "what": "A 4 m wide belt runs clockwise round the island at 3 m/s and carries people, plates of food and traps. In the middle of each tunnel a gold plate waits under a red lid: the Chef's Special. Ring the bell on that tunnel's roof with any food: 1.5 s later the whole belt stops dead for 4 s and that lid flips open. So you choose where the prize comes, when, and when the ride stands still. What is not taken rides out with the belt. From 26 s, when the tunnels are in the soap, one last ring of either bell sends a gold plate up in the middle: the Last Order. No floor or wall moves, so 'states' is empty.",
+  "trigger": "Hit one of the two Order Bells (above the tunnel roofs, 36 m apart) with food. Any hit counts, from any side, from the floor or from above. Each bell opens its own tunnel; both stop the same belt.",
+  "parts": [
+   "bell1",
+   "bell2",
+   "sp0",
+   "sp2",
+   "lid0",
+   "lid2",
+   "last",
+   "zL0",
+   "zL2",
+   "zE0",
+   "zE2",
+   "zC00",
+   "zC02",
+   "zC20",
+   "zC22"
+  ],
+  "timetable": {
+   "first": 6,
+   "warn": 1.5,
+   "on": 4,
+   "off": 8,
+   "note": "0 to 5 s: the belt stands still, so the first plates are equally far for all. 5 s: it starts, always clockwise. first = bells wake. warn = ring to stop. on = the belt stands. off = after that this bell stays dark for 8 s, so it can be rung every 13.5 s (6 s, 19.5 s). Each bell has its own clock. A ring while the belt already stands opens its lid but does not make the stop longer. 26 s: both bells light up once more for the single Last Order, then stay dark."
+  },
+  "telegraph": "Ding-ding and a falling motor hum. The bell wobbles and its lamps go out; the lid under it rattles and steams; the slats visibly slow down for 1.5 s, then stop with a clunk and the lid flips over. When the belt starts again, the slats shiver for the last 0.5 s. A bell that is ready pops up with one clear ting and stands with its lamps lit. Movement, shape and sound, never colour alone.",
+  "advantage": [
+   "Order when it suits you: ring from a corner or a shelf while your rival is far from that tunnel, and be at the door when the lid flips. Gains a power food; short to mid range.",
+   "Stop the ride, then shoot: riders fall from 11.5 to 8.5 m/s all at once and plates stand still. A carrot sniper on a shelf who rings first knows when and where the slow target will be. Long range.",
+   "Shake a chaser: sprint with the belt, hop off and ring. Whoever is still riding behind you loses his 3 m/s, and his long belt jump with it. Short becomes mid range.",
+   "Ring for bait: everybody runs to the tunnel you rang. Throw a splash through the curtain, or go the other way and take the utensil or the heal. Mid range.",
+   "Park a trap: a banana peel or jelly riding the belt stops where it is. Ring when it lies at a tunnel door, just where they come for the plate. Short range, no aim needed."
+  ],
+  "counter": "The ding tells everyone 1.5 s before. Whoever already stands in that tunnel gets the plate at his feet, whoever paid for it. Tunnels have four ways in, so a splash, a melon or a friendly shove finds anyone waiting there. And nobody has to fight inside: leave the plate, and after 4 s it rides out into the open.",
+  "risk": "A ring costs you one food and a look away from the fight, tells everyone roughly where you are, and stops the belt under you as well. The plate may go to someone who is closer.",
+  "online": "One number for the whole map: the metres the belt has travelled, worked out from the round clock and the list of rings. A ring sends one small message (time, which bell); the host accepts the first while that bell is lit. Plates, peels and jelly on the belt keep only 'metres along the loop', so every screen shows the same. Taking a gold plate is an ordinary food pick-up.",
+  "fallback": "With the belt off it is a plain 4 m ring road 0.4 m high, plates stand still and fill on a timer, the two lids open at 7.5 s and then every 14 s. Three loops, tunnels, shelves and all ranges stay.",
+  "numbers": {
+   "damage": 0,
+   "belt_speed": 3,
+   "loop_length_m": 108,
+   "lap_s": 36,
+   "walk_with_belt": 8.6,
+   "sprint_with_belt": 11.5,
+   "sprint_against_belt": 5.5,
+   "belt_push_in_the_air": "kept until you land: a jump with the belt goes about 2 m farther",
+   "slow_down_s": 1.5,
+   "stop_s": 4,
+   "relock_s": 8,
+   "belt_start_s": 5,
+   "bells_wake_s": 6,
+   "last_order_from_s": 26,
+   "direction": "always clockwise"
+  }
+ },
+ "states": [],
+ "spawns4": [
+  [
+   -25,
+   -15.5,
+   0
+  ],
+  [
+   25,
+   15.5,
+   0
+  ],
+  [
+   -25,
+   15.5,
+   0
+  ],
+  [
+   25,
+   -15.5,
+   0
+  ]
+ ],
+ "spawns2": [
+  [
+   -25,
+   -15.5,
+   0
+  ],
+  [
+   25,
+   15.5,
+   0
+  ]
+ ],
+ "food": [
+  {
+   "id": "plate0",
+   "x": -10,
+   "z": -9,
+   "y": 0.4,
+   "tier": "common",
+   "refill": 12,
+   "rides_belt": true,
+   "why": "stands still until 5 s, then rides the belt; an empty plate is filled when it next passes through a tunnel (about 12 s on average), until the tunnels are in the soap at 25 s"
+  },
+  {
+   "id": "plate1",
+   "x": 10,
+   "z": -9,
+   "y": 0.4,
+   "tier": "common",
+   "refill": 12,
+   "rides_belt": true,
+   "why": "stands still until 5 s, then rides the belt; an empty plate is filled when it next passes through a tunnel (about 12 s on average), until the tunnels are in the soap at 25 s"
+  },
+  {
+   "id": "plate2",
+   "x": 10,
+   "z": 9,
+   "y": 0.4,
+   "tier": "common",
+   "refill": 12,
+   "rides_belt": true,
+   "why": "stands still until 5 s, then rides the belt; an empty plate is filled when it next passes through a tunnel (about 12 s on average), until the tunnels are in the soap at 25 s"
+  },
+  {
+   "id": "plate3",
+   "x": -10,
+   "z": 9,
+   "y": 0.4,
+   "tier": "common",
+   "refill": 12,
+   "rides_belt": true,
+   "why": "stands still until 5 s, then rides the belt; an empty plate is filled when it next passes through a tunnel (about 12 s on average), until the tunnels are in the soap at 25 s"
+  },
+  {
+   "id": "home1",
+   "x": -22.5,
+   "z": -12.6,
+   "y": 0,
+   "tier": "common",
+   "refill": 9,
+   "why": "first bite, 4 m from a start"
+  },
+  {
+   "id": "home2",
+   "x": 22.5,
+   "z": 12.6,
+   "y": 0,
+   "tier": "common",
+   "refill": 9,
+   "why": "first bite, 4 m from a start"
+  },
+  {
+   "id": "homeb1",
+   "x": 22.5,
+   "z": -12.6,
+   "y": 0,
+   "tier": "common",
+   "refill": 9,
+   "why": "first bite, 4 m from a start"
+  },
+  {
+   "id": "homeb2",
+   "x": -22.5,
+   "z": 12.6,
+   "y": 0,
+   "tier": "common",
+   "refill": 9,
+   "why": "first bite, 4 m from a start"
+  },
+  {
+   "id": "lane1",
+   "x": -6,
+   "z": -20.6,
+   "y": 0,
+   "tier": "common",
+   "refill": 10,
+   "why": "brings people into the long lane, with the soy dish as cover"
+  },
+  {
+   "id": "lane2",
+   "x": 6,
+   "z": 20.6,
+   "y": 0,
+   "tier": "common",
+   "refill": 10,
+   "why": "brings people into the long lane, with the soy dish as cover"
+  },
+  {
+   "id": "isl1",
+   "x": -1.5,
+   "z": -4.5,
+   "y": 0,
+   "tier": "common",
+   "refill": 10,
+   "why": "on the cutting board, open from all sides"
+  },
+  {
+   "id": "isl2",
+   "x": 1.5,
+   "z": 4.5,
+   "y": 0,
+   "tier": "common",
+   "refill": 10,
+   "why": "on the cutting board, open from all sides"
+  },
+  {
+   "id": "snip1",
+   "x": 8.5,
+   "z": -13,
+   "y": 3.9,
+   "tier": "common",
+   "refill": 16,
+   "only": [
+    "carrot",
+    "cucumber"
+   ],
+   "why": "long-range food on the exposed shelf: a job for a sniper, seen by everyone. The utensil is far below in the lane, so nobody gets both from up here"
+  },
+  {
+   "id": "snip2",
+   "x": -8.5,
+   "z": 13,
+   "y": 3.9,
+   "tier": "common",
+   "refill": 16,
+   "only": [
+    "carrot",
+    "cucumber"
+   ],
+   "why": "long-range food on the exposed shelf: a job for a sniper, seen by everyone. The utensil is far below in the lane, so nobody gets both from up here"
+  },
+  {
+   "id": "nook1",
+   "x": -9.5,
+   "z": 0,
+   "y": 0,
+   "tier": "common",
+   "refill": 13,
+   "only": [
+    "grapes",
+    "blueberry",
+    "jelly",
+    "cheese"
+   ],
+   "why": "close-up food inside the box: whoever hides here can defend it"
+  },
+  {
+   "id": "nook2",
+   "x": 9.5,
+   "z": 0,
+   "y": 0,
+   "tier": "common",
+   "refill": 13,
+   "only": [
+    "grapes",
+    "blueberry",
+    "jelly",
+    "cheese"
+   ],
+   "why": "close-up food inside the box: whoever hides here can defend it"
+  },
+  {
+   "id": "spec1",
+   "x": -18,
+   "z": 0,
+   "y": 0.4,
+   "tier": "power",
+   "refill": 14,
+   "only": [
+    "watermelon",
+    "pineapple",
+    "cucumber"
+   ],
+   "from_s": 7.5,
+   "why": "the Chef's Special. It is under a red lid and CANNOT be taken before this tunnel's bell is rung (bells wake at 6 s, lid opens 1.5 s after the ring: 7.5 s at the earliest). One ring, one plate; the next one is ready when the bell lights up again. Same run for both starts on this side"
+  },
+  {
+   "id": "spec2",
+   "x": 18,
+   "z": 0,
+   "y": 0.4,
+   "tier": "power",
+   "refill": 14,
+   "only": [
+    "watermelon",
+    "pineapple",
+    "cucumber"
+   ],
+   "from_s": 7.5,
+   "why": "the Chef's Special. It is under a red lid and CANNOT be taken before this tunnel's bell is rung (bells wake at 6 s, lid opens 1.5 s after the ring: 7.5 s at the earliest). One ring, one plate; the next one is ready when the bell lights up again. Same run for both starts on this side"
+  },
+  {
+   "id": "spec3",
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "tier": "power",
+   "refill": 99,
+   "only": [
+    "watermelon",
+    "pineapple",
+    "cucumber"
+   ],
+   "from_s": 27.5,
+   "why": "the Last Order: once a round, from 26 s, 1.5 s after a ring of either bell. Equally far from everyone"
+  },
+  {
+   "id": "ut1",
+   "x": 0,
+   "z": -20.8,
+   "y": 0,
+   "tier": "utensil",
+   "refill": 24,
+   "why": "in the middle of the long lane, equally far from both corners, right beside a bush someone may sit in; a sniper has to come down for it"
+  },
+  {
+   "id": "ut2",
+   "x": 0,
+   "z": 20.8,
+   "y": 0,
+   "tier": "utensil",
+   "refill": 24,
+   "why": "in the middle of the long lane, equally far from both corners, right beside a bush someone may sit in; a sniper has to come down for it"
+  },
+  {
+   "id": "heal1",
+   "x": -28,
+   "z": 0,
+   "y": 0,
+   "tier": "heal",
+   "refill": 26,
+   "why": "behind the board or boat, a curtained doorway on both sides: a quiet corner that can be raided unseen"
+  },
+  {
+   "id": "heal2",
+   "x": 28,
+   "z": 0,
+   "y": 0,
+   "tier": "heal",
+   "refill": 26,
+   "why": "behind the board or boat, a curtained doorway on both sides: a quiet corner that can be raided unseen"
+  }
+ ],
+ "foodWeights": {
+  "tomato": 14,
+  "banana": 14,
+  "carrot": 14,
+  "blueberry": 10,
+  "jelly": 8,
+  "soda": 7,
+  "watermelon": 6,
+  "grapes": 6,
+  "cucumber": 5,
+  "cheese": 5,
+  "ice": 5,
+  "chili": 4,
+  "pineapple": 2
+ },
+ "featuredFoods": [
+  {
+   "food": "banana",
+   "why": "Its peel rides the belt: a trap that goes round the bar and through the curtains, and parks where you want it if you ring. Eating it also heals, so there are two good uses."
+  },
+  {
+   "food": "watermelon",
+   "why": "Rolled with the belt it goes 3 m/s faster and is hard to dodge in a 4 m tunnel. The doors half way are the way out. It is also one of the three foods a gold plate can hold."
+  },
+  {
+   "food": "carrot",
+   "why": "The shelves look along 20 to 30 m of counter, and a carrot rings a bell from anywhere you can see one."
+  }
+ ],
+ "utensils": [
+  "rolling-pin",
+  "knife",
+  "peeler",
+  "whisk",
+  "blow-torch",
+  "mortar-and-pestle"
+ ],
+ "spots": {
+  "hide": [
+   {
+    "label": "In the kitchen tunnel",
+    "at": [
+     -18,
+     3.6,
+     0.4
+    ],
+    "why": "Curtains at both ends, a door each side: four ways in, and the belt keeps bringing things. Walk against it to stay put, or wait for a ring: the plate opens at your feet."
+   },
+   {
+    "label": "In the dish-wash tunnel",
+    "at": [
+     18,
+     -3.6,
+     0.4
+    ],
+    "why": "The twin of the kitchen tunnel, in blue."
+   },
+   {
+    "label": "Inside the Bento Box",
+    "at": [
+     -11.2,
+     -1.4,
+     0
+    ],
+    "why": "Walls, lid and a throw slot towards the middle. Two doors; a splash or bounce through the slot reaches every corner."
+   },
+   {
+    "label": "Inside the Steamer",
+    "at": [
+     11.2,
+     1.4,
+     0
+    ],
+    "why": "The same on the east side, in bamboo."
+   },
+   {
+    "label": "In the Tempura Basket",
+    "at": [
+     27.4,
+     -8.3,
+     0
+    ],
+    "why": "One curtain away from the heal behind the boat. Doors on two sides."
+   },
+   {
+    "label": "In the Edamame Crate",
+    "at": [
+     -27.4,
+     8.3,
+     0
+    ],
+    "why": "The west twin."
+   },
+   {
+    "label": "Under the Soy Shelf",
+    "at": [
+     -9.5,
+     -13.2,
+     0
+    ],
+    "soft": true,
+    "why": "On the Service Ledge behind two hanging curtains: dark, a roof over you, the sniper right above. Open to the lane and to the belt, and a shove sends you off either end."
+   },
+   {
+    "label": "Under the Sake Shelf",
+    "at": [
+     9.5,
+     13.2,
+     0
+    ],
+    "soft": true,
+    "why": "The same on the south side."
+   },
+   {
+    "label": "In the Seaweed Salad",
+    "at": [
+     2.8,
+     -20.2,
+     0
+    ],
+    "soft": true,
+    "why": "Right beside the utensil in the long lane: it hides you but stops nothing."
+   },
+   {
+    "label": "In the Shiso Patch",
+    "at": [
+     -2.8,
+     20.2,
+     0
+    ],
+    "soft": true,
+    "why": "The same in the south lane."
+   }
+  ],
+  "run": [
+   {
+    "label": "Belt lap",
+    "path": [
+     [
+      -6,
+      -9,
+      0.4
+     ],
+     [
+      17,
+      -9,
+      0.4
+     ],
+     [
+      18,
+      -8,
+      0.4
+     ],
+     [
+      18,
+      8,
+      0.4
+     ],
+     [
+      17,
+      9,
+      0.4
+     ],
+     [
+      -17,
+      9,
+      0.4
+     ],
+     [
+      -18,
+      8,
+      0.4
+     ],
+     [
+      -18,
+      -8,
+      0.4
+     ],
+     [
+      -10,
+      -9,
+      0.4
+     ]
+    ],
+    "why": "108 m, no step in the way, through two curtained tunnels. 11.5 m/s with the belt (clockwise, as drawn), and doors to slip out of."
+   },
+   {
+    "label": "Guest lap, north",
+    "path": [
+     [
+      -22.3,
+      8,
+      0
+     ],
+     [
+      -22.3,
+      -12,
+      0
+     ],
+     [
+      -18,
+      -17,
+      0
+     ],
+     [
+      -13.5,
+      -21,
+      0
+     ],
+     [
+      13.5,
+      -21,
+      0
+     ],
+     [
+      18,
+      -17,
+      0
+     ],
+     [
+      21.7,
+      -13,
+      0
+     ],
+     [
+      21.7,
+      8,
+      0
+     ]
+    ],
+    "why": "Round the back of the Napkin Box and Order pad: each corner breaks the view."
+   },
+   {
+    "label": "Guest lap, south",
+    "path": [
+     [
+      22.3,
+      -8,
+      0
+     ],
+     [
+      22.3,
+      12,
+      0
+     ],
+     [
+      18,
+      17,
+      0
+     ],
+     [
+      13.5,
+      21,
+      0
+     ],
+     [
+      -13.5,
+      21,
+      0
+     ],
+     [
+      -18,
+      17,
+      0
+     ],
+     [
+      -21.7,
+      13,
+      0
+     ],
+     [
+      -21.7,
+      -8,
+      0
+     ]
+    ],
+    "why": "The same on the south side."
+   }
+  ],
+  "snipe": [
+   {
+    "label": "Soy Shelf, east end",
+    "at": [
+     11,
+     -12.2,
+     3.9
+    ],
+    "ways_up": "Maki Steps at the east end, Miso bowl at the west end, the Tea Caddy in the middle, or a double jump from a plate stack",
+    "beaten_by": "No full cover and only 5 m wide: a shove drops you on the belt or into the gap below this end. People come unseen along the Service Ledge under the west end and up the Miso bowl, or from the seaweed past the Tea Caddy. The utensil is down in the lane, not up here."
+   },
+   {
+    "label": "Sake Shelf, west end",
+    "at": [
+     -11,
+     12.2,
+     3.9
+    ],
+    "ways_up": "Nigiri Steps, Rice bowl, Pickle Tub, bowl and plate stacks",
+    "beaten_by": "The same: shoved off, or reached along the Service Ledge under the east end and up the Rice bowl"
+   },
+   {
+    "label": "Kitchen tunnel roof",
+    "at": [
+     -18,
+     -3,
+     4
+    ],
+    "ways_up": "Plate stack or bowl stack on the island, or from the Bento lid",
+    "beaten_by": "Seen from both shelves and the other roof. Anyone in the tunnel below is out of your sight and can come up on either side."
+   }
+  ],
+  "jump": [
+   {
+    "label": "Maki Steps to the Soy Shelf",
+    "path": [
+     [
+      16.8,
+      -14.5,
+      1.1
+     ],
+     [
+      14.2,
+      -16,
+      2.3
+     ],
+     [
+      10.5,
+      -14,
+      3.9
+     ],
+     [
+      3.5,
+      -13,
+      3.9
+     ],
+     [
+      -3.5,
+      -13,
+      3.9
+     ],
+     [
+      -10.5,
+      -13.5,
+      3.9
+     ],
+     [
+      -14.6,
+      -16,
+      1.5
+     ]
+    ],
+    "leads_to": "the long-range food, then over the gap between the shelves and down by the Miso bowl, away from whoever is climbing after you"
+   },
+   {
+    "label": "Nigiri Steps to the Sake Shelf",
+    "path": [
+     [
+      -16.8,
+      14.5,
+      1.1
+     ],
+     [
+      -14.2,
+      16,
+      2.3
+     ],
+     [
+      -10.5,
+      14,
+      3.9
+     ],
+     [
+      -3.5,
+      13,
+      3.9
+     ],
+     [
+      3.5,
+      13,
+      3.9
+     ],
+     [
+      10.5,
+      13.5,
+      3.9
+     ],
+     [
+      14.6,
+      16,
+      1.5
+     ]
+    ],
+    "leads_to": "the same on the south side"
+   },
+   {
+    "label": "High loop, west",
+    "path": [
+     [
+      -11,
+      -11.5,
+      3.9
+     ],
+     [
+      -13.6,
+      -5.5,
+      3
+     ],
+     [
+      -17,
+      -3.5,
+      4
+     ],
+     [
+      -17,
+      3.5,
+      4
+     ],
+     [
+      -13.6,
+      5.5,
+      3
+     ],
+     [
+      -11,
+      11.5,
+      3.9
+     ]
+    ],
+    "leads_to": "from one shelf to the other over the belt, without touching the floor, right past the bell"
+   },
+   {
+    "label": "High loop, east",
+    "path": [
+     [
+      11,
+      11.5,
+      3.9
+     ],
+     [
+      13.6,
+      5.5,
+      3
+     ],
+     [
+      17,
+      3.5,
+      4
+     ],
+     [
+      17,
+      -3.5,
+      4
+     ],
+     [
+      13.6,
+      -5.5,
+      3
+     ],
+     [
+      11,
+      -11.5,
+      3.9
+     ]
+    ],
+    "leads_to": "closes the third loop above the whole bar"
+   },
+   {
+    "label": "Lid hop to the middle",
+    "path": [
+     [
+      -25.3,
+      -8.2,
+      3.9
+     ],
+     [
+      -19,
+      -4,
+      4
+     ],
+     [
+      -15.9,
+      1.5,
+      4
+     ],
+     [
+      -9.5,
+      1,
+      3.4
+     ],
+     [
+      -3,
+      0,
+      0
+     ]
+    ],
+    "leads_to": "from the tea mug over the tunnel and the Bento lid straight into the middle"
+   }
+  ]
+ },
+ "ranges": {
+  "short": {
+   "where": "Tunnels, Bento Box, Steamer and the alleys beside them",
+   "from": [
+    -18,
+    -3.5,
+    0.4
+   ],
+   "to": [
+    -18,
+    3.5,
+    0.4
+   ],
+   "who_wins": "Grapes, blueberry, jelly, watermelon with the belt",
+   "how_to_beat": "Use the side door, throw through the slot, or send a melon or a peel in on the belt"
+  },
+  "mid": {
+   "where": "Across the island and its belt; the two end counters",
+   "from": [
+    -2.5,
+    3.5,
+    0
+   ],
+   "to": [
+    1,
+    -9.5,
+    0.4
+   ],
+   "who_wins": "Tomato, banana, soda: cover every 5 to 7 m, targets that drift on the belt",
+   "how_to_beat": "Keep a stack, block or mound between you, or ring a bell: the belt stops under them and they shoot past you"
+  },
+  "long": {
+   "where": "The two guest lanes, 31 m, and the view from the shelves",
+   "from": [
+    -15.5,
+    -21,
+    0
+   ],
+   "to": [
+    14.5,
+    -21,
+    0
+   ],
+   "who_wins": "Carrot and cucumber",
+   "how_to_beat": "Come in over the chopstick bridge or a corner landing (every 14 m; the 3 m gap between is one jump), along the Service Ledge, from the seaweed, or from the shelf above. Cover every 8 m: box, bottle, soy dish, Tea Caddy, maki"
+  }
+ },
+ "soap": {
+  "x": 0,
+  "z": 0,
+  "start": 34,
+  "why": "The cutting board is flat, solid and never moves. The belt corners are in the soap at about 23 s, the tunnels at 25 s (no plate is filled after that), the last of the long sides at about 33 s. Then the last fight is on the board, and the Last Order comes up in the very middle."
+ },
+ "callouts": [
+  {
+   "label": "Kitchen",
+   "x": -18,
+   "z": 7.4
+  },
+  {
+   "label": "Dish Wash",
+   "x": 18,
+   "z": 7.4
+  },
+  {
+   "label": "Rice Board",
+   "x": 0,
+   "z": 2.9
+  },
+  {
+   "label": "Bento",
+   "x": -9.5,
+   "z": 2.6
+  },
+  {
+   "label": "Steamer",
+   "x": 9.5,
+   "z": -1.9
+  },
+  {
+   "label": "Soy Row",
+   "x": -4.5,
+   "z": -22.1
+  },
+  {
+   "label": "Cat Row",
+   "x": 4.5,
+   "z": 22.9
+  },
+  {
+   "label": "Soy Shelf",
+   "x": -7.5,
+   "z": -14.2
+  },
+  {
+   "label": "Sake Shelf",
+   "x": 7.5,
+   "z": 15.4
+  },
+  {
+   "label": "The Boat",
+   "x": 25.2,
+   "z": 5
+  }
+ ],
+ "how_to_win": [
+  "Keep one food for the bell. Ring it when you are the one closest to that tunnel.",
+  "Sprint and jump with the belt to get away, never against it.",
+  "Hear a ding? Get off the belt or get behind something: a sniper may have rung it.",
+  "Drop a banana peel on the belt: it travels clockwise into the next tunnel.",
+  "Save a throw for 26 s: the first ring brings the Last Order up in the middle."
+ ],
+ "a_round": "Starts: 1 north-west, 2 south-east, 3 south-west, 4 north-east. 0 s: everyone takes the food next to them. The belt stands still, both gold plates are under their lids. 3 s: 1 and 3 run for the kitchen tunnel from both sides. 4 climbs the Maki Steps and finds a carrot. 2 takes the plate in front of him off the belt and waits by the dish-wash door. 5 s: the belt hums and starts, clockwise. 6 s: ting, the bells light up. 6.5 s: 3 throws a tomato at the Kitchen Bell: ding-ding. 1 steps through the curtain and walks against the belt. 8 s: the belt stops dead, the lid flips: a pineapple. 1 is standing on it and takes it; 3 throws a soda through the side door and blows 1 out of the other one. 12 s: the belt runs again. 2 rings the Dish-wash Bell for himself: nobody near, a watermelon at 13.5 s. 14 s: 4 has been waiting for that stop. 3, riding along the south side, suddenly stands still in the sights of a carrot from the shelf. 19 s: 1 has picked up the peeler in Soy Row, sneaks along the Service Ledge, up the Miso bowl, and shoves 4 off the shelf on to the belt. The belt carries 4 round the corner, straight into the melon that 2 rolls out of the tunnel: out. 25 s: the tunnels are in the soap. 26 s: both bells ting a last time. 29 s: 3 jumps on the Knife Block and hits the bell with his last grapes. At 30.5 s the Last Order comes up in the middle: a cucumber, and three Titans run for it. 33 s: 2 gets it, but the ring is too small for a rocket. 1 circles the Ginger heap with one tomato: splash, a shove, and 2 slides into the soap. 42 s: 1 beats 3, who has nothing left to throw. Point to 1, who keeps the peeler from Soy Row for the next round.",
+ "two_players": "Starts at opposite corners (1 north-west, 2 south-east), 59 m apart, each with its own tunnel, bell and gold plate at the same distance. The soap keeps its usual size and clock; both lanes are gone after about 23 s, which brings the two together. Ringing your own bell early is safe but slow; ringing the other one's bell only makes sense if you are already on your way there. The Last Order is the duel's big moment.",
+ "bots": "Bots treat the belt as floor that adds 3 m/s and lead their throws by it. Paths that go with the belt cost less, against it more. Their goal on a plate is worked out from the clock: where it WILL be when they get there. They ring a lit bell within 20 m if they carry 2 or more foods and would reach that tunnel before any enemy they can see (40% easy, 80% hard). If someone else rings and they are within 12 m, half of them go in, the others throw at the door. Snipers among them wait for a stop to shoot at riders. They jump clear of a peel, use bridges and Service Ledges over the gap and never jump it, and go up to a shelf only with long-range food. In a tunnel they leave by the nearest door when a wheel or melon comes in. From 26 s they try for the Last Order if they still have 2 foods. Nobody stays on belt or tunnels once the soap is 3 m away.",
+ "build_notes": "Order: 0 heads must stop at ceilings (shared job in actors.js for all maps): here the tunnels (roof underside 3.6 m), Bento Box and Steamer (3.0), Tempura Basket and Edamame Crate (2.9) and the shelves over the Service Ledges (3.5); without it a jump throws you out through a wall. 1 floors and solids. 2 belt push: one loop function from a point to a direction (4 straights, 4 square corners split on the diagonal), added to the ground speed; a jump keeps the push it had until landing. 3 rings: bell as a food target, one message (time, which bell), own 8 s dark time per bell, 1.5 s slowing, 4 s stop, 0.3 s start. 4 plates as 'metres along the loop' (only the offset is stored; the pick-up position is read from the clock, for players and bots alike); filled when they pass the middle of a tunnel. 5 lids: the special cannot be picked up while the lid is closed; lid and plate float 0.2 m over the running belt until opened, then the plate joins the loop. 6 peels, jelly and rolling food take the belt's speed. 7 curtains (tunnels, shop doors, Service Ledges), lamps, sound. Drawing: slats are one scrolling texture on the belt, plate rims and knife handles go into one merged mesh: never separate moving objects. The spec lists them one by one only so the pictures show them. Maki, rice and filling are one shape with one collider. Risky: riders online (send position as usual, add the belt between updates) and picking up moving food (reach 1.6 m). Bell hit area 2.1 m wide and 1.5 m high, easy to hit from 15 m; from the exact middle of the board the box lids hide it, so step aside or jump. The red lids are lacquer bowl lids, not silver domes, to keep this map apart from Room Service. The Lucky Cat is an ordinary shop statue drawn our own way. All curtains and the seaweed have no collision. The four starts are mirror images in running distance; names and looks differ by side so people can call places.",
+ "balance_risks": [
+  "Waiting inside a tunnel could beat ringing: if the ringer gets under 45% of the plates, open the lid 0.5 s after the stop or let the belt push harder (3.5 m/s).",
+  "After the 4 s stop an untaken plate rides out on the north side in the west and on the south side in the east, which is nearer to starts 1 and 2. It should be rare; if not, let the lid close again instead.",
+  "Shelves could be too strong with carrots: watch wins from up there; if over 35%, take one of the two carrot spots away.",
+  "Bell spam: two bells can stop the belt for up to 8 s in every 13.5 s. If the ride is too seldom a ride, make the dark time 10 s.",
+  "Falls from the shelf into the gap may annoy new players: the edge is gold, the gap is only 3 m wide, and on each side a bridge, a ledge and two landings lead over it."
+ ]
+}

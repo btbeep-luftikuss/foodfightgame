@@ -1,0 +1,983 @@
+[
+ {
+  "k": "boomerang",
+  "findings": [
+   {
+    "claim": "Store listing: over 30 compact arenas, each described as having its own tools and traps, including moving platforms. Identity comes from the map's devices, not its size.",
+    "why_it_matters_for_us": "Supports the brief of one clear gimmick per map; 20 maps is enough if each has a distinct device.",
+    "source_url": "https://www.microsoft.com/en-us/store/apps/9PJDVRGGFPPH",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "Some levels have levers that spring traps, sliding walls across the level that can crush opponents. A reviewer found luring bots into these a reliable way to score. (The search summary did not say which of the returned reviews this came from.)",
+    "why_it_matters_for_us": "The best gimmicks are player-triggered weapons. It also warns that bots must understand each gimmick, or it becomes a free-win button against them.",
+    "source_url": "",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "A GDC preview describes dodging a projectile at the last second and hitting the thrower into a crushing wall-trap.",
+    "why_it_matters_for_us": "Memorable kills combine dodge, knockback and hazard. Put hazards within knockback distance of where fights happen, not in empty corners.",
+    "source_url": "https://monstervine.com/?p=61854",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "Arenas change after each round, adding new challenges such as portals or slippery floors.",
+    "why_it_matters_for_us": "Supports a new map each round with one readable rule change. A 3-15 point match then plays like a playlist.",
+    "source_url": "https://www.bigbossbattle.com/?p=69665",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "The game listing says players can set off traps, hide in bushes, or push each other into koi ponds.",
+    "why_it_matters_for_us": "Three reusable environment roles: a triggerable trap, soft concealment and a ring-out pool. Each works for a player with weak food.",
+    "source_url": "https://rawg.io/games/257377",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "A game summary lists destructible cover, teleporters, moving platforms and a variety of stage hazards. This is a third-party, lower-quality page.",
+    "why_it_matters_for_us": "A useful gimmick palette. Destructible cover lets a round drift from short-range hiding to long-range exposure.",
+    "source_url": "https://sourceforge.net/app/boomerang-fu/",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "Nintendo Life calls the map variety a double-edged sword: some maps suit larger groups better, and small maps with six players can collapse into a repetitive slashing contest.",
+    "why_it_matters_for_us": "Tune each map for 2, 3 and 4 players. With too little space per player, range play vanishes. Tag maps or scale the starting ring by player count.",
+    "source_url": "https://www.nintendolife.com/reviews/switch-eshop/boomerang_fu",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "Nintendo Life says the overhead camera keeps every player in frame as much as possible, making hiding tactics largely ineffective.",
+    "why_it_matters_for_us": "Our camera is third person, so hiding and flanking really work. Cover and concealment are stronger here and need limits, such as the closing ring, see-over heights and two exits.",
+    "source_url": "https://www.nintendolife.com/reviews/switch-eshop/boomerang_fu",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "A user review complains that players often fall off maps because borders and visuals are unclear.",
+    "why_it_matters_for_us": "Every lethal edge needs a strong visual lip and colour contrast. Falls should feel like someone's play, not a misread floor.",
+    "source_url": "https://legacy.prod.metacritic.com/game/switch/boomerang-fu/user-reviews",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "The developer later added a Fall Protection modifier (Off, Gentle as the default, Extreme) controlling how strongly players are kept from walking off edges.",
+    "why_it_matters_for_us": "Evidence that accidental falls annoyed people enough to change the default. Walking off should be hard; being knocked or dashing off should be easy.",
+    "source_url": "https://store.steampowered.com/news/app/965680/view/4168725471623123079",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "GamingTrend complained that maps could not be chosen or left out, and that games blended together after a while.",
+    "why_it_matters_for_us": "Ship a map picker with on/off toggles from the start. Give each map a distinct silhouette, colour and play rule so rounds do not blur.",
+    "source_url": "https://gamingtrend.com/feature/reviews/boomerang-fun-or-boomerang-fooey-boomerang-fu-review",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "One reviewer said the game lacks personality, especially in its maps.",
+    "why_it_matters_for_us": "Each map needs a small story and landmark (whose meal, what just happened), not only geometry.",
+    "source_url": "https://opencritic.com/game/9964/boomerang-fu/reviews",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "Update 1.4.0 reportedly added a Maps selection menu for some modes with presets (All, Custom, Original, DLC). It also dropped some DLC maps from Golden Boomerang because they did not play well there.",
+    "why_it_matters_for_us": "Copy the preset-plus-custom idea. A map good in one mode can fail in another, so judge the 20 maps only for last-one-standing play.",
+    "source_url": "https://www.perfectly-nintendo.com/boomerang-fu-switch-software-updates/",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "Update 1.4.0 reportedly added an Off option for the sudden-death time limit. The base game therefore uses a sudden-death phase that players could only later switch off.",
+    "why_it_matters_for_us": "A forced endgame is standard, which validates our closing soap ring. Every map must still be fun in its final small area.",
+    "source_url": "https://www.perfectly-nintendo.com/boomerang-fu-switch-software-updates/",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "A patch note surfaced in search says sudden death's final position became a random map location instead of dead centre. Attribution to this exact game is unconfirmed; the same results mixed in other games.",
+    "why_it_matters_for_us": "If the ring always ends in the middle, holding the middle always wins. Use 3-4 valid end spots per map and show them early.",
+    "source_url": "",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "Power-ups come from pickups and last as long as the match, with up to three per player; a fourth replaces an older one. Another listing says they stack between rounds. One review implies per-round pickups, so sources differ.",
+    "why_it_matters_for_us": "Closest precedent for food you keep into the next fight. The cap with replacement is what stops a runaway leader.",
+    "source_url": "https://en.wikipedia.org/wiki/Boomerang_Fu",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "Players can set how fast pickups appear, choose which power-ups are allowed, and have losing players receive a shield.",
+    "why_it_matters_for_us": "Supports per-map food weights and a spawn-rate setting. A light comeback aid suits long matches to 10-15 points with carried-over food.",
+    "source_url": "https://en.wikipedia.org/wiki/Boomerang_Fu",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "The first expansion adds 21 maps around a temple complex with new traps: ancient bridges to sprint across, spinning platforms and a giant block of butter that smears enemies.",
+    "why_it_matters_for_us": "Batches of maps hold together through one theme plus a few shared devices. Build about 6-8 reusable mechanisms rather than 20 one-offs. Do not reuse its butter trap.",
+    "source_url": "https://store.steampowered.com/app/2851830",
+    "source_kind": "search_snippet"
+   }
+  ],
+  "rules": [
+   "One gimmick per map, statable in 8 words or fewer and understandable from seeing it fire once. No second unrelated hazard.",
+   "The gimmick must be usable on purpose: a player can trigger, ride, time or bait it. At least one visible trigger per map, reachable from 2 or more directions.",
+   "Warn before every lethal or heavy hazard: 0.8-1.2 s of sound plus a floor marking covering the exact danger area. At walk speed 1 s is 5.6 m, so danger strips stay under about 8 m wide, or have gaps, so a player in the middle can always walk out.",
+   "Triggered gimmicks reset in 8-12 s and timed ones cycle every 10-15 s, so a 30-60 s round shows the gimmick 3-5 times and nobody can spam it.",
+   "Put hazards where fights happen: at least one hazard within 4-6 m of a main food spawn or crossing, close enough for knockback to reach.",
+   "Keep starting play space about 36-48 m across for 2 players and 48-60 m for 4. Crossing 48 m at sprint takes about 5.6 s, so first contact comes within 5-8 s.",
+   "Every map has three range zones: one clear sightline of 20-30 m, a middle area with cover gaps of 8-18 m, and one tight pocket under 8 m. No zone exceeds half the floor.",
+   "Break long sightlines so no spot sees more than about 60% of the map. Every long-range perch has at least 2 approaches and no lasting safety from behind.",
+   "Cover comes in two heights: 1.2 m (throw over, crouch behind) and 3 m (blocks throws, still jumpable at 5 m). No dead ends: every pocket has 2 or more exits at least 2.5 m wide.",
+   "Use rotational symmetry (2-way or 4-way) for spawns and first food, and allow asymmetry only in decoration and landmark. Each spawn is equally far (within 10%) from the nearest food and the gimmick.",
+   "Spawns are at least 18 m apart, out of direct line of sight, and never within 6 m of a lethal edge or hazard.",
+   "Lethal edges get a raised lip or bright rim of 0.3-0.5 m and a contrasting drop colour. Walking off is resisted; knockback and dashes are not.",
+   "The ring has 3-4 possible end spots per map, shown before the last third of the round. Each end spot is 10-14 m wide with at least one piece of cover, and never inside a lethal hazard.",
+   "Carried food is capped (suggest 3, oldest or chosen one replaced). Show the carried food at round start so rivals can plan.",
+   "Never repeat a map until the enabled pool is used up, never play two maps with the same gimmick family in a row, and let players toggle each map."
+  ],
+  "ideas": [
+   "Serving hatch lever: slap a big bell and a long tray shoots across one lane, shoving everyone off it. It can also be ridden as a fast escape.",
+   "Linked teacups: jump in one, pop out of the other 25 m away. Thrown food also passes through, so a good aimer gets surprise long shots; steam on the exit cup warns the target.",
+   "Lazy Susan centre: a turning disc carries cover and players. Standing on it turns mid range into short range; a hit on its rim handle reverses it.",
+   "Cracker floor: outer tiles crack on first stomp or hit and drop on the second. Players carve the map and can cut off a rival's route, leaving a solid core.",
+   "Syrup or oil spill: knocking over a bottle makes a slick for 8 s. Sprinting slides fast, and knockback goes further.",
+   "Lights-out pantry: a fridge door swings to light one wedge of a dim room. Hitting the door moves the light onto a hiding rival; fighters always keep a faint glow so it stays readable.",
+   "Toaster launch pads: stand on a slot, press down, and pop up about 9 m after 1 s for an overhead throw. The click tells everyone where you are.",
+   "Seesaw spoon: land on one end to fling whoever, or whatever food, rests on the other end across the map.",
+   "Herb-patch concealment: soft cover hides you until you throw or are hit, and plants rustle when sprinted through, so patience beats camping.",
+   "Crumbling bread wall: starts as a close-quarters maze and big foods chew holes in it, so the round shifts from short to long range.",
+   "Sliding chopping boards: two walls close on a marked lane when a cord is hit, making a dodge-and-bait crush trap. The cord can be hit with a thrown food from range.",
+   "Food bias matched to the map: weight spawns about 50% toward the range that suits the layout and 20-25% toward its counter, so no single food owns the map.",
+   "Match options: points to win 3 to 15 (default 5), food spawn rate slow/normal/fast, map set All/Custom, and an optional catch-up where last place starts the round with a small shield.",
+   "Last-round flourish: when someone is one point from winning, pick a map the group has enjoyed or not yet seen, and dress its landmark in gold.",
+   "Bot rule for every map: each layout lists its trigger spots, danger areas and warning time, so bots can avoid hazards and sometimes use them instead of being lured endlessly."
+  ]
+ },
+ {
+  "k": "small-arenas",
+  "findings": [
+   {
+    "claim": "Epic's Gears of War map theory says a good compact map seen from above is often as simple as a figure 8 or an H; most of the real layout happens at a smaller combat scale inside those branches.",
+    "why_it_matters_for_us": "Each of the 20 maps can start from one nameable skeleton (ring, figure 8, H, cross, pinwheel), with cover and the gimmick layered on top. Different skeletons keep 20 maps from feeling the same.",
+    "source_url": "https://udn.epicgames.com/Three/GearsMultiplayerMapTheory.html",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "The same Epic document says high ground negates low cover and increases visibility, so the designer must build in a tradeoff or it dominates.",
+    "why_it_matters_for_us": "Every high spot needs a stated cost: no cover on top, visible from everywhere, or two or more ways up. With a 5 m jump and 9.5 m double jump almost any prop can become a perch.",
+    "source_url": "https://udn.epicgames.com/Three/GearsMultiplayerMapTheory.html",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "Epic's document warns that a limited field of view makes flank attacks especially dangerous, and that a cheap-feeling kill can make the victim never play the map again. It also says height changes can steer flow without tall walls.",
+    "why_it_matters_for_us": "Avoid blind corners beside spawns and food. Use steps and low props rather than tall walls, which also block a third-person camera.",
+    "source_url": "https://docs.unrealengine.com/udk/Three/GearsMultiplayerMapTheory.html",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "A Red Eclipse community mapping guide says rooms want at least three exits (with two, a room is just a swollen corridor), ideally one at a different height.",
+    "why_it_matters_for_us": "A checkable rule for each named zone: three ways out, one of them vertical. It matters more with 4 players, where a two-exit zone can be closed from both ends.",
+    "source_url": "https://www.github.com/redeclipse/base/discussions/1165",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "The same guide says duel maps should have one main room, occasionally two; that designing around a single atrium is a good start for small free-for-all maps; and that obstacles should give temporary cover rather than heavily obstruct movement.",
+    "why_it_matters_for_us": "Supports one central open space (the long and mid range zone) with a ring of tighter pockets (short range), instead of several separate rooms.",
+    "source_url": "https://www.github.com/redeclipse/base/discussions/1165",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "Valve's mapping tips recommend a circular or figure-eight layout, no dead ends, orientation landmarks and only a few main areas.",
+    "why_it_matters_for_us": "Limits each map to about 4-6 labelled zones, each with one obvious landmark. This suits the requested labelled layouts.",
+    "source_url": "https://developer.valvesoftware.com/wiki/Multi-Player_Mapping_Tips",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "An Altered Gamer design article calls the figure eight the simplest fun multiplayer layout: two loops sharing one major choke point in the middle.",
+    "why_it_matters_for_us": "The crossing is a natural home for the gimmick or best food, because everyone passes it and it can be attacked from both loops.",
+    "source_url": "https://www.alteredgamer.com/game-development/60255-game-design-theory-multiplayer-level-design",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "A fan guide to Quake 3 layouts defines a loop as a path that hits every major pickup without stopping or turning 180 degrees, and says the best item often sits in an exposed spot attackable from about three sides.",
+    "why_it_matters_for_us": "Put common food along the running loop and the strongest food at one exposed place. The source is a fan article, so treat it as a guideline.",
+    "source_url": "https://library.peoplespharmacy.com/quake-3-arena-map-layout",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "Valve's deathmatch theory page says players should not spawn in sight of each other, nor so far apart that they take forever to meet.",
+    "why_it_matters_for_us": "Rounds last only 30-60 s, so a slow opening wastes much of the round. A large prop between neighbouring spawns solves sight without adding distance.",
+    "source_url": "https://developer.valvesoftware.com/wiki/Deathmatch_Map_Design_Theory",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "According to Massively OP, New World's arena was first twice as big, which gave ranged play a huge advantage; the team shrank it and added pillars to break line of sight.",
+    "why_it_matters_for_us": "The clearest shipped evidence on mixing ranges: too much open floor favours throwers. Prefer the smaller end of our size and break the long lines with a few solid props.",
+    "source_url": "https://massivelyop.com/2022/06/13/fight-or-kite-new-worlds-3v3-arenas-are-unplayable-if-youre-not-already-level-capped/",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "Amazon says its arena map was designed so matches flow from long-range combat into closer encounters, with balancing size against intensity the biggest challenge.",
+    "why_it_matters_for_us": "A closing soap ring creates this arc for free. Long range should be strongest early at the outside, and close range strongest in the last circle.",
+    "source_url": "https://www.newworld.com/en-us/news/articles/new-arena-map-preview",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "A War Robots designer explains that the ratio of cover to open ground sets the fighting range: more cover pushes fights close, more open space pushes them long.",
+    "why_it_matters_for_us": "Range mix can be tuned by zone: one dense zone, one medium, one open, on the same map. This is the main tool for meeting the three-range requirement.",
+    "source_url": "https://gamedeveloper.com/design/designing-maps-that-complement-game-mechanics",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "A GDC 2010 talk summary lists the cover questions to ask: how long a player is exposed while moving, what the sightlines are, and the range at which weapons become effective.",
+    "why_it_matters_for_us": "Cover gaps are best measured in seconds exposed. At our speeds an 8 m gap is 1.4 s walking, 0.9 s sprinting, and about 0.6 s with one dash included.",
+    "source_url": "https://worldofleveldesign.com/categories/wold-members-tutorials/sylvain_douce/gdc-2010-level-design-part4-sylvain-douce.php",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "A Game Developer comparison says camera position and focal length are the main level design differences between first and third person, and that distances read differently between the two.",
+    "why_it_matters_for_us": "Gaps and props must be judged in the real game camera. A layout that looks right from above or in first person may feel wrong in play.",
+    "source_url": "https://gamedeveloper.com/design/level-design-compare-fps-vs-tps-games",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "A competitive FPS layout analysis argues less is more: too many routes to one place make it impossible to hold, and too many choke points make choices less meaningful.",
+    "why_it_matters_for_us": "Puts a ceiling on the three-exit rule. Aim for 3-4 routes into a zone and 1-2 chokes per map.",
+    "source_url": "https://gamedeveloper.com/design/analyzing-level-layouts-to-improve-level-design-in-competitive-fps",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "Plarium added moving objects to Mech Arena to push players into changing tactics. The main obstacle was keeping them in sync online, and safe movers still destroy deployed items they pass through.",
+    "why_it_matters_for_us": "Gimmicks should run from a shared match clock or a single host event, never separately on each screen. Each map should state what happens to food and players caught by a moving part.",
+    "source_url": "https://company.plarium.com/en/articles/interactive-moving-objects-for-pvp-shooter-mech-arena-maps",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "Boomerang Fu's store listing describes over 30 arenas with unique tools and traps, including moving platforms, foliage to hide in and sliding walls players trigger to squish opponents.",
+    "why_it_matters_for_us": "The useful lesson is that the gimmick is something a player uses against others, not just scenery or a random hazard. Take that principle, not its specific arenas.",
+    "source_url": "https://apps.microsoft.com/detail/9pjdvrggfpph",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "Our own movement numbers give these budgets: 60 m takes about 7 s to sprint and 10.7 s to walk; one dash covers about 4.8 m; a single jump tops out at 5 m and a double jump at about 9.5 m.",
+    "why_it_matters_for_us": "With spawns about 20 m from the centre, sprinting players meet there in about 2.4 s, so fights start fast. Single-jump ledges should be at most about 4 m and double-jump ledges at most about 8 m, leaving a margin.",
+    "source_url": "",
+    "source_kind": "own_knowledge"
+   }
+  ],
+  "rules": [
+   "The numbers in these rules are derived from our movement speeds and the sourced principles; no source gave metre values for a game like ours, so confirm them in playtests.",
+   "Overall size: playable floor 44-60 m across, the smaller end for maps with few props. Crossing at a sprint should take 5-7 s.",
+   "Skeleton: one named loop shape per map (ring, figure 8, H, cross, pinwheel), with at least 2 connected loops. An outer loop takes 12-20 s to sprint and an inner shortcut loop 5-8 s.",
+   "No dead ends: every labelled zone has 3-4 exits, at least one of them a jump, ramp or drop. Any pocket deeper than 4 m has a second way out.",
+   "Three ranges: each map marks at least one short zone (longest line under 8 m), one mid zone (8-18 m) and one long lane (20-32 m). Aim for about 35% short, 40% mid and 25% long by floor area.",
+   "Long lanes: at most 2 per map, none over 35 m, each with a side entrance about every 10 m and cover within 5 m of any point along it.",
+   "Cover spacing: 5-8 m between pieces in mid zones, 3-5 m in short zones, never more than 10 m except the centre of a long lane. That keeps exposure at or under about 1.2 s at a sprint.",
+   "Cover heights: use two clear sizes, low (about 1.2 m, hides a crouched or small part of the body and can be thrown over) and full (2.5-4 m, blocks throws). Avoid in-between heights. Keep solid cover to about 12-20% of the floor.",
+   "Width: main paths at least 4 m, tight chokes at least 3 m, and 1-2 chokes per map. Leave about 3 m clear behind corners for the camera, and avoid low ceilings or roof them with something see-through.",
+   "Height: 2-3 levels only. Single-jump ledges 2-4 m, double-jump ledges up to 8 m. Every perch has at least 2 ways up, no full cover on top, no strongest food on it, and covers no more than about 60% of the floor.",
+   "Spawns: 4 points by rotational symmetry, 16-24 m from the centre and 22 m or more from neighbours, with no direct line of sight, cover within 3 m and a common food within 4 m. With 2 players use opposite spawns. First contact in 3-6 s.",
+   "Fairness: sprint times from each spawn to the centre, the gimmick and the best food should be within 0.5 s of each other.",
+   "Gimmick: one per map, explainable in one sentence, usable from at least 2 sides, with a warning of 1.0-1.5 s, a reuse wait of 8-15 s and always a way to dodge. It should give a clear edge but not a free elimination.",
+   "Gimmick timing: first use possible by 5-8 s, so it matters about 2-4 times in a 30-60 s round. It must behave the same on every player's screen.",
+   "Soap ring: the last circle is 12-16 m across with at least 2 pieces of cover and no perch that owns it. The gimmick must stay usable, or shut off visibly, as the ring passes over it.",
+   "Readability: 4-6 labelled zones, one unique landmark at least 6 m tall visible from most of the floor, one accent colour per zone, and one colour reserved across all maps for things that can hurt you."
+  ],
+  "ideas": [
+   "Plate carousel: a slowly turning round platter at the crossing of a figure 8. Ride it for moving cover, or jump off it to get behind someone.",
+   "Springy jelly pads: hit one to fly in a fixed arc from a short-range pocket to the long lane. The landing spot glows so others can punish it.",
+   "Toaster launcher: step on the lever and, after a 1.2 s glow, whatever stands on the toast slots pops up about 8 m. Use it on yourself for height or on a rival for an easy air shot.",
+   "Sliding chopping board: throw food at either end to shove a wall-sized board about 6 m along a track, closing one route and opening another.",
+   "Steam kettle: hit it with food to release a steam cloud for about 4 s across the long lane, turning a long-range zone into a close-range one.",
+   "Seesaw rolling pin bridge: weight on one end raises the other, giving a brief high throwing spot that rivals can drop by stepping on the low end.",
+   "Tilting tray: the centre leans slowly toward whichever side has more players, so moving downhill is quicker and throws from the high side travel farther.",
+   "Fridge door wall: one heavy door shared by two zones that anyone can swing by hitting it, used to cut off a chaser or block a throw.",
+   "Pinball forks: angled metal cutlery that bounces thrown food at a predictable angle marked on the floor, letting a clever player hit around full cover.",
+   "Sugar bowl stash: breaking a central container drops 3 random foods, but the noise and a tall sparkle show everyone where you are.",
+   "Two-player variant: with only 2 players, close the outermost zones at the start or begin the soap ring about 20% smaller, so the same map suits both counts.",
+   "Food mix by zone: close-range food in tight pockets, lobbed or straight long-range food at the ends of long lanes, and one strong food at the exposed middle, so where you run decides how you fight.",
+   "Automated map check: for every layout, measure sprint times from spawns, spawn sightlines, longest open line, exits per zone and cover gaps, and fail any map outside the rules before anyone playtests it.",
+   "Spread the gimmicks across families (movers, launchers, blockers, bouncers, hiding, supply) with at most 4 maps per family, so 20 maps do not repeat each other."
+  ]
+ },
+ {
+  "k": "gimmicks",
+  "findings": [
+   {
+    "claim": "A design blogger accepts stage hazards only if they are predictable and do not become the whole fight; the complaint is that things 'come out of nowhere and occasionally you just get wrecked'.",
+    "why_it_matters_for_us": "The two tests for each gimmick: can I predict it, and is the food fight still the main event?",
+    "source_url": "https://critpoints.net/2016/09/08/stage-hazards",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "A Party Animals ranking puts Wind Tunnel last because its wind is too random and unpredictable, and its factory setting dull.",
+    "why_it_matters_for_us": "Wind, fans and steam must run on a visible schedule or be switched on by a player. Each map also needs a strong visual identity.",
+    "source_url": "https://www.gamepur.com/guides/best-20-maps-in-party-animals-ranked",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "Party Animals' Ice Breaker is ranked first by one outlet and S-tier by another; the first says the slippery surface makes weapons especially useful.",
+    "why_it_matters_for_us": "Loved gimmicks strengthen the core verb. Here a surface should make throws, knockback or dashes more interesting. Rankings are subjective and disagree on other maps.",
+    "source_url": "https://www.gaming.net/best-stages-in-party-animals",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "In Gang Beasts every map has a hazard, and the core loop is to knock someone out and then throw them over it. The subway map's regular trains eliminate players on the tracks.",
+    "why_it_matters_for_us": "The hazard is a finisher set up by a skilled player. A regular timetable in a fixed lane is easy to learn, and knockback foods become the way to use it.",
+    "source_url": "https://pcgamer.com/gang-beasts-review",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "Boomerang Fu's store text advertises over 30 arenas with their own tools and traps, including triggering sliding walls to squish foes, moving platforms and foliage to sneak through.",
+    "why_it_matters_for_us": "Supports one clear interactive idea per small arena, often set off by a player. Use the principle only, not its layouts.",
+    "source_url": "https://store.steampowered.com/app/965680/Boomerang_Fu",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "Power Stone lets characters throw or push nearby objects; those who cannot lift poles can swing round them to launch at enemies. A critic notes thrown furniture can be caught and thrown back.",
+    "why_it_matters_for_us": "One prop can be mobility, cover and ammunition at once. Being able to return an object is built-in counterplay.",
+    "source_url": "https://giantbomb.com/wiki/Games/Power_Stone",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "Power Stone 2's airship stage breaks apart and moves the fight to a skydive and then a lower platform; one review found the sequel's environmental gimmick slightly overdone.",
+    "why_it_matters_for_us": "One big transformation is memorable, but several per 30-60 s round would be too much. Cap it at one and time it with the closing ring.",
+    "source_url": "https://www.gamerevolution.com/?p=716872",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "On Quake's DM2, a button extends a bridge across a lava pit by the armour and mega-health room, giving two exits from a camping spot.",
+    "why_it_matters_for_us": "A switch that changes routes is a strategic tool without dealing damage, and it prevents camping at the best food.",
+    "source_url": "https://quakeworld.nu/wiki/Dm2",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "A Quake III trap tutorial suggests placing the trigger button in a different room from the trap, or using a small trigger in the trap's centre for the unwary.",
+    "why_it_matters_for_us": "A remote switch makes the user give up position to use it. In open arenas, keep switch and danger zone visible together so it is fair.",
+    "source_url": "https://www.delorie.com/quake3/octatrap",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "Xonotic forum players argue that knocking the player in control into lava on DM4 can swing control back to the other player.",
+    "why_it_matters_for_us": "Put a hazard near the strongest spot so the leader carries risk and a trailing player has a comeback move. Anecdotal source.",
+    "source_url": "https://forums.xonotic.org/printthread.php?tid=1350",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "A Fortnite creator guide says hazards should always give a visual or audio warning before activating, and that multiplayer testing matters because network sync can disrupt timing.",
+    "why_it_matters_for_us": "Every gimmick needs both cues, and its timing should come from a shared round clock so online players see the same state.",
+    "source_url": "https://uefncentral.com/id/blog/how-to-build-deadly-environmental-hazards-for-mult",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "An ARPG design article splits readability into telegraphing (before) and expectations (after), and argues it arguably has the largest effect on frustration.",
+    "why_it_matters_for_us": "Each gimmick needs a clear warning and a consistent result: same area, damage and push every time.",
+    "source_url": "https://www.gamedeveloper.com/game-platforms/designing-for-difficulty-readability-in-arpgs",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "Measured simple visual reaction time is roughly 180-270 ms depending on the study. No source found gives a standard game telegraph length.",
+    "why_it_matters_for_us": "Our estimate: about 0.27 s reaction plus 0.54 s to walk 3 m is 0.8 s, before noticing and choosing. So 1.0 s is a floor for small effects and about 2 s suits large ones. These are derived numbers to playtest.",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4374455",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "Smash Ultimate has a hazard on/off toggle, and its stage elements include sudden movement and panning cameras that can carry less agile characters out. Tournaments often ban stages that drastically alter gameplay and the strategies needed to win.",
+    "why_it_matters_for_us": "Offer a 'Gimmicks off' option, and make every layout good without its gimmick. Avoid forced movement that outruns players.",
+    "source_url": "https://www.ssbwiki.com/Stage_legality",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "Fall Guys fans nicknamed Fall Mountain 'RNG Mountain' because winning it depends heavily on luck; reviewers were split on the game's overall mix of luck and skill.",
+    "why_it_matters_for_us": "Luck hurts most when it decides the winner. Randomness may choose between announced options early in a round, never the final elimination.",
+    "source_url": "https://tvtropes.org/pmwiki/pmwiki.php/YMMV/FallGuys",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "A pro-player analysis of Splatoon 3 criticised stages as unidirectional and missing a third route; another outlet faulted a wide-open middle for giving long-range weapons a huge advantage.",
+    "why_it_matters_for_us": "Each map needs three or more routes between spawns and a broken-up middle. A gimmick should open or close routes without leaving one bare lane.",
+    "source_url": "https://gigazine.net/gsc_news/en/20230221-why-splatoon-3-map-fail",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "Rocket League's Dropshot has a floor that breaks in phases as players damage it. A guide says Psyonix found it hard to balance for casual and competitive play because it is so different from the standard game.",
+    "why_it_matters_for_us": "Player-damaged floor is readable because damage shows in stages, but floor loss should be local and never replace the core fight.",
+    "source_url": "https://afkgaming.com/esports/guide/why-did-rocket-league-remove-dropshot",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "Bopl Battle lets players alter the stage through abilities such as a shrink ray or a rocket attached to a platform; a Steam reviewer enjoyed learning niche gimmicks and creative kills.",
+    "why_it_matters_for_us": "Gimmicks owned by players create stories and mastery. Prefer 'I did that' over 'the map did that'.",
+    "source_url": "https://store.steampowered.com/app/1686940",
+    "source_kind": "search_snippet"
+   }
+  ],
+  "rules": [
+   "One gimmick per map, explained in one sentence of 12 words or fewer. Nothing else on that map changes on its own except the soap ring.",
+   "At least 14 of 20 gimmicks should be triggered or aimed by players. The rest run on a fixed visible timetable. No unannounced random events.",
+   "Warning times to start testing from: 1.0 s for effects under 3 m radius, 1.5 s for 3-5 m, 2.0-2.5 s for a lane or a third of the map, 3 s for map-wide changes. Check: 0.3 s reaction plus distance to safety / 5.6 m/s, plus 0.3 s margin, must fit.",
+   "Warn in three ways: ground outline showing the exact danger area, an object animation (shake, glow, steam), and a distinct positional sound. Never by colour alone.",
+   "No gimmick kills a full-health player by itself: about 25-35% of health at most plus a push. Falling off an edge may eliminate, but only at visibly marked edges.",
+   "Every gimmick needs at least two counters from: walk out, jump or double jump, dash through, hide behind cover, throw food to cancel it, turn it back on its user.",
+   "Using it must cost something: 0.4-0.8 s standing at a switch, a spent food, or an exposed spot. Cooldown 8-15 s, so about 3-6 uses per 30-60 s round across all players.",
+   "The user is not immune to the effect, and switch and danger zone are both visible from the switch.",
+   "Two or more activation points at least 15 m apart, or one central one equally far (within 10%) from every spawn. Nobody can trigger it within 6 m of where they spawn.",
+   "Nothing harmful fires in the first 5 s of a round. Timed gimmicks then repeat every 10-15 s, so each round shows at least two cycles.",
+   "At any moment the gimmick covers at most 30% of the playable floor, or 20% when the ring is small, and a safe route always remains.",
+   "Plan for the ring: either the gimmick sits within the final ring and still works, or it shuts down with a clear cue once the ring passes it.",
+   "Keep three or more routes between any two spawns in every gimmick state, and no open sight line over 30 m without cover in the middle.",
+   "Moving floors stay at or below 4 m/s (slower than walking at 5.6) and conveyors push at 2.5-3.5 m/s, so players can always go against them. Never take control away for over 0.5 s.",
+   "Drive timing and random picks from the shared round clock and seed so online players and bots agree. The map must still be fun with gimmicks off."
+  ],
+  "ideas": [
+   "1 TOASTER LAUNCH: stand on the toast and press the lever; 1 s later it pops you about 12 m up for a long-range shot. Counter: aim at the landing spot.",
+   "2 SWINGING LADLE: hit a hanging ladle with food and it swings along a marked arc, knocking players back. Counter: jump it or hit it back.",
+   "3 LAZY SUSAN: a turning centre disc carries players and cover at under 4 m/s; hitting its rim reverses it. Use it to curve round cover.",
+   "4 FRIDGE DOOR WALL: push a door to open one lane and close another; anyone can push it back.",
+   "5 BUTTER SLICK: melted butter makes dashes slide about twice as far but turning slow. Flour or crumbs cover it.",
+   "6 TAP AND SINK: turn a tap to flood the low basin for 6 s; water slows walkers and floats sponges as platforms.",
+   "7 KETCHUP BOTTLE: jump on the bottle to squirt a slippery lane up to 15 m long in the direction it points. Others can turn it.",
+   "8 PEPPER MILL CLOUD: crank it for a 4 s smoke screen about 5 m wide. Footprints and shadows still show.",
+   "9 SPOON SEESAW: land on one end to launch whoever, or whatever food, is on the other.",
+   "10 POT LID SHIELD: a lid on a rail slides to block throws; hitting it hard sends it back at the user.",
+   "11 STOVE BURNERS: knobs at the edge light one of four rings after a 1.5 s glow. Good for clearing campers.",
+   "12 ROLLING PIN: push it down a lane to flatten or shove. Counter: double jump or stop it with a heavy throw.",
+   "13 CONVEYOR OF DISHES: two opposite belts at 3 m/s carry players and food; a lever swaps direction.",
+   "14 EXTRACTOR FAN: a switched updraft column gives floaty height and bends throws upward. Visible steam shows its exact shape.",
+   "15 JELLY CUBES: bounce pads that return thrown food at a predictable angle, allowing bank shots.",
+   "16 CHEESE WHEEL TUNNELS: holes give flanks; heavy throws break the thin walls in three visible damage stages.",
+   "17 BISCUIT BRIDGE: cracks at one hit, falls at three; cut off a chase or drop a rival to a lower level. Regrows after 10 s.",
+   "18 KNIFE BLOCK PILLARS: pressing a handle raises cover at one spot and lowers it at another.",
+   "19 CUTLERY DRAWER: pull a handle to slide out a low floor full of food, or close it after a 2 s rattle to push people out.",
+   "20 MICROWAVE: put a food inside, wait 4 s with a loud countdown, collect a stronger version. Everyone hears it, so it can be stolen.",
+   "21 MIXER WHISK: throw food in and it flings copies out in a marked spiral; the switch sets direction.",
+   "22 COLANDER RAIN: pull a cord to drop pasta over a marked 4 m circle as temporary cover.",
+   "23 SPICE JARS: break one for a short area effect, each clearly labelled: chilli speed, mint slow, salt dries slicks.",
+   "24 CHOPSTICK RAILS: grind along a raised rail at sprint speed while throwing. Hitting the rail knocks riders off.",
+   "25 TEAPOT GEYSER: tip the pot to send steam through one of three spouts, launching players or spoiling a nest.",
+   "26 HONEY PATCH: sticky floor slows walking by 40% but lets you climb honeyed walls. Jumping and dashing ignore it.",
+   "27 DUMBWAITER: a lift between counter and shelf; the bell tells everyone it is moving. Arrive above, but expected.",
+   "28 WHISTLING KETTLE TRAM: a serving trolley crosses a fixed track every 12 s with a 2 s bell. Ride it, hide behind it, or push rivals into it.",
+   "29 SCALES: two linked pans; the heavier side sinks and the lighter rises. Drop food or a player to control height.",
+   "30 CLING FILM TRAMPOLINE: a stretched sheet bounces players and throws; three heavy hits tear it.",
+   "31 ICE TRAY: freezing cubes float and tip slowly toward your weight; slide cubes as moving cover.",
+   "32 CUPBOARD PORTALS: two paired doors with an open-door glow 0.5 s before exit. Food can pass through as well.",
+   "33 FRUIT BOWL AVALANCHE: knock out a wedge to roll oranges down a marked slope, usable once, resets after 15 s.",
+   "34 CAKE TIERS: a pulled lever turns the tiers so stairs line up differently, changing who has high ground.",
+   "35 CANDLE LIGHTS: snuffing a candle darkens one corner for stealth, but thrown food leaves a glowing trail.",
+   "36 SODA BOTTLE: shake by hitting it three times, then the cap shoots along its visible aim line. Turning it is the contest.",
+   "LOVED patterns: player-triggered, makes throws and knockback better, regular timetable, can be reversed on its user, one memorable change per round. HATED patterns: unannounced, decides the last kill, covers everything, pushes faster than you can move, long waits, or so strong nobody throws food.",
+   "Spread the 20 maps over five families (mobility, route change, zone clearing, throw modifiers, food or vision) with about four each. Use no mechanism twice, and add pairing such as more knockback foods where edges or trolley lanes matter.",
+   "Show the map name and the one-sentence gimmick tip during the round countdown, with the gimmick doing one harmless demo move in the first 5 s.",
+   "Playtest measures per gimmick: used by players in at least 70% of rounds, involved in 15-35% of knockouts, direct self-made hazard kills under 10%, and its user wins the round more often than average but not above about 60% in 1v1 finishes. These targets are our own starting estimates."
+  ]
+ },
+ {
+  "k": "loot-and-points",
+  "findings": [
+   {
+    "claim": "Length maths (simulated 20,000 matches per cell, equal skill, one point per round, no void rounds). The range is N to P*(N-1)+1; typical = mean, long = 90th percentile. 2 players: N=3: 3-5 rounds, mean 4.1; N=5: 5-9, mean 7.5; N=7: 7-13, mean 11.0; N=10: 10-19, mean 16.5; N=15: 15-29, mean 25.7. 3 players: N=3: 3-7, mean 5.0; N=5: 5-13, mean 9.7; N=7: 7-19, mean 14.7; N=10: 10-28, mean 22.3; N=15: 15-43, mean 35.5. 4 players: N=3: 3-9, mean 5.9 (90th 8); N=5: 5-17, mean 11.7 (15); N=7: 7-25, mean 18.1 (22); N=10: 10-37, mean 27.9 (33); N=15: 15-57, mean 44.9 (52). With one 40% player in a 4-player game, N=15 drops to a mean of 36.9.",
+    "why_it_matters_for_us": "The same number means very different lengths for 2 and 4 players, so the menu must show minutes as well as points. At about 50 s per round all-in (my assumption: 35-40 s fight plus countdown, result and cards), 4 players take about 5 min at 3, 10 min at 5, 15 min at 7, 23 min at 10 and 37 min at 15. 2 players at 15 take about 21 min.",
+    "source_url": "",
+    "source_kind": "own_knowledge"
+   },
+   {
+    "claim": "The mode has WINS = 3 and ROUNDS_MAX = 12 hard-coded in prototype/src/brawl.js (line 21). When round 12 ends without a champion, the current leader is made champion (line 180).",
+    "why_it_matters_for_us": "A 15-point match can need 57 rounds and 15 rounds minimum, so with the current cap nobody could ever reach 13-15 points. The cap must become P*(N-1)+1 plus an allowance for void rounds. Texts ('Three crumbs win', 'That makes three'), the HUD pips (one per point) and the net validation num(e[1],0,WINS) also depend on WINS. Fifteen pips times 4 players will not fit a phone: use a number above about 5.",
+    "source_url": "",
+    "source_kind": "code"
+   },
+   {
+    "claim": "The current ring waits 11 s, closes over 26 s from radius 36 m (28 m for 2 players) to 4.5 m, stands 5 s, then shuts over 9 s: 51 s in all. The radius at 14 s is about 32 m, at 24 s about 20 m and at 28 s about 15 m (3-4 players).",
+    "why_it_matters_for_us": "This is the clock for food placement. Long range (>18 m) only exists for roughly the first 25-30 s, so long-range food must be available at the start and outside the centre. Anything spawning at the edge after about 20 s is under soap.",
+    "source_url": "",
+    "source_kind": "code"
+   },
+   {
+    "claim": "Classic food spots refill 14 s after being taken (items.js RESPAWN = 14). Online, what lies there comes from a shared seed (room, round, spot, refill number). Food is chosen from one global weight table totalling 205: tomato 36, carrot 28, blueberries 26, banana 18, ice 15, soda 14, cheese 13, grapes 10, chili 9, cookie 9, jelly 8, cucumber 7, watermelon 6, pineapple 6.",
+    "why_it_matters_for_us": "Per-map food odds can be a small multiplier table on these weights, kept deterministic by passing the map's table into the seeded roll. At 14 s a spot can refill only 2-3 times in a round, so the first wave of food decides most of a round.",
+    "source_url": "",
+    "source_kind": "code"
+   },
+   {
+    "claim": "The mode currently gives everyone the same three bottomless foods each round, and round losers pick an upgrade card. The further behind, the better the odds: +5 points each of rare and epic per round behind, capped at 3 behind. The epic chance also grows with the round number up to 30%. Cards stay for the whole match.",
+    "why_it_matters_for_us": "A catch-up system already exists, so kept food must be tuned together with it. In a 15-point match a frequent loser could collect 20-35 cards against finite stack limits, so cards run out or overwhelm the food. Cap cards per player, or give cards only every few rounds in long matches.",
+    "source_url": "",
+    "source_kind": "code"
+   },
+   {
+    "claim": "In Boomerang Fu, power-ups are picked up in the arena and last for the match, stacking up to three per player; a fourth pushes out the oldest. One store blurb describes them as stacking between rounds. Sources differ slightly in wording.",
+    "why_it_matters_for_us": "The closest precedent for 'you keep it for the next fight' pairs keeping with a small hard cap and automatic replacement. Players get a build without endless growth or inventory management.",
+    "source_url": "https://en.wikipedia.org/wiki/Boomerang_Fu",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "Boomerang Fu's custom games let hosts change scoring, how often items appear, which power-ups are in the pool, and toggles such as shields and friendly fire.",
+    "why_it_matters_for_us": "Supports a compact setup screen: points to win, food amount (few / normal / lots), map choice. The exact points options could not be confirmed.",
+    "source_url": "https://en.wikipedia.org/wiki/Boomerang_Fu",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "Snowballing in multiplayer is a positive feedback loop: an early lead creates an advantage that soon cannot be beaten, because each achievement makes the next one easier.",
+    "why_it_matters_for_us": "Keeping food is exactly such a loop if only the survivor keeps it, because the winner also skips being splatted. Let everyone keep what they held, and top up whoever is short.",
+    "source_url": "https://code.tutsplus.com/the-snowball-effect-and-how-to-avoid-it-in-game-design--cms-21892a",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "Negative feedback keeps matches tense but feels unfair when it is too strong, because it punishes skilled play by dragging the leader back.",
+    "why_it_matters_for_us": "Catch-up should give losers choice and a minimum kit, not strip the winner's food or make losers hit harder by default.",
+    "source_url": "https://bugnet.io/blog/positive-and-negative-feedback-loops-in-game-design",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "Counter-Strike 2's loss bonus starts at $1,400 and grows by $500 per consecutive loss to a $3,400 cap, and shrinks by a step after a win rather than resetting (sources differ slightly on details).",
+    "why_it_matters_for_us": "A good shape for a food floor: small, stepwise, capped, and dependent on the losing streak. It gives losers a playable kit, not a better one than the winner's.",
+    "source_url": "https://refrag.gg/blog/cs2-economy-crash-course-what-are-kill-rewards-and-loss-bonus",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "Counter-Strike lets surviving players keep their weapons into the next round, which makes 'save or fight' a real decision. Hiding to save is a known passive behaviour it accepts because rounds have objectives.",
+    "why_it_matters_for_us": "Here the soap ring is the anti-hiding force. Still, if only survivors kept food, a cornered player would hoard instead of throw. Keeping food on being splatted removes the reason to play scared.",
+    "source_url": "",
+    "source_kind": "own_knowledge"
+   },
+   {
+    "claim": "In ROUNDS the round loser picks the upgrade card. Reviewers say this makes losing feel less punishing and matches run about 10 minutes.",
+    "why_it_matters_for_us": "Supports keeping loser-picks cards beside kept food, and suggests about 10 minutes as the default match. That is N=5 for 4 players, N=7 for 2-3.",
+    "source_url": "https://www.gfinityesports.com/article/i-hate-1v1-competitive-games-but-rounds-is-the-unhinged-exception",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "Quake rulesets give weapons short timers (5 s in a duel ruleset), major health about 30-35 s, and the strongest power-up 60-120 s, so value and rarity rise together.",
+    "why_it_matters_for_us": "Keep the ratios, compress the scale to a 51 s round: common food 10-14 s, strong food once around 12-15 s and once around 25 s, and one top item per round at most.",
+    "source_url": "https://quake-champions-classic.github.io/docs/Quake%20Champions%20Classic%20Manual/pages/items.html",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "A Halo map-making guide says to check distance from each starting spawn to a power weapon first on asymmetrical maps, that symmetrical maps can hold more of them, and that small clips and long respawns reduce a weapon's overall power.",
+    "why_it_matters_for_us": "Gives three checkable levers per map: equal travel time to the best food, the number of contested spots, and how many throws the pickup holds.",
+    "source_url": "https://archive.forgehub.com/goto/post?id=352500",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "A top-down shooter level designer randomises power-up positions so players do not run the same route every battle. In shrinking-circle maps, power-ups sit between player spawns and further along the direction the circle pushes them.",
+    "why_it_matters_for_us": "Use fixed, readable spots but vary which ones are filled, and lay food as a path from the seats toward the centre so picking up and obeying the soap are the same movement.",
+    "source_url": "https://medium.com/my-games-company/level-design-in-top-down-shooters-creating-diversified-experience-using-maps-ff9e21c8e600",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "TowerFall's patch notes reduced the chance of no treasure appearing in a round, and a variant caps chests at players + 2. Arrow inventories became visible during the round intro.",
+    "why_it_matters_for_us": "Players + 2 is a proven size for special (not basic) pickups, a round with nothing special is disliked, and showing everyone's kept food before the round makes carry-over readable.",
+    "source_url": "https://docs.google.com/document/d/1s620ARtObxV3DDBmhWnqTGElmYzflXO3lYKu-4t8s6Q/export?format=pdf",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "Mario Kart 8 picks items by distance from the leader, other entries by rank, and battle modes by point difference. One report says some strong items are held out of the pool for the first 20-30 s in Mario Kart World.",
+    "why_it_matters_for_us": "Point difference is the right catch-up measure here (the cards already use it). Holding heavy food such as watermelon and pineapple out of the opening wave prevents round-deciding luck in the first 5 s.",
+    "source_url": "https://nintendosoup.com/in-depth-analysis-reveals-how-mario-kart-worlds-item-system-works/amp/",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "Smash Bros. offers item frequency levels (None to Very High in Ultimate) while relative item rarity stays fixed. Its stage choice options have included random, ordered, turns and loser's pick.",
+    "why_it_matters_for_us": "Separate 'how much food' (host setting) from 'which food' (the map's identity). Random without repeats is the fast default; loser's pick or vote is an optional extra.",
+    "source_url": "https://www.ssbwiki.com/Rule",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "Ultimate Chicken Horse lets hosts set a point target together with a round limit or time limit, and goes to sudden death if the limit ends in a tie. Smash's timed mode also settles ties among the tied players only.",
+    "why_it_matters_for_us": "With a closing ring, rounds need no extra timer. If a match-level limit is ever added, settle it with one extra round for the tied leaders, not by kill count, which the code uses now.",
+    "source_url": "https://ultimate-chicken-horse.fandom.com/wiki/File:Rules_-_Modifiers.png",
+    "source_kind": "search_snippet"
+   }
+  ],
+  "rules": [
+   "Points to win: a stepper from 3 to 15, default 5, quick presets 3 / 5 / 7 / 10 / 15. Show a live estimate next to it for the chosen player count, about N=5: 2p 6 min, 3p 8 min, 4p 10 min; N=15: 2p 21 min, 3p 30 min, 4p 37 min. Recompute from measured round length.",
+   "Round cap = P*(N-1)+1 scoring rounds. Void rounds (everyone out within 0.35 s of each other) score nobody and are replayed; after 2 void rounds in a row, award the next one to whoever lasted longest, by time to 0.01 s.",
+   "No overtime is needed for the points race: only one player scores per round, so two cannot reach N together. Announce 'match point' at N-1, for every player who is there.",
+   "Everyone keeps food after every round, splatted or not: 5 slots, same counts as when the round ended or they were splatted. Do not also drop a splatted player's kept food on the floor, or it is duplicated.",
+   "Carry cap: at most 3 kept food stacks, each at most its normal maxStack (blueberries at most 60 carried), and at most 1 heavy stack (watermelon, pineapple or cheese). Anything over the cap is trimmed automatically, oldest first, and shown in the result screen.",
+   "Food floor: at round start every player below 2 usable foods is topped up to 2, with at least one of tomato / carrot / banana / blueberries. Each point behind the leader adds one extra common throw, at most 3. Nothing is taken from the leader.",
+   "Round 1 starts with an equal kit for all: one short or mid food and one long food, from the map's table. Nobody ever starts a round with no throw.",
+   "Common food spots: 2*P+2, at least 6 (6 / 8 / 10 for 2 / 3 / 4 players). Special spots: 1 per player at equal distance plus 1 in the centre. Each seat has a common spot within 6-9 m (about 1 s of sprint) and no special within 12 m.",
+   "Travel time from any seat to the best contested food differs by at most 0.4 s (about 3.5 m at sprint) between seats, measured along the walking path, not straight line.",
+   "Timing within the 51 s ring: commons at 0 s, refill 10-14 s after pickup; one special at 12-15 s and one at 24-26 s, announced 3 s before by light, sound and a falling shadow. No top item in the first 10 s. Nothing spawns after 40 s.",
+   "No food spawns outside the next ring: a spot refills only if it will still be inside the ring 6 s later. At t=24 s that limits spawns to about 13 m from the centre (20 m minus 6 s of closing at 1.2 m/s).",
+   "Weight table per map = global weight times a multiplier of 0, 0.5, 1, 2 or 3. Feature 2-3 foods at 2-3x; no single food over 30% of rolls; zero at most 4 foods; every map keeps at least 15% each of short, mid and long range food.",
+   "At least one of the two featured foods has a use with the map's gimmick (e.g. soda for a launch gap, ice for a slide), and at least one common food counters it.",
+   "Contested spots have 2+ approach routes, cover from at most one side, and no view from a seat's starting point directly onto them. Standing on one must be exposed from >18 m along at least one line.",
+   "New map every round: shuffled bag of all enabled maps, no repeat until the bag is empty (20 maps cover a typical 4-player N=5 or N=7 match without a repeat). Offer 'one map' as the alternative. Load the next map during the result and card screens, with a 3 s look before the fight."
+  ],
+  "ideas": [
+   "Setup row with three controls only: Crumbs to win (3-15, with estimated minutes), Maps (shuffle all / pick favourites / one map), Food on the table (few / normal / lots). 'Lots' changes counts and refill time, never the map's own odds.",
+   "Result screen shows a lunchbox per player with the foods they carry into the next round, visible to rivals. Counter-play then starts before the fight: 'she has the watermelon'.",
+   "In the 3 s before a round, the map card shows name, gimmick in one line, and icons of its 2-3 most likely foods, so players can decide whether to hoard or spend.",
+   "Spoiling food as anti-hoarding: a kept heavy food not used for 2 full rounds turns into 2 common throws, with a visible mould speck one round before. Try this only if playtests show hoarding.",
+   "One swap shelf per map in a risky place: put a kept food on it and take a different one. It turns a bad carried kit into a choice and needs no luck.",
+   "Fewest-points player picks the next map from 3 random ones while others choose cards. Use as an optional setting, since it adds waiting; default stays shuffle.",
+   "Comeback crumb on match point: when somebody is at N-1, one extra special food lands at equal distance from everyone. It raises the stakes without weakening the leader.",
+   "Cards for long matches: N=3-5 a card after every lost round; N=6-9 every second round; N=10-15 every third round, maximum 8 cards per player. This stops a 40-round match from exhausting the pool and keeps food the star.",
+   "Centre food comes in two types that alternate by map: 'grab' (instant, 1 strong throw) and 'work for it' (a 1.5 s channel or a hit with any food to break open, more throws inside). The second gives rivals time to answer.",
+   "Put long-range food at low, open edge spots and short-range food near clutter by the centre. The soap then naturally moves everyone from long to mid to short range within a round.",
+   "Every map spec file carries the same fields: seats, common spots, special spots with times, weight multipliers, featured foods, gimmick hook. An automatic check then tests weights (max 30%, 15% per range class), spot counts, equal travel times and spots inside the ring at their time.",
+   "Log per map: round length, win rate per seat, win rate of whoever took the centre food, share of rounds won by the previous winner. Flag: round over 50 s, seat win rate off by more than 8 points from 1/P, centre taker winning over 1.5 times 1/P, repeat winners over 1.3 times 1/P with equal bots.",
+   "Coming in late: a joiner gets the median number of points minus one (at least 0) only if the match is long (N of 7 or more), the 2-food floor and the map's featured food, otherwise waits as spectator for the next match.",
+   "Long-match milestone: at every 5th round of an N=10-15 match, a 'fresh table' round where everybody gets the same special kit for that round and kept food is set aside and returned after. It breaks up routine and softens snowballing."
+  ]
+ },
+ {
+  "k": "collaboration",
+  "findings": [
+   {
+    "claim": "Anthropic reports its lead-agent-plus-subagents research system beat a single agent by 90.2% on an internal research eval. It describes multi-agent systems as strongest on breadth-first work with independent directions, and as using about 15x the tokens of a chat.",
+    "why_it_matters_for_us": "20 separate maps are independent breadth work, so one agent per map fits. The cost argues for a fixed cap on agents and repair rounds. The eval was on research, not design, so the 90% gain should not be assumed here.",
+    "source_url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "In the same system, short vague instructions made subagents misread tasks or repeat each other's work. Each subagent needs an objective, an output format, guidance on tools and sources, and clear task boundaries.",
+    "why_it_matters_for_us": "Each map agent should get a slot card with all four parts. 'Design a fun map' sent 20 times would give near-duplicates.",
+    "source_url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "'Building effective agents' says the evaluator-optimizer loop fits best when there are clear evaluation criteria and refinement adds measurable value. It describes parallelization as either sectioning (independent subtasks) or voting (several attempts).",
+    "why_it_matters_for_us": "Use sectioning for the maps, and run a critic loop only against a written rubric. Since the 20 slots are known in advance, a fixed script can hand them out and no agent needs to invent the split at runtime.",
+    "source_url": "https://www.anthropic.com/engineering/building-effective-agents",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "Anthropic's harness-design post says agents grading their own work tend to praise it confidently, worst on subjective tasks like design. Tuning a separate sceptical evaluator is far easier than making a generator self-critical, though that evaluator still leans generous.",
+    "why_it_matters_for_us": "A map's author must not score its fun or fairness. A fresh reviewer does, told to assume the map has a flaw and to find it.",
+    "source_url": "https://www.anthropic.com/engineering/harness-design-long-running-apps",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "The same post turned taste into graded criteria (design quality, originality, craft, functionality), weighted design and originality higher, and penalised generic template-like output.",
+    "why_it_matters_for_us": "Write a map rubric with gimmick payoff and distinctness weighted highest. Scripts already cover most of the 'does it work' part.",
+    "source_url": "https://www.anthropic.com/engineering/harness-design-long-running-apps",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "The MAST study annotated over 1,600 multi-agent traces and found 14 failure modes in three groups: specification issues, inter-agent misalignment, and task verification. Verification failures include missing, incomplete and incorrect checks.",
+    "why_it_matters_for_us": "Each group maps to one defence: a frozen brief and schema, separate files with one integrator, and scripted checks plus an independent reviewer. Percentage shares differ between paper versions, so none is quoted here.",
+    "source_url": "https://arxiv.org/abs/2503.13657v3",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "Cognition's 'Don't Build Multi-Agents' argues that parallel agents make conflicting implicit decisions. In its example, two subagents building parts of one game clone produced pieces in clashing styles. A later post from the company says a narrower class now works, where agents add intelligence while writes stay single-threaded.",
+    "why_it_matters_for_us": "Map agents should return data and never edit shared game code. All implicit choices (scale, units, colour meaning, label style) must be decided in the brief first.",
+    "source_url": "https://cognition.ai/blog/dont-build-multi-agents",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "A 2026 Findings of ACL paper on multi-agent idea generation reports that interaction structure can collapse diversity. Authority-driven groups were less diverse, and stronger aligned models gave diminishing diversity per extra sample.",
+    "why_it_matters_for_us": "Keep the 20 designers apart while they design. Do not show them a 'best example' map or a lead's favourite, and do not expect 20 runs of a strong model to differ unaided.",
+    "source_url": "https://arxiv.org/abs/2604.18005",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "Deng, Brucks and Toubia (2026) report that LLMs show fixation: early outputs constrain later ones. Countering the two barriers they identify together gave the highest idea diversity, above humans. The snippets did not name the two methods.",
+    "why_it_matters_for_us": "Do not have one agent write all 20 gimmicks in a single run. Use separate contexts, and make each agent list several options before choosing.",
+    "source_url": "https://arxiv.org/abs/2602.20408",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "'Prompting Diverse Ideas' found chain-of-thought prompting especially raised idea diversity. It suggests generating small pools with different prompting strategies and combining them.",
+    "why_it_matters_for_us": "Ask each agent for 5 gimmicks inside its slot, have it drop the obvious ones with a reason, then develop one.",
+    "source_url": "https://arxiv.org/pdf/2402.01727",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "A controlled study of multi-agent ideation dialogues found that larger cohorts, deeper interaction and more varied personas each enriched idea diversity. Its quality scoring relied on model preference tournaments.",
+    "why_it_matters_for_us": "This partly conflicts with the diversity-collapse paper. A safe reading is to vary the design lens per agent and add feedback later, not open group chat during design.",
+    "source_url": "https://arxiv.org/pdf/2507.08350",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "'LLMs Cannot Self-Correct Reasoning Yet' found self-correction without external feedback struggles and can lower accuracy. Multi-agent debate did worse than majority voting at an equal number of responses. External feedback did help.",
+    "why_it_matters_for_us": "Skip debate rounds. Feed concrete validator output such as 'spawn 2 is 3.1 m from the edge, minimum 5' back to the author. The evidence is from reasoning tasks, so applying it to design is an inference.",
+    "source_url": "https://arxiv.org/pdf/2310.01798",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "A database-driven 3D level framework has LLMs build libraries of rooms and mechanics offline, then assembles levels and uses a two-phase repair step to ensure navigability.",
+    "why_it_matters_for_us": "Give agents a fixed catalogue of platform, prop, gimmick and hazard types with parameters. Code then builds the map, and repair works on numbers, not freeform code.",
+    "source_url": "https://arxiv.org/abs/2508.18533",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "ScriptDoctor generates puzzle games with an LLM, tests every level with breadth-first search, and returns errors for repair. A game counts as a success only if all levels have a solution longer than 10 moves.",
+    "why_it_matters_for_us": "Pass/fail should be scripted and need more than 'reachable'. Also require a non-trivial use of the gimmick and real fights at all three ranges.",
+    "source_url": "https://arxiv.org/html/2506.06524v1",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "AgenticPCG treats level design as repeated small edits with environment feedback instead of one-shot generation, and reports that splitting large tasks across several LLM calls is more effective.",
+    "why_it_matters_for_us": "Let designers run the validator themselves and fix by small edits, keeping an edit only if it lowers the failure count.",
+    "source_url": "https://zehua-jiang.github.io/AgenticPCG",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "A 2026 paper applies MAP-Elites to first-person-shooter maps. It scores both topological properties from the layout and emergent ones from actual play, such as combat pace, and uses feature pairs such as area with symmetry. New map representations raised both diversity and quality.",
+    "why_it_matters_for_us": "Plot all 20 maps on a feature grid (for example openness against height, and bot fight pace) and redo crowded cells. Bot matches catch what layout maths cannot.",
+    "source_url": "https://arxiv.org/abs/2605.30570",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "LLM judges show position, verbosity and self-preference bias. Recent work identifies position swapping as the most common fix and reports that structured multi-dimensional scoring cut self-preference by 31.5% on average.",
+    "why_it_matters_for_us": "Score each criterion separately, hide authorship, shuffle batch order, and do not reward longer write-ups.",
+    "source_url": "https://arxiv.org/abs/2604.22891",
+    "source_kind": "search_snippet"
+   },
+   {
+    "claim": "Anthropic's C compiler experiment ran 16 parallel agents coordinated through Git with task locks, and its main lesson was to write extremely high-quality tests.",
+    "why_it_matters_for_us": "Build and trust the map validator before launching 20 agents. A weak validator would let the same flaw through 20 times.",
+    "source_url": "https://www.anthropic.com/engineering/building-c-compiler",
+    "source_kind": "search_snippet"
+   }
+  ],
+  "rules": [
+   "Order of work: freeze the brief, schema, parts catalogue and validator first, then design. Test the validator on 1 good and at least 5 deliberately broken maps before any of the 20 agents starts.",
+   "Exactly 1 agent per map, 20 slot cards. No two cards share the same gimmick family plus table shape, and no gimmick family is used more than 2 times in 20.",
+   "Every slot card has 6 fields: slot id, setting, gimmick family, size and height profile, forbidden neighbours (the other 19 gimmicks in one line each), and a stop condition. Designers see those one-liners but never another agent's finished layout.",
+   "Each designer lists 5 gimmick options, rejects the 2 most obvious, and develops 1. It must state in one sentence each how to use it, what it gains, how it is countered, and what it costs or risks.",
+   "Output is one JSON file per map in metres and seconds: id, name, bounds, platforms, cover, 4 spawns, food points and spawn weights, gimmick, hazards, ring settings, labels. Anything outside the catalogue is a schema failure. Agents never edit shared code.",
+   "Every object in the layout has a unique id and a label, and the labelled top-down picture is drawn by script from the same JSON, so picture and map cannot disagree.",
+   "Scripted reach check: every platform, food point and gimmick is reachable from all 4 spawns. Steps of 4.5 m or less count as one jump, 4.5-8.5 m as a double jump, above 8.5 m needs a launcher (leaves margin under the 5 m and 9.5 m limits). No gap narrower than 1.5 m on a walking route.",
+   "Scripted range check: short (<8 m), mid (8-18 m) and long (>18 m) each make up at least 20% of clear sight lines between sampled standing points, and there is at least 1 clear lane longer than 18 m.",
+   "Scripted fairness check (starting values, tune in play): spawns at least 15 m apart and 5 m from any edge, no clear line between two spawns under 18 m, and sprint time to nearest food and to the gimmick within 1 s across spawns. Food weights are positive and sum to 1.",
+   "Scripted ring check: re-run reach, range and food checks at full size and at half size. In the final ring there is still food and no unreachable perch.",
+   "Bot soak per map: at least 100 rounds split over 2, 3 and 4 players. Flag if the median round is outside 30-60 s, any spawn wins over 1.3x its fair share, or stalemates exceed 2%. Gimmick users should win more often, but not over 65% in 1v1. With 100 rounds small gaps are noise, so re-run flagged maps at 400.",
+   "The author never approves its own map. A fresh reviewer takes a batch of 4-5 maps in shuffled order, scores 5 criteria from 1 to 5 separately (gimmick payoff, range mix, fairness, readability, originality), and must cite object ids and name at least 1 weakness per map.",
+   "At most 2 repair rounds. Feedback is a list of failed checks with object id, measured value and required value. Keep an edit only if the failure count falls and no passed check breaks. After round 2, redesign the slot from scratch with a new agent.",
+   "After all maps pass alone, 1 set-level critic compares all 20 by gimmick, openness, height, symmetry, favoured range and top food. Any two maps matching on 4 of 6 features, or a shared one-line description, means the weaker one is redone.",
+   "One integrator alone writes game code and adds maps in groups of 5, running all tests and a screenshot per map after each group. No group starts while the previous one is failing."
+  ],
+  "ideas": [
+   "Protocol in 8 stages: (0) brief, schema, validator; (1) planner fills a 20-slot grid; (2) 20 designers in parallel, each self-running the validator; (3) scripted gate; (4) 4-5 batch reviewers with fresh context; (5) up to 2 repair rounds by the original author; (6) set-level diversity critic; (7) one integrator builds; (8) bot soak, then human play.",
+   "Slot grid to force variety: 5 table shapes (round, long, ring, split islands, tiered) x 4 gimmick families (launch or move, block or reveal, turn hazard on others, change the floor). That gives exactly 20 distinct cells.",
+   "Give each designer a different lens, not a job title: trapper, sniper, brawler, thief, climber, comeback player and so on. The map must delight that player and still be fair to the others.",
+   "Pilot 3 very different slots first, fix the brief and validator from what goes wrong, then launch the other 17. A brief mistake then costs 3 redos, not 20.",
+   "Make the validator print a small ASCII top-down map, a sight-line histogram and a spawn-to-food time table, so text-only agents can see the layout they wrote.",
+   "Attacker review: one reviewer per batch plays cheater. It looks for the unreachable perch, the camping spot, the endless gimmick loop and the spawn kill, and must give coordinates for each.",
+   "Blind guess test: give a fresh agent only the labelled picture and ask what the gimmick does and how to win with it. A wrong answer means the map is not readable enough.",
+   "Gimmick-off control: run bot rounds with the gimmick disabled and enabled. If results and fight ranges barely change, the gimmick is decoration and goes back for redesign. Bots first need a simple rule for using each gimmick family.",
+   "Keep an orchestrator ledger with one row per map (slot, stage, failed checks, repair count, reviewer scores), so an interrupted run resumes and the same map is not repaired twice.",
+   "Let designers set food weights, respawn time, ring speed and hazard timing only within fixed ranges. The set critic then checks that every food is favoured on at least 1 map and no food is the favourite on more than 3.",
+   "Order the final map rotation by distance on the feature grid, so consecutive rounds feel different.",
+   "Keep 3-4 spare slot cards. If a map fails twice, swap in a spare rather than stretching a weak idea."
+  ]
+ },
+ {
+  "k": "feasibility",
+  "findings": [
+   {
+    "claim": "Adding a map takes five steps. (1) An entry in MAPS. (2) A branch in World._build that sets regions and playerRegion and calls a builder. (3) The builder itself, in the style of map-test.js. (4) MAPS_OK in net.js. (5) A picker button, MAP_SHORT and the brawl PLACE entry. A builder must leave behind W.sun, W.spawnPoints, _landmark() and _tide(): world.update, the landmark hit test and setTide read the landmark and the tide mesh without null checks. _pads() is optional if the map has no pads. map-test.js does all of this in 78 lines.",
+    "why_it_matters_for_us": "EASY, but all 20 maps would collide in the same five files. Add one registry (id -> {name, build, regions, centre, ring, foods, gimmicks}) first, so each map agent edits only its own file. Make the landmark optional, or every tiny arena needs a 12 m giant tomato.",
+    "source_url": "/home/user/foodfightgame/prototype/src/world.js:739,805-835,2346-2402; /home/user/foodfightgame/prototype/src/map-test.js:26-78; /home/user/foodfightgame/prototype/src/net.js:116; /home/user/foodfightgame/prototype/src/brawl.js:22",
+    "source_kind": "code"
+   },
+   {
+    "claim": "Solid shapes are only axis-aligned boxes and upright cylinders, each with bottom, top and an enabled flag. There are no slopes, rotated boxes, lying cylinders or meshes. Anything diagonal or round is approximated with rows of cylinders or steps. A step of up to 0.6 m is walked up automatically.",
+    "why_it_matters_for_us": "Every layout must be drawn as boxes and circles with heights. Ramps become stairs with rises of 0.5 m or less. Top-down ASCII or coordinate layouts from the map agents therefore translate directly to code.",
+    "source_url": "/home/user/foodfightgame/prototype/src/core.js:63-64,99-109,113-130,147-187; STEP core.js:11",
+    "source_kind": "code"
+   },
+   {
+    "claim": "Colliders are documented as never moving once made. The grid is filled once in gridAdd, but every query then reads the live minX/maxX/x/z/top values. So a mover can be created with a box covering its whole path, which puts it in every cell it will ever touch, and then have its real bounds set every step. No core change is needed for that. Without it, a shape that leaves its original 8 m cells (2 m padding) stops colliding.",
+    "why_it_matters_for_us": "This unlocks moving platforms, rotating bars, doors, rolling things and lifts cheaply. Write one shared helper (addMover with a swept registration) before the maps are built.",
+    "source_url": "/home/user/foodfightgame/prototype/src/core.js:66-85,99-109",
+    "source_kind": "code"
+   },
+   {
+    "claim": "Moving platform or lift: MEDIUM. Vertical motion already mostly works, because a grounded Titan snaps to ground that drops less than 0.4 m in a step and rises with ground inside the 0.6 m step height. Horizontal motion does not carry riders. The fix is to add platform velocity to extVel for each local Titan standing on it: extVel is applied once a step and then cleared, and the Ice Storm already uses it. Dropped food and peels on the platform also have to be moved.",
+    "why_it_matters_for_us": "Sync: position = f(bout clock), nothing sent. Bots: nav does not see motion, so keep a walkable route that never needs the platform. Performance: one dyn mesh each, low. Remote Titans' sent velocity does not include the carry, so they trail slightly; keep platforms at about 4 m/s or less.",
+    "source_url": "/home/user/foodfightgame/prototype/src/actors.js:505-530; /home/user/foodfightgame/prototype/src/abilities.js:322; /home/user/foodfightgame/prototype/src/net.js:685-698",
+    "source_kind": "code"
+   },
+   {
+    "claim": "Rotating bar, tray or lazy Susan: MEDIUM. A sweeping bar is a row of 5-10 cylinders, or a pure distance-to-segment test that calls knock() on local Titans; a low one is jumped. A flat round turntable is EASY: one static cylinder plus extVel = omega x r for anyone on it. Square tops that rotate do not work, because boxes cannot turn.",
+    "why_it_matters_for_us": "Sync: angle = omega * bout clock, and each game knocks only its own Titans. knock() on a remote Titan sends a status message, so skip remotes. Bots: they do not dodge a bar unless it is added to their hazard list. Performance: one dyn mesh.",
+    "source_url": "/home/user/foodfightgame/prototype/src/core.js:63-109; /home/user/foodfightgame/prototype/src/actors.js:306-312,507",
+    "source_kind": "code"
+   },
+   {
+    "claim": "Conveyor belt or fan/wind: EASY for Titans. Add a zone list (rectangle or cone, velocity, timetable) that adds to a.extVel each step. Thrown food does not read extVel, so wind that bends shots needs a new acceleration hook in projectiles.js, plus the same term in previewPaths so the aim line is honest (MEDIUM).",
+    "why_it_matters_for_us": "Best value for effort. Walk is 5.6 m/s and sprint 8.5, so a push of 3-4 m/s is strong but escapable. Sync: on/off and direction from the bout clock. Bots: they get pushed but still progress; an edge-side belt can carry them off, since the cliff check only looks 3 m along their own intended move. Performance: none; use a scrolling texture, not particles.",
+    "source_url": "/home/user/foodfightgame/prototype/src/actors.js:507; /home/user/foodfightgame/prototype/src/utensils.js:753-759; /home/user/foodfightgame/prototype/src/bots.js:855-863",
+    "source_kind": "code"
+   },
+   {
+    "claim": "Falling or vanishing floor: EASY to MEDIUM. The fold-out table leaves are the working precedent: solid slabs with an enabled flag, meshes flagged userData.leaf with visible toggled, and stains.extend so splats exist only while the part is out. nav.refresh already re-plans cells when enabled changes. Last Crumb already kills anyone 7 m below the top.",
+    "why_it_matters_for_us": "Sync: a timetable by bout clock, or a seeded order (withSeed by room, round and bout). Tiles that break when stepped on need an event, so timetables are safer. Bots: nav.refresh runs at most every 2 s, so warn for at least 2 s and mark dying tiles as a hazard. Performance: toggling a frozen scenery mesh changes the shadow signature and redraws the whole kept shadow map, so mark tiles dyn and stagger them.",
+    "source_url": "/home/user/foodfightgame/prototype/src/leaves.js:14-61; /home/user/foodfightgame/prototype/src/nav.js:refresh(),find(); /home/user/foodfightgame/prototype/src/brawl.js:170; /home/user/foodfightgame/prototype/src/shadows.js:65-82",
+    "source_kind": "code"
+   },
+   {
+    "claim": "Portals: MEDIUM. Nothing like them exists for walking through. Code to add: a trigger disc, a set of pos/yaw/camera pivot like Brawl._back does, a cooldown of about 1 s per Titan, and the same swap for projectiles that cross the disc. Remote Titans snap instantly if the jump is over 10 m, otherwise they visibly slide.",
+    "why_it_matters_for_us": "Sync: none needed, since each Titan's own game moves it. Put the two ends more than 10 m apart. Bots: nav has one-way 'pad' links (stand here, arrive there), so portals can reuse that once pads are allowed above the room floor. Performance: a swirl disc only; never render the other side's view.",
+    "source_url": "/home/user/foodfightgame/prototype/src/brawl.js:246-254; /home/user/foodfightgame/prototype/src/net.js:694; /home/user/foodfightgame/prototype/src/nav.js:_pads()",
+    "source_kind": "code"
+   },
+   {
+    "claim": "Pop-up toaster launch or launch pads: EASY to MEDIUM. launchVelocity, the eased arc, the pad visuals and bot routing all exist, but pads only fire and only draw at the room floor (y = -36): actors.js tests pos.y < FLOOR_Y + 1.5, world.update draws them at F, and nav tests FLOOR_Y + 1.5. Adding a pad.y field at those three places makes them work on a table top. A timed toaster is the same pad with an 'armed' window from the clock. The arc apex is fixed at 14 m above the higher end, which is too floaty for a tiny map and should become a pad option.",
+    "why_it_matters_for_us": "Strong, readable gimmick for reaching high ground, and the only vertical gimmick bots already understand. Sync: armed time from the bout clock. Performance: low (all pads are 3 instanced draws).",
+    "source_url": "/home/user/foodfightgame/prototype/src/actors.js:532-549; /home/user/foodfightgame/prototype/src/world.js:1968-2003,2379-2386; /home/user/foodfightgame/prototype/src/nav.js:_pads()",
+    "source_kind": "code"
+   },
+   {
+    "claim": "Bouncy jelly: EASY. The Jelly Cube pad already bounces anyone to about 22 m (30 m/s up) in a 2.4 m radius, and wears out after 6 bounces or 45 s. A permanent map jelly is the same check with unlimited uses and a lower boost; with gravity 20, height = v*v/40, so 16 m/s gives 6.4 m and 20 m/s gives 10 m.",
+    "why_it_matters_for_us": "Each game bounces only its own Titans, so sync is free if it does not wear down. Bots: they bounce by accident and do not plan for it, unless it is registered as a pad link. Performance: one dyn mesh per jelly.",
+    "source_url": "/home/user/foodfightgame/prototype/src/items.js:26,249-313,403-421; /home/user/foodfightgame/prototype/src/core.js:6",
+    "source_kind": "code"
+   },
+   {
+    "claim": "Burners: EASY, exists. W._burner(x,y,z,r,light) runs a timetable of 2 s warning, 8 s on and a set time off, from a seeded start. Standing on a hot one costs 20 health a second plus burning for 3 s, from everyone's shared clock. _openSpotIn keeps random food spots off burners. Bots steer off any burner that is warm or hot within its radius + 3 m; this is the only map hazard they know by themselves.",
+    "why_it_matters_for_us": "Use it as the model for all timed gimmicks: {state from clock, warn, on, off} plus a bot repulsion. For rounds of at most 51 s, set the first heat-up and off time explicitly per map, since the random values may never fire.",
+    "source_url": "/home/user/foodfightgame/prototype/src/world.js:1858-1869,2349-2370,2423-2426; /home/user/foodfightgame/prototype/src/actors.js:409-412; /home/user/foodfightgame/prototype/src/bots.js:866-871",
+    "source_kind": "code"
+   },
+   {
+    "claim": "Ice and slick floors: EASY, exists. slickSpots is a list the game re-stamps every 4 s, and it survives the soap ring. On slick ground acceleration falls from 55 to 5 and top speed rises by 30%. 'sticky' with a slow value uses the same grid. Limit: one cell per 1 m square per level, and anything above y = -18 counts as one level, so two floors above each other share cells (a height check of 1.6 m then hides one).",
+    "why_it_matters_for_us": "Good advantage gimmick: a fast lane you cannot turn on. Draw the sheen in the map, since stamps with no 'visual' are invisible. Bots: they do not know about slick ground and slide off edges near it, so leave about 4 m of grippy floor or a rim. Avoid ice stacked over ice. Performance: none.",
+    "source_url": "/home/user/foodfightgame/prototype/src/surface.js:7-9,37-52,54-63; /home/user/foodfightgame/prototype/src/game.js:1374-1377; /home/user/foodfightgame/prototype/src/actors.js:437-454",
+    "source_kind": "code"
+   },
+   {
+    "claim": "Water flood: MEDIUM. Water today is a still ellipse that only makes Titans wet, which puts out fire and protects from it; it does not slow or push. A rising flood needs a plane mesh with a height from the clock, plus an effect below that height: wet, and a slow through addSticky or a drift through extVel. The disposal itself (a pull into the sink drain) is not in world.js; the sink has no such hazard.",
+    "why_it_matters_for_us": "Sync: level = f(bout clock). Bots: give them a goal above the line while it is up, otherwise they wade. Do not stack a lethal flood on the soap ring. Performance: one see-through plane, fine; see-through overdraw hurts phones, so no more than one layer.",
+    "source_url": "/home/user/foodfightgame/prototype/src/world.js:1945-1955,2415-2422; /home/user/foodfightgame/prototype/src/actors.js:408,430-434",
+    "source_kind": "code"
+   },
+   {
+    "claim": "Destructible wall: MEDIUM. The giant tomato is the template: health, a collider switched off when it bursts, a host-only 'standing' bit sent in presence (lm), and a 40 s regrowth. Projectiles test it by hand in their own step. General version: put `breakable: wall` on the collider; solidAt already returns the collider the food hit, so _collide/_impact can take health off it.",
+    "why_it_matters_for_us": "Sync: hit events to the host, and a bitmask of standing walls added to the 'kc' list (one number). This is the one family that cannot run from the clock alone. Bots: nav.refresh opens the gap within 2 s by itself. Performance: dyn mesh per wall; keep 8 or fewer per map.",
+    "source_url": "/home/user/foodfightgame/prototype/src/game.js:1087-1112; /home/user/foodfightgame/prototype/src/net.js:538,738; /home/user/foodfightgame/prototype/src/projectiles.js:421-423,445-460; /home/user/foodfightgame/prototype/src/core.js:189-197",
+    "source_kind": "code"
+   },
+   {
+    "claim": "Doors and levers: timed doors are EASY (toggle enabled, slide the mesh). Player-pulled levers or pressure plates are MEDIUM: a trigger area or a hit-by-food target, an event with the bout number and bout time, and state in the host's snapshot for late joiners. 'kc' is a plain array the client checks with length >= 9, so new fields can be appended.",
+    "why_it_matters_for_us": "Levers give the clearest 'used correctly' advantage. Resolve 'two people at once' by letting the host's order win. Bots: they never pull a lever without new code; add one generic 'use gimmick if an enemy is in its danger zone' goal. Opening a door onto a Titan is safe only if the shape is removed; a closing one pushes them out of its shallowest face.",
+    "source_url": "/home/user/foodfightgame/prototype/src/brawl.js:286-302; /home/user/foodfightgame/prototype/src/core.js:155-175",
+    "source_kind": "code"
+   },
+   {
+    "claim": "Seesaw: HARD as a tilting surface, because no sloped floor exists. Workable fake (MEDIUM): two flat platforms whose heights are linked; weight or a heavy landing on one launches whoever stands on the other, using the vertical mover and knock().",
+    "why_it_matters_for_us": "Who stands where differs slightly between games, so the height must come from the host or from an event ('side A slammed at t'). Bots: nav heights are wrong whenever it tilts, so keep travel within 0.6 m (the step height) or keep bots off it. Use on one map at most.",
+    "source_url": "/home/user/foodfightgame/prototype/src/core.js:113-130; /home/user/foodfightgame/prototype/src/actors.js:522-530; /home/user/foodfightgame/prototype/src/nav.js:_spots()",
+    "source_kind": "code"
+   },
+   {
+    "claim": "Rolling object (a melon, a rolling pin): MEDIUM on a fixed lane. Position = f(clock) along a path; damage and knock to local Titans within its radius; an upright cylinder mover if it should also block shots. A freely bouncing physical ball is HARD online, because every game would simulate a different path.",
+    "why_it_matters_for_us": "Lane plus timetable makes it learnable and bait-able, which is the advantage. Show its lane on the floor and warn 1.5-2 s ahead. g.damage needs a source id and a line in FEED_VERB. Bots: push {x,z,r} into the hazard list each step. Performance: one dyn mesh with a shadow.",
+    "source_url": "/home/user/foodfightgame/prototype/src/projectiles.js:319-341; /home/user/foodfightgame/prototype/src/foods.js:790-799; /home/user/foodfightgame/prototype/src/bots.js:465-479",
+    "source_kind": "code"
+   },
+   {
+    "claim": "Grease fire: EASY to MEDIUM. Ingredients exist: slick stamps, burn(), burners' timetable, and utensil fire zones that bots already notice. New part: a grease patch that lights when fire food (chili, torch) hits it, goes out with ice or water, and comes back.",
+    "why_it_matters_for_us": "Ignition must be an event from the thrower's game or the host, then a fixed burn time. It rewards holding chili on that map, which ties in well with per-map food weights. Bots avoid it only if it is in g.utensils.zones or the burners list. Performance: cap flame particles and add no extra light per patch.",
+    "source_url": "/home/user/foodfightgame/prototype/src/bots.js:476-478; /home/user/foodfightgame/prototype/src/actors.js:299-305; /home/user/foodfightgame/prototype/src/surface.js:74-90",
+    "source_kind": "code"
+   },
+   {
+    "claim": "Magnets: EASY for pulling Titans (extVel toward a point, like the Ice Storm) and for pulling loose food (change it.pos in the same way in every game). Bending thrown food is MEDIUM: a projectile hook plus the aim preview. Darkness: EASY visually (fade sun, hemisphere and fog by the clock), but fairness is the hard part.",
+    "why_it_matters_for_us": "For darkness, keep the number of lights constant and change only intensity: adding or hiding lights makes three.js rebuild shaders, which hitches. Lite tiers add their own fill light, so weak phones would see more than strong ones. Bots ignore darkness completely, so they would have an advantage; cut their sight range while it is dark.",
+    "source_url": "/home/user/foodfightgame/prototype/src/abilities.js:318-323; /home/user/foodfightgame/prototype/src/world.js:1862-1868,2370; /home/user/foodfightgame/prototype/src/lite.js:1-16",
+    "source_kind": "code"
+   },
+   {
+    "claim": "Clock: world.update gets round.t online and its own sum offline. In Last Crumb that clock is for the whole match, not for each bout, and it resets only when the match starts, so a gimmick would start every bout at a random point of its cycle. Brawl.t restarts at each phase and is sent in 'kc' to 0.1 s, but a guest corrects it only if it is off by more than 0.5 s.",
+    "why_it_matters_for_us": "Gimmicks should run from a bout clock (0 at 'fight', frozen in 'set'). Pass that into world.update in crumb mode, tighten the correction (ease toward the host above about 0.1 s) and make every lethal window at least 0.3 s forgiving. Without this, a platform at 4 m/s can be 2 m apart between two players' screens.",
+    "source_url": "/home/user/foodfightgame/prototype/src/game.js:1380,447; /home/user/foodfightgame/prototype/src/world.js:2346-2352,2411; /home/user/foodfightgame/prototype/src/brawl.js:286-301",
+    "source_kind": "code"
+   },
+   {
+    "claim": "Bots: nav is a 2 m grid over the whole 480 x 342 m floor plan (about 41,000 cells, 4 levels, a 5 MB edge table), built from static shapes. Gaps and ledges under about 2 m can be missed or misread. It re-checks only the enabled flag and new shapes, every 2 s, never moved ones. Bots will not step where the ground drops more than 3 m within 3 m ahead, and they bounce back from edges.",
+    "why_it_matters_for_us": "Design walkable paths at least 4 m wide and islands at least 6 m across. Any gimmick that moves must have a static alternative route. Tiny arenas pay for the full kitchen-size grid; the grid bounds could come from the map's region for quicker loading. Gaps to jump over: a route through a gap is seen by nav as drop + climb, not as a jump across, so bots will never leap a chasm without new code.",
+    "source_url": "/home/user/foodfightgame/prototype/src/nav.js:15-28,33-50,refresh(),_move(); /home/user/foodfightgame/prototype/src/bots.js:855-863",
+    "source_kind": "code"
+   },
+   {
+    "claim": "Last Crumb uses one Field (1 m squares) built once when the match begins, for seats and for putting a saved Titan back. It climbs 1.3 m at most and flood-fills from the ring's centre, so the arena centre must be standable ground and seats only count within 1.5 m of the main height. Seats go at 66% of the ring radius.",
+    "why_it_matters_for_us": "Do not put a hole, pillar or moving piece at the exact centre, or move the seed point. Per-map fixed seats are better: 4 authored start points each with food and cover. Separate islands are invisible to the Field, so island maps must author their seats.",
+    "source_url": "/home/user/foodfightgame/prototype/src/bug-field.js:10-60; /home/user/foodfightgame/prototype/src/brawl.js:57-63,102-106",
+    "source_kind": "code"
+   },
+   {
+    "claim": "Ring and time are fixed: radius 28 m for 2 players, 36 m for 3-4; waits 11 s, closes over 26 s to 4.5 m, stands 5 s, gone in 9 s more, so a round lasts at most about 51 s. The ring is wider than 18 m across until about 32-33 s. Soap damage is 11 then 17 per second.",
+    "why_it_matters_for_us": "Long range exists only in the first 30 s or so of a round; the last 15 s are always short range round the centre. Gimmicks should therefore act early and often (first at 4-6 s), and the one near the centre decides the end. Make radius, centre and timings per-map values.",
+    "source_url": "/home/user/foodfightgame/prototype/src/brawl.js:24,122-124,125-130",
+    "source_kind": "code"
+   },
+   {
+    "claim": "Drawing: scenery flagged 'world' is merged per material in 80 m squares after the build and its matrices are frozen, so anything that moves must be flagged userData.dyn (left out of merging, splats and the kept shadow picture) or 'leaf' (toggled). Moving casters are redrawn into the shadow map only on High; Medium draws shadows once, so moving pieces leave a stale shadow there unless they do not cast and bring their own blob shadow.",
+    "why_it_matters_for_us": "Budget of about 6-12 dyn meshes per map, each merged to one or two materials with vertex colours. Food stains do not stick to dyn pieces, which is fine. A small map of about 72 m fits in one to four 80 m squares, so it should draw more cheaply than the big ones.",
+    "source_url": "/home/user/foodfightgame/prototype/src/world.js:2205-2258,2287-2291; /home/user/foodfightgame/prototype/src/shadows.js:62-82; /home/user/foodfightgame/prototype/src/stains.js:134-141; /home/user/foodfightgame/prototype/src/main.js:72-74",
+    "source_kind": "code"
+   },
+   {
+    "claim": "Classic food today: each map has fixed food spots (the kitchen has 20 on the island, 10 on the back counter, 6 on the table, 26 random on the floor). A spot holds a weighted random food of 4-15 pieces (blueberries 24-90) and refills 14 s after being taken. Online, each spot's food comes from a seed (room, round, spot, refill number) and the host sends one letter per spot. Splatted Titans drop what they carried, and grocery drops fall before the soap moves. Weights total 205: tomato 36, carrot 28, blueberry 26, banana 18, ice 15, soda 14, cheese 13, grapes 10, chili 9, cookie 9, jelly 8, cucumber 7, watermelon 6, pineapple 6.",
+    "why_it_matters_for_us": "The spawner system works as it is for small maps: 8-14 authored spots per map. The 14 s refill allows at most about three refills in a 51 s round, so shorten it to roughly 8 s for the high-value spots or leave it for scarcity.",
+    "source_url": "/home/user/foodfightgame/prototype/src/items.js:20,102,171-223,330-383; /home/user/foodfightgame/prototype/src/world.js:2120-2130; /home/user/foodfightgame/prototype/src/foods.js:729-732,782-788; /home/user/foodfightgame/prototype/src/game.js:1145-1152,1457-1476",
+    "source_kind": "code"
+   },
+   {
+    "claim": "Classic utensils today: 3 delivery boxes wait on the map at the start, then one parachutes in after 7-10 s and every 16-24 s after that, up to a cap. Walking into a box opens it and food bursts it. The utensil is random and equal-weighted from the normal ones. Splatted Titans drop theirs. In Last Crumb all of this is switched off: everyone is dealt the same 3 endless foods each bout, and the same utensil from bout 2.",
+    "why_it_matters_for_us": "For Last Crumb, allow deliveries in crumb mode at authored box spots (1-2 per bout) and give randomUtensilId a per-map weight table. The mode check is in two places in utensils.js.",
+    "source_url": "/home/user/foodfightgame/prototype/src/utensils.js:110,1393-1441,1493-1528,1560-1568,1633-1641; /home/user/foodfightgame/prototype/src/brawl.js:95-101,108",
+    "source_kind": "code"
+   },
+   {
+    "claim": "Per-map food weights: EASY. Give randomFoodId an optional weight table, pass world.foodWeights in Items._fill, _dropFood and the final drop, and optionally a fixed food on a given spot (p.food). Traps: _fill returns at once in crumb mode, items.drop refuses all food but heal crosses while game.endless is true, and crumb counts as endless. Also items.reset sets every refill number back to 0 each bout and the seed has no bout number, so online the same food would lie in the same place every bout.",
+    "why_it_matters_for_us": "Needed edits: take 'crumb' out of endless (then check every endless user: eating, heal crosses, bot rules, tips, HUD), remove the early return, and add the bout to the seed string. Bot rules for green crosses test for mode 'classic' or endless and must name crumb. Same seed in every game means weights must ship with the map, and NET_VERSION must go up.",
+    "source_url": "/home/user/foodfightgame/prototype/src/items.js:105-106,183-193,470-477; /home/user/foodfightgame/prototype/src/game.js:688,1469-1476; /home/user/foodfightgame/prototype/src/bots.js:150-154,694,750; /home/user/foodfightgame/prototype/src/net.js:99",
+    "source_kind": "code"
+   },
+   {
+    "claim": "Keeping the inventory between bouts: EASY to MEDIUM. Food (a.inv, 5 slots) and utensils (a.utensils, 3 slots) live only in the owner's own game, so nothing has to be sent. What wipes them: Brawl._stand calls a.reset() and then kit(), which overwrites with giveLoadout; and a splatted Titan drops and loses its food in game.kill before the bout ends. Code: save {inv, sel, utensils} before reset and put it back, give a small starter kit in bout 1 only, and take the save for a splatted Titan just before its food is dropped.",
+    "why_it_matters_for_us": "Design choice to settle: if a splatted player loses all, the winner snowballs over 3-15 points. Suggested: everyone keeps what they had at the end (the splatted keep it too and drop a copy or nothing), with a floor of 2 foods. Clear inf flags, cap stacks (up to 99 today) at about 20 between bouts, and refresh the utensil's cooldown state. Host-run bots are saved on the host; if the host leaves they lose theirs.",
+    "source_url": "/home/user/foodfightgame/prototype/src/brawl.js:108-119; /home/user/foodfightgame/prototype/src/actors.js:71-93,348-366,386-391; /home/user/foodfightgame/prototype/src/game.js:1145-1152; /home/user/foodfightgame/prototype/src/utensils.js:727-751",
+    "source_kind": "code"
+   },
+   {
+    "claim": "Points to win: WINS = 3 and ROUNDS_MAX = 12 are constants used in scoring, the match-point banner, tension, the crumb bar, the cleaning of the host's list (wins are clamped to WINS) and several fixed texts ('That makes three', 'Three crumbs win'). Room settings have no such field.",
+    "why_it_matters_for_us": "EASY but spread out: add 'points' (3-15) to room settings with cleaning and a default, read it through one getter, and set the round limit to about points x players. With 4 players a first-to-15 can take up to 57 bouts of up to a minute, so show a time estimate next to the choice. Upgrades are capped per card, so long matches run out of cards: consider one pick every few bouts.",
+    "source_url": "/home/user/foodfightgame/prototype/src/brawl.js:21,178-181,206,216,274,293; /home/user/foodfightgame/prototype/src/net.js:119-138; /home/user/foodfightgame/prototype/src/brawl-perks.js:10-32",
+    "source_kind": "code"
+   },
+   {
+    "claim": "Changing map between bouts: MEDIUM to HARD. setMap disposes and rebuilds the whole World (merge, baked shading, stains grid) and is only called between matches today. The Field is rebuilt only in begin(), and the map name travels in the room settings, not in 'kc'. MAPS_OK also feeds the 'surprise me' pick for every mode.",
+    "why_it_matters_for_us": "Start with one map per match. A 'mix' option could build the next map during the up-to-14 s card pick, with its id added to 'kc'. Keep crumb maps in a separate list, so Classic never lands on a 60 m table.",
+    "source_url": "/home/user/foodfightgame/prototype/src/game.js:637-646; /home/user/foodfightgame/prototype/src/world.js:747-773; /home/user/foodfightgame/prototype/src/brawl.js:57-63; /home/user/foodfightgame/prototype/src/net.js:322",
+    "source_kind": "code"
+   }
+  ],
+  "rules": [
+   "Put the arena top at y = 0 near x = 0, z = 0, with the exact centre (radius 5 m) solid, flat, static ground: the ring ends there at 4.5 m radius and the seat finder starts there.",
+   "Overall size 56-72 m across; include at least one clear sightline of 20 m or more, one 8-18 m yard and one pocket under 8 m. Long range only matters before about 32 s.",
+   "Build only from axis-aligned boxes and upright cylinders: list every one as [minX,maxX,minZ,maxZ,bottom,top] or [x,z,r,bottom,top], about 15-50 per map.",
+   "Heights: up to 0.6 m is a step, up to 4.4 m is a safe jump, up to 8.4 m a double jump. Nothing that must be reached may be higher without a launcher.",
+   "Walkable paths at least 4 m wide and platforms at least 6 m across, because bots plan on a 2 m grid. No required jump across a gap: give a bridge or stairs as well.",
+   "Nothing falls or opens under a player without a 2 s warning (colour plus sound); bots also re-read the map only every 2 s.",
+   "Every timed gimmick is a pure function of the bout clock (0 at FOOD FIGHT): {first, warn, on, off}. First use at 4-6 s, and a full cycle of 10-16 s so it happens 3-4 times in a round of up to 51 s.",
+   "Pushes: conveyor or wind 2-4 m/s; platforms up to 4 m/s; gimmick damage 20-60 a hit out of 200 health, with an edge fall as the only instant loss.",
+   "One main gimmick per map from the easy or medium list, usable by choice (trigger, ride or bait), never just random damage.",
+   "Moving parts: at most 12 separate dyn meshes, each with 1-2 materials, vertex colours and no added lights; every mover registers its whole path in the grid at creation.",
+   "Anything that can hurt must expose {x, z, radius, hot} to the bots' avoidance list; a bot-only match of 20 rounds must have under 10% of losses from the map itself.",
+   "8-14 authored food spots: 1 within 6 m of each start, 2-3 contested ones near the gimmick, none within 3 m of a burner or 4 m of an edge.",
+   "Per-map food weights cover all 14 foods or state a zero; no food over 30% of spawns, and at least one short, one mid and one long range food in the top five.",
+   "4 authored start points, at least 20 m apart for 2 players, each with cover within 5 m and no direct line to another start.",
+   "Each map lives in one own file and touches no shared file; it passes one automatic check: starts on solid ground, centre standable, nav path between all starts, every food spot reachable, same layout hash twice from the same seed."
+  ],
+  "ideas": [
+   "Shared gimmick kit built first (one agent, about 9 pieces): mover, conveyor/wind zone, spinner, vanishing tile, pad with height and timer, jelly, portal pair, breakable, rolling lane. The 20 map agents then only set numbers.",
+   "Lazy Susan table: a turntable in the middle carries you and the contested food round; step on to flank, step off to keep your aim steady. (Easy: one cylinder plus a spin push.)",
+   "Toaster towers: two slots pop on a known beat and throw whoever stands in them onto the high shelf with the best sniper food. (Easy-medium: timed pads.)",
+   "Sushi belt: a belt loops round the arena and carries food with it; running with it is a fast getaway, running against it holds you still for a shot. (Easy, plus moving loose food.)",
+   "Grill plates: a 3 x 3 field of burners lights in a fixed pattern painted on the edge, so those who learn it always have a safe route and can knock others onto the hot one. (Easy, exists.)",
+   "Waffle floor: outer squares drop away in a seeded, pre-shown order instead of only the soap closing. (Easy-medium.)",
+   "Cookie walls: biscuit cover that breaks after a few hits, so a long-range player can carve their own sightline. (Medium, host keeps a bitmask.)",
+   "Extractor fan: a big fan blows along one lane every 12 s; a jump in the wind crosses the gap and heavy foods are bent least. (Easy for Titans, medium for food.)",
+   "Rolling pin alley: a pin crosses a marked lane on a timetable and its bell rings 2 s before; bait rivals into the lane or hide behind it as moving cover. (Medium.)",
+   "Jelly mould corners: four wobbling jellies bounce you about 6-10 m, for shots from above the cover. (Easy.)",
+   "Cupboard portals: two cup doors over 10 m apart, which thrown food passes through too. (Medium.)",
+   "Freezer lane: a polished ice strip through the middle, 30% faster but with no turning, with grippy safe sides. (Easy, exists.)",
+   "Sink flood: the basin fills for 8 s every cycle; everyone must be on the plates or wade slowly, and water puts out fire. (Medium.)",
+   "Bell lever: hit a hanging bell with any food to drop a cloche over the centre food, trapping or shielding whoever is under it. (Medium, one event.)",
+   "Settle the carry-over rule so leaders do not run away with it: everyone keeps food and utensil, stacks are capped at about 20, and whoever is furthest behind gets one extra pick at the start of a round."
+  ]
+ }
+]

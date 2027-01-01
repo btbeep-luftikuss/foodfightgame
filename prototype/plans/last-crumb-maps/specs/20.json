@@ -1,0 +1,3734 @@
+{
+ "n": 20,
+ "id": "magnet-mess",
+ "name": "Magnet Mess",
+ "setting": "A school canteen kitchen just after lunch: serving counter, lunch trays and two giant horseshoe magnets",
+ "tagline": "Hit a magnet: big lids and food on the rail slide to its side!",
+ "story": "The bell rang, the whole school ran outside, and the cook left her tidying trick behind: two giant magnets from the science room that pull every lid to one side. Nobody is in charge of them now.",
+ "skeleton": "a fat letter Z (two counters and a slanting row of trays) with a low steel shelf closing each side: three loops, and a shelf road above",
+ "backdrop": "#1f4d47",
+ "palette": [
+  "#d8342f",
+  "#2b6bd4",
+  "#ffd23f",
+  "#cfe3dc",
+  "#63b3dc",
+  "#f08f56"
+ ],
+ "floors": [
+  {
+   "id": "mid",
+   "label": "Lunch tray",
+   "shape": "box",
+   "x": 0,
+   "z": 0,
+   "w": 14,
+   "d": 12,
+   "y": 0,
+   "thick": 1.6,
+   "color": "#63b3dc",
+   "look": "one big sky-blue school lunch tray with a raised yellow edge and compartments"
+  },
+  {
+   "id": "arm_n",
+   "label": "Serving counter",
+   "shape": "box",
+   "x": -1,
+   "z": -17.5,
+   "y": 0,
+   "w": 52,
+   "d": 13,
+   "thick": 3,
+   "color": "#cfe3dc",
+   "look": "mint tiles and a steel lip"
+  },
+  {
+   "id": "arm_s",
+   "label": "Prep counter",
+   "shape": "box",
+   "x": 1,
+   "z": 17.5,
+   "y": 0,
+   "w": 52,
+   "d": 13,
+   "thick": 3,
+   "color": "#e6c79c",
+   "look": "pale wood worktop with knife marks"
+  },
+  {
+   "id": "arm_rim_n",
+   "label": "Yellow edge",
+   "shape": "box",
+   "x": -1,
+   "z": -17.5,
+   "y": -0.04,
+   "w": 52.9,
+   "d": 13.9,
+   "thick": 0.45,
+   "color": "#ffd23f",
+   "look": "bright edge: after this you fall"
+  },
+  {
+   "id": "arm_rim_s",
+   "label": "Yellow edge",
+   "shape": "box",
+   "x": 1,
+   "z": 17.5,
+   "y": -0.04,
+   "w": 52.9,
+   "d": 13.9,
+   "thick": 0.45,
+   "color": "#ffd23f",
+   "look": "bright edge: after this you fall"
+  },
+  {
+   "id": "link_n",
+   "label": "Green tray",
+   "shape": "box",
+   "x": 9.5,
+   "z": -6.6,
+   "y": -0.02,
+   "w": 12,
+   "d": 8.8,
+   "thick": 1.4,
+   "color": "#6fc08d",
+   "look": "a lunch tray pushed up to the counter, food stains"
+  },
+  {
+   "id": "link_s",
+   "label": "Orange tray",
+   "shape": "box",
+   "x": -9.5,
+   "z": 6.6,
+   "y": -0.02,
+   "w": 12,
+   "d": 8.8,
+   "thick": 1.4,
+   "color": "#f08f56",
+   "look": "a lunch tray pushed up to the counter, food stains"
+  },
+  {
+   "id": "link_rim_n",
+   "label": "Yellow edge",
+   "shape": "box",
+   "x": 9.5,
+   "z": -6.6,
+   "y": -0.06,
+   "w": 12.9,
+   "d": 9.7,
+   "thick": 0.45,
+   "color": "#ffd23f",
+   "look": "bright edge: after this you fall"
+  },
+  {
+   "id": "link_rim_s",
+   "label": "Yellow edge",
+   "shape": "box",
+   "x": -9.5,
+   "z": 6.6,
+   "y": -0.06,
+   "w": 12.9,
+   "d": 9.7,
+   "thick": 0.45,
+   "color": "#ffd23f",
+   "look": "bright edge: after this you fall"
+  },
+  {
+   "id": "turner_n",
+   "label": "Spatula bridge",
+   "shape": "box",
+   "x": -4,
+   "z": -8.5,
+   "y": 0,
+   "w": 5.6,
+   "d": 5,
+   "thick": 0.5,
+   "color": "#b9c4ca",
+   "look": "flat steel blade with three slots, lying across the gap"
+  },
+  {
+   "id": "turner_s",
+   "label": "Fish slice bridge",
+   "shape": "box",
+   "x": 4,
+   "z": 8.5,
+   "y": 0,
+   "w": 5.6,
+   "d": 5,
+   "thick": 0.5,
+   "color": "#b9c4ca",
+   "look": "flat steel blade with three slots, lying across the gap"
+  },
+  {
+   "id": "turner_rim_n",
+   "label": "Yellow edge",
+   "shape": "box",
+   "x": -4,
+   "z": -8.5,
+   "y": -0.04,
+   "w": 6.5,
+   "d": 5.9,
+   "thick": 0.45,
+   "color": "#ffd23f",
+   "look": "bright edge: after this you fall"
+  },
+  {
+   "id": "turner_rim_s",
+   "label": "Yellow edge",
+   "shape": "box",
+   "x": 4,
+   "z": 8.5,
+   "y": -0.04,
+   "w": 6.5,
+   "d": 5.9,
+   "thick": 0.45,
+   "color": "#ffd23f",
+   "look": "bright edge: after this you fall"
+  },
+  {
+   "id": "walk_n",
+   "label": "Red steel shelf",
+   "shape": "box",
+   "x": -23,
+   "z": 0,
+   "y": -1.2,
+   "w": 7,
+   "d": 21,
+   "thick": 0.8,
+   "color": "#5d6b75",
+   "look": "the low shelf between the counters, painted arrows"
+  },
+  {
+   "id": "walk_s",
+   "label": "Blue steel shelf",
+   "shape": "box",
+   "x": 23,
+   "z": 0,
+   "y": -1.2,
+   "w": 7,
+   "d": 21,
+   "thick": 0.8,
+   "color": "#5d6b75",
+   "look": "the low shelf between the counters, painted arrows"
+  },
+  {
+   "id": "walk_rim_n",
+   "label": "Yellow edge",
+   "shape": "box",
+   "x": -23,
+   "z": 0,
+   "y": -1.24,
+   "w": 7.9,
+   "d": 21.9,
+   "thick": 0.45,
+   "color": "#ffd23f",
+   "look": "bright edge: after this you fall"
+  },
+  {
+   "id": "walk_rim_s",
+   "label": "Yellow edge",
+   "shape": "box",
+   "x": 23,
+   "z": 0,
+   "y": -1.24,
+   "w": 7.9,
+   "d": 21.9,
+   "thick": 0.45,
+   "color": "#ffd23f",
+   "look": "bright edge: after this you fall"
+  },
+  {
+   "id": "deck_n",
+   "label": "Red magnet foot",
+   "shape": "box",
+   "x": -23,
+   "z": 0,
+   "y": -1.18,
+   "w": 12,
+   "d": 13,
+   "thick": 1.4,
+   "color": "#8f5a58",
+   "look": "round-cornered steel plate the magnet sits on"
+  },
+  {
+   "id": "deck_s",
+   "label": "Blue magnet foot",
+   "shape": "box",
+   "x": 23,
+   "z": 0,
+   "y": -1.18,
+   "w": 12,
+   "d": 13,
+   "thick": 1.4,
+   "color": "#566f9a",
+   "look": "round-cornered steel plate the magnet sits on"
+  },
+  {
+   "id": "deck_rim_n",
+   "label": "Yellow edge",
+   "shape": "box",
+   "x": -23,
+   "z": 0,
+   "y": -1.22,
+   "w": 12.9,
+   "d": 13.9,
+   "thick": 0.45,
+   "color": "#ffd23f",
+   "look": "bright edge: after this you fall"
+  },
+  {
+   "id": "deck_rim_s",
+   "label": "Yellow edge",
+   "shape": "box",
+   "x": 23,
+   "z": 0,
+   "y": -1.22,
+   "w": 12.9,
+   "d": 13.9,
+   "thick": 0.45,
+   "color": "#ffd23f",
+   "look": "bright edge: after this you fall"
+  },
+  {
+   "id": "plate_n",
+   "label": "West plate stack",
+   "shape": "cyl",
+   "x": -12,
+   "z": -1.5,
+   "y": -0.6,
+   "r": 2.8,
+   "thick": 5,
+   "color": "#ffd23f",
+   "look": "a tall pile of white dinner plates with yellow rims, standing in the gap: a stepping stone"
+  },
+  {
+   "id": "plate_s",
+   "label": "East plate stack",
+   "shape": "cyl",
+   "x": 12,
+   "z": 1.5,
+   "y": -0.6,
+   "r": 2.8,
+   "thick": 5,
+   "color": "#ffd23f",
+   "look": "a tall pile of white dinner plates with yellow rims, standing in the gap: a stepping stone"
+  },
+  {
+   "id": "stepa_n",
+   "label": "Shelf step",
+   "shape": "box",
+   "x": -23,
+   "z": -10.3,
+   "y": -0.6,
+   "w": 7,
+   "d": 1.5,
+   "thick": 1,
+   "color": "#aab6bd"
+  },
+  {
+   "id": "stepa_s",
+   "label": "Shelf step",
+   "shape": "box",
+   "x": 23,
+   "z": 10.3,
+   "y": -0.6,
+   "w": 7,
+   "d": 1.5,
+   "thick": 1,
+   "color": "#aab6bd"
+  },
+  {
+   "id": "stepb_n",
+   "label": "Shelf step",
+   "shape": "box",
+   "x": -23,
+   "z": 10.3,
+   "y": -0.6,
+   "w": 7,
+   "d": 1.5,
+   "thick": 1,
+   "color": "#aab6bd"
+  },
+  {
+   "id": "stepb_s",
+   "label": "Shelf step",
+   "shape": "box",
+   "x": 23,
+   "z": -10.3,
+   "y": -0.6,
+   "w": 7,
+   "d": 1.5,
+   "thick": 1,
+   "color": "#aab6bd"
+  }
+ ],
+ "solids": [
+  {
+   "id": "lipa_n",
+   "label": "Tray edge",
+   "shape": "box",
+   "x": 0,
+   "z": -5.75,
+   "y": 0,
+   "w": 14,
+   "d": 0.5,
+   "h": 0.5,
+   "minor": true,
+   "color": "#ffd23f",
+   "look": "raised edge, half a metre: you walk over it"
+  },
+  {
+   "id": "lipa_s",
+   "label": "Tray edge",
+   "shape": "box",
+   "x": 0,
+   "z": 5.75,
+   "y": 0,
+   "w": 14,
+   "d": 0.5,
+   "h": 0.5,
+   "minor": true,
+   "color": "#ffd23f",
+   "look": "raised edge, half a metre: you walk over it"
+  },
+  {
+   "id": "lipb_n",
+   "label": "Tray edge",
+   "shape": "box",
+   "x": -6.75,
+   "z": 0,
+   "y": 0,
+   "w": 0.5,
+   "d": 11,
+   "h": 0.5,
+   "minor": true,
+   "color": "#ffd23f",
+   "look": "raised edge, half a metre: you walk over it"
+  },
+  {
+   "id": "lipb_s",
+   "label": "Tray edge",
+   "shape": "box",
+   "x": 6.75,
+   "z": 0,
+   "y": 0,
+   "w": 0.5,
+   "d": 11,
+   "h": 0.5,
+   "minor": true,
+   "color": "#ffd23f",
+   "look": "raised edge, half a metre: you walk over it"
+  },
+  {
+   "id": "heap_n",
+   "label": "Mash heap",
+   "shape": "cyl",
+   "x": 1.2,
+   "z": -4,
+   "y": 0,
+   "r": 1.3,
+   "h": 1.2,
+   "color": "#fff0c2",
+   "look": "a scoop of mash with a gravy dent"
+  },
+  {
+   "id": "heap_s",
+   "label": "Pea heap",
+   "shape": "cyl",
+   "x": -1.2,
+   "z": 4,
+   "y": 0,
+   "r": 1.3,
+   "h": 1.2,
+   "color": "#7ac143",
+   "look": "one fat scoop of mushy peas"
+  },
+  {
+   "id": "butter_n",
+   "label": "Butter block",
+   "shape": "box",
+   "x": -5.9,
+   "z": -3.9,
+   "y": 0,
+   "w": 1.8,
+   "d": 1.9,
+   "h": 1.8,
+   "color": "#ffe98f",
+   "look": "step from the middle up to the shelf"
+  },
+  {
+   "id": "butter_s",
+   "label": "Cheese block",
+   "shape": "box",
+   "x": 5.9,
+   "z": 3.9,
+   "y": 0,
+   "w": 1.8,
+   "d": 1.9,
+   "h": 1.8,
+   "color": "#ffb845",
+   "look": "step from the middle up to the shelf"
+  },
+  {
+   "id": "cups_n",
+   "label": "Cup tower",
+   "shape": "cyl",
+   "x": 8.6,
+   "z": -3.4,
+   "y": 0,
+   "r": 1.1,
+   "h": 6.5,
+   "no_stand": true,
+   "color": "#f05a7e",
+   "look": "plastic canteen cups stacked far too high, 6.5 m: cuts the view from the magnet tops"
+  },
+  {
+   "id": "cups_s",
+   "label": "Cup tower",
+   "shape": "cyl",
+   "x": -8.6,
+   "z": 3.4,
+   "y": 0,
+   "r": 1.1,
+   "h": 6.5,
+   "no_stand": true,
+   "color": "#37b6a6",
+   "look": "plastic canteen cups stacked far too high, 6.5 m: cuts the view from the magnet tops"
+  },
+  {
+   "id": "basin_n",
+   "label": "Steel basins",
+   "shape": "box",
+   "x": 11.5,
+   "z": -7.6,
+   "y": 0,
+   "w": 5,
+   "d": 1.9,
+   "h": 1.1,
+   "color": "#c3ced4",
+   "look": "three steel food basins in a row, still warm: low cover"
+  },
+  {
+   "id": "basin_s",
+   "label": "Steel basins",
+   "shape": "box",
+   "x": -11.5,
+   "z": 7.6,
+   "y": 0,
+   "w": 5,
+   "d": 1.9,
+   "h": 1.1,
+   "color": "#c3ced4",
+   "look": "three steel food basins in a row, still warm: low cover"
+  },
+  {
+   "id": "juice_n",
+   "label": "Juice boxes",
+   "shape": "box",
+   "x": 14,
+   "z": -3.6,
+   "y": 0,
+   "w": 2,
+   "d": 1.8,
+   "h": 2.8,
+   "color": "#8e4fc2",
+   "look": "full cover at the corner of the tray"
+  },
+  {
+   "id": "juice_s",
+   "label": "Crisp packet box",
+   "shape": "box",
+   "x": -14,
+   "z": 3.6,
+   "y": 0,
+   "w": 2,
+   "d": 1.8,
+   "h": 2.8,
+   "color": "#d63f7d",
+   "look": "full cover at the corner of the tray"
+  },
+  {
+   "id": "pole_o_n",
+   "label": "Silver pole",
+   "shape": "box",
+   "x": -27.2,
+   "z": 0,
+   "y": -1.2,
+   "w": 2.2,
+   "d": 3.2,
+   "h": 1.7,
+   "minor": true,
+   "no_stand": true,
+   "color": "#e9eef1",
+   "look": "bare shiny metal end of the horseshoe"
+  },
+  {
+   "id": "pole_o_s",
+   "label": "Silver pole",
+   "shape": "box",
+   "x": 27.2,
+   "z": 0,
+   "y": -1.2,
+   "w": 2.2,
+   "d": 3.2,
+   "h": 1.7,
+   "minor": true,
+   "no_stand": true,
+   "color": "#e9eef1",
+   "look": "bare shiny metal end of the horseshoe"
+  },
+  {
+   "id": "leg_o_n",
+   "label": "Red magnet leg",
+   "shape": "box",
+   "x": -27.2,
+   "z": 0,
+   "y": 0.5,
+   "w": 2.2,
+   "d": 3.2,
+   "h": 3.1,
+   "minor": true,
+   "no_stand": true,
+   "color": "#d8342f",
+   "look": "thick glossy paint, one chip"
+  },
+  {
+   "id": "leg_o_s",
+   "label": "Blue magnet leg",
+   "shape": "box",
+   "x": 27.2,
+   "z": 0,
+   "y": 0.5,
+   "w": 2.2,
+   "d": 3.2,
+   "h": 3.1,
+   "minor": true,
+   "no_stand": true,
+   "color": "#2b6bd4",
+   "look": "thick glossy paint, one chip"
+  },
+  {
+   "id": "pole_i_n",
+   "label": "Silver pole",
+   "shape": "box",
+   "x": -18.8,
+   "z": 0,
+   "y": -1.2,
+   "w": 2.2,
+   "d": 3.2,
+   "h": 1.7,
+   "minor": true,
+   "no_stand": true,
+   "color": "#e9eef1",
+   "look": "bare shiny metal end of the horseshoe"
+  },
+  {
+   "id": "pole_i_s",
+   "label": "Silver pole",
+   "shape": "box",
+   "x": 18.8,
+   "z": 0,
+   "y": -1.2,
+   "w": 2.2,
+   "d": 3.2,
+   "h": 1.7,
+   "minor": true,
+   "no_stand": true,
+   "color": "#e9eef1",
+   "look": "bare shiny metal end of the horseshoe"
+  },
+  {
+   "id": "leg_i_n",
+   "label": "Red magnet leg",
+   "shape": "box",
+   "x": -18.8,
+   "z": 0,
+   "y": 0.5,
+   "w": 2.2,
+   "d": 3.2,
+   "h": 3.1,
+   "minor": true,
+   "no_stand": true,
+   "color": "#d8342f",
+   "look": "thick glossy paint, one chip"
+  },
+  {
+   "id": "leg_i_s",
+   "label": "Blue magnet leg",
+   "shape": "box",
+   "x": 18.8,
+   "z": 0,
+   "y": 0.5,
+   "w": 2.2,
+   "d": 3.2,
+   "h": 3.1,
+   "minor": true,
+   "no_stand": true,
+   "color": "#2b6bd4",
+   "look": "thick glossy paint, one chip"
+  },
+  {
+   "id": "arch_n",
+   "label": "The Red Magnet",
+   "shape": "box",
+   "x": -23,
+   "z": 0,
+   "y": 3.6,
+   "w": 10.6,
+   "d": 3.2,
+   "h": 1.8,
+   "color": "#d8342f",
+   "look": "the bend of a giant horseshoe magnet: walk under it or climb it"
+  },
+  {
+   "id": "arch_s",
+   "label": "The Blue Magnet",
+   "shape": "box",
+   "x": 23,
+   "z": 0,
+   "y": 3.6,
+   "w": 10.6,
+   "d": 3.2,
+   "h": 1.8,
+   "color": "#2b6bd4",
+   "look": "the bend of a giant horseshoe magnet: walk under it or climb it"
+  },
+  {
+   "id": "crown_n",
+   "label": "Red crown",
+   "shape": "box",
+   "x": -23,
+   "z": 0,
+   "y": 5.4,
+   "w": 6.8,
+   "d": 3.2,
+   "h": 1.4,
+   "minor": true,
+   "color": "#d8342f",
+   "look": "the very top: 6.8 m, seen from everywhere; a white square on the red one, a white circle on the blue one"
+  },
+  {
+   "id": "crown_s",
+   "label": "Blue crown",
+   "shape": "box",
+   "x": 23,
+   "z": 0,
+   "y": 5.4,
+   "w": 6.8,
+   "d": 3.2,
+   "h": 1.4,
+   "minor": true,
+   "color": "#2b6bd4",
+   "look": "the very top: 6.8 m, seen from everywhere; a white square on the red one, a white circle on the blue one"
+  },
+  {
+   "id": "btnn_n",
+   "label": "Switch",
+   "shape": "box",
+   "x": -23,
+   "z": -1.95,
+   "y": 3.5,
+   "w": 3.4,
+   "d": 0.7,
+   "h": 2.1,
+   "minor": true,
+   "no_stand": true,
+   "color": "#ffd23f",
+   "look": "big yellow push button, lit from inside"
+  },
+  {
+   "id": "btnn_s",
+   "label": "Switch",
+   "shape": "box",
+   "x": 23,
+   "z": 1.95,
+   "y": 3.5,
+   "w": 3.4,
+   "d": 0.7,
+   "h": 2.1,
+   "minor": true,
+   "no_stand": true,
+   "color": "#ffd23f",
+   "look": "big yellow push button, lit from inside"
+  },
+  {
+   "id": "btns_n",
+   "label": "Switch",
+   "shape": "box",
+   "x": -23,
+   "z": 1.95,
+   "y": 3.5,
+   "w": 3.4,
+   "d": 0.7,
+   "h": 2.1,
+   "minor": true,
+   "no_stand": true,
+   "color": "#ffd23f",
+   "look": "big yellow push button, lit from inside"
+  },
+  {
+   "id": "btns_s",
+   "label": "Switch",
+   "shape": "box",
+   "x": 23,
+   "z": -1.95,
+   "y": 3.5,
+   "w": 3.4,
+   "d": 0.7,
+   "h": 2.1,
+   "minor": true,
+   "no_stand": true,
+   "color": "#ffd23f",
+   "look": "big yellow push button, lit from inside"
+  },
+  {
+   "id": "btni_n",
+   "label": "Switch",
+   "shape": "box",
+   "x": -17.4,
+   "z": 0,
+   "y": 1.9,
+   "w": 0.6,
+   "d": 3,
+   "h": 2.1,
+   "minor": true,
+   "no_stand": true,
+   "color": "#ffd23f",
+   "look": "the same button facing the middle"
+  },
+  {
+   "id": "btni_s",
+   "label": "Switch",
+   "shape": "box",
+   "x": 17.4,
+   "z": 0,
+   "y": 1.9,
+   "w": 0.6,
+   "d": 3,
+   "h": 2.1,
+   "minor": true,
+   "no_stand": true,
+   "color": "#ffd23f",
+   "look": "the same button facing the middle"
+  },
+  {
+   "id": "tin1_n",
+   "label": "Tuna tins",
+   "shape": "cyl",
+   "x": -27.4,
+   "z": 5,
+   "y": -1.2,
+   "r": 1.4,
+   "h": 1.8,
+   "minor": true,
+   "color": "#3f9db5",
+   "look": "flat tins stuck to the magnet, labels half torn"
+  },
+  {
+   "id": "tin1_s",
+   "label": "Bean tins",
+   "shape": "cyl",
+   "x": 27.4,
+   "z": -5,
+   "y": -1.2,
+   "r": 1.4,
+   "h": 1.8,
+   "minor": true,
+   "color": "#e2743a",
+   "look": "flat tins stuck to the magnet, labels half torn"
+  },
+  {
+   "id": "tin2_n",
+   "label": "Tuna tins",
+   "shape": "cyl",
+   "x": -27.4,
+   "z": 2.9,
+   "y": -1.2,
+   "r": 1.3,
+   "h": 4.2,
+   "color": "#58b4c9",
+   "look": "a taller pile"
+  },
+  {
+   "id": "tin2_s",
+   "label": "Bean tins",
+   "shape": "cyl",
+   "x": 27.4,
+   "z": -2.9,
+   "y": -1.2,
+   "r": 1.3,
+   "h": 4.2,
+   "color": "#ef8d4f",
+   "look": "a taller pile"
+  },
+  {
+   "id": "tin3_n",
+   "label": "Pea tin",
+   "shape": "cyl",
+   "x": -18.5,
+   "z": -5,
+   "y": -1.2,
+   "r": 1.4,
+   "h": 1.8,
+   "minor": true,
+   "color": "#67b04a",
+   "look": "dented tin"
+  },
+  {
+   "id": "tin3_s",
+   "label": "Corn tin",
+   "shape": "cyl",
+   "x": 18.5,
+   "z": 5,
+   "y": -1.2,
+   "r": 1.4,
+   "h": 1.8,
+   "minor": true,
+   "color": "#f0c93a",
+   "look": "dented tin"
+  },
+  {
+   "id": "tin4_n",
+   "label": "Pea tins",
+   "shape": "cyl",
+   "x": -18.5,
+   "z": -2.9,
+   "y": -1.2,
+   "r": 1.3,
+   "h": 4.2,
+   "color": "#7cc65c",
+   "look": "two tins, one on the other"
+  },
+  {
+   "id": "tin4_s",
+   "label": "Corn tins",
+   "shape": "cyl",
+   "x": 18.5,
+   "z": 2.9,
+   "y": -1.2,
+   "r": 1.3,
+   "h": 4.2,
+   "color": "#ffdd62",
+   "look": "two tins, one on the other"
+  },
+  {
+   "id": "clip_n",
+   "label": "Letter A",
+   "shape": "box",
+   "x": -22.4,
+   "z": 6.8,
+   "y": -1.2,
+   "w": 2,
+   "d": 1.3,
+   "h": 1.2,
+   "minor": true,
+   "color": "#ff7bb0",
+   "look": "fat plastic fridge-magnet letter lying down"
+  },
+  {
+   "id": "clip_s",
+   "label": "Letter Z",
+   "shape": "box",
+   "x": 22.4,
+   "z": -6.8,
+   "y": -1.2,
+   "w": 2,
+   "d": 1.3,
+   "h": 1.2,
+   "minor": true,
+   "color": "#9b6bf0",
+   "look": "fat plastic fridge-magnet letter lying down"
+  },
+  {
+   "id": "lid1_n",
+   "label": "Fish-finger lid",
+   "shape": "cyl",
+   "x": -13.6,
+   "z": -12.6,
+   "y": 0,
+   "r": 2.4,
+   "h": 3.2,
+   "color": "#d3e0e8",
+   "look": "giant polished dome lid with a flat top, black knob (one mesh with the lid) and a yellow stripe round the foot; ride on it"
+  },
+  {
+   "id": "lid1_s",
+   "label": "Gravy lid",
+   "shape": "cyl",
+   "x": 13.6,
+   "z": 12.6,
+   "y": 0,
+   "r": 2.4,
+   "h": 3.2,
+   "color": "#d3e0e8",
+   "look": "giant polished dome lid with a flat top, black knob (one mesh with the lid) and a yellow stripe round the foot; ride on it"
+  },
+  {
+   "id": "lid2_n",
+   "label": "Pizza lid",
+   "shape": "cyl",
+   "x": 10,
+   "z": -12.6,
+   "y": 0,
+   "r": 2.4,
+   "h": 3.2,
+   "color": "#d3e0e8",
+   "look": "giant polished dome lid with a flat top, black knob (one mesh with the lid) and a yellow stripe round the foot; ride on it"
+  },
+  {
+   "id": "lid2_s",
+   "label": "Custard lid",
+   "shape": "cyl",
+   "x": -10,
+   "z": 12.6,
+   "y": 0,
+   "r": 2.4,
+   "h": 3.2,
+   "color": "#d3e0e8",
+   "look": "giant polished dome lid with a flat top, black knob (one mesh with the lid) and a yellow stripe round the foot; ride on it"
+  },
+  {
+   "id": "carton_n",
+   "label": "Milk carton",
+   "shape": "box",
+   "x": -25.5,
+   "z": -13,
+   "y": 0,
+   "w": 2.6,
+   "d": 2.6,
+   "h": 4.2,
+   "color": "#f7fbff",
+   "look": "school milk, blue cow, straw bent over"
+  },
+  {
+   "id": "carton_s",
+   "label": "Juice carton",
+   "shape": "box",
+   "x": 25.5,
+   "z": 13,
+   "y": 0,
+   "w": 2.6,
+   "d": 2.6,
+   "h": 4.2,
+   "color": "#ffb13d",
+   "look": "orange juice, green leaf"
+  },
+  {
+   "id": "pud_n",
+   "label": "Jelly cup",
+   "shape": "cyl",
+   "x": -20.6,
+   "z": -22.4,
+   "y": 0,
+   "r": 1.2,
+   "h": 1.7,
+   "minor": true,
+   "color": "#e84f7a",
+   "look": "little sealed pot, foil lid: the step up to the roof"
+  },
+  {
+   "id": "pud_s",
+   "label": "Rice pudding",
+   "shape": "cyl",
+   "x": 20.6,
+   "z": 22.4,
+   "y": 0,
+   "r": 1.2,
+   "h": 1.7,
+   "minor": true,
+   "color": "#fff3d6",
+   "look": "little sealed pot, foil lid: the step up to the roof"
+  },
+  {
+   "id": "lb_back_n",
+   "label": "Lunch box",
+   "shape": "box",
+   "x": -14.5,
+   "z": -23.4,
+   "y": 0,
+   "w": 9,
+   "d": 0.8,
+   "h": 3,
+   "minor": true,
+   "color": "#4b53b8"
+  },
+  {
+   "id": "lb_back_s",
+   "label": "Pink tin",
+   "shape": "box",
+   "x": 14.5,
+   "z": 23.4,
+   "y": 0,
+   "w": 9,
+   "d": 0.8,
+   "h": 3,
+   "minor": true,
+   "color": "#c4486a"
+  },
+  {
+   "id": "lb_w_n",
+   "label": "Lunch box",
+   "shape": "box",
+   "x": -18.8,
+   "z": -22.1,
+   "y": 0,
+   "w": 0.7,
+   "d": 2,
+   "h": 3,
+   "minor": true,
+   "color": "#4b53b8"
+  },
+  {
+   "id": "lb_w_s",
+   "label": "Pink tin",
+   "shape": "box",
+   "x": 18.8,
+   "z": 22.1,
+   "y": 0,
+   "w": 0.7,
+   "d": 2,
+   "h": 3,
+   "minor": true,
+   "color": "#c4486a"
+  },
+  {
+   "id": "lb_f2_n",
+   "label": "Lunch box",
+   "shape": "box",
+   "x": -11.8,
+   "z": -19,
+   "y": 0,
+   "w": 3.2,
+   "d": 0.7,
+   "h": 3,
+   "minor": true,
+   "color": "#4b53b8"
+  },
+  {
+   "id": "lb_f2_s",
+   "label": "Pink tin",
+   "shape": "box",
+   "x": 11.8,
+   "z": 19,
+   "y": 0,
+   "w": 3.2,
+   "d": 0.7,
+   "h": 3,
+   "minor": true,
+   "color": "#c4486a"
+  },
+  {
+   "id": "lb_lid_n",
+   "label": "Lunch box",
+   "shape": "box",
+   "x": -14.5,
+   "z": -21.2,
+   "y": 3,
+   "w": 9.4,
+   "d": 5.2,
+   "h": 0.5,
+   "color": "#6d76e0",
+   "look": "blue lunch box with rocket stickers, lid on: a room below, a roof above"
+  },
+  {
+   "id": "lb_lid_s",
+   "label": "Pink tin",
+   "shape": "box",
+   "x": 14.5,
+   "z": 21.2,
+   "y": 3,
+   "w": 9.4,
+   "d": 5.2,
+   "h": 0.5,
+   "color": "#e26a8c",
+   "look": "pink cake tin, flour prints on the lid: a room below, a roof above"
+  },
+  {
+   "id": "sand_n",
+   "label": "Sandwich half",
+   "shape": "box",
+   "x": -16,
+   "z": -22.7,
+   "y": 3.5,
+   "w": 2.6,
+   "d": 1.1,
+   "h": 1.2,
+   "minor": true,
+   "color": "#f6e3b5",
+   "look": "wrapped in film: low cover on the roof"
+  },
+  {
+   "id": "sand_s",
+   "label": "Cake slice",
+   "shape": "box",
+   "x": 16,
+   "z": 22.7,
+   "y": 3.5,
+   "w": 2.6,
+   "d": 1.1,
+   "h": 1.2,
+   "minor": true,
+   "color": "#7b4a2e",
+   "look": "wrapped in film: low cover on the roof"
+  },
+  {
+   "id": "menu_n",
+   "label": "Menu board",
+   "shape": "box",
+   "x": -4.6,
+   "z": -23.7,
+   "y": 0,
+   "w": 5,
+   "d": 0.5,
+   "h": 5.8,
+   "no_stand": true,
+   "color": "#1d2b2a",
+   "look": "black board: TODAY fish fingers, peas, mash"
+  },
+  {
+   "id": "menu_s",
+   "label": "Wash-your-hands sign",
+   "shape": "box",
+   "x": 4.6,
+   "z": 23.7,
+   "y": 0,
+   "w": 5,
+   "d": 0.5,
+   "h": 5.8,
+   "no_stand": true,
+   "color": "#2f7fc1",
+   "look": "blue tiles with a big soapy hand"
+  },
+  {
+   "id": "shelf_n",
+   "label": "Heat-lamp shelf",
+   "shape": "box",
+   "x": -4,
+   "z": -11.7,
+   "y": 3.2,
+   "w": 4.6,
+   "d": 13.4,
+   "h": 0.5,
+   "color": "#e98a2e",
+   "look": "steel serving shelf, three glowing orange lamps underneath"
+  },
+  {
+   "id": "shelf_s",
+   "label": "Spice shelf",
+   "shape": "box",
+   "x": 4,
+   "z": 11.7,
+   "y": 3.2,
+   "w": 4.6,
+   "d": 13.4,
+   "h": 0.5,
+   "color": "#c0763c",
+   "look": "wooden shelf, paper labels hanging below"
+  },
+  {
+   "id": "sp0_n",
+   "label": "Shelf post",
+   "shape": "box",
+   "x": -6.4,
+   "z": -11.3,
+   "y": 0,
+   "w": 0.5,
+   "d": 0.5,
+   "h": 3.7,
+   "minor": true,
+   "no_stand": true,
+   "color": "#5d6b75"
+  },
+  {
+   "id": "sp0_s",
+   "label": "Shelf post",
+   "shape": "box",
+   "x": 6.4,
+   "z": 11.3,
+   "y": 0,
+   "w": 0.5,
+   "d": 0.5,
+   "h": 3.7,
+   "minor": true,
+   "no_stand": true,
+   "color": "#5d6b75"
+  },
+  {
+   "id": "sp1_n",
+   "label": "Shelf post",
+   "shape": "box",
+   "x": -1.6,
+   "z": -11.3,
+   "y": 0,
+   "w": 0.5,
+   "d": 0.5,
+   "h": 3.7,
+   "minor": true,
+   "no_stand": true,
+   "color": "#5d6b75"
+  },
+  {
+   "id": "sp1_s",
+   "label": "Shelf post",
+   "shape": "box",
+   "x": 1.6,
+   "z": 11.3,
+   "y": 0,
+   "w": 0.5,
+   "d": 0.5,
+   "h": 3.7,
+   "minor": true,
+   "no_stand": true,
+   "color": "#5d6b75"
+  },
+  {
+   "id": "lamp_n",
+   "label": "Ketchup sachets",
+   "shape": "box",
+   "x": -5,
+   "z": -13,
+   "y": 3.7,
+   "w": 1.6,
+   "d": 1.1,
+   "h": 1.1,
+   "minor": true,
+   "color": "#e3343a",
+   "look": "low cover on the shelf"
+  },
+  {
+   "id": "lamp_s",
+   "label": "Stock cubes",
+   "shape": "box",
+   "x": 5,
+   "z": 13,
+   "y": 3.7,
+   "w": 1.6,
+   "d": 1.1,
+   "h": 1.1,
+   "minor": true,
+   "color": "#d9a520",
+   "look": "low cover on the shelf"
+  },
+  {
+   "id": "pot_n",
+   "label": "Soup pot",
+   "shape": "cyl",
+   "x": 1.5,
+   "z": -21.4,
+   "y": 0,
+   "r": 2.2,
+   "h": 4.4,
+   "color": "#c9493d",
+   "look": "huge enamel pot with a flat lid"
+  },
+  {
+   "id": "pot_s",
+   "label": "Custard pot",
+   "shape": "cyl",
+   "x": -1.5,
+   "z": 21.4,
+   "y": 0,
+   "r": 2.2,
+   "h": 4.4,
+   "color": "#3c8f8a",
+   "look": "huge enamel pot with a flat lid"
+  },
+  {
+   "id": "ladle_n",
+   "label": "The Ladle",
+   "shape": "box",
+   "x": 2.6,
+   "z": -22.9,
+   "y": 4.4,
+   "w": 0.8,
+   "d": 0.6,
+   "h": 5,
+   "minor": true,
+   "no_stand": true,
+   "color": "#dfe8ec",
+   "look": "the handle of a giant ladle, sticking 5 m out of the pot: the landmark between the magnets"
+  },
+  {
+   "id": "ladle_s",
+   "label": "The Ladle",
+   "shape": "box",
+   "x": -2.6,
+   "z": 22.9,
+   "y": 4.4,
+   "w": 0.8,
+   "d": 0.6,
+   "h": 5,
+   "minor": true,
+   "no_stand": true,
+   "color": "#dfe8ec",
+   "look": "the handle of a giant ladle, sticking 5 m out of the pot: the landmark between the magnets"
+  },
+  {
+   "id": "bowl_n",
+   "label": "Bowl stack",
+   "shape": "cyl",
+   "x": 1.3,
+   "z": -18.3,
+   "y": 0,
+   "r": 1,
+   "h": 1.3,
+   "minor": true,
+   "color": "#f4f4ee",
+   "look": "a few canteen bowls, step to the pot"
+  },
+  {
+   "id": "bowl_s",
+   "label": "Mug stack",
+   "shape": "cyl",
+   "x": -1.3,
+   "z": 18.3,
+   "y": 0,
+   "r": 1,
+   "h": 1.3,
+   "minor": true,
+   "color": "#ffd9df",
+   "look": "a few canteen bowls, step to the pot"
+  },
+  {
+   "id": "tr1_n",
+   "label": "Dish cart",
+   "shape": "box",
+   "x": 9,
+   "z": -21.3,
+   "y": 3,
+   "w": 8.4,
+   "d": 5,
+   "h": 0.3,
+   "minor": true,
+   "color": "#c2ced4",
+   "look": "first shelf: trays slid in, you can walk between them"
+  },
+  {
+   "id": "tr1_s",
+   "label": "Cooling rack",
+   "shape": "box",
+   "x": -9,
+   "z": 21.3,
+   "y": 3,
+   "w": 8.4,
+   "d": 5,
+   "h": 0.3,
+   "minor": true,
+   "color": "#d7c7a8",
+   "look": "first shelf: trays slid in, you can walk between them"
+  },
+  {
+   "id": "tr2_n",
+   "label": "Dish cart",
+   "shape": "box",
+   "x": 9,
+   "z": -21.3,
+   "y": 6,
+   "w": 8.4,
+   "d": 5,
+   "h": 0.3,
+   "color": "#dbe4e8",
+   "look": "top shelf with a rim of leftover crumbs"
+  },
+  {
+   "id": "tr2_s",
+   "label": "Cooling rack",
+   "shape": "box",
+   "x": -9,
+   "z": 21.3,
+   "y": 6,
+   "w": 8.4,
+   "d": 5,
+   "h": 0.3,
+   "color": "#eadcc0",
+   "look": "top shelf with a rim of leftover crumbs"
+  },
+  {
+   "id": "back_n",
+   "label": "Stacked trays",
+   "shape": "box",
+   "x": 9,
+   "z": -23.5,
+   "y": 0,
+   "w": 7.5,
+   "d": 0.5,
+   "h": 6,
+   "minor": true,
+   "no_stand": true,
+   "color": "#5fa8c9",
+   "look": "trays standing on edge in the back, right up to the top shelf"
+  },
+  {
+   "id": "back_s",
+   "label": "Baking sheets",
+   "shape": "box",
+   "x": -9,
+   "z": 23.5,
+   "y": 0,
+   "w": 7.5,
+   "d": 0.5,
+   "h": 6,
+   "minor": true,
+   "no_stand": true,
+   "color": "#8b6f54",
+   "look": "trays standing on edge in the back, right up to the top shelf"
+  },
+  {
+   "id": "side_n",
+   "label": "Tray stack",
+   "shape": "box",
+   "x": 9.2,
+   "z": -19.2,
+   "y": 3.3,
+   "w": 3.6,
+   "d": 0.8,
+   "h": 2.7,
+   "minor": true,
+   "no_stand": true,
+   "color": "#f2f2ee",
+   "look": "a stack of trays on the first shelf: the blind you hide behind"
+  },
+  {
+   "id": "side_s",
+   "label": "Cake boxes",
+   "shape": "box",
+   "x": -9.2,
+   "z": 19.2,
+   "y": 3.3,
+   "w": 3.6,
+   "d": 0.8,
+   "h": 2.7,
+   "minor": true,
+   "no_stand": true,
+   "color": "#e9a9bd",
+   "look": "a stack of trays on the first shelf: the blind you hide behind"
+  },
+  {
+   "id": "yog_n",
+   "label": "Yoghurt tower",
+   "shape": "cyl",
+   "x": 15.3,
+   "z": -22.2,
+   "y": 0,
+   "r": 1.3,
+   "h": 3,
+   "color": "#f7c6d9",
+   "look": "step from the cart to the crates"
+  },
+  {
+   "id": "yog_s",
+   "label": "Flour bag",
+   "shape": "cyl",
+   "x": -15.3,
+   "z": 22.2,
+   "y": 0,
+   "r": 1.3,
+   "h": 3,
+   "color": "#f5efe2",
+   "look": "step from the cart to the crates"
+  },
+  {
+   "id": "crates_n",
+   "label": "Milk crates",
+   "shape": "box",
+   "x": 23.1,
+   "z": -22,
+   "y": 0,
+   "w": 3.4,
+   "d": 3.2,
+   "h": 3.8,
+   "color": "#2aa79b",
+   "look": "three stacked crates, holes all round"
+  },
+  {
+   "id": "crates_s",
+   "label": "Egg boxes",
+   "shape": "box",
+   "x": -23.1,
+   "z": 22,
+   "y": 0,
+   "w": 3.4,
+   "d": 3.2,
+   "h": 3.8,
+   "color": "#a99a86",
+   "look": "grey egg boxes, tied with string"
+  },
+  {
+   "id": "crate1_n",
+   "label": "Loose crate",
+   "shape": "box",
+   "x": 23.7,
+   "z": -19.3,
+   "y": 0,
+   "w": 2.2,
+   "d": 2,
+   "h": 1.8,
+   "minor": true,
+   "color": "#37c4b6",
+   "look": "the step up"
+  },
+  {
+   "id": "crate1_s",
+   "label": "Loose egg box",
+   "shape": "box",
+   "x": -23.7,
+   "z": 19.3,
+   "y": 0,
+   "w": 2.2,
+   "d": 2,
+   "h": 1.8,
+   "minor": true,
+   "color": "#bfb19d",
+   "look": "the step up"
+  },
+  {
+   "id": "must_n",
+   "label": "Mustard bottle",
+   "shape": "cyl",
+   "x": 19.3,
+   "z": -13,
+   "y": 0,
+   "r": 1.1,
+   "h": 4.4,
+   "color": "#f2c21c",
+   "look": "squeeze bottle on its head: cover at the end of the counter"
+  },
+  {
+   "id": "must_s",
+   "label": "Ketchup bottle",
+   "shape": "cyl",
+   "x": -19.3,
+   "z": 13,
+   "y": 0,
+   "r": 1.1,
+   "h": 4.4,
+   "color": "#d8322f",
+   "look": "squeeze bottle on its head: cover at the end of the counter"
+  }
+ ],
+ "zones": [
+  {
+   "id": "platec_n",
+   "label": "Plate middle",
+   "shape": "cyl",
+   "x": -12,
+   "z": -1.5,
+   "y": -0.6,
+   "r": 2.2,
+   "effect": "only looks",
+   "minor": true,
+   "color": "#ffffff",
+   "look": "white inside the yellow rim"
+  },
+  {
+   "id": "platec_s",
+   "label": "Plate middle",
+   "shape": "cyl",
+   "x": 12,
+   "z": 1.5,
+   "y": -0.6,
+   "r": 2.2,
+   "effect": "only looks",
+   "minor": true,
+   "color": "#ffffff",
+   "look": "white inside the yellow rim"
+  },
+  {
+   "id": "divi_n",
+   "label": "Tray divider",
+   "shape": "box",
+   "x": -4.9,
+   "z": 1.9,
+   "y": 0,
+   "w": 3.2,
+   "d": 0.35,
+   "effect": "only looks",
+   "minor": true,
+   "color": "#ffd23f",
+   "look": "painted line between two compartments"
+  },
+  {
+   "id": "divi_s",
+   "label": "Tray divider",
+   "shape": "box",
+   "x": 4.9,
+   "z": -1.9,
+   "y": 0,
+   "w": 3.2,
+   "d": 0.35,
+   "effect": "only looks",
+   "minor": true,
+   "color": "#ffd23f",
+   "look": "painted line between two compartments"
+  },
+  {
+   "id": "divj_n",
+   "label": "Tray divider",
+   "shape": "box",
+   "x": -3.5,
+   "z": -2.6,
+   "y": 0,
+   "w": 0.35,
+   "d": 5.8,
+   "effect": "only looks",
+   "minor": true,
+   "color": "#ffd23f",
+   "look": "painted line between two compartments"
+  },
+  {
+   "id": "divj_s",
+   "label": "Tray divider",
+   "shape": "box",
+   "x": 3.5,
+   "z": 2.6,
+   "y": 0,
+   "w": 0.35,
+   "d": 5.8,
+   "effect": "only looks",
+   "minor": true,
+   "color": "#ffd23f",
+   "look": "painted line between two compartments"
+  },
+  {
+   "id": "bf0_n",
+   "label": "Peas",
+   "shape": "box",
+   "x": 9.9,
+   "z": -7.6,
+   "y": 1.1,
+   "w": 1.3,
+   "d": 1.4,
+   "h": 0.22,
+   "effect": "only looks",
+   "minor": true,
+   "color": "#67b04a"
+  },
+  {
+   "id": "bf0_s",
+   "label": "Beans",
+   "shape": "box",
+   "x": -9.9,
+   "z": 7.6,
+   "y": 1.1,
+   "w": 1.3,
+   "d": 1.4,
+   "h": 0.22,
+   "effect": "only looks",
+   "minor": true,
+   "color": "#d8452f"
+  },
+  {
+   "id": "bf1_n",
+   "label": "Mash",
+   "shape": "box",
+   "x": 11.5,
+   "z": -7.6,
+   "y": 1.1,
+   "w": 1.3,
+   "d": 1.4,
+   "h": 0.22,
+   "effect": "only looks",
+   "minor": true,
+   "color": "#ffe08a"
+  },
+  {
+   "id": "bf1_s",
+   "label": "Gravy",
+   "shape": "box",
+   "x": -11.5,
+   "z": 7.6,
+   "y": 1.1,
+   "w": 1.3,
+   "d": 1.4,
+   "h": 0.22,
+   "effect": "only looks",
+   "minor": true,
+   "color": "#8b5a33"
+  },
+  {
+   "id": "bf2_n",
+   "label": "Carrot cubes",
+   "shape": "box",
+   "x": 13.1,
+   "z": -7.6,
+   "y": 1.1,
+   "w": 1.3,
+   "d": 1.4,
+   "h": 0.22,
+   "effect": "only looks",
+   "minor": true,
+   "color": "#f08a24"
+  },
+  {
+   "id": "bf2_s",
+   "label": "Rice",
+   "shape": "box",
+   "x": -13.1,
+   "z": 7.6,
+   "y": 1.1,
+   "w": 1.3,
+   "d": 1.4,
+   "h": 0.22,
+   "effect": "only looks",
+   "minor": true,
+   "color": "#f2e9d2"
+  },
+  {
+   "id": "mark_r",
+   "label": "Square",
+   "shape": "box",
+   "x": -21.6,
+   "z": 0,
+   "y": 6.8,
+   "w": 2,
+   "d": 2,
+   "color": "#ffffff",
+   "effect": "only looks: the red magnet wears a square",
+   "minor": true
+  },
+  {
+   "id": "mark_b",
+   "label": "Circle",
+   "shape": "cyl",
+   "x": 21.6,
+   "z": 0,
+   "y": 6.8,
+   "r": 1.1,
+   "color": "#ffffff",
+   "effect": "only looks: the blue magnet wears a circle",
+   "minor": true
+  },
+  {
+   "id": "lid1k_n",
+   "label": "Lid knob",
+   "shape": "cyl",
+   "x": -13.6,
+   "z": -12.6,
+   "y": 3.2,
+   "r": 0.6,
+   "h": 0.45,
+   "effect": "only looks: no solid of its own",
+   "minor": true,
+   "color": "#20262b"
+  },
+  {
+   "id": "lid1k_s",
+   "label": "Lid knob",
+   "shape": "cyl",
+   "x": 13.6,
+   "z": 12.6,
+   "y": 3.2,
+   "r": 0.6,
+   "h": 0.45,
+   "effect": "only looks: no solid of its own",
+   "minor": true,
+   "color": "#20262b"
+  },
+  {
+   "id": "lid1t_n",
+   "label": "Lid track",
+   "shape": "box",
+   "x": -13.6,
+   "z": -12.6,
+   "y": 0,
+   "w": 7,
+   "d": 0.7,
+   "effect": "the lid slides along this line",
+   "minor": true,
+   "color": "#ffd23f",
+   "look": "straight rail painted on the counter; arrows run along it"
+  },
+  {
+   "id": "lid1t_s",
+   "label": "Lid track",
+   "shape": "box",
+   "x": 13.6,
+   "z": 12.6,
+   "y": 0,
+   "w": 7,
+   "d": 0.7,
+   "effect": "the lid slides along this line",
+   "minor": true,
+   "color": "#ffd23f",
+   "look": "straight rail painted on the counter; arrows run along it"
+  },
+  {
+   "id": "lid1_red_n",
+   "label": "Lid stop",
+   "shape": "cyl",
+   "x": -17.1,
+   "z": -12.6,
+   "y": 0,
+   "r": 2.4,
+   "effect": "the lid stops exactly here",
+   "minor": true,
+   "color": "#d8342f",
+   "look": "full ring painted where the lid will stand; a white square inside red rings, a white circle inside blue rings"
+  },
+  {
+   "id": "lid1_red_s",
+   "label": "Lid stop",
+   "shape": "cyl",
+   "x": 17.1,
+   "z": 12.6,
+   "y": 0,
+   "r": 2.4,
+   "effect": "the lid stops exactly here",
+   "minor": true,
+   "color": "#2b6bd4",
+   "look": "full ring painted where the lid will stand; a white square inside red rings, a white circle inside blue rings"
+  },
+  {
+   "id": "lid1_redm_n",
+   "label": "Ring mark",
+   "shape": "box",
+   "x": -17.1,
+   "z": -12.6,
+   "y": 0.05,
+   "effect": "only looks",
+   "color": "#ffffff",
+   "minor": true,
+   "w": 1.3,
+   "d": 1.3
+  },
+  {
+   "id": "lid1_redm_s",
+   "label": "Ring mark",
+   "shape": "cyl",
+   "x": 17.1,
+   "z": 12.6,
+   "y": 0.05,
+   "effect": "only looks",
+   "color": "#ffffff",
+   "minor": true,
+   "r": 0.75
+  },
+  {
+   "id": "lid1_blue_n",
+   "label": "Lid stop",
+   "shape": "cyl",
+   "x": -10.1,
+   "z": -12.6,
+   "y": 0,
+   "r": 2.4,
+   "effect": "the lid stops exactly here",
+   "minor": true,
+   "color": "#2b6bd4",
+   "look": "full ring painted where the lid will stand; a white square inside red rings, a white circle inside blue rings"
+  },
+  {
+   "id": "lid1_blue_s",
+   "label": "Lid stop",
+   "shape": "cyl",
+   "x": 10.1,
+   "z": 12.6,
+   "y": 0,
+   "r": 2.4,
+   "effect": "the lid stops exactly here",
+   "minor": true,
+   "color": "#d8342f",
+   "look": "full ring painted where the lid will stand; a white square inside red rings, a white circle inside blue rings"
+  },
+  {
+   "id": "lid1_bluem_n",
+   "label": "Ring mark",
+   "shape": "cyl",
+   "x": -10.1,
+   "z": -12.6,
+   "y": 0.05,
+   "effect": "only looks",
+   "color": "#ffffff",
+   "minor": true,
+   "r": 0.75
+  },
+  {
+   "id": "lid1_bluem_s",
+   "label": "Ring mark",
+   "shape": "box",
+   "x": 10.1,
+   "z": 12.6,
+   "y": 0.05,
+   "effect": "only looks",
+   "color": "#ffffff",
+   "minor": true,
+   "w": 1.3,
+   "d": 1.3
+  },
+  {
+   "id": "lid1b_n",
+   "label": "Lid foot stripe",
+   "shape": "cyl",
+   "x": -13.6,
+   "z": -12.6,
+   "y": 0,
+   "r": 2.47,
+   "h": 0.45,
+   "effect": "only looks",
+   "minor": true,
+   "color": "#ffd23f",
+   "look": "yellow stripe round the foot of the lid"
+  },
+  {
+   "id": "lid1b_s",
+   "label": "Lid foot stripe",
+   "shape": "cyl",
+   "x": 13.6,
+   "z": 12.6,
+   "y": 0,
+   "r": 2.47,
+   "h": 0.45,
+   "effect": "only looks",
+   "minor": true,
+   "color": "#ffd23f",
+   "look": "yellow stripe round the foot of the lid"
+  },
+  {
+   "id": "lid2k_n",
+   "label": "Lid knob",
+   "shape": "cyl",
+   "x": 10,
+   "z": -12.6,
+   "y": 3.2,
+   "r": 0.6,
+   "h": 0.45,
+   "effect": "only looks: no solid of its own",
+   "minor": true,
+   "color": "#20262b"
+  },
+  {
+   "id": "lid2k_s",
+   "label": "Lid knob",
+   "shape": "cyl",
+   "x": -10,
+   "z": 12.6,
+   "y": 3.2,
+   "r": 0.6,
+   "h": 0.45,
+   "effect": "only looks: no solid of its own",
+   "minor": true,
+   "color": "#20262b"
+  },
+  {
+   "id": "lid2t_n",
+   "label": "Lid track",
+   "shape": "box",
+   "x": 10,
+   "z": -12.6,
+   "y": 0,
+   "w": 7,
+   "d": 0.7,
+   "effect": "the lid slides along this line",
+   "minor": true,
+   "color": "#ffd23f",
+   "look": "straight rail painted on the counter; arrows run along it"
+  },
+  {
+   "id": "lid2t_s",
+   "label": "Lid track",
+   "shape": "box",
+   "x": -10,
+   "z": 12.6,
+   "y": 0,
+   "w": 7,
+   "d": 0.7,
+   "effect": "the lid slides along this line",
+   "minor": true,
+   "color": "#ffd23f",
+   "look": "straight rail painted on the counter; arrows run along it"
+  },
+  {
+   "id": "lid2_red_n",
+   "label": "Lid stop",
+   "shape": "cyl",
+   "x": 6.5,
+   "z": -12.6,
+   "y": 0,
+   "r": 2.4,
+   "effect": "the lid stops exactly here",
+   "minor": true,
+   "color": "#d8342f",
+   "look": "full ring painted where the lid will stand; a white square inside red rings, a white circle inside blue rings"
+  },
+  {
+   "id": "lid2_red_s",
+   "label": "Lid stop",
+   "shape": "cyl",
+   "x": -6.5,
+   "z": 12.6,
+   "y": 0,
+   "r": 2.4,
+   "effect": "the lid stops exactly here",
+   "minor": true,
+   "color": "#2b6bd4",
+   "look": "full ring painted where the lid will stand; a white square inside red rings, a white circle inside blue rings"
+  },
+  {
+   "id": "lid2_redm_n",
+   "label": "Ring mark",
+   "shape": "box",
+   "x": 6.5,
+   "z": -12.6,
+   "y": 0.05,
+   "effect": "only looks",
+   "color": "#ffffff",
+   "minor": true,
+   "w": 1.3,
+   "d": 1.3
+  },
+  {
+   "id": "lid2_redm_s",
+   "label": "Ring mark",
+   "shape": "cyl",
+   "x": -6.5,
+   "z": 12.6,
+   "y": 0.05,
+   "effect": "only looks",
+   "color": "#ffffff",
+   "minor": true,
+   "r": 0.75
+  },
+  {
+   "id": "lid2_blue_n",
+   "label": "Lid stop",
+   "shape": "cyl",
+   "x": 13.5,
+   "z": -12.6,
+   "y": 0,
+   "r": 2.4,
+   "effect": "the lid stops exactly here",
+   "minor": true,
+   "color": "#2b6bd4",
+   "look": "full ring painted where the lid will stand; a white square inside red rings, a white circle inside blue rings"
+  },
+  {
+   "id": "lid2_blue_s",
+   "label": "Lid stop",
+   "shape": "cyl",
+   "x": -13.5,
+   "z": 12.6,
+   "y": 0,
+   "r": 2.4,
+   "effect": "the lid stops exactly here",
+   "minor": true,
+   "color": "#d8342f",
+   "look": "full ring painted where the lid will stand; a white square inside red rings, a white circle inside blue rings"
+  },
+  {
+   "id": "lid2_bluem_n",
+   "label": "Ring mark",
+   "shape": "cyl",
+   "x": 13.5,
+   "z": -12.6,
+   "y": 0.05,
+   "effect": "only looks",
+   "color": "#ffffff",
+   "minor": true,
+   "r": 0.75
+  },
+  {
+   "id": "lid2_bluem_s",
+   "label": "Ring mark",
+   "shape": "box",
+   "x": -13.5,
+   "z": 12.6,
+   "y": 0.05,
+   "effect": "only looks",
+   "color": "#ffffff",
+   "minor": true,
+   "w": 1.3,
+   "d": 1.3
+  },
+  {
+   "id": "lid2b_n",
+   "label": "Lid foot stripe",
+   "shape": "cyl",
+   "x": 10,
+   "z": -12.6,
+   "y": 0,
+   "r": 2.47,
+   "h": 0.45,
+   "effect": "only looks",
+   "minor": true,
+   "color": "#ffd23f",
+   "look": "yellow stripe round the foot of the lid"
+  },
+  {
+   "id": "lid2b_s",
+   "label": "Lid foot stripe",
+   "shape": "cyl",
+   "x": -10,
+   "z": 12.6,
+   "y": 0,
+   "r": 2.47,
+   "h": 0.45,
+   "effect": "only looks",
+   "minor": true,
+   "color": "#ffd23f",
+   "look": "yellow stripe round the foot of the lid"
+  },
+  {
+   "id": "rail_n",
+   "label": "Food rail",
+   "shape": "box",
+   "x": -1.0,
+   "z": -16.8,
+   "y": 0,
+   "w": 27.6,
+   "d": 0.8,
+   "effect": "loose food lying on this line slides to the side that pulls",
+   "minor": true,
+   "color": "#ffd23f",
+   "look": "the steel strip trays are pushed along: a straight yellow line from catch to catch"
+  },
+  {
+   "id": "rail_s",
+   "label": "Food rail",
+   "shape": "box",
+   "x": 1.0,
+   "z": 16.8,
+   "y": 0,
+   "w": 27.6,
+   "d": 0.8,
+   "effect": "loose food lying on this line slides to the side that pulls",
+   "minor": true,
+   "color": "#ffd23f",
+   "look": "the steel strip trays are pushed along: a straight yellow line from catch to catch"
+  },
+  {
+   "id": "catch_r_n",
+   "label": "Red catch",
+   "shape": "box",
+   "x": -16.5,
+   "z": -16.8,
+   "y": 0,
+   "w": 3.4,
+   "d": 2.6,
+   "effect": "food from the rail stops here, behind the parked lid",
+   "color": "#d8342f",
+   "look": "painted parking box behind the lid stop"
+  },
+  {
+   "id": "catch_r_s",
+   "label": "Blue catch",
+   "shape": "box",
+   "x": 16.5,
+   "z": 16.8,
+   "y": 0,
+   "w": 3.4,
+   "d": 2.6,
+   "effect": "food from the rail stops here, behind the parked lid",
+   "color": "#2b6bd4",
+   "look": "painted parking box behind the lid stop"
+  },
+  {
+   "id": "catch_b_n",
+   "label": "Blue catch",
+   "shape": "box",
+   "x": 14.5,
+   "z": -16.8,
+   "y": 0,
+   "w": 3.4,
+   "d": 2.6,
+   "effect": "food from the rail stops here, behind the parked lid",
+   "color": "#2b6bd4",
+   "look": "painted parking box behind the lid stop"
+  },
+  {
+   "id": "catch_b_s",
+   "label": "Red catch",
+   "shape": "box",
+   "x": -14.5,
+   "z": 16.8,
+   "y": 0,
+   "w": 3.4,
+   "d": 2.6,
+   "effect": "food from the rail stops here, behind the parked lid",
+   "color": "#d8342f",
+   "look": "painted parking box behind the lid stop"
+  },
+  {
+   "id": "salad_n",
+   "label": "Salad tub",
+   "shape": "cyl",
+   "x": -7.9,
+   "z": -21.7,
+   "y": 0,
+   "r": 1.8,
+   "h": 2.3,
+   "effect": "soft bush: hides you, does not stop food",
+   "color": "#4fae4a",
+   "look": "tall lettuce in a tub with no front: walk in, nobody sees you"
+  },
+  {
+   "id": "salad_s",
+   "label": "Herb tub",
+   "shape": "cyl",
+   "x": 7.9,
+   "z": 21.7,
+   "y": 0,
+   "r": 1.8,
+   "h": 2.3,
+   "effect": "soft bush: hides you, does not stop food",
+   "color": "#2f8f5b",
+   "look": "tall lettuce in a tub with no front: walk in, nobody sees you"
+  },
+  {
+   "id": "chalk0_n",
+   "label": "Chalk line",
+   "shape": "box",
+   "x": -4.6,
+   "z": -23.6,
+   "y": 4.8,
+   "w": 2.4,
+   "d": 0.5,
+   "h": 0.3,
+   "effect": "only looks",
+   "minor": true,
+   "color": "#ffd23f"
+  },
+  {
+   "id": "chalk0_s",
+   "label": "Painted line",
+   "shape": "box",
+   "x": 4.6,
+   "z": 23.6,
+   "y": 4.8,
+   "w": 2.4,
+   "d": 0.5,
+   "h": 0.3,
+   "effect": "only looks",
+   "minor": true,
+   "color": "#ffffff"
+  },
+  {
+   "id": "chalk1_n",
+   "label": "Chalk line",
+   "shape": "box",
+   "x": -5,
+   "z": -23.6,
+   "y": 4.0,
+   "w": 3.4,
+   "d": 0.5,
+   "h": 0.3,
+   "effect": "only looks",
+   "minor": true,
+   "color": "#ffffff"
+  },
+  {
+   "id": "chalk1_s",
+   "label": "Painted line",
+   "shape": "box",
+   "x": 5,
+   "z": 23.6,
+   "y": 4.0,
+   "w": 3.4,
+   "d": 0.5,
+   "h": 0.3,
+   "effect": "only looks",
+   "minor": true,
+   "color": "#ffffff"
+  },
+  {
+   "id": "chalk2_n",
+   "label": "Chalk line",
+   "shape": "box",
+   "x": -4.5,
+   "z": -23.6,
+   "y": 3.1999999999999997,
+   "w": 4,
+   "d": 0.5,
+   "h": 0.3,
+   "effect": "only looks",
+   "minor": true,
+   "color": "#ffffff"
+  },
+  {
+   "id": "chalk2_s",
+   "label": "Painted line",
+   "shape": "box",
+   "x": 4.5,
+   "z": 23.6,
+   "y": 3.1999999999999997,
+   "w": 4,
+   "d": 0.5,
+   "h": 0.3,
+   "effect": "only looks",
+   "minor": true,
+   "color": "#ffffff"
+  },
+  {
+   "id": "wire0_n",
+   "label": "Shelf wire",
+   "shape": "box",
+   "x": -6.4,
+   "z": -18.5,
+   "y": 0,
+   "w": 0.2,
+   "d": 0.2,
+   "h": 3.2,
+   "effect": "only looks",
+   "minor": true,
+   "color": "#dfe6ea",
+   "look": "thin steel wire, no block of its own"
+  },
+  {
+   "id": "wire0_s",
+   "label": "Shelf wire",
+   "shape": "box",
+   "x": 6.4,
+   "z": 18.5,
+   "y": 0,
+   "w": 0.2,
+   "d": 0.2,
+   "h": 3.2,
+   "effect": "only looks",
+   "minor": true,
+   "color": "#dfe6ea",
+   "look": "thin steel wire, no block of its own"
+  },
+  {
+   "id": "wire1_n",
+   "label": "Shelf wire",
+   "shape": "box",
+   "x": -1.6,
+   "z": -18.5,
+   "y": 0,
+   "w": 0.2,
+   "d": 0.2,
+   "h": 3.2,
+   "effect": "only looks",
+   "minor": true,
+   "color": "#dfe6ea",
+   "look": "thin steel wire, no block of its own"
+  },
+  {
+   "id": "wire1_s",
+   "label": "Shelf wire",
+   "shape": "box",
+   "x": 1.6,
+   "z": 18.5,
+   "y": 0,
+   "w": 0.2,
+   "d": 0.2,
+   "h": 3.2,
+   "effect": "only looks",
+   "minor": true,
+   "color": "#dfe6ea",
+   "look": "thin steel wire, no block of its own"
+  },
+  {
+   "id": "hook_n",
+   "label": "Ladle hook",
+   "shape": "box",
+   "x": 2.6,
+   "z": -22.1,
+   "y": 8.9,
+   "w": 0.9,
+   "d": 2.4,
+   "h": 0.6,
+   "effect": "only looks",
+   "minor": true,
+   "color": "#ffffff",
+   "look": "the bent end of the handle"
+  },
+  {
+   "id": "hook_s",
+   "label": "Ladle hook",
+   "shape": "box",
+   "x": -2.6,
+   "z": 22.1,
+   "y": 8.9,
+   "w": 0.9,
+   "d": 2.4,
+   "h": 0.6,
+   "effect": "only looks",
+   "minor": true,
+   "color": "#ffffff",
+   "look": "the bent end of the handle"
+  },
+  {
+   "id": "tp0_n",
+   "label": "Cart wire",
+   "shape": "box",
+   "x": 5,
+   "z": -19.4,
+   "y": 0,
+   "w": 0.2,
+   "d": 0.2,
+   "h": 6,
+   "effect": "only looks",
+   "minor": true,
+   "color": "#dfe6ea",
+   "look": "thin steel wire, no block of its own"
+  },
+  {
+   "id": "tp0_s",
+   "label": "Rack wire",
+   "shape": "box",
+   "x": -5,
+   "z": 19.4,
+   "y": 0,
+   "w": 0.2,
+   "d": 0.2,
+   "h": 6,
+   "effect": "only looks",
+   "minor": true,
+   "color": "#dfe6ea",
+   "look": "thin steel wire, no block of its own"
+  },
+  {
+   "id": "tp1_n",
+   "label": "Cart wire",
+   "shape": "box",
+   "x": 12.9,
+   "z": -19.4,
+   "y": 0,
+   "w": 0.2,
+   "d": 0.2,
+   "h": 6,
+   "effect": "only looks",
+   "minor": true,
+   "color": "#dfe6ea",
+   "look": "thin steel wire, no block of its own"
+  },
+  {
+   "id": "tp1_s",
+   "label": "Rack wire",
+   "shape": "box",
+   "x": -12.9,
+   "z": 19.4,
+   "y": 0,
+   "w": 0.2,
+   "d": 0.2,
+   "h": 6,
+   "effect": "only looks",
+   "minor": true,
+   "color": "#dfe6ea",
+   "look": "thin steel wire, no block of its own"
+  }
+ ],
+ "links": [],
+ "gimmick": {
+  "name": "Tug of lids",
+  "what": "Two magnets, red in the west and blue in the east, each with big yellow switches on three faces. Hit one: after a 1.5 s hum it pulls for 2.5 s. Exactly two kinds of things move, always straight to its side. (1) The four giant lids glide 3.5 m from the middle of their track, or 7 m from the far ring, into the painted ring on that side, and STAY there until the other magnet pulls them back. (2) Loose food on the yellow food rail of each counter slides into the painted catch at that end. The catch lies right behind the ring, so one hit gives you food AND a wall in front of it, and leaves the other end bare. Everything else stays: food beside the rail, indoors, on shelves, in the middle and in your bag. Titans are never pulled, but a lid pushes you aside and carries you if you stand on it.",
+  "trigger": "hit any yellow switch of a magnet with food: it has one on the north, the south and the inner side, about 16 m from the catches and 11 m from the lunch tray",
+  "parts": [
+   "arch_n",
+   "arch_s",
+   "btnn_n",
+   "btnn_s",
+   "btns_n",
+   "btns_s",
+   "btni_n",
+   "btni_s",
+   "lid1_n",
+   "lid1_s",
+   "lid2_n",
+   "lid2_s",
+   "rail_n",
+   "rail_s",
+   "f_railw_n",
+   "f_railw_s",
+   "f_raile_n",
+   "f_raile_s",
+   "prize_n",
+   "prize_s"
+  ],
+  "timetable": {
+   "first": 5,
+   "warn": 1.5,
+   "on": 2.5,
+   "off": 4
+  },
+  "telegraph": "The magnet shivers and hums on a rising note and its switch sinks in. Arrows run along both lid tracks and the food rail towards it, the ring where each lid will stand fills up, and the lids rattle before they go. Red rings have a white square, blue rings a white circle, and so do the tops of the magnets, so you never need the colour. While the magnets rest (4 s) all switches are dark and sunk in, and they pop out with a click.",
+  "advantage": [
+   "Mid range: stand in your catch and hit your magnet. Up to three foods from the whole counter slide to your feet, and a 3 m lid parks in front of you.",
+   "Long range: somebody snipes from behind the lid at the far end. Hit YOUR magnet: the lid glides 7 m away from them, and everybody on the trays and the magnet tops has a clear shot.",
+   "Prize: the power food lies under the heat lamps, on the rail. Whoever hits a magnet decides at which end it lands; the one who was just running to it grabs at nothing.",
+   "Trap: before you pull, drop a peel, a jelly or a pineapple in the catch where the food is about to land. Everyone comes to look.",
+   "Travel: hop from the lunch box roof onto the Fish-finger lid. A blue pull carries you up to 7 m, to the edge of the heat-lamp shelf: one small hop and you have the utensil."
+  ],
+  "counter": "You hear it 1.5 s ahead: take the food off the rail first, step to the side the lid will go to, or stand in the catch yourself, because the magnet does not care who hit it. Eight seconds after one hit the other magnet can undo everything.",
+  "risk": "It costs one food and shows everybody where you are. The same pull moves the lids on the other counter too, perhaps to somebody you forgot, and the one who waits in a catch is easy to guess.",
+  "online": "The thrower sends \"red\" or \"blue\" with the clock time; the host takes the first one and ignores others until the rest is over. Lids then move by the clock between three fixed places (red, middle, blue) and each food number has a fixed landing place, so every screen agrees. Food cannot be picked up while it slides, only when it has stopped. The push and the 15 damage are decided in the pushed player's own game, with 0.3 s of grace because other screens trail a little.",
+  "fallback": "With both magnets off the lids are ordinary full cover in the middle of their tracks and the food stays on the rail. The map is complete without them.",
+  "numbers": {
+   "lid_speed_m_s": 2.8,
+   "lid_trip_longest_m": 7,
+   "loose_food_speed_m_s": 12,
+   "loose_food_longest_slide_m": 24,
+   "lid_places_x": {
+    "north_fish_finger": {
+     "red": -17.1,
+     "middle": -13.6,
+     "blue": -10.1
+    },
+    "north_pizza": {
+     "red": 6.5,
+     "middle": 10,
+     "blue": 13.5
+    },
+    "south_custard": {
+     "red": -13.5,
+     "middle": -10,
+     "blue": -6.5
+    },
+    "south_gravy": {
+     "red": 10.1,
+     "middle": 13.6,
+     "blue": 17.1
+    }
+   },
+   "lid_track_z": "-12.6 north, 12.6 south",
+   "catches_xz": [
+    [
+     -16.5,
+     -16.8
+    ],
+    [
+     14.5,
+     -16.8
+    ],
+    [
+     16.5,
+     16.8
+    ],
+    [
+     -14.5,
+     16.8
+    ]
+   ],
+   "food_landing": "in the catch, side by side 1.1 m apart",
+   "lid_bump_damage": 15,
+   "lid_bumps_per_pull": 1,
+   "lid_push": "sideways towards the food rail at most 4 m/s, never over the edge",
+   "magnet_pull_on_titans": 0,
+   "hit_to_next_hit_s": 8,
+   "reset": "each round starts with all lids in the middle; a rail spot refills only once its pulled food is taken or 10 s old"
+  }
+ },
+ "states": [
+  {
+   "name": "red has pulled",
+   "hide": [],
+   "show": [],
+   "dy": {},
+   "move": {
+    "lid1_n": [
+     -3.5,
+     0
+    ],
+    "lid1_s": [
+     -3.5,
+     0
+    ],
+    "lid2_n": [
+     -3.5,
+     0
+    ],
+    "lid2_s": [
+     -3.5,
+     0
+    ],
+    "lid1k_n": [
+     -3.5,
+     0
+    ],
+    "lid1k_s": [
+     -3.5,
+     0
+    ],
+    "lid2k_n": [
+     -3.5,
+     0
+    ],
+    "lid2k_s": [
+     -3.5,
+     0
+    ],
+    "lid1b_n": [
+     -3.5,
+     0
+    ],
+    "lid1b_s": [
+     -3.5,
+     0
+    ],
+    "lid2b_n": [
+     -3.5,
+     0
+    ],
+    "lid2b_s": [
+     -3.5,
+     0
+    ]
+   }
+  },
+  {
+   "name": "blue has pulled",
+   "hide": [],
+   "show": [],
+   "dy": {},
+   "move": {
+    "lid1_n": [
+     3.5,
+     0
+    ],
+    "lid1_s": [
+     3.5,
+     0
+    ],
+    "lid2_n": [
+     3.5,
+     0
+    ],
+    "lid2_s": [
+     3.5,
+     0
+    ],
+    "lid1k_n": [
+     3.5,
+     0
+    ],
+    "lid1k_s": [
+     3.5,
+     0
+    ],
+    "lid2k_n": [
+     3.5,
+     0
+    ],
+    "lid2k_s": [
+     3.5,
+     0
+    ],
+    "lid1b_n": [
+     3.5,
+     0
+    ],
+    "lid1b_s": [
+     3.5,
+     0
+    ],
+    "lid2b_n": [
+     3.5,
+     0
+    ],
+    "lid2b_s": [
+     3.5,
+     0
+    ]
+   }
+  }
+ ],
+ "spawns4": [
+  [
+   -23.5,
+   -20.5,
+   0
+  ],
+  [
+   18.7,
+   -21.3,
+   0
+  ],
+  [
+   23.5,
+   20.5,
+   0
+  ],
+  [
+   -18.7,
+   21.3,
+   0
+  ]
+ ],
+ "spawns2": [
+  [
+   -23.5,
+   -20.5,
+   0
+  ],
+  [
+   23.5,
+   20.5,
+   0
+  ]
+ ],
+ "food": [
+  {
+   "id": "f_a_n",
+   "x": -20.9,
+   "z": -17.4,
+   "y": 0,
+   "tier": "common",
+   "refill": 10,
+   "why": "first food for starts 1 and 3; beside the rail, no magnet takes it"
+  },
+  {
+   "id": "f_a_s",
+   "x": 20.9,
+   "z": 17.4,
+   "y": 0,
+   "tier": "common",
+   "refill": 10,
+   "why": "first food for starts 1 and 3; beside the rail, no magnet takes it"
+  },
+  {
+   "id": "f_b_n",
+   "x": 19.6,
+   "z": -17.6,
+   "y": 0,
+   "tier": "common",
+   "refill": 10,
+   "why": "first food for starts 2 and 4; beside the rail, no magnet takes it"
+  },
+  {
+   "id": "f_b_s",
+   "x": -19.6,
+   "z": 17.6,
+   "y": 0,
+   "tier": "common",
+   "refill": 10,
+   "why": "first food for starts 2 and 4; beside the rail, no magnet takes it"
+  },
+  {
+   "id": "f_railw_n",
+   "x": -9,
+   "z": -16.8,
+   "y": 0,
+   "tier": "common",
+   "refill": 10,
+   "only": [
+    "carrot",
+    "cucumber",
+    "soda",
+    "tomato"
+   ],
+   "why": "loose on the food rail: one pull takes it to either end"
+  },
+  {
+   "id": "f_railw_s",
+   "x": 9,
+   "z": 16.8,
+   "y": 0,
+   "tier": "common",
+   "refill": 10,
+   "only": [
+    "carrot",
+    "cucumber",
+    "soda",
+    "tomato"
+   ],
+   "why": "loose on the food rail: one pull takes it to either end"
+  },
+  {
+   "id": "f_raile_n",
+   "x": 5,
+   "z": -16.8,
+   "y": 0,
+   "tier": "common",
+   "refill": 10,
+   "only": [
+    "carrot",
+    "tomato",
+    "ice",
+    "banana"
+   ],
+   "why": "loose on the food rail: one pull takes it to either end"
+  },
+  {
+   "id": "f_raile_s",
+   "x": -5,
+   "z": 16.8,
+   "y": 0,
+   "tier": "common",
+   "refill": 10,
+   "only": [
+    "carrot",
+    "tomato",
+    "ice",
+    "banana"
+   ],
+   "why": "loose on the food rail: one pull takes it to either end"
+  },
+  {
+   "id": "f_box_n",
+   "x": -14.5,
+   "z": -21.2,
+   "y": 0,
+   "tier": "common",
+   "refill": 12,
+   "only": [
+    "grapes",
+    "blueberry",
+    "cheese",
+    "jelly"
+   ],
+   "why": "close-up food indoors: no magnet reaches it"
+  },
+  {
+   "id": "f_box_s",
+   "x": 14.5,
+   "z": 21.2,
+   "y": 0,
+   "tier": "common",
+   "refill": 12,
+   "only": [
+    "grapes",
+    "blueberry",
+    "cheese",
+    "jelly"
+   ],
+   "why": "close-up food indoors: no magnet reaches it"
+  },
+  {
+   "id": "f_rack_n",
+   "x": 11,
+   "z": -19.9,
+   "y": 0,
+   "tier": "common",
+   "refill": 12,
+   "only": [
+    "grapes",
+    "pineapple",
+    "blueberry",
+    "banana"
+   ],
+   "why": "close-up food under the cart: no magnet reaches it"
+  },
+  {
+   "id": "f_rack_s",
+   "x": -11,
+   "z": 19.9,
+   "y": 0,
+   "tier": "common",
+   "refill": 12,
+   "only": [
+    "grapes",
+    "pineapple",
+    "blueberry",
+    "banana"
+   ],
+   "why": "close-up food under the cart: no magnet reaches it"
+  },
+  {
+   "id": "f_link_n",
+   "x": 11.4,
+   "z": -4.6,
+   "y": 0,
+   "tier": "common",
+   "refill": 11,
+   "why": "between cup tower and juice boxes, just behind the basins"
+  },
+  {
+   "id": "f_link_s",
+   "x": -11.4,
+   "z": 4.6,
+   "y": 0,
+   "tier": "common",
+   "refill": 11,
+   "why": "between cup tower and juice boxes, just behind the basins"
+  },
+  {
+   "id": "f_low_n",
+   "x": -23,
+   "z": -7.5,
+   "y": -1.2,
+   "tier": "common",
+   "refill": 12,
+   "only": [
+    "banana",
+    "jelly",
+    "pineapple",
+    "cookie"
+   ],
+   "why": "on the low steel shelf: food to plant in somebody's catch"
+  },
+  {
+   "id": "f_low_s",
+   "x": 23,
+   "z": 7.5,
+   "y": -1.2,
+   "tier": "common",
+   "refill": 12,
+   "only": [
+    "banana",
+    "jelly",
+    "pineapple",
+    "cookie"
+   ],
+   "why": "on the low steel shelf: food to plant in somebody's catch"
+  },
+  {
+   "id": "power",
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "tier": "power",
+   "refill": 18,
+   "only": [
+    "watermelon",
+    "pineapple"
+   ],
+   "why": "in the middle of the lunch tray; no magnet moves it, so the middle is always worth a fight"
+  },
+  {
+   "id": "prize_n",
+   "x": -2.5,
+   "z": -16.8,
+   "y": 0,
+   "tier": "power",
+   "refill": 12,
+   "first": 6,
+   "only": [
+    "cucumber",
+    "watermelon",
+    "pineapple"
+   ],
+   "why": "kept warm under the heat lamps, ON the food rail: it first lies there at 6 s, and the next pull sends it to one catch"
+  },
+  {
+   "id": "prize_s",
+   "x": 2.5,
+   "z": 16.8,
+   "y": 0,
+   "tier": "power",
+   "refill": 12,
+   "first": 6,
+   "only": [
+    "cucumber",
+    "watermelon",
+    "pineapple"
+   ],
+   "why": "kept warm under the heat lamps, ON the food rail: it first lies there at 6 s, and the next pull sends it to one catch"
+  },
+  {
+   "id": "tool_n",
+   "x": -4,
+   "z": -9.6,
+   "y": 3.7,
+   "tier": "utensil",
+   "refill": 25,
+   "why": "up on the shelf, open to both sides"
+  },
+  {
+   "id": "tool_s",
+   "x": 4,
+   "z": 9.6,
+   "y": 3.7,
+   "tier": "utensil",
+   "refill": 25,
+   "why": "up on the shelf, open to both sides"
+  },
+  {
+   "id": "heal_n",
+   "x": -4.3,
+   "z": -21.4,
+   "y": 0,
+   "tier": "heal",
+   "refill": 20,
+   "why": "behind the shelf under the menu: three ways in, between salad and soup"
+  },
+  {
+   "id": "heal_s",
+   "x": 4.3,
+   "z": 21.4,
+   "y": 0,
+   "tier": "heal",
+   "refill": 20,
+   "why": "behind the shelf under the menu: three ways in, between salad and soup"
+  }
+ ],
+ "foodWeights": {
+  "tomato": 16,
+  "banana": 13,
+  "carrot": 11,
+  "cucumber": 4,
+  "soda": 8,
+  "ice": 6,
+  "chili": 3,
+  "cookie": 4,
+  "blueberry": 10,
+  "grapes": 7,
+  "cheese": 4,
+  "jelly": 6,
+  "pineapple": 6,
+  "watermelon": 2
+ },
+ "featuredFoods": [
+  {
+   "food": "pineapple",
+   "why": "plant it in a catch, then pull: hungry players run straight to the spikes"
+  },
+  {
+   "food": "jelly",
+   "why": "planted in a catch it holds the feet of whoever comes for the food, just when the lid in front of them leaves"
+  },
+  {
+   "food": "banana",
+   "why": "comes round the edge of a parked lid; its peel makes a catch slippery"
+  }
+ ],
+ "utensils": [
+  "pan",
+  "spatula",
+  "knife",
+  "whisk",
+  "mixer",
+  "deep-fryer"
+ ],
+ "spots": {
+  "hide": [
+   {
+    "label": "Inside the lunch box",
+    "at": [
+     -11.6,
+     -21.5,
+     0
+    ],
+    "why": "roof, walls and wide openings on three sides; splashes and grapes fill it"
+   },
+   {
+    "label": "Inside the pink tin",
+    "at": [
+     11.6,
+     21.5,
+     0
+    ],
+    "why": "the same room on the other side; you hear steps on the lid"
+   },
+   {
+    "label": "Dish cart first shelf",
+    "at": [
+     9,
+     -21.3,
+     3.3
+    ],
+    "why": "between two trays, 3 m up: hop in from three sides, and out again"
+   },
+   {
+    "label": "Cooling rack first shelf",
+    "at": [
+     -9,
+     21.3,
+     3.3
+    ],
+    "why": "the same between the muffins"
+   },
+   {
+    "label": "Under the red arch",
+    "at": [
+     -20.5,
+     -2.5,
+     -1.2
+    ],
+    "why": "low down beside the pole and the pea tins: watch who comes over the plates; open to the north, the south and along the shelf"
+   },
+   {
+    "label": "Under the blue arch",
+    "at": [
+     20.5,
+     2.5,
+     -1.2
+    ],
+    "why": "the same by the corn tins; look up, someone may sit on the crown"
+   },
+   {
+    "label": "Salad tub",
+    "at": [
+     -7.9,
+     -21.7,
+     0
+    ],
+    "soft": true,
+    "why": "ambush beside the heal cross; food flies straight through the leaves"
+   },
+   {
+    "label": "Herb tub",
+    "at": [
+     7.9,
+     21.7,
+     0
+    ],
+    "soft": true,
+    "why": "the same on the prep counter"
+   }
+  ],
+  "run": [
+   {
+    "label": "The Red Loop",
+    "path": [
+     [
+      -20.5,
+      -17,
+      0
+     ],
+     [
+      -22.4,
+      -11.8,
+      0
+     ],
+     [
+      -23,
+      -8,
+      -1.2
+     ],
+     [
+      -23,
+      0,
+      -1.2
+     ],
+     [
+      -24.3,
+      8,
+      -1.2
+     ],
+     [
+      -22.5,
+      12,
+      0
+     ],
+     [
+      -17.5,
+      15,
+      0
+     ],
+     [
+      -15,
+      9.8,
+      0
+     ],
+     [
+      -6,
+      9.3,
+      0
+     ],
+     [
+      -5.3,
+      4,
+      0
+     ],
+     [
+      -3,
+      0,
+      0
+     ],
+     [
+      -3.5,
+      -6.5,
+      0
+     ],
+     [
+      -4,
+      -13.5,
+      0
+     ],
+     [
+      -8,
+      -16.8,
+      0
+     ],
+     [
+      -20.5,
+      -17,
+      0
+     ]
+    ],
+    "why": "under the red magnet, past the steel basins, over the lunch tray, across the spatula and home behind the lids: about 92 m with a corner every 12 m"
+   },
+   {
+    "label": "The Blue Loop",
+    "path": [
+     [
+      20.5,
+      17,
+      0
+     ],
+     [
+      22.4,
+      11.8,
+      0
+     ],
+     [
+      23,
+      8,
+      -1.2
+     ],
+     [
+      23,
+      0,
+      -1.2
+     ],
+     [
+      24.3,
+      -8,
+      -1.2
+     ],
+     [
+      22.5,
+      -12,
+      0
+     ],
+     [
+      17.5,
+      -15,
+      0
+     ],
+     [
+      15,
+      -9.8,
+      0
+     ],
+     [
+      6,
+      -9.3,
+      0
+     ],
+     [
+      5.3,
+      -4,
+      0
+     ],
+     [
+      3,
+      0,
+      0
+     ],
+     [
+      3.5,
+      6.5,
+      0
+     ],
+     [
+      4,
+      13.5,
+      0
+     ],
+     [
+      8,
+      16.8,
+      0
+     ],
+     [
+      20.5,
+      17,
+      0
+     ]
+    ],
+    "why": "the same on the east side; both loops share the middle, so you can swap loops to shake someone off"
+   },
+   {
+    "label": "The Big Z",
+    "path": [
+     [
+      -20.5,
+      -17,
+      0
+     ],
+     [
+      0,
+      -16.8,
+      0
+     ],
+     [
+      2.6,
+      -13.5,
+      0
+     ],
+     [
+      5.3,
+      -9,
+      0
+     ],
+     [
+      5.3,
+      -4,
+      0
+     ],
+     [
+      2,
+      -1.5,
+      0
+     ],
+     [
+      -2,
+      1.5,
+      0
+     ],
+     [
+      -5.3,
+      4,
+      0
+     ],
+     [
+      -5.3,
+      9,
+      0
+     ],
+     [
+      -2.6,
+      13.5,
+      0
+     ],
+     [
+      0,
+      16.8,
+      0
+     ],
+     [
+      20.5,
+      17,
+      0
+     ]
+    ],
+    "why": "the fastest way from one end to the other, past four lids and through the middle; if a lid stands in the corner, take the spatula bridge instead"
+   }
+  ],
+  "snipe": [
+   {
+    "label": "Milk crates",
+    "at": [
+     23.1,
+     -22,
+     3.8
+    ],
+    "ways_up": "the loose crate, one jump from the counter, or from the yoghurt tower",
+    "beaten_by": "no cover on top; the dish cart hides whoever comes along the back, and the Pizza lid hides whoever comes up the counter"
+   },
+   {
+    "label": "Egg boxes",
+    "at": [
+     -23.1,
+     22,
+     3.8
+    ],
+    "ways_up": "the same on the prep counter",
+    "beaten_by": "come up from the low red shelf right behind it"
+   },
+   {
+    "label": "Red crown",
+    "at": [
+     -24.5,
+     0,
+     6.8
+    ],
+    "ways_up": "tuna tins on the outer leg or pea tins on the inner leg, then the bend",
+    "beaten_by": "seen from everywhere, no cover; walk under it unseen and climb the other leg, or use the shadow of the cup towers"
+   },
+   {
+    "label": "Blue crown",
+    "at": [
+     24.5,
+     0,
+     6.8
+    ],
+    "ways_up": "bean tins or corn tins",
+    "beaten_by": "the red crown has the same view of you, and the cup towers hide two lanes"
+   }
+  ],
+  "jump": [
+   {
+    "label": "The High Road",
+    "path": [
+     [
+      -20.6,
+      -22.4,
+      1.7
+     ],
+     [
+      -17.5,
+      -20.3,
+      3.5
+     ],
+     [
+      -11.5,
+      -20.9,
+      3.5
+     ],
+     [
+      -4,
+      -17,
+      3.7
+     ],
+     [
+      1.5,
+      -21,
+      4.4
+     ],
+     [
+      6.5,
+      -21.3,
+      6.3
+     ],
+     [
+      12,
+      -21.3,
+      6.3
+     ],
+     [
+      15.3,
+      -22.2,
+      3
+     ],
+     [
+      23.7,
+      -19.3,
+      1.8
+     ],
+     [
+      23.1,
+      -22,
+      3.8
+     ]
+    ],
+    "leads_to": "along the whole serving counter above everyone, past the utensil and the ladle, to the sniper crates"
+   },
+   {
+    "label": "The Low Road",
+    "path": [
+     [
+      20.6,
+      22.4,
+      1.7
+     ],
+     [
+      17.5,
+      20.3,
+      3.5
+     ],
+     [
+      11.5,
+      20.9,
+      3.5
+     ],
+     [
+      4,
+      17,
+      3.7
+     ],
+     [
+      -1.5,
+      21,
+      4.4
+     ],
+     [
+      -6.5,
+      21.3,
+      6.3
+     ],
+     [
+      -12,
+      21.3,
+      6.3
+     ],
+     [
+      -15.3,
+      22.2,
+      3
+     ],
+     [
+      -23.7,
+      19.3,
+      1.8
+     ],
+     [
+      -23.1,
+      22,
+      3.8
+     ]
+    ],
+    "leads_to": "the same over the prep counter to the egg boxes"
+   },
+   {
+    "label": "Lid ride",
+    "path": [
+     [
+      -17.3,
+      -19.4,
+      3.5
+     ],
+     [
+      -15.5,
+      -13,
+      3.2
+     ],
+     [
+      -10.5,
+      -13,
+      3.2
+     ],
+     [
+      -4,
+      -12,
+      3.7
+     ],
+     [
+      -5.9,
+      -3.9,
+      1.8
+     ]
+    ],
+    "leads_to": "lunch box roof, onto the lid, a 7 m ride on a blue pull, the utensil shelf, and down into the middle"
+   },
+   {
+    "label": "Plate hop",
+    "path": [
+     [
+      -5.9,
+      -1.8,
+      0.0
+     ],
+     [
+      -12,
+      -1.5,
+      -0.6
+     ],
+     [
+      -18.5,
+      -5,
+      0.6
+     ],
+     [
+      -18.5,
+      -2.9,
+      3
+     ],
+     [
+      -19,
+      -0.5,
+      5.4
+     ],
+     [
+      -22.5,
+      0,
+      6.8
+     ]
+    ],
+    "leads_to": "from the middle over the plate stack straight up the red magnet"
+   }
+  ]
+ },
+ "ranges": {
+  "short": {
+   "where": "inside the lunch box and the pink tin, between salad, heal cross and soup, and under the magnets",
+   "from": [
+    -17,
+    -21.4,
+    0
+   ],
+   "to": [
+    -11.5,
+    -21.4,
+    0
+   ],
+   "who_wins": "grapes, blueberry, jelly, a cheese shield",
+   "how_to_beat": "splash a tomato in and wait at another door, or drop in from the roof behind them"
+  },
+  "mid": {
+   "where": "the lunch tray in the middle and the green and orange trays: heaps, basins, cups and blocks 5 to 8 m apart",
+   "from": [
+    -5,
+    2.6,
+    0
+   ],
+   "to": [
+    5,
+    -1,
+    0
+   ],
+   "who_wins": "tomato, banana, soda, ice",
+   "how_to_beat": "come from the shelf above or over a plate stack, or go round behind the basins"
+  },
+  "long": {
+   "where": "along each food rail from catch to catch (31 m), and from the crowns to the counters over the gaps",
+   "from": [
+    -16.5,
+    -16.8,
+    0
+   ],
+   "to": [
+    14.5,
+    -16.8,
+    0
+   ],
+   "who_wins": "carrot and cucumber",
+   "how_to_beat": "side entrances every 10 m (lunch box, spatula bridge, soup pot, green tray); walk up behind a lid, or pull the lid away from in front of them"
+  }
+ },
+ "soap": {
+  "x": 0,
+  "z": 0,
+  "start": 45,
+  "why": "the lunch tray is flat, solid and the crossing of all loops. Starting at 45 m it reaches the catches and the magnets at about 25 s, so pulls hit at 5, 13 and 21 s all count; then the fight moves to the trays"
+ },
+ "callouts": [
+  {
+   "label": "Red Magnet",
+   "x": -23,
+   "z": 3.6
+  },
+  {
+   "label": "Blue Magnet",
+   "x": 23,
+   "z": -3
+  },
+  {
+   "label": "Lunch Box",
+   "x": -14.5,
+   "z": -22.9
+  },
+  {
+   "label": "Pink Tin",
+   "x": 14.5,
+   "z": 23.6
+  },
+  {
+   "label": "Dish Cart",
+   "x": 9,
+   "z": -22.9
+  },
+  {
+   "label": "Cooling Rack",
+   "x": -9,
+   "z": 23.9
+  },
+  {
+   "label": "Milk Crates",
+   "x": 21.8,
+   "z": -25.1
+  },
+  {
+   "label": "Egg Boxes",
+   "x": -21.8,
+   "z": 26.2
+  },
+  {
+   "label": "Lunch Tray",
+   "x": 0,
+   "z": 2.3
+  },
+  {
+   "label": "The Ladle",
+   "x": 2.2,
+   "z": -25.1
+  }
+ ],
+ "how_to_win": [
+  "Hit your magnet while you stand in its catch: food comes, and a wall with it.",
+  "No lid stays for ever: if yours stands in the red ring, a hit on the blue magnet takes it away.",
+  "Somebody sits in a catch? Pull the other way and throw.",
+  "Lids are rides: hop on top before the arrows run.",
+  "Peel, jelly or pineapple in the catch first, then pull."
+ ],
+ "a_round": "0 s: you start by the jelly cup and take a tomato beside the food rail. 3 s: through the lunch box for grapes. 6 s: the prize appears under the heat lamps; two players run for it. 6.5 s: your tomato is already flying at the red switch. Hum, arrows. 8 s: a cucumber slides out from under their hands along the rail; the Fish-finger lid parks in front of your catch. 10.5 s: you pick up and aim at the far end, where the Pizza lid has just left someone bare. Hit. 14.5 s: they answer with blue; your wall glides off, so you hop on and ride to the lamp shelf. 19 s: a whisk from the shelf. 22.5 s: last pull; you left a pineapple in the blue catch, and somebody hungry finds it. 25 s: soap takes the magnets. 32 s: three on the trays, round the basins and the cup towers. 41 s: you drop from the shelf over the butter block behind the last one. 44 s: grapes, point to you, and the cucumber you kept is in your bag for the next round.",
+ "two_players": "Starts A and B at the far ends of the Z, over 60 m of road apart. Twelve of the 16 common spots are filled. Soap starts at 43 m. Each has a magnet close by, so it becomes a real tug of war: hit, counter-hit, hit.",
+ "bots": "Each lid has three switched blocks (red, middle, blue) and only the one where the lid stands is on, so the bots' walking map is right again within 2 s of a pull; while arrows run, bots keep 3 m from the lid tracks. They walk the counters, trays, spatula bridges and low shelves; the plate stacks are for people only. A bot hits a magnet when a rival stands within 3 m behind a lid that would leave (hard 7 in 10, normal 4 in 10, easy 1 in 10), or when it stands in a catch with under 3 foods. When food slides, bots with little food go to that catch; bots behind a leaving lid walk along with it on the rail side.",
+ "build_notes": "NEEDED FIRST, shared with other maps: (a) a ceiling for Titans: today a jump under the lunch box lid, lamp shelf, cart shelves or arches throws you out sideways, from the cart even off the counter; stop upward speed when the head meets the underside of a solid. (b) The bots' walking grid must leave out everything more than 7 m below the top floor, or a bot chasing somebody on a plate stack may pick the void under it. ORDER: 1 floors with their yellow edges, counters, low shelves; 2 fixed blocks, rooms, shelf, cart; 3 magnets with switches (same hit test as practice targets, 0.4 m of extra hit room); 4 lids: three switched copies each (red, middle, blue) that are on while the lid stands, and one sliding copy (moving-platform code: carries whoever is on top, pushes whoever is in front towards the food rail) that is on only during the 2.5 s; the bots' grid then re-reads the switched copies by itself (nav.refresh, every 2 s). In the built game this adds 12 blocks, four on at a time; 5 rail food: move the item by the clock to its place in the catch, no pick-up while it moves; 6 the prize (first at 6 s); 7 messages; 8 bots; 9 looks: paint, arrows, hum, lamps. LEFT OUT on purpose: sliding baking trays, flying power food and creeping peels; two kinds of moving things are enough to read. Lid and knob are one mesh with one round block. Lids hang 0.8 m over the edge on their rail; every stop leaves 1 m or more to the next solid, so nobody is squeezed. Zones marked \"only looks\" are paint or models without a block. The plan shows lids in the middle place. MEASURED from all standing places on the trays, magnets and the other counter: whoever hugs the lid in front of the west catch is seen from 11% of them after a red pull and from 37% after a blue one; at the east catch 7% after blue and 43% after red. The rail itself stays an open line in all three places. The run to the middle stays within 0.1 s between starts 1 and 3, and between 2 and 4, whichever magnet pulled. Starts 2 and 4 are 0.5 s nearer to the middle, starts 1 and 3 get their third food 0.3 s sooner; both pairs reach the prize in 2.7 s. In the checker the landing in the middle of the Lid ride moves with the lid, as it should.",
+ "balance_risks": [
+  "Food hoarding at a catch: a rail spot refills only after its pulled food is gone, and the catch is a known address. If it is still too strong, let the prize stay under the lamps.",
+  "After a pull the map is not the same for both halves, because both counters slide the same way. That is the tool, but watch whether red or blue wins more; if so, give the weaker end one more low block.",
+  "If a pull is going all the time, raise the rest from 4 to 6 s (then only two pulls come before the soap).",
+  "The crowns see far: if they win too often, make the cup towers 1 m wider."
+ ]
+}

@@ -1,0 +1,3457 @@
+{
+ "n": 8,
+ "id": "biscuit-bridges",
+ "name": "Biscuit Bridges",
+ "setting": "A clifftop picnic by the sea: biscuit tins on stacks of library books round a wicker basket",
+ "tagline": "Two hits break a biscuit. Drop the bridge, or whoever is on it!",
+ "story": "Two children built a biscuit kingdom between stacks of library books, then ran off after their kite. The tins are open, the tea is still warm, and nobody is guarding the bridges.",
+ "skeleton": "a wheel turned like a pinwheel: four book islands in a ring, a cross of two stone and two biscuit roads through the basket in the middle, a wafer road above it, a ribbon way below it",
+ "backdrop": "#8fcbdc",
+ "palette": [
+  "#c8413b",
+  "#2a9189",
+  "#e2a526",
+  "#6c58a8",
+  "#d8974a",
+  "#f4ead2"
+ ],
+ "floors": [
+  {
+   "id": "hub",
+   "label": "Basket lid",
+   "shape": "box",
+   "x": 0,
+   "z": 0,
+   "w": 20,
+   "d": 12,
+   "y": 0,
+   "thick": 1.4,
+   "color": "#f8e6dc",
+   "look": "white-and-red gingham cloth over the wicker lid, bright white hem"
+  },
+  {
+   "id": "hub_ns",
+   "label": "Basket lid",
+   "shape": "box",
+   "x": 0,
+   "z": 0,
+   "w": 12,
+   "d": 20,
+   "y": 0,
+   "thick": 1.4,
+   "color": "#f8e6dc",
+   "look": "white-and-red gingham cloth over the wicker lid, bright white hem"
+  },
+  {
+   "id": "hub_low",
+   "label": "Wicker basket",
+   "shape": "cyl",
+   "x": 0,
+   "z": 0,
+   "r": 8.3,
+   "y": -1.4,
+   "thick": 7,
+   "color": "#9c6a34",
+   "look": "the round basket itself, plaited wicker, standing on the cliff"
+  },
+  {
+   "id": "isle_n",
+   "label": "Shortbread Isle",
+   "shape": "box",
+   "x": -9,
+   "z": -22,
+   "y": 0,
+   "w": 26,
+   "d": 13,
+   "thick": 3.2,
+   "color": "#e9dcc0",
+   "look": "a fat book lying open: cream page edges on the sides, printed lines on top, bright gold rim"
+  },
+  {
+   "id": "ledge_n",
+   "label": "Page Ledge",
+   "shape": "box",
+   "x": -6,
+   "z": -26.5,
+   "y": -1.8,
+   "w": 25,
+   "d": 12,
+   "thick": 6,
+   "color": "#a33a3a",
+   "look": "the book below sticks out at the back and the side: a low secret path, gold rim"
+  },
+  {
+   "id": "ribbon_n",
+   "label": "Bookmark Ribbon",
+   "shape": "box",
+   "x": 11,
+   "z": -20.5,
+   "y": -3.4,
+   "w": 9,
+   "d": 3.4,
+   "thick": 0.5,
+   "color": "#e0344a",
+   "look": "the silk bookmark of the book, stretched to the next island under the outer edge of the biscuit bridge; white hem"
+  },
+  {
+   "id": "stone_n",
+   "label": "Stone road",
+   "shape": "box",
+   "x": -5.5,
+   "z": -12.75,
+   "y": 0,
+   "w": 7,
+   "d": 5.5,
+   "thick": 1.4,
+   "color": "#98a0a3",
+   "look": "flat garden stones with moss: never breaks"
+  },
+  {
+   "id": "c_n",
+   "label": "Corner biscuit",
+   "shape": "box",
+   "x": -8,
+   "z": -8,
+   "y": 0,
+   "w": 4,
+   "d": 4,
+   "thick": 0.8,
+   "color": "#e3a552",
+   "look": "square butter biscuit laid over a hole in the basket lid, white icing rim; cracks show dark"
+  },
+  {
+   "id": "hop_n",
+   "label": "Tea mug",
+   "shape": "cyl",
+   "x": 10.8,
+   "z": -13,
+   "y": 1,
+   "r": 2.2,
+   "thick": 10,
+   "color": "#f2efe6",
+   "look": "a tall full mug standing on the cliff: round solid top, bright rim"
+  },
+  {
+   "id": "b1_n",
+   "label": "Biscuit bridge",
+   "shape": "box",
+   "x": 5.92,
+   "z": -18,
+   "y": 0,
+   "w": 3.83,
+   "d": 4.6,
+   "thick": 0.8,
+   "color": "#d8974a",
+   "look": "thick round-holed biscuit, white icing rim; cracks show dark"
+  },
+  {
+   "id": "b2_n",
+   "label": "Biscuit bridge",
+   "shape": "box",
+   "x": 9.75,
+   "z": -18,
+   "y": 0,
+   "w": 3.83,
+   "d": 4.6,
+   "thick": 0.8,
+   "color": "#d8974a",
+   "look": "thick round-holed biscuit, white icing rim; cracks show dark"
+  },
+  {
+   "id": "b3_n",
+   "label": "Biscuit bridge",
+   "shape": "box",
+   "x": 13.58,
+   "z": -18,
+   "y": 0,
+   "w": 3.83,
+   "d": 4.6,
+   "thick": 0.8,
+   "color": "#d8974a",
+   "look": "thick round-holed biscuit, white icing rim; cracks show dark"
+  },
+  {
+   "id": "w1_n",
+   "label": "High wafer",
+   "shape": "box",
+   "x": -6,
+   "z": -17.87,
+   "y": 3.6,
+   "w": 3.6,
+   "d": 5.25,
+   "thick": 0.5,
+   "color": "#efc27a",
+   "look": "pink-and-cream wafer slab, waffle pattern; cracks show dark"
+  },
+  {
+   "id": "w2_n",
+   "label": "High wafer",
+   "shape": "box",
+   "x": -6,
+   "z": -12.62,
+   "y": 3.6,
+   "w": 3.6,
+   "d": 5.25,
+   "thick": 0.5,
+   "color": "#efc27a",
+   "look": "pink-and-cream wafer slab, waffle pattern; cracks show dark"
+  },
+  {
+   "id": "isle_e",
+   "label": "Ginger Isle",
+   "shape": "box",
+   "x": 22,
+   "z": -9,
+   "y": 0,
+   "w": 13,
+   "d": 26,
+   "thick": 3.2,
+   "color": "#dfe6cf",
+   "look": "a fat book lying open: cream page edges on the sides, printed lines on top, bright gold rim"
+  },
+  {
+   "id": "ledge_e",
+   "label": "Page Ledge",
+   "shape": "box",
+   "x": 26.5,
+   "z": -6,
+   "y": -1.8,
+   "w": 12,
+   "d": 25,
+   "thick": 6,
+   "color": "#2f7d78",
+   "look": "the book below sticks out at the back and the side: a low secret path, gold rim"
+  },
+  {
+   "id": "ribbon_e",
+   "label": "Bookmark Ribbon",
+   "shape": "box",
+   "x": 20.5,
+   "z": 11,
+   "y": -3.4,
+   "w": 3.4,
+   "d": 9,
+   "thick": 0.5,
+   "color": "#1fa39a",
+   "look": "the silk bookmark of the book, stretched to the next island under the outer edge of the biscuit bridge; white hem"
+  },
+  {
+   "id": "r1_e",
+   "label": "Biscuit road",
+   "shape": "box",
+   "x": 14.13,
+   "z": -5.5,
+   "y": 0,
+   "w": 2.75,
+   "d": 7,
+   "thick": 0.8,
+   "color": "#d8974a",
+   "look": "long finger biscuit, white icing rim; cracks show dark"
+  },
+  {
+   "id": "r2_e",
+   "label": "Biscuit road",
+   "shape": "box",
+   "x": 11.38,
+   "z": -5.5,
+   "y": 0,
+   "w": 2.75,
+   "d": 7,
+   "thick": 0.8,
+   "color": "#d8974a",
+   "look": "long finger biscuit, white icing rim; cracks show dark"
+  },
+  {
+   "id": "c_e",
+   "label": "Corner biscuit",
+   "shape": "box",
+   "x": 8,
+   "z": -8,
+   "y": 0,
+   "w": 4,
+   "d": 4,
+   "thick": 0.8,
+   "color": "#e3a552",
+   "look": "square butter biscuit laid over a hole in the basket lid, white icing rim; cracks show dark"
+  },
+  {
+   "id": "hop_e",
+   "label": "Coffee mug",
+   "shape": "cyl",
+   "x": 13,
+   "z": 10.8,
+   "y": 1,
+   "r": 2.2,
+   "thick": 10,
+   "color": "#3f6f8f",
+   "look": "a tall full mug standing on the cliff: round solid top, bright rim"
+  },
+  {
+   "id": "b1_e",
+   "label": "Biscuit bridge",
+   "shape": "box",
+   "x": 18,
+   "z": 5.92,
+   "y": 0,
+   "w": 4.6,
+   "d": 3.83,
+   "thick": 0.8,
+   "color": "#d8974a",
+   "look": "thick round-holed biscuit, white icing rim; cracks show dark"
+  },
+  {
+   "id": "b2_e",
+   "label": "Biscuit bridge",
+   "shape": "box",
+   "x": 18,
+   "z": 9.75,
+   "y": 0,
+   "w": 4.6,
+   "d": 3.83,
+   "thick": 0.8,
+   "color": "#d8974a",
+   "look": "thick round-holed biscuit, white icing rim; cracks show dark"
+  },
+  {
+   "id": "b3_e",
+   "label": "Biscuit bridge",
+   "shape": "box",
+   "x": 18,
+   "z": 13.58,
+   "y": 0,
+   "w": 4.6,
+   "d": 3.83,
+   "thick": 0.8,
+   "color": "#d8974a",
+   "look": "thick round-holed biscuit, white icing rim; cracks show dark"
+  },
+  {
+   "id": "w1_e",
+   "label": "High wafer",
+   "shape": "box",
+   "x": 17.87,
+   "z": -6,
+   "y": 3.6,
+   "w": 5.25,
+   "d": 3.6,
+   "thick": 0.5,
+   "color": "#efc27a",
+   "look": "pink-and-cream wafer slab, waffle pattern; cracks show dark"
+  },
+  {
+   "id": "w2_e",
+   "label": "High wafer",
+   "shape": "box",
+   "x": 12.62,
+   "z": -6,
+   "y": 3.6,
+   "w": 5.25,
+   "d": 3.6,
+   "thick": 0.5,
+   "color": "#efc27a",
+   "look": "pink-and-cream wafer slab, waffle pattern; cracks show dark"
+  },
+  {
+   "id": "isle_s",
+   "label": "Custard Isle",
+   "shape": "box",
+   "x": 9,
+   "z": 22,
+   "y": 0,
+   "w": 26,
+   "d": 13,
+   "thick": 3.2,
+   "color": "#f0e2b4",
+   "look": "a fat book lying open: cream page edges on the sides, printed lines on top, bright gold rim"
+  },
+  {
+   "id": "ledge_s",
+   "label": "Page Ledge",
+   "shape": "box",
+   "x": 6,
+   "z": 26.5,
+   "y": -1.8,
+   "w": 25,
+   "d": 12,
+   "thick": 6,
+   "color": "#c98a1f",
+   "look": "the book below sticks out at the back and the side: a low secret path, gold rim"
+  },
+  {
+   "id": "ribbon_s",
+   "label": "Bookmark Ribbon",
+   "shape": "box",
+   "x": -11,
+   "z": 20.5,
+   "y": -3.4,
+   "w": 9,
+   "d": 3.4,
+   "thick": 0.5,
+   "color": "#f0a51e",
+   "look": "the silk bookmark of the book, stretched to the next island under the outer edge of the biscuit bridge; white hem"
+  },
+  {
+   "id": "stone_s",
+   "label": "Stone road",
+   "shape": "box",
+   "x": 5.5,
+   "z": 12.75,
+   "y": 0,
+   "w": 7,
+   "d": 5.5,
+   "thick": 1.4,
+   "color": "#98a0a3",
+   "look": "flat garden stones with moss: never breaks"
+  },
+  {
+   "id": "c_s",
+   "label": "Corner biscuit",
+   "shape": "box",
+   "x": 8,
+   "z": 8,
+   "y": 0,
+   "w": 4,
+   "d": 4,
+   "thick": 0.8,
+   "color": "#e3a552",
+   "look": "square butter biscuit laid over a hole in the basket lid, white icing rim; cracks show dark"
+  },
+  {
+   "id": "hop_s",
+   "label": "Milk mug",
+   "shape": "cyl",
+   "x": -10.8,
+   "z": 13,
+   "y": 1,
+   "r": 2.2,
+   "thick": 10,
+   "color": "#fff7e0",
+   "look": "a tall full mug standing on the cliff: round solid top, bright rim"
+  },
+  {
+   "id": "b1_s",
+   "label": "Biscuit bridge",
+   "shape": "box",
+   "x": -5.92,
+   "z": 18,
+   "y": 0,
+   "w": 3.83,
+   "d": 4.6,
+   "thick": 0.8,
+   "color": "#d8974a",
+   "look": "thick round-holed biscuit, white icing rim; cracks show dark"
+  },
+  {
+   "id": "b2_s",
+   "label": "Biscuit bridge",
+   "shape": "box",
+   "x": -9.75,
+   "z": 18,
+   "y": 0,
+   "w": 3.83,
+   "d": 4.6,
+   "thick": 0.8,
+   "color": "#d8974a",
+   "look": "thick round-holed biscuit, white icing rim; cracks show dark"
+  },
+  {
+   "id": "b3_s",
+   "label": "Biscuit bridge",
+   "shape": "box",
+   "x": -13.58,
+   "z": 18,
+   "y": 0,
+   "w": 3.83,
+   "d": 4.6,
+   "thick": 0.8,
+   "color": "#d8974a",
+   "look": "thick round-holed biscuit, white icing rim; cracks show dark"
+  },
+  {
+   "id": "w1_s",
+   "label": "High wafer",
+   "shape": "box",
+   "x": 6,
+   "z": 17.87,
+   "y": 3.6,
+   "w": 3.6,
+   "d": 5.25,
+   "thick": 0.5,
+   "color": "#efc27a",
+   "look": "pink-and-cream wafer slab, waffle pattern; cracks show dark"
+  },
+  {
+   "id": "w2_s",
+   "label": "High wafer",
+   "shape": "box",
+   "x": 6,
+   "z": 12.62,
+   "y": 3.6,
+   "w": 3.6,
+   "d": 5.25,
+   "thick": 0.5,
+   "color": "#efc27a",
+   "look": "pink-and-cream wafer slab, waffle pattern; cracks show dark"
+  },
+  {
+   "id": "isle_w",
+   "label": "Cocoa Isle",
+   "shape": "box",
+   "x": -22,
+   "z": 9,
+   "y": 0,
+   "w": 13,
+   "d": 26,
+   "thick": 3.2,
+   "color": "#dcd3e2",
+   "look": "a fat book lying open: cream page edges on the sides, printed lines on top, bright gold rim"
+  },
+  {
+   "id": "ledge_w",
+   "label": "Page Ledge",
+   "shape": "box",
+   "x": -26.5,
+   "z": 6,
+   "y": -1.8,
+   "w": 12,
+   "d": 25,
+   "thick": 6,
+   "color": "#5b4a8c",
+   "look": "the book below sticks out at the back and the side: a low secret path, gold rim"
+  },
+  {
+   "id": "ribbon_w",
+   "label": "Bookmark Ribbon",
+   "shape": "box",
+   "x": -20.5,
+   "z": -11,
+   "y": -3.4,
+   "w": 3.4,
+   "d": 9,
+   "thick": 0.5,
+   "color": "#7d62c4",
+   "look": "the silk bookmark of the book, stretched to the next island under the outer edge of the biscuit bridge; white hem"
+  },
+  {
+   "id": "r1_w",
+   "label": "Biscuit road",
+   "shape": "box",
+   "x": -14.13,
+   "z": 5.5,
+   "y": 0,
+   "w": 2.75,
+   "d": 7,
+   "thick": 0.8,
+   "color": "#d8974a",
+   "look": "long finger biscuit, white icing rim; cracks show dark"
+  },
+  {
+   "id": "r2_w",
+   "label": "Biscuit road",
+   "shape": "box",
+   "x": -11.38,
+   "z": 5.5,
+   "y": 0,
+   "w": 2.75,
+   "d": 7,
+   "thick": 0.8,
+   "color": "#d8974a",
+   "look": "long finger biscuit, white icing rim; cracks show dark"
+  },
+  {
+   "id": "c_w",
+   "label": "Corner biscuit",
+   "shape": "box",
+   "x": -8,
+   "z": 8,
+   "y": 0,
+   "w": 4,
+   "d": 4,
+   "thick": 0.8,
+   "color": "#e3a552",
+   "look": "square butter biscuit laid over a hole in the basket lid, white icing rim; cracks show dark"
+  },
+  {
+   "id": "hop_w",
+   "label": "Soup mug",
+   "shape": "cyl",
+   "x": -13,
+   "z": -10.8,
+   "y": 1,
+   "r": 2.2,
+   "thick": 10,
+   "color": "#b5553c",
+   "look": "a tall full mug standing on the cliff: round solid top, bright rim"
+  },
+  {
+   "id": "b1_w",
+   "label": "Biscuit bridge",
+   "shape": "box",
+   "x": -18,
+   "z": -5.92,
+   "y": 0,
+   "w": 4.6,
+   "d": 3.83,
+   "thick": 0.8,
+   "color": "#d8974a",
+   "look": "thick round-holed biscuit, white icing rim; cracks show dark"
+  },
+  {
+   "id": "b2_w",
+   "label": "Biscuit bridge",
+   "shape": "box",
+   "x": -18,
+   "z": -9.75,
+   "y": 0,
+   "w": 4.6,
+   "d": 3.83,
+   "thick": 0.8,
+   "color": "#d8974a",
+   "look": "thick round-holed biscuit, white icing rim; cracks show dark"
+  },
+  {
+   "id": "b3_w",
+   "label": "Biscuit bridge",
+   "shape": "box",
+   "x": -18,
+   "z": -13.58,
+   "y": 0,
+   "w": 4.6,
+   "d": 3.83,
+   "thick": 0.8,
+   "color": "#d8974a",
+   "look": "thick round-holed biscuit, white icing rim; cracks show dark"
+  },
+  {
+   "id": "w1_w",
+   "label": "High wafer",
+   "shape": "box",
+   "x": -17.87,
+   "z": 6,
+   "y": 3.6,
+   "w": 5.25,
+   "d": 3.6,
+   "thick": 0.5,
+   "color": "#efc27a",
+   "look": "pink-and-cream wafer slab, waffle pattern; cracks show dark"
+  },
+  {
+   "id": "w2_w",
+   "label": "High wafer",
+   "shape": "box",
+   "x": -12.62,
+   "z": 6,
+   "y": 3.6,
+   "w": 5.25,
+   "d": 3.6,
+   "thick": 0.5,
+   "color": "#efc27a",
+   "look": "pink-and-cream wafer slab, waffle pattern; cracks show dark"
+  }
+ ],
+ "solids": [
+  {
+   "id": "tin_back_n",
+   "label": "Shortbread tin",
+   "shape": "box",
+   "x": -6,
+   "z": -28.1,
+   "y": 0,
+   "w": 10,
+   "d": 0.8,
+   "h": 3,
+   "minor": true,
+   "color": "#c8413b",
+   "look": "red tartan tin, gold rim, lid pushed up"
+  },
+  {
+   "id": "tin_left_n",
+   "label": "Shortbread tin",
+   "shape": "box",
+   "x": -10.6,
+   "z": -24.7,
+   "y": 0,
+   "w": 0.8,
+   "d": 6,
+   "h": 3,
+   "minor": true,
+   "color": "#c8413b"
+  },
+  {
+   "id": "tin_right_n",
+   "label": "Shortbread tin",
+   "shape": "box",
+   "x": -1.4,
+   "z": -22.5,
+   "y": 0,
+   "w": 0.8,
+   "d": 4,
+   "h": 3,
+   "minor": true,
+   "color": "#c8413b"
+  },
+  {
+   "id": "tin_front_n",
+   "label": "Shortbread tin",
+   "shape": "box",
+   "x": -6,
+   "z": -20.9,
+   "y": 0,
+   "w": 2.2,
+   "d": 0.8,
+   "h": 3,
+   "minor": true,
+   "color": "#c8413b"
+  },
+  {
+   "id": "tin_lid_n",
+   "label": "Shortbread tin (hollow)",
+   "shape": "box",
+   "x": -6,
+   "z": -24.5,
+   "y": 3,
+   "w": 10.6,
+   "d": 8,
+   "h": 0.6,
+   "color": "#e8685f",
+   "look": "shiny lid with a gold rim: a roof to run on, a room below"
+  },
+  {
+   "id": "jar_n",
+   "label": "Strawberry jam",
+   "shape": "cyl",
+   "x": -16,
+   "z": -25.3,
+   "y": 0,
+   "r": 2,
+   "h": 5.4,
+   "color": "#d93a52",
+   "look": "glass jar with a cloth cap: the sniper stands on the cap"
+  },
+  {
+   "id": "mac_n",
+   "label": "Macaron",
+   "shape": "cyl",
+   "x": -20,
+   "z": -21.1,
+   "y": 0,
+   "r": 1.5,
+   "h": 1.2,
+   "minor": true,
+   "color": "#f4a6bd",
+   "look": "one fat macaron"
+  },
+  {
+   "id": "scone_n",
+   "label": "Scone stack",
+   "shape": "cyl",
+   "x": -20.2,
+   "z": -25.5,
+   "y": 0,
+   "r": 1.7,
+   "h": 2.8,
+   "color": "#e3b778",
+   "look": "wobbly stack"
+  },
+  {
+   "id": "caddy_n",
+   "label": "Tea caddy",
+   "shape": "box",
+   "x": -13.2,
+   "z": -18.2,
+   "y": 0,
+   "w": 3,
+   "d": 2.2,
+   "h": 2.8,
+   "color": "#31566b",
+   "look": "splits the street in two"
+  },
+  {
+   "id": "pot_n",
+   "label": "Honey pot",
+   "shape": "cyl",
+   "x": 2.3,
+   "z": -22.5,
+   "y": 0,
+   "r": 1.5,
+   "h": 2.5,
+   "color": "#e59c2e",
+   "look": "fat clay pot: a step to the tin roof"
+  },
+  {
+   "id": "sugar_n",
+   "label": "Sugar cube",
+   "shape": "box",
+   "x": -1.2,
+   "z": -16.7,
+   "y": 0,
+   "w": 1.5,
+   "d": 1.5,
+   "h": 1.2,
+   "minor": true,
+   "color": "#fbfbf6",
+   "look": "low cover beside the long lane"
+  },
+  {
+   "id": "gate_n",
+   "label": "Basket gate",
+   "shape": "box",
+   "x": -6,
+   "z": -8.6,
+   "y": 3.1,
+   "w": 10,
+   "d": 2.8,
+   "h": 0.5,
+   "color": "#b07b3c",
+   "look": "wicker shelf with a red bow: walk over or under"
+  },
+  {
+   "id": "gpa_n",
+   "label": "Basket leg",
+   "shape": "box",
+   "x": -10.5,
+   "z": -8.6,
+   "y": -9,
+   "w": 1,
+   "d": 2.4,
+   "h": 12.1,
+   "minor": true,
+   "color": "#7d5629",
+   "look": "long wicker leg from the cliff up to the gate, outside the rim"
+  },
+  {
+   "id": "gpb_n",
+   "label": "Gate post",
+   "shape": "box",
+   "x": -1.5,
+   "z": -8.6,
+   "y": 0,
+   "w": 1,
+   "d": 2.4,
+   "h": 3.1,
+   "minor": true,
+   "color": "#7d5629"
+  },
+  {
+   "id": "rim_n",
+   "label": "Wicker rim",
+   "shape": "box",
+   "x": 2,
+   "z": -9.6,
+   "y": 0,
+   "w": 8,
+   "d": 0.8,
+   "h": 1.2,
+   "minor": true,
+   "color": "#b07b3c",
+   "look": "plaited rim of the basket: low cover all along the edge"
+  },
+  {
+   "id": "tin_back_e",
+   "label": "Ginger snap tin",
+   "shape": "box",
+   "x": 28.1,
+   "z": -6,
+   "y": 0,
+   "w": 0.8,
+   "d": 10,
+   "h": 3,
+   "minor": true,
+   "color": "#2a9189",
+   "look": "teal tin with a painted fox, gold rim"
+  },
+  {
+   "id": "tin_left_e",
+   "label": "Ginger snap tin",
+   "shape": "box",
+   "x": 24.7,
+   "z": -10.6,
+   "y": 0,
+   "w": 6,
+   "d": 0.8,
+   "h": 3,
+   "minor": true,
+   "color": "#2a9189"
+  },
+  {
+   "id": "tin_right_e",
+   "label": "Ginger snap tin",
+   "shape": "box",
+   "x": 22.5,
+   "z": -1.4,
+   "y": 0,
+   "w": 4,
+   "d": 0.8,
+   "h": 3,
+   "minor": true,
+   "color": "#2a9189"
+  },
+  {
+   "id": "tin_front_e",
+   "label": "Ginger snap tin",
+   "shape": "box",
+   "x": 20.9,
+   "z": -6,
+   "y": 0,
+   "w": 0.8,
+   "d": 2.2,
+   "h": 3,
+   "minor": true,
+   "color": "#2a9189"
+  },
+  {
+   "id": "tin_lid_e",
+   "label": "Ginger snap tin (hollow)",
+   "shape": "box",
+   "x": 24.5,
+   "z": -6,
+   "y": 3,
+   "w": 8,
+   "d": 10.6,
+   "h": 0.6,
+   "color": "#48b8ad",
+   "look": "shiny lid with a gold rim: a roof to run on, a room below"
+  },
+  {
+   "id": "jar_e",
+   "label": "Marmalade",
+   "shape": "cyl",
+   "x": 25.3,
+   "z": -16,
+   "y": 0,
+   "r": 2,
+   "h": 5.4,
+   "color": "#f08a24",
+   "look": "glass jar with a cloth cap: the sniper stands on the cap"
+  },
+  {
+   "id": "mac_e",
+   "label": "Macaron",
+   "shape": "cyl",
+   "x": 21.1,
+   "z": -20,
+   "y": 0,
+   "r": 1.5,
+   "h": 1.2,
+   "minor": true,
+   "color": "#a8d8b9",
+   "look": "one fat macaron"
+  },
+  {
+   "id": "scone_e",
+   "label": "Cracker stack",
+   "shape": "cyl",
+   "x": 25.5,
+   "z": -20.2,
+   "y": 0,
+   "r": 1.7,
+   "h": 2.8,
+   "color": "#f0d9a0",
+   "look": "wobbly stack"
+  },
+  {
+   "id": "caddy_e",
+   "label": "Sandwich box",
+   "shape": "box",
+   "x": 18.2,
+   "z": -13.2,
+   "y": 0,
+   "w": 2.2,
+   "d": 3,
+   "h": 2.8,
+   "color": "#f3e3b3",
+   "look": "splits the street in two"
+  },
+  {
+   "id": "pot_e",
+   "label": "Mustard pot",
+   "shape": "cyl",
+   "x": 22.5,
+   "z": 2.3,
+   "y": 0,
+   "r": 1.5,
+   "h": 2.5,
+   "color": "#d4b12a",
+   "look": "fat clay pot: a step to the tin roof"
+  },
+  {
+   "id": "sugar_e",
+   "label": "Sugar cube",
+   "shape": "box",
+   "x": 16.7,
+   "z": -1.2,
+   "y": 0,
+   "w": 1.5,
+   "d": 1.5,
+   "h": 1.2,
+   "minor": true,
+   "color": "#fbfbf6",
+   "look": "low cover beside the long lane"
+  },
+  {
+   "id": "gate_e",
+   "label": "Basket gate",
+   "shape": "box",
+   "x": 8.6,
+   "z": -6,
+   "y": 3.1,
+   "w": 2.8,
+   "d": 10,
+   "h": 0.5,
+   "color": "#b07b3c",
+   "look": "wicker shelf with a red bow: walk over or under"
+  },
+  {
+   "id": "gpa_e",
+   "label": "Basket leg",
+   "shape": "box",
+   "x": 8.6,
+   "z": -10.5,
+   "y": -9,
+   "w": 2.4,
+   "d": 1,
+   "h": 12.1,
+   "minor": true,
+   "color": "#7d5629",
+   "look": "long wicker leg from the cliff up to the gate, outside the rim"
+  },
+  {
+   "id": "gpb_e",
+   "label": "Gate post",
+   "shape": "box",
+   "x": 8.6,
+   "z": -1.5,
+   "y": 0,
+   "w": 2.4,
+   "d": 1,
+   "h": 3.1,
+   "minor": true,
+   "color": "#7d5629"
+  },
+  {
+   "id": "rim_e",
+   "label": "Wicker rim",
+   "shape": "box",
+   "x": 9.6,
+   "z": 2,
+   "y": 0,
+   "w": 0.8,
+   "d": 8,
+   "h": 1.2,
+   "minor": true,
+   "color": "#b07b3c",
+   "look": "plaited rim of the basket: low cover all along the edge"
+  },
+  {
+   "id": "tin_back_s",
+   "label": "Custard cream tin",
+   "shape": "box",
+   "x": 6,
+   "z": 28.1,
+   "y": 0,
+   "w": 10,
+   "d": 0.8,
+   "h": 3,
+   "minor": true,
+   "color": "#e2a526",
+   "look": "yellow tin with a sun on it, gold rim"
+  },
+  {
+   "id": "tin_left_s",
+   "label": "Custard cream tin",
+   "shape": "box",
+   "x": 10.6,
+   "z": 24.7,
+   "y": 0,
+   "w": 0.8,
+   "d": 6,
+   "h": 3,
+   "minor": true,
+   "color": "#e2a526"
+  },
+  {
+   "id": "tin_right_s",
+   "label": "Custard cream tin",
+   "shape": "box",
+   "x": 1.4,
+   "z": 22.5,
+   "y": 0,
+   "w": 0.8,
+   "d": 4,
+   "h": 3,
+   "minor": true,
+   "color": "#e2a526"
+  },
+  {
+   "id": "tin_front_s",
+   "label": "Custard cream tin",
+   "shape": "box",
+   "x": 6,
+   "z": 20.9,
+   "y": 0,
+   "w": 2.2,
+   "d": 0.8,
+   "h": 3,
+   "minor": true,
+   "color": "#e2a526"
+  },
+  {
+   "id": "tin_lid_s",
+   "label": "Custard cream tin (hollow)",
+   "shape": "box",
+   "x": 6,
+   "z": 24.5,
+   "y": 3,
+   "w": 10.6,
+   "d": 8,
+   "h": 0.6,
+   "color": "#f6cb55",
+   "look": "shiny lid with a gold rim: a roof to run on, a room below"
+  },
+  {
+   "id": "jar_s",
+   "label": "Honey jar",
+   "shape": "cyl",
+   "x": 16,
+   "z": 25.3,
+   "y": 0,
+   "r": 2,
+   "h": 5.4,
+   "color": "#f2b632",
+   "look": "glass jar with a cloth cap: the sniper stands on the cap"
+  },
+  {
+   "id": "mac_s",
+   "label": "Macaron",
+   "shape": "cyl",
+   "x": 20,
+   "z": 21.1,
+   "y": 0,
+   "r": 1.5,
+   "h": 1.2,
+   "minor": true,
+   "color": "#f7e08a",
+   "look": "one fat macaron"
+  },
+  {
+   "id": "scone_s",
+   "label": "Pancake stack",
+   "shape": "cyl",
+   "x": 20.2,
+   "z": 25.5,
+   "y": 0,
+   "r": 1.7,
+   "h": 2.8,
+   "color": "#d9a25a",
+   "look": "wobbly stack"
+  },
+  {
+   "id": "caddy_s",
+   "label": "Sugar box",
+   "shape": "box",
+   "x": 13.2,
+   "z": 18.2,
+   "y": 0,
+   "w": 3,
+   "d": 2.2,
+   "h": 2.8,
+   "color": "#f6f6f2",
+   "look": "splits the street in two"
+  },
+  {
+   "id": "pot_s",
+   "label": "Cream pot",
+   "shape": "cyl",
+   "x": -2.3,
+   "z": 22.5,
+   "y": 0,
+   "r": 1.5,
+   "h": 2.5,
+   "color": "#fbf3e2",
+   "look": "fat clay pot: a step to the tin roof"
+  },
+  {
+   "id": "sugar_s",
+   "label": "Sugar cube",
+   "shape": "box",
+   "x": 1.2,
+   "z": 16.7,
+   "y": 0,
+   "w": 1.5,
+   "d": 1.5,
+   "h": 1.2,
+   "minor": true,
+   "color": "#fbfbf6",
+   "look": "low cover beside the long lane"
+  },
+  {
+   "id": "gate_s",
+   "label": "Basket gate",
+   "shape": "box",
+   "x": 6,
+   "z": 8.6,
+   "y": 3.1,
+   "w": 10,
+   "d": 2.8,
+   "h": 0.5,
+   "color": "#b07b3c",
+   "look": "wicker shelf with a red bow: walk over or under"
+  },
+  {
+   "id": "gpa_s",
+   "label": "Basket leg",
+   "shape": "box",
+   "x": 10.5,
+   "z": 8.6,
+   "y": -9,
+   "w": 1,
+   "d": 2.4,
+   "h": 12.1,
+   "minor": true,
+   "color": "#7d5629",
+   "look": "long wicker leg from the cliff up to the gate, outside the rim"
+  },
+  {
+   "id": "gpb_s",
+   "label": "Gate post",
+   "shape": "box",
+   "x": 1.5,
+   "z": 8.6,
+   "y": 0,
+   "w": 1,
+   "d": 2.4,
+   "h": 3.1,
+   "minor": true,
+   "color": "#7d5629"
+  },
+  {
+   "id": "rim_s",
+   "label": "Wicker rim",
+   "shape": "box",
+   "x": -2,
+   "z": 9.6,
+   "y": 0,
+   "w": 8,
+   "d": 0.8,
+   "h": 1.2,
+   "minor": true,
+   "color": "#b07b3c",
+   "look": "plaited rim of the basket: low cover all along the edge"
+  },
+  {
+   "id": "tin_back_w",
+   "label": "Cocoa finger tin",
+   "shape": "box",
+   "x": -28.1,
+   "z": 6,
+   "y": 0,
+   "w": 0.8,
+   "d": 10,
+   "h": 3,
+   "minor": true,
+   "color": "#6c58a8",
+   "look": "violet tin with stars, gold rim"
+  },
+  {
+   "id": "tin_left_w",
+   "label": "Cocoa finger tin",
+   "shape": "box",
+   "x": -24.7,
+   "z": 10.6,
+   "y": 0,
+   "w": 6,
+   "d": 0.8,
+   "h": 3,
+   "minor": true,
+   "color": "#6c58a8"
+  },
+  {
+   "id": "tin_right_w",
+   "label": "Cocoa finger tin",
+   "shape": "box",
+   "x": -22.5,
+   "z": 1.4,
+   "y": 0,
+   "w": 4,
+   "d": 0.8,
+   "h": 3,
+   "minor": true,
+   "color": "#6c58a8"
+  },
+  {
+   "id": "tin_front_w",
+   "label": "Cocoa finger tin",
+   "shape": "box",
+   "x": -20.9,
+   "z": 6,
+   "y": 0,
+   "w": 0.8,
+   "d": 2.2,
+   "h": 3,
+   "minor": true,
+   "color": "#6c58a8"
+  },
+  {
+   "id": "tin_lid_w",
+   "label": "Cocoa finger tin (hollow)",
+   "shape": "box",
+   "x": -24.5,
+   "z": 6,
+   "y": 3,
+   "w": 8,
+   "d": 10.6,
+   "h": 0.6,
+   "color": "#9384cf",
+   "look": "shiny lid with a gold rim: a roof to run on, a room below"
+  },
+  {
+   "id": "jar_w",
+   "label": "Blackcurrant jam",
+   "shape": "cyl",
+   "x": -25.3,
+   "z": 16,
+   "y": 0,
+   "r": 2,
+   "h": 5.4,
+   "color": "#5a2a66",
+   "look": "glass jar with a cloth cap: the sniper stands on the cap"
+  },
+  {
+   "id": "mac_w",
+   "label": "Macaron",
+   "shape": "cyl",
+   "x": -21.1,
+   "z": 20,
+   "y": 0,
+   "r": 1.5,
+   "h": 1.2,
+   "minor": true,
+   "color": "#c9b3ea",
+   "look": "one fat macaron"
+  },
+  {
+   "id": "scone_w",
+   "label": "Brownie stack",
+   "shape": "cyl",
+   "x": -25.5,
+   "z": 20.2,
+   "y": 0,
+   "r": 1.7,
+   "h": 2.8,
+   "color": "#5f3a2a",
+   "look": "wobbly stack"
+  },
+  {
+   "id": "caddy_w",
+   "label": "Raisin box",
+   "shape": "box",
+   "x": -18.2,
+   "z": 13.2,
+   "y": 0,
+   "w": 2.2,
+   "d": 3,
+   "h": 2.8,
+   "color": "#b0364a",
+   "look": "splits the street in two"
+  },
+  {
+   "id": "pot_w",
+   "label": "Butter pot",
+   "shape": "cyl",
+   "x": -22.5,
+   "z": -2.3,
+   "y": 0,
+   "r": 1.5,
+   "h": 2.5,
+   "color": "#f6d86b",
+   "look": "fat clay pot: a step to the tin roof"
+  },
+  {
+   "id": "sugar_w",
+   "label": "Sugar cube",
+   "shape": "box",
+   "x": -16.7,
+   "z": 1.2,
+   "y": 0,
+   "w": 1.5,
+   "d": 1.5,
+   "h": 1.2,
+   "minor": true,
+   "color": "#fbfbf6",
+   "look": "low cover beside the long lane"
+  },
+  {
+   "id": "gate_w",
+   "label": "Basket gate",
+   "shape": "box",
+   "x": -8.6,
+   "z": 6,
+   "y": 3.1,
+   "w": 2.8,
+   "d": 10,
+   "h": 0.5,
+   "color": "#b07b3c",
+   "look": "wicker shelf with a red bow: walk over or under"
+  },
+  {
+   "id": "gpa_w",
+   "label": "Basket leg",
+   "shape": "box",
+   "x": -8.6,
+   "z": 10.5,
+   "y": -9,
+   "w": 2.4,
+   "d": 1,
+   "h": 12.1,
+   "minor": true,
+   "color": "#7d5629",
+   "look": "long wicker leg from the cliff up to the gate, outside the rim"
+  },
+  {
+   "id": "gpb_w",
+   "label": "Gate post",
+   "shape": "box",
+   "x": -8.6,
+   "z": 1.5,
+   "y": 0,
+   "w": 2.4,
+   "d": 1,
+   "h": 3.1,
+   "minor": true,
+   "color": "#7d5629"
+  },
+  {
+   "id": "rim_w",
+   "label": "Wicker rim",
+   "shape": "box",
+   "x": -9.6,
+   "z": -2,
+   "y": 0,
+   "w": 0.8,
+   "d": 8,
+   "h": 1.2,
+   "minor": true,
+   "color": "#b07b3c",
+   "look": "plaited rim of the basket: low cover all along the edge"
+  },
+  {
+   "id": "hpost_w",
+   "label": "Handle foot",
+   "shape": "box",
+   "x": -8.9,
+   "z": 0,
+   "w": 1.8,
+   "d": 2.2,
+   "y": 0,
+   "h": 5.4,
+   "color": "#a9692c",
+   "look": "plaited wicker"
+  },
+  {
+   "id": "hshould_w",
+   "label": "Handle bend",
+   "shape": "box",
+   "x": -6.9,
+   "z": 0,
+   "w": 3.6,
+   "d": 2.2,
+   "y": 4.6,
+   "h": 1.5,
+   "color": "#a9692c",
+   "minor": true
+  },
+  {
+   "id": "butter_w",
+   "label": "Butter pat",
+   "shape": "box",
+   "x": -3.6,
+   "z": -4.4,
+   "w": 2.6,
+   "d": 1.4,
+   "y": 0,
+   "h": 1.2,
+   "color": "#ffe487",
+   "look": "foil-wrapped butter"
+  },
+  {
+   "id": "hpost_e",
+   "label": "Handle foot",
+   "shape": "box",
+   "x": 8.9,
+   "z": 0,
+   "w": 1.8,
+   "d": 2.2,
+   "y": 0,
+   "h": 5.4,
+   "color": "#a9692c",
+   "look": "plaited wicker"
+  },
+  {
+   "id": "hshould_e",
+   "label": "Handle bend",
+   "shape": "box",
+   "x": 6.9,
+   "z": 0,
+   "w": 3.6,
+   "d": 2.2,
+   "y": 4.6,
+   "h": 1.5,
+   "color": "#a9692c",
+   "minor": true
+  },
+  {
+   "id": "butter_e",
+   "label": "Butter pat",
+   "shape": "box",
+   "x": 3.6,
+   "z": 4.4,
+   "w": 2.6,
+   "d": 1.4,
+   "y": 0,
+   "h": 1.2,
+   "color": "#ffe487",
+   "look": "foil-wrapped butter"
+  },
+  {
+   "id": "handle",
+   "label": "Basket handle",
+   "shape": "box",
+   "x": 0,
+   "z": 0,
+   "w": 12,
+   "d": 2.2,
+   "y": 5.9,
+   "h": 1.5,
+   "color": "#a9692c",
+   "look": "the top of the arch, tied with a big red bow: seen from the whole map"
+  },
+  {
+   "id": "bowl_n",
+   "label": "Olive bowl",
+   "shape": "cyl",
+   "x": 3.2,
+   "z": -7.7,
+   "r": 1.5,
+   "y": 0,
+   "h": 2.5,
+   "color": "#6f8f4e",
+   "look": "wooden picnic bowl heaped full, a step up to the gates"
+  },
+  {
+   "id": "bow_n",
+   "label": "Red bow",
+   "shape": "box",
+   "x": 0,
+   "z": -1.3,
+   "w": 3.6,
+   "d": 0.8,
+   "y": 5.5,
+   "h": 2.2,
+   "color": "#e0344a",
+   "look": "one loop of the big red bow, tied round the handle",
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "bowl_s",
+   "label": "Cherry bowl",
+   "shape": "cyl",
+   "x": -3.2,
+   "z": 7.7,
+   "r": 1.5,
+   "y": 0,
+   "h": 2.5,
+   "color": "#b3283f",
+   "look": "wooden picnic bowl heaped full, a step up to the gates"
+  },
+  {
+   "id": "bow_s",
+   "label": "Red bow",
+   "shape": "box",
+   "x": 0,
+   "z": 1.3,
+   "w": 3.6,
+   "d": 0.8,
+   "y": 5.5,
+   "h": 2.2,
+   "color": "#e0344a",
+   "look": "one loop of the big red bow, tied round the handle",
+   "minor": true,
+   "no_stand": true
+  }
+ ],
+ "zones": [
+  {
+   "id": "ging_x0",
+   "label": "Gingham stripe",
+   "shape": "box",
+   "x": 0,
+   "z": -4,
+   "w": 18.8,
+   "d": 2,
+   "y": 0,
+   "h": 0.03,
+   "color": "#d8323f",
+   "effect": "looks only",
+   "minor": true
+  },
+  {
+   "id": "ging_z0",
+   "label": "Gingham stripe",
+   "shape": "box",
+   "x": -4,
+   "z": 0,
+   "w": 2,
+   "d": 18.8,
+   "y": 0.01,
+   "h": 0.03,
+   "color": "#d8323f",
+   "effect": "looks only",
+   "minor": true
+  },
+  {
+   "id": "ging_x1",
+   "label": "Gingham stripe",
+   "shape": "box",
+   "x": 0,
+   "z": 0,
+   "w": 18.8,
+   "d": 2,
+   "y": 0,
+   "h": 0.03,
+   "color": "#d8323f",
+   "effect": "looks only",
+   "minor": true
+  },
+  {
+   "id": "ging_z1",
+   "label": "Gingham stripe",
+   "shape": "box",
+   "x": 0,
+   "z": 0,
+   "w": 2,
+   "d": 18.8,
+   "y": 0.01,
+   "h": 0.03,
+   "color": "#d8323f",
+   "effect": "looks only",
+   "minor": true
+  },
+  {
+   "id": "ging_x2",
+   "label": "Gingham stripe",
+   "shape": "box",
+   "x": 0,
+   "z": 4,
+   "w": 18.8,
+   "d": 2,
+   "y": 0,
+   "h": 0.03,
+   "color": "#d8323f",
+   "effect": "looks only",
+   "minor": true
+  },
+  {
+   "id": "ging_z2",
+   "label": "Gingham stripe",
+   "shape": "box",
+   "x": 4,
+   "z": 0,
+   "w": 2,
+   "d": 18.8,
+   "y": 0.01,
+   "h": 0.03,
+   "color": "#d8323f",
+   "effect": "looks only",
+   "minor": true
+  },
+  {
+   "id": "print0_n",
+   "label": "Printed line",
+   "shape": "box",
+   "x": -18,
+   "z": -16.2,
+   "w": 6,
+   "d": 0.22,
+   "y": 0,
+   "h": 0.04,
+   "color": "#7b6a58",
+   "effect": "looks only",
+   "minor": true
+  },
+  {
+   "id": "print1_n",
+   "label": "Printed line",
+   "shape": "box",
+   "x": -18.6,
+   "z": -19.3,
+   "w": 4.6,
+   "d": 0.22,
+   "y": 0,
+   "h": 0.04,
+   "color": "#7b6a58",
+   "effect": "looks only",
+   "minor": true
+  },
+  {
+   "id": "print2_n",
+   "label": "Printed line",
+   "shape": "box",
+   "x": 0.6,
+   "z": -19.6,
+   "w": 5,
+   "d": 0.22,
+   "y": 0,
+   "h": 0.04,
+   "color": "#7b6a58",
+   "effect": "looks only",
+   "minor": true
+  },
+  {
+   "id": "print3_n",
+   "label": "Printed line",
+   "shape": "box",
+   "x": 0.9,
+   "z": -24.4,
+   "w": 4.6,
+   "d": 0.22,
+   "y": 0,
+   "h": 0.04,
+   "color": "#7b6a58",
+   "effect": "looks only",
+   "minor": true
+  },
+  {
+   "id": "spine_n",
+   "label": "Book cover",
+   "shape": "box",
+   "x": -9,
+   "z": -15.45,
+   "w": 26,
+   "d": 0.2,
+   "y": -3.2,
+   "h": 0.6,
+   "color": "#a33a3a",
+   "effect": "looks only",
+   "minor": true
+  },
+  {
+   "id": "spine2_n",
+   "label": "Book cover",
+   "shape": "box",
+   "x": -22.05,
+   "z": -22,
+   "w": 0.2,
+   "d": 13,
+   "y": -3.2,
+   "h": 0.6,
+   "color": "#a33a3a",
+   "effect": "looks only",
+   "minor": true
+  },
+  {
+   "id": "spine3_n",
+   "label": "Book cover",
+   "shape": "box",
+   "x": 4.05,
+   "z": -22,
+   "w": 0.2,
+   "d": 13,
+   "y": -3.2,
+   "h": 0.6,
+   "color": "#a33a3a",
+   "effect": "looks only",
+   "minor": true
+  },
+  {
+   "id": "pages_n",
+   "label": "Page edge",
+   "shape": "box",
+   "x": -9,
+   "z": -15.45,
+   "w": 26,
+   "d": 0.2,
+   "y": -1.7,
+   "h": 0.18,
+   "color": "#a58a5c",
+   "effect": "looks only",
+   "minor": true
+  },
+  {
+   "id": "pages2_n",
+   "label": "Page edge",
+   "shape": "box",
+   "x": -22.05,
+   "z": -22,
+   "w": 0.2,
+   "d": 13,
+   "y": -1.7,
+   "h": 0.18,
+   "color": "#a58a5c",
+   "effect": "looks only",
+   "minor": true
+  },
+  {
+   "id": "pages3_n",
+   "label": "Page edge",
+   "shape": "box",
+   "x": 4.05,
+   "z": -22,
+   "w": 0.2,
+   "d": 13,
+   "y": -1.7,
+   "h": 0.18,
+   "color": "#a58a5c",
+   "effect": "looks only",
+   "minor": true
+  },
+  {
+   "id": "grass_n",
+   "label": "Cliff-top grass far below",
+   "shape": "box",
+   "x": 20,
+   "z": -27.4,
+   "w": 24,
+   "d": 10,
+   "y": -10.5,
+   "h": 3.2,
+   "color": "#62b04e",
+   "effect": "looks only",
+   "minor": true
+  },
+  {
+   "id": "grass2_n",
+   "label": "Cliff-top grass far below",
+   "shape": "box",
+   "x": 4.2,
+   "z": -12.8,
+   "w": 8,
+   "d": 5,
+   "y": -10.5,
+   "h": 3.2,
+   "color": "#62b04e",
+   "effect": "looks only",
+   "minor": true
+  },
+  {
+   "id": "clover_n",
+   "label": "Clover clump",
+   "shape": "cyl",
+   "x": 1.9,
+   "z": -26.6,
+   "y": 0,
+   "r": 1.9,
+   "effect": "soft bush: hides you, does not stop food",
+   "h": 2.2,
+   "color": "#4f9b46",
+   "look": "tall clover blown onto the book: you can walk in, it hides you"
+  },
+  {
+   "id": "print0_e",
+   "label": "Printed line",
+   "shape": "box",
+   "x": 16.2,
+   "z": -18,
+   "w": 0.22,
+   "d": 6,
+   "y": 0,
+   "h": 0.04,
+   "color": "#7b6a58",
+   "effect": "looks only",
+   "minor": true
+  },
+  {
+   "id": "print1_e",
+   "label": "Printed line",
+   "shape": "box",
+   "x": 19.3,
+   "z": -18.6,
+   "w": 0.22,
+   "d": 4.6,
+   "y": 0,
+   "h": 0.04,
+   "color": "#7b6a58",
+   "effect": "looks only",
+   "minor": true
+  },
+  {
+   "id": "print2_e",
+   "label": "Printed line",
+   "shape": "box",
+   "x": 19.6,
+   "z": 0.6,
+   "w": 0.22,
+   "d": 5,
+   "y": 0,
+   "h": 0.04,
+   "color": "#7b6a58",
+   "effect": "looks only",
+   "minor": true
+  },
+  {
+   "id": "print3_e",
+   "label": "Printed line",
+   "shape": "box",
+   "x": 24.4,
+   "z": 0.9,
+   "w": 0.22,
+   "d": 4.6,
+   "y": 0,
+   "h": 0.04,
+   "color": "#7b6a58",
+   "effect": "looks only",
+   "minor": true
+  },
+  {
+   "id": "spine_e",
+   "label": "Book cover",
+   "shape": "box",
+   "x": 15.45,
+   "z": -9,
+   "w": 0.2,
+   "d": 26,
+   "y": -3.2,
+   "h": 0.6,
+   "color": "#2f7d78",
+   "effect": "looks only",
+   "minor": true
+  },
+  {
+   "id": "spine2_e",
+   "label": "Book cover",
+   "shape": "box",
+   "x": 22,
+   "z": -22.05,
+   "w": 13,
+   "d": 0.2,
+   "y": -3.2,
+   "h": 0.6,
+   "color": "#2f7d78",
+   "effect": "looks only",
+   "minor": true
+  },
+  {
+   "id": "spine3_e",
+   "label": "Book cover",
+   "shape": "box",
+   "x": 22,
+   "z": 4.05,
+   "w": 13,
+   "d": 0.2,
+   "y": -3.2,
+   "h": 0.6,
+   "color": "#2f7d78",
+   "effect": "looks only",
+   "minor": true
+  },
+  {
+   "id": "pages_e",
+   "label": "Page edge",
+   "shape": "box",
+   "x": 15.45,
+   "z": -9,
+   "w": 0.2,
+   "d": 26,
+   "y": -1.7,
+   "h": 0.18,
+   "color": "#a58a5c",
+   "effect": "looks only",
+   "minor": true
+  },
+  {
+   "id": "pages2_e",
+   "label": "Page edge",
+   "shape": "box",
+   "x": 22,
+   "z": -22.05,
+   "w": 13,
+   "d": 0.2,
+   "y": -1.7,
+   "h": 0.18,
+   "color": "#a58a5c",
+   "effect": "looks only",
+   "minor": true
+  },
+  {
+   "id": "pages3_e",
+   "label": "Page edge",
+   "shape": "box",
+   "x": 22,
+   "z": 4.05,
+   "w": 13,
+   "d": 0.2,
+   "y": -1.7,
+   "h": 0.18,
+   "color": "#a58a5c",
+   "effect": "looks only",
+   "minor": true
+  },
+  {
+   "id": "grass_e",
+   "label": "Cliff-top grass far below",
+   "shape": "box",
+   "x": 27.4,
+   "z": 20,
+   "w": 10,
+   "d": 24,
+   "y": -10.5,
+   "h": 3.2,
+   "color": "#62b04e",
+   "effect": "looks only",
+   "minor": true
+  },
+  {
+   "id": "grass2_e",
+   "label": "Cliff-top grass far below",
+   "shape": "box",
+   "x": 12.8,
+   "z": 4.2,
+   "w": 5,
+   "d": 8,
+   "y": -10.5,
+   "h": 3.2,
+   "color": "#62b04e",
+   "effect": "looks only",
+   "minor": true
+  },
+  {
+   "id": "clover_e",
+   "label": "Clover clump",
+   "shape": "cyl",
+   "x": 26.6,
+   "z": 1.9,
+   "y": 0,
+   "r": 1.9,
+   "effect": "soft bush: hides you, does not stop food",
+   "h": 2.2,
+   "color": "#4f9b46",
+   "look": "tall clover blown onto the book: you can walk in, it hides you"
+  },
+  {
+   "id": "print0_s",
+   "label": "Printed line",
+   "shape": "box",
+   "x": 18,
+   "z": 16.2,
+   "w": 6,
+   "d": 0.22,
+   "y": 0,
+   "h": 0.04,
+   "color": "#7b6a58",
+   "effect": "looks only",
+   "minor": true
+  },
+  {
+   "id": "print1_s",
+   "label": "Printed line",
+   "shape": "box",
+   "x": 18.6,
+   "z": 19.3,
+   "w": 4.6,
+   "d": 0.22,
+   "y": 0,
+   "h": 0.04,
+   "color": "#7b6a58",
+   "effect": "looks only",
+   "minor": true
+  },
+  {
+   "id": "print2_s",
+   "label": "Printed line",
+   "shape": "box",
+   "x": -0.6,
+   "z": 19.6,
+   "w": 5,
+   "d": 0.22,
+   "y": 0,
+   "h": 0.04,
+   "color": "#7b6a58",
+   "effect": "looks only",
+   "minor": true
+  },
+  {
+   "id": "print3_s",
+   "label": "Printed line",
+   "shape": "box",
+   "x": -0.9,
+   "z": 24.4,
+   "w": 4.6,
+   "d": 0.22,
+   "y": 0,
+   "h": 0.04,
+   "color": "#7b6a58",
+   "effect": "looks only",
+   "minor": true
+  },
+  {
+   "id": "spine_s",
+   "label": "Book cover",
+   "shape": "box",
+   "x": 9,
+   "z": 15.45,
+   "w": 26,
+   "d": 0.2,
+   "y": -3.2,
+   "h": 0.6,
+   "color": "#c98a1f",
+   "effect": "looks only",
+   "minor": true
+  },
+  {
+   "id": "spine2_s",
+   "label": "Book cover",
+   "shape": "box",
+   "x": 22.05,
+   "z": 22,
+   "w": 0.2,
+   "d": 13,
+   "y": -3.2,
+   "h": 0.6,
+   "color": "#c98a1f",
+   "effect": "looks only",
+   "minor": true
+  },
+  {
+   "id": "spine3_s",
+   "label": "Book cover",
+   "shape": "box",
+   "x": -4.05,
+   "z": 22,
+   "w": 0.2,
+   "d": 13,
+   "y": -3.2,
+   "h": 0.6,
+   "color": "#c98a1f",
+   "effect": "looks only",
+   "minor": true
+  },
+  {
+   "id": "pages_s",
+   "label": "Page edge",
+   "shape": "box",
+   "x": 9,
+   "z": 15.45,
+   "w": 26,
+   "d": 0.2,
+   "y": -1.7,
+   "h": 0.18,
+   "color": "#a58a5c",
+   "effect": "looks only",
+   "minor": true
+  },
+  {
+   "id": "pages2_s",
+   "label": "Page edge",
+   "shape": "box",
+   "x": 22.05,
+   "z": 22,
+   "w": 0.2,
+   "d": 13,
+   "y": -1.7,
+   "h": 0.18,
+   "color": "#a58a5c",
+   "effect": "looks only",
+   "minor": true
+  },
+  {
+   "id": "pages3_s",
+   "label": "Page edge",
+   "shape": "box",
+   "x": -4.05,
+   "z": 22,
+   "w": 0.2,
+   "d": 13,
+   "y": -1.7,
+   "h": 0.18,
+   "color": "#a58a5c",
+   "effect": "looks only",
+   "minor": true
+  },
+  {
+   "id": "grass_s",
+   "label": "Cliff-top grass far below",
+   "shape": "box",
+   "x": -20,
+   "z": 27.4,
+   "w": 24,
+   "d": 10,
+   "y": -10.5,
+   "h": 3.2,
+   "color": "#62b04e",
+   "effect": "looks only",
+   "minor": true
+  },
+  {
+   "id": "grass2_s",
+   "label": "Cliff-top grass far below",
+   "shape": "box",
+   "x": -4.2,
+   "z": 12.8,
+   "w": 8,
+   "d": 5,
+   "y": -10.5,
+   "h": 3.2,
+   "color": "#62b04e",
+   "effect": "looks only",
+   "minor": true
+  },
+  {
+   "id": "clover_s",
+   "label": "Clover clump",
+   "shape": "cyl",
+   "x": -1.9,
+   "z": 26.6,
+   "y": 0,
+   "r": 1.9,
+   "effect": "soft bush: hides you, does not stop food",
+   "h": 2.2,
+   "color": "#4f9b46",
+   "look": "tall clover blown onto the book: you can walk in, it hides you"
+  },
+  {
+   "id": "print0_w",
+   "label": "Printed line",
+   "shape": "box",
+   "x": -16.2,
+   "z": 18,
+   "w": 0.22,
+   "d": 6,
+   "y": 0,
+   "h": 0.04,
+   "color": "#7b6a58",
+   "effect": "looks only",
+   "minor": true
+  },
+  {
+   "id": "print1_w",
+   "label": "Printed line",
+   "shape": "box",
+   "x": -19.3,
+   "z": 18.6,
+   "w": 0.22,
+   "d": 4.6,
+   "y": 0,
+   "h": 0.04,
+   "color": "#7b6a58",
+   "effect": "looks only",
+   "minor": true
+  },
+  {
+   "id": "print2_w",
+   "label": "Printed line",
+   "shape": "box",
+   "x": -19.6,
+   "z": -0.6,
+   "w": 0.22,
+   "d": 5,
+   "y": 0,
+   "h": 0.04,
+   "color": "#7b6a58",
+   "effect": "looks only",
+   "minor": true
+  },
+  {
+   "id": "print3_w",
+   "label": "Printed line",
+   "shape": "box",
+   "x": -24.4,
+   "z": -0.9,
+   "w": 0.22,
+   "d": 4.6,
+   "y": 0,
+   "h": 0.04,
+   "color": "#7b6a58",
+   "effect": "looks only",
+   "minor": true
+  },
+  {
+   "id": "spine_w",
+   "label": "Book cover",
+   "shape": "box",
+   "x": -15.45,
+   "z": 9,
+   "w": 0.2,
+   "d": 26,
+   "y": -3.2,
+   "h": 0.6,
+   "color": "#5b4a8c",
+   "effect": "looks only",
+   "minor": true
+  },
+  {
+   "id": "spine2_w",
+   "label": "Book cover",
+   "shape": "box",
+   "x": -22,
+   "z": 22.05,
+   "w": 13,
+   "d": 0.2,
+   "y": -3.2,
+   "h": 0.6,
+   "color": "#5b4a8c",
+   "effect": "looks only",
+   "minor": true
+  },
+  {
+   "id": "spine3_w",
+   "label": "Book cover",
+   "shape": "box",
+   "x": -22,
+   "z": -4.05,
+   "w": 13,
+   "d": 0.2,
+   "y": -3.2,
+   "h": 0.6,
+   "color": "#5b4a8c",
+   "effect": "looks only",
+   "minor": true
+  },
+  {
+   "id": "pages_w",
+   "label": "Page edge",
+   "shape": "box",
+   "x": -15.45,
+   "z": 9,
+   "w": 0.2,
+   "d": 26,
+   "y": -1.7,
+   "h": 0.18,
+   "color": "#a58a5c",
+   "effect": "looks only",
+   "minor": true
+  },
+  {
+   "id": "pages2_w",
+   "label": "Page edge",
+   "shape": "box",
+   "x": -22,
+   "z": 22.05,
+   "w": 13,
+   "d": 0.2,
+   "y": -1.7,
+   "h": 0.18,
+   "color": "#a58a5c",
+   "effect": "looks only",
+   "minor": true
+  },
+  {
+   "id": "pages3_w",
+   "label": "Page edge",
+   "shape": "box",
+   "x": -22,
+   "z": -4.05,
+   "w": 13,
+   "d": 0.2,
+   "y": -1.7,
+   "h": 0.18,
+   "color": "#a58a5c",
+   "effect": "looks only",
+   "minor": true
+  },
+  {
+   "id": "grass_w",
+   "label": "Cliff-top grass far below",
+   "shape": "box",
+   "x": -27.4,
+   "z": -20,
+   "w": 10,
+   "d": 24,
+   "y": -10.5,
+   "h": 3.2,
+   "color": "#62b04e",
+   "effect": "looks only",
+   "minor": true
+  },
+  {
+   "id": "grass2_w",
+   "label": "Cliff-top grass far below",
+   "shape": "box",
+   "x": -12.8,
+   "z": -4.2,
+   "w": 5,
+   "d": 8,
+   "y": -10.5,
+   "h": 3.2,
+   "color": "#62b04e",
+   "effect": "looks only",
+   "minor": true
+  },
+  {
+   "id": "clover_w",
+   "label": "Clover clump",
+   "shape": "cyl",
+   "x": -26.6,
+   "z": -1.9,
+   "y": 0,
+   "r": 1.9,
+   "effect": "soft bush: hides you, does not stop food",
+   "h": 2.2,
+   "color": "#4f9b46",
+   "look": "tall clover blown onto the book: you can walk in, it hides you"
+  }
+ ],
+ "links": [],
+ "gimmick": {
+  "name": "Crumbling biscuits",
+  "what": "Every biscuit takes two cracks. A hit with food is one crack (small foods add up: 18 damage is one crack); pineapple, cucumber and a soda blast are two on the slab they hit and one on every other slab their blast touches; a rolling watermelon or cheese cracks each slab it rolls over once, and the one it bursts on twice; landing on a slab from a jump is one. Walking, sprinting and dashing are free. After the second crack the slab shakes for 1 s, then falls. While it shakes it is loose crumbs: you run at 3.5 m a second at most on it (jump and dash still work). And the break runs on: a slab next to it that is already cracked starts to shake 0.5 s later, and so on, so run to the right end. Slabs grow back after 12 s with no cracks. There are 28: four outer bridges of 3, two roads of 2 (east and west), four corners of the basket lid, and four high wafer roads of 2. The north and south stone roads and the middle cross of the lid never break.",
+  "trigger": "hit a slab with food from any side, or land on it from a jump",
+  "parts": [
+   "c_n",
+   "b1_n",
+   "b2_n",
+   "b3_n",
+   "w1_n",
+   "w2_n",
+   "r1_e",
+   "r2_e",
+   "c_e",
+   "b1_e",
+   "b2_e",
+   "b3_e",
+   "w1_e",
+   "w2_e",
+   "c_s",
+   "b1_s",
+   "b2_s",
+   "b3_s",
+   "w1_s",
+   "w2_s",
+   "r1_w",
+   "r2_w",
+   "c_w",
+   "b1_w",
+   "b2_w",
+   "b3_w",
+   "w1_w",
+   "w2_w"
+  ],
+  "timetable": {
+   "first": 5,
+   "warn": 1,
+   "on": 12,
+   "off": 0
+  },
+  "telegraph": "First crack: a dark zigzag right across the slab, crumbs trickle off and it makes a dry crack; it stays cracked, so you can read which bridge is weak. Second crack: the slab shakes, its icing rim breaks into a dashed outline and a rising crunch plays for 1 s, then it drops. Each next slab of the run has its own shake and its own crunch. Regrowing: an outline of crumbs fills in for the last 2 s, then it is solid.",
+  "advantage": [
+   "Long range: the sniper on a jam jar waits until someone is on a cracked slab and puts one carrot into the biscuit, not into the runner: a big target that cannot dodge. On loose crumbs the runner has 1 s to get off, and only one end is near enough.",
+   "Long or mid range, one throw for a whole bridge: roll a watermelon along it. Every slab behind it is cracked, the last one breaks where it bursts, and the break runs back to you slab by slab. Whoever follows the melon is caught.",
+   "Any range: hop once on your way over and the slab behind you is cracked. The one chasing you only needs to jump, or be hit, for it to go. You win the chase without turning round.",
+   "Mid range, in the last ring: crack a corner of the basket lid while your rival backs away from the soap. The corner becomes a hole behind them, and the safe way in is the one you aim at.",
+   "Short range: stand under a high wafer and break it under the one who climbs for the prize: they drop in front of your grapes and the falling wafer does 20 damage. Over the east and west roads it also cracks the biscuits below, so their landing breaks those too.",
+   "For anyone short of food: a slab broken with food (not by jumping) throws one cookie onto the firm floor at each end, so your last tomato can turn into two cookies."
+  ],
+  "counter": "Walk, do not jump, over cracked slabs. When it shakes, turn to the near end or dash; step across to the mug beside each outer bridge; double jump the hole. Run on the outer half of a bridge: the Bookmark Ribbon below may catch you. Or take the stone road. Cheese held up as a shield on a slab takes the hit for it.",
+  "risk": "You spend food and time on a floor, not on a person. The hole is there for you too for 12 s, your own jump counts as a crack, and if you stand on the same bridge the break can run back to you.",
+  "online": "Only the host counts cracks, from the normal hit and landing messages, and sends \"slab 7 falls at clock 18.4\" 1 s ahead; the run to the next slabs, the regrowth and the cookies follow from the clock on every screen. A cookie gets its number from slab and break count, so everyone sees the same food.",
+  "fallback": "With the biscuits unbreakable it is a complete wheel with a roof road; with every biscuit gone the stone cross, the mugs and the four ribbons still join all islands to the middle.",
+  "numbers": {
+   "slabs": 28,
+   "cracks_to_break": 2,
+   "damage_per_crack": 18,
+   "blast_foods_cracks": 2,
+   "blast_neighbour_cracks": 1,
+   "rolling_food_cracks_per_slab": 1,
+   "rolling_food_burst_cracks": 2,
+   "stomp_cracks": 1,
+   "stomp_min_fall_m": 1.2,
+   "crumble_seconds": 1,
+   "run_on_delay_seconds": 0.5,
+   "speed_on_shaking_slab": 3.5,
+   "gone_seconds": 12,
+   "falling_wafer_damage": 20,
+   "falling_wafer_cracks_below": 1,
+   "cookies_per_broken_slab": 2,
+   "cookie_limit": 8,
+   "push": 0
+  }
+ },
+ "states": [
+  {
+   "name": "all outer biscuit bridges down",
+   "hide": [
+    "b1_n",
+    "b2_n",
+    "b3_n",
+    "b1_e",
+    "b2_e",
+    "b3_e",
+    "b1_s",
+    "b2_s",
+    "b3_s",
+    "b1_w",
+    "b2_w",
+    "b3_w"
+   ],
+   "show": [],
+   "dy": {},
+   "move": {}
+  },
+  {
+   "name": "both biscuit roads down",
+   "hide": [
+    "r1_e",
+    "r2_e",
+    "r1_w",
+    "r2_w"
+   ],
+   "show": [],
+   "dy": {},
+   "move": {}
+  },
+  {
+   "name": "the corners of the basket lid down",
+   "hide": [
+    "c_n",
+    "c_e",
+    "c_s",
+    "c_w"
+   ],
+   "show": [],
+   "dy": {},
+   "move": {}
+  },
+  {
+   "name": "all high wafers down",
+   "hide": [
+    "w1_n",
+    "w2_n",
+    "w1_e",
+    "w2_e",
+    "w1_s",
+    "w2_s",
+    "w1_w",
+    "w2_w"
+   ],
+   "show": [],
+   "dy": {},
+   "move": {}
+  },
+  {
+   "name": "every biscuit gone at once",
+   "hide": [
+    "c_n",
+    "b1_n",
+    "b2_n",
+    "b3_n",
+    "w1_n",
+    "w2_n",
+    "r1_e",
+    "r2_e",
+    "c_e",
+    "b1_e",
+    "b2_e",
+    "b3_e",
+    "w1_e",
+    "w2_e",
+    "c_s",
+    "b1_s",
+    "b2_s",
+    "b3_s",
+    "w1_s",
+    "w2_s",
+    "r1_w",
+    "r2_w",
+    "c_w",
+    "b1_w",
+    "b2_w",
+    "b3_w",
+    "w1_w",
+    "w2_w"
+   ],
+   "show": [],
+   "dy": {},
+   "move": {}
+  }
+ ],
+ "spawns4": [
+  [
+   -16.2,
+   -22.6,
+   0
+  ],
+  [
+   22.6,
+   -16.2,
+   0
+  ],
+  [
+   16.2,
+   22.6,
+   0
+  ],
+  [
+   -22.6,
+   16.2,
+   0
+  ]
+ ],
+ "spawns2": [
+  [
+   -16.2,
+   -22.6,
+   0
+  ],
+  [
+   16.2,
+   22.6,
+   0
+  ]
+ ],
+ "food": [
+  {
+   "id": "f_start_n",
+   "x": -16.6,
+   "z": -18.7,
+   "y": 0,
+   "tier": "common",
+   "refill": 10,
+   "why": "first food, 4 m from the start"
+  },
+  {
+   "id": "f_tin_n",
+   "x": -5,
+   "z": -24.5,
+   "y": 0,
+   "tier": "common",
+   "refill": 12,
+   "only": [
+    "grapes",
+    "blueberry",
+    "cheese",
+    "jelly",
+    "pineapple"
+   ],
+   "why": "close-up food for the fight inside the tin"
+  },
+  {
+   "id": "f_lane_n",
+   "x": 4,
+   "z": -30.5,
+   "y": -1.8,
+   "tier": "common",
+   "refill": 12,
+   "only": [
+    "carrot",
+    "cucumber",
+    "soda",
+    "cookie"
+   ],
+   "why": "the food that breaks bridges lies on the secret Page Ledge, next to the ribbon"
+  },
+  {
+   "id": "f_bait_n",
+   "x": 9.75,
+   "z": -18,
+   "y": 0,
+   "tier": "common",
+   "refill": 12,
+   "why": "bait: on the middle slab of the bridge. If the slab falls, the food falls too"
+  },
+  {
+   "id": "tool_n",
+   "x": -6,
+   "z": -12.62,
+   "y": 3.6,
+   "tier": "utensil",
+   "refill": 25,
+   "why": "on the inner wafer: the best pick-up lies on a floor someone can shoot away. Changes places with the power food of the next isles every round"
+  },
+  {
+   "id": "f_start_e",
+   "x": 18.7,
+   "z": -16.6,
+   "y": 0,
+   "tier": "common",
+   "refill": 10,
+   "why": "first food, 4 m from the start"
+  },
+  {
+   "id": "f_tin_e",
+   "x": 24.5,
+   "z": -5,
+   "y": 0,
+   "tier": "common",
+   "refill": 12,
+   "only": [
+    "grapes",
+    "blueberry",
+    "cheese",
+    "jelly",
+    "pineapple"
+   ],
+   "why": "close-up food for the fight inside the tin"
+  },
+  {
+   "id": "f_lane_e",
+   "x": 30.5,
+   "z": 4,
+   "y": -1.8,
+   "tier": "common",
+   "refill": 12,
+   "only": [
+    "carrot",
+    "cucumber",
+    "soda",
+    "cookie"
+   ],
+   "why": "the food that breaks bridges lies on the secret Page Ledge, next to the ribbon"
+  },
+  {
+   "id": "f_bait_e",
+   "x": 18,
+   "z": 9.75,
+   "y": 0,
+   "tier": "common",
+   "refill": 12,
+   "why": "bait: on the middle slab of the bridge. If the slab falls, the food falls too"
+  },
+  {
+   "id": "power_e",
+   "x": 12.62,
+   "z": -6,
+   "y": 3.6,
+   "tier": "power",
+   "refill": 22,
+   "only": [
+    "cucumber",
+    "watermelon"
+   ],
+   "why": "a bridge breaker on the inner wafer. Changes places with the utensil of the next isles every round"
+  },
+  {
+   "id": "f_start_s",
+   "x": 16.6,
+   "z": 18.7,
+   "y": 0,
+   "tier": "common",
+   "refill": 10,
+   "why": "first food, 4 m from the start"
+  },
+  {
+   "id": "f_tin_s",
+   "x": 5,
+   "z": 24.5,
+   "y": 0,
+   "tier": "common",
+   "refill": 12,
+   "only": [
+    "grapes",
+    "blueberry",
+    "cheese",
+    "jelly",
+    "pineapple"
+   ],
+   "why": "close-up food for the fight inside the tin"
+  },
+  {
+   "id": "f_lane_s",
+   "x": -4,
+   "z": 30.5,
+   "y": -1.8,
+   "tier": "common",
+   "refill": 12,
+   "only": [
+    "carrot",
+    "cucumber",
+    "soda",
+    "cookie"
+   ],
+   "why": "the food that breaks bridges lies on the secret Page Ledge, next to the ribbon"
+  },
+  {
+   "id": "f_bait_s",
+   "x": -9.75,
+   "z": 18,
+   "y": 0,
+   "tier": "common",
+   "refill": 12,
+   "why": "bait: on the middle slab of the bridge. If the slab falls, the food falls too"
+  },
+  {
+   "id": "tool_s",
+   "x": 6,
+   "z": 12.62,
+   "y": 3.6,
+   "tier": "utensil",
+   "refill": 25,
+   "why": "on the inner wafer: the best pick-up lies on a floor someone can shoot away. Changes places with the power food of the next isles every round"
+  },
+  {
+   "id": "f_start_w",
+   "x": -18.7,
+   "z": 16.6,
+   "y": 0,
+   "tier": "common",
+   "refill": 10,
+   "why": "first food, 4 m from the start"
+  },
+  {
+   "id": "f_tin_w",
+   "x": -24.5,
+   "z": 5,
+   "y": 0,
+   "tier": "common",
+   "refill": 12,
+   "only": [
+    "grapes",
+    "blueberry",
+    "cheese",
+    "jelly",
+    "pineapple"
+   ],
+   "why": "close-up food for the fight inside the tin"
+  },
+  {
+   "id": "f_lane_w",
+   "x": -30.5,
+   "z": -4,
+   "y": -1.8,
+   "tier": "common",
+   "refill": 12,
+   "only": [
+    "carrot",
+    "cucumber",
+    "soda",
+    "cookie"
+   ],
+   "why": "the food that breaks bridges lies on the secret Page Ledge, next to the ribbon"
+  },
+  {
+   "id": "f_bait_w",
+   "x": -18,
+   "z": -9.75,
+   "y": 0,
+   "tier": "common",
+   "refill": 12,
+   "why": "bait: on the middle slab of the bridge. If the slab falls, the food falls too"
+  },
+  {
+   "id": "power_w",
+   "x": -12.62,
+   "z": 6,
+   "y": 3.6,
+   "tier": "power",
+   "refill": 22,
+   "only": [
+    "cucumber",
+    "watermelon"
+   ],
+   "why": "a bridge breaker on the inner wafer. Changes places with the utensil of the next isles every round"
+  },
+  {
+   "id": "heal_w",
+   "x": -6,
+   "z": 0,
+   "y": 0,
+   "tier": "heal",
+   "refill": 20,
+   "why": "under the handle bend: cover on one side only"
+  },
+  {
+   "id": "heal_e",
+   "x": 6,
+   "z": 0,
+   "y": 0,
+   "tier": "heal",
+   "refill": 20,
+   "why": "under the handle bend: cover on one side only"
+  },
+  {
+   "id": "power",
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "tier": "power",
+   "refill": 18,
+   "only": [
+    "watermelon",
+    "pineapple"
+   ],
+   "why": "the heavy bombs of the map, under the handle in the open middle"
+  }
+ ],
+ "foodWeights": {
+  "carrot": 11,
+  "cucumber": 5,
+  "tomato": 17,
+  "banana": 9,
+  "soda": 8,
+  "cookie": 12,
+  "ice": 4,
+  "chili": 3,
+  "blueberry": 10,
+  "grapes": 7,
+  "cheese": 6,
+  "watermelon": 3,
+  "pineapple": 3,
+  "jelly": 2
+ },
+ "featuredFoods": [
+  {
+   "food": "cookie",
+   "why": "falls out of every slab broken with food, and it seeks people by itself round the tins"
+  },
+  {
+   "food": "watermelon",
+   "why": "one melon down a bridge cracks every slab and sets off the run: the biggest moment of the map"
+  },
+  {
+   "food": "cucumber",
+   "why": "straight across the gaps, stronger the farther it flies, and its blast breaks a slab in one hit"
+  }
+ ],
+ "utensils": [
+  "knife",
+  "rolling-pin",
+  "spatula",
+  "toaster",
+  "popcorn-popper",
+  "cotton-candy-machine",
+  "mortar-and-pestle"
+ ],
+ "spots": {
+  "hide": [
+   {
+    "label": "Inside the Shortbread tin",
+    "at": [
+     -8.5,
+     -26,
+     0
+    ],
+    "why": "walls and a lid, two 3 m front doors and a wide side door; jelly and grapes fill it"
+   },
+   {
+    "label": "Inside the Custard tin",
+    "at": [
+     8.5,
+     26,
+     0
+    ],
+    "why": "the same on the other side; listen for steps on the lid"
+   },
+   {
+    "label": "Page Ledge north",
+    "at": [
+     -3,
+     -30.5,
+     -1.8
+    ],
+    "why": "below the edge, behind the tin, beside the carrots: only seen from its two ends or from the roof edge"
+   },
+   {
+    "label": "Page Ledge south",
+    "at": [
+     3,
+     30.5,
+     -1.8
+    ],
+    "why": "walk round a tin without anyone on the street noticing"
+   },
+   {
+    "label": "Under the biscuit bridge",
+    "at": [
+     11,
+     -19.9,
+     -3.4
+    ],
+    "why": "on the ribbon: hear steps overhead, then break the floor or climb up behind them"
+   },
+   {
+    "label": "Clover clump",
+    "at": [
+     1.9,
+     -26.6,
+     0
+    ],
+    "soft": true,
+    "why": "ambush whoever takes the side door of the tin; food flies straight through"
+   },
+   {
+    "label": "Clover clump south",
+    "at": [
+     -1.9,
+     26.6,
+     0
+    ],
+    "soft": true,
+    "why": "the same by the Custard tin"
+   }
+  ],
+  "run": [
+   {
+    "label": "The Biscuit Ring",
+    "path": [
+     [
+      -16.8,
+      -17.3,
+      0
+     ],
+     [
+      -10.5,
+      -18.2,
+      0
+     ],
+     [
+      3,
+      -18,
+      0
+     ],
+     [
+      14.5,
+      -18,
+      0
+     ],
+     [
+      17.3,
+      -16.8,
+      0
+     ],
+     [
+      18.2,
+      -10.5,
+      0
+     ],
+     [
+      18,
+      3,
+      0
+     ],
+     [
+      18,
+      14.5,
+      0
+     ],
+     [
+      16.8,
+      17.3,
+      0
+     ],
+     [
+      10.5,
+      18.2,
+      0
+     ],
+     [
+      -3,
+      18,
+      0
+     ],
+     [
+      -14.5,
+      18,
+      0
+     ],
+     [
+      -17.3,
+      16.8,
+      0
+     ],
+     [
+      -18.2,
+      10.5,
+      0
+     ],
+     [
+      -18,
+      -3,
+      0
+     ],
+     [
+      -18,
+      -14.5,
+      0
+     ]
+    ],
+    "why": "all the way round over four biscuit bridges: about 120 m, food on every bridge, every corner broken by a box or a jar. Do not jump"
+   },
+   {
+    "label": "Stone Cross",
+    "path": [
+     [
+      -4.6,
+      -18.5,
+      0
+     ],
+     [
+      -4.2,
+      -8.5,
+      0
+     ],
+     [
+      -4.2,
+      -2.5,
+      0
+     ],
+     [
+      4.2,
+      2.5,
+      0
+     ],
+     [
+      4.2,
+      8.5,
+      0
+     ],
+     [
+      4.6,
+      18.5,
+      0
+     ]
+    ],
+    "why": "straight through the map, under two gates and the handle; safe floor, but everyone can see it"
+   },
+   {
+    "label": "Ledge and Ribbon",
+    "path": [
+     [
+      -15.8,
+      -17.5,
+      0
+     ],
+     [
+      -12.6,
+      -21,
+      0
+     ],
+     [
+      -12.5,
+      -27,
+      0
+     ],
+     [
+      -12.5,
+      -30.5,
+      -1.8
+     ],
+     [
+      5.2,
+      -30.5,
+      -1.8
+     ],
+     [
+      5.2,
+      -22,
+      -1.8
+     ],
+     [
+      7.6,
+      -20.9,
+      -3.4
+     ],
+     [
+      14.6,
+      -21.3,
+      -3.4
+     ],
+     [
+      17,
+      -20.8,
+      0
+     ]
+    ],
+    "why": "round the back of the tin, past the carrots, along the ribbon under the bridge and up on the next island: low, out of sight, and no biscuit can break under you"
+   }
+  ],
+  "snipe": [
+   {
+    "label": "Jam jar cap (one on each island)",
+    "at": [
+     -16,
+     -25.3,
+     5.4
+    ],
+    "ways_up": "macaron, stack, cap; or a hop from the tin roof",
+    "beaten_by": "the jar hides its own foot: come along the Page Ledge; no cover on top; the ring takes it first"
+   },
+   {
+    "label": "Honey jar cap",
+    "at": [
+     16,
+     25.3,
+     5.4
+    ],
+    "ways_up": "the same on the south side",
+    "beaten_by": "a sniper on the next jar sees it, and the tin roof leads right to it"
+   },
+   {
+    "label": "Basket handle",
+    "at": [
+     3,
+     0,
+     7.4
+    ],
+    "ways_up": "from the east gate or the west gate over the handle bend",
+    "beaten_by": "seen from everywhere, no food up there, 2.2 m wide: any shove drops you in the middle"
+   }
+  ],
+  "jump": [
+   {
+    "label": "The Grand Tea Climb",
+    "path": [
+     [
+      -20,
+      -21.1,
+      1.2
+     ],
+     [
+      -20.2,
+      -25.5,
+      2.8
+     ],
+     [
+      -16,
+      -25.3,
+      5.4
+     ],
+     [
+      -8.5,
+      -23,
+      3.6
+     ],
+     [
+      -6,
+      -17.8,
+      3.6
+     ],
+     [
+      -6,
+      -12.6,
+      3.6
+     ],
+     [
+      -6,
+      -8.6,
+      3.6
+     ]
+    ],
+    "leads_to": "from the book to the sniper cap, the tin roof, the prize on the wafer and over the gate into the basket; each landing on a wafer cracks it, so walk the last part"
+   },
+   {
+    "label": "Over the handle",
+    "path": [
+     [
+      -12.6,
+      6,
+      3.6
+     ],
+     [
+      -8.6,
+      3.2,
+      3.6
+     ],
+     [
+      -6.9,
+      0,
+      6.1
+     ],
+     [
+      0,
+      0,
+      7.4
+     ],
+     [
+      6.9,
+      0,
+      6.1
+     ],
+     [
+      8.6,
+      -3.2,
+      3.6
+     ],
+     [
+      12.6,
+      -6,
+      3.6
+     ]
+    ],
+    "leads_to": "from the west wafer over the arch to the east wafer: the best view, and a way over every fight in the basket"
+   },
+   {
+    "label": "Mug hop",
+    "path": [
+     [
+      2.3,
+      -22.5,
+      2.5
+     ],
+     [
+      3.2,
+      -16.5,
+      0
+     ],
+     [
+      10.8,
+      -13,
+      1
+     ],
+     [
+      8.6,
+      -8.6,
+      3.6
+     ],
+     [
+      3.2,
+      -7.7,
+      2.5
+     ],
+     [
+      3.2,
+      -4.6,
+      0
+     ]
+    ],
+    "leads_to": "from island to mug to gate to bowl and down to the power food, without using a single bridge"
+   },
+   {
+    "label": "Pot to roof",
+    "path": [
+     [
+      2.3,
+      -22.5,
+      2.5
+     ],
+     [
+      -3,
+      -23.5,
+      3.6
+     ],
+     [
+      -10,
+      -25.5,
+      3.6
+     ],
+     [
+      -16,
+      -25.3,
+      5.4
+     ]
+    ],
+    "leads_to": "the quick back way onto the sniper in the jar corner"
+   }
+  ]
+ },
+ "ranges": {
+  "short": {
+   "where": "inside and around each biscuit tin: a 9 by 7 m room with three ways in, and the clover corner beside it",
+   "from": [
+    -9,
+    -23.5,
+    0
+   ],
+   "to": [
+    -3,
+    -24.5,
+    0
+   ],
+   "who_wins": "grapes, blueberries, jelly, a cheese shield",
+   "how_to_beat": "throw a tomato in and take the other door, or wait on the lid and drop behind them"
+  },
+  "mid": {
+   "where": "the basket lid in the middle between rim, butter and bowls, and the open corner of each island between jar, box and stack",
+   "from": [
+    -5,
+    -5,
+    0
+   ],
+   "to": [
+    6,
+    4.5,
+    0
+   ],
+   "who_wins": "tomato, banana, soda, chili",
+   "how_to_beat": "duck behind the rim or the butter, come from above off a gate, or crack the corner behind them"
+  },
+  "long": {
+   "where": "the street of each island and on over its biscuit bridge to the next island (about 30 m), and from jar to jar",
+   "from": [
+    -10,
+    -18,
+    0
+   ],
+   "to": [
+    19.5,
+    -18,
+    0
+   ],
+   "who_wins": "carrot and cucumber",
+   "how_to_beat": "road, tin door and mug each open into the lane, and the ribbon runs below it; or break the slab the sniper must cross later and come over the roof"
+  }
+ },
+ "soap": {
+  "x": 0,
+  "z": 0,
+  "start": 42,
+  "why": "the middle cross of the lid is firm and equally far for all. The soap takes the jars and the Page Ledges at about 19 s, the outer bridges at about 26 s, the roads and wafers at about 30 s and the corner biscuits only at 32 to 34 s, so there is a floor to break until the last ring"
+ },
+ "callouts": [
+  {
+   "label": "Shortbread Tin",
+   "x": -6,
+   "z": -22
+  },
+  {
+   "label": "Ginger Tin",
+   "x": 23.6,
+   "z": -2.2
+  },
+  {
+   "label": "Custard Tin",
+   "x": 6,
+   "z": 23
+  },
+  {
+   "label": "Cocoa Tin",
+   "x": -23.8,
+   "z": 9.8
+  },
+  {
+   "label": "Picnic Basket",
+   "x": 0,
+   "z": 3
+  },
+  {
+   "label": "Page Ledge",
+   "x": -11.5,
+   "z": -31
+  },
+  {
+   "label": "Jam Jar",
+   "x": -16,
+   "z": -27.9
+  },
+  {
+   "label": "Biscuit Ring",
+   "x": 18,
+   "z": 13
+  },
+  {
+   "label": "Stone Road",
+   "x": 5.5,
+   "z": 15.2
+  },
+  {
+   "label": "Ribbon",
+   "x": 11,
+   "z": -22.1
+  }
+ ],
+ "how_to_win": [
+  "Aim at the biscuit, not at the runner: it is bigger and it cannot dodge.",
+  "Walk over cracked biscuits. Every landing counts as a hit.",
+  "If it shakes, go for the near end. The break runs on to every cracked slab.",
+  "Roll a melon along a bridge, then watch who follows it.",
+  "Run on the outer half of a bridge: the ribbon may catch you."
+ ],
+ "a_round": "0 s: you start behind the Strawberry jar and grab a tomato by the tea caddy. 4 s: you run east along the street; the player from Ginger Isle is already on the bridge, going for the food on its middle slab. 7 s: your tomato cracks the slab under them and they hop back: that is a crack on the next one. 9 s: they try again, your second throw hits, it shakes, the break runs on behind them, and they step across to the tea mug just in time. 11 s: two cookies lie at the ends of the bridge, you take one. 15 s: you jump down to the Page Ledge for a carrot. 19 s: the soap is at the jars; you go up over the honey pot and the lid and grab the popcorn popper from the wafer. 23 s: somebody below throws a pineapple, the wafer drops, you land on the stones with 20 damage and run under the gate. 30 s: the basket: one is over the handle, two fight round the butter. 33 s: your carrot goes into the cracked corner biscuit behind one of them; he backs off the soap and the floor is gone. 39 s: the last one chases you round the handle foot, your cookie turns after them. 45 s: point for you, and the popper and the last carrot come along to the next round.",
+ "two_players": "Starts on opposite islands (north and south), each with a stone road. All biscuits stay; the soap starts at 38 m so the jars go earlier, and only 10 of the 16 common spots are filled. Breaking a bridge matters more with two: it tells you which side the other must come from.",
+ "bots": "A bot treats an uncracked slab as normal floor, a cracked one as three times as long, a shaking one (and the cracked ones next to it) as forbidden at once, and a missing one as a hole; its map is refreshed the moment a fall is announced. They never jump on slabs. On a shaking slab they run to the nearest end or mug. When a rival is on a cracked slab in range, 6 in 10 normal bots aim at the slab (3 in 10 easy, 8 in 10 hard). When they flee they hop once on the last slab. They fetch the food on a bridge only while its slab has no crack. They use ribbons only when there is no other way, and leave the handle alone.",
+ "build_notes": "Order: 1. floors, stone roads, ribbons and tins as static boxes; 2. basket, rim, gates, handle; 3. jars, stacks and mugs; 4. the 28 slabs as parts that appear and disappear (one instanced mesh, a crack picture each), each with its own entry in the bot grid; 5. cracks from food hits, blasts and hard landings. Rolling food skips the normal world hit today: count a slab when the roller is first over it, and twice where it bursts; 6. messages, run-on, cookies, bots (call the grid refresh on the fall message); 7. looks: gingham, page edges, icing rims, bows, grass and sea below (the \"looks only\" zones are drawn, never solid). Needs the shared head clamp: without it a jump inside a tin or under a wafer pushes you out sideways. Regrowth waits while a body is in the place. A falling wafer needs no falling shape: switch it off, draw it falling, and do one 20 damage check in the box below. All four isles are the same by quarter turns; only the road material differs (stone north and south, biscuit east and west), so starts move one isle on each round and the wafer prizes swap each round. The ribbon lies 2.6 m below the bridge and only under its outer third: a lucky save, not a net. The handle is good for people, off limits for bots.",
+ "balance_risks": [
+  "Cookies from broken slabs could feed a camper: limited to 8 on the map, a slab is gone for 12 s, and jumping a slab to pieces gives none.",
+  "The jar snipers can see along a whole street: if they win too much, lower the caps from 5.4 to 4.4 m.",
+  "Falls may end too many rounds early: if over a quarter of all losses are falls, raise the speed on a shaking slab from 3.5 to 5 m/s before changing anything else.",
+  "East and west starts have the road that breaks: starts move on each round; if they still win less, make the two roads 3 cracks.",
+  "A melon that opens a whole bridge is strong: it has only the three power spots and 3% of the rest."
+ ]
+}

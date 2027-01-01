@@ -1,0 +1,4592 @@
+{
+"n": 13,
+"id": "ketchup-diner",
+"name": "Ketchup Diner",
+"setting": "A roadside diner at night: the corner where the counter meets the booth table, neon outside",
+"tagline": "Hit a bottle: it squirts a slide where its nose points!",
+"story": "Two truckers fought over the last of the fries, the waitress threw both of them out, and nobody has wiped the table yet. The jukebox still plays and all four sauce bottles are full.",
+"skeleton": "A big L closed into a ring: counter, corner, booth table, then two straw bridges over a round tray. The four bottles stand on the corners of a square of 28 m, so every side of the ring is a possible slide. Each arm has its own small loop round the shelf and the pocket.",
+"backdrop": "#191536",
+"palette": [
+"#d92f2b",
+"#ffc629",
+"#f6e7cb",
+"#5fc9bd",
+"#ff3f8e",
+"#35e0ff"
+],
+"floors": [
+{
+"id": "rimA",
+"label": "Neon rim",
+"shape": "box",
+"x": 2,
+"z": -14,
+"w": 57,
+"d": 25,
+"y": 0,
+"color": "#ff3f8e",
+"thick": 1.8,
+"look": "pink neon tube all round the table: the edge"
+},
+{
+"id": "rimB",
+"label": "Neon rim",
+"shape": "box",
+"x": -14,
+"z": 14.25,
+"w": 25,
+"d": 32.5,
+"y": 0,
+"color": "#ff3f8e",
+"thick": 1.8
+},
+{
+"id": "rimC",
+"label": "Neon rim",
+"shape": "cyl",
+"x": -3.2,
+"z": -3.2,
+"r": 9.5,
+"y": 0,
+"color": "#ff3f8e",
+"thick": 1.8
+},
+{
+"id": "rimT",
+"label": "Neon rim",
+"shape": "cyl",
+"x": 14,
+"z": 14,
+"r": 8,
+"y": 0,
+"color": "#35e0ff",
+"thick": 1,
+"look": "blue neon ring under the tray"
+},
+{
+"id": "topA",
+"label": "The Counter",
+"shape": "box",
+"x": 2,
+"z": -14,
+"w": 56,
+"d": 24,
+"y": 0.03,
+"color": "#f6e7cb",
+"thick": 1.5,
+"look": "cream worktop with coffee rings and a chrome side"
+},
+{
+"id": "topB",
+"label": "The Booth table",
+"shape": "box",
+"x": -14,
+"z": 14,
+"w": 24,
+"d": 32,
+"y": 0.03,
+"color": "#5fc9bd",
+"thick": 1.5,
+"look": "mint table top with a starburst pattern"
+},
+{
+"id": "topC",
+"label": "The Corner",
+"shape": "cyl",
+"x": -3.2,
+"z": -3.2,
+"r": 9,
+"y": 0.04,
+"color": "#fff4e0",
+"thick": 1.5,
+"look": "round black and white tiles: the dance floor"
+},
+{
+"id": "tray",
+"label": "The Tray",
+"shape": "cyl",
+"x": 14,
+"z": 14,
+"r": 7.6,
+"y": 0.03,
+"color": "#c9d3df",
+"thick": 0.8,
+"look": "round steel serving tray with a low shine"
+},
+{
+"id": "brgA",
+"label": "Straw Bridge",
+"shape": "box",
+"x": 14,
+"z": 2.3,
+"w": 8,
+"d": 10.4,
+"y": 0.05,
+"color": "#ff6b5e",
+"thick": 0.5,
+"look": "eight flat paper straws side by side, striped"
+},
+{
+"id": "brgB",
+"label": "Straw Bridge",
+"shape": "box",
+"x": 2.3,
+"z": 14,
+"w": 10.4,
+"d": 8,
+"y": 0.05,
+"color": "#ffd45a",
+"thick": 0.5,
+"look": "eight flat paper straws side by side, striped"
+},
+{
+"id": "shelfA",
+"label": "Pie Shelf",
+"shape": "box",
+"x": 8,
+"z": -23,
+"w": 18,
+"d": 5.4,
+"y": 4.2,
+"color": "#b5e3ef",
+"thick": 0.4,
+"look": "glass shelf with a chrome edge"
+},
+{
+"id": "shelfB",
+"label": "Booth Top",
+"shape": "box",
+"x": -23,
+"z": 8,
+"w": 5.4,
+"d": 18,
+"y": 4.2,
+"color": "#c2303f",
+"thick": 0.4,
+"look": "padded red vinyl, gold buttons"
+},
+{
+"id": "walkA",
+"label": "Menu Walk",
+"shape": "box",
+"x": -9.5,
+"z": -16,
+"w": 4.4,
+"d": 11.6,
+"y": 4.2,
+"color": "#7a4bd0",
+"thick": 0.35,
+"look": "a long laminated menu lying from the till to the mug; pictures of milkshakes"
+},
+{
+"id": "walkB",
+"label": "Menu Walk",
+"shape": "box",
+"x": -16,
+"z": -9.5,
+"w": 11.6,
+"d": 4.4,
+"y": 4.2,
+"color": "#e0559b",
+"thick": 0.35,
+"look": "a long laminated menu lying from the till to the mug; pictures of milkshakes"
+}
+],
+"solids": [
+{
+"id": "ketb",
+"label": "Ketchup",
+"shape": "cyl",
+"x": 14,
+"z": -14,
+"r": 1.5,
+"y": 0.35,
+"color": "#d92f2b",
+"h": 2.4,
+"look": "fat soft bottle; bent nozzle on the side shows where it points"
+},
+{
+"id": "mayb",
+"label": "Mayo",
+"shape": "cyl",
+"x": -14,
+"z": -14,
+"r": 1.5,
+"y": 0.35,
+"color": "#fffaf0",
+"h": 2.4,
+"look": "fat soft bottle; bent nozzle on the side shows where it points"
+},
+{
+"id": "musb",
+"label": "Mustard",
+"shape": "cyl",
+"x": -14,
+"z": 14,
+"r": 1.5,
+"y": 0.35,
+"color": "#ffc629",
+"h": 2.4,
+"look": "fat soft bottle; bent nozzle on the side shows where it points"
+},
+{
+"id": "relb",
+"label": "Relish",
+"shape": "cyl",
+"x": 14,
+"z": 14,
+"r": 1.5,
+"y": 0.35,
+"color": "#6fae3a",
+"h": 2.4,
+"look": "fat soft bottle; bent nozzle on the side shows where it points"
+},
+{
+"id": "kets",
+"label": "Turning stand",
+"shape": "cyl",
+"x": 14,
+"z": -14,
+"r": 2.1,
+"y": 0,
+"color": "#c9d3df",
+"h": 0.35,
+"minor": true,
+"look": "chrome disc; a small arrow for every way this bottle can point, the next one glows softly"
+},
+{
+"id": "ketc",
+"label": "Cap",
+"shape": "cyl",
+"x": 14,
+"z": -14,
+"r": 1.05,
+"y": 2.75,
+"color": "#fffaf0",
+"h": 0.45,
+"minor": true,
+"look": "big round cap you can stand on: it squashes, squirts and throws you on your own slide"
+},
+{
+"id": "mays",
+"label": "Turning stand",
+"shape": "cyl",
+"x": -14,
+"z": -14,
+"r": 2.1,
+"y": 0,
+"color": "#c9d3df",
+"h": 0.35,
+"minor": true,
+"look": "chrome disc; a small arrow for every way this bottle can point, the next one glows softly"
+},
+{
+"id": "mayc",
+"label": "Cap",
+"shape": "cyl",
+"x": -14,
+"z": -14,
+"r": 1.05,
+"y": 2.75,
+"color": "#3a7bd5",
+"h": 0.45,
+"minor": true,
+"look": "big round cap you can stand on: it squashes, squirts and throws you on your own slide"
+},
+{
+"id": "muss",
+"label": "Turning stand",
+"shape": "cyl",
+"x": -14,
+"z": 14,
+"r": 2.1,
+"y": 0,
+"color": "#c9d3df",
+"h": 0.35,
+"minor": true,
+"look": "chrome disc; a small arrow for every way this bottle can point, the next one glows softly"
+},
+{
+"id": "musc",
+"label": "Cap",
+"shape": "cyl",
+"x": -14,
+"z": 14,
+"r": 1.05,
+"y": 2.75,
+"color": "#d92f2b",
+"h": 0.45,
+"minor": true,
+"look": "big round cap you can stand on: it squashes, squirts and throws you on your own slide"
+},
+{
+"id": "rels",
+"label": "Turning stand",
+"shape": "cyl",
+"x": 14,
+"z": 14,
+"r": 2.1,
+"y": 0,
+"color": "#c9d3df",
+"h": 0.35,
+"minor": true,
+"look": "chrome disc; a small arrow for every way this bottle can point, the next one glows softly"
+},
+{
+"id": "relc",
+"label": "Cap",
+"shape": "cyl",
+"x": 14,
+"z": 14,
+"r": 1.05,
+"y": 2.75,
+"color": "#fffaf0",
+"h": 0.45,
+"minor": true,
+"look": "big round cap you can stand on: it squashes, squirts and throws you on your own slide"
+},
+{
+"id": "krb0A",
+"label": "Straw kerb",
+"shape": "box",
+"x": 10.2,
+"z": 2.4,
+"w": 0.4,
+"d": 8.4,
+"y": 0.05,
+"color": "#fffaf0",
+"h": 0.7,
+"look": "one thick straw along the side: stops a slide or a shove, you hop over it",
+"minor": true
+},
+{
+"id": "krb0B",
+"label": "Straw kerb",
+"shape": "box",
+"x": 2.4,
+"z": 10.2,
+"w": 8.4,
+"d": 0.4,
+"y": 0.05,
+"color": "#fffaf0",
+"h": 0.7,
+"look": "one thick straw along the side: stops a slide or a shove, you hop over it",
+"minor": true
+},
+{
+"id": "krb1A",
+"label": "Straw kerb",
+"shape": "box",
+"x": 17.8,
+"z": 2.4,
+"w": 0.4,
+"d": 8.4,
+"y": 0.05,
+"color": "#fffaf0",
+"h": 0.7,
+"look": "one thick straw along the side: stops a slide or a shove, you hop over it",
+"minor": true
+},
+{
+"id": "krb1B",
+"label": "Straw kerb",
+"shape": "box",
+"x": 2.4,
+"z": 17.8,
+"w": 8.4,
+"d": 0.4,
+"y": 0.05,
+"color": "#fffaf0",
+"h": 0.7,
+"look": "one thick straw along the side: stops a slide or a shove, you hop over it",
+"minor": true
+},
+{
+"id": "bkA",
+"label": "Pie case back",
+"shape": "box",
+"x": 8,
+"z": -25.3,
+"w": 11,
+"d": 0.4,
+"y": 0,
+"color": "#8fb9c9",
+"h": 3.8,
+"minor": true
+},
+{
+"id": "bkB",
+"label": "Booth back",
+"shape": "box",
+"x": -25.3,
+"z": 8,
+"w": 0.4,
+"d": 11,
+"y": 0,
+"color": "#8d1f2e",
+"h": 3.8,
+"minor": true
+},
+{
+"id": "sp0A",
+"label": "Shelf post",
+"shape": "box",
+"x": -0.6,
+"z": -25.3,
+"w": 0.5,
+"d": 0.5,
+"y": 0,
+"color": "#c9d3df",
+"h": 3.8,
+"minor": true
+},
+{
+"id": "sp0B",
+"label": "Shelf post",
+"shape": "box",
+"x": -25.3,
+"z": -0.6,
+"w": 0.5,
+"d": 0.5,
+"y": 0,
+"color": "#c9d3df",
+"h": 3.8,
+"minor": true
+},
+{
+"id": "sp1A",
+"label": "Shelf post",
+"shape": "box",
+"x": 16.6,
+"z": -25.3,
+"w": 0.5,
+"d": 0.5,
+"y": 0,
+"color": "#c9d3df",
+"h": 3.8,
+"minor": true
+},
+{
+"id": "sp1B",
+"label": "Shelf post",
+"shape": "box",
+"x": -25.3,
+"z": 16.6,
+"w": 0.5,
+"d": 0.5,
+"y": 0,
+"color": "#c9d3df",
+"h": 3.8,
+"minor": true
+},
+{
+"id": "pcA",
+"label": "Pie case",
+"shape": "box",
+"x": 8,
+"z": -20.95,
+"w": 5,
+"d": 0.6,
+"y": 0,
+"color": "#8fb9c9",
+"h": 3.8,
+"look": "glass front full of cherry pies"
+},
+{
+"id": "pcB",
+"label": "Seat cushion",
+"shape": "box",
+"x": -20.95,
+"z": 8,
+"w": 0.6,
+"d": 5,
+"y": 0,
+"color": "#a82637",
+"h": 3.8,
+"look": "glass front full of cherry pies"
+},
+{
+"id": "pieA",
+"label": "Cherry pie",
+"shape": "cyl",
+"x": 3.4,
+"z": -20.9,
+"r": 1.3,
+"y": 0,
+"color": "#d99a4e",
+"h": 1.15,
+"minor": true
+},
+{
+"id": "pieB",
+"label": "Handbag",
+"shape": "cyl",
+"x": -20.9,
+"z": 3.4,
+"r": 1.3,
+"y": 0,
+"color": "#4567b7",
+"h": 1.15,
+"minor": true
+},
+{
+"id": "tinA",
+"label": "Pie tins",
+"shape": "cyl",
+"x": 13.4,
+"z": -20.9,
+"r": 1.3,
+"y": 0,
+"color": "#c9d3df",
+"h": 2.6,
+"minor": true
+},
+{
+"id": "tinB",
+"label": "Hat box",
+"shape": "cyl",
+"x": -20.9,
+"z": 13.4,
+"r": 1.3,
+"y": 0,
+"color": "#f2b6cd",
+"h": 2.6,
+"minor": true
+},
+{
+"id": "ckA",
+"label": "Cake stand",
+"shape": "cyl",
+"x": 8,
+"z": -23.6,
+"r": 1.3,
+"y": 4.2,
+"color": "#ffd0dd",
+"h": 1.1,
+"look": "low cover on the shelf"
+},
+{
+"id": "ckB",
+"label": "Teddy cushion",
+"shape": "cyl",
+"x": -23.6,
+"z": 8,
+"r": 1.3,
+"y": 4.2,
+"color": "#ffcf70",
+"h": 1.1,
+"look": "low cover on the shelf"
+},
+{
+"id": "donA",
+"label": "Doughnuts",
+"shape": "cyl",
+"x": -1,
+"z": -18.9,
+"r": 1.5,
+"y": 0,
+"color": "#d9964f",
+"h": 2.2
+},
+{
+"id": "donB",
+"label": "Doughnuts",
+"shape": "cyl",
+"x": -18.9,
+"z": -1,
+"r": 1.5,
+"y": 0,
+"color": "#d9964f",
+"h": 2.2
+},
+{
+"id": "panA",
+"label": "Pancakes",
+"shape": "cyl",
+"x": 20.7,
+"z": -21.6,
+"r": 1.9,
+"y": 0,
+"color": "#e2a557",
+"h": 2.2
+},
+{
+"id": "panB",
+"label": "Waffles",
+"shape": "cyl",
+"x": -21.6,
+"z": 20.7,
+"r": 1.9,
+"y": 0,
+"color": "#d08a3c",
+"h": 2.2
+},
+{
+"id": "napA",
+"label": "Napkins",
+"shape": "box",
+"x": 27.2,
+"z": -23.4,
+"w": 4.2,
+"d": 3.4,
+"y": 0,
+"color": "#c9d3df",
+"h": 4.2,
+"look": "chrome napkin box with a red stripe: the perch at the end of the arm"
+},
+{
+"id": "napB",
+"label": "Napkins",
+"shape": "box",
+"x": -23.4,
+"z": 27.2,
+"w": 3.4,
+"d": 4.2,
+"y": 0,
+"color": "#e9edf2",
+"h": 4.2,
+"look": "chrome napkin box with a red stripe: the perch at the end of the arm"
+},
+{
+"id": "sugA",
+"label": "Sugar caddy",
+"shape": "box",
+"x": 23.9,
+"z": -24.3,
+"w": 2,
+"d": 2,
+"y": 0,
+"color": "#f4a9c4",
+"h": 2.1,
+"minor": true
+},
+{
+"id": "sugB",
+"label": "Sugar caddy",
+"shape": "box",
+"x": -24.3,
+"z": 23.9,
+"w": 2,
+"d": 2,
+"y": 0,
+"color": "#8fd3f2",
+"h": 2.1,
+"minor": true
+},
+{
+"id": "bxeA",
+"label": "Box wall",
+"shape": "box",
+"x": 28.9,
+"z": -6,
+"w": 0.5,
+"d": 6.4,
+"y": 0,
+"color": "#e8b04a",
+"h": 3,
+"minor": true
+},
+{
+"id": "bxeB",
+"label": "Box wall",
+"shape": "box",
+"x": -6,
+"z": 28.9,
+"w": 6.4,
+"d": 0.5,
+"y": 0,
+"color": "#e2583e",
+"h": 3,
+"minor": true
+},
+{
+"id": "bxsA",
+"label": "Box wall",
+"shape": "box",
+"x": 26.6,
+"z": -2.9,
+"w": 4.2,
+"d": 0.5,
+"y": 0,
+"color": "#e8b04a",
+"h": 3,
+"minor": true
+},
+{
+"id": "bxsB",
+"label": "Box wall",
+"shape": "box",
+"x": -2.9,
+"z": 26.6,
+"w": 0.5,
+"d": 4.2,
+"y": 0,
+"color": "#e2583e",
+"h": 3,
+"minor": true
+},
+{
+"id": "bxnA",
+"label": "Box wall",
+"shape": "box",
+"x": 27.4,
+"z": -9,
+"w": 2.6,
+"d": 0.5,
+"y": 0,
+"color": "#e8b04a",
+"h": 3,
+"minor": true
+},
+{
+"id": "bxnB",
+"label": "Box wall",
+"shape": "box",
+"x": -9,
+"z": 27.4,
+"w": 0.5,
+"d": 2.6,
+"y": 0,
+"color": "#e2583e",
+"h": 3,
+"minor": true
+},
+{
+"id": "bxwA",
+"label": "Box wall",
+"shape": "box",
+"x": 22.9,
+"z": -7.8,
+"w": 0.5,
+"d": 2.8,
+"y": 0,
+"color": "#e8b04a",
+"h": 3,
+"minor": true
+},
+{
+"id": "bxwB",
+"label": "Box wall",
+"shape": "box",
+"x": -7.8,
+"z": 22.9,
+"w": 2.8,
+"d": 0.5,
+"y": 0,
+"color": "#e2583e",
+"h": 3,
+"minor": true
+},
+{
+"id": "bxrA",
+"label": "Burger Box",
+"shape": "box",
+"x": 25.9,
+"z": -6,
+"w": 6.5,
+"d": 6.6,
+"y": 3,
+"color": "#f5c35c",
+"h": 0.35,
+"look": "open takeaway box; walk in under the lid"
+},
+{
+"id": "bxrB",
+"label": "Hotdog Box",
+"shape": "box",
+"x": -6,
+"z": 25.9,
+"w": 6.6,
+"d": 6.5,
+"y": 3,
+"color": "#f0694d",
+"h": 0.35,
+"look": "open takeaway box; walk in under the lid"
+},
+{
+"id": "bunA",
+"label": "Burger",
+"shape": "cyl",
+"x": 26.2,
+"z": -6,
+"r": 2,
+"y": 3.35,
+"color": "#7a3f22",
+"h": 0.6,
+"minor": true
+},
+{
+"id": "bunB",
+"label": "Hotdog",
+"shape": "cyl",
+"x": -6,
+"z": 26.2,
+"r": 2,
+"y": 3.35,
+"color": "#c65a2e",
+"h": 0.6,
+"minor": true
+},
+{
+"id": "but2A",
+"label": "Bun",
+"shape": "cyl",
+"x": 26.2,
+"z": -6,
+"r": 1.8,
+"y": 4.05,
+"color": "#e0963f",
+"h": 0.8,
+"minor": true
+},
+{
+"id": "but2B",
+"label": "Bun",
+"shape": "cyl",
+"x": -6,
+"z": 26.2,
+"r": 1.8,
+"y": 4.05,
+"color": "#e6b06a",
+"h": 0.8,
+"minor": true
+},
+{
+"id": "pckA",
+"label": "Sauce packets",
+"shape": "box",
+"x": 20.6,
+"z": -17.6,
+"w": 2.8,
+"d": 1.5,
+"y": 0,
+"color": "#d92f2b",
+"h": 1.2
+},
+{
+"id": "pckB",
+"label": "Sauce packets",
+"shape": "box",
+"x": -17.6,
+"z": 20.6,
+"w": 1.5,
+"d": 2.8,
+"y": 0,
+"color": "#ffc629",
+"h": 1.2
+},
+{
+"id": "mnuA",
+"label": "Menu stand",
+"shape": "box",
+"x": 17.9,
+"z": -8.1,
+"w": 0.8,
+"d": 4.8,
+"y": 0,
+"color": "#2a2540",
+"h": 3.6,
+"look": "folded card: TODAY: EVERYTHING WITH SAUCE"
+},
+{
+"id": "mnuB",
+"label": "Menu stand",
+"shape": "box",
+"x": -8.1,
+"z": 17.9,
+"w": 4.8,
+"d": 0.8,
+"y": 0,
+"color": "#46307a",
+"h": 3.6,
+"look": "folded card: TODAY: EVERYTHING WITH SAUCE"
+},
+{
+"id": "fryA",
+"label": "Fries",
+"shape": "box",
+"x": 7,
+"z": -7.6,
+"w": 3.4,
+"d": 2.8,
+"y": 0,
+"color": "#d92f2b",
+"h": 2.9
+},
+{
+"id": "fryB",
+"label": "Onion rings",
+"shape": "box",
+"x": -7.6,
+"z": 7,
+"w": 2.8,
+"d": 3.4,
+"y": 0,
+"color": "#3a7bd5",
+"h": 2.9
+},
+{
+"id": "sltA",
+"label": "Salt",
+"shape": "cyl",
+"x": 3.3,
+"z": -10.4,
+"r": 1.1,
+"y": 0,
+"color": "#eef3f8",
+"h": 2.5
+},
+{
+"id": "sltB",
+"label": "Pepper",
+"shape": "cyl",
+"x": -10.4,
+"z": 3.3,
+"r": 1.1,
+"y": 0,
+"color": "#4b4653",
+"h": 2.5
+},
+{
+"id": "crmA",
+"label": "Creamer",
+"shape": "cyl",
+"x": 20.9,
+"z": -4.2,
+"r": 1.5,
+"y": 0,
+"color": "#fffaf0",
+"h": 2.8
+},
+{
+"id": "crmB",
+"label": "Syrup jug",
+"shape": "cyl",
+"x": -4.2,
+"z": 20.9,
+"r": 1.5,
+"y": 0,
+"color": "#8a4a1f",
+"h": 2.8
+},
+{
+"id": "jamA",
+"label": "Jam pots",
+"shape": "box",
+"x": 9.2,
+"z": -3.5,
+"w": 2.4,
+"d": 1.5,
+"y": 0,
+"color": "#8e2f6b",
+"h": 1.2
+},
+{
+"id": "jamB",
+"label": "Creamer pots",
+"shape": "box",
+"x": -3.5,
+"z": 9.2,
+"w": 1.5,
+"d": 2.4,
+"y": 0,
+"color": "#f3efe2",
+"h": 1.2
+},
+{
+"id": "btrA",
+"label": "Butter dish",
+"shape": "box",
+"x": 6.2,
+"z": -17.9,
+"w": 3,
+"d": 1.5,
+"y": 0,
+"color": "#ffe58a",
+"h": 1.2
+},
+{
+"id": "btrB",
+"label": "Spoon rest",
+"shape": "box",
+"x": -17.9,
+"z": 6.2,
+"w": 1.5,
+"d": 3,
+"y": 0,
+"color": "#8fd3f2",
+"h": 1.2
+},
+{
+"id": "cubA",
+"label": "Sugar cubes",
+"shape": "box",
+"x": 0.6,
+"z": -5.9,
+"w": 1.8,
+"d": 1.8,
+"y": 0,
+"color": "#fffaf0",
+"h": 1.2,
+"minor": true
+},
+{
+"id": "cubB",
+"label": "Sugar cubes",
+"shape": "box",
+"x": -5.9,
+"z": 0.6,
+"w": 1.8,
+"d": 1.8,
+"y": 0,
+"color": "#fffaf0",
+"h": 1.2,
+"minor": true
+},
+{
+"id": "tilA",
+"label": "Cash Till",
+"shape": "box",
+"x": -9.5,
+"z": -23.7,
+"w": 5,
+"d": 3.6,
+"y": 0,
+"color": "#3f8f7c",
+"h": 4.2,
+"look": "old brass-trimmed till"
+},
+{
+"id": "tilB",
+"label": "Coffee Maker",
+"shape": "box",
+"x": -23.7,
+"z": -9.5,
+"w": 3.6,
+"d": 5,
+"y": 0,
+"color": "#4a4f63",
+"h": 4.2,
+"look": "steel filter machine, red light on"
+},
+{
+"id": "drwA",
+"label": "Cash drawer",
+"shape": "box",
+"x": -6.1,
+"z": -24.3,
+"w": 1.8,
+"d": 2.2,
+"y": 0,
+"color": "#d8b25a",
+"h": 1.5,
+"minor": true
+},
+{
+"id": "drwB",
+"label": "Filter box",
+"shape": "box",
+"x": -24.3,
+"z": -6.1,
+"w": 2.2,
+"d": 1.8,
+"y": 0,
+"color": "#e9dfc8",
+"h": 1.5,
+"minor": true
+},
+{
+"id": "wpA",
+"label": "Straw jar",
+"shape": "cyl",
+"x": -12.7,
+"z": -18.2,
+"r": 0.9,
+"y": 0,
+"color": "#cfe9f2",
+"h": 6,
+"no_stand": true,
+"look": "tall jar packed with paper straws up to 6 m; holds up the menu and cuts the view from the Jukebox"
+},
+{
+"id": "wpB",
+"label": "Straw jar",
+"shape": "cyl",
+"x": -18.2,
+"z": -12.7,
+"r": 0.9,
+"y": 0,
+"color": "#ffd9e6",
+"h": 6,
+"no_stand": true,
+"look": "tall jar packed with paper straws up to 6 m; holds up the menu and cuts the view from the Jukebox"
+},
+{
+"id": "mug",
+"label": "Coffee Mug",
+"shape": "cyl",
+"x": -8.9,
+"z": -8.9,
+"r": 1.9,
+"y": 0,
+"color": "#2f6fd0",
+"h": 4.2,
+"look": "thick blue diner mug; both Menu Walks end on its rim"
+},
+{
+"id": "hdl",
+"label": "Mug handle",
+"shape": "cyl",
+"x": -7.3,
+"z": -7.3,
+"r": 0.5,
+"y": 1,
+"color": "#2f6fd0",
+"h": 2.2,
+"minor": true
+},
+{
+"id": "jk1",
+"label": "Jukebox",
+"shape": "box",
+"x": -22.5,
+"z": -22.5,
+"w": 7,
+"d": 7,
+"y": 4.3,
+"color": "#7a2e8e",
+"h": 0.7,
+"look": "table jukebox you can walk into: the record room, tubes of slow-moving light; the map landmark"
+},
+{
+"id": "jkf",
+"label": "Jukebox front",
+"shape": "box",
+"x": -20.5,
+"z": -20.5,
+"w": 3,
+"d": 3,
+"y": 0,
+"color": "#8f3aa6",
+"h": 4.3,
+"minor": true
+},
+{
+"id": "jkwA",
+"label": "Jukebox wall",
+"shape": "box",
+"x": -22.5,
+"z": -25.7,
+"w": 7,
+"d": 0.6,
+"y": 0,
+"color": "#5e2170",
+"h": 4.3,
+"minor": true
+},
+{
+"id": "jkwB",
+"label": "Jukebox wall",
+"shape": "box",
+"x": -25.7,
+"z": -22.5,
+"w": 0.6,
+"d": 7,
+"y": 0,
+"color": "#5e2170",
+"h": 4.3,
+"minor": true
+},
+{
+"id": "jk2",
+"label": "Jukebox top",
+"shape": "box",
+"x": -23.5,
+"z": -23.5,
+"w": 5,
+"d": 5,
+"y": 5,
+"color": "#ff9a3c",
+"h": 1.7,
+"minor": true,
+"no_stand": true
+},
+{
+"id": "jk3",
+"label": "Jukebox top",
+"shape": "box",
+"x": -23.9,
+"z": -23.9,
+"w": 3.4,
+"d": 3.4,
+"y": 6.7,
+"color": "#ff3f8e",
+"h": 1.3,
+"minor": true,
+"no_stand": true
+},
+{
+"id": "spkA",
+"label": "Speaker",
+"shape": "box",
+"x": -17.8,
+"z": -20.4,
+"w": 2.2,
+"d": 2.8,
+"y": 0,
+"color": "#3a2a5a",
+"h": 2.6,
+"look": "step up to the Jukebox ledge",
+"minor": true
+},
+{
+"id": "spkB",
+"label": "Speaker",
+"shape": "box",
+"x": -20.4,
+"z": -17.8,
+"w": 2.8,
+"d": 2.2,
+"y": 0,
+"color": "#3a2a5a",
+"h": 2.6,
+"look": "step up to the Jukebox ledge",
+"minor": true
+},
+{
+"id": "juiA",
+"label": "Juice glass",
+"shape": "cyl",
+"x": -6,
+"z": -18.9,
+"r": 1.2,
+"y": 0,
+"color": "#ff9f2e",
+"h": 3.2
+},
+{
+"id": "juiB",
+"label": "Water glass",
+"shape": "cyl",
+"x": -18.9,
+"z": -6,
+"r": 1.2,
+"y": 0,
+"color": "#9fd8f5",
+"h": 3.2
+},
+{
+"id": "strA",
+"label": "Straw glass",
+"shape": "cyl",
+"x": 10.9,
+"z": -18.1,
+"r": 1.1,
+"y": 0,
+"color": "#cfe9f2",
+"h": 3
+},
+{
+"id": "strB",
+"label": "Cutlery mug",
+"shape": "cyl",
+"x": -18.1,
+"z": 10.9,
+"r": 1.1,
+"y": 0,
+"color": "#d8dde6",
+"h": 3
+},
+{
+"id": "iceA",
+"label": "Ice water",
+"shape": "cyl",
+"x": 27.9,
+"z": -17.5,
+"r": 1.1,
+"y": 0,
+"color": "#bfe6f5",
+"h": 2.9
+},
+{
+"id": "iceB",
+"label": "Iced tea",
+"shape": "cyl",
+"x": -17.5,
+"z": 27.9,
+"r": 1.1,
+"y": 0,
+"color": "#c9762f",
+"h": 2.9
+},
+{
+"id": "shk",
+"label": "Milkshake",
+"shape": "cyl",
+"x": 18.8,
+"z": 18.8,
+"r": 1.7,
+"y": 0,
+"color": "#ffb3cf",
+"h": 5,
+"no_stand": true,
+"look": "tall glass, pink shake: the second landmark"
+},
+{
+"id": "shc",
+"label": "Whipped cream",
+"shape": "cyl",
+"x": 18.8,
+"z": 18.8,
+"r": 1.25,
+"y": 5,
+"color": "#fffaf0",
+"h": 1,
+"minor": true,
+"no_stand": true
+},
+{
+"id": "shr",
+"label": "Cherry",
+"shape": "cyl",
+"x": 18.8,
+"z": 18.8,
+"r": 0.6,
+"y": 6,
+"color": "#d92f2b",
+"h": 0.9,
+"minor": true,
+"no_stand": true
+},
+{
+"id": "cokA",
+"label": "Cookie stack",
+"shape": "cyl",
+"x": 17.95,
+"z": 10.05,
+"r": 1.3,
+"y": 0,
+"color": "#b9783c",
+"h": 2.4,
+"minor": true
+},
+{
+"id": "cokB",
+"label": "Cookie stack",
+"shape": "cyl",
+"x": 10.05,
+"z": 17.95,
+"r": 1.3,
+"y": 0,
+"color": "#b9783c",
+"h": 2.4,
+"minor": true
+},
+{
+"id": "st0",
+"label": "Bar stool",
+"shape": "cyl",
+"x": 6.3,
+"z": 6.3,
+"r": 2.1,
+"y": 0.0,
+"color": "#d92f2b",
+"h": 0.9,
+"look": "round stool seat seen from above"
+},
+{
+"id": "st0p",
+"label": "Stool pole",
+"shape": "cyl",
+"x": 6.3,
+"z": 6.3,
+"r": 0.45,
+"y": -7,
+"color": "#c9d3df",
+"h": 7.0,
+"minor": true
+},
+{
+"id": "st1A",
+"label": "Bar stool",
+"shape": "cyl",
+"x": 25,
+"z": 2.6,
+"r": 2.1,
+"y": 0.09999999999999998,
+"color": "#d92f2b",
+"h": 0.9,
+"look": "round stool seat seen from above"
+},
+{
+"id": "st1B",
+"label": "Bar stool",
+"shape": "cyl",
+"x": 2.6,
+"z": 25,
+"r": 2.1,
+"y": 0.09999999999999998,
+"color": "#5fc9bd",
+"h": 0.9,
+"look": "round stool seat seen from above"
+},
+{
+"id": "st1pA",
+"label": "Stool pole",
+"shape": "cyl",
+"x": 25,
+"z": 2.6,
+"r": 0.45,
+"y": -7,
+"color": "#c9d3df",
+"h": 7.1,
+"minor": true
+},
+{
+"id": "st1pB",
+"label": "Stool pole",
+"shape": "cyl",
+"x": 2.6,
+"z": 25,
+"r": 0.45,
+"y": -7,
+"color": "#c9d3df",
+"h": 7.1,
+"minor": true
+},
+{
+"id": "st2A",
+"label": "Bar stool",
+"shape": "cyl",
+"x": 23.6,
+"z": 8.4,
+"r": 2.1,
+"y": 0.7999999999999999,
+"color": "#ffc629",
+"h": 0.9,
+"look": "round stool seat seen from above"
+},
+{
+"id": "st2B",
+"label": "Bar stool",
+"shape": "cyl",
+"x": 8.4,
+"z": 23.6,
+"r": 2.1,
+"y": 0.7999999999999999,
+"color": "#ff3f8e",
+"h": 0.9,
+"look": "round stool seat seen from above"
+},
+{
+"id": "st2pA",
+"label": "Stool pole",
+"shape": "cyl",
+"x": 23.6,
+"z": 8.4,
+"r": 0.45,
+"y": -7,
+"color": "#c9d3df",
+"h": 7.799999999999999,
+"minor": true
+},
+{
+"id": "st2pB",
+"label": "Stool pole",
+"shape": "cyl",
+"x": 8.4,
+"z": 23.6,
+"r": 0.45,
+"y": -7,
+"color": "#c9d3df",
+"h": 7.799999999999999,
+"minor": true
+}
+],
+"zones": [
+{
+"id": "ketn0",
+"label": "Nozzle",
+"shape": "box",
+"x": 12.3,
+"z": -14.0,
+"w": 0.8,
+"d": 1.2,
+"y": 1.9,
+"color": "#fffaf0",
+"h": 0.84,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "ketn1",
+"label": "Nozzle",
+"shape": "box",
+"x": 11.6,
+"z": -14.0,
+"w": 0.8,
+"d": 0.8,
+"y": 1.9,
+"color": "#fffaf0",
+"h": 0.5599999999999999,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "ketn2",
+"label": "Nozzle",
+"shape": "box",
+"x": 11,
+"z": -14,
+"w": 0.8,
+"d": 0.4,
+"y": 1.9,
+"color": "#fffaf0",
+"h": 0.27999999999999997,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "keta60",
+"label": "Arrow on the floor",
+"shape": "box",
+"x": 8.0,
+"z": -14.0,
+"w": 0.5,
+"d": 2.6,
+"y": 0.1,
+"color": "#fffaf0",
+"h": 0.02,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "keta61",
+"label": "Arrow on the floor",
+"shape": "box",
+"x": 7.5,
+"z": -14.0,
+"w": 0.5,
+"d": 1.7,
+"y": 0.1,
+"color": "#fffaf0",
+"h": 0.02,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "keta62",
+"label": "Arrow on the floor",
+"shape": "box",
+"x": 7.0,
+"z": -14.0,
+"w": 0.5,
+"d": 0.8,
+"y": 0.1,
+"color": "#fffaf0",
+"h": 0.02,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "keta130",
+"label": "Arrow on the floor",
+"shape": "box",
+"x": 1.0,
+"z": -14.0,
+"w": 0.5,
+"d": 2.6,
+"y": 0.1,
+"color": "#fffaf0",
+"h": 0.02,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "keta131",
+"label": "Arrow on the floor",
+"shape": "box",
+"x": 0.5,
+"z": -14.0,
+"w": 0.5,
+"d": 1.7,
+"y": 0.1,
+"color": "#fffaf0",
+"h": 0.02,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "keta132",
+"label": "Arrow on the floor",
+"shape": "box",
+"x": 0.0,
+"z": -14.0,
+"w": 0.5,
+"d": 0.8,
+"y": 0.1,
+"color": "#fffaf0",
+"h": 0.02,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "keta200",
+"label": "Arrow on the floor",
+"shape": "box",
+"x": -6.0,
+"z": -14.0,
+"w": 0.5,
+"d": 2.6,
+"y": 0.1,
+"color": "#fffaf0",
+"h": 0.02,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "keta201",
+"label": "Arrow on the floor",
+"shape": "box",
+"x": -6.5,
+"z": -14.0,
+"w": 0.5,
+"d": 1.7,
+"y": 0.1,
+"color": "#fffaf0",
+"h": 0.02,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "keta202",
+"label": "Arrow on the floor",
+"shape": "box",
+"x": -7.0,
+"z": -14.0,
+"w": 0.5,
+"d": 0.8,
+"y": 0.1,
+"color": "#fffaf0",
+"h": 0.02,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "mayn0",
+"label": "Nozzle",
+"shape": "box",
+"x": -14.0,
+"z": -12.3,
+"w": 1.2,
+"d": 0.8,
+"y": 1.9,
+"color": "#3a7bd5",
+"h": 0.84,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "mayn1",
+"label": "Nozzle",
+"shape": "box",
+"x": -14.0,
+"z": -11.6,
+"w": 0.8,
+"d": 0.8,
+"y": 1.9,
+"color": "#3a7bd5",
+"h": 0.5599999999999999,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "mayn2",
+"label": "Nozzle",
+"shape": "box",
+"x": -14,
+"z": -11,
+"w": 0.4,
+"d": 0.8,
+"y": 1.9,
+"color": "#3a7bd5",
+"h": 0.27999999999999997,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "maya60",
+"label": "Arrow on the floor",
+"shape": "box",
+"x": -14.0,
+"z": -8.0,
+"w": 2.6,
+"d": 0.5,
+"y": 0.1,
+"color": "#fffaf0",
+"h": 0.02,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "maya61",
+"label": "Arrow on the floor",
+"shape": "box",
+"x": -14.0,
+"z": -7.5,
+"w": 1.7,
+"d": 0.5,
+"y": 0.1,
+"color": "#fffaf0",
+"h": 0.02,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "maya62",
+"label": "Arrow on the floor",
+"shape": "box",
+"x": -14.0,
+"z": -7.0,
+"w": 0.8,
+"d": 0.5,
+"y": 0.1,
+"color": "#fffaf0",
+"h": 0.02,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "maya130",
+"label": "Arrow on the floor",
+"shape": "box",
+"x": -14.0,
+"z": -1.0,
+"w": 2.6,
+"d": 0.5,
+"y": 0.1,
+"color": "#fffaf0",
+"h": 0.02,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "maya131",
+"label": "Arrow on the floor",
+"shape": "box",
+"x": -14.0,
+"z": -0.5,
+"w": 1.7,
+"d": 0.5,
+"y": 0.1,
+"color": "#fffaf0",
+"h": 0.02,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "maya132",
+"label": "Arrow on the floor",
+"shape": "box",
+"x": -14.0,
+"z": 0.0,
+"w": 0.8,
+"d": 0.5,
+"y": 0.1,
+"color": "#fffaf0",
+"h": 0.02,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "maya200",
+"label": "Arrow on the floor",
+"shape": "box",
+"x": -14.0,
+"z": 6.0,
+"w": 2.6,
+"d": 0.5,
+"y": 0.1,
+"color": "#fffaf0",
+"h": 0.02,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "maya201",
+"label": "Arrow on the floor",
+"shape": "box",
+"x": -14.0,
+"z": 6.5,
+"w": 1.7,
+"d": 0.5,
+"y": 0.1,
+"color": "#fffaf0",
+"h": 0.02,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "maya202",
+"label": "Arrow on the floor",
+"shape": "box",
+"x": -14.0,
+"z": 7.0,
+"w": 0.8,
+"d": 0.5,
+"y": 0.1,
+"color": "#fffaf0",
+"h": 0.02,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "musn0",
+"label": "Nozzle",
+"shape": "box",
+"x": -12.3,
+"z": 14.0,
+"w": 0.8,
+"d": 1.2,
+"y": 1.9,
+"color": "#d92f2b",
+"h": 0.84,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "musn1",
+"label": "Nozzle",
+"shape": "box",
+"x": -11.6,
+"z": 14.0,
+"w": 0.8,
+"d": 0.8,
+"y": 1.9,
+"color": "#d92f2b",
+"h": 0.5599999999999999,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "musn2",
+"label": "Nozzle",
+"shape": "box",
+"x": -11,
+"z": 14,
+"w": 0.8,
+"d": 0.4,
+"y": 1.9,
+"color": "#d92f2b",
+"h": 0.27999999999999997,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "musa60",
+"label": "Arrow on the floor",
+"shape": "box",
+"x": -8.0,
+"z": 14.0,
+"w": 0.5,
+"d": 2.6,
+"y": 0.1,
+"color": "#fffaf0",
+"h": 0.02,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "musa61",
+"label": "Arrow on the floor",
+"shape": "box",
+"x": -7.5,
+"z": 14.0,
+"w": 0.5,
+"d": 1.7,
+"y": 0.1,
+"color": "#fffaf0",
+"h": 0.02,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "musa62",
+"label": "Arrow on the floor",
+"shape": "box",
+"x": -7.0,
+"z": 14.0,
+"w": 0.5,
+"d": 0.8,
+"y": 0.1,
+"color": "#fffaf0",
+"h": 0.02,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "musa130",
+"label": "Arrow on the floor",
+"shape": "box",
+"x": -1.0,
+"z": 14.0,
+"w": 0.5,
+"d": 2.6,
+"y": 0.1,
+"color": "#fffaf0",
+"h": 0.02,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "musa131",
+"label": "Arrow on the floor",
+"shape": "box",
+"x": -0.5,
+"z": 14.0,
+"w": 0.5,
+"d": 1.7,
+"y": 0.1,
+"color": "#fffaf0",
+"h": 0.02,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "musa132",
+"label": "Arrow on the floor",
+"shape": "box",
+"x": 0.0,
+"z": 14.0,
+"w": 0.5,
+"d": 0.8,
+"y": 0.1,
+"color": "#fffaf0",
+"h": 0.02,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "musa200",
+"label": "Arrow on the floor",
+"shape": "box",
+"x": 6.0,
+"z": 14.0,
+"w": 0.5,
+"d": 2.6,
+"y": 0.1,
+"color": "#fffaf0",
+"h": 0.02,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "musa201",
+"label": "Arrow on the floor",
+"shape": "box",
+"x": 6.5,
+"z": 14.0,
+"w": 0.5,
+"d": 1.7,
+"y": 0.1,
+"color": "#fffaf0",
+"h": 0.02,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "musa202",
+"label": "Arrow on the floor",
+"shape": "box",
+"x": 7.0,
+"z": 14.0,
+"w": 0.5,
+"d": 0.8,
+"y": 0.1,
+"color": "#fffaf0",
+"h": 0.02,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "reln0",
+"label": "Nozzle",
+"shape": "box",
+"x": 14.0,
+"z": 12.3,
+"w": 1.2,
+"d": 0.8,
+"y": 1.9,
+"color": "#fffaf0",
+"h": 0.84,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "reln1",
+"label": "Nozzle",
+"shape": "box",
+"x": 14.0,
+"z": 11.6,
+"w": 0.8,
+"d": 0.8,
+"y": 1.9,
+"color": "#fffaf0",
+"h": 0.5599999999999999,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "reln2",
+"label": "Nozzle",
+"shape": "box",
+"x": 14,
+"z": 11,
+"w": 0.4,
+"d": 0.8,
+"y": 1.9,
+"color": "#fffaf0",
+"h": 0.27999999999999997,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "rela60",
+"label": "Arrow on the floor",
+"shape": "box",
+"x": 14.0,
+"z": 8.0,
+"w": 2.6,
+"d": 0.5,
+"y": 0.1,
+"color": "#fffaf0",
+"h": 0.02,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "rela61",
+"label": "Arrow on the floor",
+"shape": "box",
+"x": 14.0,
+"z": 7.5,
+"w": 1.7,
+"d": 0.5,
+"y": 0.1,
+"color": "#fffaf0",
+"h": 0.02,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "rela62",
+"label": "Arrow on the floor",
+"shape": "box",
+"x": 14.0,
+"z": 7.0,
+"w": 0.8,
+"d": 0.5,
+"y": 0.1,
+"color": "#fffaf0",
+"h": 0.02,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "rela130",
+"label": "Arrow on the floor",
+"shape": "box",
+"x": 14.0,
+"z": 1.0,
+"w": 2.6,
+"d": 0.5,
+"y": 0.1,
+"color": "#fffaf0",
+"h": 0.02,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "rela131",
+"label": "Arrow on the floor",
+"shape": "box",
+"x": 14.0,
+"z": 0.5,
+"w": 1.7,
+"d": 0.5,
+"y": 0.1,
+"color": "#fffaf0",
+"h": 0.02,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "rela132",
+"label": "Arrow on the floor",
+"shape": "box",
+"x": 14.0,
+"z": 0.0,
+"w": 0.8,
+"d": 0.5,
+"y": 0.1,
+"color": "#fffaf0",
+"h": 0.02,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "rela200",
+"label": "Arrow on the floor",
+"shape": "box",
+"x": 14.0,
+"z": -6.0,
+"w": 2.6,
+"d": 0.5,
+"y": 0.1,
+"color": "#fffaf0",
+"h": 0.02,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "rela201",
+"label": "Arrow on the floor",
+"shape": "box",
+"x": 14.0,
+"z": -6.5,
+"w": 1.7,
+"d": 0.5,
+"y": 0.1,
+"color": "#fffaf0",
+"h": 0.02,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "rela202",
+"label": "Arrow on the floor",
+"shape": "box",
+"x": 14.0,
+"z": -7.0,
+"w": 0.8,
+"d": 0.5,
+"y": 0.1,
+"color": "#fffaf0",
+"h": 0.02,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "pifA",
+"label": "Filling",
+"shape": "cyl",
+"x": 3.4,
+"z": -20.9,
+"r": 1.05,
+"y": 1.15,
+"color": "#b3202c",
+"h": 0.1,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "pifB",
+"label": "Filling",
+"shape": "cyl",
+"x": -20.9,
+"z": 3.4,
+"r": 1.05,
+"y": 1.15,
+"color": "#b3202c",
+"h": 0.1,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "chyA",
+"label": "Cherry",
+"shape": "cyl",
+"x": 8,
+"z": -23.6,
+"r": 0.35,
+"y": 5.3,
+"color": "#d92f2b",
+"h": 0.5,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "chyB",
+"label": "Cherry",
+"shape": "cyl",
+"x": -23.6,
+"z": 8,
+"r": 0.35,
+"y": 5.3,
+"color": "#d92f2b",
+"h": 0.5,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "dogA",
+"label": "Icing",
+"shape": "cyl",
+"x": -1,
+"z": -18.9,
+"r": 1.55,
+"y": 0.5,
+"color": "#ff3f8e",
+"h": 0.35,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "dogB",
+"label": "Icing",
+"shape": "cyl",
+"x": -18.9,
+"z": -1,
+"r": 1.55,
+"y": 0.5,
+"color": "#35e0ff",
+"h": 0.35,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "dohA",
+"label": "Icing",
+"shape": "cyl",
+"x": -1,
+"z": -18.9,
+"r": 1.55,
+"y": 1.8,
+"color": "#7b4a2c",
+"h": 0.45,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "dohB",
+"label": "Icing",
+"shape": "cyl",
+"x": -18.9,
+"z": -1,
+"r": 1.55,
+"y": 1.8,
+"color": "#ffc629",
+"h": 0.45,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "pa0A",
+"label": "Pancake edge",
+"shape": "cyl",
+"x": 20.7,
+"z": -21.6,
+"r": 2,
+"y": 0.35,
+"color": "#a9652c",
+"h": 0.18,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "pa0B",
+"label": "Pancake edge",
+"shape": "cyl",
+"x": -21.6,
+"z": 20.7,
+"r": 2,
+"y": 0.35,
+"color": "#a9652c",
+"h": 0.18,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "pa1A",
+"label": "Pancake edge",
+"shape": "cyl",
+"x": 20.7,
+"z": -21.6,
+"r": 2,
+"y": 1.0,
+"color": "#a9652c",
+"h": 0.18,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "pa1B",
+"label": "Pancake edge",
+"shape": "cyl",
+"x": -21.6,
+"z": 20.7,
+"r": 2,
+"y": 1.0,
+"color": "#a9652c",
+"h": 0.18,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "pa2A",
+"label": "Pancake edge",
+"shape": "cyl",
+"x": 20.7,
+"z": -21.6,
+"r": 2,
+"y": 1.65,
+"color": "#a9652c",
+"h": 0.18,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "pa2B",
+"label": "Pancake edge",
+"shape": "cyl",
+"x": -21.6,
+"z": 20.7,
+"r": 2,
+"y": 1.65,
+"color": "#a9652c",
+"h": 0.18,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "butA",
+"label": "Butter pat",
+"shape": "box",
+"x": 20.7,
+"z": -21.6,
+"w": 1,
+"d": 1,
+"y": 2.2,
+"color": "#fff0a0",
+"h": 0.3,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "butB",
+"label": "Butter pat",
+"shape": "box",
+"x": -21.6,
+"z": 20.7,
+"w": 1,
+"d": 1,
+"y": 2.2,
+"color": "#fff0a0",
+"h": 0.3,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "nasA",
+"label": "Stripe",
+"shape": "box",
+"x": 27.2,
+"z": -23.4,
+"w": 4.3,
+"d": 3.5,
+"y": 1.6,
+"color": "#d92f2b",
+"h": 0.5,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "nasB",
+"label": "Stripe",
+"shape": "box",
+"x": -23.4,
+"z": 27.2,
+"w": 3.5,
+"d": 4.3,
+"y": 1.6,
+"color": "#35e0ff",
+"h": 0.5,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "bulA",
+"label": "Lettuce",
+"shape": "cyl",
+"x": 26.2,
+"z": -6,
+"r": 2.2,
+"y": 3.9,
+"color": "#7cc243",
+"h": 0.15,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "bulB",
+"label": "Lettuce",
+"shape": "cyl",
+"x": -6,
+"z": 26.2,
+"r": 2.2,
+"y": 3.9,
+"color": "#ffc629",
+"h": 0.15,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "fr0A",
+"label": "Fries",
+"shape": "box",
+"x": 5.8,
+"z": -8.299999999999999,
+"w": 0.5,
+"d": 0.5,
+"y": 2.9,
+"color": "#ffd35a",
+"h": 0.5,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "fr0B",
+"label": "Fries",
+"shape": "box",
+"x": -8.299999999999999,
+"z": 5.8,
+"w": 0.5,
+"d": 0.5,
+"y": 2.9,
+"color": "#e8b063",
+"h": 0.5,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "fr1A",
+"label": "Fries",
+"shape": "box",
+"x": 6.6,
+"z": -7.0,
+"w": 0.5,
+"d": 0.5,
+"y": 2.9,
+"color": "#ffd35a",
+"h": 0.75,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "fr1B",
+"label": "Fries",
+"shape": "box",
+"x": -7.0,
+"z": 6.6,
+"w": 0.5,
+"d": 0.5,
+"y": 2.9,
+"color": "#e8b063",
+"h": 0.75,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "fr2A",
+"label": "Fries",
+"shape": "box",
+"x": 7.3,
+"z": -8.1,
+"w": 0.5,
+"d": 0.5,
+"y": 2.9,
+"color": "#ffd35a",
+"h": 1.0,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "fr2B",
+"label": "Fries",
+"shape": "box",
+"x": -8.1,
+"z": 7.3,
+"w": 0.5,
+"d": 0.5,
+"y": 2.9,
+"color": "#e8b063",
+"h": 1.0,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "fr3A",
+"label": "Fries",
+"shape": "box",
+"x": 8.1,
+"z": -7.1,
+"w": 0.5,
+"d": 0.5,
+"y": 2.9,
+"color": "#ffd35a",
+"h": 0.5,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "fr3B",
+"label": "Fries",
+"shape": "box",
+"x": -7.1,
+"z": 8.1,
+"w": 0.5,
+"d": 0.5,
+"y": 2.9,
+"color": "#e8b063",
+"h": 0.5,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "fr4A",
+"label": "Fries",
+"shape": "box",
+"x": 7.9,
+"z": -8.5,
+"w": 0.5,
+"d": 0.5,
+"y": 2.9,
+"color": "#ffd35a",
+"h": 0.75,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "fr4B",
+"label": "Fries",
+"shape": "box",
+"x": -8.5,
+"z": 7.9,
+"w": 0.5,
+"d": 0.5,
+"y": 2.9,
+"color": "#e8b063",
+"h": 0.75,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "fr5A",
+"label": "Fries",
+"shape": "box",
+"x": 6,
+"z": -6.8,
+"w": 0.5,
+"d": 0.5,
+"y": 2.9,
+"color": "#ffd35a",
+"h": 1.0,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "fr5B",
+"label": "Fries",
+"shape": "box",
+"x": -6.8,
+"z": 6,
+"w": 0.5,
+"d": 0.5,
+"y": 2.9,
+"color": "#e8b063",
+"h": 1.0,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "slcA",
+"label": "Shaker top",
+"shape": "cyl",
+"x": 3.3,
+"z": -10.4,
+"r": 0.9,
+"y": 2.5,
+"color": "#9aa7b5",
+"h": 0.4,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "slcB",
+"label": "Shaker top",
+"shape": "cyl",
+"x": -10.4,
+"z": 3.3,
+"r": 0.9,
+"y": 2.5,
+"color": "#9aa7b5",
+"h": 0.4,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "tikA",
+"label": "Keys",
+"shape": "box",
+"x": -9.5,
+"z": -21.85,
+"w": 3.6,
+"d": 0.15,
+"y": 2,
+"color": "#ffc629",
+"h": 1,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "tikB",
+"label": "Keys",
+"shape": "box",
+"x": -21.85,
+"z": -9.5,
+"w": 0.15,
+"d": 3.6,
+"y": 2,
+"color": "#d92f2b",
+"h": 1,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "wq0A",
+"label": "Straw",
+"shape": "box",
+"x": -13.1,
+"z": -18.0,
+"w": 0.3,
+"d": 0.3,
+"y": 6,
+"color": "#d92f2b",
+"h": 0.5,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "wq0B",
+"label": "Straw",
+"shape": "box",
+"x": -18.0,
+"z": -13.1,
+"w": 0.3,
+"d": 0.3,
+"y": 6,
+"color": "#d92f2b",
+"h": 0.5,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "wq1A",
+"label": "Straw",
+"shape": "box",
+"x": -12.35,
+"z": -18.55,
+"w": 0.3,
+"d": 0.3,
+"y": 6,
+"color": "#ffc629",
+"h": 0.8,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "wq1B",
+"label": "Straw",
+"shape": "box",
+"x": -18.55,
+"z": -12.35,
+"w": 0.3,
+"d": 0.3,
+"y": 6,
+"color": "#ffc629",
+"h": 0.8,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "wq2A",
+"label": "Straw",
+"shape": "box",
+"x": -12.399999999999999,
+"z": -17.75,
+"w": 0.3,
+"d": 0.3,
+"y": 6,
+"color": "#35e0ff",
+"h": 1.1,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "wq2B",
+"label": "Straw",
+"shape": "box",
+"x": -17.75,
+"z": -12.399999999999999,
+"w": 0.3,
+"d": 0.3,
+"y": 6,
+"color": "#35e0ff",
+"h": 1.1,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "wq3A",
+"label": "Straw",
+"shape": "box",
+"x": -13.0,
+"z": -18.7,
+"w": 0.3,
+"d": 0.3,
+"y": 6,
+"color": "#fffaf0",
+"h": 1.4,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "wq3B",
+"label": "Straw",
+"shape": "box",
+"x": -18.7,
+"z": -13.0,
+"w": 0.3,
+"d": 0.3,
+"y": 6,
+"color": "#fffaf0",
+"h": 1.4,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "cof",
+"label": "Coffee",
+"shape": "cyl",
+"x": -8.9,
+"z": -8.9,
+"r": 1.5,
+"y": 4.2,
+"color": "#5b3018",
+"h": 0.12,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "rec",
+"label": "Record",
+"shape": "cyl",
+"x": -23.6,
+"z": -23.6,
+"r": 1.5,
+"y": 0.05,
+"color": "#15121f",
+"h": 0.15,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "rec2",
+"label": "Record label",
+"shape": "cyl",
+"x": -23.6,
+"z": -23.6,
+"r": 0.5,
+"y": 0.2,
+"color": "#ffc629",
+"h": 0.05,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "jn0",
+"label": "Neon tube",
+"shape": "box",
+"x": -20.5,
+"z": -20.5,
+"w": 3.2,
+"d": 3.2,
+"y": 0.8,
+"color": "#35e0ff",
+"h": 0.3,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "jn1",
+"label": "Neon tube",
+"shape": "box",
+"x": -20.5,
+"z": -20.5,
+"w": 3.2,
+"d": 3.2,
+"y": 2.2,
+"color": "#ffc629",
+"h": 0.3,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "jn2",
+"label": "Neon tube",
+"shape": "box",
+"x": -20.5,
+"z": -20.5,
+"w": 3.2,
+"d": 3.2,
+"y": 3.6,
+"color": "#ff3f8e",
+"h": 0.3,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "sw0A",
+"label": "Straw",
+"shape": "box",
+"x": 10.4,
+"z": -17.900000000000002,
+"w": 0.3,
+"d": 0.3,
+"y": 3,
+"color": "#d92f2b",
+"h": 1.4,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "sw0B",
+"label": "Straw",
+"shape": "box",
+"x": -17.900000000000002,
+"z": 10.4,
+"w": 0.3,
+"d": 0.3,
+"y": 3,
+"color": "#d92f2b",
+"h": 1.4,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "sw1A",
+"label": "Straw",
+"shape": "box",
+"x": 11.200000000000001,
+"z": -18.5,
+"w": 0.3,
+"d": 0.3,
+"y": 3,
+"color": "#ffc629",
+"h": 1.7,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "sw1B",
+"label": "Straw",
+"shape": "box",
+"x": -18.5,
+"z": 11.200000000000001,
+"w": 0.3,
+"d": 0.3,
+"y": 3,
+"color": "#ffc629",
+"h": 1.7,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "sw2A",
+"label": "Straw",
+"shape": "box",
+"x": 11.3,
+"z": -17.6,
+"w": 0.3,
+"d": 0.3,
+"y": 3,
+"color": "#35e0ff",
+"h": 2.0,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "sw2B",
+"label": "Straw",
+"shape": "box",
+"x": -17.6,
+"z": 11.3,
+"w": 0.3,
+"d": 0.3,
+"y": 3,
+"color": "#35e0ff",
+"h": 2.0,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "eap0",
+"label": "Sign pole",
+"shape": "box",
+"x": 1.4,
+"z": -25.45,
+"w": 0.35,
+"d": 0.3,
+"y": 4.2,
+"color": "#c9d3df",
+"h": 2.9,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "eap1",
+"label": "Sign pole",
+"shape": "box",
+"x": 14.6,
+"z": -25.45,
+"w": 0.35,
+"d": 0.3,
+"y": 4.2,
+"color": "#c9d3df",
+"h": 2.9,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "eab",
+"label": "Sign beam",
+"shape": "box",
+"x": 8,
+"z": -25.45,
+"w": 14.6,
+"d": 0.35,
+"y": 6.7,
+"color": "#c9d3df",
+"h": 0.35,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "eat0",
+"label": "Neon sign EAT",
+"shape": "box",
+"x": 2.6,
+"z": -25.45,
+"w": 0.6,
+"d": 0.3,
+"y": 7,
+"color": "#ff3f8e",
+"h": 4.4,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "eat1",
+"label": "Neon sign EAT",
+"shape": "box",
+"x": 3.8000000000000003,
+"z": -25.45,
+"w": 2,
+"d": 0.3,
+"y": 10.8,
+"color": "#ff3f8e",
+"h": 0.6,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "eat2",
+"label": "Neon sign EAT",
+"shape": "box",
+"x": 3.7,
+"z": -25.45,
+"w": 1.7,
+"d": 0.3,
+"y": 8.9,
+"color": "#ff3f8e",
+"h": 0.6,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "eat3",
+"label": "Neon sign EAT",
+"shape": "box",
+"x": 3.8000000000000003,
+"z": -25.45,
+"w": 2,
+"d": 0.3,
+"y": 7,
+"color": "#ff3f8e",
+"h": 0.6,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "eat4",
+"label": "Neon sign EAT",
+"shape": "box",
+"x": 7.199999999999999,
+"z": -25.45,
+"w": 0.6,
+"d": 0.3,
+"y": 7,
+"color": "#35e0ff",
+"h": 4.4,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "eat5",
+"label": "Neon sign EAT",
+"shape": "box",
+"x": 9.6,
+"z": -25.45,
+"w": 0.6,
+"d": 0.3,
+"y": 7,
+"color": "#35e0ff",
+"h": 4.4,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "eat6",
+"label": "Neon sign EAT",
+"shape": "box",
+"x": 8.4,
+"z": -25.45,
+"w": 2,
+"d": 0.3,
+"y": 10.8,
+"color": "#35e0ff",
+"h": 0.6,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "eat7",
+"label": "Neon sign EAT",
+"shape": "box",
+"x": 8.4,
+"z": -25.45,
+"w": 2,
+"d": 0.3,
+"y": 8.9,
+"color": "#35e0ff",
+"h": 0.6,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "eat8",
+"label": "Neon sign EAT",
+"shape": "box",
+"x": 13.5,
+"z": -25.45,
+"w": 0.6,
+"d": 0.3,
+"y": 7,
+"color": "#ffc629",
+"h": 4.4,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "eat9",
+"label": "Neon sign EAT",
+"shape": "box",
+"x": 13.5,
+"z": -25.45,
+"w": 3.2,
+"d": 0.3,
+"y": 10.8,
+"color": "#ffc629",
+"h": 0.6,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "tl02",
+"label": "Tile",
+"shape": "box",
+"x": -9.8,
+"z": -5.4,
+"w": 2.2,
+"d": 2.2,
+"y": 0.05,
+"color": "#2b2b3d",
+"h": 0.02,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "tl04",
+"label": "Tile",
+"shape": "box",
+"x": -9.8,
+"z": -1.0,
+"w": 2.2,
+"d": 2.2,
+"y": 0.05,
+"color": "#2b2b3d",
+"h": 0.02,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "tl11",
+"label": "Tile",
+"shape": "box",
+"x": -7.6000000000000005,
+"z": -7.6000000000000005,
+"w": 2.2,
+"d": 2.2,
+"y": 0.05,
+"color": "#2b2b3d",
+"h": 0.02,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "tl13",
+"label": "Tile",
+"shape": "box",
+"x": -7.6000000000000005,
+"z": -3.2,
+"w": 2.2,
+"d": 2.2,
+"y": 0.05,
+"color": "#2b2b3d",
+"h": 0.02,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "tl15",
+"label": "Tile",
+"shape": "box",
+"x": -7.6000000000000005,
+"z": 1.2000000000000002,
+"w": 2.2,
+"d": 2.2,
+"y": 0.05,
+"color": "#2b2b3d",
+"h": 0.02,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "tl20",
+"label": "Tile",
+"shape": "box",
+"x": -5.4,
+"z": -9.8,
+"w": 2.2,
+"d": 2.2,
+"y": 0.05,
+"color": "#2b2b3d",
+"h": 0.02,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "tl22",
+"label": "Tile",
+"shape": "box",
+"x": -5.4,
+"z": -5.4,
+"w": 2.2,
+"d": 2.2,
+"y": 0.05,
+"color": "#2b2b3d",
+"h": 0.02,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "tl24",
+"label": "Tile",
+"shape": "box",
+"x": -5.4,
+"z": -1.0,
+"w": 2.2,
+"d": 2.2,
+"y": 0.05,
+"color": "#2b2b3d",
+"h": 0.02,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "tl26",
+"label": "Tile",
+"shape": "box",
+"x": -5.4,
+"z": 3.4000000000000004,
+"w": 2.2,
+"d": 2.2,
+"y": 0.05,
+"color": "#2b2b3d",
+"h": 0.02,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "tl31",
+"label": "Tile",
+"shape": "box",
+"x": -3.2,
+"z": -7.6000000000000005,
+"w": 2.2,
+"d": 2.2,
+"y": 0.05,
+"color": "#2b2b3d",
+"h": 0.02,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "tl33",
+"label": "Tile",
+"shape": "box",
+"x": -3.2,
+"z": -3.2,
+"w": 2.2,
+"d": 2.2,
+"y": 0.05,
+"color": "#2b2b3d",
+"h": 0.02,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "tl35",
+"label": "Tile",
+"shape": "box",
+"x": -3.2,
+"z": 1.2000000000000002,
+"w": 2.2,
+"d": 2.2,
+"y": 0.05,
+"color": "#2b2b3d",
+"h": 0.02,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "tl40",
+"label": "Tile",
+"shape": "box",
+"x": -1.0,
+"z": -9.8,
+"w": 2.2,
+"d": 2.2,
+"y": 0.05,
+"color": "#2b2b3d",
+"h": 0.02,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "tl42",
+"label": "Tile",
+"shape": "box",
+"x": -1.0,
+"z": -5.4,
+"w": 2.2,
+"d": 2.2,
+"y": 0.05,
+"color": "#2b2b3d",
+"h": 0.02,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "tl44",
+"label": "Tile",
+"shape": "box",
+"x": -1.0,
+"z": -1.0,
+"w": 2.2,
+"d": 2.2,
+"y": 0.05,
+"color": "#2b2b3d",
+"h": 0.02,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "tl46",
+"label": "Tile",
+"shape": "box",
+"x": -1.0,
+"z": 3.4000000000000004,
+"w": 2.2,
+"d": 2.2,
+"y": 0.05,
+"color": "#2b2b3d",
+"h": 0.02,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "tl51",
+"label": "Tile",
+"shape": "box",
+"x": 1.2000000000000002,
+"z": -7.6000000000000005,
+"w": 2.2,
+"d": 2.2,
+"y": 0.05,
+"color": "#2b2b3d",
+"h": 0.02,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "tl53",
+"label": "Tile",
+"shape": "box",
+"x": 1.2000000000000002,
+"z": -3.2,
+"w": 2.2,
+"d": 2.2,
+"y": 0.05,
+"color": "#2b2b3d",
+"h": 0.02,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "tl55",
+"label": "Tile",
+"shape": "box",
+"x": 1.2000000000000002,
+"z": 1.2000000000000002,
+"w": 2.2,
+"d": 2.2,
+"y": 0.05,
+"color": "#2b2b3d",
+"h": 0.02,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "tl62",
+"label": "Tile",
+"shape": "box",
+"x": 3.4000000000000004,
+"z": -5.4,
+"w": 2.2,
+"d": 2.2,
+"y": 0.05,
+"color": "#2b2b3d",
+"h": 0.02,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "tl64",
+"label": "Tile",
+"shape": "box",
+"x": 3.4000000000000004,
+"z": -1.0,
+"w": 2.2,
+"d": 2.2,
+"y": 0.05,
+"color": "#2b2b3d",
+"h": 0.02,
+"minor": true,
+"effect": "looks only"
+},
+{
+"id": "lnK",
+"label": "Ketchup lane",
+"shape": "box",
+"x": 0,
+"z": -14,
+"w": 23.6,
+"d": 3.6,
+"y": 0.06,
+"color": "#d92f2b",
+"effect": "slick floor: slide lane from the bottle, only while it is wet (drawn here: where it points at the start of odd rounds; every other way is in gimmick.lanes)",
+"minor": true,
+"dir": [
+-1,
+0
+]
+},
+{
+"id": "lnY",
+"label": "Mayo lane",
+"shape": "box",
+"x": -14,
+"z": 0,
+"w": 3.6,
+"d": 23.6,
+"y": 0.06,
+"color": "#dfe9ff",
+"effect": "slick floor: slide lane from the bottle, only while it is wet (drawn here: where it points at the start of odd rounds; every other way is in gimmick.lanes)",
+"minor": true,
+"dir": [
+0,
+1
+]
+},
+{
+"id": "lnM",
+"label": "Mustard lane",
+"shape": "box",
+"x": 0,
+"z": 14,
+"w": 23.6,
+"d": 3.6,
+"y": 0.08,
+"color": "#ffc629",
+"effect": "slick floor: slide lane from the bottle, only while it is wet (drawn here: where it points at the start of odd rounds; every other way is in gimmick.lanes)",
+"minor": true,
+"dir": [
+1,
+0
+]
+},
+{
+"id": "lnR",
+"label": "Relish lane",
+"shape": "box",
+"x": 14,
+"z": 0,
+"w": 3.6,
+"d": 23.6,
+"y": 0.08,
+"color": "#6fae3a",
+"effect": "slick floor: slide lane from the bottle, only while it is wet (drawn here: where it points at the start of odd rounds; every other way is in gimmick.lanes)",
+"minor": true,
+"dir": [
+0,
+-1
+]
+},
+{
+"id": "salA",
+"label": "Side salad",
+"shape": "cyl",
+"x": 24.9,
+"z": -19,
+"r": 2,
+"y": 0,
+"color": "#6fae3a",
+"h": 2.3,
+"effect": "soft: you walk and throw through it, it only hides you",
+"soft": true
+},
+{
+"id": "salB",
+"label": "Coleslaw",
+"shape": "cyl",
+"x": -19,
+"z": 24.9,
+"r": 2,
+"y": 0,
+"color": "#a9cf6a",
+"h": 2.3,
+"effect": "soft: you walk and throw through it, it only hides you",
+"soft": true
+}
+],
+"links": [],
+"gimmick": {
+"name": "Squeeze Bottles",
+"what": "Hit a bottle: it squirts a slide where its nose points. One rule for everything: a thrown food anywhere on the bottle, or a Titan landing on its cap, makes it swell for 1 s and then squirt a wet lane up to 24 m long. Whoever landed on the cap is thrown 5 m out onto his own slide. Going along the lane you slide at 14 m/s (a sprint is 8.5); across or against it, it is only slippery floor. When the lane is dry the bottle clicks on to the next arrow on its stand by itself, and fills up. So the nose always shows the next slide, and nobody can turn it by accident. Nothing solid moves or changes (the bottle is round, only its nose turns), so there are no other states.",
+"trigger": "Hit it with a thrown food, from any side and any distance, or jump on its cap (3.2 m up: one jump). Only direct hits count, no splashes, no bounces. Food that rolls along the floor (watermelon, cheese wheel) does not squirt it.",
+"parts": [
+"ketb",
+"ketc",
+"mayb",
+"mayc",
+"musb",
+"musc",
+"relb",
+"relc",
+"lnK",
+"lnY",
+"lnM",
+"lnR"
+],
+"timetable": {
+"first": 5,
+"warn": 1,
+"on": 8,
+"off": 10
+},
+"telegraph": "In the first 5 s all four noses drip a dotted line on the floor the way they point, so everybody sees it before the first squirt. After that the nose, the lit arrow and the faint dots keep showing it. On a hit the bottle swells and gurgles for 1 s while the exact lane is outlined; then the sauce runs out along it in 0.8 s with a long rude noise. In its last second the lane dries from the edges. An empty bottle is see-through and its level climbs back over 10 s; the next arrow glows softly.",
+"advantage": [
+"Brawler: jump on the cap when the nose points at a sniper. You fly out with the sauce and are in grapes range after 24 m in 2 s, before his third carrot.",
+"Sauce train: jump just before a slide ends and you land on the next cap. It squirts and throws you on, side after side round the ring. It is no faster than sprinting, but each lane shoves away whoever stood there.",
+"Sniper: a carrot from the far end of the arm empties a bottle somebody is running to. He loses his slide, and the next one points another way.",
+"Shove at the edge: when the Ketchup or Mustard nose points at the open end of its arm, or the Relish nose off the Tray, squirt at whoever stands there. He ends up 1 m from the rim: one tomato does the rest.",
+"Runaway: squirt the bottle behind you as you leave a bridge. Whoever follows slides into your throw, has to jump, or goes round by the Corner."
+],
+"counter": "The gurgle and the outline give you 1 s: one dash (5 m) gets you out of the 3.6 m lane, on the bridges too (the dry strip is 1.8 m each side and the kerb stops you). You can always jump and throw on a lane. Spend a bottle yourself when its nose points at you and nobody is ready: then it is empty and turns away. Jelly, pineapple and cotton candy stick on top of the sauce and stop sliders. Each lane ends at the next bottle, so you know where a slider arrives.",
+"risk": "Landing on a cap shows you to everyone for 1 s, 3 m up. The lane is just as slick for you, its end is known, and afterwards the bottle is empty for 10 s and points another way: a wasted squirt gives the next good one to somebody else.",
+"online": "A bottle sends one small message when it is hit: bottle number and time (the host decides if two hit at once; an empty or swelling bottle ignores hits). The way it points is the start way plus the number of squirts so far, so every game draws the same lane; count and last time are part of the round state for late joiners. Nobody is moved by the host: each player slides, hops and is shoved by himself.",
+"fallback": "Without sauce the bottles are round cover and steps (3.2 m): the ring, the bridges, the shelves and all three ranges stay.",
+"numbers": {
+"lane_width": 3.6,
+"lane_length": "24 m between two bottles; 15 m to the end of an arm; 7 m off the Tray",
+"stops_at": "the next bottle, anything solid over 0.6 m, or 1 m beyond a rim",
+"slide_speed": 14,
+"slide_pull_ends": "3 m before a rim (from there it is only slippery)",
+"steer": "a quarter of normal",
+"cap_throw": "5 m along the lane in 0.5 s; not when a rim is under 10 m away (then you stay on the cap)",
+"shove_by_the_sauce": "4 m along the lane if it catches you standing in it; it stops 1 m inside a rim",
+"damage": 10,
+"turn": "to the next arrow in 0.4 s, when the lane is dry",
+"wet": 8,
+"refill": "10 s after the lane is dry: 18 s from squirt to squirt at the soonest",
+"max_lanes_wet": 4,
+"start": "odd rounds: Ketchup left, Mayo down, Mustard right, Relish up (a full ring), stands turn clockwise; even rounds are the exact mirror image over the diagonal, so no start is favoured",
+"share_of_floor": "one lane is 3 to 4% of the floor, all four about 14%"
+},
+"lanes": [
+{
+"bottle": "1 Ketchup",
+"at": [
+14,
+-14
+],
+"order_odd_rounds": [
+"left",
+"right",
+"down"
+],
+"order_even_rounds": [
+"down",
+"right",
+"left"
+],
+"ways": {
+"left": {
+"ends_at": "Mayo, under the Menu Walk",
+"x": 0,
+"z": -14,
+"w": 23.6,
+"d": 3.6
+},
+"right": {
+"ends_at": "1 m over the end of the counter",
+"x": 23.85,
+"z": -14,
+"w": 15.3,
+"d": 3.6
+},
+"down": {
+"ends_at": "over the red Straw Bridge to the Relish",
+"x": 14,
+"z": 0,
+"w": 3.6,
+"d": 23.6
+}
+}
+},
+{
+"bottle": "2 Mayo",
+"at": [
+-14,
+-14
+],
+"order_odd_rounds": [
+"down",
+"right"
+],
+"order_even_rounds": [
+"right",
+"down"
+],
+"ways": {
+"down": {
+"ends_at": "Mustard, under the Menu Walk",
+"x": -14,
+"z": 0,
+"w": 3.6,
+"d": 23.6
+},
+"right": {
+"ends_at": "Ketchup, under the Menu Walk",
+"x": 0,
+"z": -14,
+"w": 23.6,
+"d": 3.6
+}
+}
+},
+{
+"bottle": "3 Mustard",
+"at": [
+-14,
+14
+],
+"order_odd_rounds": [
+"right",
+"down",
+"up"
+],
+"order_even_rounds": [
+"up",
+"down",
+"right"
+],
+"ways": {
+"right": {
+"ends_at": "over the yellow Straw Bridge to the Relish",
+"x": 0,
+"z": 14,
+"w": 23.6,
+"d": 3.6
+},
+"down": {
+"ends_at": "1 m over the end of the booth table",
+"x": -14,
+"z": 23.85,
+"w": 3.6,
+"d": 15.3
+},
+"up": {
+"ends_at": "Mayo, under the Menu Walk",
+"x": -14,
+"z": 0,
+"w": 3.6,
+"d": 23.6
+}
+}
+},
+{
+"bottle": "4 Relish",
+"at": [
+14,
+14
+],
+"order_odd_rounds": [
+"up",
+"right",
+"down",
+"left"
+],
+"order_even_rounds": [
+"left",
+"down",
+"right",
+"up"
+],
+"ways": {
+"up": {
+"ends_at": "over the red Straw Bridge to the Ketchup",
+"x": 14,
+"z": 0,
+"w": 3.6,
+"d": 23.6
+},
+"right": {
+"ends_at": "1 m off the Tray",
+"x": 19.6,
+"z": 14,
+"w": 6.8,
+"d": 3.6
+},
+"down": {
+"ends_at": "1 m off the Tray",
+"x": 14,
+"z": 19.6,
+"w": 3.6,
+"d": 6.8
+},
+"left": {
+"ends_at": "over the yellow Straw Bridge to the Mustard",
+"x": 0,
+"z": 14,
+"w": 23.6,
+"d": 3.6
+}
+}
+}
+]
+},
+"states": [],
+"spawns4": [
+[
+21.3,
+-11.6,
+0
+],
+[
+-11.6,
+21.3,
+0
+],
+[
+-3.2,
+-22.1,
+0
+],
+[
+-22.1,
+-3.2,
+0
+]
+],
+"spawns2": [
+[
+21.3,
+-11.6,
+0
+],
+[
+-11.6,
+21.3,
+0
+]
+],
+"food": [
+{
+"id": "fs1",
+"x": 23.4,
+"z": -15.6,
+"y": 0,
+"tier": "common",
+"refill": 9,
+"why": "first food of the end starts"
+},
+{
+"id": "fs2",
+"x": -15.6,
+"z": 23.4,
+"y": 0,
+"tier": "common",
+"refill": 9,
+"why": "first food of the end starts"
+},
+{
+"id": "fe1",
+"x": -3.5,
+"z": -17.2,
+"y": 0,
+"tier": "common",
+"refill": 9,
+"why": "first food of the corner starts"
+},
+{
+"id": "fe2",
+"x": -17.2,
+"z": -3.5,
+"y": 0,
+"tier": "common",
+"refill": 9,
+"why": "first food of the corner starts"
+},
+{
+"id": "fp1",
+"x": 9.6,
+"z": -10.2,
+"y": 0,
+"tier": "common",
+"refill": 10,
+"why": "the pocket behind the Fries",
+"only": [
+"grapes",
+"blueberry",
+"cheese",
+"jelly",
+"tomato"
+]
+},
+{
+"id": "fp2",
+"x": -10.2,
+"z": 9.6,
+"y": 0,
+"tier": "common",
+"refill": 10,
+"why": "the pocket behind the Fries",
+"only": [
+"grapes",
+"blueberry",
+"cheese",
+"jelly",
+"tomato"
+]
+},
+{
+"id": "fb1",
+"x": 14,
+"z": -5.2,
+"y": 0,
+"tier": "common",
+"refill": 12,
+"why": "at the mouth of the bridge"
+},
+{
+"id": "fb2",
+"x": -5.2,
+"z": 14,
+"y": 0,
+"tier": "common",
+"refill": 12,
+"why": "at the mouth of the bridge"
+},
+{
+"id": "fh1",
+"x": 8,
+"z": -23.4,
+"y": 0,
+"tier": "common",
+"refill": 12,
+"why": "under the shelf: a snack for who hides",
+"only": [
+"jelly",
+"banana",
+"pineapple",
+"grapes"
+]
+},
+{
+"id": "fh2",
+"x": -23.4,
+"z": 8,
+"y": 0,
+"tier": "common",
+"refill": 12,
+"why": "under the shelf: a snack for who hides",
+"only": [
+"jelly",
+"banana",
+"pineapple",
+"grapes"
+]
+},
+{
+"id": "fn1",
+"x": 26.8,
+"z": -23.2,
+"y": 4.2,
+"tier": "common",
+"refill": 14,
+"only": [
+"carrot",
+"tomato"
+],
+"why": "the perch has ammunition, never the best"
+},
+{
+"id": "fn2",
+"x": -23.2,
+"z": 26.8,
+"y": 4.2,
+"tier": "common",
+"refill": 14,
+"only": [
+"carrot",
+"tomato"
+],
+"why": "the perch has ammunition, never the best"
+},
+{
+"id": "ft1",
+"x": 18,
+"z": 13.3,
+"y": 0,
+"tier": "common",
+"refill": 12,
+"why": "on the Tray"
+},
+{
+"id": "ft2",
+"x": 13.3,
+"z": 18,
+"y": 0,
+"tier": "common",
+"refill": 12,
+"why": "on the Tray"
+},
+{
+"id": "fx1",
+"x": -18.6,
+"z": -9.4,
+"y": 0,
+"tier": "common",
+"refill": 12,
+"why": "beside the Mayo"
+},
+{
+"id": "fx2",
+"x": -9.4,
+"z": -18.6,
+"y": 0,
+"tier": "common",
+"refill": 12,
+"why": "beside the Mayo"
+},
+{
+"id": "pw0",
+"x": 1.3,
+"z": 1.3,
+"y": 0,
+"tier": "power",
+"refill": 20,
+"only": [
+"watermelon",
+"soda",
+"chili"
+],
+"why": "at the outer side of the tiles: 23.8 m from all four starts"
+},
+{
+"id": "pw1",
+"x": 11,
+"z": 11,
+"y": 0,
+"tier": "power",
+"refill": 22,
+"only": [
+"watermelon",
+"cucumber"
+],
+"why": "on the inner lip of the Tray: one hop by stool from the Corner, and open to everybody"
+},
+{
+"id": "ut1",
+"x": 11.5,
+"z": -23.4,
+"y": 4.2,
+"tier": "utensil",
+"refill": 25,
+"why": "on the shelf: up in the open"
+},
+{
+"id": "ut2",
+"x": -23.4,
+"z": 11.5,
+"y": 4.2,
+"tier": "utensil",
+"refill": 25,
+"why": "on the shelf: up in the open"
+},
+{
+"id": "he1",
+"x": 26.8,
+"z": -13,
+"y": 0,
+"tier": "heal",
+"refill": 25,
+"why": "end of the arm, in the line of fire of the bottle"
+},
+{
+"id": "he2",
+"x": -13,
+"z": 26.8,
+"y": 0,
+"tier": "heal",
+"refill": 25,
+"why": "end of the arm, in the line of fire of the bottle"
+}
+],
+"foodWeights": {
+"tomato": 17,
+"carrot": 12,
+"blueberry": 10,
+"grapes": 10,
+"banana": 8,
+"watermelon": 8,
+"jelly": 8,
+"soda": 7,
+"cheese": 7,
+"cucumber": 5,
+"chili": 3,
+"pineapple": 3,
+"ice": 2
+},
+"featuredFoods": [
+{
+"food": "cheese",
+"why": "A wheel let go on a wet lane runs its whole length at twice the speed, and a cheese shield held in front makes the slider a battering ram."
+},
+{
+"food": "watermelon",
+"why": "Rolls twice as fast along a wet lane: a mid-range bomb becomes a 24 m bowling ball. The next bottle stops it and it bursts there."
+},
+{
+"food": "jelly",
+"why": "Sticks on top of the sauce: a slider runs straight into it and is held. It is also the best way to close a bridge."
+}
+],
+"utensils": [
+"pan",
+"deep-fryer",
+"blender",
+"spoon",
+"grater",
+"cotton-candy-machine",
+"toaster"
+],
+"spots": {
+"hide": [
+{
+"label": "In the pie case",
+"at": [
+9.2,
+-23.4,
+0
+],
+"why": "Glass front, back wall and pie tins; out at both ends. Rolled food and bounces come in from the sides."
+},
+{
+"label": "Under the booth",
+"at": [
+-23.4,
+9.2,
+0
+],
+"why": "Same hollow behind the seat cushion, out at both ends."
+},
+{
+"label": "In the Burger Box",
+"at": [
+27.2,
+-5,
+0
+],
+"why": "Three walls and a lid, doors to the left and at the top; a splash in the box reaches all of it."
+},
+{
+"label": "In the Hotdog Box",
+"at": [
+-5,
+27.2,
+0
+],
+"why": "The twin at the end of the booth table."
+},
+{
+"label": "Side salad",
+"at": [
+24.9,
+-19,
+0
+],
+"soft": true,
+"why": "Lettuce you walk through, beside the way up to the Napkins: wait here for a sniper."
+},
+{
+"label": "Inside the Jukebox",
+"at": [
+-23.2,
+-23.2,
+0
+],
+"why": "The record room under the lid: a door behind each speaker, one to each arm. Anything that bursts in there hits you."
+}
+],
+"run": [
+{
+"label": "The Sauce Ring",
+"path": [
+[
+11,
+-11,
+0
+],
+[
+-6,
+-14,
+0
+],
+[
+-11.3,
+-11.3,
+0
+],
+[
+-14,
+-6,
+0
+],
+[
+-11,
+11,
+0
+],
+[
+0,
+14,
+0
+],
+[
+9,
+11.5,
+0
+],
+[
+14,
+7,
+0
+],
+[
+14,
+-4,
+0
+],
+[
+11,
+-11,
+0
+]
+],
+"why": "The full ring along all four lanes and both bridges, and under both Menu Walks: about 95 m, 11 s at a sprint and 8 s if the lanes are wet."
+},
+{
+"label": "Behind the counter",
+"path": [
+[
+22.6,
+-15.8,
+0
+],
+[
+16.8,
+-19,
+0
+],
+[
+15,
+-23.4,
+0
+],
+[
+10,
+-23.3,
+0
+],
+[
+0.5,
+-23.3,
+0
+],
+[
+-4,
+-21,
+0
+],
+[
+-9.5,
+-20.4,
+0
+],
+[
+-15,
+-19.6,
+0
+],
+[
+-17,
+-16.5,
+0
+]
+],
+"why": "Along the back of the arm, through the pie case and under the Menu Walk: three times out of sight."
+},
+{
+"label": "Behind the booth",
+"path": [
+[
+-15.8,
+22.6,
+0
+],
+[
+-19,
+16.8,
+0
+],
+[
+-23.4,
+15,
+0
+],
+[
+-23.3,
+10,
+0
+],
+[
+-23.3,
+0.5,
+0
+],
+[
+-21,
+-4,
+0
+],
+[
+-20.4,
+-9.5,
+0
+],
+[
+-19.6,
+-15,
+0
+],
+[
+-16.5,
+-17,
+0
+]
+],
+"why": "The same way at the back of the booth table."
+}
+],
+"snipe": [
+{
+"label": "Napkins, end of the counter",
+"at": [
+25.8,
+-22.6,
+4.2
+],
+"ways_up": "Sugar caddy behind it; one jump from the floor; from the Pancakes",
+"beaten_by": "The Side salad lies at its foot, the back of the arm is hidden by the Pancakes, and when the Ketchup nose points right its slide ends just below. No cover on top."
+},
+{
+"label": "Napkins, end of the booth",
+"at": [
+-22.6,
+25.8,
+4.2
+],
+"ways_up": "Sugar caddy; one jump; from the Waffles",
+"beaten_by": "The same, with the Coleslaw and the Mustard."
+},
+{
+"label": "Jukebox ledge",
+"at": [
+-19.6,
+-19.6,
+5
+],
+"ways_up": "Both speakers; a double jump from the Mayo; from the Menu Walks",
+"beaten_by": "Everything close under it is a blind spot, the two Straw jars cut a strip out of each arm (run along the wall behind them), and it is open to both Menu Walks."
+}
+],
+"jump": [
+{
+"label": "Over the Pies",
+"path": [
+[
+20.2,
+-22.4,
+2.2
+],
+[
+16,
+-23,
+4.2
+],
+[
+8,
+-21.6,
+4.2
+],
+[
+0,
+-23,
+4.2
+],
+[
+-8,
+-20,
+4.2
+],
+[
+-9.5,
+-13,
+4.2
+],
+[
+-8.9,
+-8.9,
+4.2
+],
+[
+-4,
+-6,
+0
+]
+],
+"leads_to": "The utensil, then along the Menu Walk over the lane to the Coffee Mug and down on the tiles."
+},
+{
+"label": "Over the Booth",
+"path": [
+[
+-22.4,
+20.2,
+2.2
+],
+[
+-23,
+16,
+4.2
+],
+[
+-21.6,
+8,
+4.2
+],
+[
+-23,
+0,
+4.2
+],
+[
+-20,
+-8,
+4.2
+],
+[
+-13,
+-9.5,
+4.2
+],
+[
+-8.9,
+-8.9,
+4.2
+],
+[
+-6,
+-4,
+0
+]
+],
+"leads_to": "The twin on the other arm: the two meet on the mug."
+},
+{
+"label": "The Stools",
+"path": [
+[
+25,
+-3,
+0
+],
+[
+25,
+2.6,
+1
+],
+[
+23.6,
+8.4,
+1.7
+],
+[
+17.95,
+10.05,
+2.4
+],
+[
+14,
+14,
+3.2
+],
+[
+10.05,
+17.95,
+2.4
+],
+[
+8.4,
+23.6,
+1.7
+],
+[
+2.6,
+25,
+1
+],
+[
+-3,
+25,
+0
+]
+],
+"leads_to": "The short way between the ends of both arms, by stool, cookies and the Relish cap. If the Relish is full, the cap throws you down a slide: look at its nose first."
+},
+{
+"label": "Corner hop",
+"path": [
+[
+1.8,
+1.8,
+0
+],
+[
+6.3,
+6.3,
+0.9
+],
+[
+11,
+11,
+0
+],
+[
+14,
+14,
+3.2
+]
+],
+"leads_to": "From the power food on the tiles to the one on the Tray and up on the Relish cap, which squirts and carries you away over a bridge."
+}
+]
+},
+"ranges": {
+"short": {
+"where": "The pocket between Fries, Jam pots, Salt and Menu stand (and its twin at the Onion rings)",
+"from": [
+9.8,
+-5.6,
+0
+],
+"to": [
+12.6,
+-9.6,
+0
+],
+"who_wins": "Grapes, blueberry, cheese, spoon",
+"how_to_beat": "Four ways out: jump on the Fries, leave by the bridge, or let the Ketchup wash the mouth of it."
+},
+"mid": {
+"where": "The Corner: tiles between the Coffee Mug, the cubes and the two arms",
+"from": [
+-4,
+-9.6,
+0
+],
+"to": [
+-1,
+3,
+0
+],
+"who_wins": "Tomato, banana, soda, chili",
+"how_to_beat": "Come over the Menu Walk from above, or hop in by the stool."
+},
+"long": {
+"where": "The long alley: a straight open line of 40 m behind the Ketchup and the Mayo, from the Napkins end to the Jukebox (the example is 32 m of it), and its twin on the booth table; also from the Napkins over the whole arm",
+"from": [
+25,
+-16.5,
+0
+],
+"to": [
+-7,
+-16.5,
+0
+],
+"who_wins": "Carrot and cucumber; on a wet lane also a rolled watermelon or cheese",
+"how_to_beat": "Low cover at the Sauce packets and the Butter dish, side ways in at the pie case, the Doughnuts and the Till, never more than 10 m apart; or jump on a cap and slide in beside him."
+}
+},
+"soap": {
+"x": -1.6,
+"z": -1.6,
+"start": 40,
+"why": "The round tiled corner is flat and firm, and lies between both arms. Its middle is moved a little towards the Tray so the end starts are not late. The nearest lane is over 10 m from its middle, so the last ring never gets slippery. Two sugar cubes at its edge are the only, low, cover."
+},
+"callouts": [
+{
+"label": "Pie Shelf",
+"x": 8,
+"z": -27.5
+},
+{
+"label": "Booth Top",
+"x": -22.2,
+"z": 18.3
+},
+{
+"label": "Jukebox",
+"x": -22,
+"z": -27.5
+},
+{
+"label": "The Mug",
+"x": -9.3,
+"z": -5.6
+},
+{
+"label": "The Corner",
+"x": -3.4,
+"z": 4.2
+},
+{
+"label": "The Tray",
+"x": 14.2,
+"z": 23.8
+},
+{
+"label": "Burger Box",
+"x": 25.2,
+"z": -1.1
+},
+{
+"label": "Hotdog Box",
+"x": -5,
+"z": 23.2
+},
+{
+"label": "Cash Till",
+"x": -9.5,
+"z": -27.5
+},
+{
+"label": "Napkins",
+"x": 26,
+"z": -27.5
+}
+],
+"how_to_win": [
+"Look at the noses before you look for food: they tell you where the next slides go.",
+"Do not waste a full bottle. It is empty for 10 s and then points another way.",
+"Caught on a lane? Dash sideways at once. On a bridge the kerb stops you.",
+"At the end of a slide, jump: you land on the next cap and ride on.",
+"A nose points at you and a rival is close to the bottle? Hit it first, step aside, and it is empty."
+],
+"a_round": "0 s: four starts; the noses drip: Ketchup left, Mayo down, Mustard right, Relish up. 3 s: you take a carrot and a watermelon by the Sauce packets. 7 s: a rival climbs to the utensil on the Pie Shelf; you jump on the Ketchup cap and it gurgles. 8 s: it squirts and throws you down the lane to the Mayo. 10 s: you jump at the end, land on the Mayo cap, and at 11 s its sauce shoves a rival off his banana. You ride past him with a tomato. 16 s: the Ketchup lane is dry, the nose clicks to the right, to the open end. 19 s: you cross the yellow Straw Bridge to the Tray and take the cucumber. 21 s: two come after you; you jump on the Relish cap, and at 22 s it carries you up the red bridge while they stand there. 26 s: the Ketchup is full again, and the sniper from the Napkins is down at the heal, right before its nose. 27 s: your carrot hits the bottle from 12 m. He hears it, jumps too late and is shoved to the rim; your tomato sends him over. 33 s: the soap is at the Mug, three left; one comes sliding in on the Mayo lane, hits your jelly at its end and is out. 41 s: last two on the tiles round the sugar cubes, tomato against banana. 45 s: crumb.",
+"two_players": "The two start at the far ends of the arms, exact mirror images. All four bottles work, and with two players you can keep count of which are empty. The short way to each other is the stools and the Tray, the safe one is the Corner; the Relish in between is the bottle to fight for.",
+"bots": "They plan on the ring, the bridges (7 m wide inside the kerbs) and the floor under the shelves, and go up by the steps (till, pancakes, napkins). They hit a bottle when an enemy stands in the lane where the nose points, or jump on the cap when they hold a short-range food and the slide brings them 15 m or more nearer. Hard bots also empty a bottle that points at them; easy bots only use one by chance. An outlined or wet lane goes on their danger list (it costs 4 times the way): they step out sideways and cross it at right angles, and jump if one leads over a rim. They do not use the stools.",
+"build_notes": "FIRST, shared with other maps: (a) a ceiling for Titans: today a jump under the Pie Shelf, Booth Top, Menu Walks, box lids or in the Jukebox pushes you out sideways; stop upward speed when the head meets the underside of a solid, or this map must not ship. (b) Bot map: drop every spot more than 7 m under the top floor, and the stool tops (islands), so that a bot never walks to the floor far below when a player stands on a stool. Then: 1 floors, solids, food as listed (arm B is arm A with x and z swapped, other names and colours). 2 Lane = the slick floor that exists, but as a box: the stamps are discs on a 1 m grid and would give wavy edges, so add a box stamp (or a row of discs of 1.8 m) with start and end time and draw the sauce as our own flat strip. Add a pull to 14 m/s when you move within 60 degrees of its way. 3 Bottle = round solid, one hit area for the whole body and cap; the nose turns only for the eye and stops nothing. 4 Landing on the cap: same squirt, then the launch-pad arc to 5 m down the lane. 5 The message (bottle, time). 6 Rolling food: speed x2 on a wet lane, bursts at a bottle. It skips the hook for hits on the world, so it does not squirt; that is the rule, no hook needed. 7 Bots: lanes on the danger list. Risky: the shove must be worked out by the one who is shoved. The slide takes no control away, steering is only weaker; the cap throw lasts 0.5 s. The straw kerbs are 0.7 m, higher than a step, so they stop slides; you hop over them. Call it a slide everywhere, never ice: ice is another food and slower. Neon glows but never flashes. Zones with effect \"looks only\" are paint and trim without body; the EAT sign stands on two poles on the back edge of the Pie Shelf.",
+"balance_risks": [
+"The bridges: 1.8 m dry on both sides plus a kerb. If over a third of losses still happen there, stop the lanes at the bridge and start them again behind it.",
+"The Jukebox ledge sees parts of both arms: if it wins too much, take one speaker away or add a second Straw jar.",
+"Stray food squirts bottles in a busy fight. If that feels random, count only hits above 10 damage.",
+"The sauce train could become a lap of honour nobody can catch: if so, a cap landed on from a slide swells 1.5 s.",
+"The corner starts are still a little nearer to the last ring, the end starts nearer to the Tray."
+]
+}

@@ -1,0 +1,3231 @@
+{
+ "n": 11,
+ "id": "cheese-market",
+ "name": "Cheese Market",
+ "setting": "a market stall of giant cheeses at closing time",
+ "tagline": "Hit cheese with holes: it wobbles, then shoots out the far side!",
+ "story": "The cheesemonger went to lunch and left the knife in the biggest wheel. The mice had already hollowed it out; now the Titans are finishing the job, door by door.",
+ "skeleton": "wheel: a hollow cheese in the middle, a ring road round it, a Larder maze on two corners and a shelf yard on the other two; every cheese with holes is a door not made yet",
+ "backdrop": "#b9b3e6",
+ "palette": [
+  "#3f8f8a",
+  "#ffd92e",
+  "#a8561c",
+  "#c8322b",
+  "#3e63a8",
+  "#f7efd9"
+ ],
+ "floors": [
+  {
+   "id": "table",
+   "label": "Market cloth",
+   "shape": "box",
+   "x": 0.0,
+   "z": 0.0,
+   "y": 0,
+   "w": 52,
+   "d": 34,
+   "thick": 1.5,
+   "color": "#3f8f8a",
+   "look": "teal checked cloth over the stall table"
+  },
+  {
+   "id": "edgeA_n",
+   "label": "Market cloth, outer corner",
+   "shape": "box",
+   "x": -20.25,
+   "z": -20.75,
+   "y": 0,
+   "w": 11.5,
+   "d": 2.5,
+   "thick": 1.5,
+   "color": "#3f8f8a",
+   "look": "the same cloth, left of the missing slice"
+  },
+  {
+   "id": "edgeA_s",
+   "label": "Market cloth, outer corner",
+   "shape": "box",
+   "x": 20.25,
+   "z": 20.75,
+   "y": 0,
+   "w": 11.5,
+   "d": 2.5,
+   "thick": 1.5,
+   "color": "#3f8f8a",
+   "look": "the same cloth, left of the missing slice"
+  },
+  {
+   "id": "edgeB_n",
+   "label": "Market cloth, inner corner",
+   "shape": "box",
+   "x": -19.4,
+   "z": -18.25,
+   "y": 0,
+   "w": 13.2,
+   "d": 2.5,
+   "thick": 1.5,
+   "color": "#3f8f8a",
+   "look": "the same cloth, left of the tip of the missing slice"
+  },
+  {
+   "id": "edgeB_s",
+   "label": "Market cloth, inner corner",
+   "shape": "box",
+   "x": 19.4,
+   "z": 18.25,
+   "y": 0,
+   "w": 13.2,
+   "d": 2.5,
+   "thick": 1.5,
+   "color": "#3f8f8a",
+   "look": "the same cloth, left of the tip of the missing slice"
+  },
+  {
+   "id": "edgeC_n",
+   "label": "Market cloth, outer side",
+   "shape": "box",
+   "x": 9.25,
+   "z": -20.75,
+   "y": 0,
+   "w": 33.5,
+   "d": 2.5,
+   "thick": 1.5,
+   "color": "#3f8f8a",
+   "look": "the same cloth, right of the missing slice"
+  },
+  {
+   "id": "edgeC_s",
+   "label": "Market cloth, outer side",
+   "shape": "box",
+   "x": -9.25,
+   "z": 20.75,
+   "y": 0,
+   "w": 33.5,
+   "d": 2.5,
+   "thick": 1.5,
+   "color": "#3f8f8a",
+   "look": "the same cloth, right of the missing slice"
+  },
+  {
+   "id": "edgeD_n",
+   "label": "Market cloth, inner side",
+   "shape": "box",
+   "x": 8.4,
+   "z": -18.25,
+   "y": 0,
+   "w": 35.2,
+   "d": 2.5,
+   "thick": 1.5,
+   "color": "#3f8f8a",
+   "look": "the same cloth, right of the tip of the missing slice"
+  },
+  {
+   "id": "edgeD_s",
+   "label": "Market cloth, inner side",
+   "shape": "box",
+   "x": -8.4,
+   "z": 18.25,
+   "y": 0,
+   "w": 35.2,
+   "d": 2.5,
+   "thick": 1.5,
+   "color": "#3f8f8a",
+   "look": "the same cloth, right of the tip of the missing slice"
+  },
+  {
+   "id": "deck_n",
+   "label": "East cart",
+   "shape": "box",
+   "x": 30.0,
+   "z": -8.0,
+   "y": 0,
+   "w": 8,
+   "d": 20,
+   "thick": 1.2,
+   "color": "#c08a52",
+   "look": "planks of a hand cart pushed up against the table, red hem on the open sides"
+  },
+  {
+   "id": "deck_s",
+   "label": "West cart",
+   "shape": "box",
+   "x": -30.0,
+   "z": 8.0,
+   "y": 0,
+   "w": 8,
+   "d": 20,
+   "thick": 1.2,
+   "color": "#b57c46",
+   "look": "planks of a hand cart pushed up against the table, red hem on the open sides"
+  },
+  {
+   "id": "board",
+   "label": "Cheese board",
+   "shape": "cyl",
+   "x": 0.0,
+   "z": 0.0,
+   "y": 0.04,
+   "r": 6.4,
+   "thick": 0.5,
+   "color": "#d8a868",
+   "look": "round wooden board in the middle of the hollow cheese, never changes"
+  },
+  {
+   "id": "rack_n",
+   "label": "Goat shelf",
+   "shape": "box",
+   "x": 16.0,
+   "z": -17.5,
+   "y": 3.6,
+   "w": 12,
+   "d": 7,
+   "thick": 0.5,
+   "color": "#c98f55",
+   "look": "slatted wooden ripening shelf: walk on it and under it"
+  },
+  {
+   "id": "rack_s",
+   "label": "Cow shelf",
+   "shape": "box",
+   "x": -16.0,
+   "z": 17.5,
+   "y": 3.6,
+   "w": 12,
+   "d": 7,
+   "thick": 0.5,
+   "color": "#c98f55",
+   "look": "slatted wooden ripening shelf: walk on it and under it"
+  }
+ ],
+ "solids": [
+  {
+   "id": "hubpost_n",
+   "label": "Rind round",
+   "shape": "cyl",
+   "x": 0.0,
+   "z": -9.0,
+   "y": 0,
+   "r": 1.1,
+   "h": 3.6,
+   "color": "#a8561c",
+   "look": "hard rind between door and window",
+   "minor": true
+  },
+  {
+   "id": "hubpost_s",
+   "label": "Rind round",
+   "shape": "cyl",
+   "x": 0.0,
+   "z": 9.0,
+   "y": 0,
+   "r": 1.1,
+   "h": 3.6,
+   "color": "#a8561c",
+   "look": "hard rind between door and window",
+   "minor": true
+  },
+  {
+   "id": "hd_n",
+   "label": "Big Cheese door",
+   "shape": "box",
+   "x": -2.9,
+   "z": -9.0,
+   "y": 0,
+   "h": 2.8,
+   "color": "#ffd92e",
+   "look": "Swiss cheese with big round holes and a dotted edge pressed into both faces. Cracks orange, then wobbles, then pops out.",
+   "w": 4,
+   "d": 2
+  },
+  {
+   "id": "hd_s",
+   "label": "Big Cheese door",
+   "shape": "box",
+   "x": 2.9,
+   "z": 9.0,
+   "y": 0,
+   "h": 2.8,
+   "color": "#ffd92e",
+   "look": "Swiss cheese with big round holes and a dotted edge pressed into both faces. Cracks orange, then wobbles, then pops out.",
+   "w": 4,
+   "d": 2
+  },
+  {
+   "id": "hd_top_n",
+   "label": "Rind beam",
+   "shape": "box",
+   "x": -2.9,
+   "z": -9.0,
+   "y": 2.8,
+   "h": 0.8,
+   "color": "#a8561c",
+   "look": "hard brown rind over the door",
+   "minor": true,
+   "w": 4,
+   "d": 2
+  },
+  {
+   "id": "hd_top_s",
+   "label": "Rind beam",
+   "shape": "box",
+   "x": 2.9,
+   "z": 9.0,
+   "y": 2.8,
+   "h": 0.8,
+   "color": "#a8561c",
+   "look": "hard brown rind over the door",
+   "minor": true,
+   "w": 4,
+   "d": 2
+  },
+  {
+   "id": "hw_sill_n",
+   "label": "Window sill",
+   "shape": "box",
+   "x": 2.9,
+   "z": -9.0,
+   "y": 0,
+   "h": 1.2,
+   "color": "#a8561c",
+   "look": "hard rind: low cover, seen and thrown over",
+   "minor": true,
+   "w": 4,
+   "d": 2
+  },
+  {
+   "id": "hw_sill_s",
+   "label": "Window sill",
+   "shape": "box",
+   "x": -2.9,
+   "z": 9.0,
+   "y": 0,
+   "h": 1.2,
+   "color": "#a8561c",
+   "look": "hard rind: low cover, seen and thrown over",
+   "minor": true,
+   "w": 4,
+   "d": 2
+  },
+  {
+   "id": "hw_n",
+   "label": "Big Cheese window",
+   "shape": "box",
+   "x": 2.9,
+   "z": -9.0,
+   "y": 1.2,
+   "h": 1.6,
+   "color": "#ffd92e",
+   "look": "Swiss cheese with big holes and a dotted edge. You can stand on top of it, until it pops.",
+   "w": 4,
+   "d": 2
+  },
+  {
+   "id": "hw_s",
+   "label": "Big Cheese window",
+   "shape": "box",
+   "x": -2.9,
+   "z": 9.0,
+   "y": 1.2,
+   "h": 1.6,
+   "color": "#ffd92e",
+   "look": "Swiss cheese with big holes and a dotted edge. You can stand on top of it, until it pops.",
+   "w": 4,
+   "d": 2
+  },
+  {
+   "id": "hubpost2_n",
+   "label": "Rind round",
+   "shape": "cyl",
+   "x": -9.0,
+   "z": 0.0,
+   "y": 0,
+   "r": 1.1,
+   "h": 3.6,
+   "color": "#a8561c",
+   "look": "hard rind beside the always-open arch",
+   "minor": true
+  },
+  {
+   "id": "hubpost2_s",
+   "label": "Rind round",
+   "shape": "cyl",
+   "x": 9.0,
+   "z": 0.0,
+   "y": 0,
+   "r": 1.1,
+   "h": 3.6,
+   "color": "#a8561c",
+   "look": "hard rind beside the always-open arch",
+   "minor": true
+  },
+  {
+   "id": "hx_sill_n",
+   "label": "Window sill",
+   "shape": "box",
+   "x": -9.0,
+   "z": -2.9,
+   "y": 0,
+   "h": 1.2,
+   "color": "#a8561c",
+   "look": "hard rind: low cover, seen and thrown over",
+   "minor": true,
+   "w": 2,
+   "d": 4
+  },
+  {
+   "id": "hx_sill_s",
+   "label": "Window sill",
+   "shape": "box",
+   "x": 9.0,
+   "z": 2.9,
+   "y": 0,
+   "h": 1.2,
+   "color": "#a8561c",
+   "look": "hard rind: low cover, seen and thrown over",
+   "minor": true,
+   "w": 2,
+   "d": 4
+  },
+  {
+   "id": "hx_n",
+   "label": "Big Cheese side window",
+   "shape": "box",
+   "x": -9.0,
+   "z": -2.9,
+   "y": 1.2,
+   "h": 1.6,
+   "color": "#ffd92e",
+   "look": "Swiss cheese with big holes and a dotted edge. You can stand on top of it, until it pops.",
+   "w": 2,
+   "d": 4
+  },
+  {
+   "id": "hx_s",
+   "label": "Big Cheese side window",
+   "shape": "box",
+   "x": 9.0,
+   "z": 2.9,
+   "y": 1.2,
+   "h": 1.6,
+   "color": "#ffd92e",
+   "look": "Swiss cheese with big holes and a dotted edge. You can stand on top of it, until it pops.",
+   "w": 2,
+   "d": 4
+  },
+  {
+   "id": "cnw_n",
+   "label": "Red wax wheels",
+   "shape": "cyl",
+   "x": -7.4,
+   "z": -7.4,
+   "y": 0,
+   "r": 3,
+   "h": 4.4,
+   "color": "#c8322b",
+   "look": "stack of three red waxed wheels: a corner of the hollow cheese, never breaks"
+  },
+  {
+   "id": "cnw_s",
+   "label": "Red wax wheels",
+   "shape": "cyl",
+   "x": 7.4,
+   "z": 7.4,
+   "y": 0,
+   "r": 3,
+   "h": 4.4,
+   "color": "#c8322b",
+   "look": "stack of three red waxed wheels: a corner of the hollow cheese, never breaks"
+  },
+  {
+   "id": "cne_n",
+   "label": "Blue wax wheels",
+   "shape": "cyl",
+   "x": 7.4,
+   "z": -7.4,
+   "y": 0,
+   "r": 3,
+   "h": 4.4,
+   "color": "#3e63a8",
+   "look": "stack of three blue waxed wheels: a corner of the hollow cheese, never breaks"
+  },
+  {
+   "id": "cne_s",
+   "label": "Blue wax wheels",
+   "shape": "cyl",
+   "x": -7.4,
+   "z": 7.4,
+   "y": 0,
+   "r": 3,
+   "h": 4.4,
+   "color": "#3e63a8",
+   "look": "stack of three blue waxed wheels: a corner of the hollow cheese, never breaks"
+  },
+  {
+   "id": "blade",
+   "label": "Giant cheese knife",
+   "shape": "box",
+   "x": -7.4,
+   "z": -7.4,
+   "y": 4.4,
+   "w": 2.4,
+   "d": 0.4,
+   "h": 3.2,
+   "color": "#dfe7ec",
+   "look": "steel blade stuck upright in the red wheels, the landmark",
+   "no_stand": true
+  },
+  {
+   "id": "grip",
+   "label": "Knife handle",
+   "shape": "box",
+   "x": -7.4,
+   "z": -7.4,
+   "y": 7.6,
+   "w": 1.1,
+   "d": 0.9,
+   "h": 3,
+   "color": "#3b2a22",
+   "look": "dark wooden handle with two brass pins",
+   "no_stand": true,
+   "minor": true
+  },
+  {
+   "id": "pole",
+   "label": "Price flag pole",
+   "shape": "cyl",
+   "x": 7.4,
+   "z": 7.4,
+   "y": 4.4,
+   "r": 0.18,
+   "h": 4.6,
+   "color": "#f4f0e6",
+   "look": "wooden pick with the price flag",
+   "no_stand": true,
+   "minor": true
+  },
+  {
+   "id": "flag",
+   "label": "Price flag",
+   "shape": "box",
+   "x": 8.8,
+   "z": 7.4,
+   "y": 7.2,
+   "w": 2.6,
+   "d": 0.15,
+   "h": 1.7,
+   "color": "#fff7df",
+   "look": "paper flag: a big number 7 and a smiling mouse",
+   "no_stand": true,
+   "minor": true
+  },
+  {
+   "id": "loaf_n",
+   "label": "North loaf",
+   "shape": "box",
+   "x": 0.0,
+   "z": -2.6,
+   "y": 0.04,
+   "w": 3.4,
+   "d": 1.2,
+   "h": 1.2,
+   "color": "#ffd92e",
+   "look": "a low loaf of Swiss cheese with big holes and a dotted edge: cover for whoever kneels behind it, a ram for whoever hits it"
+  },
+  {
+   "id": "loaf_s",
+   "label": "South loaf",
+   "shape": "box",
+   "x": 0.0,
+   "z": 2.6,
+   "y": 0.04,
+   "w": 3.4,
+   "d": 1.2,
+   "h": 1.2,
+   "color": "#ffd92e",
+   "look": "a low loaf of Swiss cheese with big holes and a dotted edge: cover for whoever kneels behind it, a ram for whoever hits it"
+  },
+  {
+   "id": "stub_n",
+   "label": "Rind stub",
+   "shape": "cyl",
+   "x": 4.5,
+   "z": -4.0,
+   "y": 0.04,
+   "r": 1,
+   "h": 1.2,
+   "color": "#a8561c",
+   "look": "a stump of hard rind left standing inside: low cover by the arch",
+   "minor": true
+  },
+  {
+   "id": "stub_s",
+   "label": "Rind stub",
+   "shape": "cyl",
+   "x": -4.5,
+   "z": 4.0,
+   "y": 0.04,
+   "r": 1,
+   "h": 1.2,
+   "color": "#a8561c",
+   "look": "a stump of hard rind left standing inside: low cover by the arch",
+   "minor": true
+  },
+  {
+   "id": "lp1_n",
+   "label": "Larder tower",
+   "shape": "cyl",
+   "x": -21.9,
+   "z": -11.8,
+   "y": 0,
+   "r": 1.1,
+   "h": 5,
+   "color": "#a8561c",
+   "look": "the tall corner of the Larder with a flag on it",
+   "minor": true
+  },
+  {
+   "id": "lp1_s",
+   "label": "Larder tower",
+   "shape": "cyl",
+   "x": 21.9,
+   "z": 11.8,
+   "y": 0,
+   "r": 1.1,
+   "h": 5,
+   "color": "#a8561c",
+   "look": "the tall corner of the Larder with a flag on it",
+   "minor": true
+  },
+  {
+   "id": "lflag_n",
+   "label": "Red mouse flag",
+   "shape": "box",
+   "x": -21.9,
+   "z": -11.8,
+   "y": 5,
+   "w": 2.2,
+   "d": 0.2,
+   "h": 1.5,
+   "color": "#ff3b30",
+   "look": "a mouse face on a cloth flag: round ears on the red one, pointed hat on the blue one",
+   "no_stand": true,
+   "minor": true
+  },
+  {
+   "id": "lflag_s",
+   "label": "Blue mouse flag",
+   "shape": "box",
+   "x": 21.9,
+   "z": 11.8,
+   "y": 5,
+   "w": 2.2,
+   "d": 0.2,
+   "h": 1.5,
+   "color": "#2f7bff",
+   "look": "a mouse face on a cloth flag: round ears on the red one, pointed hat on the blue one",
+   "no_stand": true,
+   "minor": true
+  },
+  {
+   "id": "lp2_n",
+   "label": "Rind round",
+   "shape": "cyl",
+   "x": -15.6,
+   "z": -11.8,
+   "y": 0,
+   "r": 1.1,
+   "h": 3.6,
+   "color": "#a8561c",
+   "look": "hard brown rind",
+   "minor": true
+  },
+  {
+   "id": "lp2_s",
+   "label": "Rind round",
+   "shape": "cyl",
+   "x": 15.6,
+   "z": 11.8,
+   "y": 0,
+   "r": 1.1,
+   "h": 3.6,
+   "color": "#a8561c",
+   "look": "hard brown rind",
+   "minor": true
+  },
+  {
+   "id": "ld_n",
+   "label": "Larder door",
+   "shape": "box",
+   "x": -18.8,
+   "z": -11.8,
+   "y": 0,
+   "h": 2.8,
+   "color": "#ffd92e",
+   "look": "Swiss cheese with big round holes and a dotted edge pressed into both faces. Cracks orange, then wobbles, then pops out.",
+   "w": 4.4,
+   "d": 1.6
+  },
+  {
+   "id": "ld_s",
+   "label": "Larder door",
+   "shape": "box",
+   "x": 18.8,
+   "z": 11.8,
+   "y": 0,
+   "h": 2.8,
+   "color": "#ffd92e",
+   "look": "Swiss cheese with big round holes and a dotted edge pressed into both faces. Cracks orange, then wobbles, then pops out.",
+   "w": 4.4,
+   "d": 1.6
+  },
+  {
+   "id": "ld_top_n",
+   "label": "Rind beam",
+   "shape": "box",
+   "x": -18.8,
+   "z": -11.8,
+   "y": 2.8,
+   "h": 0.8,
+   "color": "#a8561c",
+   "look": "hard brown rind over the door",
+   "minor": true,
+   "w": 4.4,
+   "d": 1.6
+  },
+  {
+   "id": "ld_top_s",
+   "label": "Rind beam",
+   "shape": "box",
+   "x": 18.8,
+   "z": 11.8,
+   "y": 2.8,
+   "h": 0.8,
+   "color": "#a8561c",
+   "look": "hard brown rind over the door",
+   "minor": true,
+   "w": 4.4,
+   "d": 1.6
+  },
+  {
+   "id": "lw_sill_n",
+   "label": "Window sill",
+   "shape": "box",
+   "x": -15.4,
+   "z": -8.9,
+   "y": 0,
+   "h": 1.2,
+   "color": "#a8561c",
+   "look": "hard rind: low cover, seen and thrown over",
+   "minor": true,
+   "w": 1.6,
+   "d": 4.2
+  },
+  {
+   "id": "lw_sill_s",
+   "label": "Window sill",
+   "shape": "box",
+   "x": 15.4,
+   "z": 8.9,
+   "y": 0,
+   "h": 1.2,
+   "color": "#a8561c",
+   "look": "hard rind: low cover, seen and thrown over",
+   "minor": true,
+   "w": 1.6,
+   "d": 4.2
+  },
+  {
+   "id": "lw_n",
+   "label": "Larder window",
+   "shape": "box",
+   "x": -15.4,
+   "z": -8.9,
+   "y": 1.2,
+   "h": 1.6,
+   "color": "#ffd92e",
+   "look": "Swiss cheese with big holes and a dotted edge. You can stand on top of it, until it pops.",
+   "w": 1.6,
+   "d": 4.2
+  },
+  {
+   "id": "lw_s",
+   "label": "Larder window",
+   "shape": "box",
+   "x": 15.4,
+   "z": 8.9,
+   "y": 1.2,
+   "h": 1.6,
+   "color": "#ffd92e",
+   "look": "Swiss cheese with big holes and a dotted edge. You can stand on top of it, until it pops.",
+   "w": 1.6,
+   "d": 4.2
+  },
+  {
+   "id": "lp3_n",
+   "label": "Larder wall",
+   "shape": "box",
+   "x": -15.4,
+   "z": -5.0,
+   "y": 0,
+   "w": 1.6,
+   "d": 3.6,
+   "h": 3.6,
+   "color": "#a8561c",
+   "look": "hard rind wall, bite marks along the top"
+  },
+  {
+   "id": "lp3_s",
+   "label": "Larder wall",
+   "shape": "box",
+   "x": 15.4,
+   "z": 5.0,
+   "y": 0,
+   "w": 1.6,
+   "d": 3.6,
+   "h": 3.6,
+   "color": "#a8561c",
+   "look": "hard rind wall, bite marks along the top"
+  },
+  {
+   "id": "ls_n",
+   "label": "Larder back wall",
+   "shape": "box",
+   "x": -21.2,
+   "z": -4.0,
+   "y": 0,
+   "w": 3.6,
+   "d": 1.6,
+   "h": 3.6,
+   "color": "#a8561c",
+   "look": "hard rind wall with a mouse-made shopping list scratched in it"
+  },
+  {
+   "id": "ls_s",
+   "label": "Larder back wall",
+   "shape": "box",
+   "x": 21.2,
+   "z": 4.0,
+   "y": 0,
+   "w": 3.6,
+   "d": 1.6,
+   "h": 3.6,
+   "color": "#a8561c",
+   "look": "hard rind wall with a mouse-made shopping list scratched in it"
+  },
+  {
+   "id": "llow_n",
+   "label": "Nibbled wall",
+   "shape": "box",
+   "x": -22.2,
+   "z": -8.5,
+   "y": 0,
+   "w": 1.4,
+   "d": 4,
+   "h": 1.2,
+   "color": "#f7efd9",
+   "look": "a white wall the mice have eaten down to 1.2 m: hop over it"
+  },
+  {
+   "id": "llow_s",
+   "label": "Nibbled wall",
+   "shape": "box",
+   "x": 22.2,
+   "z": 8.5,
+   "y": 0,
+   "w": 1.4,
+   "d": 4,
+   "h": 1.2,
+   "color": "#f7efd9",
+   "look": "a white wall the mice have eaten down to 1.2 m: hop over it"
+  },
+  {
+   "id": "lshelf_n",
+   "label": "Egg crate",
+   "shape": "box",
+   "x": -20.0,
+   "z": -5.5,
+   "y": 0,
+   "w": 2.2,
+   "d": 1.4,
+   "h": 1.2,
+   "color": "#a9683a",
+   "look": "small wooden crate, a step up to the Larder walls",
+   "minor": true
+  },
+  {
+   "id": "lshelf_s",
+   "label": "Egg crate",
+   "shape": "box",
+   "x": 20.0,
+   "z": 5.5,
+   "y": 0,
+   "w": 2.2,
+   "d": 1.4,
+   "h": 1.2,
+   "color": "#a9683a",
+   "look": "small wooden crate, a step up to the Larder walls",
+   "minor": true
+  },
+  {
+   "id": "tback_n",
+   "label": "Crate side",
+   "shape": "box",
+   "x": -2.0,
+   "z": -21.5,
+   "y": 0,
+   "w": 4.4,
+   "d": 0.8,
+   "h": 3,
+   "color": "#a9683a",
+   "look": "slats of a tipped cheese crate",
+   "minor": true
+  },
+  {
+   "id": "tback_s",
+   "label": "Crate side",
+   "shape": "box",
+   "x": 2.0,
+   "z": 21.5,
+   "y": 0,
+   "w": 4.4,
+   "d": 0.8,
+   "h": 3,
+   "color": "#a9683a",
+   "look": "slats of a tipped cheese crate",
+   "minor": true
+  },
+  {
+   "id": "troof_n",
+   "label": "Tipped cheese crate",
+   "shape": "box",
+   "x": -2.0,
+   "z": -19.5,
+   "y": 3,
+   "w": 4.4,
+   "d": 4.8,
+   "h": 0.6,
+   "color": "#a9683a",
+   "look": "the top side of the tipped crate: stand on it, run through under it"
+  },
+  {
+   "id": "troof_s",
+   "label": "Tipped cheese crate",
+   "shape": "box",
+   "x": 2.0,
+   "z": 19.5,
+   "y": 3,
+   "w": 4.4,
+   "d": 4.8,
+   "h": 0.6,
+   "color": "#a9683a",
+   "look": "the top side of the tipped crate: stand on it, run through under it"
+  },
+  {
+   "id": "tf_n",
+   "label": "Cheese in the crate",
+   "shape": "box",
+   "x": -2.0,
+   "z": -17.5,
+   "y": 0,
+   "h": 3,
+   "color": "#ffd92e",
+   "look": "Swiss cheese with big round holes and a dotted edge pressed into both faces. Cracks orange, then wobbles, then pops out.",
+   "w": 4.4,
+   "d": 0.8
+  },
+  {
+   "id": "tf_s",
+   "label": "Cheese in the crate",
+   "shape": "box",
+   "x": 2.0,
+   "z": 17.5,
+   "y": 0,
+   "h": 3,
+   "color": "#ffd92e",
+   "look": "Swiss cheese with big round holes and a dotted edge pressed into both faces. Cracks orange, then wobbles, then pops out.",
+   "w": 4.4,
+   "d": 0.8
+  },
+  {
+   "id": "leg0_n",
+   "label": "Shelf leg",
+   "shape": "box",
+   "x": 10.6,
+   "z": -20.4,
+   "y": 0,
+   "w": 0.8,
+   "d": 0.8,
+   "h": 3.1,
+   "color": "#7a4526",
+   "look": "square wooden leg",
+   "minor": true
+  },
+  {
+   "id": "leg0_s",
+   "label": "Shelf leg",
+   "shape": "box",
+   "x": -10.6,
+   "z": 20.4,
+   "y": 0,
+   "w": 0.8,
+   "d": 0.8,
+   "h": 3.1,
+   "color": "#7a4526",
+   "look": "square wooden leg",
+   "minor": true
+  },
+  {
+   "id": "leg1_n",
+   "label": "Shelf leg",
+   "shape": "box",
+   "x": 10.6,
+   "z": -14.6,
+   "y": 0,
+   "w": 0.8,
+   "d": 0.8,
+   "h": 3.1,
+   "color": "#7a4526",
+   "look": "square wooden leg",
+   "minor": true
+  },
+  {
+   "id": "leg1_s",
+   "label": "Shelf leg",
+   "shape": "box",
+   "x": -10.6,
+   "z": 14.6,
+   "y": 0,
+   "w": 0.8,
+   "d": 0.8,
+   "h": 3.1,
+   "color": "#7a4526",
+   "look": "square wooden leg",
+   "minor": true
+  },
+  {
+   "id": "leg2_n",
+   "label": "Shelf leg",
+   "shape": "box",
+   "x": 21.4,
+   "z": -20.4,
+   "y": 0,
+   "w": 0.8,
+   "d": 0.8,
+   "h": 3.1,
+   "color": "#7a4526",
+   "look": "square wooden leg",
+   "minor": true
+  },
+  {
+   "id": "leg2_s",
+   "label": "Shelf leg",
+   "shape": "box",
+   "x": -21.4,
+   "z": 20.4,
+   "y": 0,
+   "w": 0.8,
+   "d": 0.8,
+   "h": 3.1,
+   "color": "#7a4526",
+   "look": "square wooden leg",
+   "minor": true
+  },
+  {
+   "id": "leg3_n",
+   "label": "Shelf leg",
+   "shape": "box",
+   "x": 21.4,
+   "z": -14.6,
+   "y": 0,
+   "w": 0.8,
+   "d": 0.8,
+   "h": 3.1,
+   "color": "#7a4526",
+   "look": "square wooden leg",
+   "minor": true
+  },
+  {
+   "id": "leg3_s",
+   "label": "Shelf leg",
+   "shape": "box",
+   "x": -21.4,
+   "z": 14.6,
+   "y": 0,
+   "w": 0.8,
+   "d": 0.8,
+   "h": 3.1,
+   "color": "#7a4526",
+   "look": "square wooden leg",
+   "minor": true
+  },
+  {
+   "id": "cr1_n",
+   "label": "Herb crate",
+   "shape": "box",
+   "x": 4.4,
+   "z": -20.7,
+   "y": 0,
+   "w": 2,
+   "d": 2,
+   "h": 1.2,
+   "color": "#5f8f4a",
+   "look": "low crate of thyme"
+  },
+  {
+   "id": "cr1_s",
+   "label": "Herb crate",
+   "shape": "box",
+   "x": -4.4,
+   "z": 20.7,
+   "y": 0,
+   "w": 2,
+   "d": 2,
+   "h": 1.2,
+   "color": "#5f8f4a",
+   "look": "low crate of thyme"
+  },
+  {
+   "id": "cr2_n",
+   "label": "Cracker tin",
+   "shape": "box",
+   "x": 7.3,
+   "z": -20.0,
+   "y": 0,
+   "w": 2.6,
+   "d": 2.6,
+   "h": 2.5,
+   "color": "#d9607a",
+   "look": "square cracker tin"
+  },
+  {
+   "id": "cr2_s",
+   "label": "Cracker tin",
+   "shape": "box",
+   "x": -7.3,
+   "z": 20.0,
+   "y": 0,
+   "w": 2.6,
+   "d": 2.6,
+   "h": 2.5,
+   "color": "#3f7fae",
+   "look": "square cracker tin"
+  },
+  {
+   "id": "rw1_n",
+   "label": "Young wheel",
+   "shape": "cyl",
+   "x": 13.0,
+   "z": -18.6,
+   "y": 3.6,
+   "r": 1.4,
+   "h": 1.2,
+   "color": "#f7efd9",
+   "look": "pale young wheel lying flat: low cover on the shelf",
+   "minor": true
+  },
+  {
+   "id": "rw1_s",
+   "label": "Young wheel",
+   "shape": "cyl",
+   "x": -13.0,
+   "z": 18.6,
+   "y": 3.6,
+   "r": 1.4,
+   "h": 1.2,
+   "color": "#f7efd9",
+   "look": "pale young wheel lying flat: low cover on the shelf",
+   "minor": true
+  },
+  {
+   "id": "rw2_n",
+   "label": "Old wheel",
+   "shape": "cyl",
+   "x": 19.4,
+   "z": -16.2,
+   "y": 3.6,
+   "r": 1.4,
+   "h": 1.2,
+   "color": "#7d2a6b",
+   "look": "old wheel in purple wax: low cover on the shelf",
+   "minor": true
+  },
+  {
+   "id": "rw2_s",
+   "label": "Old wheel",
+   "shape": "cyl",
+   "x": -19.4,
+   "z": 16.2,
+   "y": 3.6,
+   "r": 1.4,
+   "h": 1.2,
+   "color": "#7d2a6b",
+   "look": "old wheel in purple wax: low cover on the shelf",
+   "minor": true
+  },
+  {
+   "id": "brie_n",
+   "label": "Brie wheel",
+   "shape": "cyl",
+   "x": 14.4,
+   "z": -7.6,
+   "y": 0,
+   "r": 2.2,
+   "h": 1.2,
+   "color": "#f7efd9",
+   "look": "flat white Brie, one slice missing: low cover"
+  },
+  {
+   "id": "brie_s",
+   "label": "Brie wheel",
+   "shape": "cyl",
+   "x": -14.4,
+   "z": 7.6,
+   "y": 0,
+   "r": 2.2,
+   "h": 1.2,
+   "color": "#f7efd9",
+   "look": "flat white Brie, one slice missing: low cover"
+  },
+  {
+   "id": "ched_n",
+   "label": "Cheddar in cloth",
+   "shape": "box",
+   "x": 19.6,
+   "z": -6.0,
+   "y": 0,
+   "w": 3.2,
+   "d": 3,
+   "h": 3,
+   "color": "#7f9fc9",
+   "look": "big block sewn into checked cloth with string: full cover, never breaks"
+  },
+  {
+   "id": "ched_s",
+   "label": "Cheddar in cloth",
+   "shape": "box",
+   "x": -19.6,
+   "z": 6.0,
+   "y": 0,
+   "w": 3.2,
+   "d": 3,
+   "h": 3,
+   "color": "#c98aa6",
+   "look": "big block sewn into checked cloth with string: full cover, never breaks"
+  },
+  {
+   "id": "chst_n",
+   "label": "Step stool",
+   "shape": "box",
+   "x": 16.9,
+   "z": -5.0,
+   "y": 0,
+   "w": 2.2,
+   "d": 1.4,
+   "h": 1.5,
+   "color": "#a9683a",
+   "look": "wooden stool by the block: the step up",
+   "minor": true
+  },
+  {
+   "id": "chst_s",
+   "label": "Step stool",
+   "shape": "box",
+   "x": -16.9,
+   "z": 5.0,
+   "y": 0,
+   "w": 2.2,
+   "d": 1.4,
+   "h": 1.5,
+   "color": "#a9683a",
+   "look": "wooden stool by the block: the step up",
+   "minor": true
+  },
+  {
+   "id": "mw_n",
+   "label": "Crumbled wall",
+   "shape": "box",
+   "x": -21.0,
+   "z": 0.7,
+   "y": 0,
+   "w": 4,
+   "d": 1.6,
+   "h": 1.2,
+   "color": "#f7efd9",
+   "look": "white wall eaten down to 1.2 m: throw over it, hop over it"
+  },
+  {
+   "id": "mw_s",
+   "label": "Crumbled wall",
+   "shape": "box",
+   "x": 21.0,
+   "z": -0.7,
+   "y": 0,
+   "w": 4,
+   "d": 1.6,
+   "h": 1.2,
+   "color": "#f7efd9",
+   "look": "white wall eaten down to 1.2 m: throw over it, hop over it"
+  },
+  {
+   "id": "mp_n",
+   "label": "Rind round",
+   "shape": "cyl",
+   "x": -18.2,
+   "z": 0.7,
+   "y": 0,
+   "r": 0.9,
+   "h": 3.6,
+   "color": "#a8561c",
+   "look": "hard rind at the end of the door",
+   "minor": true
+  },
+  {
+   "id": "mp_s",
+   "label": "Rind round",
+   "shape": "cyl",
+   "x": 18.2,
+   "z": -0.7,
+   "y": 0,
+   "r": 0.9,
+   "h": 3.6,
+   "color": "#a8561c",
+   "look": "hard rind at the end of the door",
+   "minor": true
+  },
+  {
+   "id": "md_n",
+   "label": "Mouse wall door",
+   "shape": "box",
+   "x": -15.6,
+   "z": 0.7,
+   "y": 0,
+   "h": 2.8,
+   "color": "#ffd92e",
+   "look": "Swiss cheese with big round holes and a dotted edge pressed into both faces. Cracks orange, then wobbles, then pops out.",
+   "w": 4,
+   "d": 1.6
+  },
+  {
+   "id": "md_s",
+   "label": "Mouse wall door",
+   "shape": "box",
+   "x": 15.6,
+   "z": -0.7,
+   "y": 0,
+   "h": 2.8,
+   "color": "#ffd92e",
+   "look": "Swiss cheese with big round holes and a dotted edge pressed into both faces. Cracks orange, then wobbles, then pops out.",
+   "w": 4,
+   "d": 1.6
+  },
+  {
+   "id": "md_top_n",
+   "label": "Rind beam",
+   "shape": "box",
+   "x": -15.6,
+   "z": 0.7,
+   "y": 2.8,
+   "h": 0.8,
+   "color": "#a8561c",
+   "look": "hard brown rind over the door",
+   "minor": true,
+   "w": 4,
+   "d": 1.6
+  },
+  {
+   "id": "md_top_s",
+   "label": "Rind beam",
+   "shape": "box",
+   "x": 15.6,
+   "z": -0.7,
+   "y": 2.8,
+   "h": 0.8,
+   "color": "#a8561c",
+   "look": "hard brown rind over the door",
+   "minor": true,
+   "w": 4,
+   "d": 1.6
+  },
+  {
+   "id": "slp_n",
+   "label": "Rind round",
+   "shape": "cyl",
+   "x": 24.6,
+   "z": -9.6,
+   "y": 0,
+   "r": 0.9,
+   "h": 3.6,
+   "color": "#a8561c",
+   "look": "hard rind between door and hatch",
+   "minor": true
+  },
+  {
+   "id": "slp_s",
+   "label": "Rind round",
+   "shape": "cyl",
+   "x": -24.6,
+   "z": 9.6,
+   "y": 0,
+   "r": 0.9,
+   "h": 3.6,
+   "color": "#a8561c",
+   "look": "hard rind between door and hatch",
+   "minor": true
+  },
+  {
+   "id": "sd_n",
+   "label": "Counter door",
+   "shape": "box",
+   "x": 24.6,
+   "z": -6.9,
+   "y": 0,
+   "h": 2.8,
+   "color": "#ffd92e",
+   "look": "Swiss cheese with big round holes and a dotted edge pressed into both faces. Cracks orange, then wobbles, then pops out.",
+   "w": 1.4,
+   "d": 4
+  },
+  {
+   "id": "sd_s",
+   "label": "Counter door",
+   "shape": "box",
+   "x": -24.6,
+   "z": 6.9,
+   "y": 0,
+   "h": 2.8,
+   "color": "#ffd92e",
+   "look": "Swiss cheese with big round holes and a dotted edge pressed into both faces. Cracks orange, then wobbles, then pops out.",
+   "w": 1.4,
+   "d": 4
+  },
+  {
+   "id": "sw_n",
+   "label": "Serving hatch",
+   "shape": "box",
+   "x": 24.6,
+   "z": -12.3,
+   "y": 0,
+   "w": 1.4,
+   "d": 4,
+   "h": 1.2,
+   "color": "#a8561c",
+   "look": "hard low counter where the customers pay: always open to throw over"
+  },
+  {
+   "id": "sw_s",
+   "label": "Serving hatch",
+   "shape": "box",
+   "x": -24.6,
+   "z": 12.3,
+   "y": 0,
+   "w": 1.4,
+   "d": 4,
+   "h": 1.2,
+   "color": "#a8561c",
+   "look": "hard low counter where the customers pay: always open to throw over"
+  },
+  {
+   "id": "ch1_n",
+   "label": "Egg box",
+   "shape": "box",
+   "x": 28.2,
+   "z": -0.6,
+   "y": 0,
+   "w": 2.2,
+   "d": 2.2,
+   "h": 1.2,
+   "color": "#b9b2a6",
+   "look": "grey egg box"
+  },
+  {
+   "id": "ch1_s",
+   "label": "Egg box",
+   "shape": "box",
+   "x": -28.2,
+   "z": 0.6,
+   "y": 0,
+   "w": 2.2,
+   "d": 2.2,
+   "h": 1.2,
+   "color": "#b9b2a6",
+   "look": "grey egg box"
+  },
+  {
+   "id": "ch2_n",
+   "label": "Yoghurt crate",
+   "shape": "box",
+   "x": 31.6,
+   "z": -0.8,
+   "y": 0,
+   "w": 3,
+   "d": 2.6,
+   "h": 2.6,
+   "color": "#5c9fd0",
+   "look": "plastic crate of yoghurt pots"
+  },
+  {
+   "id": "ch2_s",
+   "label": "Yoghurt crate",
+   "shape": "box",
+   "x": -31.6,
+   "z": 0.8,
+   "y": 0,
+   "w": 3,
+   "d": 2.6,
+   "h": 2.6,
+   "color": "#d76f8e",
+   "look": "plastic crate of yoghurt pots"
+  },
+  {
+   "id": "ch3_n",
+   "label": "Churn lookout",
+   "shape": "box",
+   "x": 31.2,
+   "z": -5.2,
+   "y": 0,
+   "w": 3.6,
+   "d": 3.8,
+   "h": 4.4,
+   "color": "#9fb0b8",
+   "look": "four milk churns roped together with a board on top: the lookout"
+  },
+  {
+   "id": "ch3_s",
+   "label": "Churn lookout",
+   "shape": "box",
+   "x": -31.2,
+   "z": 5.2,
+   "y": 0,
+   "w": 3.6,
+   "d": 3.8,
+   "h": 4.4,
+   "color": "#9fb0b8",
+   "look": "four milk churns roped together with a board on top: the lookout"
+  },
+  {
+   "id": "ch4_n",
+   "label": "Milk bottle cases",
+   "shape": "box",
+   "x": 28.1,
+   "z": -13.6,
+   "y": 0,
+   "w": 3.4,
+   "d": 1.6,
+   "h": 2.5,
+   "color": "#c8322b",
+   "look": "two cases of bottles, one on the other: full cover for the start"
+  },
+  {
+   "id": "ch4_s",
+   "label": "Milk bottle cases",
+   "shape": "box",
+   "x": -28.1,
+   "z": 13.6,
+   "y": 0,
+   "w": 3.4,
+   "d": 1.6,
+   "h": 2.5,
+   "color": "#3e63a8",
+   "look": "two cases of bottles, one on the other: full cover for the start"
+  },
+  {
+   "id": "kerb_n",
+   "label": "Crate kerb",
+   "shape": "box",
+   "x": 33.5,
+   "z": -9.0,
+   "y": 0,
+   "w": 0.6,
+   "d": 11.6,
+   "h": 1.2,
+   "color": "#8a5a30",
+   "look": "a row of empty fruit crates roped along the open side of the cart: stops anyone who is shoved this way",
+   "minor": true
+  },
+  {
+   "id": "kerb_s",
+   "label": "Crate kerb",
+   "shape": "box",
+   "x": -33.5,
+   "z": 9.0,
+   "y": 0,
+   "w": 0.6,
+   "d": 11.6,
+   "h": 1.2,
+   "color": "#8a5a30",
+   "look": "a row of empty fruit crates roped along the open side of the cart: stops anyone who is shoved this way",
+   "minor": true
+  },
+  {
+   "id": "pile_n",
+   "label": "Gouda pile",
+   "shape": "cyl",
+   "x": -18.0,
+   "z": -18.6,
+   "y": 0,
+   "r": 1.9,
+   "h": 3.2,
+   "color": "#a81f3a",
+   "look": "three Goudas in thick wax, one askew: full cover for the start, never breaks"
+  },
+  {
+   "id": "pile_s",
+   "label": "Gouda pile",
+   "shape": "cyl",
+   "x": 18.0,
+   "z": 18.6,
+   "y": 0,
+   "r": 1.9,
+   "h": 3.2,
+   "color": "#7d2a6b",
+   "look": "three Goudas in thick wax, one askew: full cover for the start, never breaks"
+  },
+  {
+   "id": "half_n",
+   "label": "Half wheel",
+   "shape": "box",
+   "x": -11.0,
+   "z": -15.2,
+   "y": 0,
+   "w": 3,
+   "d": 1.6,
+   "h": 1.2,
+   "color": "#f7efd9",
+   "look": "half a white wheel on its cut side: low cover by the lane, and a stop before the missing slice"
+  },
+  {
+   "id": "half_s",
+   "label": "Half wheel",
+   "shape": "box",
+   "x": 11.0,
+   "z": 15.2,
+   "y": 0,
+   "w": 3,
+   "d": 1.6,
+   "h": 1.2,
+   "color": "#f7efd9",
+   "look": "half a white wheel on its cut side: low cover by the lane, and a stop before the missing slice"
+  }
+ ],
+ "zones": [
+  {
+   "id": "h1_n",
+   "label": "Red hem",
+   "shape": "box",
+   "x": -20.25,
+   "z": -21.8,
+   "y": 0,
+   "w": 11.5,
+   "d": 0.4,
+   "effect": "paint only: shows the edge you can fall off",
+   "color": "#ff4338",
+   "minor": true
+  },
+  {
+   "id": "h1_s",
+   "label": "Red hem",
+   "shape": "box",
+   "x": 20.25,
+   "z": 21.8,
+   "y": 0,
+   "w": 11.5,
+   "d": 0.4,
+   "effect": "paint only: shows the edge you can fall off",
+   "color": "#ff4338",
+   "minor": true
+  },
+  {
+   "id": "h2_n",
+   "label": "Red hem",
+   "shape": "box",
+   "x": 9.25,
+   "z": -21.8,
+   "y": 0,
+   "w": 33.5,
+   "d": 0.4,
+   "effect": "paint only: shows the edge you can fall off",
+   "color": "#ff4338",
+   "minor": true
+  },
+  {
+   "id": "h2_s",
+   "label": "Red hem",
+   "shape": "box",
+   "x": -9.25,
+   "z": 21.8,
+   "y": 0,
+   "w": 33.5,
+   "d": 0.4,
+   "effect": "paint only: shows the edge you can fall off",
+   "color": "#ff4338",
+   "minor": true
+  },
+  {
+   "id": "h3_n",
+   "label": "Red hem",
+   "shape": "box",
+   "x": -14.7,
+   "z": -20.75,
+   "y": 0,
+   "w": 0.4,
+   "d": 2.5,
+   "effect": "paint only: shows the edge you can fall off",
+   "color": "#ff4338",
+   "minor": true
+  },
+  {
+   "id": "h3_s",
+   "label": "Red hem",
+   "shape": "box",
+   "x": 14.7,
+   "z": 20.75,
+   "y": 0,
+   "w": 0.4,
+   "d": 2.5,
+   "effect": "paint only: shows the edge you can fall off",
+   "color": "#ff4338",
+   "minor": true
+  },
+  {
+   "id": "h4_n",
+   "label": "Red hem",
+   "shape": "box",
+   "x": -13.65,
+   "z": -19.7,
+   "y": 0,
+   "w": 1.7,
+   "d": 0.4,
+   "effect": "paint only: shows the edge you can fall off",
+   "color": "#ff4338",
+   "minor": true
+  },
+  {
+   "id": "h4_s",
+   "label": "Red hem",
+   "shape": "box",
+   "x": 13.65,
+   "z": 19.7,
+   "y": 0,
+   "w": 1.7,
+   "d": 0.4,
+   "effect": "paint only: shows the edge you can fall off",
+   "color": "#ff4338",
+   "minor": true
+  },
+  {
+   "id": "h5_n",
+   "label": "Red hem",
+   "shape": "box",
+   "x": -13.0,
+   "z": -18.25,
+   "y": 0,
+   "w": 0.4,
+   "d": 2.5,
+   "effect": "paint only: shows the edge you can fall off",
+   "color": "#ff4338",
+   "minor": true
+  },
+  {
+   "id": "h5_s",
+   "label": "Red hem",
+   "shape": "box",
+   "x": 13.0,
+   "z": 18.25,
+   "y": 0,
+   "w": 0.4,
+   "d": 2.5,
+   "effect": "paint only: shows the edge you can fall off",
+   "color": "#ff4338",
+   "minor": true
+  },
+  {
+   "id": "h6_n",
+   "label": "Red hem",
+   "shape": "box",
+   "x": -11.0,
+   "z": -16.8,
+   "y": 0,
+   "w": 3.6,
+   "d": 0.4,
+   "effect": "paint only: shows the edge you can fall off",
+   "color": "#ff4338",
+   "minor": true
+  },
+  {
+   "id": "h6_s",
+   "label": "Red hem",
+   "shape": "box",
+   "x": 11.0,
+   "z": 16.8,
+   "y": 0,
+   "w": 3.6,
+   "d": 0.4,
+   "effect": "paint only: shows the edge you can fall off",
+   "color": "#ff4338",
+   "minor": true
+  },
+  {
+   "id": "h7_n",
+   "label": "Red hem",
+   "shape": "box",
+   "x": -9.0,
+   "z": -18.25,
+   "y": 0,
+   "w": 0.4,
+   "d": 2.5,
+   "effect": "paint only: shows the edge you can fall off",
+   "color": "#ff4338",
+   "minor": true
+  },
+  {
+   "id": "h7_s",
+   "label": "Red hem",
+   "shape": "box",
+   "x": 9.0,
+   "z": 18.25,
+   "y": 0,
+   "w": 0.4,
+   "d": 2.5,
+   "effect": "paint only: shows the edge you can fall off",
+   "color": "#ff4338",
+   "minor": true
+  },
+  {
+   "id": "h8_n",
+   "label": "Red hem",
+   "shape": "box",
+   "x": -8.35,
+   "z": -19.7,
+   "y": 0,
+   "w": 1.7,
+   "d": 0.4,
+   "effect": "paint only: shows the edge you can fall off",
+   "color": "#ff4338",
+   "minor": true
+  },
+  {
+   "id": "h8_s",
+   "label": "Red hem",
+   "shape": "box",
+   "x": 8.35,
+   "z": 19.7,
+   "y": 0,
+   "w": 1.7,
+   "d": 0.4,
+   "effect": "paint only: shows the edge you can fall off",
+   "color": "#ff4338",
+   "minor": true
+  },
+  {
+   "id": "h9_n",
+   "label": "Red hem",
+   "shape": "box",
+   "x": -7.3,
+   "z": -20.75,
+   "y": 0,
+   "w": 0.4,
+   "d": 2.5,
+   "effect": "paint only: shows the edge you can fall off",
+   "color": "#ff4338",
+   "minor": true
+  },
+  {
+   "id": "h9_s",
+   "label": "Red hem",
+   "shape": "box",
+   "x": 7.3,
+   "z": 20.75,
+   "y": 0,
+   "w": 0.4,
+   "d": 2.5,
+   "effect": "paint only: shows the edge you can fall off",
+   "color": "#ff4338",
+   "minor": true
+  },
+  {
+   "id": "h10_n",
+   "label": "Red hem",
+   "shape": "box",
+   "x": 25.8,
+   "z": -20.0,
+   "y": 0,
+   "w": 0.4,
+   "d": 4,
+   "effect": "paint only: shows the edge you can fall off",
+   "color": "#ff4338",
+   "minor": true
+  },
+  {
+   "id": "h10_s",
+   "label": "Red hem",
+   "shape": "box",
+   "x": -25.8,
+   "z": 20.0,
+   "y": 0,
+   "w": 0.4,
+   "d": 4,
+   "effect": "paint only: shows the edge you can fall off",
+   "color": "#ff4338",
+   "minor": true
+  },
+  {
+   "id": "h11_n",
+   "label": "Red hem",
+   "shape": "box",
+   "x": 25.8,
+   "z": 12.0,
+   "y": 0,
+   "w": 0.4,
+   "d": 20,
+   "effect": "paint only: shows the edge you can fall off",
+   "color": "#ff4338",
+   "minor": true
+  },
+  {
+   "id": "h11_s",
+   "label": "Red hem",
+   "shape": "box",
+   "x": -25.8,
+   "z": -12.0,
+   "y": 0,
+   "w": 0.4,
+   "d": 20,
+   "effect": "paint only: shows the edge you can fall off",
+   "color": "#ff4338",
+   "minor": true
+  },
+  {
+   "id": "h12_n",
+   "label": "Red hem",
+   "shape": "box",
+   "x": 33.8,
+   "z": -8.0,
+   "y": 0,
+   "w": 0.4,
+   "d": 20,
+   "effect": "paint only: shows the edge you can fall off",
+   "color": "#ff4338",
+   "minor": true
+  },
+  {
+   "id": "h12_s",
+   "label": "Red hem",
+   "shape": "box",
+   "x": -33.8,
+   "z": 8.0,
+   "y": 0,
+   "w": 0.4,
+   "d": 20,
+   "effect": "paint only: shows the edge you can fall off",
+   "color": "#ff4338",
+   "minor": true
+  },
+  {
+   "id": "h13_n",
+   "label": "Red hem",
+   "shape": "box",
+   "x": 30.0,
+   "z": -17.8,
+   "y": 0,
+   "w": 8,
+   "d": 0.4,
+   "effect": "paint only: shows the edge you can fall off",
+   "color": "#ff4338",
+   "minor": true
+  },
+  {
+   "id": "h13_s",
+   "label": "Red hem",
+   "shape": "box",
+   "x": -30.0,
+   "z": 17.8,
+   "y": 0,
+   "w": 8,
+   "d": 0.4,
+   "effect": "paint only: shows the edge you can fall off",
+   "color": "#ff4338",
+   "minor": true
+  },
+  {
+   "id": "h14_n",
+   "label": "Red hem",
+   "shape": "box",
+   "x": 30.0,
+   "z": 1.8,
+   "y": 0,
+   "w": 8,
+   "d": 0.4,
+   "effect": "paint only: shows the edge you can fall off",
+   "color": "#ff4338",
+   "minor": true
+  },
+  {
+   "id": "h14_s",
+   "label": "Red hem",
+   "shape": "box",
+   "x": -30.0,
+   "z": -1.8,
+   "y": 0,
+   "w": 8,
+   "d": 0.4,
+   "effect": "paint only: shows the edge you can fall off",
+   "color": "#ff4338",
+   "minor": true
+  },
+  {
+   "id": "aw0",
+   "label": "Awning stripe",
+   "shape": "box",
+   "x": -20.8,
+   "z": -23.3,
+   "y": 8,
+   "w": 10.4,
+   "d": 1,
+   "h": 1.8,
+   "color": "#d8342f",
+   "effect": "scenery above and outside the edge, no solid",
+   "minor": true
+  },
+  {
+   "id": "aw1",
+   "label": "Awning stripe",
+   "shape": "box",
+   "x": -10.4,
+   "z": -23.3,
+   "y": 8,
+   "w": 10.4,
+   "d": 1,
+   "h": 1.8,
+   "color": "#fff7e8",
+   "effect": "scenery above and outside the edge, no solid",
+   "minor": true
+  },
+  {
+   "id": "aw2",
+   "label": "Awning stripe",
+   "shape": "box",
+   "x": 0.0,
+   "z": -23.3,
+   "y": 8,
+   "w": 10.4,
+   "d": 1,
+   "h": 1.8,
+   "color": "#d8342f",
+   "effect": "scenery above and outside the edge, no solid",
+   "minor": true
+  },
+  {
+   "id": "aw3",
+   "label": "Awning stripe",
+   "shape": "box",
+   "x": 10.4,
+   "z": -23.3,
+   "y": 8,
+   "w": 10.4,
+   "d": 1,
+   "h": 1.8,
+   "color": "#fff7e8",
+   "effect": "scenery above and outside the edge, no solid",
+   "minor": true
+  },
+  {
+   "id": "aw4",
+   "label": "Awning stripe",
+   "shape": "box",
+   "x": 20.8,
+   "z": -23.3,
+   "y": 8,
+   "w": 10.4,
+   "d": 1,
+   "h": 1.8,
+   "color": "#d8342f",
+   "effect": "scenery above and outside the edge, no solid",
+   "minor": true
+  },
+  {
+   "id": "ap0",
+   "label": "Awning pole",
+   "shape": "cyl",
+   "x": -25.6,
+   "z": -23.3,
+   "y": -3,
+   "r": 0.3,
+   "h": 11,
+   "color": "#f4f0e6",
+   "effect": "scenery outside the edge, no solid",
+   "minor": true
+  },
+  {
+   "id": "ap1",
+   "label": "Awning pole",
+   "shape": "cyl",
+   "x": 25.6,
+   "z": -23.3,
+   "y": -3,
+   "r": 0.3,
+   "h": 11,
+   "color": "#f4f0e6",
+   "effect": "scenery outside the edge, no solid",
+   "minor": true
+  },
+  {
+   "id": "straw_n",
+   "label": "Straw heap",
+   "shape": "cyl",
+   "x": 23.6,
+   "z": -19.2,
+   "y": 0,
+   "r": 2,
+   "h": 2,
+   "effect": "hides you (walk through it); nothing else",
+   "color": "#c9a86a"
+  },
+  {
+   "id": "straw_s",
+   "label": "Straw heap",
+   "shape": "cyl",
+   "x": -23.6,
+   "z": 19.2,
+   "y": 0,
+   "r": 2,
+   "h": 2,
+   "effect": "hides you (walk through it); nothing else",
+   "color": "#c9a86a"
+  },
+  {
+   "id": "parsley_n",
+   "label": "Parsley bunch",
+   "shape": "cyl",
+   "x": -12.6,
+   "z": -1.2,
+   "y": 0,
+   "r": 1.7,
+   "h": 2,
+   "effect": "hides you (walk through it); nothing else",
+   "color": "#4fa552"
+  },
+  {
+   "id": "parsley_s",
+   "label": "Parsley bunch",
+   "shape": "cyl",
+   "x": 12.6,
+   "z": 1.2,
+   "y": 0,
+   "r": 1.7,
+   "h": 2,
+   "effect": "hides you (walk through it); nothing else",
+   "color": "#4fa552"
+  }
+ ],
+ "gimmick": {
+  "name": "Pop the cheese",
+  "what": "Hit cheese with holes twice and it shoots out the far side. Only the yellow cheese with big holes and a dotted edge breaks; rind, wax, cloth, white cheese and wood never do. 25 damage of food cracks a chunk. 50 damage loosens it: it wobbles for 1 second, then flies 5 m out of the side away from the last hit, shoves whoever stands there and leaves a door (2.8 m high) or a window (over a 1.2 m sill). Hit the wobbling chunk from the other side and it turns round and comes back at you, once. If it runs into another chunk it cracks that one, or sets it off if it was cracked already: a domino. One cheese food drops where the chunk lands. 12 seconds later the hole grows shut. The two low loaves in the middle are back after 6 seconds, right to the end.",
+  "trigger": "hit a chunk with holes with any food, from either side",
+  "parts": [
+   "hd_n",
+   "hd_s",
+   "hw_n",
+   "hw_s",
+   "hx_n",
+   "hx_s",
+   "loaf_n",
+   "loaf_s",
+   "ld_n",
+   "ld_s",
+   "lw_n",
+   "lw_s",
+   "tf_n",
+   "tf_s",
+   "md_n",
+   "md_s",
+   "sd_n",
+   "sd_s"
+  ],
+  "timetable": {
+   "first": 5,
+   "warn": 1,
+   "on": 12,
+   "off": 2
+  },
+  "telegraph": "Crack: orange zigzag lines, crumbs and a dry crack. Loose: the chunk shakes and squeaks like a cork for 1 s, and a dotted box with an arrow is drawn on the floor on the side it will fly to (as wide as the chunk, 5 m long, shorter if a hard wall is in the way). It flips over at once if the other side hits back. A chunk set off by a domino also wobbles its full second first. Growing back: 2 s of bubbling cheese from the edges in, with a dotted outline.",
+  "advantage": [
+   "Close: someone hides behind a cheese wall. Crack it early, then loosen it: 25 damage and a 5 m shove straight into your next throw.",
+   "Mid: see the chunk in front of you wobble? Hit it back within the second. It turns round and the attacker eats his own door. A duel of nerves through a wall.",
+   "Long: crack the window of the Big Cheese beforehand. Someone takes the heal behind it: whoever is inside pops it into his back from 10 m, or you shoot through the hole from the shelf.",
+   "Last circle: kneel behind your loaf and send it across the board. If the other one throws back in time, it comes home to you. In 6 s there is a new one.",
+   "Domino: crack both loaves first, then pop the Big Cheese door. Door, loaf, loaf, far wall: one throw goes off like a cork in every room of the cheese.",
+   "Escape: two tomatoes make a door where there was none. Run through; 12 s later the cheese closes the way behind you."
+  ],
+  "counter": "Step 2 m to the side (the box on the floor shows where), jump on top of the wall, hold up a cheese (the shield takes the damage and halves the shove), or hit it back. Cracks show on both sides, so a cracked wall tells you somebody has plans.",
+  "risk": "It costs you food (two tomatoes or one full carrot), the squeak tells everyone where you are, the new hole works both ways, and the chunk may come back at you.",
+  "online": "The host keeps each of the 18 chunks in 4 bytes: state (whole, cracked, loose, flying, open, growing), life 0 to 50, side of the last hit plus one bit for \"already turned back\", and the time of the last change in 0.1 s. That is 72 bytes for everyone who joins late. In play only changes are sent: cracked, loose (side, time), turned, popped (time). Every screen works out the wobble, the flight and the growing back from that time.",
+  "fallback": "With the gimmick off the chunks are plain walls and low cover. Every room has two or more ways in that are always open (arches, the nibbled wall, the south gap, the crate ends), so it is a normal maze with wall tops to run on.",
+  "numbers": {
+   "life": 50,
+   "crack_at": 25,
+   "wobble_s": 1.0,
+   "turn_back_needs": "10 damage from the far side during the wobble, once per pop; the wobble then starts again",
+   "pop_damage": 25,
+   "shove_m": 5,
+   "shove_loaves_m": 3,
+   "cheese_shield": "a raised cheese shield takes the 25 damage and halves the shove",
+   "shove_note": "flat along the floor, no lift, so a 1.2 m kerb stops it",
+   "box_m": "width of the chunk x 5, cut off at the first hard wall",
+   "hits_each_titan": "once per pop, also the one who loosened it; at most 50 damage from one domino",
+   "domino": "a flying chunk deals 25 to the first chunk it touches and stops there",
+   "open_s": 12,
+   "open_loaves_s": 6,
+   "grow_s": 2,
+   "grow_waits": "while a Titan stands in the hole, at most 3 s, then it nudges him out to the nearer side",
+   "locked_start": "cracks count from the start, nothing pops before 5 s",
+   "finale": "holes that are open at 30 s or later stay open, only the two loaves keep coming back",
+   "dropped_cheese": "1 cheese food where the chunk lands, at most 3 lying about",
+   "cookbook": "2 tomatoes, 1 full carrot, 1 watermelon, 1 rolling cheese wheel at full speed or 10 blueberries; soda and cucumber blasts reach two chunks side by side"
+  }
+ },
+ "states": [
+  {
+   "name": "Every chunk popped (the most open it can be)",
+   "hide": [
+    "hd_n",
+    "hd_s",
+    "hw_n",
+    "hw_s",
+    "hx_n",
+    "hx_s",
+    "loaf_n",
+    "loaf_s",
+    "ld_n",
+    "ld_s",
+    "lw_n",
+    "lw_s",
+    "tf_n",
+    "tf_s",
+    "md_n",
+    "md_s",
+    "sd_n",
+    "sd_s"
+   ],
+   "show": [],
+   "dy": {},
+   "move": {}
+  },
+  {
+   "name": "Only the Big Cheese opened",
+   "hide": [
+    "hd_n",
+    "hd_s",
+    "hw_n",
+    "hw_s",
+    "hx_n",
+    "hx_s",
+    "loaf_n",
+    "loaf_s"
+   ],
+   "show": [],
+   "dy": {},
+   "move": {}
+  },
+  {
+   "name": "Only the north half opened",
+   "hide": [
+    "hd_n",
+    "hw_n",
+    "hx_n",
+    "loaf_n",
+    "ld_n",
+    "lw_n",
+    "tf_n",
+    "md_n",
+    "sd_n"
+   ],
+   "show": [],
+   "dy": {},
+   "move": {}
+  }
+ ],
+ "links": [],
+ "spawns4": [
+  [
+   -22.4,
+   -17.6,
+   0
+  ],
+  [
+   29.6,
+   -15.2,
+   0
+  ],
+  [
+   22.4,
+   17.6,
+   0
+  ],
+  [
+   -29.6,
+   15.2,
+   0
+  ]
+ ],
+ "spawns2": [
+  [
+   -22.4,
+   -17.6,
+   0
+  ],
+  [
+   22.4,
+   17.6,
+   0
+  ]
+ ],
+ "food": [
+  {
+   "id": "fa_n",
+   "x": -19.6,
+   "z": -15.4,
+   "y": 0,
+   "tier": "common",
+   "refill": 12
+  },
+  {
+   "id": "fa_s",
+   "x": 19.6,
+   "z": 15.4,
+   "y": 0,
+   "tier": "common",
+   "refill": 12
+  },
+  {
+   "id": "fb_n",
+   "x": -12.4,
+   "z": -12.2,
+   "y": 0,
+   "tier": "common",
+   "refill": 12
+  },
+  {
+   "id": "fb_s",
+   "x": 12.4,
+   "z": 12.2,
+   "y": 0,
+   "tier": "common",
+   "refill": 12
+  },
+  {
+   "id": "fc_n",
+   "x": -6.0,
+   "z": -15.2,
+   "y": 0,
+   "tier": "common",
+   "refill": 12
+  },
+  {
+   "id": "fc_s",
+   "x": 6.0,
+   "z": 15.2,
+   "y": 0,
+   "tier": "common",
+   "refill": 12
+  },
+  {
+   "id": "fd_n",
+   "x": -18.5,
+   "z": -8.5,
+   "y": 0,
+   "tier": "common",
+   "refill": 12,
+   "only": [
+    "grapes",
+    "blueberry",
+    "jelly"
+   ],
+   "why": "the Larder keeps close-up food: what you want for a fight in a small room"
+  },
+  {
+   "id": "fd_s",
+   "x": 18.5,
+   "z": 8.5,
+   "y": 0,
+   "tier": "common",
+   "refill": 12,
+   "only": [
+    "grapes",
+    "blueberry",
+    "jelly"
+   ],
+   "why": "the Larder keeps close-up food: what you want for a fight in a small room"
+  },
+  {
+   "id": "fe_n",
+   "x": 31.2,
+   "z": -12.2,
+   "y": 0,
+   "tier": "common",
+   "refill": 12
+  },
+  {
+   "id": "fe_s",
+   "x": -31.2,
+   "z": 12.2,
+   "y": 0,
+   "tier": "common",
+   "refill": 12
+  },
+  {
+   "id": "ff_n",
+   "x": 21.4,
+   "z": -10.8,
+   "y": 0,
+   "tier": "common",
+   "refill": 12
+  },
+  {
+   "id": "ff_s",
+   "x": -21.4,
+   "z": 10.8,
+   "y": 0,
+   "tier": "common",
+   "refill": 12
+  },
+  {
+   "id": "fh_n",
+   "x": 16.4,
+   "z": -17.5,
+   "y": 3.6,
+   "tier": "common",
+   "refill": 14,
+   "only": [
+    "carrot",
+    "tomato"
+   ],
+   "why": "something to throw from the shelf, never the best food"
+  },
+  {
+   "id": "fh_s",
+   "x": -16.4,
+   "z": 17.5,
+   "y": 3.6,
+   "tier": "common",
+   "refill": 14,
+   "only": [
+    "carrot",
+    "tomato"
+   ],
+   "why": "something to throw from the shelf, never the best food"
+  },
+  {
+   "id": "fi_n",
+   "x": 31.2,
+   "z": -5.2,
+   "y": 4.4,
+   "tier": "common",
+   "refill": 14,
+   "only": [
+    "cheese"
+   ],
+   "why": "a shield on the churn lookout: the gift of the cart starts, good against a flying chunk"
+  },
+  {
+   "id": "fi_s",
+   "x": -31.2,
+   "z": 5.2,
+   "y": 4.4,
+   "tier": "common",
+   "refill": 14,
+   "only": [
+    "cheese"
+   ],
+   "why": "a shield on the churn lookout: the gift of the cart starts, good against a flying chunk"
+  },
+  {
+   "id": "best",
+   "x": 0,
+   "z": 0,
+   "y": 0.04,
+   "tier": "power",
+   "refill": 16,
+   "only": [
+    "watermelon",
+    "pineapple",
+    "cucumber"
+   ],
+   "why": "the heart of the Big Cheese, between the two loaves: walk in by an arch or carve the short way"
+  },
+  {
+   "id": "crown_n",
+   "x": 2.9,
+   "z": -9.0,
+   "y": 2.8,
+   "tier": "power",
+   "refill": 18,
+   "only": [
+    "watermelon",
+    "soda"
+   ],
+   "why": "lies on top of a window chunk: jump up for it, or pop the chunk and it drops on the sill"
+  },
+  {
+   "id": "crown_s",
+   "x": -2.9,
+   "z": 9.0,
+   "y": 2.8,
+   "tier": "power",
+   "refill": 18,
+   "only": [
+    "watermelon",
+    "soda"
+   ],
+   "why": "lies on top of a window chunk: jump up for it, or pop the chunk and it drops on the sill"
+  },
+  {
+   "id": "ut_n",
+   "x": 2.7,
+   "z": -18.4,
+   "y": 0,
+   "tier": "utensil",
+   "refill": 16,
+   "why": "between the crate and the tin: about the same run from both starts on this side"
+  },
+  {
+   "id": "ut_s",
+   "x": -2.7,
+   "z": 18.4,
+   "y": 0,
+   "tier": "utensil",
+   "refill": 16,
+   "why": "between the crate and the tin: about the same run from both starts on this side"
+  },
+  {
+   "id": "heal_n",
+   "x": 2.9,
+   "z": -13.0,
+   "y": 0,
+   "tier": "heal",
+   "refill": 18,
+   "why": "on the open ring road, in the middle of the sniper lane and just where the Big Cheese window lands: everyone can get it, nobody gets it in peace"
+  },
+  {
+   "id": "heal_s",
+   "x": -2.9,
+   "z": 13.0,
+   "y": 0,
+   "tier": "heal",
+   "refill": 18,
+   "why": "on the open ring road, in the middle of the sniper lane and just where the Big Cheese window lands: everyone can get it, nobody gets it in peace"
+  }
+ ],
+ "foodWeights": {
+  "tomato": 17,
+  "carrot": 12,
+  "blueberry": 12,
+  "banana": 10,
+  "grapes": 9,
+  "cheese": 9,
+  "soda": 8,
+  "ice": 7,
+  "jelly": 4,
+  "chili": 4,
+  "cucumber": 3,
+  "watermelon": 3,
+  "pineapple": 2
+ },
+ "featuredFoods": [
+  {
+   "food": "cheese",
+   "why": "The shield takes the damage of a flying chunk and halves the shove, and the rolling wheel is a ram: at full speed it loosens a door in one go. Every popped chunk drops one."
+  },
+  {
+   "food": "tomato",
+   "why": "Two tomatoes are exactly one door. The most common food is the key to the whole map, so nobody is ever stuck."
+  },
+  {
+   "food": "soda",
+   "why": "Its blast loosens a door and the window beside it together, and it also rocket jumps you onto the wall tops."
+  }
+ ],
+ "utensils": [
+  "grater",
+  "knife",
+  "spatula",
+  "mortar-and-pestle",
+  "popcorn-popper"
+ ],
+ "soap": {
+  "x": 0,
+  "z": 0,
+  "start": 37,
+  "why": "It ends on the Cheese board inside the hollow Big Cheese: flat, solid, two open arches. By about 33 s the walls of the Big Cheese are outside the ring, so the last fight is played with the two low loaves: they stand 1.3 m inside the last ring, fly across the board, can be turned back, and grow again after 6 s."
+ },
+ "callouts": [
+  {
+   "label": "Big Cheese",
+   "x": 0,
+   "z": 6.3
+  },
+  {
+   "label": "Red Larder",
+   "x": -19,
+   "z": -13.7
+  },
+  {
+   "label": "Blue Larder",
+   "x": 19,
+   "z": 14.9
+  },
+  {
+   "label": "Goat Shelf",
+   "x": 16,
+   "z": -21.3
+  },
+  {
+   "label": "Cow Shelf",
+   "x": -16,
+   "z": 22.2
+  },
+  {
+   "label": "East Cart",
+   "x": 29.2,
+   "z": -8.4
+  },
+  {
+   "label": "West Cart",
+   "x": -29.2,
+   "z": 9.2
+  },
+  {
+   "label": "The Crate",
+   "x": -2,
+   "z": -22.2
+  },
+  {
+   "label": "The Knife",
+   "x": -7.4,
+   "z": -10.6
+  },
+  {
+   "label": "The Slice",
+   "x": 11,
+   "z": 20.6
+  }
+ ],
+ "spots": {
+  "hide": [
+   {
+    "label": "Inside the Red Larder",
+    "at": [
+     -20.6,
+     -7.4,
+     0
+    ],
+    "why": "Hard rind on two sides. Ways in: over the nibbled wall, the gap to the south, and two chunks that can come flying in."
+   },
+   {
+    "label": "Inside the Blue Larder",
+    "at": [
+     20.6,
+     7.4,
+     0
+    ],
+    "why": "The same room turned round."
+   },
+   {
+    "label": "In the tipped crate (north)",
+    "at": [
+     -2,
+     -19.5,
+     0
+    ],
+    "why": "Roof and back wall, both ends open. Its side is cheese with holes: stay too long and it squashes you against the slats."
+   },
+   {
+    "label": "In the tipped crate (south)",
+    "at": [
+     2,
+     19.5,
+     0
+    ],
+    "why": "The same, turned round."
+   },
+   {
+    "label": "Behind the cracker tin",
+    "at": [
+     9.5,
+     -20.4,
+     0
+    ],
+    "why": "Dark corner by the shelf leg, with a shortcut up; splashes reach it from the lane."
+   },
+   {
+    "label": "Behind the cloth Cheddar",
+    "at": [
+     22.3,
+     -5.6,
+     0
+    ],
+    "why": "Between the block and the counter door. Two ways out, and the door may fly into your hiding place."
+   },
+   {
+    "label": "In the straw heap",
+    "at": [
+     23.6,
+     -19.2,
+     0
+    ],
+    "soft": true,
+    "why": "By the end of the shelf: wait for whoever jumps down. Any food goes through it."
+   },
+   {
+    "label": "In the parsley",
+    "at": [
+     -12.6,
+     -1.2,
+     0
+    ],
+    "soft": true,
+    "why": "Next to the west arch of the Big Cheese: an ambush on everyone who goes for the best food."
+   }
+  ],
+  "run": [
+   {
+    "label": "Ring road",
+    "path": [
+     [
+      -12.8,
+      -13,
+      0
+     ],
+     [
+      -5,
+      -12.4,
+      0
+     ],
+     [
+      6,
+      -12.4,
+      0
+     ],
+     [
+      11.6,
+      -10.6,
+      0
+     ],
+     [
+      11.4,
+      0,
+      0
+     ],
+     [
+      12.2,
+      8,
+      0
+     ],
+     [
+      12.8,
+      13,
+      0
+     ],
+     [
+      5,
+      12.4,
+      0
+     ],
+     [
+      -6,
+      12.4,
+      0
+     ],
+     [
+      -11.6,
+      10.6,
+      0
+     ],
+     [
+      -11.4,
+      2,
+      0
+     ],
+     [
+      -12.2,
+      -6,
+      0
+     ],
+     [
+      -12.8,
+      -13,
+      0
+     ]
+    ],
+    "why": "About 95 m all the way round the Big Cheese, 4 m wide, four fat round corners to lose someone behind, two arches to dive into."
+   },
+   {
+    "label": "Rind Row (north)",
+    "path": [
+     [
+      -22.4,
+      -15.2,
+      0
+     ],
+     [
+      -13.6,
+      -13.4,
+      0
+     ],
+     [
+      -7,
+      -13.8,
+      0
+     ],
+     [
+      -6,
+      -18,
+      0
+     ],
+     [
+      -2,
+      -19.5,
+      0
+     ],
+     [
+      3,
+      -18.4,
+      0
+     ],
+     [
+      9.4,
+      -17.4,
+      0
+     ],
+     [
+      16,
+      -17.5,
+      0
+     ],
+     [
+      22.6,
+      -16.6,
+      0
+     ],
+     [
+      28,
+      -15,
+      0
+     ]
+    ],
+    "why": "From the Larder past the missing slice, through the crate and under the Goat Shelf out onto the cart. The lazy way is straight down the sniper lane."
+   },
+   {
+    "label": "Rind Row (south)",
+    "path": [
+     [
+      22.4,
+      15.2,
+      0
+     ],
+     [
+      13.6,
+      13.4,
+      0
+     ],
+     [
+      7.0,
+      13.8,
+      0
+     ],
+     [
+      6.0,
+      18.0,
+      0
+     ],
+     [
+      2.0,
+      19.5,
+      0
+     ],
+     [
+      -3.0,
+      18.4,
+      0
+     ],
+     [
+      -9.4,
+      17.4,
+      0
+     ],
+     [
+      -16.0,
+      17.5,
+      0
+     ],
+     [
+      -22.6,
+      16.6,
+      0
+     ],
+     [
+      -28.0,
+      15.0,
+      0
+     ]
+    ],
+    "why": "The same road along the south edge, under the Cow Shelf."
+   }
+  ],
+  "snipe": [
+   {
+    "label": "Goat Shelf",
+    "at": [
+     13.2,
+     -15.2,
+     3.6
+    ],
+    "ways_up": "Herb crate and cracker tin; a jump from the blue wheels; straight up from either side with a double jump",
+    "beaten_by": "People run underneath unseen, the tin hides whoever climbs, and both ends are open to bananas."
+   },
+   {
+    "label": "Cow Shelf",
+    "at": [
+     -13.2,
+     15.2,
+     3.6
+    ],
+    "ways_up": "the same, turned round",
+    "beaten_by": "the same"
+   },
+   {
+    "label": "Churn lookout (east cart)",
+    "at": [
+     30.6,
+     -5.2,
+     4.4
+    ],
+    "ways_up": "Egg box and yoghurt crate; a double jump from the cart; over the top of the counter door",
+    "beaten_by": "The cloth Cheddar covers the way in, the counter hides people below, there is no cover on top, and the carts go under the soap first."
+   },
+   {
+    "label": "Churn lookout (west cart)",
+    "at": [
+     -30.6,
+     5.2,
+     4.4
+    ],
+    "ways_up": "the same, turned round",
+    "beaten_by": "the same"
+   }
+  ],
+  "jump": [
+   {
+    "label": "Shelf to crown",
+    "path": [
+     [
+      4.4,
+      -20.7,
+      1.2
+     ],
+     [
+      7.3,
+      -20,
+      2.5
+     ],
+     [
+      12.4,
+      -16.2,
+      3.6
+     ],
+     [
+      11,
+      -14.6,
+      3.6
+     ],
+     [
+      7.6,
+      -9.4,
+      4.4
+     ],
+     [
+      2.9,
+      -9,
+      2.8
+     ],
+     [
+      1,
+      -2.6,
+      1.24
+     ]
+    ],
+    "leads_to": "the prize on the Big Cheese window, then down onto a loaf beside the best food"
+   },
+   {
+    "label": "Shelf to crown (south)",
+    "path": [
+     [
+      -4.4,
+      20.7,
+      1.2
+     ],
+     [
+      -7.3,
+      20.0,
+      2.5
+     ],
+     [
+      -12.4,
+      16.2,
+      3.6
+     ],
+     [
+      -11.0,
+      14.6,
+      3.6
+     ],
+     [
+      -7.6,
+      9.4,
+      4.4
+     ],
+     [
+      -2.9,
+      9.0,
+      2.8
+     ],
+     [
+      -1.0,
+      2.6,
+      1.24
+     ]
+    ],
+    "leads_to": "the prize on the south window"
+   },
+   {
+    "label": "Larder wall walk",
+    "path": [
+     [
+      -22.2,
+      -8.5,
+      1.2
+     ],
+     [
+      -18.8,
+      -11.8,
+      3.6
+     ],
+     [
+      -15.6,
+      -11.8,
+      3.6
+     ],
+     [
+      -15.4,
+      -9,
+      2.8
+     ],
+     [
+      -15.4,
+      -5,
+      3.6
+     ],
+     [
+      -9,
+      -3,
+      2.8
+     ],
+     [
+      -7.4,
+      -5.6,
+      4.4
+     ],
+     [
+      -2.9,
+      -9,
+      3.6
+     ]
+    ],
+    "leads_to": "over the ring road onto the Big Cheese: a look into the middle, or drop in from above"
+   },
+   {
+    "label": "Larder wall walk (south)",
+    "path": [
+     [
+      22.2,
+      8.5,
+      1.2
+     ],
+     [
+      18.8,
+      11.8,
+      3.6
+     ],
+     [
+      15.6,
+      11.8,
+      3.6
+     ],
+     [
+      15.4,
+      9.0,
+      2.8
+     ],
+     [
+      15.4,
+      5.0,
+      3.6
+     ],
+     [
+      9.0,
+      3.0,
+      2.8
+     ],
+     [
+      7.4,
+      5.6,
+      4.4
+     ],
+     [
+      2.9,
+      9.0,
+      3.6
+     ]
+    ],
+    "leads_to": "the same from the other side"
+   },
+   {
+    "label": "Over the counter",
+    "path": [
+     [
+      28.2,
+      -0.6,
+      1.2
+     ],
+     [
+      31.6,
+      -0.8,
+      2.6
+     ],
+     [
+      31.2,
+      -5.2,
+      4.4
+     ],
+     [
+      24.6,
+      -6.9,
+      2.8
+     ],
+     [
+      19.6,
+      -6,
+      3
+     ],
+     [
+      14.4,
+      -7.6,
+      1.2
+     ]
+    ],
+    "leads_to": "the cheese shield on the lookout, then over the counter into the yard"
+   },
+   {
+    "label": "Over the counter (west)",
+    "path": [
+     [
+      -28.2,
+      0.6,
+      1.2
+     ],
+     [
+      -31.6,
+      0.8,
+      2.6
+     ],
+     [
+      -31.2,
+      5.2,
+      4.4
+     ],
+     [
+      -24.6,
+      6.9,
+      2.8
+     ],
+     [
+      -19.6,
+      6.0,
+      3
+     ],
+     [
+      -14.4,
+      7.6,
+      1.2
+     ]
+    ],
+    "leads_to": "the same from the west cart"
+   }
+  ]
+ },
+ "ranges": {
+  "short": {
+   "where": "inside a Larder",
+   "from": [
+    -20.4,
+    -10,
+    0
+   ],
+   "to": [
+    -18.2,
+    -5.2,
+    0
+   ],
+   "who_wins": "grapes, blueberry, jelly (all lying there) and the grater: no room to dodge, and a chunk can fly in from two sides",
+   "how_to_beat": "leave over the nibbled wall, or climb the egg crate and fight from the wall top"
+  },
+  "mid": {
+   "where": "the yard between shelf, Brie and the Cheddar in cloth",
+   "from": [
+    11.6,
+    -4.4,
+    0
+   ],
+   "to": [
+    22.4,
+    -11.4,
+    0
+   ],
+   "who_wins": "tomato, banana, soda over low covers 5 to 8 m apart",
+   "how_to_beat": "swing round by the ring road, or open the counter door behind them"
+  },
+  "long": {
+   "where": "the sniper lane: an open strip about 4 m wide (z -14.2 to -10.4) from the Larder past the heal to the serving hatch",
+   "from": [
+    -12.6,
+    -12.7,
+    0
+   ],
+   "to": [
+    22.4,
+    -12.7,
+    0
+   ],
+   "who_wins": "carrot and cucumber in the first 25 seconds, above all against someone going for the heal",
+   "how_to_beat": "come through the crate or under the shelf beside it, pop the crate cheese or the Big Cheese window into the lane, or duck behind the half wheel"
+  }
+ },
+ "how_to_win": [
+  "Yellow with big holes breaks. Rind, wax, cloth and white cheese do not. Two tomatoes are one door.",
+  "Crack a wall before you need it. The second hit is then a surprise.",
+  "A wall wobbles at you? Hit it back, hold up a cheese, or take two steps to the side.",
+  "Save two throws for the last circle: one for your loaf, one to send theirs back.",
+  "The heal lies where the Big Cheese window lands. Look at the window before you take it."
+ ],
+ "a_round": "0 s: you start behind the Gouda pile and take two tomatoes. 4 s: the first tomato cracks the Larder door. 6 s: someone is inside, filling up on grapes; your second tomato loosens the door. It squeaks, he sees the arrow, throws a tomato back, the door turns round and you jump onto the pile just in time. 12 s: you run through the hole he made and pick up the cheese it dropped. 18 s: you fetch the grater by the crate; a carrot from the Goat Shelf misses you by a hand. 24 s: you go for the heal, the window above it wobbles, you hold up the cheese and only slide a little. 30 s: you drop into the Big Cheese over the sill. 33 s: the soap is at the walls; two are left, one behind each loaf. 38 s: he loosens his loaf, you hit it in time, it turns and pushes him to the soap. 41 s: he is back, your loaf is cracked, you both wait. 44 s: one tomato, a squeak, a thump. Point.",
+ "two_players": "Starts 1 and 3, the two Larder corners. All the food stays. The soap starts at 30 m instead of 37, so both carts are only open for the first seconds. The wall duel (pop it, turn it back) is at its best with two, and the two loaves give each player one.",
+ "bots": "They path on the always-open ways only and treat closed chunks as walls. They throw at a chunk when a target they know of is within 5 m behind it, or when the way through would be 12 m shorter and they hold 3 or more foods. When an arrow box is drawn over them they step out sideways (70%) or throw back (30%, harder bots more). Popped chunks are added to their walking map at once and taken off 2 s before they close. The tops of cracked and loose chunks count as shut, so they never stand on a wall that is about to go. In the last ring they stand behind the nearer loaf and use it when the other Titan is in line.",
+ "build_notes": "NEEDED FIRST (engine): (a) Head stop in actors.update: when a Titan rises and his head would enter a solid from below, set the upward speed to 0 and leave that solid out of the sideways push. Without it a hop under the shelf (underside 3.1 m), the crate roof (3.0) or a door beam (2.8) throws him sideways to the outer face of that roof. Every map with a second storey needs it. (b) Rolling food (watermelon, cheese wheel) never reaches the world-hit code, because projectiles._collide returns early for it: add a hook in _rollPhysics where resolveHorizontal reports a hit, and pass the damage to the chunk before the melon bursts.\nOrder: 1 floors, rind, wax and wood as boxes and cylinders; the red hem is paint on every open edge, the slice edges too. 2 the chunk: copy the giant tomato (life, hidden at zero, growing back, switches its solid off and on) and make 18; add side of the last hit, the wobble and the arrow box. 3 the pop: one box check, damage and a flat shove, then the chunk model flies 5 m and bursts into crumbs (looks only, not a physics body). 4 domino: the same box check against other chunks. 5 dropping the crown prize to the sill. 6 bot rules: refresh the walking map at once on a pop or a regrow, not at the next 2 s tick, and mark the cells on top of cracked and loose chunks as shut.\nDrawing: 18 chunks are more than the usual 8 moving things, so draw them as one InstancedMesh per shape (door, window, loaf; the wobble and the flight are only matrices). At rest nothing moves. The holes are only in the look, food does not pass through them. The awning stripes and poles are scenery (zones without a solid).\nColour rule: nothing else on this map may be yellow. Breakable also means big holes and a dotted edge, so it never leans on colour alone.\nRisky: the camera in the Larder (walls 3.6 m, room 5 m: let it look through cheese near it); chunks growing into someone (nudge, never trap or hurt); the solid must be switched off at the same moment on every screen. Half-turn symmetry: red flag and red wax north-west, blue flag south-east, so people always know where they are.\nBuild it early: it proves the \"breakable\" and \"hit by food\" parts other maps need.",
+ "balance_risks": [
+  "If pops hit too often, lower the shove to 4 m before touching the 25 damage.",
+  "One carrot for a door may be too cheap for snipers: then make it 60 life.",
+  "The cart starts lose their ground to the soap from about 14 s: they have the cheese shield and the serving hatch to make up for it. Test the win rate per start.",
+  "The loaf duel at the edge of the last ring may decide too many rounds: then make the loaf shove 2 m.",
+  "Cheese from popped chunks is kept for the next round: no more than one per pop."
+ ]
+}

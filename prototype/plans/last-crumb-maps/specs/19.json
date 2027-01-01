@@ -1,0 +1,5873 @@
+{
+ "n": 19,
+ "id": "dining-car",
+ "name": "Midnight Dining Car",
+ "setting": "A night train's dining car, windows full of stars",
+ "tagline": "Hit a lamp: its trolley brings food. Hit again: it stops!",
+ "story": "The midnight train took a bend too fast and the whole supper slid off the plates. The waiters have gone to bed, but the two trolleys still come when somebody gives the signal.",
+ "skeleton": "Long ladder: two aisles with rails, five rungs between them (two end cross ways, two gaps beside the bars, the round rug in the middle), a hidden way along each window wall, a loop over the platform at each end, and a second ladder overhead made of racks, roofs and the trolleys.",
+ "backdrop": "#1c2748",
+ "palette": [
+  "#f4e3c3",
+  "#d9405a",
+  "#f0bd4c",
+  "#3fa59b",
+  "#3f7dff",
+  "#ff9020"
+ ],
+ "floors": [
+  {
+   "id": "body",
+   "label": "Carriage side",
+   "shape": "box",
+   "x": 0,
+   "z": 0,
+   "w": 54.4,
+   "d": 32.7,
+   "y": -0.03,
+   "color": "#2b6f86",
+   "thick": 2.6,
+   "look": "lacquered sea-blue carriage side with a gold stripe and the name of the line"
+  },
+  {
+   "id": "car",
+   "label": "Carriage floor",
+   "shape": "box",
+   "x": 0,
+   "z": 0,
+   "w": 54,
+   "d": 32.2,
+   "y": 0,
+   "color": "#f4e3c3",
+   "thick": 1.2,
+   "look": "pale cream planks running along the train, warm lamplight on them"
+  },
+  {
+   "id": "balw",
+   "label": "Front end platform",
+   "shape": "box",
+   "x": -30.6,
+   "z": 0,
+   "w": 7,
+   "d": 19,
+   "y": 0,
+   "color": "#b9733f",
+   "thick": 1.2,
+   "look": "square open platform at the end of the carriage, honey wood"
+  },
+  {
+   "id": "bale",
+   "label": "Back end platform",
+   "shape": "box",
+   "x": 30.6,
+   "z": 0,
+   "w": 7,
+   "d": 19,
+   "y": 0,
+   "color": "#b9733f",
+   "thick": 1.2,
+   "look": "square open platform at the end of the carriage, honey wood"
+  },
+  {
+   "id": "rackL1",
+   "label": "Luggage rack",
+   "shape": "box",
+   "x": -10,
+   "z": -14.7,
+   "w": 16,
+   "d": 3.2,
+   "y": 5.4,
+   "color": "#8fb4ff",
+   "thick": 0.4,
+   "look": "rack on brass brackets above the windows, slats you can stand on; net in the colour of its aisle"
+  },
+  {
+   "id": "rackL2",
+   "label": "Luggage rack",
+   "shape": "box",
+   "x": 10,
+   "z": 14.7,
+   "w": 16,
+   "d": 3.2,
+   "y": 5.4,
+   "color": "#ffc27a",
+   "thick": 0.4,
+   "look": "rack on brass brackets above the windows, slats you can stand on; net in the colour of its aisle"
+  },
+  {
+   "id": "rackS1",
+   "label": "Luggage rack",
+   "shape": "box",
+   "x": 5.5,
+   "z": -14.7,
+   "w": 8,
+   "d": 3.2,
+   "y": 5.4,
+   "color": "#8fb4ff",
+   "thick": 0.4,
+   "look": "the same rack, second piece"
+  },
+  {
+   "id": "rackS2",
+   "label": "Luggage rack",
+   "shape": "box",
+   "x": -5.5,
+   "z": 14.7,
+   "w": 8,
+   "d": 3.2,
+   "y": 5.4,
+   "color": "#ffc27a",
+   "thick": 0.4,
+   "look": "the same rack, second piece"
+  },
+  {
+   "id": "can1",
+   "label": "Wine bar roof",
+   "shape": "box",
+   "x": -9.5,
+   "z": 0,
+   "w": 6.4,
+   "d": 7.6,
+   "y": 3.8,
+   "color": "#d9405a",
+   "thick": 0.4,
+   "look": "striped awning stretched flat over the counter, gold fringe"
+  },
+  {
+   "id": "can2",
+   "label": "Pink bar roof",
+   "shape": "box",
+   "x": 9.5,
+   "z": 0,
+   "w": 6.4,
+   "d": 7.6,
+   "y": 3.8,
+   "color": "#ffa3bd",
+   "thick": 0.4,
+   "look": "striped awning stretched flat over the counter, gold fringe"
+  },
+  {
+   "id": "aw1",
+   "label": "Platform roof",
+   "shape": "box",
+   "x": -29.3,
+   "z": 0,
+   "w": 3.2,
+   "d": 7.6,
+   "y": 4,
+   "color": "#3fa59b",
+   "thick": 0.4,
+   "look": "small tin roof over the platform, lanterns under it; you can be on it and under it"
+  },
+  {
+   "id": "aw2",
+   "label": "Platform roof",
+   "shape": "box",
+   "x": 29.3,
+   "z": 0,
+   "w": 3.2,
+   "d": 7.6,
+   "y": 4,
+   "color": "#3fa59b",
+   "thick": 0.4,
+   "look": "small tin roof over the platform, lanterns under it; you can be on it and under it"
+  }
+ ],
+ "solids": [
+  {
+   "id": "sillA1",
+   "label": "Window sill",
+   "shape": "box",
+   "x": -17.25,
+   "z": -16.2,
+   "w": 19.5,
+   "d": 0.6,
+   "y": 0,
+   "color": "#b9733f",
+   "h": 1.4,
+   "look": "panelled sill with the window glass on it. Its collision box goes on up to 16 m (glass, then an unseen wall): nobody and no food gets out here",
+   "no_stand": true,
+   "collide_up_to": 16,
+   "minor": true
+  },
+  {
+   "id": "sillA2",
+   "label": "Window sill",
+   "shape": "box",
+   "x": 17.25,
+   "z": 16.2,
+   "w": 19.5,
+   "d": 0.6,
+   "y": 0,
+   "color": "#b9733f",
+   "h": 1.4,
+   "look": "panelled sill with the window glass on it. Its collision box goes on up to 16 m (glass, then an unseen wall): nobody and no food gets out here",
+   "no_stand": true,
+   "collide_up_to": 16,
+   "minor": true
+  },
+  {
+   "id": "sillB1",
+   "label": "Window sill",
+   "shape": "box",
+   "x": 12.5,
+   "z": -16.2,
+   "w": 29,
+   "d": 0.6,
+   "y": 0,
+   "color": "#b9733f",
+   "h": 1.4,
+   "look": "the same",
+   "no_stand": true,
+   "collide_up_to": 16,
+   "minor": true
+  },
+  {
+   "id": "sillB2",
+   "label": "Window sill",
+   "shape": "box",
+   "x": -12.5,
+   "z": 16.2,
+   "w": 29,
+   "d": 0.6,
+   "y": 0,
+   "color": "#b9733f",
+   "h": 1.4,
+   "look": "the same",
+   "no_stand": true,
+   "collide_up_to": 16,
+   "minor": true
+  },
+  {
+   "id": "back-18_1",
+   "label": "Seat back",
+   "shape": "box",
+   "x": -18,
+   "z": -11.35,
+   "w": 1.2,
+   "d": 3.3,
+   "y": 0,
+   "color": "#d9405a",
+   "h": 3.6,
+   "look": "high buttoned velvet seat back, brass rail on top",
+   "minor": true
+  },
+  {
+   "id": "back-18_2",
+   "label": "Seat back",
+   "shape": "box",
+   "x": 18,
+   "z": 11.35,
+   "w": 1.2,
+   "d": 3.3,
+   "y": 0,
+   "color": "#4fae74",
+   "h": 3.6,
+   "look": "high buttoned velvet seat back, brass rail on top",
+   "minor": true
+  },
+  {
+   "id": "back-9_1",
+   "label": "Seat back",
+   "shape": "box",
+   "x": -9,
+   "z": -12.2,
+   "w": 1.2,
+   "d": 1.6,
+   "y": 0,
+   "color": "#d9405a",
+   "h": 3.6,
+   "look": "high buttoned velvet seat back, brass rail on top",
+   "minor": true
+  },
+  {
+   "id": "back-9_2",
+   "label": "Seat back",
+   "shape": "box",
+   "x": 9,
+   "z": 12.2,
+   "w": 1.2,
+   "d": 1.6,
+   "y": 0,
+   "color": "#4fae74",
+   "h": 3.6,
+   "look": "high buttoned velvet seat back, brass rail on top",
+   "minor": true
+  },
+  {
+   "id": "arch-9_1",
+   "label": "Arch top",
+   "shape": "box",
+   "x": -9,
+   "z": -14.45,
+   "w": 1.2,
+   "d": 2.9,
+   "y": 2.7,
+   "color": "#d9405a",
+   "h": 0.9,
+   "look": "the seat back goes on over an arch 2.9 m wide and 2.7 m high: the hidden way along the windows",
+   "minor": true
+  },
+  {
+   "id": "arch-9_2",
+   "label": "Arch top",
+   "shape": "box",
+   "x": 9,
+   "z": 14.45,
+   "w": 1.2,
+   "d": 2.9,
+   "y": 2.7,
+   "color": "#4fae74",
+   "h": 0.9,
+   "look": "the seat back goes on over an arch 2.9 m wide and 2.7 m high: the hidden way along the windows",
+   "minor": true
+  },
+  {
+   "id": "back0_1",
+   "label": "Seat back",
+   "shape": "box",
+   "x": 0,
+   "z": -12.2,
+   "w": 1.2,
+   "d": 1.6,
+   "y": 0,
+   "color": "#d9405a",
+   "h": 3.6,
+   "look": "high buttoned velvet seat back, brass rail on top",
+   "minor": true
+  },
+  {
+   "id": "back0_2",
+   "label": "Seat back",
+   "shape": "box",
+   "x": 0,
+   "z": 12.2,
+   "w": 1.2,
+   "d": 1.6,
+   "y": 0,
+   "color": "#4fae74",
+   "h": 3.6,
+   "look": "high buttoned velvet seat back, brass rail on top",
+   "minor": true
+  },
+  {
+   "id": "arch0_1",
+   "label": "Arch top",
+   "shape": "box",
+   "x": 0,
+   "z": -14.45,
+   "w": 1.2,
+   "d": 2.9,
+   "y": 2.7,
+   "color": "#d9405a",
+   "h": 0.9,
+   "look": "the seat back goes on over an arch 2.9 m wide and 2.7 m high: the hidden way along the windows",
+   "minor": true
+  },
+  {
+   "id": "arch0_2",
+   "label": "Arch top",
+   "shape": "box",
+   "x": 0,
+   "z": 14.45,
+   "w": 1.2,
+   "d": 2.9,
+   "y": 2.7,
+   "color": "#4fae74",
+   "h": 0.9,
+   "look": "the seat back goes on over an arch 2.9 m wide and 2.7 m high: the hidden way along the windows",
+   "minor": true
+  },
+  {
+   "id": "back9_1",
+   "label": "Seat back",
+   "shape": "box",
+   "x": 9,
+   "z": -12.2,
+   "w": 1.2,
+   "d": 1.6,
+   "y": 0,
+   "color": "#d9405a",
+   "h": 3.6,
+   "look": "high buttoned velvet seat back, brass rail on top",
+   "minor": true
+  },
+  {
+   "id": "back9_2",
+   "label": "Seat back",
+   "shape": "box",
+   "x": -9,
+   "z": 12.2,
+   "w": 1.2,
+   "d": 1.6,
+   "y": 0,
+   "color": "#4fae74",
+   "h": 3.6,
+   "look": "high buttoned velvet seat back, brass rail on top",
+   "minor": true
+  },
+  {
+   "id": "arch9_1",
+   "label": "Arch top",
+   "shape": "box",
+   "x": 9,
+   "z": -14.45,
+   "w": 1.2,
+   "d": 2.9,
+   "y": 2.7,
+   "color": "#d9405a",
+   "h": 0.9,
+   "look": "the seat back goes on over an arch 2.9 m wide and 2.7 m high: the hidden way along the windows",
+   "minor": true
+  },
+  {
+   "id": "arch9_2",
+   "label": "Arch top",
+   "shape": "box",
+   "x": -9,
+   "z": 14.45,
+   "w": 1.2,
+   "d": 2.9,
+   "y": 2.7,
+   "color": "#4fae74",
+   "h": 0.9,
+   "look": "the seat back goes on over an arch 2.9 m wide and 2.7 m high: the hidden way along the windows",
+   "minor": true
+  },
+  {
+   "id": "back18_1",
+   "label": "Seat back",
+   "shape": "box",
+   "x": 18,
+   "z": -11.35,
+   "w": 1.2,
+   "d": 3.3,
+   "y": 0,
+   "color": "#d9405a",
+   "h": 3.6,
+   "look": "high buttoned velvet seat back, brass rail on top",
+   "minor": true
+  },
+  {
+   "id": "back18_2",
+   "label": "Seat back",
+   "shape": "box",
+   "x": -18,
+   "z": 11.35,
+   "w": 1.2,
+   "d": 3.3,
+   "y": 0,
+   "color": "#4fae74",
+   "h": 3.6,
+   "look": "high buttoned velvet seat back, brass rail on top",
+   "minor": true
+  },
+  {
+   "id": "sofa0_1",
+   "label": "Window sofa",
+   "shape": "box",
+   "x": -23.5,
+   "z": -15.3,
+   "w": 5,
+   "d": 1.2,
+   "y": 0,
+   "color": "#d9405a",
+   "h": 1.2,
+   "look": "velvet bench under the window",
+   "minor": true
+  },
+  {
+   "id": "sofa0_2",
+   "label": "Window sofa",
+   "shape": "box",
+   "x": 23.5,
+   "z": 15.3,
+   "w": 5,
+   "d": 1.2,
+   "y": 0,
+   "color": "#4fae74",
+   "h": 1.2,
+   "look": "velvet bench under the window",
+   "minor": true
+  },
+  {
+   "id": "sofa2_1",
+   "label": "Window sofa",
+   "shape": "box",
+   "x": 23.5,
+   "z": -15.3,
+   "w": 5,
+   "d": 1.2,
+   "y": 0,
+   "color": "#d9405a",
+   "h": 1.2,
+   "look": "velvet bench under the window",
+   "minor": true
+  },
+  {
+   "id": "sofa2_2",
+   "label": "Window sofa",
+   "shape": "box",
+   "x": -23.5,
+   "z": 15.3,
+   "w": 5,
+   "d": 1.2,
+   "y": 0,
+   "color": "#4fae74",
+   "h": 1.2,
+   "look": "velvet bench under the window",
+   "minor": true
+  },
+  {
+   "id": "ben1",
+   "label": "Booth bench",
+   "shape": "box",
+   "x": -16.7,
+   "z": -12.4,
+   "w": 1.7,
+   "d": 2,
+   "y": 0,
+   "color": "#d9405a",
+   "h": 1.2,
+   "minor": true
+  },
+  {
+   "id": "ben2",
+   "label": "Booth bench",
+   "shape": "box",
+   "x": 16.7,
+   "z": 12.4,
+   "w": 1.7,
+   "d": 2,
+   "y": 0,
+   "color": "#4fae74",
+   "h": 1.2,
+   "minor": true
+  },
+  {
+   "id": "tab1",
+   "label": "Dinner table",
+   "shape": "box",
+   "x": -13.5,
+   "z": -13.4,
+   "w": 3.4,
+   "d": 4,
+   "y": 2.6,
+   "color": "#fff6e2",
+   "h": 0.4,
+   "look": "white tablecloth hanging at the corners; stand under it or on it",
+   "minor": true
+  },
+  {
+   "id": "tab2",
+   "label": "Chess table",
+   "shape": "box",
+   "x": 13.5,
+   "z": 13.4,
+   "w": 3.4,
+   "d": 4,
+   "y": 2.6,
+   "color": "#fff6e2",
+   "h": 0.4,
+   "look": "white tablecloth hanging at the corners; stand under it or on it",
+   "minor": true
+  },
+  {
+   "id": "tabl1",
+   "label": "Table leg",
+   "shape": "box",
+   "x": -13,
+   "z": -12.6,
+   "w": 0.7,
+   "d": 0.7,
+   "y": 0,
+   "color": "#b9733f",
+   "h": 2.6,
+   "no_stand": true,
+   "minor": true
+  },
+  {
+   "id": "tabl2",
+   "label": "Table leg",
+   "shape": "box",
+   "x": 13,
+   "z": 12.6,
+   "w": 0.7,
+   "d": 0.7,
+   "y": 0,
+   "color": "#b9733f",
+   "h": 2.6,
+   "no_stand": true,
+   "minor": true
+  },
+  {
+   "id": "hat1",
+   "label": "Hat box",
+   "shape": "cyl",
+   "x": -7.3,
+   "z": -12.9,
+   "r": 1,
+   "y": 0,
+   "color": "#ffa3bd",
+   "h": 1.3,
+   "minor": true
+  },
+  {
+   "id": "hat2",
+   "label": "Hat box",
+   "shape": "cyl",
+   "x": 7.3,
+   "z": 12.9,
+   "r": 1,
+   "y": 0,
+   "color": "#4a66b0",
+   "h": 1.3,
+   "minor": true
+  },
+  {
+   "id": "ped1",
+   "label": "Picnic hamper",
+   "shape": "box",
+   "x": -1.7,
+   "z": -12.5,
+   "w": 1.8,
+   "d": 1.6,
+   "y": 0,
+   "color": "#dba763",
+   "h": 1.3,
+   "minor": true
+  },
+  {
+   "id": "ped2",
+   "label": "Picnic hamper",
+   "shape": "box",
+   "x": 1.7,
+   "z": 12.5,
+   "w": 1.8,
+   "d": 1.6,
+   "y": 0,
+   "color": "#dba763",
+   "h": 1.3,
+   "minor": true
+  },
+  {
+   "id": "flo1",
+   "label": "Flower box",
+   "shape": "box",
+   "x": -3.1,
+   "z": -16.1,
+   "w": 2.2,
+   "d": 0.7,
+   "y": 0,
+   "color": "#4fae74",
+   "h": 1.2,
+   "look": "window box full of parsley: half of the open window has this sill",
+   "minor": true
+  },
+  {
+   "id": "flo2",
+   "label": "Flower box",
+   "shape": "box",
+   "x": 3.1,
+   "z": 16.1,
+   "w": 2.2,
+   "d": 0.7,
+   "y": 0,
+   "color": "#3fa59b",
+   "h": 1.2,
+   "look": "window box full of parsley: half of the open window has this sill",
+   "minor": true
+  },
+  {
+   "id": "tra1",
+   "label": "Steamer trunk",
+   "shape": "box",
+   "x": 6.9,
+   "z": -12.6,
+   "w": 2.5,
+   "d": 2.2,
+   "y": 0,
+   "color": "#4a66b0",
+   "h": 1.3,
+   "minor": true
+  },
+  {
+   "id": "tra2",
+   "label": "Steamer trunk",
+   "shape": "box",
+   "x": -6.9,
+   "z": 12.6,
+   "w": 2.5,
+   "d": 2.2,
+   "y": 0,
+   "color": "#c9603e",
+   "h": 1.3,
+   "minor": true
+  },
+  {
+   "id": "trb1",
+   "label": "Tall trunk",
+   "shape": "box",
+   "x": 3.9,
+   "z": -12.6,
+   "w": 2.1,
+   "d": 2.2,
+   "y": 0,
+   "color": "#c9603e",
+   "h": 2.7
+  },
+  {
+   "id": "trb2",
+   "label": "Tall trunk",
+   "shape": "box",
+   "x": -3.9,
+   "z": 12.6,
+   "w": 2.1,
+   "d": 2.2,
+   "y": 0,
+   "color": "#4a66b0",
+   "h": 2.7
+  },
+  {
+   "id": "trc1",
+   "label": "Hat box tower",
+   "shape": "cyl",
+   "x": 1.7,
+   "z": -12.5,
+   "r": 1,
+   "y": 0,
+   "color": "#ffa3bd",
+   "h": 4.1,
+   "minor": true
+  },
+  {
+   "id": "trc2",
+   "label": "Hat box tower",
+   "shape": "cyl",
+   "x": -1.7,
+   "z": 12.5,
+   "r": 1,
+   "y": 0,
+   "color": "#ffd97a",
+   "h": 4.1,
+   "minor": true
+  },
+  {
+   "id": "bedL1",
+   "label": "Lower bunk",
+   "shape": "box",
+   "x": 13.5,
+   "z": -14.5,
+   "w": 6,
+   "d": 2.8,
+   "y": 0,
+   "color": "#fff6e2",
+   "h": 0.6,
+   "look": "made bed: white sheet, folded blanket",
+   "minor": true
+  },
+  {
+   "id": "bedL2",
+   "label": "Lower bunk",
+   "shape": "box",
+   "x": -13.5,
+   "z": 14.5,
+   "w": 6,
+   "d": 2.8,
+   "y": 0,
+   "color": "#fff6e2",
+   "h": 0.6,
+   "look": "made bed: white sheet, folded blanket",
+   "minor": true
+  },
+  {
+   "id": "bedU1",
+   "label": "Sleeper bunk",
+   "shape": "box",
+   "x": 13.5,
+   "z": -14.4,
+   "w": 6.6,
+   "d": 3,
+   "y": 3.3,
+   "color": "#3fa59b",
+   "h": 0.4,
+   "look": "upper bunk with a blanket; room to stand below",
+   "minor": true
+  },
+  {
+   "id": "bedU2",
+   "label": "Sleeper bunk",
+   "shape": "box",
+   "x": -13.5,
+   "z": 14.4,
+   "w": 6.6,
+   "d": 3,
+   "y": 3.3,
+   "color": "#4a66b0",
+   "h": 0.4,
+   "look": "upper bunk with a blanket; room to stand below",
+   "minor": true
+  },
+  {
+   "id": "pil1",
+   "label": "Pillow pile",
+   "shape": "box",
+   "x": 16.3,
+   "z": -12.2,
+   "w": 1.7,
+   "d": 1.6,
+   "y": 0,
+   "color": "#fff6e2",
+   "h": 1.3,
+   "minor": true
+  },
+  {
+   "id": "pil2",
+   "label": "Pillow pile",
+   "shape": "box",
+   "x": -16.3,
+   "z": 12.2,
+   "w": 1.7,
+   "d": 1.6,
+   "y": 0,
+   "color": "#fff6e2",
+   "h": 1.3,
+   "minor": true
+  },
+  {
+   "id": "bagA1",
+   "label": "Suitcase",
+   "shape": "box",
+   "x": -12.6,
+   "z": -14.1,
+   "w": 0.9,
+   "d": 2,
+   "y": 5.4,
+   "color": "#c9603e",
+   "h": 1.2,
+   "minor": true
+  },
+  {
+   "id": "bagA2",
+   "label": "Suitcase",
+   "shape": "box",
+   "x": 12.6,
+   "z": 14.1,
+   "w": 0.9,
+   "d": 2,
+   "y": 5.4,
+   "color": "#4fae74",
+   "h": 1.2,
+   "minor": true
+  },
+  {
+   "id": "bagB1",
+   "label": "Suitcase",
+   "shape": "box",
+   "x": 3.2,
+   "z": -15.4,
+   "w": 1.8,
+   "d": 1,
+   "y": 5.4,
+   "color": "#4a66b0",
+   "h": 1.2,
+   "minor": true
+  },
+  {
+   "id": "bagB2",
+   "label": "Suitcase",
+   "shape": "box",
+   "x": -3.2,
+   "z": 15.4,
+   "w": 1.8,
+   "d": 1,
+   "y": 5.4,
+   "color": "#d9405a",
+   "h": 1.2,
+   "minor": true
+  },
+  {
+   "id": "col0_1",
+   "label": "Champagne bucket",
+   "shape": "cyl",
+   "x": -9,
+   "z": -10.4,
+   "r": 0.9,
+   "y": 0,
+   "color": "#dde5ee",
+   "h": 3.3
+  },
+  {
+   "id": "col0_2",
+   "label": "Champagne bucket",
+   "shape": "cyl",
+   "x": 9,
+   "z": 10.4,
+   "r": 0.9,
+   "y": 0,
+   "color": "#dde5ee",
+   "h": 3.3
+  },
+  {
+   "id": "col2_1",
+   "label": "Umbrella stand",
+   "shape": "cyl",
+   "x": 9,
+   "z": -10.4,
+   "r": 0.9,
+   "y": 0,
+   "color": "#4fae74",
+   "h": 3.3
+  },
+  {
+   "id": "col2_2",
+   "label": "Umbrella stand",
+   "shape": "cyl",
+   "x": -9,
+   "z": 10.4,
+   "r": 0.9,
+   "y": 0,
+   "color": "#4fae74",
+   "h": 3.3
+  },
+  {
+   "id": "bw1",
+   "label": "Bottle shelf",
+   "shape": "box",
+   "x": -9.5,
+   "z": -3.4,
+   "w": 6,
+   "d": 0.8,
+   "y": 0,
+   "color": "#b9733f",
+   "h": 3.4,
+   "look": "full-height shelf, holds the roof up",
+   "minor": true
+  },
+  {
+   "id": "bw2",
+   "label": "Cake shelf",
+   "shape": "box",
+   "x": 9.5,
+   "z": 3.4,
+   "w": 6,
+   "d": 0.8,
+   "y": 0,
+   "color": "#e8b27a",
+   "h": 3.4,
+   "look": "full-height shelf, holds the roof up",
+   "minor": true
+  },
+  {
+   "id": "bd1",
+   "label": "Bar side wall",
+   "shape": "box",
+   "x": -12.3,
+   "z": -1.9,
+   "w": 0.8,
+   "d": 2.3,
+   "y": 0,
+   "color": "#b9733f",
+   "h": 3.4,
+   "minor": true
+  },
+  {
+   "id": "bd2",
+   "label": "Bar side wall",
+   "shape": "box",
+   "x": 12.3,
+   "z": 1.9,
+   "w": 0.8,
+   "d": 2.3,
+   "y": 0,
+   "color": "#e8b27a",
+   "h": 3.4,
+   "minor": true
+  },
+  {
+   "id": "bc1",
+   "label": "Wine counter",
+   "shape": "box",
+   "x": -9.4,
+   "z": 2.7,
+   "w": 3.2,
+   "d": 1.1,
+   "y": 0,
+   "color": "#f0bd4c",
+   "h": 1.25,
+   "look": "low counter: throw over it, hop over it",
+   "minor": true
+  },
+  {
+   "id": "bc2",
+   "label": "Cake counter",
+   "shape": "box",
+   "x": 9.4,
+   "z": -2.7,
+   "w": 3.2,
+   "d": 1.1,
+   "y": 0,
+   "color": "#fff6e2",
+   "h": 1.25,
+   "look": "low counter: throw over it, hop over it",
+   "minor": true
+  },
+  {
+   "id": "bp1",
+   "label": "Wine rack",
+   "shape": "box",
+   "x": -6.7,
+   "z": -1.9,
+   "w": 0.9,
+   "d": 2.3,
+   "y": 0,
+   "color": "#b9733f",
+   "h": 3.4,
+   "minor": true
+  },
+  {
+   "id": "bp2",
+   "label": "Jam shelf",
+   "shape": "box",
+   "x": 6.7,
+   "z": 1.9,
+   "w": 0.9,
+   "d": 2.3,
+   "y": 0,
+   "color": "#e8b27a",
+   "h": 3.4,
+   "minor": true
+  },
+  {
+   "id": "sam1",
+   "label": "The Samovar",
+   "shape": "cyl",
+   "x": -21.2,
+   "z": 0,
+   "r": 2.6,
+   "y": 0,
+   "color": "#f0bd4c",
+   "h": 4.2,
+   "look": "giant brass tea urn / three-tier wedding cake; its shoulder is a round ledge",
+   "minor": true
+  },
+  {
+   "id": "sam2",
+   "label": "The Cake Tower",
+   "shape": "cyl",
+   "x": 21.2,
+   "z": 0,
+   "r": 2.6,
+   "y": 0,
+   "color": "#fff6e2",
+   "h": 4.2,
+   "look": "giant brass tea urn / three-tier wedding cake; its shoulder is a round ledge",
+   "minor": true
+  },
+  {
+   "id": "samt1",
+   "label": "Samovar top",
+   "shape": "cyl",
+   "x": -21.2,
+   "z": 0,
+   "r": 1.2,
+   "y": 4.2,
+   "color": "#e0a03a",
+   "h": 2.6,
+   "no_stand": true,
+   "minor": true
+  },
+  {
+   "id": "samt2",
+   "label": "Top tier",
+   "shape": "cyl",
+   "x": 21.2,
+   "z": 0,
+   "r": 1.2,
+   "y": 4.2,
+   "color": "#ffa3bd",
+   "h": 2.6,
+   "no_stand": true,
+   "minor": true
+  },
+  {
+   "id": "cup1",
+   "label": "Tea cup",
+   "shape": "cyl",
+   "x": -18,
+   "z": -2.7,
+   "r": 1,
+   "y": 0,
+   "color": "#fff6e2",
+   "h": 1.3,
+   "minor": true
+  },
+  {
+   "id": "cup2",
+   "label": "Cupcake",
+   "shape": "cyl",
+   "x": 18,
+   "z": 2.7,
+   "r": 1,
+   "y": 0,
+   "color": "#ffa3bd",
+   "h": 1.3,
+   "minor": true
+  },
+  {
+   "id": "tin1",
+   "label": "Tea tin",
+   "shape": "cyl",
+   "x": -17.8,
+   "z": -0.1,
+   "r": 1.1,
+   "y": 0,
+   "color": "#4fae74",
+   "h": 2.7,
+   "minor": true
+  },
+  {
+   "id": "tin2",
+   "label": "Biscuit tin",
+   "shape": "cyl",
+   "x": 17.8,
+   "z": 0.1,
+   "r": 1.1,
+   "y": 0,
+   "color": "#d9405a",
+   "h": 2.7,
+   "minor": true
+  },
+  {
+   "id": "sug1",
+   "label": "Sugar bowl",
+   "shape": "cyl",
+   "x": -18,
+   "z": 2.6,
+   "r": 1,
+   "y": 0,
+   "color": "#dde5ee",
+   "h": 1.3,
+   "minor": true
+  },
+  {
+   "id": "sug2",
+   "label": "Cream pot",
+   "shape": "cyl",
+   "x": 18,
+   "z": -2.6,
+   "r": 1,
+   "y": 0,
+   "color": "#fff6e2",
+   "h": 1.3,
+   "minor": true
+  },
+  {
+   "id": "sto1",
+   "label": "Velvet stool",
+   "shape": "cyl",
+   "x": -4.3,
+   "z": -3,
+   "r": 0.9,
+   "y": 0,
+   "color": "#d9405a",
+   "h": 1.2,
+   "minor": true
+  },
+  {
+   "id": "sto2",
+   "label": "Velvet stool",
+   "shape": "cyl",
+   "x": 4.3,
+   "z": 3,
+   "r": 0.9,
+   "y": 0,
+   "color": "#4fae74",
+   "h": 1.2,
+   "minor": true
+  },
+  {
+   "id": "eww",
+   "label": "End wall",
+   "shape": "box",
+   "x": -27.3,
+   "z": 0,
+   "w": 0.8,
+   "d": 7.4,
+   "y": 0,
+   "color": "#b9733f",
+   "h": 4,
+   "no_stand": true,
+   "look": "panelled wall with a route map of the line",
+   "minor": true
+  },
+  {
+   "id": "ecw0",
+   "label": "Door side wall",
+   "shape": "box",
+   "x": -27.3,
+   "z": -12.8,
+   "w": 0.8,
+   "d": 6.6,
+   "y": 0,
+   "color": "#b9733f",
+   "h": 4,
+   "no_stand": true,
+   "minor": true
+  },
+  {
+   "id": "lampw0",
+   "label": "Supper signal lamp",
+   "shape": "cyl",
+   "x": -27.3,
+   "z": -6.6,
+   "r": 0.95,
+   "y": 4.6,
+   "color": "#3f7dff",
+   "h": 1.5,
+   "no_stand": true,
+   "look": "big round signal lamp on the door beam, blue with a MOON, visor on top. Lit: ready. Dark: resting. Seen and hit from the aisle, the cross way, the roofs and the platform"
+  },
+  {
+   "id": "ecw2",
+   "label": "Door side wall",
+   "shape": "box",
+   "x": -27.3,
+   "z": 12.8,
+   "w": 0.8,
+   "d": 6.6,
+   "y": 0,
+   "color": "#b9733f",
+   "h": 4,
+   "no_stand": true,
+   "minor": true
+  },
+  {
+   "id": "lampw2",
+   "label": "Breakfast signal lamp",
+   "shape": "cyl",
+   "x": -27.3,
+   "z": 6.6,
+   "r": 0.95,
+   "y": 4.6,
+   "color": "#ff9020",
+   "h": 1.5,
+   "no_stand": true,
+   "look": "big round signal lamp on the door beam, orange with a SUN, visor on top. Lit: ready. Dark: resting. Seen and hit from the aisle, the cross way, the roofs and the platform"
+  },
+  {
+   "id": "ewe",
+   "label": "End wall",
+   "shape": "box",
+   "x": 27.3,
+   "z": 0,
+   "w": 0.8,
+   "d": 7.4,
+   "y": 0,
+   "color": "#b9733f",
+   "h": 4,
+   "no_stand": true,
+   "look": "panelled wall with a route map of the line",
+   "minor": true
+  },
+  {
+   "id": "ece0",
+   "label": "Door side wall",
+   "shape": "box",
+   "x": 27.3,
+   "z": -12.8,
+   "w": 0.8,
+   "d": 6.6,
+   "y": 0,
+   "color": "#b9733f",
+   "h": 4,
+   "no_stand": true,
+   "minor": true
+  },
+  {
+   "id": "lampe0",
+   "label": "Supper signal lamp",
+   "shape": "cyl",
+   "x": 27.3,
+   "z": -6.6,
+   "r": 0.95,
+   "y": 4.6,
+   "color": "#3f7dff",
+   "h": 1.5,
+   "no_stand": true,
+   "look": "big round signal lamp on the door beam, blue with a MOON, visor on top. Lit: ready. Dark: resting. Seen and hit from the aisle, the cross way, the roofs and the platform"
+  },
+  {
+   "id": "ece2",
+   "label": "Door side wall",
+   "shape": "box",
+   "x": 27.3,
+   "z": 12.8,
+   "w": 0.8,
+   "d": 6.6,
+   "y": 0,
+   "color": "#b9733f",
+   "h": 4,
+   "no_stand": true,
+   "minor": true
+  },
+  {
+   "id": "lampe2",
+   "label": "Breakfast signal lamp",
+   "shape": "cyl",
+   "x": 27.3,
+   "z": 6.6,
+   "r": 0.95,
+   "y": 4.6,
+   "color": "#ff9020",
+   "h": 1.5,
+   "no_stand": true,
+   "look": "big round signal lamp on the door beam, orange with a SUN, visor on top. Lit: ready. Dark: resting. Seen and hit from the aisle, the cross way, the roofs and the platform"
+  },
+  {
+   "id": "head1",
+   "label": "Head Lamp",
+   "shape": "cyl",
+   "x": -32.9,
+   "z": 0,
+   "r": 0.9,
+   "y": 0,
+   "color": "#56627c",
+   "h": 4.4,
+   "no_stand": true,
+   "look": "big round train lamp: white in front, red at the back",
+   "minor": true
+  },
+  {
+   "id": "head2",
+   "label": "Tail Lamp",
+   "shape": "cyl",
+   "x": 32.9,
+   "z": 0,
+   "r": 0.9,
+   "y": 0,
+   "color": "#56627c",
+   "h": 4.4,
+   "no_stand": true,
+   "look": "big round train lamp: white in front, red at the back",
+   "minor": true
+  },
+  {
+   "id": "gate1",
+   "label": "Gate rail",
+   "shape": "box",
+   "x": -33.75,
+   "z": 0,
+   "w": 0.3,
+   "d": 6,
+   "y": 0,
+   "color": "#f0bd4c",
+   "h": 1.1,
+   "no_stand": true,
+   "look": "folding brass gate across the end of the platform",
+   "minor": true
+  },
+  {
+   "id": "gate2",
+   "label": "Gate rail",
+   "shape": "box",
+   "x": 33.75,
+   "z": 0,
+   "w": 0.3,
+   "d": 6,
+   "y": 0,
+   "color": "#f0bd4c",
+   "h": 1.1,
+   "no_stand": true,
+   "look": "folding brass gate across the end of the platform",
+   "minor": true
+  },
+  {
+   "id": "churn0_1",
+   "label": "Milk churn",
+   "shape": "cyl",
+   "x": -32.1,
+   "z": -4.9,
+   "r": 1.2,
+   "y": 0,
+   "color": "#dde5ee",
+   "h": 3,
+   "minor": true
+  },
+  {
+   "id": "churn0_2",
+   "label": "Milk churn",
+   "shape": "cyl",
+   "x": 32.1,
+   "z": 4.9,
+   "r": 1.2,
+   "y": 0,
+   "color": "#b7cbd8",
+   "h": 3,
+   "minor": true
+  },
+  {
+   "id": "churn2_1",
+   "label": "Milk churn",
+   "shape": "cyl",
+   "x": -32.1,
+   "z": 4.9,
+   "r": 1.2,
+   "y": 0,
+   "color": "#dde5ee",
+   "h": 3,
+   "minor": true
+  },
+  {
+   "id": "churn2_2",
+   "label": "Milk churn",
+   "shape": "cyl",
+   "x": 32.1,
+   "z": -4.9,
+   "r": 1.2,
+   "y": 0,
+   "color": "#b7cbd8",
+   "h": 3,
+   "minor": true
+  },
+  {
+   "id": "cas1",
+   "label": "Mail bag",
+   "shape": "box",
+   "x": -32.3,
+   "z": -8,
+   "w": 2,
+   "d": 1.6,
+   "y": 0,
+   "color": "#dba763",
+   "h": 1.2,
+   "minor": true
+  },
+  {
+   "id": "cas2",
+   "label": "Mail bag",
+   "shape": "box",
+   "x": 32.3,
+   "z": 8,
+   "w": 2,
+   "d": 1.6,
+   "y": 0,
+   "color": "#dba763",
+   "h": 1.2,
+   "minor": true
+  },
+  {
+   "id": "cra1",
+   "label": "Ice crate",
+   "shape": "box",
+   "x": -32.3,
+   "z": 7.9,
+   "w": 2,
+   "d": 1.7,
+   "y": 0,
+   "color": "#a5e2f0",
+   "h": 1.6,
+   "minor": true
+  },
+  {
+   "id": "cra2",
+   "label": "Coal crate",
+   "shape": "box",
+   "x": 32.3,
+   "z": -7.9,
+   "w": 2,
+   "d": 1.7,
+   "y": 0,
+   "color": "#6b7488",
+   "h": 1.6,
+   "minor": true
+  },
+  {
+   "id": "tNs",
+   "label": "Supper trolley",
+   "shape": "box",
+   "x": 0,
+   "z": -6,
+   "w": 4,
+   "d": 3.2,
+   "y": 0.1,
+   "color": "#b9733f",
+   "h": 0.4,
+   "look": "lower shelf of a two-storey serving trolley, half a metre up; sides open",
+   "minor": true
+  },
+  {
+   "id": "tNe0",
+   "label": "Trolley end",
+   "shape": "box",
+   "x": -1.85,
+   "z": -6,
+   "w": 0.3,
+   "d": 3.2,
+   "y": 0.5,
+   "color": "#3f7dff",
+   "h": 3,
+   "look": "full end panel with a moon on it: pushes, and stops food. Hit it while it rolls and the trolley stops, as with the lamps",
+   "minor": true
+  },
+  {
+   "id": "tNe2",
+   "label": "Trolley end",
+   "shape": "box",
+   "x": 1.85,
+   "z": -6,
+   "w": 0.3,
+   "d": 3.2,
+   "y": 0.5,
+   "color": "#3f7dff",
+   "h": 3,
+   "look": "full end panel with a moon on it: pushes, and stops food. Hit it while it rolls and the trolley stops, as with the lamps",
+   "minor": true
+  },
+  {
+   "id": "tNt",
+   "label": "Trolley top",
+   "shape": "box",
+   "x": 0,
+   "z": -6,
+   "w": 4.2,
+   "d": 3.2,
+   "y": 3.5,
+   "color": "#dde5ee",
+   "h": 0.4,
+   "look": "silver tray 3.9 m up, level with the bar roofs",
+   "minor": true
+  },
+  {
+   "id": "tNd",
+   "label": "Silver teapot",
+   "shape": "cyl",
+   "x": 1.1,
+   "z": -6,
+   "r": 0.75,
+   "y": 3.9,
+   "color": "#eef3f8",
+   "h": 1.1,
+   "look": "the only cover up there",
+   "minor": true
+  },
+  {
+   "id": "tSs",
+   "label": "Breakfast trolley",
+   "shape": "box",
+   "x": 0,
+   "z": 6,
+   "w": 4,
+   "d": 3.2,
+   "y": 0.1,
+   "color": "#b9733f",
+   "h": 0.4,
+   "look": "lower shelf of a two-storey serving trolley, half a metre up; sides open",
+   "minor": true
+  },
+  {
+   "id": "tSe0",
+   "label": "Trolley end",
+   "shape": "box",
+   "x": -1.85,
+   "z": 6,
+   "w": 0.3,
+   "d": 3.2,
+   "y": 0.5,
+   "color": "#ff9020",
+   "h": 3,
+   "look": "full end panel with a sun on it: pushes, and stops food. Hit it while it rolls and the trolley stops, as with the lamps",
+   "minor": true
+  },
+  {
+   "id": "tSe2",
+   "label": "Trolley end",
+   "shape": "box",
+   "x": 1.85,
+   "z": 6,
+   "w": 0.3,
+   "d": 3.2,
+   "y": 0.5,
+   "color": "#ff9020",
+   "h": 3,
+   "look": "full end panel with a sun on it: pushes, and stops food. Hit it while it rolls and the trolley stops, as with the lamps",
+   "minor": true
+  },
+  {
+   "id": "tSt",
+   "label": "Trolley top",
+   "shape": "box",
+   "x": 0,
+   "z": 6,
+   "w": 4.2,
+   "d": 3.2,
+   "y": 3.5,
+   "color": "#dde5ee",
+   "h": 0.4,
+   "look": "silver tray 3.9 m up, level with the bar roofs",
+   "minor": true
+  },
+  {
+   "id": "tSd",
+   "label": "Silver teapot",
+   "shape": "cyl",
+   "x": -1.1,
+   "z": 6,
+   "r": 0.75,
+   "y": 3.9,
+   "color": "#eef3f8",
+   "h": 1.1,
+   "look": "the only cover up there",
+   "minor": true
+  }
+ ],
+ "zones": [
+  {
+   "id": "redo0",
+   "label": "Platform edge",
+   "shape": "box",
+   "x": -33.85,
+   "z": 0,
+   "w": 0.5,
+   "d": 19,
+   "y": 0.02,
+   "color": "#ff4a3d",
+   "h": 0.14,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "reds00",
+   "label": "Platform edge",
+   "shape": "box",
+   "x": -30.6,
+   "z": -9.25,
+   "w": 7,
+   "d": 0.5,
+   "y": 0.02,
+   "color": "#ff4a3d",
+   "h": 0.14,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "reds02",
+   "label": "Platform edge",
+   "shape": "box",
+   "x": -30.6,
+   "z": 9.25,
+   "w": 7,
+   "d": 0.5,
+   "y": 0.02,
+   "color": "#ff4a3d",
+   "h": 0.14,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "redo2",
+   "label": "Platform edge",
+   "shape": "box",
+   "x": 33.85,
+   "z": 0,
+   "w": 0.5,
+   "d": 19,
+   "y": 0.02,
+   "color": "#ff4a3d",
+   "h": 0.14,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "reds20",
+   "label": "Platform edge",
+   "shape": "box",
+   "x": 30.6,
+   "z": -9.25,
+   "w": 7,
+   "d": 0.5,
+   "y": 0.02,
+   "color": "#ff4a3d",
+   "h": 0.14,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "reds22",
+   "label": "Platform edge",
+   "shape": "box",
+   "x": 30.6,
+   "z": 9.25,
+   "w": 7,
+   "d": 0.5,
+   "y": 0.02,
+   "color": "#ff4a3d",
+   "h": 0.14,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "carp0",
+   "label": "Booth carpet",
+   "shape": "box",
+   "x": 0,
+   "z": -13.6,
+   "w": 53,
+   "d": 4.8,
+   "y": 0.02,
+   "color": "#7fd0c4",
+   "h": 0.05,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "carp2",
+   "label": "Booth carpet",
+   "shape": "box",
+   "x": 0,
+   "z": 13.6,
+   "w": 53,
+   "d": 4.8,
+   "y": 0.02,
+   "color": "#7fd0c4",
+   "h": 0.05,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "rug",
+   "label": "Star rug",
+   "shape": "cyl",
+   "x": 0,
+   "z": 0,
+   "r": 4.4,
+   "y": 0.02,
+   "color": "#d9405a",
+   "h": 0.06,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "rug2",
+   "label": "Star on the rug",
+   "shape": "cyl",
+   "x": 0,
+   "z": 0,
+   "r": 2.2,
+   "y": 0.06,
+   "color": "#f0bd4c",
+   "h": 0.05,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "glA1",
+   "label": "Window glass",
+   "shape": "box",
+   "x": -17.25,
+   "z": -16.2,
+   "w": 19.5,
+   "d": 0.2,
+   "y": 1.4,
+   "color": "#d8efff",
+   "h": 5.2,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "glA2",
+   "label": "Window glass",
+   "shape": "box",
+   "x": 17.25,
+   "z": 16.2,
+   "w": 19.5,
+   "d": 0.2,
+   "y": 1.4,
+   "color": "#d8efff",
+   "h": 5.2,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "glB1",
+   "label": "Window glass",
+   "shape": "box",
+   "x": 12.5,
+   "z": -16.2,
+   "w": 29,
+   "d": 0.2,
+   "y": 1.4,
+   "color": "#d8efff",
+   "h": 5.2,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "glB2",
+   "label": "Window glass",
+   "shape": "box",
+   "x": -12.5,
+   "z": 16.2,
+   "w": 29,
+   "d": 0.2,
+   "y": 1.4,
+   "color": "#d8efff",
+   "h": 5.2,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "wp-27_1",
+   "label": "Window post",
+   "shape": "box",
+   "x": -27,
+   "z": -16.2,
+   "w": 0.5,
+   "d": 0.5,
+   "y": 0,
+   "color": "#f0bd4c",
+   "h": 7.6,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "wp-27_2",
+   "label": "Window post",
+   "shape": "box",
+   "x": 27,
+   "z": 16.2,
+   "w": 0.5,
+   "d": 0.5,
+   "y": 0,
+   "color": "#f0bd4c",
+   "h": 7.6,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "wp-18_1",
+   "label": "Window post",
+   "shape": "box",
+   "x": -18,
+   "z": -16.2,
+   "w": 0.5,
+   "d": 0.5,
+   "y": 0,
+   "color": "#f0bd4c",
+   "h": 7.6,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "wp-18_2",
+   "label": "Window post",
+   "shape": "box",
+   "x": 18,
+   "z": 16.2,
+   "w": 0.5,
+   "d": 0.5,
+   "y": 0,
+   "color": "#f0bd4c",
+   "h": 7.6,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "wp-9_1",
+   "label": "Window post",
+   "shape": "box",
+   "x": -9,
+   "z": -16.2,
+   "w": 0.5,
+   "d": 0.5,
+   "y": 0,
+   "color": "#f0bd4c",
+   "h": 7.6,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "wp-9_2",
+   "label": "Window post",
+   "shape": "box",
+   "x": 9,
+   "z": 16.2,
+   "w": 0.5,
+   "d": 0.5,
+   "y": 0,
+   "color": "#f0bd4c",
+   "h": 7.6,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "wp9_1",
+   "label": "Window post",
+   "shape": "box",
+   "x": 9,
+   "z": -16.2,
+   "w": 0.5,
+   "d": 0.5,
+   "y": 0,
+   "color": "#f0bd4c",
+   "h": 7.6,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "wp9_2",
+   "label": "Window post",
+   "shape": "box",
+   "x": -9,
+   "z": 16.2,
+   "w": 0.5,
+   "d": 0.5,
+   "y": 0,
+   "color": "#f0bd4c",
+   "h": 7.6,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "wp18_1",
+   "label": "Window post",
+   "shape": "box",
+   "x": 18,
+   "z": -16.2,
+   "w": 0.5,
+   "d": 0.5,
+   "y": 0,
+   "color": "#f0bd4c",
+   "h": 7.6,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "wp18_2",
+   "label": "Window post",
+   "shape": "box",
+   "x": -18,
+   "z": 16.2,
+   "w": 0.5,
+   "d": 0.5,
+   "y": 0,
+   "color": "#f0bd4c",
+   "h": 7.6,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "wp27_1",
+   "label": "Window post",
+   "shape": "box",
+   "x": 27,
+   "z": -16.2,
+   "w": 0.5,
+   "d": 0.5,
+   "y": 0,
+   "color": "#f0bd4c",
+   "h": 7.6,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "wp27_2",
+   "label": "Window post",
+   "shape": "box",
+   "x": -27,
+   "z": 16.2,
+   "w": 0.5,
+   "d": 0.5,
+   "y": 0,
+   "color": "#f0bd4c",
+   "h": 7.6,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "rib-27",
+   "label": "Roof rib",
+   "shape": "box",
+   "x": -27,
+   "z": 0,
+   "w": 0.35,
+   "d": 28.8,
+   "y": 8.6,
+   "color": "#f0bd4c",
+   "h": 0.35,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "ribc-270",
+   "label": "Roof rib, round corner",
+   "shape": "box",
+   "x": -27,
+   "z": -15.1,
+   "w": 0.35,
+   "d": 1.8,
+   "y": 8.1,
+   "color": "#f0bd4c",
+   "h": 0.5,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "ribd-270",
+   "label": "Roof rib, round corner",
+   "shape": "box",
+   "x": -27,
+   "z": -16.1,
+   "w": 0.35,
+   "d": 0.6,
+   "y": 7.3,
+   "color": "#f0bd4c",
+   "h": 0.9,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "ribc-272",
+   "label": "Roof rib, round corner",
+   "shape": "box",
+   "x": -27,
+   "z": 15.1,
+   "w": 0.35,
+   "d": 1.8,
+   "y": 8.1,
+   "color": "#f0bd4c",
+   "h": 0.5,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "ribd-272",
+   "label": "Roof rib, round corner",
+   "shape": "box",
+   "x": -27,
+   "z": 16.1,
+   "w": 0.35,
+   "d": 0.6,
+   "y": 7.3,
+   "color": "#f0bd4c",
+   "h": 0.9,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "rib-9",
+   "label": "Roof rib",
+   "shape": "box",
+   "x": -9,
+   "z": 0,
+   "w": 0.35,
+   "d": 28.8,
+   "y": 8.6,
+   "color": "#f0bd4c",
+   "h": 0.35,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "ribc-90",
+   "label": "Roof rib, round corner",
+   "shape": "box",
+   "x": -9,
+   "z": -15.1,
+   "w": 0.35,
+   "d": 1.8,
+   "y": 8.1,
+   "color": "#f0bd4c",
+   "h": 0.5,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "ribd-90",
+   "label": "Roof rib, round corner",
+   "shape": "box",
+   "x": -9,
+   "z": -16.1,
+   "w": 0.35,
+   "d": 0.6,
+   "y": 7.3,
+   "color": "#f0bd4c",
+   "h": 0.9,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "ribc-92",
+   "label": "Roof rib, round corner",
+   "shape": "box",
+   "x": -9,
+   "z": 15.1,
+   "w": 0.35,
+   "d": 1.8,
+   "y": 8.1,
+   "color": "#f0bd4c",
+   "h": 0.5,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "ribd-92",
+   "label": "Roof rib, round corner",
+   "shape": "box",
+   "x": -9,
+   "z": 16.1,
+   "w": 0.35,
+   "d": 0.6,
+   "y": 7.3,
+   "color": "#f0bd4c",
+   "h": 0.9,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "rib9",
+   "label": "Roof rib",
+   "shape": "box",
+   "x": 9,
+   "z": 0,
+   "w": 0.35,
+   "d": 28.8,
+   "y": 8.6,
+   "color": "#f0bd4c",
+   "h": 0.35,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "ribc90",
+   "label": "Roof rib, round corner",
+   "shape": "box",
+   "x": 9,
+   "z": -15.1,
+   "w": 0.35,
+   "d": 1.8,
+   "y": 8.1,
+   "color": "#f0bd4c",
+   "h": 0.5,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "ribd90",
+   "label": "Roof rib, round corner",
+   "shape": "box",
+   "x": 9,
+   "z": -16.1,
+   "w": 0.35,
+   "d": 0.6,
+   "y": 7.3,
+   "color": "#f0bd4c",
+   "h": 0.9,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "ribc92",
+   "label": "Roof rib, round corner",
+   "shape": "box",
+   "x": 9,
+   "z": 15.1,
+   "w": 0.35,
+   "d": 1.8,
+   "y": 8.1,
+   "color": "#f0bd4c",
+   "h": 0.5,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "ribd92",
+   "label": "Roof rib, round corner",
+   "shape": "box",
+   "x": 9,
+   "z": 16.1,
+   "w": 0.35,
+   "d": 0.6,
+   "y": 7.3,
+   "color": "#f0bd4c",
+   "h": 0.9,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "rib27",
+   "label": "Roof rib",
+   "shape": "box",
+   "x": 27,
+   "z": 0,
+   "w": 0.35,
+   "d": 28.8,
+   "y": 8.6,
+   "color": "#f0bd4c",
+   "h": 0.35,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "ribc270",
+   "label": "Roof rib, round corner",
+   "shape": "box",
+   "x": 27,
+   "z": -15.1,
+   "w": 0.35,
+   "d": 1.8,
+   "y": 8.1,
+   "color": "#f0bd4c",
+   "h": 0.5,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "ribd270",
+   "label": "Roof rib, round corner",
+   "shape": "box",
+   "x": 27,
+   "z": -16.1,
+   "w": 0.35,
+   "d": 0.6,
+   "y": 7.3,
+   "color": "#f0bd4c",
+   "h": 0.9,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "ribc272",
+   "label": "Roof rib, round corner",
+   "shape": "box",
+   "x": 27,
+   "z": 15.1,
+   "w": 0.35,
+   "d": 1.8,
+   "y": 8.1,
+   "color": "#f0bd4c",
+   "h": 0.5,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "ribd272",
+   "label": "Roof rib, round corner",
+   "shape": "box",
+   "x": 27,
+   "z": 16.1,
+   "w": 0.35,
+   "d": 0.6,
+   "y": 7.3,
+   "color": "#f0bd4c",
+   "h": 0.9,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "hl27-9_1",
+   "label": "Hanging lamp",
+   "shape": "cyl",
+   "x": -27,
+   "z": -9.2,
+   "r": 0.45,
+   "y": 7.5,
+   "color": "#fff0a0",
+   "h": 0.9,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "hl27-9_2",
+   "label": "Hanging lamp",
+   "shape": "cyl",
+   "x": 27,
+   "z": 9.2,
+   "r": 0.45,
+   "y": 7.5,
+   "color": "#fff0a0",
+   "h": 0.9,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "hl279_1",
+   "label": "Hanging lamp",
+   "shape": "cyl",
+   "x": -27,
+   "z": 9.2,
+   "r": 0.45,
+   "y": 7.5,
+   "color": "#fff0a0",
+   "h": 0.9,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "hl279_2",
+   "label": "Hanging lamp",
+   "shape": "cyl",
+   "x": 27,
+   "z": -9.2,
+   "r": 0.45,
+   "y": 7.5,
+   "color": "#fff0a0",
+   "h": 0.9,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "hl9-9_1",
+   "label": "Hanging lamp",
+   "shape": "cyl",
+   "x": -9,
+   "z": -9.2,
+   "r": 0.45,
+   "y": 7.5,
+   "color": "#fff0a0",
+   "h": 0.9,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "hl9-9_2",
+   "label": "Hanging lamp",
+   "shape": "cyl",
+   "x": 9,
+   "z": 9.2,
+   "r": 0.45,
+   "y": 7.5,
+   "color": "#fff0a0",
+   "h": 0.9,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "hl99_1",
+   "label": "Hanging lamp",
+   "shape": "cyl",
+   "x": -9,
+   "z": 9.2,
+   "r": 0.45,
+   "y": 7.5,
+   "color": "#fff0a0",
+   "h": 0.9,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "hl99_2",
+   "label": "Hanging lamp",
+   "shape": "cyl",
+   "x": 9,
+   "z": -9.2,
+   "r": 0.45,
+   "y": 7.5,
+   "color": "#fff0a0",
+   "h": 0.9,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "stripe0",
+   "label": "Gold stripe",
+   "shape": "box",
+   "x": 0,
+   "z": -16.42,
+   "w": 54,
+   "d": 0.12,
+   "y": -1.1,
+   "color": "#f0bd4c",
+   "h": 0.35,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "track00",
+   "label": "Track",
+   "shape": "box",
+   "x": 0,
+   "z": -16.9,
+   "w": 74,
+   "d": 0.35,
+   "y": -5.9,
+   "color": "#aebccd",
+   "h": 0.45,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "track01",
+   "label": "Track",
+   "shape": "box",
+   "x": 0,
+   "z": -16.93,
+   "w": 74,
+   "d": 0.35,
+   "y": -5.9,
+   "color": "#aebccd",
+   "h": 0.45,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "wh0-22.500",
+   "label": "Carriage wheel",
+   "shape": "box",
+   "x": -22.5,
+   "z": -16.9,
+   "w": 1.9,
+   "d": 0.5,
+   "y": -5.45,
+   "color": "#8796b0",
+   "h": 0.6,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "wh0-22.501",
+   "label": "Carriage wheel",
+   "shape": "box",
+   "x": -22.5,
+   "z": -16.9,
+   "w": 3.3,
+   "d": 0.5,
+   "y": -4.85,
+   "color": "#8796b0",
+   "h": 2,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "wh0-22.502",
+   "label": "Carriage wheel",
+   "shape": "box",
+   "x": -22.5,
+   "z": -16.9,
+   "w": 1.9,
+   "d": 0.5,
+   "y": -2.85,
+   "color": "#8796b0",
+   "h": 0.6,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "wh0-22.510",
+   "label": "Carriage wheel",
+   "shape": "box",
+   "x": -22.5,
+   "z": -16.93,
+   "w": 1.9,
+   "d": 0.5,
+   "y": -5.45,
+   "color": "#39455c",
+   "h": 0.6,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "wh0-22.511",
+   "label": "Carriage wheel",
+   "shape": "box",
+   "x": -22.5,
+   "z": -16.93,
+   "w": 3.3,
+   "d": 0.5,
+   "y": -4.85,
+   "color": "#39455c",
+   "h": 2,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "wh0-22.512",
+   "label": "Carriage wheel",
+   "shape": "box",
+   "x": -22.5,
+   "z": -16.93,
+   "w": 1.9,
+   "d": 0.5,
+   "y": -2.85,
+   "color": "#39455c",
+   "h": 0.6,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "hub0-22.5",
+   "label": "Wheel hub",
+   "shape": "box",
+   "x": -22.5,
+   "z": -17.2,
+   "w": 0.9,
+   "d": 0.1,
+   "y": -4.3,
+   "color": "#ff4a3d",
+   "h": 0.9,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "wh0-17.500",
+   "label": "Carriage wheel",
+   "shape": "box",
+   "x": -17.5,
+   "z": -16.9,
+   "w": 1.9,
+   "d": 0.5,
+   "y": -5.45,
+   "color": "#8796b0",
+   "h": 0.6,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "wh0-17.501",
+   "label": "Carriage wheel",
+   "shape": "box",
+   "x": -17.5,
+   "z": -16.9,
+   "w": 3.3,
+   "d": 0.5,
+   "y": -4.85,
+   "color": "#8796b0",
+   "h": 2,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "wh0-17.502",
+   "label": "Carriage wheel",
+   "shape": "box",
+   "x": -17.5,
+   "z": -16.9,
+   "w": 1.9,
+   "d": 0.5,
+   "y": -2.85,
+   "color": "#8796b0",
+   "h": 0.6,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "wh0-17.510",
+   "label": "Carriage wheel",
+   "shape": "box",
+   "x": -17.5,
+   "z": -16.93,
+   "w": 1.9,
+   "d": 0.5,
+   "y": -5.45,
+   "color": "#39455c",
+   "h": 0.6,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "wh0-17.511",
+   "label": "Carriage wheel",
+   "shape": "box",
+   "x": -17.5,
+   "z": -16.93,
+   "w": 3.3,
+   "d": 0.5,
+   "y": -4.85,
+   "color": "#39455c",
+   "h": 2,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "wh0-17.512",
+   "label": "Carriage wheel",
+   "shape": "box",
+   "x": -17.5,
+   "z": -16.93,
+   "w": 1.9,
+   "d": 0.5,
+   "y": -2.85,
+   "color": "#39455c",
+   "h": 0.6,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "hub0-17.5",
+   "label": "Wheel hub",
+   "shape": "box",
+   "x": -17.5,
+   "z": -17.2,
+   "w": 0.9,
+   "d": 0.1,
+   "y": -4.3,
+   "color": "#ff4a3d",
+   "h": 0.9,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "wh017.500",
+   "label": "Carriage wheel",
+   "shape": "box",
+   "x": 17.5,
+   "z": -16.9,
+   "w": 1.9,
+   "d": 0.5,
+   "y": -5.45,
+   "color": "#8796b0",
+   "h": 0.6,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "wh017.501",
+   "label": "Carriage wheel",
+   "shape": "box",
+   "x": 17.5,
+   "z": -16.9,
+   "w": 3.3,
+   "d": 0.5,
+   "y": -4.85,
+   "color": "#8796b0",
+   "h": 2,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "wh017.502",
+   "label": "Carriage wheel",
+   "shape": "box",
+   "x": 17.5,
+   "z": -16.9,
+   "w": 1.9,
+   "d": 0.5,
+   "y": -2.85,
+   "color": "#8796b0",
+   "h": 0.6,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "wh017.510",
+   "label": "Carriage wheel",
+   "shape": "box",
+   "x": 17.5,
+   "z": -16.93,
+   "w": 1.9,
+   "d": 0.5,
+   "y": -5.45,
+   "color": "#39455c",
+   "h": 0.6,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "wh017.511",
+   "label": "Carriage wheel",
+   "shape": "box",
+   "x": 17.5,
+   "z": -16.93,
+   "w": 3.3,
+   "d": 0.5,
+   "y": -4.85,
+   "color": "#39455c",
+   "h": 2,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "wh017.512",
+   "label": "Carriage wheel",
+   "shape": "box",
+   "x": 17.5,
+   "z": -16.93,
+   "w": 1.9,
+   "d": 0.5,
+   "y": -2.85,
+   "color": "#39455c",
+   "h": 0.6,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "hub017.5",
+   "label": "Wheel hub",
+   "shape": "box",
+   "x": 17.5,
+   "z": -17.2,
+   "w": 0.9,
+   "d": 0.1,
+   "y": -4.3,
+   "color": "#ff4a3d",
+   "h": 0.9,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "wh022.500",
+   "label": "Carriage wheel",
+   "shape": "box",
+   "x": 22.5,
+   "z": -16.9,
+   "w": 1.9,
+   "d": 0.5,
+   "y": -5.45,
+   "color": "#8796b0",
+   "h": 0.6,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "wh022.501",
+   "label": "Carriage wheel",
+   "shape": "box",
+   "x": 22.5,
+   "z": -16.9,
+   "w": 3.3,
+   "d": 0.5,
+   "y": -4.85,
+   "color": "#8796b0",
+   "h": 2,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "wh022.502",
+   "label": "Carriage wheel",
+   "shape": "box",
+   "x": 22.5,
+   "z": -16.9,
+   "w": 1.9,
+   "d": 0.5,
+   "y": -2.85,
+   "color": "#8796b0",
+   "h": 0.6,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "wh022.510",
+   "label": "Carriage wheel",
+   "shape": "box",
+   "x": 22.5,
+   "z": -16.93,
+   "w": 1.9,
+   "d": 0.5,
+   "y": -5.45,
+   "color": "#39455c",
+   "h": 0.6,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "wh022.511",
+   "label": "Carriage wheel",
+   "shape": "box",
+   "x": 22.5,
+   "z": -16.93,
+   "w": 3.3,
+   "d": 0.5,
+   "y": -4.85,
+   "color": "#39455c",
+   "h": 2,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "wh022.512",
+   "label": "Carriage wheel",
+   "shape": "box",
+   "x": 22.5,
+   "z": -16.93,
+   "w": 1.9,
+   "d": 0.5,
+   "y": -2.85,
+   "color": "#39455c",
+   "h": 0.6,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "hub022.5",
+   "label": "Wheel hub",
+   "shape": "box",
+   "x": 22.5,
+   "z": -17.2,
+   "w": 0.9,
+   "d": 0.1,
+   "y": -4.3,
+   "color": "#ff4a3d",
+   "h": 0.9,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "stripe2",
+   "label": "Gold stripe",
+   "shape": "box",
+   "x": 0,
+   "z": 16.42,
+   "w": 54,
+   "d": 0.12,
+   "y": -1.1,
+   "color": "#f0bd4c",
+   "h": 0.35,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "track20",
+   "label": "Track",
+   "shape": "box",
+   "x": 0,
+   "z": 16.9,
+   "w": 74,
+   "d": 0.35,
+   "y": -5.9,
+   "color": "#aebccd",
+   "h": 0.45,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "track21",
+   "label": "Track",
+   "shape": "box",
+   "x": 0,
+   "z": 16.93,
+   "w": 74,
+   "d": 0.35,
+   "y": -5.9,
+   "color": "#aebccd",
+   "h": 0.45,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "wh2-22.500",
+   "label": "Carriage wheel",
+   "shape": "box",
+   "x": -22.5,
+   "z": 16.9,
+   "w": 1.9,
+   "d": 0.5,
+   "y": -5.45,
+   "color": "#8796b0",
+   "h": 0.6,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "wh2-22.501",
+   "label": "Carriage wheel",
+   "shape": "box",
+   "x": -22.5,
+   "z": 16.9,
+   "w": 3.3,
+   "d": 0.5,
+   "y": -4.85,
+   "color": "#8796b0",
+   "h": 2,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "wh2-22.502",
+   "label": "Carriage wheel",
+   "shape": "box",
+   "x": -22.5,
+   "z": 16.9,
+   "w": 1.9,
+   "d": 0.5,
+   "y": -2.85,
+   "color": "#8796b0",
+   "h": 0.6,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "wh2-22.510",
+   "label": "Carriage wheel",
+   "shape": "box",
+   "x": -22.5,
+   "z": 16.93,
+   "w": 1.9,
+   "d": 0.5,
+   "y": -5.45,
+   "color": "#39455c",
+   "h": 0.6,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "wh2-22.511",
+   "label": "Carriage wheel",
+   "shape": "box",
+   "x": -22.5,
+   "z": 16.93,
+   "w": 3.3,
+   "d": 0.5,
+   "y": -4.85,
+   "color": "#39455c",
+   "h": 2,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "wh2-22.512",
+   "label": "Carriage wheel",
+   "shape": "box",
+   "x": -22.5,
+   "z": 16.93,
+   "w": 1.9,
+   "d": 0.5,
+   "y": -2.85,
+   "color": "#39455c",
+   "h": 0.6,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "hub2-22.5",
+   "label": "Wheel hub",
+   "shape": "box",
+   "x": -22.5,
+   "z": 17.2,
+   "w": 0.9,
+   "d": 0.1,
+   "y": -4.3,
+   "color": "#ff4a3d",
+   "h": 0.9,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "wh2-17.500",
+   "label": "Carriage wheel",
+   "shape": "box",
+   "x": -17.5,
+   "z": 16.9,
+   "w": 1.9,
+   "d": 0.5,
+   "y": -5.45,
+   "color": "#8796b0",
+   "h": 0.6,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "wh2-17.501",
+   "label": "Carriage wheel",
+   "shape": "box",
+   "x": -17.5,
+   "z": 16.9,
+   "w": 3.3,
+   "d": 0.5,
+   "y": -4.85,
+   "color": "#8796b0",
+   "h": 2,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "wh2-17.502",
+   "label": "Carriage wheel",
+   "shape": "box",
+   "x": -17.5,
+   "z": 16.9,
+   "w": 1.9,
+   "d": 0.5,
+   "y": -2.85,
+   "color": "#8796b0",
+   "h": 0.6,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "wh2-17.510",
+   "label": "Carriage wheel",
+   "shape": "box",
+   "x": -17.5,
+   "z": 16.93,
+   "w": 1.9,
+   "d": 0.5,
+   "y": -5.45,
+   "color": "#39455c",
+   "h": 0.6,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "wh2-17.511",
+   "label": "Carriage wheel",
+   "shape": "box",
+   "x": -17.5,
+   "z": 16.93,
+   "w": 3.3,
+   "d": 0.5,
+   "y": -4.85,
+   "color": "#39455c",
+   "h": 2,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "wh2-17.512",
+   "label": "Carriage wheel",
+   "shape": "box",
+   "x": -17.5,
+   "z": 16.93,
+   "w": 1.9,
+   "d": 0.5,
+   "y": -2.85,
+   "color": "#39455c",
+   "h": 0.6,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "hub2-17.5",
+   "label": "Wheel hub",
+   "shape": "box",
+   "x": -17.5,
+   "z": 17.2,
+   "w": 0.9,
+   "d": 0.1,
+   "y": -4.3,
+   "color": "#ff4a3d",
+   "h": 0.9,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "wh217.500",
+   "label": "Carriage wheel",
+   "shape": "box",
+   "x": 17.5,
+   "z": 16.9,
+   "w": 1.9,
+   "d": 0.5,
+   "y": -5.45,
+   "color": "#8796b0",
+   "h": 0.6,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "wh217.501",
+   "label": "Carriage wheel",
+   "shape": "box",
+   "x": 17.5,
+   "z": 16.9,
+   "w": 3.3,
+   "d": 0.5,
+   "y": -4.85,
+   "color": "#8796b0",
+   "h": 2,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "wh217.502",
+   "label": "Carriage wheel",
+   "shape": "box",
+   "x": 17.5,
+   "z": 16.9,
+   "w": 1.9,
+   "d": 0.5,
+   "y": -2.85,
+   "color": "#8796b0",
+   "h": 0.6,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "wh217.510",
+   "label": "Carriage wheel",
+   "shape": "box",
+   "x": 17.5,
+   "z": 16.93,
+   "w": 1.9,
+   "d": 0.5,
+   "y": -5.45,
+   "color": "#39455c",
+   "h": 0.6,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "wh217.511",
+   "label": "Carriage wheel",
+   "shape": "box",
+   "x": 17.5,
+   "z": 16.93,
+   "w": 3.3,
+   "d": 0.5,
+   "y": -4.85,
+   "color": "#39455c",
+   "h": 2,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "wh217.512",
+   "label": "Carriage wheel",
+   "shape": "box",
+   "x": 17.5,
+   "z": 16.93,
+   "w": 1.9,
+   "d": 0.5,
+   "y": -2.85,
+   "color": "#39455c",
+   "h": 0.6,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "hub217.5",
+   "label": "Wheel hub",
+   "shape": "box",
+   "x": 17.5,
+   "z": 17.2,
+   "w": 0.9,
+   "d": 0.1,
+   "y": -4.3,
+   "color": "#ff4a3d",
+   "h": 0.9,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "wh222.500",
+   "label": "Carriage wheel",
+   "shape": "box",
+   "x": 22.5,
+   "z": 16.9,
+   "w": 1.9,
+   "d": 0.5,
+   "y": -5.45,
+   "color": "#8796b0",
+   "h": 0.6,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "wh222.501",
+   "label": "Carriage wheel",
+   "shape": "box",
+   "x": 22.5,
+   "z": 16.9,
+   "w": 3.3,
+   "d": 0.5,
+   "y": -4.85,
+   "color": "#8796b0",
+   "h": 2,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "wh222.502",
+   "label": "Carriage wheel",
+   "shape": "box",
+   "x": 22.5,
+   "z": 16.9,
+   "w": 1.9,
+   "d": 0.5,
+   "y": -2.85,
+   "color": "#8796b0",
+   "h": 0.6,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "wh222.510",
+   "label": "Carriage wheel",
+   "shape": "box",
+   "x": 22.5,
+   "z": 16.93,
+   "w": 1.9,
+   "d": 0.5,
+   "y": -5.45,
+   "color": "#39455c",
+   "h": 0.6,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "wh222.511",
+   "label": "Carriage wheel",
+   "shape": "box",
+   "x": 22.5,
+   "z": 16.93,
+   "w": 3.3,
+   "d": 0.5,
+   "y": -4.85,
+   "color": "#39455c",
+   "h": 2,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "wh222.512",
+   "label": "Carriage wheel",
+   "shape": "box",
+   "x": 22.5,
+   "z": 16.93,
+   "w": 1.9,
+   "d": 0.5,
+   "y": -2.85,
+   "color": "#39455c",
+   "h": 0.6,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "hub222.5",
+   "label": "Wheel hub",
+   "shape": "box",
+   "x": 22.5,
+   "z": 17.2,
+   "w": 0.9,
+   "d": 0.1,
+   "y": -4.3,
+   "color": "#ff4a3d",
+   "h": 0.9,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "cpl0",
+   "label": "Coupling",
+   "shape": "box",
+   "x": 36.0,
+   "z": 0,
+   "w": 3.6,
+   "d": 0.8,
+   "y": -1.9,
+   "color": "#8796b0",
+   "h": 0.7,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "cph0",
+   "label": "Coupling hook",
+   "shape": "box",
+   "x": 37.9,
+   "z": 0,
+   "w": 0.7,
+   "d": 2.2,
+   "y": -2.2,
+   "color": "#8796b0",
+   "h": 1.2,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "cpl1",
+   "label": "Coupling",
+   "shape": "box",
+   "x": 36.03,
+   "z": 0,
+   "w": 3.6,
+   "d": 0.8,
+   "y": -1.9,
+   "color": "#8796b0",
+   "h": 0.7,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "cph1",
+   "label": "Coupling hook",
+   "shape": "box",
+   "x": 37.9,
+   "z": 0,
+   "w": 0.7,
+   "d": 2.2,
+   "y": -2.1700000000000004,
+   "color": "#8796b0",
+   "h": 1.2,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "tlam1",
+   "label": "Table lamp",
+   "shape": "cyl",
+   "x": -12.6,
+   "z": -14.8,
+   "r": 0.4,
+   "y": 3,
+   "color": "#fff0a0",
+   "h": 1,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "tlam2",
+   "label": "Table lamp",
+   "shape": "cyl",
+   "x": 12.6,
+   "z": 14.8,
+   "r": 0.4,
+   "y": 3,
+   "color": "#fff0a0",
+   "h": 1,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "tpl1",
+   "label": "Plate",
+   "shape": "cyl",
+   "x": -14.1,
+   "z": -12.7,
+   "r": 0.6,
+   "y": 3,
+   "color": "#dde5ee",
+   "h": 0.08,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "tpl2",
+   "label": "Plate",
+   "shape": "cyl",
+   "x": 14.1,
+   "z": 12.7,
+   "r": 0.6,
+   "y": 3,
+   "color": "#4a66b0",
+   "h": 0.08,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "win1",
+   "label": "Open window",
+   "shape": "box",
+   "x": -5.85,
+   "z": -16.25,
+   "w": 3.3,
+   "d": 0.6,
+   "y": 0.02,
+   "color": "#ff4a3d",
+   "h": 0.2,
+   "effect": "danger: an open window, the only hole in this wall. Flapping curtains beside it, red edge on the floor"
+  },
+  {
+   "id": "win2",
+   "label": "Open window",
+   "shape": "box",
+   "x": 5.85,
+   "z": 16.25,
+   "w": 3.3,
+   "d": 0.6,
+   "y": 0.02,
+   "color": "#ff4a3d",
+   "h": 0.2,
+   "effect": "danger: an open window, the only hole in this wall. Flapping curtains beside it, red edge on the floor"
+  },
+  {
+   "id": "flap7_1",
+   "label": "Flapping curtain",
+   "shape": "box",
+   "x": -7.5,
+   "z": -15.9,
+   "w": 0.35,
+   "d": 0.8,
+   "y": 0,
+   "color": "#fff6e2",
+   "h": 5,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "flap7_2",
+   "label": "Flapping curtain",
+   "shape": "box",
+   "x": 7.5,
+   "z": 15.9,
+   "w": 0.35,
+   "d": 0.8,
+   "y": 0,
+   "color": "#fff6e2",
+   "h": 5,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "flap2_1",
+   "label": "Flapping curtain",
+   "shape": "box",
+   "x": -2,
+   "z": -15.9,
+   "w": 0.35,
+   "d": 0.8,
+   "y": 0,
+   "color": "#fff6e2",
+   "h": 5,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "flap2_2",
+   "label": "Flapping curtain",
+   "shape": "box",
+   "x": 2,
+   "z": 15.9,
+   "w": 0.35,
+   "d": 0.8,
+   "y": 0,
+   "color": "#fff6e2",
+   "h": 5,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "trcr13_1",
+   "label": "Ribbon",
+   "shape": "cyl",
+   "x": 1.7,
+   "z": -12.5,
+   "r": 1.05,
+   "y": 1.3,
+   "color": "#fff6e2",
+   "h": 0.15,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "trcr13_2",
+   "label": "Ribbon",
+   "shape": "cyl",
+   "x": -1.7,
+   "z": 12.5,
+   "r": 1.05,
+   "y": 1.3,
+   "color": "#d9405a",
+   "h": 0.15,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "trcr26_1",
+   "label": "Ribbon",
+   "shape": "cyl",
+   "x": 1.7,
+   "z": -12.5,
+   "r": 1.05,
+   "y": 2.6,
+   "color": "#fff6e2",
+   "h": 0.15,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "trcr26_2",
+   "label": "Ribbon",
+   "shape": "cyl",
+   "x": -1.7,
+   "z": 12.5,
+   "r": 1.05,
+   "y": 2.6,
+   "color": "#d9405a",
+   "h": 0.15,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "trs1",
+   "label": "Trunk strap",
+   "shape": "box",
+   "x": 6.9,
+   "z": -12.6,
+   "w": 0.3,
+   "d": 2.3,
+   "y": 0,
+   "color": "#f0bd4c",
+   "h": 1.36,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "trs2",
+   "label": "Trunk strap",
+   "shape": "box",
+   "x": -6.9,
+   "z": 12.6,
+   "w": 0.3,
+   "d": 2.3,
+   "y": 0,
+   "color": "#f0bd4c",
+   "h": 1.36,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "trs21",
+   "label": "Trunk strap",
+   "shape": "box",
+   "x": 3.9,
+   "z": -12.6,
+   "w": 0.3,
+   "d": 2.3,
+   "y": 0,
+   "color": "#f0bd4c",
+   "h": 2.76,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "trs22",
+   "label": "Trunk strap",
+   "shape": "box",
+   "x": -3.9,
+   "z": 12.6,
+   "w": 0.3,
+   "d": 2.3,
+   "y": 0,
+   "color": "#f0bd4c",
+   "h": 2.76,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "bp10_1",
+   "label": "Bunk post",
+   "shape": "box",
+   "x": 10.4,
+   "z": -13,
+   "w": 0.25,
+   "d": 0.25,
+   "y": 0,
+   "color": "#f0bd4c",
+   "h": 3.3,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "bp10_2",
+   "label": "Bunk post",
+   "shape": "box",
+   "x": -10.4,
+   "z": 13,
+   "w": 0.25,
+   "d": 0.25,
+   "y": 0,
+   "color": "#f0bd4c",
+   "h": 3.3,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "bp16_1",
+   "label": "Bunk post",
+   "shape": "box",
+   "x": 16.6,
+   "z": -13,
+   "w": 0.25,
+   "d": 0.25,
+   "y": 0,
+   "color": "#f0bd4c",
+   "h": 3.3,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "bp16_2",
+   "label": "Bunk post",
+   "shape": "box",
+   "x": -16.6,
+   "z": 13,
+   "w": 0.25,
+   "d": 0.25,
+   "y": 0,
+   "color": "#f0bd4c",
+   "h": 3.3,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "cur1",
+   "label": "Bunk curtain",
+   "shape": "box",
+   "x": 12.4,
+   "z": -12.85,
+   "w": 4,
+   "d": 0.3,
+   "y": 0.6,
+   "color": "#d9405a",
+   "h": 2.7,
+   "effect": "soft: walk through it, it hides you; food goes through",
+   "minor": true
+  },
+  {
+   "id": "cur2",
+   "label": "Bunk curtain",
+   "shape": "box",
+   "x": -12.4,
+   "z": 12.85,
+   "w": 4,
+   "d": 0.3,
+   "y": 0.6,
+   "color": "#4a66b0",
+   "h": 2.7,
+   "effect": "soft: walk through it, it hides you; food goes through",
+   "minor": true
+  },
+  {
+   "id": "colt0_1",
+   "label": "Bottle neck",
+   "shape": "cyl",
+   "x": -9,
+   "z": -10.4,
+   "r": 0.3,
+   "y": 3.3,
+   "color": "#4fae74",
+   "h": 1,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "colt0_2",
+   "label": "Bottle neck",
+   "shape": "cyl",
+   "x": 9,
+   "z": 10.4,
+   "r": 0.3,
+   "y": 3.3,
+   "color": "#4fae74",
+   "h": 1,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "colt2_1",
+   "label": "Umbrella handle",
+   "shape": "cyl",
+   "x": 9,
+   "z": -10.4,
+   "r": 0.3,
+   "y": 3.3,
+   "color": "#b9733f",
+   "h": 1,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "colt2_2",
+   "label": "Umbrella handle",
+   "shape": "cyl",
+   "x": -9,
+   "z": 10.4,
+   "r": 0.3,
+   "y": 3.3,
+   "color": "#b9733f",
+   "h": 1,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "bpi1",
+   "label": "Roof post",
+   "shape": "cyl",
+   "x": -10.6,
+   "z": 2.7,
+   "r": 0.2,
+   "y": 1.25,
+   "color": "#f0bd4c",
+   "h": 2.15,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "bpi2",
+   "label": "Roof post",
+   "shape": "cyl",
+   "x": 10.6,
+   "z": -2.7,
+   "r": 0.2,
+   "y": 1.25,
+   "color": "#f0bd4c",
+   "h": 2.15,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "strp-5_1",
+   "label": "Awning stripe",
+   "shape": "box",
+   "x": -9.5,
+   "z": -2.5,
+   "w": 6.4,
+   "d": 1,
+   "y": 3.8,
+   "color": "#fff6e2",
+   "h": 0.06,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "strp-5_2",
+   "label": "Awning stripe",
+   "shape": "box",
+   "x": 9.5,
+   "z": 2.5,
+   "w": 6.4,
+   "d": 1,
+   "y": 3.8,
+   "color": "#fff6e2",
+   "h": 0.06,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "strp0_1",
+   "label": "Awning stripe",
+   "shape": "box",
+   "x": -9.5,
+   "z": 0,
+   "w": 6.4,
+   "d": 1,
+   "y": 3.8,
+   "color": "#fff6e2",
+   "h": 0.06,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "strp0_2",
+   "label": "Awning stripe",
+   "shape": "box",
+   "x": 9.5,
+   "z": 0,
+   "w": 6.4,
+   "d": 1,
+   "y": 3.8,
+   "color": "#fff6e2",
+   "h": 0.06,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "strp5_1",
+   "label": "Awning stripe",
+   "shape": "box",
+   "x": -9.5,
+   "z": 2.5,
+   "w": 6.4,
+   "d": 1,
+   "y": 3.8,
+   "color": "#fff6e2",
+   "h": 0.06,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "strp5_2",
+   "label": "Awning stripe",
+   "shape": "box",
+   "x": 9.5,
+   "z": -2.5,
+   "w": 6.4,
+   "d": 1,
+   "y": 3.8,
+   "color": "#fff6e2",
+   "h": 0.06,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "bot0_1",
+   "label": "Bottle",
+   "shape": "cyl",
+   "x": -11.6,
+   "z": -2.85,
+   "r": 0.22,
+   "y": 1.3,
+   "color": "#4fae74",
+   "h": 0.9,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "bot0_2",
+   "label": "Bottle",
+   "shape": "cyl",
+   "x": 11.6,
+   "z": 2.85,
+   "r": 0.22,
+   "y": 1.3,
+   "color": "#ffa3bd",
+   "h": 0.9,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "bot1_1",
+   "label": "Bottle",
+   "shape": "cyl",
+   "x": -10.549999999999999,
+   "z": -2.85,
+   "r": 0.22,
+   "y": 1.3,
+   "color": "#d9405a",
+   "h": 0.9,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "bot1_2",
+   "label": "Bottle",
+   "shape": "cyl",
+   "x": 10.549999999999999,
+   "z": 2.85,
+   "r": 0.22,
+   "y": 1.3,
+   "color": "#ffa3bd",
+   "h": 0.9,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "bot2_1",
+   "label": "Bottle",
+   "shape": "cyl",
+   "x": -9.5,
+   "z": -2.85,
+   "r": 0.22,
+   "y": 1.3,
+   "color": "#f0bd4c",
+   "h": 0.9,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "bot2_2",
+   "label": "Bottle",
+   "shape": "cyl",
+   "x": 9.5,
+   "z": 2.85,
+   "r": 0.22,
+   "y": 1.3,
+   "color": "#ffa3bd",
+   "h": 0.9,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "bot3_1",
+   "label": "Bottle",
+   "shape": "cyl",
+   "x": -8.45,
+   "z": -2.85,
+   "r": 0.22,
+   "y": 1.3,
+   "color": "#4a66b0",
+   "h": 0.9,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "bot3_2",
+   "label": "Bottle",
+   "shape": "cyl",
+   "x": 8.45,
+   "z": 2.85,
+   "r": 0.22,
+   "y": 1.3,
+   "color": "#ffa3bd",
+   "h": 0.9,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "bot4_1",
+   "label": "Bottle",
+   "shape": "cyl",
+   "x": -7.3999999999999995,
+   "z": -2.85,
+   "r": 0.22,
+   "y": 1.3,
+   "color": "#4fae74",
+   "h": 0.9,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "bot4_2",
+   "label": "Bottle",
+   "shape": "cyl",
+   "x": 7.3999999999999995,
+   "z": 2.85,
+   "r": 0.22,
+   "y": 1.3,
+   "color": "#ffa3bd",
+   "h": 0.9,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "samk1",
+   "label": "Teapot / cherry",
+   "shape": "cyl",
+   "x": -21.2,
+   "z": 0,
+   "r": 0.75,
+   "y": 6.8,
+   "color": "#fff6e2",
+   "h": 1,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "samk2",
+   "label": "Teapot / cherry",
+   "shape": "cyl",
+   "x": 21.2,
+   "z": 0,
+   "r": 0.75,
+   "y": 6.8,
+   "color": "#ff4a3d",
+   "h": 1,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "samb1",
+   "label": "Band",
+   "shape": "cyl",
+   "x": -21.2,
+   "z": 0,
+   "r": 2.68,
+   "y": 1.2,
+   "color": "#d9405a",
+   "h": 0.35,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "samb2",
+   "label": "Band",
+   "shape": "cyl",
+   "x": 21.2,
+   "z": 0,
+   "r": 2.68,
+   "y": 1.2,
+   "color": "#ffa3bd",
+   "h": 0.35,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "samb21",
+   "label": "Band",
+   "shape": "cyl",
+   "x": -21.2,
+   "z": 0,
+   "r": 2.68,
+   "y": 3.6,
+   "color": "#d9405a",
+   "h": 0.3,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "samb22",
+   "label": "Band",
+   "shape": "cyl",
+   "x": 21.2,
+   "z": 0,
+   "r": 2.68,
+   "y": 3.6,
+   "color": "#ffa3bd",
+   "h": 0.3,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "linw0",
+   "label": "Door beam",
+   "shape": "box",
+   "x": -27.3,
+   "z": -6.6,
+   "w": 0.8,
+   "d": 5.8,
+   "y": 4,
+   "color": "#3f7dff",
+   "h": 0.6,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "lampcapw0",
+   "label": "Lamp visor",
+   "shape": "cyl",
+   "x": -27.3,
+   "z": -6.6,
+   "r": 0.6,
+   "y": 6.1,
+   "color": "#f0bd4c",
+   "h": 0.35,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "linw2",
+   "label": "Door beam",
+   "shape": "box",
+   "x": -27.3,
+   "z": 6.6,
+   "w": 0.8,
+   "d": 5.8,
+   "y": 4,
+   "color": "#ff9020",
+   "h": 0.6,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "lampcapw2",
+   "label": "Lamp visor",
+   "shape": "cyl",
+   "x": -27.3,
+   "z": 6.6,
+   "r": 0.6,
+   "y": 6.1,
+   "color": "#f0bd4c",
+   "h": 0.35,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "line0",
+   "label": "Door beam",
+   "shape": "box",
+   "x": 27.3,
+   "z": -6.6,
+   "w": 0.8,
+   "d": 5.8,
+   "y": 4,
+   "color": "#3f7dff",
+   "h": 0.6,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "lampcape0",
+   "label": "Lamp visor",
+   "shape": "cyl",
+   "x": 27.3,
+   "z": -6.6,
+   "r": 0.6,
+   "y": 6.1,
+   "color": "#f0bd4c",
+   "h": 0.35,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "line2",
+   "label": "Door beam",
+   "shape": "box",
+   "x": 27.3,
+   "z": 6.6,
+   "w": 0.8,
+   "d": 5.8,
+   "y": 4,
+   "color": "#ff9020",
+   "h": 0.6,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "lampcape2",
+   "label": "Lamp visor",
+   "shape": "cyl",
+   "x": 27.3,
+   "z": 6.6,
+   "r": 0.6,
+   "y": 6.1,
+   "color": "#f0bd4c",
+   "h": 0.35,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "headg1",
+   "label": "Lamp glass",
+   "shape": "cyl",
+   "x": -32.9,
+   "z": 0,
+   "r": 1.05,
+   "y": 3,
+   "color": "#fff0a0",
+   "h": 1.2,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "headg2",
+   "label": "Lamp glass",
+   "shape": "cyl",
+   "x": 32.9,
+   "z": 0,
+   "r": 1.05,
+   "y": 3,
+   "color": "#ff4a3d",
+   "h": 1.2,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "awp-3_1",
+   "label": "Roof post",
+   "shape": "box",
+   "x": -30.6,
+   "z": -3.3,
+   "w": 0.25,
+   "d": 0.25,
+   "y": 0,
+   "color": "#f0bd4c",
+   "h": 3.6,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "awp-3_2",
+   "label": "Roof post",
+   "shape": "box",
+   "x": 30.6,
+   "z": 3.3,
+   "w": 0.25,
+   "d": 0.25,
+   "y": 0,
+   "color": "#f0bd4c",
+   "h": 3.6,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "awp3_1",
+   "label": "Roof post",
+   "shape": "box",
+   "x": -30.6,
+   "z": 3.3,
+   "w": 0.25,
+   "d": 0.25,
+   "y": 0,
+   "color": "#f0bd4c",
+   "h": 3.6,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "awp3_2",
+   "label": "Roof post",
+   "shape": "box",
+   "x": 30.6,
+   "z": -3.3,
+   "w": 0.25,
+   "d": 0.25,
+   "y": 0,
+   "color": "#f0bd4c",
+   "h": 3.6,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "laneN",
+   "label": "Supper rails",
+   "shape": "box",
+   "x": 0,
+   "z": -6,
+   "w": 46.2,
+   "d": 3.4,
+   "y": 0.03,
+   "color": "#3f7dff",
+   "h": 0.08,
+   "effect": "danger area: the trolley rolls here (4 m/s)",
+   "minor": true
+  },
+  {
+   "id": "railN0",
+   "label": "Rail",
+   "shape": "box",
+   "x": 0,
+   "z": -7,
+   "w": 46.2,
+   "d": 0.3,
+   "y": 0.1,
+   "color": "#3f7dff",
+   "h": 0.14,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "railN2",
+   "label": "Rail",
+   "shape": "box",
+   "x": 0,
+   "z": -5,
+   "w": 46.2,
+   "d": 0.3,
+   "y": 0.1,
+   "color": "#3f7dff",
+   "h": 0.14,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "stopN-21",
+   "label": "Stop",
+   "shape": "cyl",
+   "x": -21,
+   "z": -6,
+   "r": 0.9,
+   "y": 0.12,
+   "color": "#fff6e2",
+   "h": 0.05,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "stopN-10",
+   "label": "Stop",
+   "shape": "cyl",
+   "x": -10,
+   "z": -6,
+   "r": 0.9,
+   "y": 0.12,
+   "color": "#fff6e2",
+   "h": 0.05,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "stopN0",
+   "label": "Stop",
+   "shape": "cyl",
+   "x": 0,
+   "z": -6,
+   "r": 0.9,
+   "y": 0.12,
+   "color": "#fff6e2",
+   "h": 0.05,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "stopN10",
+   "label": "Stop",
+   "shape": "cyl",
+   "x": 10,
+   "z": -6,
+   "r": 0.9,
+   "y": 0.12,
+   "color": "#fff6e2",
+   "h": 0.05,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "stopN21",
+   "label": "Stop",
+   "shape": "cyl",
+   "x": 21,
+   "z": -6,
+   "r": 0.9,
+   "y": 0.12,
+   "color": "#fff6e2",
+   "h": 0.05,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "tNlid",
+   "label": "Meal under a lid",
+   "shape": "cyl",
+   "x": -0.9,
+   "z": -6,
+   "r": 0.8,
+   "y": 0.55,
+   "color": "#fff0a0",
+   "h": 1.1,
+   "minor": true,
+   "effect": "holds the meal (power food); rides with the trolley; shut until the trolley stops"
+  },
+  {
+   "id": "laneS",
+   "label": "Breakfast rails",
+   "shape": "box",
+   "x": 0,
+   "z": 6,
+   "w": 46.2,
+   "d": 3.4,
+   "y": 0.03,
+   "color": "#ff9020",
+   "h": 0.08,
+   "effect": "danger area: the trolley rolls here (4 m/s)",
+   "minor": true
+  },
+  {
+   "id": "railS0",
+   "label": "Rail",
+   "shape": "box",
+   "x": 0,
+   "z": 5,
+   "w": 46.2,
+   "d": 0.3,
+   "y": 0.1,
+   "color": "#ff9020",
+   "h": 0.14,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "railS2",
+   "label": "Rail",
+   "shape": "box",
+   "x": 0,
+   "z": 7,
+   "w": 46.2,
+   "d": 0.3,
+   "y": 0.1,
+   "color": "#ff9020",
+   "h": 0.14,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "stopS-21",
+   "label": "Stop",
+   "shape": "cyl",
+   "x": -21,
+   "z": 6,
+   "r": 0.9,
+   "y": 0.12,
+   "color": "#fff6e2",
+   "h": 0.05,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "stopS-10",
+   "label": "Stop",
+   "shape": "cyl",
+   "x": -10,
+   "z": 6,
+   "r": 0.9,
+   "y": 0.12,
+   "color": "#fff6e2",
+   "h": 0.05,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "stopS0",
+   "label": "Stop",
+   "shape": "cyl",
+   "x": 0,
+   "z": 6,
+   "r": 0.9,
+   "y": 0.12,
+   "color": "#fff6e2",
+   "h": 0.05,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "stopS10",
+   "label": "Stop",
+   "shape": "cyl",
+   "x": 10,
+   "z": 6,
+   "r": 0.9,
+   "y": 0.12,
+   "color": "#fff6e2",
+   "h": 0.05,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "stopS21",
+   "label": "Stop",
+   "shape": "cyl",
+   "x": 21,
+   "z": 6,
+   "r": 0.9,
+   "y": 0.12,
+   "color": "#fff6e2",
+   "h": 0.05,
+   "minor": true,
+   "effect": "looks only"
+  },
+  {
+   "id": "tSlid",
+   "label": "Meal under a lid",
+   "shape": "cyl",
+   "x": 0.9,
+   "z": 6,
+   "r": 0.8,
+   "y": 0.55,
+   "color": "#fff0a0",
+   "h": 1.1,
+   "minor": true,
+   "effect": "holds the meal (power food); rides with the trolley; shut until the trolley stops"
+  }
+ ],
+ "links": [],
+ "gimmick": {
+  "name": "The Two Trolleys",
+  "what": "Each aisle has rails and one two-storey serving trolley: blue the Supper trolley (moon), orange the Breakfast trolley (sun). Each has a signal lamp over both of its doors. Hit a lamp with food and that trolley rolls to it at 4 m/s, pushing whoever stands on the rails and carrying whoever rides: on the top tray (3.9 m, level with the two bar roofs) or inside on the lower shelf. Hit either lamp of that trolley again while it rolls, or its end panel, and it stops at the next white stop on the rails. Where it stops, the lid on its shelf opens and the best food is there. Where it stands it is also a block in the aisle, a roof to hide under and the missing stone in the high road.",
+  "trigger": "One rule: hit a lamp and the trolley comes, hit again and it stops. Any food does it. 4 lamps, 2 for each trolley, 54 m apart, 4.6 to 6.1 m up on the door beams: seen and hit from the aisle, the cross way, the roofs, the racks and the platform outside.",
+  "parts": [
+   "tNs",
+   "tNe0",
+   "tNe2",
+   "tNt",
+   "tNd",
+   "tSs",
+   "tSe0",
+   "tSe2",
+   "tSt",
+   "tSd",
+   "pN",
+   "pS",
+   "tNlid",
+   "tSlid",
+   "lampw0",
+   "lampe0",
+   "lampw2",
+   "lampe2"
+  ],
+  "timetable": {
+   "first": 5,
+   "warn": 1.5,
+   "on": 10.5,
+   "off": 8,
+   "note": "Each trolley has its own clock. Before 5 s the lamps are dark and only clink. on = the longest ride, door to door (42 m); 5.25 s from the middle. off = wait after it stops before its lamps light up again. A lamp where the trolley already stands only clinks and costs no wait."
+  },
+  "telegraph": "Ding-ding, both lamps of that trolley swing a lit arrow to where it will go, then 1.5 s in which the plates rattle, steam puffs from under it and the exact strip it will sweep gets a drawn outline up to where it will stop. It hums while it rolls. A second hit: a clack, the outline shortens to the next stop, the wheels hiss. Lamp lit = ready, lamp dark = resting. Moon or sun, high or low note: never colour alone.",
+  "advantage": [
+   "Room service (short): call from your end and a pineapple, melon or cucumber rolls up and opens beside you.",
+   "Steal the meal (short, mid): somebody far away called it. Hit the lamp or the end panel as it comes past you: it stops, and the lid opens at your feet, not at theirs.",
+   "Shut the lane (long): a sniper looks down the aisle. Stop the trolley between the bar and the champagne bucket: the straight shot is gone. They must squeeze through a 1.9 m gap or come through the bar, where your grapes win.",
+   "Jelly and trolley (mid): stick or freeze someone on the rails, then call. They get the bump and are pushed towards your end, still inside your range.",
+   "Rolling tower (long): ride the top tray past the seat backs with a carrot. You look into every booth on the way; step off onto a bar roof, or double jump to the rack.",
+   "Pull the bridge (any range): someone is running the roof road towards you. Call the trolley away and the gap between the roofs is 12 m: they drop to the floor."
+  ],
+  "counter": "Step 2 m to the side: booths, rungs and a 3.7 m walking strip are all off the rails, and a walk (5.6 m/s) is faster than the trolley. Stop it short with a second hit, throw in through its open sides, or wait at the stop it is going to.",
+  "risk": "The ding-ding tells everyone where the meal goes and that you have one food less, and anybody can stop it on the way. It pushes you too, and riding it means you arrive on time at a place everybody knows. On top you have one teapot for cover; inside both sides are open.",
+  "online": "Call = one message {trolley, end, start time}; stop = one message {trolley, stop}. Every game works out the place: x = start + 4 m/s x time, clipped at the last stop (x = 21 or -21) or at the stop in the second message. The host picks that stop: the first one the trolley is still at least 2 m (0.5 s) short of on the host's clock, so nobody sees it jump back. Two calls at once: the host's first one counts. The lid needs no message, it opens when the trolley stands.",
+  "fallback": "The trolleys stay at x = 0 beside the rug as two-storey cover and as the stone in the roof road, lids open, with the best food inside from 5 s. The map is then a plain ladder with two high roads and stays fair.",
+  "numbers": {
+   "speed": "4 m/s, 0.4 s to start and to stop",
+   "bump_damage": "20 once per Titan and ride; never more",
+   "push": "carries you along at 4 m/s, you can walk off sideways or ahead; no stun. When it stops: a 2 m nudge forward",
+   "stops": "x = -21, -10, 0, 10, 21 (starts at 0)",
+   "end_room": "3.8 m between the last stop and the end wall: nobody is squeezed",
+   "side_room": "1.9 m to the champagne bucket or umbrella stand, 2.1 m at the start booths, 3.8 m elsewhere",
+   "meal": "first at 5 s, next one 9 s after it was taken, always under a shut lid; the lid opens when a called trolley stops and shuts when the next meal arrives",
+   "meal_reach": "normal pick-up reach (2.3 m): you can take it from beside the trolley, no need to climb in",
+   "reset": "both trolleys back to x = 0 every round"
+  },
+  "bot_stops": {
+   "x": [
+    -21,
+    -10,
+    0,
+    10,
+    21
+   ],
+   "z": [
+    -6,
+    6
+   ],
+   "why": "At each stop lies a switched-off copy of the 5 trolley shapes. Only the copy where the trolley stands is on, so the bots' map sees it (see build_notes)."
+  }
+ },
+ "states": [
+  {
+   "name": "Both trolleys at the front (west) doors",
+   "hide": [],
+   "show": [],
+   "move": {
+    "tNs": [
+     -21,
+     0
+    ],
+    "tNe0": [
+     -21,
+     0
+    ],
+    "tNe2": [
+     -21,
+     0
+    ],
+    "tNt": [
+     -21,
+     0
+    ],
+    "tNd": [
+     -21,
+     0
+    ],
+    "tNlid": [
+     -21,
+     0
+    ],
+    "pN": [
+     -21,
+     0
+    ],
+    "tSs": [
+     -21,
+     0
+    ],
+    "tSe0": [
+     -21,
+     0
+    ],
+    "tSe2": [
+     -21,
+     0
+    ],
+    "tSt": [
+     -21,
+     0
+    ],
+    "tSd": [
+     -21,
+     0
+    ],
+    "tSlid": [
+     -21,
+     0
+    ],
+    "pS": [
+     -21,
+     0
+    ]
+   }
+  },
+  {
+   "name": "Supper trolley at the back door, Breakfast trolley at the front door",
+   "hide": [],
+   "show": [],
+   "move": {
+    "tNs": [
+     21,
+     0
+    ],
+    "tNe0": [
+     21,
+     0
+    ],
+    "tNe2": [
+     21,
+     0
+    ],
+    "tNt": [
+     21,
+     0
+    ],
+    "tNd": [
+     21,
+     0
+    ],
+    "tNlid": [
+     21,
+     0
+    ],
+    "pN": [
+     21,
+     0
+    ],
+    "tSs": [
+     -21,
+     0
+    ],
+    "tSe0": [
+     -21,
+     0
+    ],
+    "tSe2": [
+     -21,
+     0
+    ],
+    "tSt": [
+     -21,
+     0
+    ],
+    "tSd": [
+     -21,
+     0
+    ],
+    "tSlid": [
+     -21,
+     0
+    ],
+    "pS": [
+     -21,
+     0
+    ]
+   }
+  },
+  {
+   "name": "Each stopped beside a bar roof",
+   "hide": [],
+   "show": [],
+   "move": {
+    "tNs": [
+     -10,
+     0
+    ],
+    "tNe0": [
+     -10,
+     0
+    ],
+    "tNe2": [
+     -10,
+     0
+    ],
+    "tNt": [
+     -10,
+     0
+    ],
+    "tNd": [
+     -10,
+     0
+    ],
+    "tNlid": [
+     -10,
+     0
+    ],
+    "pN": [
+     -10,
+     0
+    ],
+    "tSs": [
+     10,
+     0
+    ],
+    "tSe0": [
+     10,
+     0
+    ],
+    "tSe2": [
+     10,
+     0
+    ],
+    "tSt": [
+     10,
+     0
+    ],
+    "tSd": [
+     10,
+     0
+    ],
+    "tSlid": [
+     10,
+     0
+    ],
+    "pS": [
+     10,
+     0
+    ]
+   }
+  },
+  {
+   "name": "Each stopped beside the other bar roof",
+   "hide": [],
+   "show": [],
+   "move": {
+    "tNs": [
+     10,
+     0
+    ],
+    "tNe0": [
+     10,
+     0
+    ],
+    "tNe2": [
+     10,
+     0
+    ],
+    "tNt": [
+     10,
+     0
+    ],
+    "tNd": [
+     10,
+     0
+    ],
+    "tNlid": [
+     10,
+     0
+    ],
+    "pN": [
+     10,
+     0
+    ],
+    "tSs": [
+     -10,
+     0
+    ],
+    "tSe0": [
+     -10,
+     0
+    ],
+    "tSe2": [
+     -10,
+     0
+    ],
+    "tSt": [
+     -10,
+     0
+    ],
+    "tSd": [
+     -10,
+     0
+    ],
+    "tSlid": [
+     -10,
+     0
+    ],
+    "pS": [
+     -10,
+     0
+    ]
+   }
+  }
+ ],
+ "spawns4": [
+  [
+   -23.5,
+   -12.9,
+   0
+  ],
+  [
+   23.5,
+   12.9,
+   0
+  ],
+  [
+   23.5,
+   -12.9,
+   0
+  ],
+  [
+   -23.5,
+   12.9,
+   0
+  ]
+ ],
+ "spawns2": [
+  [
+   -23.5,
+   -12.9,
+   0
+  ],
+  [
+   23.5,
+   12.9,
+   0
+  ]
+ ],
+ "food": [
+  {
+   "id": "fs1",
+   "x": -20,
+   "z": -10.9,
+   "y": 0,
+   "tier": "common",
+   "refill": 8,
+   "why": "first bite beside your start"
+  },
+  {
+   "id": "fs2",
+   "x": 20,
+   "z": 10.9,
+   "y": 0,
+   "tier": "common",
+   "refill": 8,
+   "why": "first bite beside your start"
+  },
+  {
+   "id": "fq1",
+   "x": 20,
+   "z": -10.9,
+   "y": 0,
+   "tier": "common",
+   "refill": 8,
+   "why": "first bite beside your start"
+  },
+  {
+   "id": "fq2",
+   "x": -20,
+   "z": 10.9,
+   "y": 0,
+   "tier": "common",
+   "refill": 8,
+   "why": "first bite beside your start"
+  },
+  {
+   "id": "fr1",
+   "x": -14.8,
+   "z": 0,
+   "y": 0,
+   "tier": "common",
+   "refill": 9,
+   "why": "in the cross way: reached from both aisles"
+  },
+  {
+   "id": "fr2",
+   "x": 14.8,
+   "z": 0,
+   "y": 0,
+   "tier": "common",
+   "refill": 9,
+   "why": "in the cross way: reached from both aisles"
+  },
+  {
+   "id": "ft1",
+   "x": -15,
+   "z": -13,
+   "y": 0,
+   "tier": "common",
+   "refill": 10,
+   "only": [
+    "grapes",
+    "blueberry",
+    "jelly"
+   ],
+   "why": "under the table edge, in the middle of a bot square: close-up food where you fight close up"
+  },
+  {
+   "id": "ft2",
+   "x": 15,
+   "z": 13,
+   "y": 0,
+   "tier": "common",
+   "refill": 10,
+   "only": [
+    "grapes",
+    "blueberry",
+    "jelly"
+   ],
+   "why": "under the table edge, in the middle of a bot square: close-up food where you fight close up"
+  },
+  {
+   "id": "fb1",
+   "x": 13.5,
+   "z": -14.5,
+   "y": 0.6,
+   "tier": "common",
+   "refill": 10,
+   "only": [
+    "banana",
+    "chili",
+    "tomato"
+   ],
+   "why": "in the bunk, behind the curtain"
+  },
+  {
+   "id": "fb2",
+   "x": -13.5,
+   "z": 14.5,
+   "y": 0.6,
+   "tier": "common",
+   "refill": 10,
+   "only": [
+    "banana",
+    "chili",
+    "tomato"
+   ],
+   "why": "in the bunk, behind the curtain"
+  },
+  {
+   "id": "fk1",
+   "x": -5,
+   "z": -14.8,
+   "y": 5.4,
+   "tier": "common",
+   "refill": 12,
+   "only": [
+    "ice",
+    "soda",
+    "jelly"
+   ],
+   "why": "on the rack: no sniper food up here, so a sniper must bring it"
+  },
+  {
+   "id": "fk2",
+   "x": 5,
+   "z": 14.8,
+   "y": 5.4,
+   "tier": "common",
+   "refill": 12,
+   "only": [
+    "ice",
+    "soda",
+    "jelly"
+   ],
+   "why": "on the rack: no sniper food up here, so a sniper must bring it"
+  },
+  {
+   "id": "fl1",
+   "x": -24.9,
+   "z": 0,
+   "y": 0,
+   "tier": "common",
+   "refill": 12,
+   "only": [
+    "carrot",
+    "cucumber"
+   ],
+   "why": "sniper food lies on the floor behind the landmark, in reach until about 22 s"
+  },
+  {
+   "id": "fl2",
+   "x": 24.9,
+   "z": 0,
+   "y": 0,
+   "tier": "common",
+   "refill": 12,
+   "only": [
+    "carrot",
+    "cucumber"
+   ],
+   "why": "sniper food lies on the floor behind the landmark, in reach until about 22 s"
+  },
+  {
+   "id": "fc",
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "tier": "common",
+   "refill": 10,
+   "only": [
+    "tomato",
+    "soda",
+    "jelly"
+   ],
+   "why": "the rug: all four starts are equally far"
+  },
+  {
+   "id": "pN",
+   "x": -0.9,
+   "z": -6,
+   "y": 0.5,
+   "tier": "power",
+   "refill": 9,
+   "only": [
+    "pineapple",
+    "watermelon",
+    "cucumber"
+   ],
+   "why": "the meal on the Supper trolley. First one at 5 s, under a lid. The lid opens when a called trolley stops, so the best food always goes to where somebody made it stop"
+  },
+  {
+   "id": "pS",
+   "x": 0.9,
+   "z": 6,
+   "y": 0.5,
+   "tier": "power",
+   "refill": 9,
+   "only": [
+    "pineapple",
+    "watermelon",
+    "cucumber"
+   ],
+   "why": "the meal on the Breakfast trolley. First one at 5 s, under a lid. The lid opens when a called trolley stops, so the best food always goes to where somebody made it stop"
+  },
+  {
+   "id": "ut1",
+   "x": -9.5,
+   "z": 0.3,
+   "y": 0,
+   "tier": "utensil",
+   "refill": 20,
+   "why": "inside the bar: the short-range pocket"
+  },
+  {
+   "id": "ut2",
+   "x": 9.5,
+   "z": -0.3,
+   "y": 0,
+   "tier": "utensil",
+   "refill": 20,
+   "why": "inside the bar: the short-range pocket"
+  },
+  {
+   "id": "he1",
+   "x": -4.6,
+   "z": -12.4,
+   "y": 0,
+   "tier": "heal",
+   "refill": 22,
+   "why": "in the open window booth, 3.5 m from the hole and beside the flower box: healing costs a little courage"
+  },
+  {
+   "id": "he2",
+   "x": 4.6,
+   "z": 12.4,
+   "y": 0,
+   "tier": "heal",
+   "refill": 22,
+   "why": "in the open window booth, 3.5 m from the hole and beside the flower box: healing costs a little courage"
+  }
+ ],
+ "foodWeights": {
+  "tomato": 15,
+  "carrot": 12,
+  "jelly": 11,
+  "soda": 10,
+  "banana": 10,
+  "blueberry": 9,
+  "grapes": 7,
+  "ice": 7,
+  "cucumber": 5,
+  "pineapple": 5,
+  "cheese": 4,
+  "watermelon": 3,
+  "chili": 2
+ },
+ "featuredFoods": [
+  {
+   "food": "jelly",
+   "why": "Holds feet to the floor. On the rails that is an appointment with the trolley; on the trolley's top it is a bounce up to the rack."
+  },
+  {
+   "food": "pineapple",
+   "why": "Sticks to the tray or the shelf of a rolling trolley and bursts 2 s later, 8 m further on: a parcel for whoever waits for the meal or rides with it. On the end panel it counts as the second hit and stops the trolley, so aim high."
+  },
+  {
+   "food": "soda",
+   "why": "Its blast throws people out of an open window or off a rolling trolley, and a rocket jump takes you from the aisle straight up to the top tray."
+  }
+ ],
+ "utensils": [
+  "rolling-pin",
+  "spatula",
+  "spoon",
+  "whisk",
+  "popcorn-popper",
+  "cotton-candy-machine"
+ ],
+ "spots": {
+  "hide": [
+   {
+    "label": "Under the dinner table",
+    "at": [
+     -13.5,
+     -14.5,
+     0
+    ],
+    "why": "A roof, a leg and a bench. Open to the aisle, along the windows past the bench, and through the arch on the other side; grapes and jelly lie here, and splashes come under the cloth."
+   },
+   {
+    "label": "Under the chess table",
+    "at": [
+     13.5,
+     14.5,
+     0
+    ],
+    "why": "The same on the orange side."
+   },
+   {
+    "label": "Inside the Supper trolley",
+    "at": [
+     1.2,
+     -6,
+     0.5
+    ],
+    "why": "Full panels at both ends, open sides. Anyone can call you away, so it is a hiding place that moves."
+   },
+   {
+    "label": "Inside the Breakfast trolley",
+    "at": [
+     -1.2,
+     6,
+     0.5
+    ],
+    "why": "The same with a sun on it."
+   },
+   {
+    "label": "Lower bunk, blue side",
+    "at": [
+     12.3,
+     -14.5,
+     0.6
+    ],
+    "soft": true,
+    "why": "A curtain hides you but stops nothing. In from the front, and along the windows from both sides."
+   },
+   {
+    "label": "Lower bunk, orange side",
+    "at": [
+     -12.3,
+     14.5,
+     0.6
+    ],
+    "soft": true,
+    "why": "The twin in navy."
+   },
+   {
+    "label": "Behind the wine bar",
+    "at": [
+     -10.7,
+     -1.9,
+     0
+    ],
+    "why": "Shelf and side wall at your back, a roof on top; open at two corners and over the low counter."
+   },
+   {
+    "label": "Behind the pink bar",
+    "at": [
+     10.7,
+     1.9,
+     0
+    ],
+    "why": "The same on the cake side."
+   },
+   {
+    "label": "Behind the tall trunk, blue side",
+    "at": [
+     5.3,
+     -15,
+     0
+    ],
+    "why": "Between trunks, sill and rack, with an arch on each side and the gap past the steamer trunk. Someone on the trunks looks straight down on it."
+   },
+   {
+    "label": "Behind the tall trunk, orange side",
+    "at": [
+     -5.3,
+     15,
+     0
+    ],
+    "why": "The same on the other side."
+   }
+  ],
+  "run": [
+   {
+    "label": "The Ladder lap",
+    "path": [
+     [
+      -15,
+      -8.9,
+      0
+     ],
+     [
+      -15,
+      8.9,
+      0
+     ],
+     [
+      -9,
+      8.2,
+      0
+     ],
+     [
+      -4,
+      7.5,
+      0
+     ],
+     [
+      -4.8,
+      3.2,
+      0
+     ],
+     [
+      4,
+      2.5,
+      0
+     ],
+     [
+      4.8,
+      -3.2,
+      0
+     ],
+     [
+      9,
+      -8.2,
+      0
+     ],
+     [
+      15,
+      -8.9,
+      0
+     ],
+     [
+      15,
+      8.9,
+      0
+     ],
+     [
+      22,
+      8.9,
+      0
+     ],
+     [
+      25.3,
+      5,
+      0
+     ],
+     [
+      25.3,
+      -5,
+      0
+     ],
+     [
+      22,
+      -8.9,
+      0
+     ],
+     [
+      15,
+      -8.9,
+      0
+     ]
+    ],
+    "why": "About 100 m. Two rungs, the rug and the end cross way: a corner every 10 to 15 m breaks the view of whoever is behind you."
+   },
+   {
+    "label": "Window sneak, blue side",
+    "path": [
+     [
+      -19,
+      -14,
+      0
+     ],
+     [
+      -16,
+      -14.9,
+      0
+     ],
+     [
+      -9,
+      -14.6,
+      0
+     ],
+     [
+      -5,
+      -14,
+      0
+     ],
+     [
+      0,
+      -14.6,
+      0
+     ],
+     [
+      5,
+      -14.8,
+      0
+     ],
+     [
+      9,
+      -14.6,
+      0
+     ],
+     [
+      13.5,
+      -14.5,
+      0.6
+     ],
+     [
+      19,
+      -14,
+      0
+     ]
+    ],
+    "why": "38 m through four booths under table, racks, arches and bunk, hidden from the aisle by the seat backs. One step to the side and you are back in the light. Careful at the open window."
+   },
+   {
+    "label": "Window sneak, orange side",
+    "path": [
+     [
+      19,
+      14,
+      0
+     ],
+     [
+      16,
+      14.9,
+      0
+     ],
+     [
+      9,
+      14.6,
+      0
+     ],
+     [
+      5,
+      14,
+      0
+     ],
+     [
+      0,
+      14.6,
+      0
+     ],
+     [
+      -5,
+      14.8,
+      0
+     ],
+     [
+      -9,
+      14.6,
+      0
+     ],
+     [
+      -13.5,
+      14.5,
+      0.6
+     ],
+     [
+      -19,
+      14,
+      0
+     ]
+    ],
+    "why": "The same on the orange side."
+   },
+   {
+    "label": "Front end loop",
+    "path": [
+     [
+      -15,
+      -8.9,
+      0
+     ],
+     [
+      -25,
+      -7.4,
+      0
+     ],
+     [
+      -29.3,
+      -6.6,
+      0
+     ],
+     [
+      -29.3,
+      6.6,
+      0
+     ],
+     [
+      -25,
+      7.4,
+      0
+     ],
+     [
+      -15,
+      8.9,
+      0
+     ],
+     [
+      -15,
+      -8.9,
+      0
+     ]
+    ],
+    "why": "Out of one door and in at the other, under both lamps and behind The Samovar. Beware of the red edge."
+   },
+   {
+    "label": "Back end loop",
+    "path": [
+     [
+      15,
+      8.9,
+      0
+     ],
+     [
+      25,
+      7.4,
+      0
+     ],
+     [
+      29.3,
+      6.6,
+      0
+     ],
+     [
+      29.3,
+      -6.6,
+      0
+     ],
+     [
+      25,
+      -7.4,
+      0
+     ],
+     [
+      15,
+      -8.9,
+      0
+     ],
+     [
+      15,
+      8.9,
+      0
+     ]
+    ],
+    "why": "The same round The Cake Tower."
+   }
+  ],
+  "snipe": [
+   {
+    "label": "Blue Rack",
+    "at": [
+     -15.7,
+     -13.9,
+     5.4
+    ],
+    "ways_up": "Booth bench, table, seat back, rack; or trunks and hat box tower to the other piece and a jump across; or a double jump from a parked trolley.",
+    "beaten_by": "It is a 3 m wide shelf with one low suitcase, and no sniper food lies on it. Sneak along the windows under it, come up by the trunks, or call the trolley and arrive nearly at its height."
+   },
+   {
+    "label": "Orange Rack",
+    "at": [
+     15.7,
+     13.9,
+     5.4
+    ],
+    "ways_up": "The same, turned round.",
+    "beaten_by": "The same: the rack blocks the view of the booths right below it."
+   },
+   {
+    "label": "Samovar's shoulder",
+    "at": [
+     -19.3,
+     0,
+     4.2
+    ],
+    "ways_up": "Tea cup, tea tin, shoulder; sugar bowl, shoulder; or from the wine bar roof.",
+    "beaten_by": "A thin ring with the urn at your back: you see only one half of the car. Come over the platform roof, behind the urn."
+   },
+   {
+    "label": "Cake ledge",
+    "at": [
+     19.3,
+     0,
+     4.2
+    ],
+    "ways_up": "Cupcake, biscuit tin, ledge; cream pot, ledge; or from the pink bar roof.",
+    "beaten_by": "You see only the front half; come over the back platform roof."
+   }
+  ],
+  "jump": [
+   {
+    "label": "Blue high road",
+    "path": [
+     [
+      -16.5,
+      -12.2,
+      1.2
+     ],
+     [
+      -13.9,
+      -12.4,
+      3
+     ],
+     [
+      -9,
+      -12.2,
+      3.6
+     ],
+     [
+      -7,
+      -14.2,
+      5.4
+     ],
+     [
+      -3,
+      -14.5,
+      5.4
+     ],
+     [
+      3,
+      -14,
+      5.4
+     ],
+     [
+      8.5,
+      -14.5,
+      5.4
+     ],
+     [
+      13.5,
+      -14,
+      3.7
+     ],
+     [
+      16.3,
+      -12.2,
+      1.3
+     ]
+    ],
+    "leads_to": "The rack food, the sniper place and a way along the whole car above everyone."
+   },
+   {
+    "label": "Orange high road",
+    "path": [
+     [
+      16.5,
+      12.2,
+      1.2
+     ],
+     [
+      13.9,
+      12.4,
+      3
+     ],
+     [
+      9,
+      12.2,
+      3.6
+     ],
+     [
+      7,
+      14.2,
+      5.4
+     ],
+     [
+      3,
+      14.5,
+      5.4
+     ],
+     [
+      -3,
+      14,
+      5.4
+     ],
+     [
+      -8.5,
+      14.5,
+      5.4
+     ],
+     [
+      -13.5,
+      14,
+      3.7
+     ],
+     [
+      -16.3,
+      12.2,
+      1.3
+     ]
+    ],
+    "leads_to": "The same on the orange side."
+   },
+   {
+    "label": "Roof road over the trolley",
+    "path": [
+     [
+      -18,
+      -2.7,
+      1.3
+     ],
+     [
+      -17.8,
+      -0.1,
+      2.7
+     ],
+     [
+      -19.3,
+      0,
+      4.2
+     ],
+     [
+      -11.5,
+      0,
+      3.8
+     ],
+     [
+      -7.5,
+      -2.5,
+      3.8
+     ],
+     [
+      0.8,
+      -6,
+      3.9
+     ],
+     [
+      7.5,
+      -2.5,
+      3.8
+     ],
+     [
+      11.5,
+      0,
+      3.8
+     ],
+     [
+      19.3,
+      0,
+      4.2
+     ],
+     [
+      17.8,
+      0.1,
+      2.7
+     ]
+    ],
+    "leads_to": "From landmark to landmark without touching the floor. The middle stone is a trolley: whoever calls it away takes the bridge with it."
+   },
+   {
+    "label": "Platform way up, front",
+    "path": [
+     [
+      -32.3,
+      7.9,
+      1.6
+     ],
+     [
+      -32.1,
+      4.9,
+      3
+     ],
+     [
+      -29.5,
+      2.5,
+      4
+     ],
+     [
+      -23,
+      0.5,
+      4.2
+     ],
+     [
+      -19.3,
+      0,
+      4.2
+     ]
+    ],
+    "leads_to": "From the night air over the end wall onto The Samovar's shoulder: behind whoever snipes from there."
+   },
+   {
+    "label": "Platform way up, back",
+    "path": [
+     [
+      32.3,
+      -7.9,
+      1.6
+     ],
+     [
+      32.1,
+      -4.9,
+      3
+     ],
+     [
+      29.5,
+      -2.5,
+      4
+     ],
+     [
+      23,
+      -0.5,
+      4.2
+     ],
+     [
+      19.3,
+      0,
+      4.2
+     ]
+    ],
+    "leads_to": "The same at the back, onto the cake ledge."
+   },
+   {
+    "label": "Trunk stairs, blue side",
+    "path": [
+     [
+      6.9,
+      -12.6,
+      1.3
+     ],
+     [
+      3.9,
+      -12.5,
+      2.7
+     ],
+     [
+      1.7,
+      -12.5,
+      4.1
+     ],
+     [
+      3.5,
+      -14,
+      5.4
+     ]
+    ],
+    "leads_to": "The short way up to the rack."
+   },
+   {
+    "label": "Trunk stairs, orange side",
+    "path": [
+     [
+      -6.9,
+      12.6,
+      1.3
+     ],
+     [
+      -3.9,
+      12.5,
+      2.7
+     ],
+     [
+      -1.7,
+      12.5,
+      4.1
+     ],
+     [
+      -3.5,
+      14,
+      5.4
+     ]
+    ],
+    "leads_to": "The short way up on the orange side."
+   }
+  ]
+ },
+ "ranges": {
+  "short": {
+   "where": "Inside the wine bar and the pink bar, under the tables, along the windows, inside the trolleys",
+   "from": [
+    -10.5,
+    -1.5,
+    0
+   ],
+   "to": [
+    -7.5,
+    1.5,
+    0
+   ],
+   "who_wins": "Grapes, blueberry, cheese, watermelon; the utensil lies here",
+   "how_to_beat": "Two open corners and a low counter to throw over: splash in a tomato, or wait on the roof above"
+  },
+  "mid": {
+   "where": "Across the car through the gaps beside the bars, over the rug, booth to booth",
+   "from": [
+    -14.8,
+    -8.9,
+    0
+   ],
+   "to": [
+    -14.8,
+    8.4,
+    0
+   ],
+   "who_wins": "Tomato, banana, soda, jelly",
+   "how_to_beat": "Full cover every 5 to 7 m on both sides; cut through a bar and come from the side"
+  },
+  "long": {
+   "where": "Each half of each aisle from the platform to the trolley (26 m), and along the racks",
+   "from": [
+    -28.8,
+    -5.5,
+    0
+   ],
+   "to": [
+    -2.8,
+    -5.5,
+    0
+   ],
+   "who_wins": "Carrot and cucumber",
+   "how_to_beat": "Side ways at the end cross way, the gap beside the bar and the rug (every 9 to 12 m), the hidden way along the windows, or shut the lane with the trolley"
+  }
+ },
+ "soap": {
+  "x": 0,
+  "z": 0,
+  "start": 42,
+  "why": "The round rug is flat, never moves and lies equally far from everyone. Starting at 42 m the platforms last until about 17 to 21 s, the carrots until about 22 s, the end stops until about 25 s. The last ring (4.5 m) ends where the rails begin: a trolley stopped at x = 0 stands at its edge and opens its meal within reach of whoever is in it."
+ },
+ "callouts": [
+  {
+   "label": "Star Rug",
+   "x": 0,
+   "z": 3.5
+  },
+  {
+   "label": "The Samovar",
+   "x": -20.8,
+   "z": 5
+  },
+  {
+   "label": "Cake Tower",
+   "x": 20.8,
+   "z": 5
+  },
+  {
+   "label": "Wine Bar",
+   "x": -9.5,
+   "z": 3.6
+  },
+  {
+   "label": "Pink Bar",
+   "x": 9.5,
+   "z": -2.3
+  },
+  {
+   "label": "Blue Rack",
+   "x": -13.5,
+   "z": -17.5
+  },
+  {
+   "label": "Orange Rack",
+   "x": 10,
+   "z": 19
+  },
+  {
+   "label": "Front End",
+   "x": -32,
+   "z": -11
+  },
+  {
+   "label": "Back End",
+   "x": 32,
+   "z": 12.5
+  },
+  {
+   "label": "Bunk",
+   "x": 13.5,
+   "z": -17.5
+  }
+ ],
+ "how_to_win": [
+  "Save one cheap food for a lamp. The best food comes to you.",
+  "Somebody else called? Hit the lamp or the trolley as it passes you: the meal opens at your feet.",
+  "Ding-ding means: two steps off the rails.",
+  "Snipers: fetch a carrot behind the Samovar or the Cake Tower, then climb. There are none on the racks.",
+  "At the end, stop a trolley at the rug. One last meal can win the point."
+ ],
+ "a_round": [
+  "0 s: four end booths, a food beside each start. The trolleys stand left and right of the rug, lamps dark.",
+  "5 s: the lamps light up. A (north-west) throws a tomato at the blue lamp beside him: ding-ding, and 1.5 s later the Supper trolley rolls his way. C (north-east) fetches a carrot behind the Cake Tower; B (south-east) takes the spatula in the pink bar.",
+  "8 s: D (south-west) has crossed to the wine bar. He puts a berry on the end panel: clack, the trolley stops at 9 s beside the bar, the lid opens, and D runs off with a pineapple. A stands at his door with nothing.",
+  "15 s: A sneaks along the windows through the arches, comes up by the trunks and throws ice from the blue rack at D. B calls the Breakfast trolley towards the back door, rides its top tray, shoots over the seat backs and stops it beside the pink bar.",
+  "22 s: C's soda lands at A's feet. A falls off the rack beside the open window, grabs the heal, and gets C's next soda: out into the night.",
+  "26 s: soap has the end booths. C aims down the blue aisle from beside the umbrella stand. D calls the Supper trolley to the back door: the lane is shut. As it passes him at the rug he lobs the pineapple onto its tray, and 2 s later the parcel bursts right beside C.",
+  "33 s: C limps to the rug. B jellies him on the orange rails and calls the Breakfast trolley to the front door. At 36 s the bump shoves C off into the soap, and D hits the orange lamp just in time: the trolley stops at the edge of the rug and the lid opens.",
+  "41 s: D against B, with one watermelon between them. D grabs it, B banks a last tomato off the end panel with the spatula. Point to B, who keeps the spatula for the next round."
+ ],
+ "two_players": "Starts in opposite corners (A north-west, B south-east), 53 m apart, each nearest to a different trolley. Both trolleys stay. With only two, the ding-ding tells the other exactly where the food goes, so stopping it early and the quiet way along the windows matter more. Soap as usual.",
+ "bots": "Bots plan on the two aisles, rungs, rug, platforms, booths and the ways along the windows; a standing trolley is a block with a shelf of 0.5 m they may enter from the side, and they see it at whichever stop it stands. They call when they carry 2 or more foods, see a lit lamp within 25 m, and either a meal is waiting and they are nearest to that end, or a rival stands on the rails in front of the trolley (30% easy, 75% hard). They stop it when it rolls towards a rival and they are within 6 m of its next stop (20% easy, 60% hard). In a drawn outline they step to the nearest free side at once. They fetch a meal only when its lid is open. They ride inside when hurt, on top only with mid or long food. They stay 2 m from open windows and the platform edge; the heal is 3.5 m from the hole. They climb by the trunks or the booth, never by the trolley.",
+ "build_notes": "NEEDED FIRST (shared engine work, as for the other covered maps): heads must stop at ceilings. When a Titan rises and his head would enter a solid from below, set the upward speed to 0 and leave that solid out of the sideways push. Without it a jump under a rack (underside 5.0 m), table (2.6), arch (2.7), bar roof (3.4), bunk (3.3) or inside the trolley (3.5, 3.0 m of room) throws him out sideways. ORDER: 1 floors and solids. The four window sills carry collide_up_to = 16: one box from the floor to 16 m, so glass and the unseen wall above it are already counted in the 120 shapes and need no extra ones; the glass zones are only looks. The two open windows have no wall at any height. The ends are open above the 4 m end walls: behind them lies the platform. 2 trolley = one mover with 5 shapes and one x value; enter all 10 moving pieces in the collision grid once, over their full 46 m path, instead of moving them about in it; riders get its 4 m/s added (top and shelf); the front panel pushes along x only. 3 bots: their map (nav.js) only notices shapes switched on or off, never moved ones. So put a copy of the 5 shapes at each of the 5 stops of each rail (gimmick.bot_stops; made at load, never drawn). Standing: the copy at that stop is on, the moving set off. Rolling: all copies off, the moving set on, and the drawn outline is the bots' danger area. nav.refresh then sees every parking place. 4 lamps as food targets with a hit area of 2.2 m; the two end panels give the same message while it rolls. 5 meal held by the shelf, lid by the clock; a pineapple stuck to the trolley rides with it (its 2 s fuse is unchanged). 6 curtains (no collision), roof ribs, posts, steam, stars and lights going by outside. Roof ribs, posts, door beams and hanging lamps have no collision; the roof itself is left off, like a doll's house, so the camera is free. LIGHT it from inside: cream floor, glowing lamps, clear glass; only the sky is dark. Slow passing lights only, no flashing, and the train never shakes or leans. LOOKS under the floor: four big wheels a side, the track, a coupling at the back, sleepers and lineside lamps sliding by (over 7 m down for the fall). Risky: pushing people online (each game pushes its own Titan only) and the last 0.4 s of stopping. Try first: trolley, two lamps and a stop on an empty floor. The four starts are mirror images in both directions, so all runs are equal; half-turn pieces differ in name and colour. It is a walled map on its long sides: the ways to fall are the two platforms and the two open windows, all with a bright red edge.",
+ "balance_risks": [
+  "Racks: with saved carrots they may be too strong. If over 35% of wins come from up there, make the suitcase smaller or the rack 2.4 m wide.",
+  "Calling just to annoy: 8 s of rest may be too short with four players; try 11 s.",
+  "If stolen meals are more common than delivered ones, let a second hit count only from 1 s after the trolley starts, or only on the lamps.",
+  "The ways along the windows must not become a place to sit out the round: both ends are open and the soap comes from the ends. If they are, take out the lower bunk curtains.",
+  "Collision uses all 120 shapes allowed, plus switched copies that are off: if the phone suffers, drop the sofas first."
+ ]
+}

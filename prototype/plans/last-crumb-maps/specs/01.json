@@ -1,0 +1,3094 @@
+{
+ "n": 1,
+ "id": "toast-launch",
+ "name": "Toast Launch",
+ "setting": "Two kitchen counters on a hurried morning",
+ "tagline": "Stand on the toast or hit its lever: POP, you fly where it points!",
+ "story": "Everyone overslept. The coffee is boiling, the toast is in, the paper is half read, and the bus leaves in one minute.",
+ "skeleton": "H: two long counters, two bridges on foot (paper and breadboard) with the breakfast plate hung between them; the toast flies over the gaps",
+ "backdrop": "#ffd9a3",
+ "palette": [
+  "#eee2cc",
+  "#cfe3dc",
+  "#d8402f",
+  "#3fae9b",
+  "#ffd23f",
+  "#b8702c"
+ ],
+ "floors": [
+  {
+   "id": "rimE",
+   "label": "Counter edge trim",
+   "shape": "box",
+   "x": 18.0,
+   "z": 0,
+   "y": -0.04,
+   "color": "#ffd23f",
+   "look": "bright yellow metal trim: the fall starts here",
+   "w": 19.6,
+   "d": 47.6,
+   "thick": 2.2
+  },
+  {
+   "id": "rimW",
+   "label": "Counter edge trim",
+   "shape": "box",
+   "x": -18.0,
+   "z": 0.0,
+   "y": -0.04,
+   "color": "#ffd23f",
+   "look": "bright yellow metal trim: the fall starts here",
+   "w": 19.6,
+   "d": 47.6,
+   "thick": 2.2
+  },
+  {
+   "id": "counterE",
+   "label": "Kitchen counter",
+   "shape": "box",
+   "x": 18.0,
+   "z": 0,
+   "y": 0,
+   "color": "#eee2cc",
+   "look": "cream worktop, coffee rings, crumbs",
+   "w": 18.6,
+   "d": 46.6,
+   "thick": 1.5
+  },
+  {
+   "id": "counterW",
+   "label": "Window counter",
+   "shape": "box",
+   "x": -18.0,
+   "z": 0.0,
+   "y": 0,
+   "color": "#cfe3dc",
+   "look": "pale green worktop with water drops",
+   "w": 18.6,
+   "d": 46.6,
+   "thick": 1.5
+  },
+  {
+   "id": "paper",
+   "label": "Morning paper",
+   "shape": "box",
+   "x": 0,
+   "z": 9,
+   "y": -0.02,
+   "color": "#e9e6da",
+   "look": "folded newspaper on a stiff board, yellow edge",
+   "w": 18,
+   "d": 5,
+   "thick": 1
+  },
+  {
+   "id": "bread",
+   "label": "Breadboard",
+   "shape": "box",
+   "x": 0,
+   "z": -9,
+   "y": -0.02,
+   "color": "#c98d4f",
+   "look": "long wooden breadboard, yellow edge",
+   "w": 18,
+   "d": 5,
+   "thick": 1
+  },
+  {
+   "id": "plate",
+   "label": "Breakfast plate",
+   "shape": "cyl",
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "color": "#fbfbf6",
+   "look": "big white plate with a blue ring",
+   "r": 6.8,
+   "thick": 1
+  },
+  {
+   "id": "trayE",
+   "label": "Serving tray",
+   "shape": "box",
+   "x": 20.5,
+   "z": -4,
+   "y": 0.6,
+   "color": "#9a623a",
+   "look": "wooden tray, one step up",
+   "w": 7,
+   "d": 9,
+   "thick": 0.6
+  },
+  {
+   "id": "trayW",
+   "label": "Serving tray",
+   "shape": "box",
+   "x": -20.5,
+   "z": 4.0,
+   "y": 0.6,
+   "color": "#5d7f8c",
+   "look": "tin tray, one step up",
+   "w": 7,
+   "d": 9,
+   "thick": 0.6
+  },
+  {
+   "id": "coastE",
+   "label": "Cork coaster",
+   "shape": "cyl",
+   "x": 27.1,
+   "z": 2.6,
+   "y": 0.02,
+   "color": "#ffd23f",
+   "look": "round coaster sticking out over the edge, bright yellow rim",
+   "r": 4.3,
+   "thick": 1
+  },
+  {
+   "id": "coastW",
+   "label": "Window sill tile",
+   "shape": "cyl",
+   "x": -27.1,
+   "z": -2.6,
+   "y": 0.02,
+   "color": "#ffd23f",
+   "look": "round coaster sticking out over the edge, bright yellow rim",
+   "r": 4.3,
+   "thick": 1
+  },
+  {
+   "id": "shelfE",
+   "label": "Mug shelf",
+   "shape": "box",
+   "x": 18.5,
+   "z": -17,
+   "y": 4.2,
+   "color": "#d39a5b",
+   "look": "open wooden shelf on posts",
+   "w": 13,
+   "d": 8,
+   "thick": 0.5
+  },
+  {
+   "id": "shelfW",
+   "label": "Dish shelf",
+   "shape": "box",
+   "x": -18.5,
+   "z": 17.0,
+   "y": 4.2,
+   "color": "#6fa7a0",
+   "look": "painted shelf on posts",
+   "w": 13,
+   "d": 8,
+   "thick": 0.5
+  },
+  {
+   "id": "tinAE",
+   "label": "Tomato can",
+   "shape": "cyl",
+   "x": 3.3,
+   "z": -17,
+   "y": 0.6,
+   "color": "#d9503a",
+   "look": "tower of cans from the floor far below, silver lid, bright rim",
+   "r": 2.5,
+   "thick": 6
+  },
+  {
+   "id": "tinAW",
+   "label": "Peach can",
+   "shape": "cyl",
+   "x": -3.3,
+   "z": 17.0,
+   "y": 0.6,
+   "color": "#f0a340",
+   "look": "tower of cans from the floor far below, silver lid, bright rim",
+   "r": 2.5,
+   "thick": 6
+  },
+  {
+   "id": "tinBE",
+   "label": "Bean can",
+   "shape": "cyl",
+   "x": -3.3,
+   "z": -17,
+   "y": 2.4,
+   "color": "#4f8f86",
+   "look": "the taller tower of cans, silver lid, bright rim: a lookout right under the flying toast",
+   "r": 2.5,
+   "thick": 7.2
+  },
+  {
+   "id": "tinBW",
+   "label": "Pea can",
+   "shape": "cyl",
+   "x": 3.3,
+   "z": 17.0,
+   "y": 2.4,
+   "color": "#5f9e52",
+   "look": "the taller tower of cans, silver lid, bright rim: a lookout right under the flying toast",
+   "r": 2.5,
+   "thick": 7.2
+  }
+ ],
+ "solids": [
+  {
+   "id": "tbodyE",
+   "label": "Red toaster",
+   "shape": "box",
+   "x": 18.5,
+   "z": 17,
+   "y": 2.8,
+   "color": "#d8402f",
+   "look": "enamel toaster shell, hollow below (crumb tray)",
+   "w": 10,
+   "d": 8,
+   "h": 2.2
+  },
+  {
+   "id": "tbodyW",
+   "label": "Mint toaster",
+   "shape": "box",
+   "x": -18.5,
+   "z": -17.0,
+   "y": 2.8,
+   "color": "#3fae9b",
+   "look": "enamel toaster shell, hollow below (crumb tray)",
+   "w": 10,
+   "d": 8,
+   "h": 2.2
+  },
+  {
+   "id": "tbackE",
+   "label": "Toaster back foot",
+   "shape": "box",
+   "x": 18.5,
+   "z": 20.7,
+   "y": 0,
+   "color": "#a52d20",
+   "look": "shell side",
+   "w": 12,
+   "d": 0.6,
+   "h": 2.8,
+   "minor": true
+  },
+  {
+   "id": "tbackW",
+   "label": "Toaster back foot",
+   "shape": "box",
+   "x": -18.5,
+   "z": -20.7,
+   "y": 0,
+   "color": "#2b7f71",
+   "look": "shell side",
+   "w": 12,
+   "d": 0.6,
+   "h": 2.8,
+   "minor": true
+  },
+  {
+   "id": "tf1E",
+   "label": "Toaster front foot",
+   "shape": "box",
+   "x": 14.5,
+   "z": 13.3,
+   "y": 0,
+   "color": "#a52d20",
+   "look": "shell side",
+   "w": 4,
+   "d": 0.6,
+   "h": 2.8,
+   "minor": true
+  },
+  {
+   "id": "tf1W",
+   "label": "Toaster front foot",
+   "shape": "box",
+   "x": -14.5,
+   "z": -13.3,
+   "y": 0,
+   "color": "#2b7f71",
+   "look": "shell side",
+   "w": 4,
+   "d": 0.6,
+   "h": 2.8,
+   "minor": true
+  },
+  {
+   "id": "tf2E",
+   "label": "Toaster front foot",
+   "shape": "box",
+   "x": 22.5,
+   "z": 13.3,
+   "y": 0,
+   "color": "#a52d20",
+   "look": "shell side",
+   "w": 4,
+   "d": 0.6,
+   "h": 2.8,
+   "minor": true
+  },
+  {
+   "id": "tf2W",
+   "label": "Toaster front foot",
+   "shape": "box",
+   "x": -22.5,
+   "z": -13.3,
+   "y": 0,
+   "color": "#2b7f71",
+   "look": "shell side",
+   "w": 4,
+   "d": 0.6,
+   "h": 2.8,
+   "minor": true
+  },
+  {
+   "id": "tcapE",
+   "label": "Lever end",
+   "shape": "box",
+   "x": 12.9,
+   "z": 17,
+   "y": 2.8,
+   "color": "#34383d",
+   "look": "black rounded end cap with the lever slit",
+   "w": 1.2,
+   "d": 7.4,
+   "h": 2.7,
+   "minor": true
+  },
+  {
+   "id": "tcapW",
+   "label": "Lever end",
+   "shape": "box",
+   "x": -12.9,
+   "z": -17.0,
+   "y": 2.8,
+   "color": "#34383d",
+   "look": "black rounded end cap with the lever slit",
+   "w": 1.2,
+   "d": 7.4,
+   "h": 2.7,
+   "minor": true
+  },
+  {
+   "id": "tcap2E",
+   "label": "Toaster end",
+   "shape": "box",
+   "x": 24.0,
+   "z": 17,
+   "y": 2.8,
+   "color": "#34383d",
+   "look": "black rounded end cap",
+   "w": 1,
+   "d": 7.4,
+   "h": 2.7,
+   "minor": true
+  },
+  {
+   "id": "tcap2W",
+   "label": "Toaster end",
+   "shape": "box",
+   "x": -24.0,
+   "z": -17.0,
+   "y": 2.8,
+   "color": "#34383d",
+   "look": "black rounded end cap",
+   "w": 1,
+   "d": 7.4,
+   "h": 2.7,
+   "minor": true
+  },
+  {
+   "id": "rail0E",
+   "label": "Chrome rail",
+   "shape": "box",
+   "x": 18.5,
+   "z": 13.4,
+   "y": 5,
+   "color": "#e8edf0",
+   "look": "shiny rail beside the slot",
+   "w": 10,
+   "d": 0.7,
+   "h": 0.5,
+   "minor": true
+  },
+  {
+   "id": "rail0W",
+   "label": "Chrome rail",
+   "shape": "box",
+   "x": -18.5,
+   "z": -13.4,
+   "y": 5,
+   "color": "#e8edf0",
+   "look": "shiny rail beside the slot",
+   "w": 10,
+   "d": 0.7,
+   "h": 0.5,
+   "minor": true
+  },
+  {
+   "id": "rail1E",
+   "label": "Chrome rail",
+   "shape": "box",
+   "x": 18.5,
+   "z": 17,
+   "y": 5,
+   "color": "#e8edf0",
+   "look": "shiny rail beside the slot",
+   "w": 10,
+   "d": 0.7,
+   "h": 0.5,
+   "minor": true
+  },
+  {
+   "id": "rail1W",
+   "label": "Chrome rail",
+   "shape": "box",
+   "x": -18.5,
+   "z": -17.0,
+   "y": 5,
+   "color": "#e8edf0",
+   "look": "shiny rail beside the slot",
+   "w": 10,
+   "d": 0.7,
+   "h": 0.5,
+   "minor": true
+  },
+  {
+   "id": "rail2E",
+   "label": "Chrome rail",
+   "shape": "box",
+   "x": 18.5,
+   "z": 20.6,
+   "y": 5,
+   "color": "#e8edf0",
+   "look": "shiny rail beside the slot",
+   "w": 10,
+   "d": 0.7,
+   "h": 0.5,
+   "minor": true
+  },
+  {
+   "id": "rail2W",
+   "label": "Chrome rail",
+   "shape": "box",
+   "x": -18.5,
+   "z": -20.6,
+   "y": 5,
+   "color": "#e8edf0",
+   "look": "shiny rail beside the slot",
+   "w": 10,
+   "d": 0.7,
+   "h": 0.5,
+   "minor": true
+  },
+  {
+   "id": "toastFE",
+   "label": "Far toast",
+   "shape": "box",
+   "x": 18.5,
+   "z": 18.8,
+   "y": 2.9,
+   "color": "#b8702c",
+   "look": "slice of brown bread, flat in the slot when ready; a long arrow burnt in, which folds round to a plate picture at 19.5 s",
+   "w": 8.6,
+   "d": 2.2,
+   "h": 2.5
+  },
+  {
+   "id": "toastFW",
+   "label": "Far toast",
+   "shape": "box",
+   "x": -18.5,
+   "z": -18.8,
+   "y": 2.9,
+   "color": "#b8702c",
+   "look": "slice of brown bread, flat in the slot when ready; a long arrow burnt in, which folds round to a plate picture at 19.5 s",
+   "w": 8.6,
+   "d": 2.2,
+   "h": 2.5
+  },
+  {
+   "id": "toastPE",
+   "label": "Plate toast",
+   "shape": "box",
+   "x": 18.5,
+   "z": 15.2,
+   "y": 2.9,
+   "color": "#e3a65a",
+   "look": "slice of white bread, round plate burnt in: short",
+   "w": 8.6,
+   "d": 2.2,
+   "h": 2.5
+  },
+  {
+   "id": "toastPW",
+   "label": "Plate toast",
+   "shape": "box",
+   "x": -18.5,
+   "z": -15.2,
+   "y": 2.9,
+   "color": "#e3a65a",
+   "look": "slice of white bread, round plate burnt in: short",
+   "w": 8.6,
+   "d": 2.2,
+   "h": 2.5
+  },
+  {
+   "id": "leverE",
+   "label": "Lever knob",
+   "shape": "box",
+   "x": 11.9,
+   "z": 17,
+   "y": 3.2,
+   "color": "#ffcf33",
+   "look": "big yellow knob, hit it with food",
+   "w": 1.2,
+   "d": 2.4,
+   "h": 1.3,
+   "no_stand": true
+  },
+  {
+   "id": "leverW",
+   "label": "Lever knob",
+   "shape": "box",
+   "x": -11.9,
+   "z": -17.0,
+   "y": 3.2,
+   "color": "#ffcf33",
+   "look": "big yellow knob, hit it with food",
+   "w": 1.2,
+   "d": 2.4,
+   "h": 1.3,
+   "no_stand": true
+  },
+  {
+   "id": "honeyE",
+   "label": "Honey jar",
+   "shape": "cyl",
+   "x": 17.7,
+   "z": 10.9,
+   "y": 0,
+   "color": "#f0a91e",
+   "look": "honey, pale screw lid you can stand on",
+   "r": 1.3,
+   "h": 3.9
+  },
+  {
+   "id": "honeyW",
+   "label": "Marmalade jar",
+   "shape": "cyl",
+   "x": -17.7,
+   "z": -10.9,
+   "y": 0,
+   "color": "#f27d1e",
+   "look": "honey, pale screw lid you can stand on",
+   "r": 1.3,
+   "h": 3.9
+  },
+  {
+   "id": "pepperE",
+   "label": "Pepper mill",
+   "shape": "cyl",
+   "x": 19.9,
+   "z": 8.3,
+   "y": 0,
+   "color": "#4a2f22",
+   "look": "turned wood",
+   "r": 1.1,
+   "h": 4.4
+  },
+  {
+   "id": "pepperW",
+   "label": "Salt mill",
+   "shape": "cyl",
+   "x": -19.9,
+   "z": -8.3,
+   "y": 0,
+   "color": "#dfe3e6",
+   "look": "turned wood",
+   "r": 1.1,
+   "h": 4.4
+  },
+  {
+   "id": "binNE",
+   "label": "Bread bin",
+   "shape": "box",
+   "x": 15.5,
+   "z": 0.9,
+   "y": 0,
+   "color": "#d7a86e",
+   "look": "wooden bin, both ends open",
+   "w": 6,
+   "d": 0.6,
+   "h": 2.7,
+   "minor": true
+  },
+  {
+   "id": "binNW",
+   "label": "Lunch box",
+   "shape": "box",
+   "x": -15.5,
+   "z": -0.9,
+   "y": 0,
+   "color": "#7d9be0",
+   "look": "blue tin, both ends open",
+   "w": 6,
+   "d": 0.6,
+   "h": 2.7,
+   "minor": true
+  },
+  {
+   "id": "binSE",
+   "label": "Bread bin wall",
+   "shape": "box",
+   "x": 15.5,
+   "z": 5.3,
+   "y": 0,
+   "color": "#d7a86e",
+   "look": "bin side",
+   "w": 6,
+   "d": 0.6,
+   "h": 2.7,
+   "minor": true
+  },
+  {
+   "id": "binSW",
+   "label": "Lunch box wall",
+   "shape": "box",
+   "x": -15.5,
+   "z": -5.3,
+   "y": 0,
+   "color": "#7d9be0",
+   "look": "bin side",
+   "w": 6,
+   "d": 0.6,
+   "h": 2.7,
+   "minor": true
+  },
+  {
+   "id": "binRE",
+   "label": "Bread bin",
+   "shape": "box",
+   "x": 15.5,
+   "z": 3.1,
+   "y": 2.7,
+   "color": "#b9854b",
+   "look": "roll lid, dusty with flour",
+   "w": 6.4,
+   "d": 5,
+   "h": 0.6
+  },
+  {
+   "id": "binRW",
+   "label": "Lunch box",
+   "shape": "box",
+   "x": -15.5,
+   "z": -3.1,
+   "y": 2.7,
+   "color": "#5b79c4",
+   "look": "lid with stickers",
+   "w": 6.4,
+   "d": 5,
+   "h": 0.6
+  },
+  {
+   "id": "binDE",
+   "label": "Loaf heel",
+   "shape": "box",
+   "x": 13.5,
+   "z": 1.9,
+   "y": 0,
+   "color": "#c98a45",
+   "look": "end of a loaf, half closes the bin",
+   "w": 1.2,
+   "d": 1.4,
+   "h": 1.9,
+   "minor": true
+  },
+  {
+   "id": "binDW",
+   "label": "Loaf heel",
+   "shape": "box",
+   "x": -13.5,
+   "z": -1.9,
+   "y": 0,
+   "color": "#c98a45",
+   "look": "end of a loaf, half closes the bin",
+   "w": 1.2,
+   "d": 1.4,
+   "h": 1.9,
+   "minor": true
+  },
+  {
+   "id": "butterE",
+   "label": "Butter dish",
+   "shape": "box",
+   "x": 20.9,
+   "z": 3.4,
+   "y": 0,
+   "color": "#ffe27a",
+   "look": "butter with a knife cut",
+   "w": 2.6,
+   "d": 2,
+   "h": 1.4
+  },
+  {
+   "id": "butterW",
+   "label": "Cream cheese",
+   "shape": "box",
+   "x": -20.9,
+   "z": -3.4,
+   "y": 0,
+   "color": "#fdfdfd",
+   "look": "butter with a knife cut",
+   "w": 2.6,
+   "d": 2,
+   "h": 1.4
+  },
+  {
+   "id": "tea1E",
+   "label": "Small tea tin",
+   "shape": "cyl",
+   "x": 10.2,
+   "z": 16.6,
+   "y": 0,
+   "color": "#3d6fb0",
+   "look": "tea tin",
+   "r": 1,
+   "h": 1.3,
+   "minor": true
+  },
+  {
+   "id": "tea1W",
+   "label": "Small cocoa tin",
+   "shape": "cyl",
+   "x": -10.2,
+   "z": -16.6,
+   "y": 0,
+   "color": "#8a4b2c",
+   "look": "tea tin",
+   "r": 1,
+   "h": 1.3,
+   "minor": true
+  },
+  {
+   "id": "coffeeE",
+   "label": "Coffee tin",
+   "shape": "cyl",
+   "x": 10.5,
+   "z": 20.7,
+   "y": 0,
+   "color": "#6b3f25",
+   "look": "ground coffee",
+   "r": 1.4,
+   "h": 2.8
+  },
+  {
+   "id": "coffeeW",
+   "label": "Oat tin",
+   "shape": "cyl",
+   "x": -10.5,
+   "z": -20.7,
+   "y": 0,
+   "color": "#e3c48c",
+   "look": "ground coffee",
+   "r": 1.4,
+   "h": 2.8
+  },
+  {
+   "id": "potE",
+   "label": "Coffee pot",
+   "shape": "cyl",
+   "x": 21.1,
+   "z": -4,
+   "y": 0.6,
+   "color": "#b9c3ca",
+   "look": "steel moka pot, steaming",
+   "r": 2.4,
+   "h": 6
+  },
+  {
+   "id": "potW",
+   "label": "Juice jug",
+   "shape": "cyl",
+   "x": -21.1,
+   "z": 4.0,
+   "y": 0.6,
+   "color": "#ff9d2e",
+   "look": "glass jug full of orange juice",
+   "r": 2.4,
+   "h": 6
+  },
+  {
+   "id": "pothE",
+   "label": "Pot handle",
+   "shape": "box",
+   "x": 17.9,
+   "z": -4,
+   "y": 2.7,
+   "color": "#2f3439",
+   "look": "black handle, a step up to the lid",
+   "w": 1.8,
+   "d": 1.8,
+   "h": 3
+  },
+  {
+   "id": "pothW",
+   "label": "Jug handle",
+   "shape": "box",
+   "x": -17.9,
+   "z": 4.0,
+   "y": 2.7,
+   "color": "#e9642a",
+   "look": "black handle, a step up to the lid",
+   "w": 1.8,
+   "d": 1.8,
+   "h": 3
+  },
+  {
+   "id": "potlE",
+   "label": "Pot lid",
+   "shape": "cyl",
+   "x": 21.1,
+   "z": -4,
+   "y": 6.6,
+   "color": "#2f3439",
+   "look": "lid, flat on top",
+   "r": 2.5,
+   "h": 0.8,
+   "minor": true
+  },
+  {
+   "id": "potlW",
+   "label": "Jug lid",
+   "shape": "cyl",
+   "x": -21.1,
+   "z": 4.0,
+   "y": 6.6,
+   "color": "#e9642a",
+   "look": "lid, flat on top",
+   "r": 2.5,
+   "h": 0.8,
+   "minor": true
+  },
+  {
+   "id": "pan0E",
+   "label": "Pancake",
+   "shape": "cyl",
+   "x": 14.8,
+   "z": -7.4,
+   "y": 0.0,
+   "color": "#b9692a",
+   "look": "thick pancakes, syrup down the side",
+   "r": 2.5,
+   "h": 2.2,
+   "minor": true
+  },
+  {
+   "id": "pan0W",
+   "label": "Waffle",
+   "shape": "cyl",
+   "x": -14.8,
+   "z": 7.4,
+   "y": 0.0,
+   "color": "#b9692a",
+   "look": "thick pancakes, syrup down the side",
+   "r": 2.5,
+   "h": 2.2,
+   "minor": true
+  },
+  {
+   "id": "pan1E",
+   "label": "Pancake tower",
+   "shape": "cyl",
+   "x": 14.8,
+   "z": -7.4,
+   "y": 2.2,
+   "color": "#e9b566",
+   "look": "thick pancakes, syrup down the side",
+   "r": 2.3,
+   "h": 2.2
+  },
+  {
+   "id": "pan1W",
+   "label": "Waffle tower",
+   "shape": "cyl",
+   "x": -14.8,
+   "z": 7.4,
+   "y": 2.2,
+   "color": "#e9b566",
+   "look": "thick pancakes, syrup down the side",
+   "r": 2.3,
+   "h": 2.2
+  },
+  {
+   "id": "cupE",
+   "label": "Egg cup",
+   "shape": "cyl",
+   "x": 12.7,
+   "z": -2.4,
+   "y": 0,
+   "color": "#ffffff",
+   "look": "egg cup with a cracked egg",
+   "r": 1.05,
+   "h": 1.4
+  },
+  {
+   "id": "cupW",
+   "label": "Egg cup",
+   "shape": "cyl",
+   "x": -12.7,
+   "z": 2.4,
+   "y": 0,
+   "color": "#ffd0d8",
+   "look": "egg cup with a cracked egg",
+   "r": 1.05,
+   "h": 1.4
+  },
+  {
+   "id": "jamE",
+   "label": "Jam jar",
+   "shape": "cyl",
+   "x": 15.8,
+   "z": -2.2,
+   "y": 0,
+   "color": "#b3213a",
+   "look": "strawberry jam",
+   "r": 1.1,
+   "h": 2.9
+  },
+  {
+   "id": "jamW",
+   "label": "Berry jam",
+   "shape": "cyl",
+   "x": -15.8,
+   "z": 2.2,
+   "y": 0,
+   "color": "#5a3a9c",
+   "look": "strawberry jam",
+   "r": 1.1,
+   "h": 2.9
+  },
+  {
+   "id": "shakerE",
+   "label": "Sugar shaker",
+   "shape": "cyl",
+   "x": 17.9,
+   "z": -11.6,
+   "y": 0,
+   "color": "#f4f4f4",
+   "look": "glass and steel",
+   "r": 1.25,
+   "h": 4
+  },
+  {
+   "id": "shakerW",
+   "label": "Cinnamon jar",
+   "shape": "cyl",
+   "x": -17.9,
+   "z": 11.6,
+   "y": 0,
+   "color": "#a5572c",
+   "look": "glass and steel",
+   "r": 1.25,
+   "h": 4
+  },
+  {
+   "id": "post0E",
+   "label": "Shelf post",
+   "shape": "cyl",
+   "x": 12.6,
+   "z": -13.7,
+   "y": 0,
+   "color": "#8a5a30",
+   "look": "round post",
+   "r": 0.5,
+   "h": 3.7,
+   "no_stand": true,
+   "minor": true
+  },
+  {
+   "id": "post0W",
+   "label": "Shelf post",
+   "shape": "cyl",
+   "x": -12.6,
+   "z": 13.7,
+   "y": 0,
+   "color": "#3f6f69",
+   "look": "round post",
+   "r": 0.5,
+   "h": 3.7,
+   "no_stand": true,
+   "minor": true
+  },
+  {
+   "id": "post1E",
+   "label": "Shelf post",
+   "shape": "cyl",
+   "x": 24.4,
+   "z": -13.7,
+   "y": 0,
+   "color": "#8a5a30",
+   "look": "round post",
+   "r": 0.5,
+   "h": 3.7,
+   "no_stand": true,
+   "minor": true
+  },
+  {
+   "id": "post1W",
+   "label": "Shelf post",
+   "shape": "cyl",
+   "x": -24.4,
+   "z": 13.7,
+   "y": 0,
+   "color": "#3f6f69",
+   "look": "round post",
+   "r": 0.5,
+   "h": 3.7,
+   "no_stand": true,
+   "minor": true
+  },
+  {
+   "id": "sheetE",
+   "label": "Baking sheet",
+   "shape": "box",
+   "x": 20.4,
+   "z": -18.9,
+   "y": 0,
+   "color": "#7c868d",
+   "look": "leaning baking sheet",
+   "w": 6.4,
+   "d": 0.6,
+   "h": 3.2
+  },
+  {
+   "id": "sheetW",
+   "label": "Chopping board",
+   "shape": "box",
+   "x": -20.4,
+   "z": 18.9,
+   "y": 0,
+   "color": "#a8743f",
+   "look": "board on its side",
+   "w": 6.4,
+   "d": 0.6,
+   "h": 3.2
+  },
+  {
+   "id": "sugarE",
+   "label": "Sugar bowl",
+   "shape": "cyl",
+   "x": 16.1,
+   "z": -15.6,
+   "y": 0,
+   "color": "#9fd0ea",
+   "look": "china bowl",
+   "r": 1.2,
+   "h": 2.9,
+   "minor": true
+  },
+  {
+   "id": "sugarW",
+   "label": "Tea caddy",
+   "shape": "cyl",
+   "x": -16.1,
+   "z": 15.6,
+   "y": 0,
+   "color": "#35684c",
+   "look": "china bowl",
+   "r": 1.2,
+   "h": 2.9,
+   "minor": true
+  },
+  {
+   "id": "mugAE",
+   "label": "Blue mug",
+   "shape": "cyl",
+   "x": 15.5,
+   "z": -19.6,
+   "y": 4.2,
+   "color": "#3c78c8",
+   "look": "mug, full cover at the back",
+   "r": 1.35,
+   "h": 2.8,
+   "minor": true
+  },
+  {
+   "id": "mugAW",
+   "label": "Plate pile",
+   "shape": "cyl",
+   "x": -15.5,
+   "z": 19.6,
+   "y": 4.2,
+   "color": "#f2f2f2",
+   "look": "mug, full cover at the back",
+   "r": 1.35,
+   "h": 2.8,
+   "minor": true
+  },
+  {
+   "id": "mugBE",
+   "label": "Pink mug",
+   "shape": "cyl",
+   "x": 22.3,
+   "z": -19.6,
+   "y": 4.2,
+   "color": "#f08fb0",
+   "look": "mug",
+   "r": 1.35,
+   "h": 2.8,
+   "minor": true
+  },
+  {
+   "id": "mugBW",
+   "label": "Bowl pile",
+   "shape": "cyl",
+   "x": -22.3,
+   "z": 19.6,
+   "y": 4.2,
+   "color": "#ffcf6b",
+   "look": "mug",
+   "r": 1.35,
+   "h": 2.8,
+   "minor": true
+  },
+  {
+   "id": "rackE",
+   "label": "Toast rack",
+   "shape": "box",
+   "x": 13.6,
+   "z": -15.6,
+   "y": 4.2,
+   "color": "#dfe6ea",
+   "look": "wire rack with a crust in it: low cover",
+   "w": 1.1,
+   "d": 2.6,
+   "h": 1.2
+  },
+  {
+   "id": "rackW",
+   "label": "Toast rack",
+   "shape": "box",
+   "x": -13.6,
+   "z": 15.6,
+   "y": 4.2,
+   "color": "#dfe6ea",
+   "look": "wire rack with a crust in it: low cover",
+   "w": 1.1,
+   "d": 2.6,
+   "h": 1.2
+  },
+  {
+   "id": "cube1E",
+   "label": "Sugar cubes",
+   "shape": "box",
+   "x": 10.1,
+   "z": -20.6,
+   "y": 0,
+   "color": "#ffffff",
+   "look": "stack of cubes",
+   "w": 2,
+   "d": 2,
+   "h": 1.4
+  },
+  {
+   "id": "cube1W",
+   "label": "Sugar cubes",
+   "shape": "box",
+   "x": -10.1,
+   "z": 20.6,
+   "y": 0,
+   "color": "#ffffff",
+   "look": "stack of cubes",
+   "w": 2,
+   "d": 2,
+   "h": 1.4
+  },
+  {
+   "id": "cube2E",
+   "label": "Sugar cubes",
+   "shape": "box",
+   "x": 10.4,
+   "z": -17.8,
+   "y": 0,
+   "color": "#f3f0ea",
+   "look": "taller stack",
+   "w": 2,
+   "d": 2,
+   "h": 2.8,
+   "minor": true
+  },
+  {
+   "id": "cube2W",
+   "label": "Sugar cubes",
+   "shape": "box",
+   "x": -10.4,
+   "z": 17.8,
+   "y": 0,
+   "color": "#f3f0ea",
+   "look": "taller stack",
+   "w": 2,
+   "d": 2,
+   "h": 2.8,
+   "minor": true
+  },
+  {
+   "id": "teaAE",
+   "label": "Yoghurt pot",
+   "shape": "cyl",
+   "x": 26.2,
+   "z": -13.2,
+   "y": 0,
+   "color": "#f7b6c8",
+   "look": "yoghurt pot",
+   "r": 1.1,
+   "h": 1.5
+  },
+  {
+   "id": "teaAW",
+   "label": "Yoghurt pot",
+   "shape": "cyl",
+   "x": -26.2,
+   "z": 13.2,
+   "y": 0,
+   "color": "#f7b6c8",
+   "look": "yoghurt pot",
+   "r": 1.1,
+   "h": 1.5
+  },
+  {
+   "id": "teaBE",
+   "label": "Yoghurt tower",
+   "shape": "cyl",
+   "x": 26.3,
+   "z": -16.4,
+   "y": 0,
+   "color": "#f48fab",
+   "look": "two pots stacked",
+   "r": 1.1,
+   "h": 2.9,
+   "minor": true
+  },
+  {
+   "id": "teaBW",
+   "label": "Yoghurt tower",
+   "shape": "cyl",
+   "x": -26.3,
+   "z": 16.4,
+   "y": 0,
+   "color": "#f48fab",
+   "look": "two pots stacked",
+   "r": 1.1,
+   "h": 2.9,
+   "minor": true
+  },
+  {
+   "id": "cerealE",
+   "label": "Cereal box",
+   "shape": "box",
+   "x": 25.6,
+   "z": -21.6,
+   "y": 0,
+   "color": "#f2b632",
+   "look": "tall box with a big sun on it",
+   "w": 3.2,
+   "d": 1.6,
+   "h": 7.5
+  },
+  {
+   "id": "cerealW",
+   "label": "Alarm clock",
+   "shape": "box",
+   "x": -25.6,
+   "z": 21.6,
+   "y": 0,
+   "color": "#e5536b",
+   "look": "tall box clock showing one minute to eight",
+   "w": 3.2,
+   "d": 1.6,
+   "h": 7.5
+  },
+  {
+   "id": "rollE",
+   "label": "Rolled magazine",
+   "shape": "cyl",
+   "x": -6.7,
+   "z": 10.8,
+   "y": 0,
+   "color": "#6fb1c9",
+   "look": "standing roll, full cover",
+   "r": 1.2,
+   "h": 3.8
+  },
+  {
+   "id": "rollW",
+   "label": "Candle",
+   "shape": "cyl",
+   "x": 6.7,
+   "z": -10.8,
+   "y": 0,
+   "color": "#f6e7c4",
+   "look": "standing roll, full cover",
+   "r": 1.2,
+   "h": 3.8
+  },
+  {
+   "id": "crustE",
+   "label": "Dropped toast",
+   "shape": "box",
+   "x": 9.35,
+   "z": 1.6,
+   "y": 0,
+   "color": "#a8652a",
+   "look": "a slice standing on its edge with a bite out: full cover between yard and plate",
+   "w": 1,
+   "d": 3.8,
+   "h": 3.2
+  },
+  {
+   "id": "crustW",
+   "label": "Dropped toast",
+   "shape": "box",
+   "x": -9.35,
+   "z": -1.6,
+   "y": 0,
+   "color": "#a8652a",
+   "look": "a slice standing on its edge with a bite out: full cover between yard and plate",
+   "w": 1,
+   "d": 3.8,
+   "h": 3.2
+  },
+  {
+   "id": "napkinE",
+   "label": "Napkin holder",
+   "shape": "box",
+   "x": 10.6,
+   "z": -12.6,
+   "y": 0,
+   "color": "#c0c8ce",
+   "look": "steel holder with napkins",
+   "w": 3.4,
+   "d": 0.9,
+   "h": 3.6
+  },
+  {
+   "id": "napkinW",
+   "label": "Napkin holder",
+   "shape": "box",
+   "x": -10.6,
+   "z": 12.6,
+   "y": 0,
+   "color": "#c0c8ce",
+   "look": "steel holder with napkins",
+   "w": 3.4,
+   "d": 0.9,
+   "h": 3.6
+  },
+  {
+   "id": "orangeE",
+   "label": "Grapefruit",
+   "shape": "cyl",
+   "x": 25.0,
+   "z": 7.8,
+   "y": 0,
+   "color": "#ff8a4a",
+   "look": "big round fruit, flat on top: full cover beside the lane",
+   "r": 1.3,
+   "h": 2.6
+  },
+  {
+   "id": "orangeW",
+   "label": "Orange",
+   "shape": "cyl",
+   "x": -25.0,
+   "z": -7.8,
+   "y": 0,
+   "color": "#ff9a2b",
+   "look": "big round fruit, flat on top: full cover beside the lane",
+   "r": 1.3,
+   "h": 2.6
+  },
+  {
+   "id": "croiE",
+   "label": "Croissant",
+   "shape": "box",
+   "x": 23.4,
+   "z": 0.9,
+   "y": 0,
+   "color": "#d98e3a",
+   "look": "croissant, low cover",
+   "w": 1.4,
+   "d": 2.4,
+   "h": 1.3
+  },
+  {
+   "id": "croiW",
+   "label": "Croissant",
+   "shape": "box",
+   "x": -23.4,
+   "z": -0.9,
+   "y": 0,
+   "color": "#d98e3a",
+   "look": "croissant, low cover",
+   "w": 1.4,
+   "d": 2.4,
+   "h": 1.3
+  },
+  {
+   "id": "berryE",
+   "label": "Jar of oats",
+   "shape": "cyl",
+   "x": 26.4,
+   "z": -6.9,
+   "y": 0,
+   "color": "#e9d3a2",
+   "look": "narrow jar breaking the long lane",
+   "r": 1.15,
+   "h": 3.4
+  },
+  {
+   "id": "berryW",
+   "label": "Cereal jar",
+   "shape": "cyl",
+   "x": -26.4,
+   "z": 6.9,
+   "y": 0,
+   "color": "#f3b24d",
+   "look": "narrow jar breaking the long lane",
+   "r": 1.15,
+   "h": 3.4
+  },
+  {
+   "id": "patE",
+   "label": "Butter pat",
+   "shape": "box",
+   "x": 7,
+   "z": 7.4,
+   "y": 0,
+   "color": "#ffe27a",
+   "look": "low cover on the bridge",
+   "w": 2,
+   "d": 1.2,
+   "h": 1.2
+  },
+  {
+   "id": "patW",
+   "label": "Butter pat",
+   "shape": "box",
+   "x": -7.0,
+   "z": -7.4,
+   "y": 0,
+   "color": "#ffe27a",
+   "look": "low cover on the bridge",
+   "w": 2,
+   "d": 1.2,
+   "h": 1.2
+  },
+  {
+   "id": "cartonE",
+   "label": "Milk carton",
+   "shape": "box",
+   "x": 5.2,
+   "z": 10.9,
+   "y": 0,
+   "color": "#f5fbff",
+   "look": "small carton, tall cover",
+   "w": 1.6,
+   "d": 1.5,
+   "h": 3.6
+  },
+  {
+   "id": "cartonW",
+   "label": "Juice carton",
+   "shape": "box",
+   "x": -5.2,
+   "z": -10.9,
+   "y": 0,
+   "color": "#ffb648",
+   "look": "small carton, tall cover",
+   "w": 1.6,
+   "d": 1.5,
+   "h": 3.6
+  },
+  {
+   "id": "glassE",
+   "label": "Milk glass",
+   "shape": "cyl",
+   "x": 5.2,
+   "z": -4.3,
+   "y": 0,
+   "color": "#f3f8ff",
+   "look": "tall glass of milk at the rim of the plate: full cover",
+   "r": 1.4,
+   "h": 3.4
+  },
+  {
+   "id": "glassW",
+   "label": "Egg in a cup",
+   "shape": "cyl",
+   "x": -5.2,
+   "z": 4.3,
+   "y": 0,
+   "color": "#ffe3c2",
+   "look": "tall glass of milk at the rim of the plate: full cover",
+   "r": 1.4,
+   "h": 3.4
+  },
+  {
+   "id": "sausE",
+   "label": "Mushroom",
+   "shape": "cyl",
+   "x": 2.6,
+   "z": -1.9,
+   "y": 0,
+   "color": "#d9c3a5",
+   "look": "low cover inside the last ring: duck behind it",
+   "r": 0.8,
+   "h": 1.1
+  },
+  {
+   "id": "sausW",
+   "label": "Sausage end",
+   "shape": "cyl",
+   "x": -2.6,
+   "z": 1.9,
+   "y": 0,
+   "color": "#b5523a",
+   "look": "low cover inside the last ring: duck behind it",
+   "r": 0.8,
+   "h": 1.1
+  }
+ ],
+ "zones": [
+  {
+   "id": "egg",
+   "label": "Fried egg",
+   "shape": "cyl",
+   "x": 0,
+   "z": 0,
+   "r": 4.5,
+   "y": 0.02,
+   "effect": "picture on the plate: where the last ring ends",
+   "color": "#ffe08a",
+   "minor": true
+  },
+  {
+   "id": "matE",
+   "label": "Gingham mat",
+   "shape": "box",
+   "x": 18.0,
+   "z": -0.2,
+   "w": 14,
+   "d": 14.5,
+   "y": 0.02,
+   "effect": "decoration",
+   "color": "#e58b84",
+   "minor": true
+  },
+  {
+   "id": "matW",
+   "label": "Dotted mat",
+   "shape": "box",
+   "x": -18.0,
+   "z": 0.2,
+   "w": 14,
+   "d": 14.5,
+   "y": 0.02,
+   "effect": "decoration",
+   "color": "#7fb6d6",
+   "minor": true
+  },
+  {
+   "id": "landE",
+   "label": "Shelf landing",
+   "shape": "cyl",
+   "x": 17.0,
+   "z": -15.6,
+   "r": 2.6,
+   "y": 4.22,
+   "effect": "landing mark of the other toaster's far toast (until 19.5 s); crumb burst 20 damage, push 4 m outward",
+   "color": "#ff7a1a"
+  },
+  {
+   "id": "plandE",
+   "label": "Plate landing",
+   "shape": "cyl",
+   "x": 3.4,
+   "z": 3.2,
+   "r": 2.2,
+   "y": 0.05,
+   "effect": "landing mark of this side's plate toast, and of both slices after 19.5 s; crumb burst 20 damage, push 2 m, always towards the middle of the plate",
+   "color": "#ff7a1a"
+  },
+  {
+   "id": "corkE",
+   "label": "Coaster top",
+   "shape": "cyl",
+   "x": 27.1,
+   "z": 2.6,
+   "r": 3.8,
+   "y": 0.03,
+   "effect": "decoration",
+   "color": "#9c6b3c",
+   "minor": true
+  },
+  {
+   "id": "cressE",
+   "label": "Cress box",
+   "shape": "box",
+   "x": 28.1,
+   "z": 2.6,
+   "w": 3.4,
+   "d": 4.4,
+   "y": 0,
+   "h": 2.3,
+   "effect": "soft cover: walk through it, it only hides you",
+   "color": "#4fae3c"
+  },
+  {
+   "id": "landW",
+   "label": "Shelf landing",
+   "shape": "cyl",
+   "x": -17.0,
+   "z": 15.6,
+   "r": 2.6,
+   "y": 4.22,
+   "effect": "landing mark of the other toaster's far toast (until 19.5 s); crumb burst 20 damage, push 4 m outward",
+   "color": "#ff7a1a"
+  },
+  {
+   "id": "plandW",
+   "label": "Plate landing",
+   "shape": "cyl",
+   "x": -3.4,
+   "z": -3.2,
+   "r": 2.2,
+   "y": 0.05,
+   "effect": "landing mark of this side's plate toast, and of both slices after 19.5 s; crumb burst 20 damage, push 2 m, always towards the middle of the plate",
+   "color": "#ff7a1a"
+  },
+  {
+   "id": "corkW",
+   "label": "Coaster top",
+   "shape": "cyl",
+   "x": -27.1,
+   "z": -2.6,
+   "r": 3.8,
+   "y": 0.03,
+   "effect": "decoration",
+   "color": "#5f8fae",
+   "minor": true
+  },
+  {
+   "id": "cressW",
+   "label": "Parsley pot",
+   "shape": "box",
+   "x": -28.1,
+   "z": -2.6,
+   "w": 3.4,
+   "d": 4.4,
+   "y": 0,
+   "h": 2.3,
+   "effect": "soft cover: walk through it, it only hides you",
+   "color": "#4fae3c"
+  },
+  {
+   "id": "dialE",
+   "label": "Toaster dial",
+   "shape": "box",
+   "x": 12.15,
+   "z": 19.6,
+   "w": 0.3,
+   "d": 1.5,
+   "y": 3.4,
+   "h": 1.5,
+   "effect": "sign on the lever end, facing the other counter: full ring and a slice picture = ready; five tick marks fill up while it cools",
+   "color": "#7dff9a",
+   "minor": true
+  },
+  {
+   "id": "dialinE",
+   "label": "Crumb tray lamp",
+   "shape": "box",
+   "x": 18.5,
+   "z": 20.25,
+   "w": 2.4,
+   "d": 0.3,
+   "y": 1.2,
+   "h": 1,
+   "effect": "the same sign, big, on the back wall under the toaster",
+   "color": "#7dff9a",
+   "minor": true
+  },
+  {
+   "id": "dialW",
+   "label": "Toaster dial",
+   "shape": "box",
+   "x": -12.15,
+   "z": -19.6,
+   "w": 0.3,
+   "d": 1.5,
+   "y": 3.4,
+   "h": 1.5,
+   "effect": "sign on the lever end, facing the other counter: full ring and a slice picture = ready; five tick marks fill up while it cools",
+   "color": "#7dff9a",
+   "minor": true
+  },
+  {
+   "id": "dialinW",
+   "label": "Crumb tray lamp",
+   "shape": "box",
+   "x": -18.5,
+   "z": -20.25,
+   "w": 2.4,
+   "d": 0.3,
+   "y": 1.2,
+   "h": 1,
+   "effect": "the same sign, big, on the back wall under the toaster",
+   "color": "#7dff9a",
+   "minor": true
+  }
+ ],
+ "links": [
+  {
+   "label": "Red far toast",
+   "how": "pad",
+   "from_xyz": [
+    18.5,
+    18.8,
+    5.4
+   ],
+   "to_xyz": [
+    -17.0,
+    15.6,
+    4.2
+   ],
+   "seconds": 1.8
+  },
+  {
+   "label": "Red plate toast",
+   "how": "pad",
+   "from_xyz": [
+    18.5,
+    15.2,
+    5.4
+   ],
+   "to_xyz": [
+    3.4,
+    3.2,
+    0
+   ],
+   "seconds": 1.4
+  },
+  {
+   "label": "Mint far toast",
+   "how": "pad",
+   "from_xyz": [
+    -18.5,
+    -18.8,
+    5.4
+   ],
+   "to_xyz": [
+    17.0,
+    -15.6,
+    4.2
+   ],
+   "seconds": 1.8
+  },
+  {
+   "label": "Mint plate toast",
+   "how": "pad",
+   "from_xyz": [
+    -18.5,
+    -15.2,
+    5.4
+   ],
+   "to_xyz": [
+    -3.4,
+    -3.2,
+    0
+   ],
+   "seconds": 1.4
+  }
+ ],
+ "states": [
+  {
+   "name": "Red toaster popped (toast stands up, then sinks back while it cools)",
+   "hide": [],
+   "show": [],
+   "dy": {
+    "toastFE": 2.0,
+    "toastPE": 2.0
+   },
+   "move": {}
+  },
+  {
+   "name": "Mint toaster popped (toast stands up, then sinks back while it cools)",
+   "hide": [],
+   "show": [],
+   "dy": {
+    "toastFW": 2.0,
+    "toastPW": 2.0
+   },
+   "move": {}
+  }
+ ],
+ "gimmick": {
+  "name": "The two toasters",
+  "what": "Each counter has a giant toaster with two slices. Stand on a slice, or hit the yellow lever with food, and both slices of that toaster pop after 1.8 s. The brown FAR toast throws you 36 m over the drop on to the high shelf of the other counter. The white PLATE toast throws you into the middle. You pick by choosing your slice, and step off to stay. Where a slice points, a burst of crumbs lands with the toast (rider or not): whoever stands on the mark is hurt a little and pushed. From 19.5 s on, when the soap is near the shelves, both slices throw to the plate.",
+  "trigger": "Any Titan standing on a slice for 0.4 s, or any food hitting the lever knob (from the front, either side or above, from up to 40 m). Both start the same toaster. Each toaster has its own clock and wait.",
+  "parts": [
+   "tbodyE",
+   "toastFE",
+   "toastPE",
+   "leverE",
+   "dialE",
+   "dialinE",
+   "tbodyW",
+   "toastFW",
+   "toastPW",
+   "leverW",
+   "dialW",
+   "dialinW",
+   "landE",
+   "landW",
+   "plandE",
+   "plandW"
+  ],
+  "timetable": {
+   "first": 5,
+   "warn": 1.8,
+   "on": 1.8,
+   "off": 5
+  },
+  "telegraph": "The toaster ticks faster and faster and shakes; smoke curls out of the slots; the slices sink 0.3 m. At the same time a toast-shaped outline is drawn at both landing places with crumbs trickling on it, and a dotted arc joins slot and landing. POP is a loud spring and a bell. Ready or not shows three ways: slices flat = ready, standing 2 m up = cooling; the dial on the lever end, facing the gap, fills five tick marks; and the same dial hangs big on the back wall of the crumb tray. At 19.5 s the long arrow on the brown slice folds round into a plate picture with a clack.",
+  "advantage": [
+   "The sniper on a shelf shoots the lever 26 m away while someone stands on the wrong slice: they fly in a known arc, an easy long-range shot.",
+   "The brawler without long-range food takes the far toast straight on to the sniper: the crumb burst pushes the sniper off the shelf and the fight is short range at once.",
+   "Anyone losing on a counter pops out: a 36 m escape in under 2 s, and nobody can take the same toaster after you for 5 s.",
+   "The trapper hits the lever from the bridge with nobody on the toast: the burst shoves everyone at the plate mark together towards the middle, at mid range, just right for a soda or a tomato.",
+   "Jelly or a banana peel laid on the landing mark before the pop: the rider lands in it. The one who waits wins the landing."
+  ],
+  "counter": "The marks light up at the first tick, over 3 s before the landing: step 3 m aside and throw as they land. Hit the lever early to waste the toaster (5 s wait). Food hits riders in the air, best from the tall can right under the arc. A shove off the slice before the pop leaves them behind.",
+  "risk": "In the air you cannot steer or dodge, only throw; everyone heard the bell. The shelf you land on is narrow and has an open front: a shove puts you down among the others. Late riders stand in the soap while it ticks.",
+  "online": "The toaster sends one small message: which toaster, start time. Every screen works out warning, pop, arc, landing burst and cooling from it. Who stood on a slice at the pop is decided by each player's own game, as launch pads do now. If two triggers arrive, the earliest time wins. Whether the far slice goes to the shelf or the plate depends only on the start time (before or after 19.5 s).",
+  "fallback": "Toasters stay cold: they are still the big central cover of each corner, with a tunnel below and a lookout on top. Two bridges, the can runs and both shelves work on foot.",
+  "numbers": {
+   "burst_damage": 20,
+   "burst_radius": 3,
+   "burst_push_shelf_m": 4,
+   "burst_push_plate_m": 2,
+   "burst_push_plate_direction": "always towards (0,0)",
+   "rider_damage": 0,
+   "far_flight_s": 1.8,
+   "far_apex_above_slice_m": 7.5,
+   "far_apex_y_m": 12.9,
+   "plate_flight_s": 1.4,
+   "plate_apex_above_slice_m": 2.6,
+   "plate_apex_y_m": 8.0,
+   "slice_rise_s": 0.4,
+   "stand_to_start_s": 0.4,
+   "reset_s": 5,
+   "far_last_start_s": 19.5,
+   "plate_last_start_s": 31,
+   "soap_rule": "Starts up to 19.5 s: far slice to the shelf (landing at 23.1 s at the latest; the mark stays dry until 24.1 s). Starts from 19.5 to 31 s: both slices to the plate. After 31 s the toaster is cold. The lever still works when the soap is over it (from 25.7 s): shoot it from a bridge or the near edge of the plate. Soap hurts at any height, so a rider up there pays for the wait."
+  }
+ },
+ "spawns4": [
+  [
+   23.5,
+   10.5,
+   0
+  ],
+  [
+   -23.5,
+   -10.5,
+   0
+  ],
+  [
+   21.1,
+   -11.7,
+   0
+  ],
+  [
+   -21.1,
+   11.7,
+   0
+  ]
+ ],
+ "spawns2": [
+  [
+   24.1,
+   -9.5,
+   0
+  ],
+  [
+   -24.1,
+   9.5,
+   0
+  ]
+ ],
+ "food": [
+  {
+   "id": "f_toastE",
+   "x": 23.5,
+   "z": 5.5,
+   "y": 0,
+   "tier": "common",
+   "refill": 9,
+   "why": "starter food beside the toaster-side start"
+  },
+  {
+   "id": "f_toastW",
+   "x": -23.5,
+   "z": -5.5,
+   "y": 0,
+   "tier": "common",
+   "refill": 9,
+   "why": "starter food beside the toaster-side start"
+  },
+  {
+   "id": "f_potE",
+   "x": 24.8,
+   "z": -8.4,
+   "y": 0,
+   "tier": "common",
+   "refill": 9,
+   "only": [
+    "carrot",
+    "tomato"
+   ],
+   "why": "starter food beside the shelf-side start: run to the sugar cubes and shoot the lever across the cans by 4 s"
+  },
+  {
+   "id": "f_potW",
+   "x": -24.8,
+   "z": 8.4,
+   "y": 0,
+   "tier": "common",
+   "refill": 9,
+   "only": [
+    "carrot",
+    "tomato"
+   ],
+   "why": "starter food beside the shelf-side start: run to the sugar cubes and shoot the lever across the cans by 4 s"
+  },
+  {
+   "id": "f_edgeE",
+   "x": 12.1,
+   "z": -0.1,
+   "y": 0,
+   "tier": "common",
+   "refill": 9,
+   "why": "feeds the yard fights, seen from the plate"
+  },
+  {
+   "id": "f_edgeW",
+   "x": -12.1,
+   "z": 0.1,
+   "y": 0,
+   "tier": "common",
+   "refill": 9,
+   "why": "feeds the yard fights, seen from the plate"
+  },
+  {
+   "id": "f_doorE",
+   "x": 10.8,
+   "z": 9.2,
+   "y": 0,
+   "tier": "common",
+   "refill": 9,
+   "why": "where the bridge meets the counter: whoever crosses gets ammo"
+  },
+  {
+   "id": "f_doorW",
+   "x": -10.8,
+   "z": -9.2,
+   "y": 0,
+   "tier": "common",
+   "refill": 9,
+   "why": "where the bridge meets the counter: whoever crosses gets ammo"
+  },
+  {
+   "id": "f_underE",
+   "x": 21.3,
+   "z": -16.5,
+   "y": 0,
+   "tier": "common",
+   "refill": 12,
+   "only": [
+    "grapes",
+    "blueberry",
+    "cheese",
+    "jelly"
+   ],
+   "why": "close-up food in the close-up pocket"
+  },
+  {
+   "id": "f_underW",
+   "x": -21.3,
+   "z": 16.5,
+   "y": 0,
+   "tier": "common",
+   "refill": 12,
+   "only": [
+    "grapes",
+    "blueberry",
+    "cheese",
+    "jelly"
+   ],
+   "why": "close-up food in the close-up pocket"
+  },
+  {
+   "id": "f_trayE",
+   "x": 18.8,
+   "z": 16.8,
+   "y": 0,
+   "tier": "common",
+   "refill": 12,
+   "only": [
+    "jelly",
+    "soda",
+    "blueberry",
+    "tomato"
+   ],
+   "why": "under the toaster: jelly for the landing mark, soda to clear the toast above"
+  },
+  {
+   "id": "f_trayW",
+   "x": -18.8,
+   "z": -16.8,
+   "y": 0,
+   "tier": "common",
+   "refill": 12,
+   "only": [
+    "jelly",
+    "soda",
+    "blueberry",
+    "tomato"
+   ],
+   "why": "under the toaster: jelly for the landing mark, soda to clear the toast above"
+  },
+  {
+   "id": "f_shelfE",
+   "x": 20.9,
+   "z": -17.4,
+   "y": 4.2,
+   "tier": "common",
+   "refill": 14,
+   "only": [
+    "carrot",
+    "tomato",
+    "banana"
+   ],
+   "why": "a rider lands beside one bite, not the best one"
+  },
+  {
+   "id": "f_shelfW",
+   "x": -20.9,
+   "z": 17.4,
+   "y": 4.2,
+   "tier": "common",
+   "refill": 14,
+   "only": [
+    "carrot",
+    "tomato",
+    "banana"
+   ],
+   "why": "a rider lands beside one bite, not the best one"
+  },
+  {
+   "id": "f_canE",
+   "x": -3.3,
+   "z": -17.0,
+   "y": 2.4,
+   "tier": "common",
+   "refill": 14,
+   "only": [
+    "carrot",
+    "cucumber"
+   ],
+   "bots": false,
+   "why": "not for bots (they do not jump over the drop): long-range food at the riskiest spot: cans over the drop, under the flying toast"
+  },
+  {
+   "id": "f_canW",
+   "x": 3.3,
+   "z": 17.0,
+   "y": 2.4,
+   "tier": "common",
+   "refill": 14,
+   "only": [
+    "carrot",
+    "cucumber"
+   ],
+   "bots": false,
+   "why": "not for bots (they do not jump over the drop): long-range food at the riskiest spot: cans over the drop, under the flying toast"
+  },
+  {
+   "id": "p_plate",
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "tier": "power",
+   "refill": 20,
+   "only": [
+    "watermelon",
+    "pineapple",
+    "cucumber"
+   ],
+   "why": "pulls everyone to the plate"
+  },
+  {
+   "id": "p_stackE",
+   "x": 14.8,
+   "z": -7.4,
+   "y": 4.4,
+   "tier": "power",
+   "refill": 20,
+   "only": [
+    "pineapple",
+    "cookie",
+    "chili"
+   ],
+   "why": "top of the pancakes: three hops, seen from both bridges"
+  },
+  {
+   "id": "p_stackW",
+   "x": -14.8,
+   "z": 7.4,
+   "y": 4.4,
+   "tier": "power",
+   "refill": 20,
+   "only": [
+    "pineapple",
+    "cookie",
+    "chili"
+   ],
+   "why": "top of the pancakes: three hops, seen from both bridges"
+  },
+  {
+   "id": "u_binE",
+   "x": 14.3,
+   "z": 3.3,
+   "y": 0,
+   "tier": "utensil",
+   "refill": 24,
+   "why": "in the bread bin: two open ends, a fight in a tunnel"
+  },
+  {
+   "id": "u_binW",
+   "x": -14.3,
+   "z": -3.3,
+   "y": 0,
+   "tier": "utensil",
+   "refill": 24,
+   "why": "in the bread bin: two open ends, a fight in a tunnel"
+  },
+  {
+   "id": "h_midE",
+   "x": 0.0,
+   "z": 9.4,
+   "y": 0,
+   "tier": "heal",
+   "refill": 22,
+   "why": "middle of each bridge: healing costs cover"
+  },
+  {
+   "id": "h_midW",
+   "x": 0.0,
+   "z": -9.4,
+   "y": 0,
+   "tier": "heal",
+   "refill": 22,
+   "why": "middle of each bridge: healing costs cover"
+  }
+ ],
+ "foodWeights": {
+  "tomato": 15,
+  "carrot": 13,
+  "banana": 14,
+  "blueberry": 11,
+  "soda": 10,
+  "jelly": 11,
+  "chili": 2,
+  "cheese": 6,
+  "grapes": 5,
+  "cookie": 4,
+  "cucumber": 4,
+  "pineapple": 3,
+  "watermelon": 2
+ },
+ "featuredFoods": [
+  {
+   "food": "jelly",
+   "why": "Laid on a landing mark it holds the rider for a moment; on the counter it helps you up to the toaster top."
+  },
+  {
+   "food": "banana",
+   "why": "A peel on the landing mark trips whoever flies in. Thrown, it comes back along the arc; eaten, it pays for a flight through the soap."
+  },
+  {
+   "food": "soda",
+   "why": "Its blast clears the slices, pushes campers off the shelf and carries you from the plate towards a bridge."
+  }
+ ],
+ "utensils": [
+  "toaster",
+  "spatula",
+  "knife",
+  "mixer",
+  "whisk",
+  "blender",
+  "peeler"
+ ],
+ "spots": {
+  "hide": [
+   {
+    "label": "Crumb tray (under red toaster)",
+    "at": [
+     21.5,
+     18.6,
+     0
+    ],
+    "why": "Roof, two open ends and a door in the front. You hear the toast tick above you. Splash and bounces come in from three sides."
+   },
+   {
+    "label": "Crumb tray (under mint toaster)",
+    "at": [
+     -21.5,
+     -18.6,
+     0
+    ],
+    "why": "Roof, two open ends and a door in the front. You hear the toast tick above you. Splash and bounces come in from three sides."
+   },
+   {
+    "label": "Bread bin",
+    "at": [
+     17.8,
+     3.2,
+     0
+    ],
+    "why": "Roof and two sides, both ends open, the loaf heel hides you from the plate. A rolling watermelon clears it."
+   },
+   {
+    "label": "Lunch box",
+    "at": [
+     -17.8,
+     -3.2,
+     0
+    ],
+    "why": "Roof and two sides, both ends open, the loaf heel hides you from the plate. A rolling watermelon clears it."
+   },
+   {
+    "label": "Behind the baking sheet",
+    "at": [
+     21.1,
+     -20.7,
+     0
+    ],
+    "why": "Under the shelf, out at both sides; a soda behind you pushes you towards the drop."
+   },
+   {
+    "label": "Behind the chopping board",
+    "at": [
+     -21.1,
+     20.7,
+     0
+    ],
+    "why": "Under the shelf, out at both sides; a soda behind you pushes you towards the drop."
+   },
+   {
+    "label": "Cress box",
+    "at": [
+     27.9,
+     2.6,
+     0
+    ],
+    "soft": true,
+    "why": "Walk-through green beside the window lane: wait for the one who runs past."
+   },
+   {
+    "label": "Parsley pot",
+    "at": [
+     -27.9,
+     -2.6,
+     0
+    ],
+    "soft": true,
+    "why": "Walk-through green beside the window lane: wait for the one who runs past."
+   }
+  ],
+  "run": [
+   {
+    "label": "The morning rush",
+    "path": [
+     [
+      10.5,
+      9.1,
+      0
+     ],
+     [
+      14.0,
+      9,
+      0
+     ],
+     [
+      18.0,
+      6.7,
+      0
+     ],
+     [
+      23.2,
+      5.9,
+      0
+     ],
+     [
+      25.7,
+      4,
+      0
+     ],
+     [
+      25.4,
+      -1,
+      0
+     ],
+     [
+      25.1,
+      -4,
+      0
+     ],
+     [
+      23.7,
+      -6.7,
+      0
+     ],
+     [
+      23.0,
+      -11.5,
+      0
+     ],
+     [
+      22.0,
+      -16.3,
+      0
+     ],
+     [
+      17.6,
+      -17.7,
+      0
+     ],
+     [
+      14.0,
+      -17.6,
+      0
+     ],
+     [
+      13.9,
+      -12.5,
+      0
+     ],
+     [
+      12.3,
+      -10.9,
+      0
+     ],
+     [
+      10.4,
+      -9.6,
+      0
+     ],
+     [
+      6.7,
+      -8.6,
+      0
+     ],
+     [
+      0,
+      -8.8,
+      0
+     ],
+     [
+      -7,
+      -9.05,
+      0
+     ],
+     [
+      -10.5,
+      -9.1,
+      0
+     ],
+     [
+      -14.0,
+      -9,
+      0
+     ],
+     [
+      -18.0,
+      -6.7,
+      0
+     ],
+     [
+      -23.2,
+      -5.9,
+      0
+     ],
+     [
+      -25.7,
+      -4,
+      0
+     ],
+     [
+      -25.4,
+      1,
+      0
+     ],
+     [
+      -25.1,
+      4,
+      0
+     ],
+     [
+      -23.7,
+      6.7,
+      0
+     ],
+     [
+      -23.0,
+      11.5,
+      0
+     ],
+     [
+      -22.0,
+      16.3,
+      0
+     ],
+     [
+      -17.6,
+      17.7,
+      0
+     ],
+     [
+      -14.0,
+      17.6,
+      0
+     ],
+     [
+      -13.9,
+      12.5,
+      0
+     ],
+     [
+      -12.3,
+      10.9,
+      0
+     ],
+     [
+      -10.4,
+      9.6,
+      0
+     ],
+     [
+      -6.7,
+      8.6,
+      0
+     ],
+     [
+      0,
+      8.8,
+      0
+     ],
+     [
+      7,
+      9.05,
+      0
+     ],
+     [
+      10.5,
+      9.1,
+      0
+     ]
+    ],
+    "why": "One loop round both counters and over both bridges: past the cress, behind the pot, under the shelf. Every 10 m a corner breaks the view."
+   },
+   {
+    "label": "Toaster tunnel lap",
+    "path": [
+     [
+      10.6,
+      -5,
+      0
+     ],
+     [
+      10.8,
+      -1,
+      0
+     ],
+     [
+      11.1,
+      4.5,
+      0
+     ],
+     [
+      11.0,
+      10,
+      0
+     ],
+     [
+      11.9,
+      14.9,
+      0
+     ],
+     [
+      18.5,
+      16.8,
+      0
+     ],
+     [
+      25.9,
+      16.8,
+      0
+     ],
+     [
+      25.7,
+      12,
+      0
+     ],
+     [
+      23.7,
+      10.6,
+      0
+     ],
+     [
+      22.3,
+      8,
+      0
+     ],
+     [
+      22.9,
+      5.8,
+      0
+     ],
+     [
+      25.6,
+      4,
+      0
+     ],
+     [
+      25.4,
+      -1,
+      0
+     ]
+    ],
+    "why": "Down the inner edge, straight through the crumb tray, back up the window lane: lose a hunter in the dark."
+   },
+   {
+    "label": "Toaster tunnel lap (mint)",
+    "path": [
+     [
+      -10.6,
+      5.0,
+      0
+     ],
+     [
+      -10.8,
+      1.0,
+      0
+     ],
+     [
+      -11.1,
+      -4.5,
+      0
+     ],
+     [
+      -11.0,
+      -10.0,
+      0
+     ],
+     [
+      -11.9,
+      -14.9,
+      0
+     ],
+     [
+      -18.5,
+      -16.8,
+      0
+     ],
+     [
+      -25.9,
+      -16.8,
+      0
+     ],
+     [
+      -25.7,
+      -12.0,
+      0
+     ],
+     [
+      -23.7,
+      -10.6,
+      0
+     ],
+     [
+      -22.3,
+      -8.0,
+      0
+     ],
+     [
+      -22.9,
+      -5.8,
+      0
+     ],
+     [
+      -25.6,
+      -4.0,
+      0
+     ],
+     [
+      -25.4,
+      1.0,
+      0
+     ]
+    ],
+    "why": "Down the inner edge, straight through the crumb tray, back up the window lane: lose a hunter in the dark."
+   }
+  ],
+  "snipe": [
+   {
+    "label": "Mug shelf",
+    "at": [
+     14.4,
+     -17,
+     4.2
+    ],
+    "ways_up": 4,
+    "beaten_by": "Steps at both ends, a hop from the pancakes, and the other toaster drops people right behind you. Hit that lever yourself and you call them in."
+   },
+   {
+    "label": "Dish shelf",
+    "at": [
+     -14.4,
+     17.0,
+     4.2
+    ],
+    "ways_up": 4,
+    "beaten_by": "Steps at both ends, a hop from the pancakes, and the other toaster drops people right behind you. Hit that lever yourself and you call them in."
+   },
+   {
+    "label": "Red toaster top",
+    "at": [
+     14.1,
+     17,
+     5.5
+    ],
+    "ways_up": 3,
+    "beaten_by": "One hit on the lever starts the toast under you: leave, or fly. No cover while the toast is down."
+   },
+   {
+    "label": "Mint toaster top",
+    "at": [
+     -14.1,
+     -17.0,
+     5.5
+    ],
+    "ways_up": 3,
+    "beaten_by": "One hit on the lever starts the toast under you: leave, or fly. No cover while the toast is down."
+   },
+   {
+    "label": "Bean can",
+    "at": [
+     -3.3,
+     -17,
+     2.4
+    ],
+    "ways_up": 2,
+    "beaten_by": "A drop all round: any shove wins. No cover, one bite of food, and both shelves and toasters look down on it."
+   },
+   {
+    "label": "Pea can",
+    "at": [
+     3.3,
+     17.0,
+     2.4
+    ],
+    "ways_up": 2,
+    "beaten_by": "A drop all round: any shove wins. No cover, one bite of food, and both shelves and toasters look down on it."
+   }
+  ],
+  "jump": [
+   {
+    "label": "Butter to toast",
+    "path": [
+     [
+      20.9,
+      3.4,
+      1.4
+     ],
+     [
+      17.7,
+      3.6,
+      3.3
+     ],
+     [
+      17.7,
+      10.9,
+      3.9
+     ],
+     [
+      17.7,
+      13.4,
+      5.5
+     ],
+     [
+      18.5,
+      18.8,
+      5.4
+     ]
+    ],
+    "leads_to": "The top of the toaster, without using the front steps: pick a slice and fly."
+   },
+   {
+    "label": "Cream cheese to toast",
+    "path": [
+     [
+      -20.9,
+      -3.4,
+      1.4
+     ],
+     [
+      -17.7,
+      -3.6,
+      3.3
+     ],
+     [
+      -17.7,
+      -10.9,
+      3.9
+     ],
+     [
+      -17.7,
+      -13.4,
+      5.5
+     ],
+     [
+      -18.5,
+      -18.8,
+      5.4
+     ]
+    ],
+    "leads_to": "The top of the toaster, without using the front steps: pick a slice and fly."
+   },
+   {
+    "label": "Egg cup to pot lid",
+    "path": [
+     [
+      12.7,
+      -2.4,
+      1.4
+     ],
+     [
+      15.8,
+      -2.2,
+      2.9
+     ],
+     [
+      14.8,
+      -7.4,
+      4.4
+     ],
+     [
+      17.5,
+      -4,
+      5.7
+     ],
+     [
+      21.1,
+      -4,
+      7.4
+     ],
+     [
+      21.1,
+      -5.6,
+      7.4
+     ],
+     [
+      21.1,
+      -14.4,
+      4.2
+     ]
+    ],
+    "leads_to": "The power food on the pancakes, up the handle, the highest lid on the map, then a glide down on to the shelf."
+   },
+   {
+    "label": "Egg cup to jug lid",
+    "path": [
+     [
+      -12.7,
+      2.4,
+      1.4
+     ],
+     [
+      -15.8,
+      2.2,
+      2.9
+     ],
+     [
+      -14.8,
+      7.4,
+      4.4
+     ],
+     [
+      -17.5,
+      4.0,
+      5.7
+     ],
+     [
+      -21.1,
+      4.0,
+      7.4
+     ],
+     [
+      -21.1,
+      5.6,
+      7.4
+     ],
+     [
+      -21.1,
+      14.4,
+      4.2
+     ]
+    ],
+    "leads_to": "The power food on the pancakes, up the handle, the highest lid on the map, then a glide down on to the shelf."
+   },
+   {
+    "label": "The can run (north)",
+    "path": [
+     [
+      10.4,
+      -17.8,
+      2.8
+     ],
+     [
+      3.3,
+      -17,
+      0.6
+     ],
+     [
+      -3.3,
+      -17,
+      2.4
+     ],
+     [
+      -10.2,
+      -16.6,
+      1.3
+     ]
+    ],
+    "leads_to": "A third way over the drop with a long-range food in the middle: the fast way to the mint toaster."
+   },
+   {
+    "label": "The can run (south)",
+    "path": [
+     [
+      -10.4,
+      17.8,
+      2.8
+     ],
+     [
+      -3.3,
+      17,
+      0.6
+     ],
+     [
+      3.3,
+      17,
+      2.4
+     ],
+     [
+      10.2,
+      16.6,
+      1.3
+     ]
+    ],
+    "leads_to": "The same on the other side: the fast way to the red toaster."
+   },
+   {
+    "label": "Tins to the lever end",
+    "path": [
+     [
+      10.2,
+      16.6,
+      1.3
+     ],
+     [
+      10.5,
+      20.7,
+      2.8
+     ],
+     [
+      13.0,
+      19.5,
+      5.5
+     ],
+     [
+      18.5,
+      18.8,
+      5.4
+     ]
+    ],
+    "leads_to": "The far toast in three hops from the bridge."
+   },
+   {
+    "label": "Tins to the lever end (mint)",
+    "path": [
+     [
+      -10.2,
+      -16.6,
+      1.3
+     ],
+     [
+      -10.5,
+      -20.7,
+      2.8
+     ],
+     [
+      -13.0,
+      -19.5,
+      5.5
+     ],
+     [
+      -18.5,
+      -18.8,
+      5.4
+     ]
+    ],
+    "leads_to": "The far toast in three hops from the bridge."
+   }
+  ]
+ },
+ "ranges": {
+  "short": {
+   "where": "Crumb tray, bread bin and the space under the shelf",
+   "from": [
+    15.0,
+    16.8,
+    0
+   ],
+   "to": [
+    21.0,
+    16.8,
+    0
+   ],
+   "who_wins": "grapes, blueberry, cheese, jelly",
+   "how_to_beat": "Do not go in: splash at a mouth, or start the toaster and land behind them."
+  },
+  "mid": {
+   "where": "The yards round the pot, and plate against bridge ends",
+   "from": [
+    10.1,
+    6.4,
+    0
+   ],
+   "to": [
+    0,
+    1.6,
+    0
+   ],
+   "who_wins": "tomato, banana, soda, cookie",
+   "how_to_beat": "Break the view behind pancakes, honey jar or bread bin and come back from the other side; 5-8 m between covers."
+  },
+  "long": {
+   "where": "Shelf to toaster over the drop (29 m), and the two bridges end to end",
+   "from": [
+    14.4,
+    -17,
+    4.2
+   ],
+   "to": [
+    -14.1,
+    -17,
+    5.5
+   ],
+   "who_wins": "carrot, cucumber",
+   "how_to_beat": "Cans, cartons and toaster legs give cover; cross under the shelf; or fly on to the sniper."
+  }
+ },
+ "soap": {
+  "x": 0,
+  "z": 0,
+  "start": 42,
+  "why": "The plate is solid, flat and equally far from all. The ring starts just outside the counters, so each toaster has time for up to three far flights before the shelves get wet at about 24 s. Then the toasters only throw to the plate, and the last pop (started by 31 s) lands while the whole plate is still dry."
+ },
+ "callouts": [
+  {
+   "label": "Red toaster",
+   "x": 18.5,
+   "z": 24.8
+  },
+  {
+   "label": "Mint toaster",
+   "x": -18.5,
+   "z": -23.6
+  },
+  {
+   "label": "Mug shelf",
+   "x": 18.5,
+   "z": -23.6
+  },
+  {
+   "label": "Dish shelf",
+   "x": -18.5,
+   "z": 24.8
+  },
+  {
+   "label": "The Plate",
+   "x": 0,
+   "z": -5.2
+  },
+  {
+   "label": "Paper bridge",
+   "x": 0,
+   "z": 13.1
+  },
+  {
+   "label": "Breadboard",
+   "x": 0,
+   "z": -12.2
+  },
+  {
+   "label": "Coffee pot",
+   "x": 27.6,
+   "z": -3.3
+  },
+  {
+   "label": "Juice jug",
+   "x": -27.6,
+   "z": 4.7
+  },
+  {
+   "label": "Cans",
+   "x": 0,
+   "z": -20.6
+  }
+ ],
+ "how_to_win": [
+  "Look at the slices or the dial: standing up means the toaster is cooling. Flat means it can fire.",
+  "Keep one carrot or tomato for the lever. It is worth more than a hit.",
+  "Never land and stand still. Dash off the mark at once.",
+  "Lay jelly or a peel on the landing mark when you hear the other toaster tick.",
+  "Starting by the shelf? Grab the carrot, hop on the sugar cubes and shoot the lever before they are ready to fly."
+ ],
+ "a_round": "0 s: four starts behind jars. 1 s: you start by the mug shelf and grab a carrot. 4 s: you are up on the sugar cubes, looking over the cans at the mint toaster; a bot climbs it. 5 s: it stands on the brown toast, tick tick. 6.8 s: POP, it sails over the cans; you hit it in the air. 8.6 s: it lands on the mug shelf; you hop up beside it and finish it with grapes. 13 s: a rival snipes from the dish shelf; you duck behind the dropped toast, run through the bread bin and come out with a whisk. 16 s: over the honey jar, up on the red toaster. 18.6 s: you step on the far toast, the last flight to a shelf. 20.8 s: POP. 22.6 s: the burst shoves the sniper off the dish shelf. 24 s: soap reaches the landing mark; both of you run for the paper bridge. 30 s: from the paper bridge you throw your last tomato at the red lever, already in the soap. 31.8 s: POP with nobody on it. 33.2 s: the burst shoves your rival to the middle, where your soda is waiting. 37 s: the ring stands at 4.5 m, mushroom against sausage. 45 s: one left.",
+ "two_players": "Starts A and B sit opposite each other behind the pot and the jug. Same map, same soap and same toaster times as with four. A duel is about who spends the toasters: with both cooling, it is a bridge fight for 5 s. Spawn side and toaster are mirrored, so neither has the better one.",
+ "bots": "They walk the two bridges and the yards on the 2 m grid. They use the toast as a link (climb by bread bin and honey jar) when the target is over 25 m away, when low on health, or when the soap comes near their counter (after 19.5 s they know it goes to the plate). Carrot holders shoot a lever if an enemy stands on its slices. In the warning they leave any landing mark (3 m) unless they are the rider. They do not walk the can runs and ignore the food on the cans.",
+ "build_notes": "Toaster times are fitted to the soap: see gimmick.numbers.soap_rule. The wait after use is 5 s, shorter than the usual 8 to 15, because a pop also has 3.6 s of warning and flight and the far flight is only open until 19.5 s. Before this map: (a) actors.js needs a head clamp: when the head meets the underside of a piece, stop the upward speed; today a jump under a roof shoves you out sideways (crumb tray, bread bin, under the shelf). (b) nav._spots must leave out the kitchen floor at y -36 in crumb maps, or bots plan drops to spots under the counter. (c) launchVelocity has one fixed height (14 m above the higher end, 2.4 s): give each pad its own, 7.5 m (far) and 2.6 m (plate) above the slice; with gravity 20 that gives 1.8 s and 1.4 s. The pad check also only looks near the main floor: let it work at y 5.4, and only at the pop. No steering in the air, as pads do today. Order: 1. Floors, edge trim and bridges. 2. Toasters: fixed shell pieces; the slices are solids that move only up and down (dy from the clock). At the pop the riders leave first; then the slice rises 2 m over 0.4 s, slower than they do, and lifts anyone who steps on late. 3. Lever: a hit box for food with a 0.3 m margin. 4. Landing marks, arc dots, dials, crumb burst (small existing splash, own push direction on the plate). 5. Jars, food, look. 6. Bot links. Nothing stands in either arc. Food with bots: false (the cans) is skipped by bots. Cress and dials are zones without a body. Pancake layers are separate shapes only for looks and may be merged.",
+ "balance_risks": [
+  "The toaster-side start is nearer the slices, the shelf-side start nearer the shelf and has a carrot or tomato with a clear shot at the other lever. Nothing pops before 6.8 s, when all four can have got to a toaster. Starts rotate each round.",
+  "If everyone camps the shelves, lengthen the shelf food refill or widen the burst to 3.5 m.",
+  "If the toasters never rest, go back to a 6.5 s wait: that still leaves two far flights each.",
+  "Two toasts on the plate at the same moment: bursts do not add up (one hit per second per Titan)."
+ ]
+}

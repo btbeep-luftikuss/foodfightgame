@@ -1,0 +1,3070 @@
+{
+ "n": 12,
+ "id": "pepper-storm",
+ "name": "Pepper Storm",
+ "setting": "A spice bazaar on a market table: shops, sacks, jars and awnings round a small square",
+ "tagline": "Hit a mill: pepper smoke rolls away from you. Stay in and you sneeze!",
+ "story": "The bazaar was about to open when somebody bumped a pepper mill. The traders ran off sneezing; tea is still warm, drawers are open and nobody is guarding the spices.",
+ "skeleton": "A pinwheel: four deep porches outside, a ring lane, a small square in the middle, four bent lanes and four tunnels between them, and a second ring over the roofs",
+ "backdrop": "#f0a35e",
+ "palette": [
+  "#2c6a70",
+  "#f2b01e",
+  "#4f9d5b",
+  "#d2452d",
+  "#4a63c4",
+  "#a8324a"
+ ],
+ "floors": [
+  {
+   "id": "cloth",
+   "label": "Market cloth",
+   "shape": "box",
+   "x": 0,
+   "z": 0,
+   "w": 40,
+   "d": 46,
+   "y": 0,
+   "thick": 1.6,
+   "color": "#2c6a70",
+   "look": "deep sea-green market cloth on a low table, worn paths, patches of spilled spice painted on; a bright gold fringe along every drop"
+  },
+  {
+   "id": "clothW",
+   "label": "Market cloth",
+   "shape": "box",
+   "x": -21.5,
+   "z": 0,
+   "w": 3,
+   "d": 40,
+   "y": 0,
+   "thick": 1.6,
+   "color": "#2c6a70",
+   "look": "deep sea-green market cloth on a low table, worn paths, patches of spilled spice painted on; a bright gold fringe along every drop"
+  },
+  {
+   "id": "clothE",
+   "label": "Market cloth",
+   "shape": "box",
+   "x": 21.5,
+   "z": 0,
+   "w": 3,
+   "d": 40,
+   "y": 0,
+   "thick": 1.6,
+   "color": "#2c6a70",
+   "look": "deep sea-green market cloth on a low table, worn paths, patches of spilled spice painted on; a bright gold fringe along every drop"
+  },
+  {
+   "id": "rug",
+   "label": "Red carpet",
+   "shape": "cyl",
+   "x": 0,
+   "z": 0,
+   "r": 8.2,
+   "y": 0.04,
+   "thick": 0.04,
+   "color": "#a8324a",
+   "look": "a round red carpet with a gold border, flat: the last fight happens here"
+  },
+  {
+   "id": "tabN",
+   "label": "Saffron terrace",
+   "shape": "box",
+   "x": 9.5,
+   "z": -26.6,
+   "w": 25,
+   "d": 7.6,
+   "y": 0,
+   "color": "#f3e0ae",
+   "thick": 1.6,
+   "look": "a deep porch of pale saffron-coloured cloth with tassels: one wing of the pinwheel"
+  },
+  {
+   "id": "roofN",
+   "label": "Saffron roof",
+   "shape": "box",
+   "x": -8,
+   "z": -13.75,
+   "w": 10,
+   "d": 9.5,
+   "y": 3.6,
+   "color": "#ffd76a",
+   "thick": 0.4,
+   "look": "flat plank roof with painted stripes; you walk on it and under it"
+  },
+  {
+   "id": "awnN",
+   "label": "Ring awning",
+   "shape": "box",
+   "x": -10,
+   "z": -19.6,
+   "w": 6,
+   "d": 2.2,
+   "y": 2.9,
+   "color": "#f2b01e",
+   "thick": 0.15,
+   "look": "striped awning, tight as a drum; you can stand on it"
+  },
+  {
+   "id": "awn2N",
+   "label": "Square awning",
+   "shape": "box",
+   "x": 2,
+   "z": -8,
+   "w": 4,
+   "d": 2.1,
+   "y": 2.9,
+   "color": "#ffd76a",
+   "thick": 0.15,
+   "look": "striped awning over the drawers"
+  },
+  {
+   "id": "brN",
+   "label": "Plank bridge",
+   "shape": "box",
+   "x": 6.5,
+   "z": -11,
+   "w": 5,
+   "d": 3.4,
+   "y": 3.6,
+   "color": "#a86b3c",
+   "thick": 0.35,
+   "look": "planks tied with rope across the lane, roof to roof"
+  },
+  {
+   "id": "rackN",
+   "label": "Market stall",
+   "shape": "box",
+   "x": 2.2,
+   "z": -28.3,
+   "w": 6.4,
+   "d": 3.8,
+   "y": 3.4,
+   "color": "#f2b01e",
+   "thick": 0.3,
+   "look": "stall with a flat cloth roof; hide below, stand on top"
+  },
+  {
+   "id": "tabE",
+   "label": "Mint terrace",
+   "shape": "box",
+   "x": 26.6,
+   "z": 9.5,
+   "w": 7.6,
+   "d": 25,
+   "y": 0,
+   "color": "#cfe6cf",
+   "thick": 1.6,
+   "look": "a deep porch of pale mint-coloured cloth with tassels: one wing of the pinwheel"
+  },
+  {
+   "id": "roofE",
+   "label": "Mint roof",
+   "shape": "box",
+   "x": 13.75,
+   "z": -8,
+   "w": 9.5,
+   "d": 10,
+   "y": 3.6,
+   "color": "#9fd8a0",
+   "thick": 0.4,
+   "look": "flat plank roof with painted stripes; you walk on it and under it"
+  },
+  {
+   "id": "awnE",
+   "label": "Ring awning",
+   "shape": "box",
+   "x": 19.6,
+   "z": -10,
+   "w": 2.2,
+   "d": 6,
+   "y": 2.9,
+   "color": "#4f9d5b",
+   "thick": 0.15,
+   "look": "striped awning, tight as a drum; you can stand on it"
+  },
+  {
+   "id": "awn2E",
+   "label": "Square awning",
+   "shape": "box",
+   "x": 8,
+   "z": 2,
+   "w": 2.1,
+   "d": 4,
+   "y": 2.9,
+   "color": "#9fd8a0",
+   "thick": 0.15,
+   "look": "striped awning over the drawers"
+  },
+  {
+   "id": "brE",
+   "label": "Hanging tray",
+   "shape": "box",
+   "x": 11.2,
+   "z": 6.5,
+   "w": 3.4,
+   "d": 2.8,
+   "y": 3.6,
+   "color": "#e0ab45",
+   "thick": 0.2,
+   "look": "a big brass tray on a chain under a crane: hop on, hop off"
+  },
+  {
+   "id": "tabS",
+   "label": "Paprika terrace",
+   "shape": "box",
+   "x": -9.5,
+   "z": 26.6,
+   "w": 25,
+   "d": 7.6,
+   "y": 0,
+   "color": "#f3cbba",
+   "thick": 1.6,
+   "look": "a deep porch of pale paprika-coloured cloth with tassels: one wing of the pinwheel"
+  },
+  {
+   "id": "roofS",
+   "label": "Paprika roof",
+   "shape": "box",
+   "x": 8,
+   "z": 13.75,
+   "w": 10,
+   "d": 9.5,
+   "y": 3.6,
+   "color": "#ff9a7a",
+   "thick": 0.4,
+   "look": "flat plank roof with painted stripes; you walk on it and under it"
+  },
+  {
+   "id": "awnS",
+   "label": "Ring awning",
+   "shape": "box",
+   "x": 10,
+   "z": 19.6,
+   "w": 6,
+   "d": 2.2,
+   "y": 2.9,
+   "color": "#d2452d",
+   "thick": 0.15,
+   "look": "striped awning, tight as a drum; you can stand on it"
+  },
+  {
+   "id": "awn2S",
+   "label": "Square awning",
+   "shape": "box",
+   "x": -2,
+   "z": 8,
+   "w": 4,
+   "d": 2.1,
+   "y": 2.9,
+   "color": "#ff9a7a",
+   "thick": 0.15,
+   "look": "striped awning over the drawers"
+  },
+  {
+   "id": "brS",
+   "label": "Plank bridge",
+   "shape": "box",
+   "x": -6.5,
+   "z": 11,
+   "w": 5,
+   "d": 3.4,
+   "y": 3.6,
+   "color": "#a86b3c",
+   "thick": 0.35,
+   "look": "planks tied with rope across the lane, roof to roof"
+  },
+  {
+   "id": "rackS",
+   "label": "Market stall",
+   "shape": "box",
+   "x": -2.2,
+   "z": 28.3,
+   "w": 6.4,
+   "d": 3.8,
+   "y": 3.4,
+   "color": "#d2452d",
+   "thick": 0.3,
+   "look": "stall with a flat cloth roof; hide below, stand on top"
+  },
+  {
+   "id": "tabW",
+   "label": "Indigo terrace",
+   "shape": "box",
+   "x": -26.6,
+   "z": -9.5,
+   "w": 7.6,
+   "d": 25,
+   "y": 0,
+   "color": "#cdd6f3",
+   "thick": 1.6,
+   "look": "a deep porch of pale indigo-coloured cloth with tassels: one wing of the pinwheel"
+  },
+  {
+   "id": "roofW",
+   "label": "Indigo roof",
+   "shape": "box",
+   "x": -13.75,
+   "z": 8,
+   "w": 9.5,
+   "d": 10,
+   "y": 3.6,
+   "color": "#a9b8f5",
+   "thick": 0.4,
+   "look": "flat plank roof with painted stripes; you walk on it and under it"
+  },
+  {
+   "id": "awnW",
+   "label": "Ring awning",
+   "shape": "box",
+   "x": -19.6,
+   "z": 10,
+   "w": 2.2,
+   "d": 6,
+   "y": 2.9,
+   "color": "#4a63c4",
+   "thick": 0.15,
+   "look": "striped awning, tight as a drum; you can stand on it"
+  },
+  {
+   "id": "awn2W",
+   "label": "Square awning",
+   "shape": "box",
+   "x": -8,
+   "z": -2,
+   "w": 2.1,
+   "d": 4,
+   "y": 2.9,
+   "color": "#a9b8f5",
+   "thick": 0.15,
+   "look": "striped awning over the drawers"
+  },
+  {
+   "id": "brW",
+   "label": "Hanging tray",
+   "shape": "box",
+   "x": -11.2,
+   "z": -6.5,
+   "w": 3.4,
+   "d": 2.8,
+   "y": 3.6,
+   "color": "#e0ab45",
+   "thick": 0.2,
+   "look": "a big brass tray on a chain under a crane: hop on, hop off"
+  }
+ ],
+ "solids": [
+  {
+   "id": "wallAN",
+   "label": "Shop wall",
+   "shape": "box",
+   "x": -12.75,
+   "z": -13.75,
+   "w": 0.5,
+   "d": 9.5,
+   "y": 0,
+   "h": 3.2,
+   "color": "#f6e7c8",
+   "look": "whitewashed wall with a small painted arch",
+   "minor": true
+  },
+  {
+   "id": "wallBN",
+   "label": "Shop wall",
+   "shape": "box",
+   "x": -11.25,
+   "z": -18.2,
+   "w": 2.5,
+   "d": 0.5,
+   "y": 0,
+   "h": 3.2,
+   "color": "#f6e7c8",
+   "minor": true,
+   "look": "whitewashed wall"
+  },
+  {
+   "id": "wallCN",
+   "label": "Shop wall",
+   "shape": "box",
+   "x": -7.25,
+   "z": -12.2,
+   "w": 0.5,
+   "d": 6.4,
+   "y": 0,
+   "h": 3.2,
+   "color": "#f6e7c8",
+   "minor": true,
+   "look": "wall with shelves of tiny tins on the tunnel side"
+  },
+  {
+   "id": "countN",
+   "label": "Tea counter",
+   "shape": "box",
+   "x": -10.2,
+   "z": -14.2,
+   "w": 1.4,
+   "d": 3.4,
+   "y": 0,
+   "h": 1.2,
+   "color": "#6e4327",
+   "look": "low counter with tea glasses still warm",
+   "minor": true
+  },
+  {
+   "id": "crN",
+   "label": "Saffron drawers",
+   "shape": "box",
+   "x": 0.5,
+   "z": -13.75,
+   "w": 7,
+   "d": 9.5,
+   "y": 0,
+   "h": 3.6,
+   "color": "#c97f12",
+   "minor": true,
+   "look": "a house-high chest of small spice drawers with brass handles, flat on top"
+  },
+  {
+   "id": "towerN",
+   "label": "Saffron Jar",
+   "shape": "cyl",
+   "x": 1.6,
+   "z": -15.7,
+   "r": 1.6,
+   "y": 3.6,
+   "h": 5,
+   "color": "#ffb400",
+   "look": "a huge glass jar of glowing saffron with a brass lid, lit from inside",
+   "no_stand": true
+  },
+  {
+   "id": "rjN",
+   "label": "Roof jars",
+   "shape": "cyl",
+   "x": -9.5,
+   "z": -11.5,
+   "r": 1.1,
+   "y": 3.6,
+   "h": 1.2,
+   "color": "#c97f12",
+   "look": "a clay pot drying in the sun: low cover on the roof",
+   "minor": true
+  },
+  {
+   "id": "s1N",
+   "label": "Spice sack",
+   "shape": "cyl",
+   "x": 3.1,
+   "z": -20.3,
+   "r": 1.2,
+   "y": 0,
+   "h": 1.2,
+   "color": "#cfa971",
+   "look": "an open sack, spice heaped to the brim",
+   "minor": true
+  },
+  {
+   "id": "s2N",
+   "label": "Tall sack",
+   "shape": "cyl",
+   "x": 0.4,
+   "z": -19.8,
+   "r": 1.2,
+   "y": 0,
+   "h": 2.4,
+   "color": "#b98d55",
+   "look": "a tied sack",
+   "minor": true
+  },
+  {
+   "id": "s3N",
+   "label": "Step box",
+   "shape": "box",
+   "x": -1.8,
+   "z": -7.9,
+   "w": 2.4,
+   "d": 2,
+   "y": 0,
+   "h": 1.8,
+   "color": "#a86b3c",
+   "look": "upturned fruit crate, step to the roof from the square",
+   "minor": true
+  },
+  {
+   "id": "millN",
+   "label": "Saffron mill",
+   "shape": "cyl",
+   "x": 12.6,
+   "z": -17,
+   "r": 1.1,
+   "y": 0,
+   "h": 3.4,
+   "color": "#3a2a22",
+   "look": "turned dark wood pepper mill, waist and belly, painted ring in the quarter colour; the whole body is the target",
+   "no_stand": true
+  },
+  {
+   "id": "knobN",
+   "label": "Mill head",
+   "shape": "cyl",
+   "x": 12.6,
+   "z": -17,
+   "r": 0.8,
+   "y": 3.4,
+   "h": 1.5,
+   "color": "#f2b01e",
+   "look": "turning head with a steel knob: spins while it grinds",
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "y1N",
+   "label": "Sack pile",
+   "shape": "cyl",
+   "x": 21.3,
+   "z": -16.3,
+   "r": 1.3,
+   "y": 0,
+   "h": 1.2,
+   "color": "#cfa971",
+   "look": "plump sack, low cover",
+   "minor": true
+  },
+  {
+   "id": "y2N",
+   "label": "Barrow",
+   "shape": "box",
+   "x": 18.4,
+   "z": -18.7,
+   "w": 2.2,
+   "d": 2.6,
+   "y": 0,
+   "h": 2.6,
+   "color": "#a86b3c",
+   "look": "a spice seller barrow with a folded shade: full cover"
+  },
+  {
+   "id": "swN",
+   "label": "Hanging carpets",
+   "shape": "box",
+   "x": 16.7,
+   "z": -22.6,
+   "w": 5.6,
+   "d": 0.7,
+   "y": 0,
+   "h": 2.7,
+   "color": "#c97f12",
+   "look": "carpets hung over a rail: the start stands behind them"
+  },
+  {
+   "id": "trN",
+   "label": "Tin tower",
+   "shape": "box",
+   "x": 9.6,
+   "z": -28.3,
+   "w": 1.5,
+   "d": 4,
+   "y": 0,
+   "h": 3.2,
+   "color": "#f2b01e",
+   "look": "stacked spice tins",
+   "minor": true
+  },
+  {
+   "id": "rpN",
+   "label": "Stall back",
+   "shape": "box",
+   "x": 2.2,
+   "z": -29.8,
+   "w": 6,
+   "d": 0.5,
+   "y": 0,
+   "h": 3.1,
+   "color": "#6e4327",
+   "minor": true,
+   "look": "stall back board with hooks; the cloth roof hangs out from it"
+  },
+  {
+   "id": "tjN",
+   "label": "Tasting jar",
+   "shape": "cyl",
+   "x": 6.5,
+   "z": -28.3,
+   "r": 1,
+   "y": 0,
+   "h": 1.7,
+   "color": "#c97f12",
+   "minor": true,
+   "look": "jar with a lid, step to the stall roof"
+  },
+  {
+   "id": "parN",
+   "label": "Parcel stack",
+   "shape": "box",
+   "x": 0.6,
+   "z": -24.2,
+   "w": 2.6,
+   "d": 1.8,
+   "y": 0,
+   "h": 1.8,
+   "color": "#a86b3c",
+   "minor": true,
+   "look": "brown-paper parcels tied with string: low cover on the porch and the hop between porch and roofs"
+  },
+  {
+   "id": "bowlN",
+   "label": "Saffron bowl",
+   "shape": "cyl",
+   "x": 3.7,
+   "z": -6.9,
+   "r": 1.2,
+   "y": 0,
+   "h": 1.1,
+   "color": "#f2b01e",
+   "minor": true,
+   "look": "brass bowl with a cone of saffron: low cover at the edge of the square"
+  },
+  {
+   "id": "lsN",
+   "label": "Lane basket",
+   "shape": "cyl",
+   "x": -11.5,
+   "z": -22.1,
+   "r": 0.8,
+   "y": 0,
+   "h": 1.2,
+   "color": "#b5793f",
+   "minor": true,
+   "look": "basket of dried limes, low cover on the long lane"
+  },
+  {
+   "id": "jar0E",
+   "label": "Hall jar",
+   "shape": "cyl",
+   "x": 17.8,
+   "z": -12.3,
+   "r": 0.7,
+   "y": 0,
+   "h": 3.2,
+   "color": "#4f9d5b",
+   "look": "tall glass jar of mint, holds the roof up",
+   "minor": false
+  },
+  {
+   "id": "jar2E",
+   "label": "Hall jar",
+   "shape": "cyl",
+   "x": 9.9,
+   "z": -12.3,
+   "r": 0.7,
+   "y": 0,
+   "h": 3.2,
+   "color": "#2f6e46",
+   "look": "tall glass jar of mint, holds the roof up",
+   "minor": true
+  },
+  {
+   "id": "jar3E",
+   "label": "Hall jar",
+   "shape": "cyl",
+   "x": 9.9,
+   "z": -7.8,
+   "r": 0.7,
+   "y": 0,
+   "h": 3.2,
+   "color": "#4f9d5b",
+   "look": "tall glass jar of mint, holds the roof up",
+   "minor": true
+  },
+  {
+   "id": "jar4E",
+   "label": "Hall jar",
+   "shape": "cyl",
+   "x": 16.8,
+   "z": -7.8,
+   "r": 0.7,
+   "y": 0,
+   "h": 3.2,
+   "color": "#9fd8a0",
+   "look": "tall glass jar of mint, holds the roof up",
+   "minor": true
+  },
+  {
+   "id": "crE",
+   "label": "Mint drawers",
+   "shape": "box",
+   "x": 13.75,
+   "z": 0.5,
+   "w": 9.5,
+   "d": 7,
+   "y": 0,
+   "h": 3.6,
+   "color": "#2f6e46",
+   "minor": true,
+   "look": "a house-high chest of small spice drawers with brass handles, flat on top"
+  },
+  {
+   "id": "loftE",
+   "label": "Mint carpet pile",
+   "shape": "box",
+   "x": 15.6,
+   "z": 0.6,
+   "w": 4.6,
+   "d": 5,
+   "y": 3.6,
+   "h": 2,
+   "color": "#b0384f",
+   "look": "a shoulder-high pile of folded carpets, flat on top: a sniper place"
+  },
+  {
+   "id": "hangE",
+   "label": "Hanging carpet",
+   "shape": "box",
+   "x": 13.1,
+   "z": 0.6,
+   "w": 0.4,
+   "d": 3,
+   "y": 5.6,
+   "h": 2.4,
+   "color": "#e2a23b",
+   "minor": true,
+   "no_stand": true,
+   "look": "a patterned carpet over a wooden frame on the side of the square: the sniper looks out over the ring lane, not at the other pile"
+  },
+  {
+   "id": "rjE",
+   "label": "Roof jar",
+   "shape": "cyl",
+   "x": 15.5,
+   "z": -3.9,
+   "r": 1,
+   "y": 3.6,
+   "h": 1.4,
+   "color": "#2f6e46",
+   "look": "a fat clay pot, the step up to the loft",
+   "minor": true
+  },
+  {
+   "id": "s1E",
+   "label": "Spice sack",
+   "shape": "cyl",
+   "x": 20.3,
+   "z": 3.1,
+   "r": 1.2,
+   "y": 0,
+   "h": 1.2,
+   "color": "#cfa971",
+   "look": "an open sack, spice heaped to the brim",
+   "minor": true
+  },
+  {
+   "id": "s2E",
+   "label": "Tall sack",
+   "shape": "cyl",
+   "x": 19.8,
+   "z": 0.4,
+   "r": 1.2,
+   "y": 0,
+   "h": 2.4,
+   "color": "#b98d55",
+   "look": "a tied sack",
+   "minor": true
+  },
+  {
+   "id": "s3E",
+   "label": "Step box",
+   "shape": "box",
+   "x": 7.9,
+   "z": -1.8,
+   "w": 2,
+   "d": 2.4,
+   "y": 0,
+   "h": 1.8,
+   "color": "#a86b3c",
+   "look": "upturned fruit crate, step to the roof from the square",
+   "minor": true
+  },
+  {
+   "id": "craneE",
+   "label": "Crane post",
+   "shape": "cyl",
+   "x": 12.7,
+   "z": 3.6,
+   "r": 0.28,
+   "y": 3.6,
+   "h": 3.2,
+   "color": "#6e4327",
+   "minor": true,
+   "no_stand": true,
+   "look": "wooden crane post, foot on the drawer roof so the lane below stays free"
+  },
+  {
+   "id": "armE",
+   "label": "Crane arm",
+   "shape": "box",
+   "x": 12.7,
+   "z": 5.1,
+   "w": 0.35,
+   "d": 3.6,
+   "y": 6.5,
+   "h": 0.35,
+   "color": "#a86b3c",
+   "minor": true,
+   "no_stand": true,
+   "look": "hook arm over the lane"
+  },
+  {
+   "id": "chainE",
+   "label": "Tray chain",
+   "shape": "cyl",
+   "x": 12.7,
+   "z": 6.5,
+   "r": 0.1,
+   "y": 3.6,
+   "h": 2.9,
+   "color": "#c9ccd2",
+   "minor": true,
+   "no_stand": true,
+   "blocksSight": false,
+   "look": "chain from the hook to the back rim of the tray"
+  },
+  {
+   "id": "millE",
+   "label": "Mint mill",
+   "shape": "cyl",
+   "x": 17,
+   "z": 12.6,
+   "r": 1.1,
+   "y": 0,
+   "h": 3.4,
+   "color": "#3a2a22",
+   "look": "turned dark wood pepper mill, waist and belly, painted ring in the quarter colour; the whole body is the target",
+   "no_stand": true
+  },
+  {
+   "id": "knobE",
+   "label": "Mill head",
+   "shape": "cyl",
+   "x": 17,
+   "z": 12.6,
+   "r": 0.8,
+   "y": 3.4,
+   "h": 1.5,
+   "color": "#4f9d5b",
+   "look": "turning head with a steel knob: spins while it grinds",
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "y1E",
+   "label": "Sack pile",
+   "shape": "cyl",
+   "x": 16.3,
+   "z": 21.3,
+   "r": 1.3,
+   "y": 0,
+   "h": 1.2,
+   "color": "#cfa971",
+   "look": "plump sack, low cover",
+   "minor": true
+  },
+  {
+   "id": "y2E",
+   "label": "Spice cone",
+   "shape": "cyl",
+   "x": 18.7,
+   "z": 18.4,
+   "r": 1.4,
+   "y": 0,
+   "h": 2.6,
+   "color": "#9fd8a0",
+   "look": "a giant cone of ground spice, flattened on top: full cover"
+  },
+  {
+   "id": "swE",
+   "label": "Hanging carpets",
+   "shape": "box",
+   "x": 22.6,
+   "z": 16.7,
+   "w": 0.7,
+   "d": 5.6,
+   "y": 0,
+   "h": 2.7,
+   "color": "#2f6e46",
+   "look": "carpets hung over a rail: the start stands behind them"
+  },
+  {
+   "id": "st0E",
+   "label": "Basket stairs",
+   "shape": "cyl",
+   "x": 28.6,
+   "z": 5.6,
+   "r": 1.45,
+   "y": 0,
+   "h": 1.2,
+   "color": "#9fd8a0",
+   "minor": true,
+   "look": "three tall baskets of dried leaves, each one higher"
+  },
+  {
+   "id": "st1E",
+   "label": "Basket stairs",
+   "shape": "cyl",
+   "x": 28.6,
+   "z": 2.5,
+   "r": 1.45,
+   "y": 0,
+   "h": 2.4,
+   "color": "#4f9d5b",
+   "minor": false,
+   "look": "three tall baskets of dried leaves, each one higher"
+  },
+  {
+   "id": "st2E",
+   "label": "Basket stairs",
+   "shape": "cyl",
+   "x": 28.6,
+   "z": -0.7,
+   "r": 1.45,
+   "y": 0,
+   "h": 3.6,
+   "color": "#2f6e46",
+   "minor": true,
+   "look": "three tall baskets of dried leaves, each one higher"
+  },
+  {
+   "id": "parE",
+   "label": "Parcel stack",
+   "shape": "box",
+   "x": 24.2,
+   "z": 0.6,
+   "w": 1.8,
+   "d": 2.6,
+   "y": 0,
+   "h": 1.8,
+   "color": "#a86b3c",
+   "minor": true,
+   "look": "brown-paper parcels tied with string: low cover on the porch and the hop between porch and roofs"
+  },
+  {
+   "id": "bowlE",
+   "label": "Mint bowl",
+   "shape": "cyl",
+   "x": 6.9,
+   "z": 3.7,
+   "r": 1.2,
+   "y": 0,
+   "h": 1.1,
+   "color": "#4f9d5b",
+   "minor": true,
+   "look": "brass bowl with a cone of mint: low cover at the edge of the square"
+  },
+  {
+   "id": "lsE",
+   "label": "Lane basket",
+   "shape": "cyl",
+   "x": 22.1,
+   "z": -11.5,
+   "r": 0.8,
+   "y": 0,
+   "h": 1.2,
+   "color": "#b5793f",
+   "minor": true,
+   "look": "basket of dried limes, low cover on the long lane"
+  },
+  {
+   "id": "wallAS",
+   "label": "Shop wall",
+   "shape": "box",
+   "x": 12.75,
+   "z": 13.75,
+   "w": 0.5,
+   "d": 9.5,
+   "y": 0,
+   "h": 3.2,
+   "color": "#f6e7c8",
+   "look": "whitewashed wall with a small painted arch",
+   "minor": true
+  },
+  {
+   "id": "wallBS",
+   "label": "Shop wall",
+   "shape": "box",
+   "x": 11.25,
+   "z": 18.2,
+   "w": 2.5,
+   "d": 0.5,
+   "y": 0,
+   "h": 3.2,
+   "color": "#f6e7c8",
+   "minor": true,
+   "look": "whitewashed wall"
+  },
+  {
+   "id": "wallCS",
+   "label": "Shop wall",
+   "shape": "box",
+   "x": 7.25,
+   "z": 12.2,
+   "w": 0.5,
+   "d": 6.4,
+   "y": 0,
+   "h": 3.2,
+   "color": "#f6e7c8",
+   "minor": true,
+   "look": "wall with shelves of tiny tins on the tunnel side"
+  },
+  {
+   "id": "countS",
+   "label": "Tea counter",
+   "shape": "box",
+   "x": 10.2,
+   "z": 14.2,
+   "w": 1.4,
+   "d": 3.4,
+   "y": 0,
+   "h": 1.2,
+   "color": "#6e4327",
+   "look": "low counter with tea glasses still warm",
+   "minor": true
+  },
+  {
+   "id": "crS",
+   "label": "Paprika drawers",
+   "shape": "box",
+   "x": -0.5,
+   "z": 13.75,
+   "w": 7,
+   "d": 9.5,
+   "y": 0,
+   "h": 3.6,
+   "color": "#9c2f22",
+   "minor": true,
+   "look": "a house-high chest of small spice drawers with brass handles, flat on top"
+  },
+  {
+   "id": "towerS",
+   "label": "Cinnamon Tower",
+   "shape": "cyl",
+   "x": -1.6,
+   "z": 15.7,
+   "r": 1.6,
+   "y": 3.6,
+   "h": 5,
+   "color": "#8c4a22",
+   "look": "a bundle of cinnamon sticks taller than any roof, tied with red string",
+   "no_stand": true
+  },
+  {
+   "id": "rjS",
+   "label": "Roof jars",
+   "shape": "cyl",
+   "x": 9.5,
+   "z": 11.5,
+   "r": 1.1,
+   "y": 3.6,
+   "h": 1.2,
+   "color": "#9c2f22",
+   "look": "a clay pot drying in the sun: low cover on the roof",
+   "minor": true
+  },
+  {
+   "id": "s1S",
+   "label": "Spice sack",
+   "shape": "cyl",
+   "x": -3.1,
+   "z": 20.3,
+   "r": 1.2,
+   "y": 0,
+   "h": 1.2,
+   "color": "#cfa971",
+   "look": "an open sack, spice heaped to the brim",
+   "minor": true
+  },
+  {
+   "id": "s2S",
+   "label": "Tall sack",
+   "shape": "cyl",
+   "x": -0.4,
+   "z": 19.8,
+   "r": 1.2,
+   "y": 0,
+   "h": 2.4,
+   "color": "#b98d55",
+   "look": "a tied sack",
+   "minor": true
+  },
+  {
+   "id": "s3S",
+   "label": "Step box",
+   "shape": "box",
+   "x": 1.8,
+   "z": 7.9,
+   "w": 2.4,
+   "d": 2,
+   "y": 0,
+   "h": 1.8,
+   "color": "#a86b3c",
+   "look": "upturned fruit crate, step to the roof from the square",
+   "minor": true
+  },
+  {
+   "id": "millS",
+   "label": "Paprika mill",
+   "shape": "cyl",
+   "x": -12.6,
+   "z": 17,
+   "r": 1.1,
+   "y": 0,
+   "h": 3.4,
+   "color": "#3a2a22",
+   "look": "turned dark wood pepper mill, waist and belly, painted ring in the quarter colour; the whole body is the target",
+   "no_stand": true
+  },
+  {
+   "id": "knobS",
+   "label": "Mill head",
+   "shape": "cyl",
+   "x": -12.6,
+   "z": 17,
+   "r": 0.8,
+   "y": 3.4,
+   "h": 1.5,
+   "color": "#d2452d",
+   "look": "turning head with a steel knob: spins while it grinds",
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "y1S",
+   "label": "Sack pile",
+   "shape": "cyl",
+   "x": -21.3,
+   "z": 16.3,
+   "r": 1.3,
+   "y": 0,
+   "h": 1.2,
+   "color": "#cfa971",
+   "look": "plump sack, low cover",
+   "minor": true
+  },
+  {
+   "id": "y2S",
+   "label": "Barrow",
+   "shape": "box",
+   "x": -18.4,
+   "z": 18.7,
+   "w": 2.2,
+   "d": 2.6,
+   "y": 0,
+   "h": 2.6,
+   "color": "#a86b3c",
+   "look": "a spice seller barrow with a folded shade: full cover"
+  },
+  {
+   "id": "swS",
+   "label": "Hanging carpets",
+   "shape": "box",
+   "x": -16.7,
+   "z": 22.6,
+   "w": 5.6,
+   "d": 0.7,
+   "y": 0,
+   "h": 2.7,
+   "color": "#9c2f22",
+   "look": "carpets hung over a rail: the start stands behind them"
+  },
+  {
+   "id": "trS",
+   "label": "Tin tower",
+   "shape": "box",
+   "x": -9.6,
+   "z": 28.3,
+   "w": 1.5,
+   "d": 4,
+   "y": 0,
+   "h": 3.2,
+   "color": "#d2452d",
+   "look": "stacked spice tins",
+   "minor": true
+  },
+  {
+   "id": "rpS",
+   "label": "Stall back",
+   "shape": "box",
+   "x": -2.2,
+   "z": 29.8,
+   "w": 6,
+   "d": 0.5,
+   "y": 0,
+   "h": 3.1,
+   "color": "#6e4327",
+   "minor": true,
+   "look": "stall back board with hooks; the cloth roof hangs out from it"
+  },
+  {
+   "id": "tjS",
+   "label": "Tasting jar",
+   "shape": "cyl",
+   "x": -6.5,
+   "z": 28.3,
+   "r": 1,
+   "y": 0,
+   "h": 1.7,
+   "color": "#9c2f22",
+   "minor": true,
+   "look": "jar with a lid, step to the stall roof"
+  },
+  {
+   "id": "parS",
+   "label": "Parcel stack",
+   "shape": "box",
+   "x": -0.6,
+   "z": 24.2,
+   "w": 2.6,
+   "d": 1.8,
+   "y": 0,
+   "h": 1.8,
+   "color": "#a86b3c",
+   "minor": true,
+   "look": "brown-paper parcels tied with string: low cover on the porch and the hop between porch and roofs"
+  },
+  {
+   "id": "bowlS",
+   "label": "Paprika bowl",
+   "shape": "cyl",
+   "x": -3.7,
+   "z": 6.9,
+   "r": 1.2,
+   "y": 0,
+   "h": 1.1,
+   "color": "#d2452d",
+   "minor": true,
+   "look": "brass bowl with a cone of paprika: low cover at the edge of the square"
+  },
+  {
+   "id": "lsS",
+   "label": "Lane basket",
+   "shape": "cyl",
+   "x": 11.5,
+   "z": 22.1,
+   "r": 0.8,
+   "y": 0,
+   "h": 1.2,
+   "color": "#b5793f",
+   "minor": true,
+   "look": "basket of dried limes, low cover on the long lane"
+  },
+  {
+   "id": "jar0W",
+   "label": "Hall jar",
+   "shape": "cyl",
+   "x": -17.8,
+   "z": 12.3,
+   "r": 0.7,
+   "y": 0,
+   "h": 3.2,
+   "color": "#4a63c4",
+   "look": "tall glass jar of indigo, holds the roof up",
+   "minor": false
+  },
+  {
+   "id": "jar2W",
+   "label": "Hall jar",
+   "shape": "cyl",
+   "x": -9.9,
+   "z": 12.3,
+   "r": 0.7,
+   "y": 0,
+   "h": 3.2,
+   "color": "#2f3f8c",
+   "look": "tall glass jar of indigo, holds the roof up",
+   "minor": true
+  },
+  {
+   "id": "jar3W",
+   "label": "Hall jar",
+   "shape": "cyl",
+   "x": -9.9,
+   "z": 7.8,
+   "r": 0.7,
+   "y": 0,
+   "h": 3.2,
+   "color": "#4a63c4",
+   "look": "tall glass jar of indigo, holds the roof up",
+   "minor": true
+  },
+  {
+   "id": "jar4W",
+   "label": "Hall jar",
+   "shape": "cyl",
+   "x": -16.8,
+   "z": 7.8,
+   "r": 0.7,
+   "y": 0,
+   "h": 3.2,
+   "color": "#a9b8f5",
+   "look": "tall glass jar of indigo, holds the roof up",
+   "minor": true
+  },
+  {
+   "id": "crW",
+   "label": "Indigo drawers",
+   "shape": "box",
+   "x": -13.75,
+   "z": -0.5,
+   "w": 9.5,
+   "d": 7,
+   "y": 0,
+   "h": 3.6,
+   "color": "#2f3f8c",
+   "minor": true,
+   "look": "a house-high chest of small spice drawers with brass handles, flat on top"
+  },
+  {
+   "id": "loftW",
+   "label": "Indigo carpet pile",
+   "shape": "box",
+   "x": -15.6,
+   "z": -0.6,
+   "w": 4.6,
+   "d": 5,
+   "y": 3.6,
+   "h": 2,
+   "color": "#7b4bb0",
+   "look": "a shoulder-high pile of folded carpets, flat on top: a sniper place"
+  },
+  {
+   "id": "hangW",
+   "label": "Hanging carpet",
+   "shape": "box",
+   "x": -13.1,
+   "z": -0.6,
+   "w": 0.4,
+   "d": 3,
+   "y": 5.6,
+   "h": 2.4,
+   "color": "#d98ac0",
+   "minor": true,
+   "no_stand": true,
+   "look": "a patterned carpet over a wooden frame on the side of the square: the sniper looks out over the ring lane, not at the other pile"
+  },
+  {
+   "id": "rjW",
+   "label": "Roof jar",
+   "shape": "cyl",
+   "x": -15.5,
+   "z": 3.9,
+   "r": 1,
+   "y": 3.6,
+   "h": 1.4,
+   "color": "#2f3f8c",
+   "look": "a fat clay pot, the step up to the loft",
+   "minor": true
+  },
+  {
+   "id": "s1W",
+   "label": "Spice sack",
+   "shape": "cyl",
+   "x": -20.3,
+   "z": -3.1,
+   "r": 1.2,
+   "y": 0,
+   "h": 1.2,
+   "color": "#cfa971",
+   "look": "an open sack, spice heaped to the brim",
+   "minor": true
+  },
+  {
+   "id": "s2W",
+   "label": "Tall sack",
+   "shape": "cyl",
+   "x": -19.8,
+   "z": -0.4,
+   "r": 1.2,
+   "y": 0,
+   "h": 2.4,
+   "color": "#b98d55",
+   "look": "a tied sack",
+   "minor": true
+  },
+  {
+   "id": "s3W",
+   "label": "Step box",
+   "shape": "box",
+   "x": -7.9,
+   "z": 1.8,
+   "w": 2,
+   "d": 2.4,
+   "y": 0,
+   "h": 1.8,
+   "color": "#a86b3c",
+   "look": "upturned fruit crate, step to the roof from the square",
+   "minor": true
+  },
+  {
+   "id": "craneW",
+   "label": "Crane post",
+   "shape": "cyl",
+   "x": -12.7,
+   "z": -3.6,
+   "r": 0.28,
+   "y": 3.6,
+   "h": 3.2,
+   "color": "#6e4327",
+   "minor": true,
+   "no_stand": true,
+   "look": "wooden crane post, foot on the drawer roof so the lane below stays free"
+  },
+  {
+   "id": "armW",
+   "label": "Crane arm",
+   "shape": "box",
+   "x": -12.7,
+   "z": -5.1,
+   "w": 0.35,
+   "d": 3.6,
+   "y": 6.5,
+   "h": 0.35,
+   "color": "#a86b3c",
+   "minor": true,
+   "no_stand": true,
+   "look": "hook arm over the lane"
+  },
+  {
+   "id": "chainW",
+   "label": "Tray chain",
+   "shape": "cyl",
+   "x": -12.7,
+   "z": -6.5,
+   "r": 0.1,
+   "y": 3.6,
+   "h": 2.9,
+   "color": "#c9ccd2",
+   "minor": true,
+   "no_stand": true,
+   "blocksSight": false,
+   "look": "chain from the hook to the back rim of the tray"
+  },
+  {
+   "id": "millW",
+   "label": "Indigo mill",
+   "shape": "cyl",
+   "x": -17,
+   "z": -12.6,
+   "r": 1.1,
+   "y": 0,
+   "h": 3.4,
+   "color": "#3a2a22",
+   "look": "turned dark wood pepper mill, waist and belly, painted ring in the quarter colour; the whole body is the target",
+   "no_stand": true
+  },
+  {
+   "id": "knobW",
+   "label": "Mill head",
+   "shape": "cyl",
+   "x": -17,
+   "z": -12.6,
+   "r": 0.8,
+   "y": 3.4,
+   "h": 1.5,
+   "color": "#4a63c4",
+   "look": "turning head with a steel knob: spins while it grinds",
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "y1W",
+   "label": "Sack pile",
+   "shape": "cyl",
+   "x": -16.3,
+   "z": -21.3,
+   "r": 1.3,
+   "y": 0,
+   "h": 1.2,
+   "color": "#cfa971",
+   "look": "plump sack, low cover",
+   "minor": true
+  },
+  {
+   "id": "y2W",
+   "label": "Spice cone",
+   "shape": "cyl",
+   "x": -18.7,
+   "z": -18.4,
+   "r": 1.4,
+   "y": 0,
+   "h": 2.6,
+   "color": "#a9b8f5",
+   "look": "a giant cone of ground spice, flattened on top: full cover"
+  },
+  {
+   "id": "swW",
+   "label": "Hanging carpets",
+   "shape": "box",
+   "x": -22.6,
+   "z": -16.7,
+   "w": 0.7,
+   "d": 5.6,
+   "y": 0,
+   "h": 2.7,
+   "color": "#2f3f8c",
+   "look": "carpets hung over a rail: the start stands behind them"
+  },
+  {
+   "id": "st0W",
+   "label": "Dye pot stairs",
+   "shape": "cyl",
+   "x": -28.6,
+   "z": -5.6,
+   "r": 1.45,
+   "y": 0,
+   "h": 1.2,
+   "color": "#a9b8f5",
+   "minor": true,
+   "look": "three stacks of dye pots, each one higher"
+  },
+  {
+   "id": "st1W",
+   "label": "Dye pot stairs",
+   "shape": "cyl",
+   "x": -28.6,
+   "z": -2.5,
+   "r": 1.45,
+   "y": 0,
+   "h": 2.4,
+   "color": "#4a63c4",
+   "minor": false,
+   "look": "three stacks of dye pots, each one higher"
+  },
+  {
+   "id": "st2W",
+   "label": "Dye pot stairs",
+   "shape": "cyl",
+   "x": -28.6,
+   "z": 0.7,
+   "r": 1.45,
+   "y": 0,
+   "h": 3.6,
+   "color": "#2f3f8c",
+   "minor": true,
+   "look": "three stacks of dye pots, each one higher"
+  },
+  {
+   "id": "parW",
+   "label": "Parcel stack",
+   "shape": "box",
+   "x": -24.2,
+   "z": -0.6,
+   "w": 1.8,
+   "d": 2.6,
+   "y": 0,
+   "h": 1.8,
+   "color": "#a86b3c",
+   "minor": true,
+   "look": "brown-paper parcels tied with string: low cover on the porch and the hop between porch and roofs"
+  },
+  {
+   "id": "bowlW",
+   "label": "Indigo bowl",
+   "shape": "cyl",
+   "x": -6.9,
+   "z": -3.7,
+   "r": 1.2,
+   "y": 0,
+   "h": 1.1,
+   "color": "#4a63c4",
+   "minor": true,
+   "look": "brass bowl with a cone of indigo: low cover at the edge of the square"
+  },
+  {
+   "id": "lsW",
+   "label": "Lane basket",
+   "shape": "cyl",
+   "x": -22.1,
+   "z": 11.5,
+   "r": 0.8,
+   "y": 0,
+   "h": 1.2,
+   "color": "#b5793f",
+   "minor": true,
+   "look": "basket of dried limes, low cover on the long lane"
+  },
+  {
+   "id": "pot",
+   "label": "Pepper pot",
+   "shape": "cyl",
+   "x": 0,
+   "z": 0,
+   "r": 0.7,
+   "y": 0,
+   "h": 1.2,
+   "color": "#3a2a22",
+   "look": "a waist-high pepper pot with a brass lid that spins while it grinds, in the middle of the carpet: the small mill, and the only cover in the last ring"
+  }
+ ],
+ "zones": [
+  {
+   "id": "mintN",
+   "label": "Hanging herbs",
+   "shape": "cyl",
+   "x": 12.6,
+   "z": -28.5,
+   "r": 1.7,
+   "y": 0,
+   "h": 2.6,
+   "color": "#3f8f4a",
+   "effect": "soft hiding: herb bunches you walk through"
+  },
+  {
+   "id": "puff0N",
+   "label": "Pepper smoke (example: Saffron mill hit from the corner yard)",
+   "shape": "cyl",
+   "x": 11.54,
+   "z": -15.94,
+   "r": 4,
+   "y": 0,
+   "h": 3.4,
+   "color": "#8a8f98",
+   "effect": "pepper smoke: hides everybody in it, 3 s in it makes you sneeze",
+   "minor": true
+  },
+  {
+   "id": "puff1N",
+   "label": "Pepper smoke (example: Saffron mill hit from the corner yard)",
+   "shape": "cyl",
+   "x": 8.36,
+   "z": -12.76,
+   "r": 4,
+   "y": 0,
+   "h": 3.4,
+   "color": "#8a8f98",
+   "effect": "pepper smoke: hides everybody in it, 3 s in it makes you sneeze",
+   "minor": false
+  },
+  {
+   "id": "puff2N",
+   "label": "Pepper smoke (example: Saffron mill hit from the corner yard)",
+   "shape": "cyl",
+   "x": 5.18,
+   "z": -9.58,
+   "r": 4,
+   "y": 0,
+   "h": 3.4,
+   "color": "#8a8f98",
+   "effect": "pepper smoke: hides everybody in it, 3 s in it makes you sneeze",
+   "minor": true
+  },
+  {
+   "id": "mintE",
+   "label": "Hanging herbs",
+   "shape": "cyl",
+   "x": 28.5,
+   "z": 12.6,
+   "r": 1.7,
+   "y": 0,
+   "h": 2.6,
+   "color": "#3f8f4a",
+   "effect": "soft hiding: herb bunches you walk through"
+  },
+  {
+   "id": "mintS",
+   "label": "Hanging herbs",
+   "shape": "cyl",
+   "x": -12.6,
+   "z": 28.5,
+   "r": 1.7,
+   "y": 0,
+   "h": 2.6,
+   "color": "#3f8f4a",
+   "effect": "soft hiding: herb bunches you walk through"
+  },
+  {
+   "id": "mintW",
+   "label": "Hanging herbs",
+   "shape": "cyl",
+   "x": -28.5,
+   "z": -12.6,
+   "r": 1.7,
+   "y": 0,
+   "h": 2.6,
+   "color": "#3f8f4a",
+   "effect": "soft hiding: herb bunches you walk through"
+  },
+  {
+   "id": "edgeAN",
+   "label": "Gold fringe",
+   "shape": "box",
+   "x": 9.5,
+   "z": -30.25,
+   "w": 25,
+   "d": 0.3,
+   "y": 0,
+   "h": 0.05,
+   "color": "#ffcf33",
+   "effect": "bright edge",
+   "minor": true
+  },
+  {
+   "id": "edgeBN",
+   "label": "Gold fringe",
+   "shape": "box",
+   "x": -2.85,
+   "z": -26.6,
+   "w": 0.3,
+   "d": 7.6,
+   "y": 0,
+   "h": 0.05,
+   "color": "#ffcf33",
+   "effect": "bright edge",
+   "minor": true
+  },
+  {
+   "id": "edgeCN",
+   "label": "Gold fringe",
+   "shape": "box",
+   "x": 21.85,
+   "z": -26.6,
+   "w": 0.3,
+   "d": 7.6,
+   "y": 0,
+   "h": 0.05,
+   "color": "#ffcf33",
+   "effect": "bright edge",
+   "minor": true
+  },
+  {
+   "id": "edgeDN",
+   "label": "Gold fringe",
+   "shape": "box",
+   "x": -11.5,
+   "z": -22.85,
+   "w": 17,
+   "d": 0.3,
+   "y": 0,
+   "h": 0.05,
+   "color": "#ffcf33",
+   "effect": "bright edge",
+   "minor": true
+  },
+  {
+   "id": "edgeEN",
+   "label": "Gold fringe",
+   "shape": "box",
+   "x": 19.85,
+   "z": -21.5,
+   "w": 0.3,
+   "d": 3,
+   "y": 0,
+   "h": 0.05,
+   "color": "#ffcf33",
+   "effect": "bright edge",
+   "minor": true
+  },
+  {
+   "id": "edgeFN",
+   "label": "Gold fringe",
+   "shape": "box",
+   "x": 21.5,
+   "z": -19.85,
+   "w": 3,
+   "d": 0.3,
+   "y": 0,
+   "h": 0.05,
+   "color": "#ffcf33",
+   "effect": "bright edge",
+   "minor": true
+  },
+  {
+   "id": "edgeAE",
+   "label": "Gold fringe",
+   "shape": "box",
+   "x": 30.25,
+   "z": 9.5,
+   "w": 0.3,
+   "d": 25,
+   "y": 0,
+   "h": 0.05,
+   "color": "#ffcf33",
+   "effect": "bright edge",
+   "minor": true
+  },
+  {
+   "id": "edgeBE",
+   "label": "Gold fringe",
+   "shape": "box",
+   "x": 26.6,
+   "z": -2.85,
+   "w": 7.6,
+   "d": 0.3,
+   "y": 0,
+   "h": 0.05,
+   "color": "#ffcf33",
+   "effect": "bright edge",
+   "minor": true
+  },
+  {
+   "id": "edgeCE",
+   "label": "Gold fringe",
+   "shape": "box",
+   "x": 26.6,
+   "z": 21.85,
+   "w": 7.6,
+   "d": 0.3,
+   "y": 0,
+   "h": 0.05,
+   "color": "#ffcf33",
+   "effect": "bright edge",
+   "minor": true
+  },
+  {
+   "id": "edgeDE",
+   "label": "Gold fringe",
+   "shape": "box",
+   "x": 22.85,
+   "z": -11.5,
+   "w": 0.3,
+   "d": 17,
+   "y": 0,
+   "h": 0.05,
+   "color": "#ffcf33",
+   "effect": "bright edge",
+   "minor": true
+  },
+  {
+   "id": "edgeEE",
+   "label": "Gold fringe",
+   "shape": "box",
+   "x": 21.5,
+   "z": 19.85,
+   "w": 3,
+   "d": 0.3,
+   "y": 0,
+   "h": 0.05,
+   "color": "#ffcf33",
+   "effect": "bright edge",
+   "minor": true
+  },
+  {
+   "id": "edgeFE",
+   "label": "Gold fringe",
+   "shape": "box",
+   "x": 19.85,
+   "z": 21.5,
+   "w": 0.3,
+   "d": 3,
+   "y": 0,
+   "h": 0.05,
+   "color": "#ffcf33",
+   "effect": "bright edge",
+   "minor": true
+  },
+  {
+   "id": "edgeAS",
+   "label": "Gold fringe",
+   "shape": "box",
+   "x": -9.5,
+   "z": 30.25,
+   "w": 25,
+   "d": 0.3,
+   "y": 0,
+   "h": 0.05,
+   "color": "#ffcf33",
+   "effect": "bright edge",
+   "minor": true
+  },
+  {
+   "id": "edgeBS",
+   "label": "Gold fringe",
+   "shape": "box",
+   "x": 2.85,
+   "z": 26.6,
+   "w": 0.3,
+   "d": 7.6,
+   "y": 0,
+   "h": 0.05,
+   "color": "#ffcf33",
+   "effect": "bright edge",
+   "minor": true
+  },
+  {
+   "id": "edgeCS",
+   "label": "Gold fringe",
+   "shape": "box",
+   "x": -21.85,
+   "z": 26.6,
+   "w": 0.3,
+   "d": 7.6,
+   "y": 0,
+   "h": 0.05,
+   "color": "#ffcf33",
+   "effect": "bright edge",
+   "minor": true
+  },
+  {
+   "id": "edgeDS",
+   "label": "Gold fringe",
+   "shape": "box",
+   "x": 11.5,
+   "z": 22.85,
+   "w": 17,
+   "d": 0.3,
+   "y": 0,
+   "h": 0.05,
+   "color": "#ffcf33",
+   "effect": "bright edge",
+   "minor": true
+  },
+  {
+   "id": "edgeES",
+   "label": "Gold fringe",
+   "shape": "box",
+   "x": -19.85,
+   "z": 21.5,
+   "w": 0.3,
+   "d": 3,
+   "y": 0,
+   "h": 0.05,
+   "color": "#ffcf33",
+   "effect": "bright edge",
+   "minor": true
+  },
+  {
+   "id": "edgeFS",
+   "label": "Gold fringe",
+   "shape": "box",
+   "x": -21.5,
+   "z": 19.85,
+   "w": 3,
+   "d": 0.3,
+   "y": 0,
+   "h": 0.05,
+   "color": "#ffcf33",
+   "effect": "bright edge",
+   "minor": true
+  },
+  {
+   "id": "edgeAW",
+   "label": "Gold fringe",
+   "shape": "box",
+   "x": -30.25,
+   "z": -9.5,
+   "w": 0.3,
+   "d": 25,
+   "y": 0,
+   "h": 0.05,
+   "color": "#ffcf33",
+   "effect": "bright edge",
+   "minor": true
+  },
+  {
+   "id": "edgeBW",
+   "label": "Gold fringe",
+   "shape": "box",
+   "x": -26.6,
+   "z": 2.85,
+   "w": 7.6,
+   "d": 0.3,
+   "y": 0,
+   "h": 0.05,
+   "color": "#ffcf33",
+   "effect": "bright edge",
+   "minor": true
+  },
+  {
+   "id": "edgeCW",
+   "label": "Gold fringe",
+   "shape": "box",
+   "x": -26.6,
+   "z": -21.85,
+   "w": 7.6,
+   "d": 0.3,
+   "y": 0,
+   "h": 0.05,
+   "color": "#ffcf33",
+   "effect": "bright edge",
+   "minor": true
+  },
+  {
+   "id": "edgeDW",
+   "label": "Gold fringe",
+   "shape": "box",
+   "x": -22.85,
+   "z": 11.5,
+   "w": 0.3,
+   "d": 17,
+   "y": 0,
+   "h": 0.05,
+   "color": "#ffcf33",
+   "effect": "bright edge",
+   "minor": true
+  },
+  {
+   "id": "edgeEW",
+   "label": "Gold fringe",
+   "shape": "box",
+   "x": -21.5,
+   "z": -19.85,
+   "w": 3,
+   "d": 0.3,
+   "y": 0,
+   "h": 0.05,
+   "color": "#ffcf33",
+   "effect": "bright edge",
+   "minor": true
+  },
+  {
+   "id": "edgeFW",
+   "label": "Gold fringe",
+   "shape": "box",
+   "x": -19.85,
+   "z": -21.5,
+   "w": 0.3,
+   "d": 3,
+   "y": 0,
+   "h": 0.05,
+   "color": "#ffcf33",
+   "effect": "bright edge",
+   "minor": true
+  }
+ ],
+ "links": [],
+ "states": [],
+ "spawns4": [
+  [
+   17.3,
+   -27.2,
+   0
+  ],
+  [
+   27.2,
+   17.3,
+   0
+  ],
+  [
+   -17.3,
+   27.2,
+   0
+  ],
+  [
+   -27.2,
+   -17.3,
+   0
+  ]
+ ],
+ "spawns2": [
+  [
+   15.6,
+   -20.7,
+   0
+  ],
+  [
+   -15.6,
+   20.7,
+   0
+  ]
+ ],
+ "food": [
+  {
+   "id": "f1N",
+   "x": 12.7,
+   "z": -25.6,
+   "y": 0,
+   "tier": "common",
+   "refill": 8,
+   "why": "first bite next to the start"
+  },
+  {
+   "id": "f2N",
+   "x": 15.5,
+   "z": -14.8,
+   "y": 0,
+   "tier": "common",
+   "refill": 9,
+   "why": "yard beside the mill: ammo for hitting it"
+  },
+  {
+   "id": "f3N",
+   "x": 4.8,
+   "z": -25,
+   "y": 0,
+   "tier": "common",
+   "refill": 16,
+   "why": "the sniper food, out on the porch with a drop behind you: the reason to come back here",
+   "only": [
+    "carrot",
+    "cucumber"
+   ]
+  },
+  {
+   "id": "f4N",
+   "x": -9,
+   "z": -16.6,
+   "y": 0,
+   "tier": "common",
+   "refill": 10,
+   "why": "inside the shop: close-up food where fights are close",
+   "only": [
+    "grapes",
+    "blueberry",
+    "jelly",
+    "tomato",
+    "soda"
+   ]
+  },
+  {
+   "id": "p1N",
+   "x": -5,
+   "z": -10.2,
+   "y": 0,
+   "tier": "power",
+   "refill": 18,
+   "only": [
+    "pineapple",
+    "cucumber"
+   ],
+   "why": "tunnel mouth, seen from the square; every second round it trades places with the utensils"
+  },
+  {
+   "id": "h1N",
+   "x": -5,
+   "z": -17.3,
+   "y": 0,
+   "tier": "heal",
+   "refill": 20,
+   "why": "outer tunnel mouth: two ways in, a mill cloud can cover the visit"
+  },
+  {
+   "id": "f1E",
+   "x": 25.6,
+   "z": 12.7,
+   "y": 0,
+   "tier": "common",
+   "refill": 8,
+   "why": "first bite next to the start"
+  },
+  {
+   "id": "f2E",
+   "x": 14.8,
+   "z": 15.5,
+   "y": 0,
+   "tier": "common",
+   "refill": 9,
+   "why": "yard beside the mill: ammo for hitting it"
+  },
+  {
+   "id": "f3E",
+   "x": 25,
+   "z": 4.8,
+   "y": 0,
+   "tier": "common",
+   "refill": 16,
+   "why": "the sniper food, out on the porch with a drop behind you: the reason to come back here",
+   "only": [
+    "carrot",
+    "cucumber"
+   ]
+  },
+  {
+   "id": "f4E",
+   "x": 15,
+   "z": -10.8,
+   "y": 0,
+   "tier": "common",
+   "refill": 10,
+   "why": "inside the shop: close-up food where fights are close",
+   "only": [
+    "grapes",
+    "blueberry",
+    "jelly",
+    "tomato",
+    "soda"
+   ]
+  },
+  {
+   "id": "u1E",
+   "x": 10.2,
+   "z": -5,
+   "y": 0,
+   "tier": "utensil",
+   "refill": 18,
+   "why": "the same spot in the other two quarters; every second round it trades places with the power food"
+  },
+  {
+   "id": "f1S",
+   "x": -12.7,
+   "z": 25.6,
+   "y": 0,
+   "tier": "common",
+   "refill": 8,
+   "why": "first bite next to the start"
+  },
+  {
+   "id": "f2S",
+   "x": -15.5,
+   "z": 14.8,
+   "y": 0,
+   "tier": "common",
+   "refill": 9,
+   "why": "yard beside the mill: ammo for hitting it"
+  },
+  {
+   "id": "f3S",
+   "x": -4.8,
+   "z": 25,
+   "y": 0,
+   "tier": "common",
+   "refill": 16,
+   "why": "the sniper food, out on the porch with a drop behind you: the reason to come back here",
+   "only": [
+    "carrot",
+    "cucumber"
+   ]
+  },
+  {
+   "id": "f4S",
+   "x": 9,
+   "z": 16.6,
+   "y": 0,
+   "tier": "common",
+   "refill": 10,
+   "why": "inside the shop: close-up food where fights are close",
+   "only": [
+    "grapes",
+    "blueberry",
+    "jelly",
+    "tomato",
+    "soda"
+   ]
+  },
+  {
+   "id": "p1S",
+   "x": 5,
+   "z": 10.2,
+   "y": 0,
+   "tier": "power",
+   "refill": 18,
+   "only": [
+    "pineapple",
+    "cucumber"
+   ],
+   "why": "tunnel mouth, seen from the square; every second round it trades places with the utensils"
+  },
+  {
+   "id": "h1S",
+   "x": 5,
+   "z": 17.3,
+   "y": 0,
+   "tier": "heal",
+   "refill": 20,
+   "why": "outer tunnel mouth: two ways in, a mill cloud can cover the visit"
+  },
+  {
+   "id": "f1W",
+   "x": -25.6,
+   "z": -12.7,
+   "y": 0,
+   "tier": "common",
+   "refill": 8,
+   "why": "first bite next to the start"
+  },
+  {
+   "id": "f2W",
+   "x": -14.8,
+   "z": -15.5,
+   "y": 0,
+   "tier": "common",
+   "refill": 9,
+   "why": "yard beside the mill: ammo for hitting it"
+  },
+  {
+   "id": "f3W",
+   "x": -25,
+   "z": -4.8,
+   "y": 0,
+   "tier": "common",
+   "refill": 16,
+   "why": "the sniper food, out on the porch with a drop behind you: the reason to come back here",
+   "only": [
+    "carrot",
+    "cucumber"
+   ]
+  },
+  {
+   "id": "f4W",
+   "x": -15,
+   "z": 10.8,
+   "y": 0,
+   "tier": "common",
+   "refill": 10,
+   "why": "inside the shop: close-up food where fights are close",
+   "only": [
+    "grapes",
+    "blueberry",
+    "jelly",
+    "tomato",
+    "soda"
+   ]
+  },
+  {
+   "id": "u1W",
+   "x": -10.2,
+   "z": 5,
+   "y": 0,
+   "tier": "utensil",
+   "refill": 18,
+   "why": "the same spot in the other two quarters; every second round it trades places with the power food"
+  },
+  {
+   "id": "pmid",
+   "x": 0,
+   "z": -5.5,
+   "y": 0,
+   "tier": "power",
+   "refill": 16,
+   "first": 8,
+   "turns": [
+    [
+     0,
+     -5.5,
+     0
+    ],
+    [
+     0,
+     5.5,
+     0
+    ]
+   ],
+   "only": [
+    "watermelon",
+    "pineapple",
+    "chili"
+   ],
+   "why": "on the red carpet beside the pepper pot. Not there at the start: it lands at 8 s north of the pot, at 24 s south of it, and the next round the other way round, so nobody starts nearer to it"
+  }
+ ],
+ "foodWeights": {
+  "tomato": 15,
+  "blueberry": 14,
+  "soda": 12,
+  "chili": 12,
+  "banana": 8,
+  "carrot": 8,
+  "grapes": 7,
+  "ice": 5,
+  "cucumber": 4,
+  "jelly": 4,
+  "pineapple": 4,
+  "watermelon": 4,
+  "cookie": 3
+ },
+ "utensils": [
+  "mortar-and-pestle",
+  "grater",
+  "deep-fryer",
+  "whisk",
+  "popcorn-popper",
+  "spoon"
+ ],
+ "gimmick": {
+  "name": "Pepper mills",
+  "what": "Four big pepper mills stand at the four crossings and one small pepper pot in the middle of the red carpet. Hit one with any food and it grinds for 1 second, then blows a roll of pepper smoke straight AWAY from where the food came from. A mill: three puffs, 8 m wide, 3.4 m high, the first one round the mill itself so you can step straight in, the last one ending 14.5 m away. The pot: two small puffs, 5 m wide, ending 6 m away. Whoever is in smoke cannot be seen from outside and homing food loses them. Stay in for 3 seconds in a row (4.5 if it is your own smoke) and you sneeze: a loud ACHOO, a tall spice star over your head that everybody sees through smoke and walls for 1.5 s, and your sneeze blows a 3 m hole in the smoke. After that you sneeze every 2.5 s until you leave. Whoever comes out of smoke leaves peppery footprints for 3 s. Mill smoke thins out after 7 s, pot smoke after 3 s. Nothing solid on the map changes, so states is empty.",
+  "trigger": "From second 5 of the round: any thrown food that hits a mill or the pot (body or head), from any side and any distance. Walking into it does nothing. One hit is enough; grapes and blueberries count too.",
+  "parts": [
+   "millN",
+   "millE",
+   "millS",
+   "millW",
+   "pot",
+   "puff0N",
+   "puff1N",
+   "puff2N"
+  ],
+  "timetable": {
+   "first": 5,
+   "warn": 1,
+   "on": 7,
+   "off": 10
+  },
+  "telegraph": "The head spins and the mill shakes for 1 s with a crunchy grinding sound; a dashed outline of the whole smoke roll, with arrows along it, is drawn on the floor, also inside shops and tunnels, because smoke goes through their walls; then the smoke rolls out in 0.6 s. In the last second before a sneeze the player (and people within 8 m) hears two short \"ah... ah...\" and his nose turns red. A resting mill has its head sunk down and a small ring that fills up again. Shape, sound and movement, never colour alone.",
+  "advantage": [
+   "Step into your own cloud (short to mid): the first puff stands round the mill, so the hitter is hidden after two steps and may stay 4.5 s. Anyone who follows him in sneezes after 3 s, and he is still hidden.",
+   "Blind the sniper (long): smoke is 3.4 m high, so a Titan up on a roof or carpet pile looks down on grey. Hit the mill on his side and you cross the lane under him for free: you win the distance, he loses his shot.",
+   "Pepper the camper (short): somebody hides in a shop or jar hall. Hit the mill so the smoke rolls over HIM: he leaves by a door and his footprints show which one, or he sneezes and the star shows him.",
+   "The last trick (short): in the final ring hit the pot and the far half of the carpet is grey for 3 s. Throw from a new place, or roll a watermelon in behind it.",
+   "The false trail (any range): hit a mill from far away with one blueberry and go the other way, over the roofs. All the others watch the smoke."
+  ],
+  "counter": "Get on a roof and watch both ends; throw splash (tomato, soda) or a fan of grapes into the smoke; a soda blast blows a 4 m hole in it for the rest of its time; follow the footprints; or hit the same mill first: one that rests (10 s) cannot be used against you. Food thrown out of the smoke can be seen, so it gives the thrower away.",
+  "risk": "It costs one food and everybody hears the mill. Anyone else can use your cloud too. Inside you see only 6 m yourself, you will sneeze if you stay, and your shoes leave footprints on the way out. Mills do no damage, so smoke never wins a fight alone.",
+  "online": "One small message per hit: which mill, the angle (one byte, 256 steps), who hit it, the game time. The host decides the first hit when two arrive; smoke, thinning and rest are worked out from the game time on every screen. Sneezes are not: each player's own game counts the seconds its Titan stands in smoke and sends one short \"sneeze\" message; the host does it for bots. Footprints are drawn on every screen from the positions it already has.",
+  "fallback": "If it is off (or nobody hits a mill) it is a complete bazaar map: ring lane and porches for long shots, square and yards for mid, shops and tunnels for short, roofs for jumpers; the mills are then just full cover at the crossings.",
+  "numbers": {
+   "damage": 0,
+   "push": 0,
+   "puffs": "mill: 3 in a row, radius 4 m, middles 1.5, 6 and 10.5 m from the mill",
+   "pot_puffs": "2 in a row, radius 2.5 m, middles 1 and 3.5 m from the pot, for 3 s",
+   "smoke_height": 3.4,
+   "see_inside_m": 6,
+   "sneeze_after_s": 3,
+   "own_smoke_sneeze_after_s": 4.5,
+   "sneeze_again_s": 2.5,
+   "shown_s": 1.5,
+   "footprints_s": 3,
+   "sneeze_hole_m": 3,
+   "soda_hole_m": 4,
+   "rest_s": 10,
+   "floor_share": "about 5% for one cloud, under 20% with all of them"
+  }
+ },
+ "spots": {
+  "hide": [
+   {
+    "label": "Saffron tea shop",
+    "at": [
+     -11.6,
+     -12.5,
+     0
+    ],
+    "why": "walls and a roof, doors to the ring lane, the tunnel and the square; a tomato through a door splashes the whole room"
+   },
+   {
+    "label": "Paprika tea shop",
+    "at": [
+     11.6,
+     12.5,
+     0
+    ],
+    "why": "the twin of the Saffron shop on the other side"
+   },
+   {
+    "label": "Mint jar hall",
+    "at": [
+     13.4,
+     -9.6,
+     0
+    ],
+    "why": "a dim hall between four glass jars with a wide door on every side: peek left, leave right"
+   },
+   {
+    "label": "Indigo jar hall",
+    "at": [
+     -13.4,
+     9.6,
+     0
+    ],
+    "why": "the twin of the Mint hall"
+   },
+   {
+    "label": "Under the stall",
+    "at": [
+     2.2,
+     -28.3,
+     0
+    ],
+    "why": "back board behind you, roof above; open to the porch and at both ends"
+   },
+   {
+    "label": "Hanging herbs",
+    "at": [
+     12.6,
+     -28.5,
+     0
+    ],
+    "soft": true,
+    "why": "herb bunches on the porch: you walk through them, they stop no food"
+   },
+   {
+    "label": "Hanging herbs (south)",
+    "at": [
+     -12.6,
+     28.5,
+     0
+    ],
+    "soft": true,
+    "why": "the same on the south porch"
+   }
+  ],
+  "run": [
+   {
+    "label": "The Ring Lane",
+    "path": [
+     [
+      -13.5,
+      -20.9,
+      0
+     ],
+     [
+      -4,
+      -21.6,
+      0
+     ],
+     [
+      7.5,
+      -20.8,
+      0
+     ],
+     [
+      14.9,
+      -20.3,
+      0
+     ],
+     [
+      15.4,
+      -17,
+      0
+     ],
+     [
+      20.9,
+      -13.5,
+      0
+     ],
+     [
+      21.6,
+      -4,
+      0
+     ],
+     [
+      20.8,
+      7.5,
+      0
+     ],
+     [
+      20.3,
+      14.9,
+      0
+     ],
+     [
+      17,
+      15.4,
+      0
+     ],
+     [
+      13.5,
+      20.9,
+      0
+     ],
+     [
+      4,
+      21.6,
+      0
+     ],
+     [
+      -7.5,
+      20.8,
+      0
+     ],
+     [
+      -14.9,
+      20.3,
+      0
+     ],
+     [
+      -15.4,
+      17,
+      0
+     ],
+     [
+      -20.9,
+      13.5,
+      0
+     ],
+     [
+      -21.6,
+      4,
+      0
+     ],
+     [
+      -20.8,
+      -7.5,
+      0
+     ],
+     [
+      -20.3,
+      -14.9,
+      0
+     ],
+     [
+      -17,
+      -15.4,
+      0
+     ],
+     [
+      -13.5,
+      -20.9,
+      0
+     ]
+    ],
+    "why": "the whole way round, under four awnings and between mills and barrows; every 10 m a lane or tunnel to turn off"
+   },
+   {
+    "label": "Tunnel cut",
+    "path": [
+     [
+      -5,
+      -21,
+      0
+     ],
+     [
+      -5,
+      -8,
+      0
+     ],
+     [
+      -2,
+      -3.5,
+      0
+     ],
+     [
+      2,
+      3.5,
+      0
+     ],
+     [
+      5,
+      8,
+      0
+     ],
+     [
+      5,
+      21,
+      0
+     ]
+    ],
+    "why": "under the Saffron roof, over the square past the pot, under the Paprika roof: the fastest way from north to south"
+   },
+   {
+    "label": "Roof Ring",
+    "path": [
+     [
+      -11,
+      -13,
+      3.6
+     ],
+     [
+      -5,
+      -12,
+      3.6
+     ],
+     [
+      2.5,
+      -11,
+      3.6
+     ],
+     [
+      6.5,
+      -11,
+      3.6
+     ],
+     [
+      13,
+      -11,
+      3.6
+     ],
+     [
+      12,
+      -5,
+      3.6
+     ],
+     [
+      11,
+      2.5,
+      3.6
+     ],
+     [
+      11,
+      6.5,
+      3.6
+     ],
+     [
+      11,
+      13,
+      3.6
+     ],
+     [
+      5,
+      12,
+      3.6
+     ],
+     [
+      -2.5,
+      11,
+      3.6
+     ],
+     [
+      -6.5,
+      11,
+      3.6
+     ],
+     [
+      -13,
+      11,
+      3.6
+     ],
+     [
+      -12,
+      5,
+      3.6
+     ],
+     [
+      -11,
+      -2.5,
+      3.6
+     ],
+     [
+      -11,
+      -6.5,
+      3.6
+     ],
+     [
+      -11,
+      -13,
+      3.6
+     ]
+    ],
+    "why": "a full circle over shops, plank bridges and brass trays: fast, and everybody can see you"
+   }
+  ],
+  "snipe": [
+   {
+    "label": "Mint carpet pile",
+    "at": [
+     16.9,
+     -0.9,
+     5.6
+    ],
+    "ways_up": "roof jar then pile, or one jump from any side of the roof; the roof itself from the sacks, the step box or a bridge",
+    "beaten_by": "the hanging carpet hides the square from him too: come from there; smoke below hides whoever runs past; the sacks lead up in front of him"
+   },
+   {
+    "label": "Indigo carpet pile",
+    "at": [
+     -16.9,
+     0.9,
+     5.6
+    ],
+    "ways_up": "the same on the west side",
+    "beaten_by": "the same. The two hanging carpets stop the piles from shooting at each other"
+   },
+   {
+    "label": "Stall roof",
+    "at": [
+     2.2,
+     -28.3,
+     3.4
+    ],
+    "ways_up": "tasting jar, or a hop from the parcel stack",
+    "beaten_by": "the tunnel opens in front of you, and the drop is right behind you: one good shove"
+   }
+  ],
+  "jump": [
+   {
+    "label": "Sack stairs to the carpets",
+    "path": [
+     [
+      20.3,
+      3.1,
+      1.2
+     ],
+     [
+      19.8,
+      0.4,
+      2.4
+     ],
+     [
+      16,
+      -2.4,
+      3.6
+     ],
+     [
+      15.5,
+      -3.9,
+      5
+     ],
+     [
+      15.6,
+      0.6,
+      5.6
+     ]
+    ],
+    "leads_to": "the Mint carpet pile, the best long view over the ring lane and the porches"
+   },
+   {
+    "label": "Over the square lane",
+    "path": [
+     [
+      -1.8,
+      -7.9,
+      1.8
+     ],
+     [
+      2,
+      -8,
+      2.9
+     ],
+     [
+      2.5,
+      -11,
+      3.6
+     ],
+     [
+      6.5,
+      -11,
+      3.6
+     ],
+     [
+      12.2,
+      -11,
+      3.6
+     ]
+    ],
+    "leads_to": "from the square over an awning and the plank bridge to the Mint roof, above the heads of everybody in the lane"
+   },
+   {
+    "label": "Porch hop",
+    "path": [
+     [
+      6.5,
+      -28.3,
+      1.7
+     ],
+     [
+      2.2,
+      -28.3,
+      3.4
+     ],
+     [
+      0.6,
+      -24.2,
+      1.8
+     ],
+     [
+      0.4,
+      -19.8,
+      2.4
+     ],
+     [
+      -2,
+      -16.5,
+      3.6
+     ],
+     [
+      -10,
+      -19.6,
+      2.9
+     ]
+    ],
+    "leads_to": "from the porch over the ring lane to the Saffron roof and out over the awning: the quick way to drop in on the heal cross"
+   },
+   {
+    "label": "Dye pot hop",
+    "path": [
+     [
+      -28.6,
+      -5.6,
+      1.2
+     ],
+     [
+      -28.6,
+      -2.5,
+      2.4
+     ],
+     [
+      -28.6,
+      0.7,
+      3.6
+     ],
+     [
+      -24.2,
+      -0.6,
+      1.8
+     ],
+     [
+      -19.8,
+      -0.4,
+      2.4
+     ],
+     [
+      -16,
+      2.4,
+      3.6
+     ]
+    ],
+    "leads_to": "up the three dye pots for a look round, then over the parcels to the Indigo roof and its carpet pile"
+   },
+   {
+    "label": "Brass tray",
+    "path": [
+     [
+      7.9,
+      -1.8,
+      1.8
+     ],
+     [
+      8,
+      2,
+      2.9
+     ],
+     [
+      11,
+      2.5,
+      3.6
+     ],
+     [
+      11,
+      6.5,
+      3.6
+     ],
+     [
+      11,
+      12.2,
+      3.6
+     ],
+     [
+      9.5,
+      11.5,
+      4.8
+     ]
+    ],
+    "leads_to": "over the brass tray under the crane to the Paprika roof: a shortcut nobody can follow on foot"
+   }
+  ]
+ },
+ "ranges": {
+  "short": {
+   "where": "The tea shops, jar halls and tunnels",
+   "from": [
+    -5,
+    -16.5,
+    0
+   ],
+   "to": [
+    -5,
+    -10.5,
+    0
+   ],
+   "who_wins": "Grapes, blueberries, jelly and the grater: walls 4 to 5 m apart leave nowhere to dodge. People come for the heal cross and the prizes.",
+   "how_to_beat": "Do not go in: splash a door, pepper it with a mill, or wait on the roof over the other door."
+  },
+  "mid": {
+   "where": "The square and the four corner yards",
+   "from": [
+    -5.4,
+    -4,
+    0
+   ],
+   "to": [
+    5.4,
+    -4,
+    0
+   ],
+   "who_wins": "Tomato, soda, banana and chili over low bowls and the pot; the power food on the carpet pulls everybody in.",
+   "how_to_beat": "Come in with the smoke, or from above off the awnings; eight entrances mean nobody can watch them all."
+  },
+  "long": {
+   "where": "The four straight sides of the ring lane, and the porches along them",
+   "from": [
+    -17,
+    -21.4,
+    0
+   ],
+   "to": [
+    13,
+    -21.4,
+    0
+   ],
+   "who_wins": "Carrot and cucumber, which lie on the porches: 30 m of straight lane between two corner yards.",
+   "how_to_beat": "Leave by a tunnel, the crossing lane or a porch (one every 10 m), hug the baskets and parcels, or fill the lane with smoke and run at the sniper in it."
+  }
+ },
+ "soap": {
+  "x": 0,
+  "z": 0,
+  "start": 39,
+  "why": "The round red carpet in the small square is flat, never moves and is equally far from all four starts. The four big mills (21 m out) are in the soap after about 24 s; from then on the pepper pot in the middle takes over, so even the last ring has its smoke."
+ },
+ "featuredFoods": [
+  {
+   "food": "soda",
+   "why": "Its blast blows a 4 m hole in the smoke: the answer to somebody hiding in it. On the porches the blast also shoves people towards the fringe."
+  },
+  {
+   "food": "chili",
+   "why": "It homes in on people, loses them in smoke, and finds a sneezer at once. Hold it, count to three, throw."
+  },
+  {
+   "food": "blueberry",
+   "why": "One berry of the handful is enough to work a mill from 20 m, and a spray is the cheapest way to feel for people in the smoke."
+  }
+ ],
+ "callouts": [
+  {
+   "label": "Saffron Jar",
+   "x": 0.5,
+   "z": -12.3
+  },
+  {
+   "label": "Cinnamon",
+   "x": -0.5,
+   "z": 13.1
+  },
+  {
+   "label": "Red Carpet",
+   "x": 0,
+   "z": 3.3
+  },
+  {
+   "label": "Mint Pile",
+   "x": 20.8,
+   "z": 6.2
+  },
+  {
+   "label": "Indigo Pile",
+   "x": -20.8,
+   "z": -5.6
+  },
+  {
+   "label": "Tea Shop",
+   "x": -9.6,
+   "z": -16.1
+  },
+  {
+   "label": "Jar Hall",
+   "x": 13.6,
+   "z": -7
+  },
+  {
+   "label": "Ring Lane",
+   "x": 20.8,
+   "z": 9.6
+  },
+  {
+   "label": "Plank Bridge",
+   "x": -9,
+   "z": 14.9
+  },
+  {
+   "label": "Corner Yard",
+   "x": -17.6,
+   "z": -9.4
+  }
+ ],
+ "how_to_win": [
+  "Smoke rolls AWAY from you. Put the mill between you and the place you want covered, then step in.",
+  "Your own smoke: out after four seconds. Somebody else's: out after two. Then you sneeze and everybody sees you.",
+  "Listen for the grinding: one second later a lane is grey. Look at both ends of it, and at the floor: footprints show who came out.",
+  "A sniper up on the carpets? Do not duck: hit the nearest mill and run right under him.",
+  "Carrots and cucumbers lie only a dash from the drop, out on the porches. Fetch one early and keep it for the next round.",
+  "In the last ring keep one cheap food for the pepper pot."
+ ],
+ "a_round": "0 s: four starts behind hanging carpets; everybody grabs the food on the porch. 5 s: Ava runs to her yard, throws one blueberry at the Saffron mill and steps into her own cloud. 8 s: the cloud reaches the red carpet just as the watermelon lands beside the pot. She runs out of the end, takes it and is gone at three and a half seconds. Ben went in after her to hide: ACHOO, a star over his head, and a chili from the Mint roof finds him. 17 s: Cem on the Mint carpets hits Ava with a carrot in the ring lane; she slips into the tunnel and takes the heal cross. 21 s: she hits the Mint mill, Cem sees only grey, and peppery footprints on his own roof are the last thing he notices before her watermelon. 25 s: the soap takes the mills. Dana comes along the Roof Ring and drops off the awning. 38 s: two on the carpet, 9 m of room. Ava hits the pot: half the carpet is grey for three seconds. Dana does not look into it, she looks at the floor beside it, sees the footprints and throws her last soda there. Point for Dana, and her deep fryer stays with her for the next round.",
+ "two_players": "Starts are in opposite corner yards, 52 m apart with the whole bazaar between them, so the first contact comes after about 4 s. The ring starts at 32 m and the mills rest 8 s instead of 10 s. Only the smoke and the footprints tell you where the other one is, so false trails are worth more. The square and the tunnels north and south are halfway for both.",
+ "bots": "Paths: ring lane, lanes, tunnels, jar halls and square are 4 to 5 m wide and flat, and the middle of every food's 2 m square is free floor, so bots never need the roofs; good bots use the roof ring by the step boxes. Use: a bot hits a mill within 14 m when the smoke would land between it and somebody aiming at it, or when it wants the food in the square and another Titan stands there; in the last ring it hits the pot if it has two foods or more. Survive: bots leave smoke by the nearest end after 2 s (easy bots after 3.5 s, so they sneeze now and then). Fairness: bots cannot see into smoke either; they throw at the last place they saw somebody, with a big miss, until a sneeze or fresh footprints show them.",
+ "build_notes": "Needed from the shared work first: heads must stop at roofs. Today a jump under a roof throws you out sideways, and here the shops, jar halls and tunnels are 9.5 x 10 m with only 3.2 m of room; this map cannot ship without it. Then the order: 1. floors, blocks and roofs (plain boxes and cylinders, no slopes); 2. mills and pot as hit targets; 3. smoke: soft shapes along one angle, off the table edge it just tumbles down; 4. hiding; 5. sneeze clock, star and footprints; 6. bots. ONE function inSmoke(a, b) answers \"does smoke hide b from a?\" and everything asks it: bot sight and aim, chili and cookie homing, aim help, name tags, footstep sounds and dust, the spectator view and the highlight reel. Risky: the third-person camera. Rule: if YOUR Titan is outside, Titans inside are not drawn at all and the smoke is thick; if YOUR Titan is inside, the cloud is drawn thin for 6 m round it and as a grey wall beyond, wherever the camera is. So a camera poking out of the smoke gains nothing. Phones: one or two soft shells per puff, not a heap of sprites; hiding works by rule, not by how thick it looks. Smoke goes through shops and tunnels on purpose, it only stops at 3.4 m height; its floor outline is drawn inside them too. The three puff zones show one example (Saffron mill, hit from its corner yard); the real angle is free and the other mills work the same. Painted, not built: stripes on roofs and awnings, spilled spice on the cloth, the gold border of the carpet; the gold fringe zones are only the bright edge. The hanging herbs are a soft zone, not a solid. Food, two extra rules: \"first\" and \"turns\" on pmid (lands at 8 s, then changes sides each time, and the next round begins on the other side); p1N, p1S and u1E, u1W trade kinds every second round, so the run to a utensil or a power food evens out over a match. Two players: soap start 32. Crane posts are thin and do not block the roof path. Camera under roofs: pull it in as in the other covered maps.",
+ "balance_risks": [
+  "Smoke could make people wait instead of fight: the sneeze clocks are the dial (try 2.5 s and 4 s first).",
+  "Carrot and cucumber lie on four fixed porch spots besides the 8% and 4% of the rest, together about one food in five: if the lanes feel deadly, give two of the four spots back to tomato and banana.",
+  "The pot in the last ring could be used over and over: if so, let it rest 14 s.",
+  "Chili at 12% is a lot if smoke is used little: back to 8% then."
+ ]
+}

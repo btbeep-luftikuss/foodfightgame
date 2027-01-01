@@ -1,0 +1,11 @@
+{"n":0,"id":"example","name":"Example Board","setting":"A chopping board","tagline":"Only an example of the file format","backdrop":"#9fc3d8",
+"floors":[{"id":"board","label":"Chopping board","shape":"box","x":0,"z":0,"w":60,"d":44,"y":0,"thick":2,"color":"#e0b982"}],
+"solids":[{"id":"can","label":"Bean can","shape":"cyl","x":0,"z":0,"r":3,"y":0,"h":5,"color":"#c9563f","look":"a dented tin can"},
+{"id":"b1","label":"Butter wall","shape":"box","x":-16,"z":-6,"w":3,"d":9,"y":0,"h":3.5,"color":"#ffe08a"},{"id":"b2","label":"Butter wall","shape":"box","x":16,"z":6,"w":3,"d":9,"y":0,"h":3.5,"color":"#ffe08a"}],
+"zones":[{"id":"ice","label":"Ice patch","shape":"cyl","x":0,"z":14,"r":4,"y":0,"effect":"slick floor","color":"#aee8ff"}],
+"gimmick":{"name":"x","what":"x","parts":["ice"],"timetable":{"first":8,"warn":2,"on":6,"off":8},"telegraph":"x","advantage":["a","b","c"],"counter":"x","risk":"x","online":"x","fallback":"x"},
+"links":[],"spawns4":[[-25,-17,0],[25,17,0],[-25,17,0],[25,-17,0]],"spawns2":[[-25,0,0],[25,0,0]],
+"food":[{"id":"f1","x":-20,"z":-12,"y":0,"tier":"common"},{"id":"f2","x":20,"z":12,"y":0,"tier":"common"},{"id":"f3","x":-20,"z":12,"y":0,"tier":"common"},{"id":"f4","x":20,"z":-12,"y":0,"tier":"common"},{"id":"f5","x":-9,"z":0,"y":0,"tier":"common"},{"id":"f6","x":9,"z":0,"y":0,"tier":"common"},{"id":"f7","x":0,"z":-16,"y":0,"tier":"common"},{"id":"f8","x":0,"z":18,"y":0,"tier":"common"},{"id":"p1","x":0,"z":0,"y":5,"tier":"power","only":["pineapple","watermelon"]},{"id":"u1","x":0,"z":-8,"y":0,"tier":"utensil"},{"id":"h1","x":0,"z":8,"y":0,"tier":"heal"}],
+"foodWeights":{"tomato":20,"banana":15,"carrot":15,"ice":10,"grapes":15,"jelly":10,"soda":15},"utensils":["pan","whisk","toaster"],
+"ranges":{"short":{"where":"x","from":[4,-3,0],"to":[4,3,0]},"mid":{"where":"x","from":[-10,-10,0],"to":[4,-10,0]},"long":{"where":"x","from":[-26,-19,0],"to":[26,-19,0]}},
+"soap":{"x":0,"z":8,"start":34},"callouts":[{"label":"The Can","x":0,"z":-4},{"label":"a","x":-16,"z":-12},{"label":"b","x":16,"z":12},{"label":"c","x":0,"z":19},{"label":"d","x":-24,"z":0}],"how_to_win":["x"],"bots":"x","build_notes":"x"}

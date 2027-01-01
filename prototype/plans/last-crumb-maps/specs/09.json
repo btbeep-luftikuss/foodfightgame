@@ -1,0 +1,2728 @@
+{
+ "n": 9,
+ "id": "rolling-pin-alley",
+ "name": "Rolling Pin Alley",
+ "setting": "A bakery workbench at first light",
+ "tagline": "Hit the egg timer: the pin rolls down the alley. Jump or run!",
+ "story": "The baker put the first loaves on the racks, set the egg timers and went for a coffee. The sun is coming up, the dough is still rising, and nobody is watching the rolling pin.",
+ "skeleton": "Ladder: three long lanes joined by five crossings, a walk right round the mixer and the coffee maker, and two high bridges over it all",
+ "backdrop": "#a8607a",
+ "palette": [
+  "#c98f56",
+  "#e9e4ec",
+  "#f6e3b4",
+  "#e2453c",
+  "#8fa3b8",
+  "#ffb52e"
+ ],
+ "floors": [
+  {
+   "id": "slab",
+   "label": "Marble slab",
+   "shape": "box",
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "w": 72,
+   "d": 10,
+   "thick": 2,
+   "color": "#e9e4ec",
+   "look": "cold grey-white marble, a flour dusting, a groove worn down the middle by the pin"
+  },
+  {
+   "id": "slab_rim",
+   "label": "Slab edge",
+   "shape": "box",
+   "x": 0,
+   "z": 0,
+   "y": -0.04,
+   "w": 72.0,
+   "d": 10.7,
+   "thick": 1,
+   "color": "#ffb52e",
+   "look": "brass strip: the bright rim of the drop"
+  },
+  {
+   "id": "boardn",
+   "label": "Bread board",
+   "shape": "box",
+   "x": -5,
+   "z": -15,
+   "y": 0,
+   "w": 58,
+   "d": 12,
+   "thick": 2,
+   "color": "#c98f56",
+   "look": "oak planks, knife scars, crumbs"
+  },
+  {
+   "id": "boards",
+   "label": "Pastry board",
+   "shape": "box",
+   "x": 5,
+   "z": 15,
+   "y": 0,
+   "w": 58,
+   "d": 12,
+   "thick": 2,
+   "color": "#b87a4a",
+   "look": "darker walnut planks, sugar spilt along the grain"
+  },
+  {
+   "id": "board_rimn",
+   "label": "Board edge",
+   "shape": "box",
+   "x": -5,
+   "z": -15,
+   "y": -0.04,
+   "w": 58.7,
+   "d": 12.7,
+   "thick": 1,
+   "color": "#ffb52e",
+   "look": "brass corner strip"
+  },
+  {
+   "id": "board_rims",
+   "label": "Board edge",
+   "shape": "box",
+   "x": 5,
+   "z": 15,
+   "y": -0.04,
+   "w": 58.7,
+   "d": 12.7,
+   "thick": 1,
+   "color": "#ffb52e",
+   "look": "brass corner strip"
+  },
+  {
+   "id": "stonen",
+   "label": "Pizza stone",
+   "shape": "cyl",
+   "x": 28,
+   "z": -15,
+   "y": 0.03,
+   "r": 7.5,
+   "thick": 1.6,
+   "color": "#b9a68f",
+   "look": "round baked stone with scorch marks"
+  },
+  {
+   "id": "stones",
+   "label": "Cake board",
+   "shape": "cyl",
+   "x": -28,
+   "z": 15,
+   "y": 0.03,
+   "r": 7.5,
+   "thick": 1.6,
+   "color": "#f0cfd6",
+   "look": "round pink card with a doily edge"
+  },
+  {
+   "id": "stone_rimn",
+   "label": "Round edge",
+   "shape": "cyl",
+   "x": 28,
+   "z": -15,
+   "y": -0.03,
+   "r": 7.85,
+   "thick": 1,
+   "color": "#ffb52e",
+   "look": "bright rim"
+  },
+  {
+   "id": "stone_rims",
+   "label": "Round edge",
+   "shape": "cyl",
+   "x": -28,
+   "z": 15,
+   "y": -0.03,
+   "r": 7.85,
+   "thick": 1,
+   "color": "#ffb52e",
+   "look": "bright rim"
+  },
+  {
+   "id": "cutwn",
+   "label": "Dough scraper",
+   "shape": "box",
+   "x": -29.5,
+   "z": -7,
+   "y": 0,
+   "w": 9,
+   "d": 4,
+   "thick": 0.8,
+   "color": "#8fa3b8",
+   "look": "wide steel scraper laid across the gap"
+  },
+  {
+   "id": "cutws",
+   "label": "Dough scraper",
+   "shape": "box",
+   "x": 29.5,
+   "z": 7,
+   "y": 0,
+   "w": 9,
+   "d": 4,
+   "thick": 0.8,
+   "color": "#8fa3b8",
+   "look": "wide steel scraper laid across the gap"
+  },
+  {
+   "id": "cuten",
+   "label": "Baking sheet",
+   "shape": "box",
+   "x": 28,
+   "z": -7,
+   "y": 0,
+   "w": 8,
+   "d": 4,
+   "thick": 0.8,
+   "color": "#8fa3b8",
+   "look": "flat steel sheet, laid across the gap"
+  },
+  {
+   "id": "cutes",
+   "label": "Baking sheet",
+   "shape": "box",
+   "x": -28,
+   "z": 7,
+   "y": 0,
+   "w": 8,
+   "d": 4,
+   "thick": 0.8,
+   "color": "#8fa3b8",
+   "look": "flat steel sheet, laid across the gap"
+  },
+  {
+   "id": "cutmn",
+   "label": "Oven cloth",
+   "shape": "box",
+   "x": 0,
+   "z": -7,
+   "y": 0,
+   "w": 13,
+   "d": 4,
+   "thick": 1.4,
+   "color": "#d8654a",
+   "look": "thick folded cloth with a checked pattern, the widest crossing"
+  },
+  {
+   "id": "cutms",
+   "label": "Oven cloth",
+   "shape": "box",
+   "x": 0,
+   "z": 7,
+   "y": 0,
+   "w": 13,
+   "d": 4,
+   "thick": 1.4,
+   "color": "#d8654a",
+   "look": "thick folded cloth with a checked pattern, the widest crossing"
+  },
+  {
+   "id": "rulwn",
+   "label": "Wooden ruler",
+   "shape": "box",
+   "x": -15,
+   "z": -7,
+   "y": 0,
+   "w": 4,
+   "d": 4,
+   "thick": 0.6,
+   "color": "#f0c463",
+   "look": "yellow ruler with centimetre marks"
+  },
+  {
+   "id": "rulws",
+   "label": "Wooden ruler",
+   "shape": "box",
+   "x": 15,
+   "z": 7,
+   "y": 0,
+   "w": 4,
+   "d": 4,
+   "thick": 0.6,
+   "color": "#f0c463",
+   "look": "yellow ruler with centimetre marks"
+  },
+  {
+   "id": "rulen",
+   "label": "Spatula bridge",
+   "shape": "box",
+   "x": 15.5,
+   "z": -7,
+   "y": 0,
+   "w": 4,
+   "d": 4,
+   "thick": 0.6,
+   "color": "#4fb0a5",
+   "look": "teal silicone spatula head"
+  },
+  {
+   "id": "rules",
+   "label": "Spatula bridge",
+   "shape": "box",
+   "x": -15.5,
+   "z": 7,
+   "y": 0,
+   "w": 4,
+   "d": 4,
+   "thick": 0.6,
+   "color": "#4fb0a5",
+   "look": "teal silicone spatula head"
+  },
+  {
+   "id": "rackn",
+   "label": "Cooling rack",
+   "shape": "box",
+   "x": -16,
+   "z": -17,
+   "y": 3.4,
+   "w": 14,
+   "d": 7,
+   "thick": 0.3,
+   "color": "#a9bdd0",
+   "look": "wire rack, drawn open but solid to walk on"
+  },
+  {
+   "id": "racks",
+   "label": "Pastry rack",
+   "shape": "box",
+   "x": 16,
+   "z": 17,
+   "y": 3.4,
+   "w": 14,
+   "d": 7,
+   "thick": 0.3,
+   "color": "#a9bdd0",
+   "look": "wire rack, drawn open but solid to walk on"
+  },
+  {
+   "id": "rack2n",
+   "label": "Top rack",
+   "shape": "box",
+   "x": -20,
+   "z": -17,
+   "y": 6.8,
+   "w": 6,
+   "d": 7,
+   "thick": 0.3,
+   "color": "#c3d3e2",
+   "look": "small upper wire shelf, warm light from the bread"
+  },
+  {
+   "id": "rack2s",
+   "label": "Top rack",
+   "shape": "box",
+   "x": 20,
+   "z": 17,
+   "y": 6.8,
+   "w": 6,
+   "d": 7,
+   "thick": 0.3,
+   "color": "#c3d3e2",
+   "look": "small upper wire shelf, warm light from the bread"
+  },
+  {
+   "id": "peeln",
+   "label": "Bread peel",
+   "shape": "box",
+   "x": -15.5,
+   "z": 0.5,
+   "y": 5.4,
+   "w": 3,
+   "d": 32,
+   "thick": 0.3,
+   "color": "#e2b877",
+   "look": "long wooden oven shovel, one end on a loaf and one on a tin: a high bridge 5 m over the alley"
+  },
+  {
+   "id": "peels",
+   "label": "Long peel",
+   "shape": "box",
+   "x": 15.5,
+   "z": -0.5,
+   "y": 5.4,
+   "w": 3,
+   "d": 32,
+   "thick": 0.3,
+   "color": "#e2b877",
+   "look": "long wooden oven shovel, one end on a loaf and one on a tin: a high bridge 5 m over the alley"
+  },
+  {
+   "id": "trivetn",
+   "label": "Mixer mat",
+   "shape": "cyl",
+   "x": 0,
+   "z": -19.5,
+   "y": 0.04,
+   "r": 5.5,
+   "thick": 1.2,
+   "color": "#5f9ea0",
+   "look": "round woven mat that sticks out over the back of the board: you can walk right round the mixer"
+  },
+  {
+   "id": "trivets",
+   "label": "Round tray",
+   "shape": "cyl",
+   "x": 0,
+   "z": 19.5,
+   "y": 0.04,
+   "r": 5.5,
+   "thick": 1.2,
+   "color": "#8a6f9e",
+   "look": "round enamel tray under the coffee maker, same walk behind it"
+  },
+  {
+   "id": "trivet_rimn",
+   "label": "Mat edge",
+   "shape": "cyl",
+   "x": 0,
+   "z": -19.5,
+   "y": -0.05,
+   "r": 5.85,
+   "thick": 0.9,
+   "color": "#ffb52e",
+   "look": "bright rim"
+  },
+  {
+   "id": "trivet_rims",
+   "label": "Mat edge",
+   "shape": "cyl",
+   "x": 0,
+   "z": 19.5,
+   "y": -0.05,
+   "r": 5.85,
+   "thick": 0.9,
+   "color": "#ffb52e",
+   "look": "bright rim"
+  },
+  {
+   "id": "spilln",
+   "label": "Sugar spill",
+   "shape": "cyl",
+   "x": 8.4,
+   "z": -7.3,
+   "y": 0.02,
+   "r": 2.7,
+   "thick": 0.8,
+   "color": "#fffdf6",
+   "look": "a heap of spilled sugar that fills one corner of the gap, thick bright crust at the edge"
+  },
+  {
+   "id": "spills",
+   "label": "Flour spill",
+   "shape": "cyl",
+   "x": -8.4,
+   "z": 7.3,
+   "y": 0.02,
+   "r": 2.7,
+   "thick": 0.8,
+   "color": "#fff6e0",
+   "look": "a heap of spilled flour that fills one corner of the gap"
+  },
+  {
+   "id": "sjarn",
+   "label": "Honey jar",
+   "shape": "cyl",
+   "x": -21.6,
+   "z": -7,
+   "y": 0.5,
+   "r": 1.35,
+   "thick": 4,
+   "color": "#f0a51e",
+   "look": "tall jar standing on the floor far below, its lid just above the board: a stepping stone over the gap"
+  },
+  {
+   "id": "sjars",
+   "label": "Jam jar",
+   "shape": "cyl",
+   "x": 21.6,
+   "z": 7,
+   "y": 0.5,
+   "r": 1.35,
+   "thick": 4,
+   "color": "#b5304f",
+   "look": "tall jam jar, lid as a stepping stone"
+  }
+ ],
+ "solids": [
+  {
+   "id": "pin_a",
+   "label": "The Rolling Pin",
+   "shape": "box",
+   "x": -30.5,
+   "z": 0,
+   "y": 0,
+   "w": 1.5,
+   "d": 7,
+   "h": 2.6,
+   "color": "#dca05c",
+   "look": "huge beech rolling pin; drawn as one turning lying cylinder 2.6 m thick"
+  },
+  {
+   "id": "pin_b",
+   "label": "Pin body",
+   "shape": "box",
+   "x": -30.5,
+   "z": 0,
+   "y": 0.4,
+   "w": 2.6,
+   "d": 7,
+   "h": 1.8,
+   "color": "#dca05c",
+   "look": "part of the pin",
+   "minor": true
+  },
+  {
+   "id": "pin_h1",
+   "label": "Red handle",
+   "shape": "box",
+   "x": -30.5,
+   "z": -3.8,
+   "y": 0.85,
+   "w": 0.9,
+   "d": 0.6,
+   "h": 0.9,
+   "color": "#e2453c",
+   "look": "red turned handle",
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "pin_h2",
+   "label": "Red handle",
+   "shape": "box",
+   "x": -30.5,
+   "z": 3.8,
+   "y": 0.85,
+   "w": 0.9,
+   "d": 0.6,
+   "h": 0.9,
+   "color": "#e2453c",
+   "look": "red turned handle",
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "sacksn",
+   "label": "Flour sacks",
+   "shape": "box",
+   "x": -34.5,
+   "z": 0,
+   "y": 0,
+   "w": 3,
+   "d": 8,
+   "h": 3.4,
+   "color": "#f3ead6",
+   "look": "heaped sacks that stop the pin; soft dents, printed wheat ear"
+  },
+  {
+   "id": "sackss",
+   "label": "Sugar sacks",
+   "shape": "box",
+   "x": 34.5,
+   "z": 0,
+   "y": 0,
+   "w": 3,
+   "d": 8,
+   "h": 3.4,
+   "color": "#dfe7f2",
+   "look": "heaped blue-white sacks that stop the pin"
+  },
+  {
+   "id": "timern",
+   "label": "Egg timer",
+   "shape": "cyl",
+   "x": 8.3,
+   "z": -12,
+   "y": 5,
+   "r": 0.9,
+   "h": 1.9,
+   "color": "#ffd23a",
+   "look": "round yellow kitchen timer with a big dial on top of the tall carton: a target, rings when hit",
+   "no_stand": true
+  },
+  {
+   "id": "timers",
+   "label": "Egg timer",
+   "shape": "cyl",
+   "x": -8.3,
+   "z": 12,
+   "y": 5,
+   "r": 0.9,
+   "h": 1.9,
+   "color": "#ffd23a",
+   "look": "round yellow kitchen timer with a big dial on top of the tall carton: a target, rings when hit",
+   "no_stand": true
+  },
+  {
+   "id": "sst1n",
+   "label": "Small sack",
+   "shape": "box",
+   "x": -33,
+   "z": -7.9,
+   "y": 0,
+   "w": 2,
+   "d": 2,
+   "h": 1.6,
+   "color": "#e6d6b4",
+   "look": "half-empty sack, a step",
+   "minor": true
+  },
+  {
+   "id": "sst1s",
+   "label": "Small sack",
+   "shape": "box",
+   "x": 33,
+   "z": 7.9,
+   "y": 0,
+   "w": 2,
+   "d": 2,
+   "h": 1.6,
+   "color": "#e6d6b4",
+   "look": "half-empty sack, a step",
+   "minor": true
+  },
+  {
+   "id": "dw1n",
+   "label": "Dough wall",
+   "shape": "box",
+   "x": -21,
+   "z": -1.8,
+   "y": 0,
+   "w": 2,
+   "d": 4.6,
+   "h": 2.8,
+   "color": "#f6e3b4",
+   "look": "puffy slab of proving dough, breathes slowly"
+  },
+  {
+   "id": "dw1s",
+   "label": "Dough wall",
+   "shape": "box",
+   "x": 21,
+   "z": 1.8,
+   "y": 0,
+   "w": 2,
+   "d": 4.6,
+   "h": 2.8,
+   "color": "#f6e3b4",
+   "look": "puffy slab of proving dough, breathes slowly"
+  },
+  {
+   "id": "dw2n",
+   "label": "Dough wall",
+   "shape": "box",
+   "x": -9.5,
+   "z": 1.8,
+   "y": 0,
+   "w": 2,
+   "d": 4.6,
+   "h": 2.8,
+   "color": "#f6e3b4",
+   "look": "puffy slab of proving dough, breathes slowly"
+  },
+  {
+   "id": "dw2s",
+   "label": "Dough wall",
+   "shape": "box",
+   "x": 9.5,
+   "z": -1.8,
+   "y": 0,
+   "w": 2,
+   "d": 4.6,
+   "h": 2.8,
+   "color": "#f6e3b4",
+   "look": "puffy slab of proving dough, breathes slowly"
+  },
+  {
+   "id": "db1n",
+   "label": "Dough ball",
+   "shape": "cyl",
+   "x": -25.5,
+   "z": 2.4,
+   "y": 0,
+   "r": 1.2,
+   "h": 1.3,
+   "color": "#fbeecb",
+   "look": "round ball of dough, low cover",
+   "minor": true
+  },
+  {
+   "id": "db1s",
+   "label": "Dough ball",
+   "shape": "cyl",
+   "x": 25.5,
+   "z": -2.4,
+   "y": 0,
+   "r": 1.2,
+   "h": 1.3,
+   "color": "#fbeecb",
+   "look": "round ball of dough, low cover",
+   "minor": true
+  },
+  {
+   "id": "db2n",
+   "label": "Dough ball",
+   "shape": "cyl",
+   "x": -18.5,
+   "z": 2.9,
+   "y": 0,
+   "r": 1.1,
+   "h": 1.3,
+   "color": "#fbeecb",
+   "look": "round ball of dough, low cover",
+   "minor": true
+  },
+  {
+   "id": "db2s",
+   "label": "Dough ball",
+   "shape": "cyl",
+   "x": 18.5,
+   "z": -2.9,
+   "y": 0,
+   "r": 1.1,
+   "h": 1.3,
+   "color": "#fbeecb",
+   "look": "round ball of dough, low cover",
+   "minor": true
+  },
+  {
+   "id": "fl1n",
+   "label": "Flat dough",
+   "shape": "box",
+   "x": -21,
+   "z": -0.6,
+   "y": 0,
+   "w": 5,
+   "d": 7,
+   "h": 0.25,
+   "color": "#f9ebc6",
+   "look": "rolled flat sheet with pin marks; bubbles before it rises",
+   "minor": true,
+   "off_at_start": true
+  },
+  {
+   "id": "fl1s",
+   "label": "Flat dough",
+   "shape": "box",
+   "x": 21,
+   "z": 0.6,
+   "y": 0,
+   "w": 5,
+   "d": 7,
+   "h": 0.25,
+   "color": "#f9ebc6",
+   "look": "rolled flat sheet with pin marks; bubbles before it rises",
+   "minor": true,
+   "off_at_start": true
+  },
+  {
+   "id": "fl2n",
+   "label": "Flat dough",
+   "shape": "box",
+   "x": -9.5,
+   "z": 0.6,
+   "y": 0,
+   "w": 5,
+   "d": 7,
+   "h": 0.25,
+   "color": "#f9ebc6",
+   "look": "rolled flat sheet with pin marks; bubbles before it rises",
+   "minor": true,
+   "off_at_start": true
+  },
+  {
+   "id": "fl2s",
+   "label": "Flat dough",
+   "shape": "box",
+   "x": 9.5,
+   "z": -0.6,
+   "y": 0,
+   "w": 5,
+   "d": 7,
+   "h": 0.25,
+   "color": "#f9ebc6",
+   "look": "rolled flat sheet with pin marks; bubbles before it rises",
+   "minor": true,
+   "off_at_start": true
+  },
+  {
+   "id": "db3n",
+   "label": "Dough ball",
+   "shape": "cyl",
+   "x": -3,
+   "z": 1.5,
+   "y": 0,
+   "r": 1.1,
+   "h": 1.2,
+   "color": "#fbeecb",
+   "look": "round ball of dough: the only cover in the last ring",
+   "minor": true
+  },
+  {
+   "id": "db3s",
+   "label": "Dough ball",
+   "shape": "cyl",
+   "x": 3,
+   "z": -1.5,
+   "y": 0,
+   "r": 1.1,
+   "h": 1.2,
+   "color": "#fbeecb",
+   "look": "round ball of dough: the only cover in the last ring",
+   "minor": true
+  },
+  {
+   "id": "eggn",
+   "label": "Egg carton",
+   "shape": "box",
+   "x": -29,
+   "z": -12.6,
+   "y": 0,
+   "w": 6,
+   "d": 1.8,
+   "h": 2.6,
+   "color": "#9aa7a0",
+   "look": "grey card box, egg tops showing"
+  },
+  {
+   "id": "eggs",
+   "label": "Yeast box",
+   "shape": "box",
+   "x": 29,
+   "z": 12.6,
+   "y": 0,
+   "w": 6,
+   "d": 1.8,
+   "h": 2.6,
+   "color": "#7fb069",
+   "look": "green card box of yeast"
+  },
+  {
+   "id": "post0n",
+   "label": "Rack leg",
+   "shape": "cyl",
+   "x": -22.5,
+   "z": -20,
+   "y": 0,
+   "r": 0.3,
+   "h": 6.5,
+   "color": "#7f93a8",
+   "look": "steel leg",
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "post0s",
+   "label": "Rack leg",
+   "shape": "cyl",
+   "x": 22.5,
+   "z": 20,
+   "y": 0,
+   "r": 0.3,
+   "h": 6.5,
+   "color": "#7f93a8",
+   "look": "steel leg",
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "post1n",
+   "label": "Rack leg",
+   "shape": "cyl",
+   "x": -22.5,
+   "z": -14,
+   "y": 0,
+   "r": 0.3,
+   "h": 6.5,
+   "color": "#7f93a8",
+   "look": "steel leg",
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "post1s",
+   "label": "Rack leg",
+   "shape": "cyl",
+   "x": 22.5,
+   "z": 14,
+   "y": 0,
+   "r": 0.3,
+   "h": 6.5,
+   "color": "#7f93a8",
+   "look": "steel leg",
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "post2n",
+   "label": "Rack leg",
+   "shape": "cyl",
+   "x": -9.5,
+   "z": -20,
+   "y": 0,
+   "r": 0.3,
+   "h": 3.1,
+   "color": "#7f93a8",
+   "look": "steel leg",
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "post2s",
+   "label": "Rack leg",
+   "shape": "cyl",
+   "x": 9.5,
+   "z": 20,
+   "y": 0,
+   "r": 0.3,
+   "h": 3.1,
+   "color": "#7f93a8",
+   "look": "steel leg",
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "post3n",
+   "label": "Rack leg",
+   "shape": "cyl",
+   "x": -9.5,
+   "z": -14,
+   "y": 0,
+   "r": 0.3,
+   "h": 3.1,
+   "color": "#7f93a8",
+   "look": "steel leg",
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "post3s",
+   "label": "Rack leg",
+   "shape": "cyl",
+   "x": 9.5,
+   "z": 14,
+   "y": 0,
+   "r": 0.3,
+   "h": 3.1,
+   "color": "#7f93a8",
+   "look": "steel leg",
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "post4n",
+   "label": "Rack leg",
+   "shape": "cyl",
+   "x": -17.4,
+   "z": -20,
+   "y": 3.4,
+   "r": 0.3,
+   "h": 3.1,
+   "color": "#7f93a8",
+   "look": "steel leg",
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "post4s",
+   "label": "Rack leg",
+   "shape": "cyl",
+   "x": 17.4,
+   "z": 20,
+   "y": 3.4,
+   "r": 0.3,
+   "h": 3.1,
+   "color": "#7f93a8",
+   "look": "steel leg",
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "loafn",
+   "label": "Warm loaf",
+   "shape": "box",
+   "x": -15.5,
+   "z": -14.6,
+   "y": 3.4,
+   "w": 3.8,
+   "d": 1.8,
+   "h": 1.7,
+   "color": "#b5672c",
+   "look": "crusty loaf with a split top, holds up the end of the peel"
+  },
+  {
+   "id": "loafs",
+   "label": "Brioche",
+   "shape": "box",
+   "x": 15.5,
+   "z": 14.6,
+   "y": 3.4,
+   "w": 3.8,
+   "d": 1.8,
+   "h": 1.7,
+   "color": "#b5672c",
+   "look": "shiny plaited loaf, holds up the end of the peel"
+  },
+  {
+   "id": "boulen",
+   "label": "Round loaf",
+   "shape": "cyl",
+   "x": -20.2,
+   "z": -14.9,
+   "y": 6.8,
+   "r": 1.2,
+   "h": 1.1,
+   "color": "#c67a38",
+   "look": "round loaf with a flour cross: low cover on the perch",
+   "minor": true
+  },
+  {
+   "id": "boules",
+   "label": "Round loaf",
+   "shape": "cyl",
+   "x": 20.2,
+   "z": 14.9,
+   "y": 6.8,
+   "r": 1.2,
+   "h": 1.1,
+   "color": "#c67a38",
+   "look": "round loaf with a flour cross: low cover on the perch",
+   "minor": true
+  },
+  {
+   "id": "toweln",
+   "label": "Hanging towel",
+   "shape": "box",
+   "x": -19.6,
+   "z": -13.7,
+   "y": 0,
+   "w": 4.6,
+   "d": 0.3,
+   "h": 3.1,
+   "color": "#4f7fd0",
+   "look": "striped tea towel hanging from the rack to the board",
+   "no_stand": true
+  },
+  {
+   "id": "towels",
+   "label": "Hanging towel",
+   "shape": "box",
+   "x": 19.6,
+   "z": 13.7,
+   "y": 0,
+   "w": 4.6,
+   "d": 0.3,
+   "h": 3.1,
+   "color": "#d85f86",
+   "look": "striped tea towel hanging from the rack to the board",
+   "no_stand": true
+  },
+  {
+   "id": "buttern",
+   "label": "Butter block",
+   "shape": "box",
+   "x": -25.2,
+   "z": -19,
+   "y": 0,
+   "w": 2.6,
+   "d": 2.8,
+   "h": 1.5,
+   "color": "#ffe07a",
+   "look": "butter in half-open paper"
+  },
+  {
+   "id": "butters",
+   "label": "Butter block",
+   "shape": "box",
+   "x": 25.2,
+   "z": 19,
+   "y": 0,
+   "w": 2.6,
+   "d": 2.8,
+   "h": 1.5,
+   "color": "#ffe07a",
+   "look": "butter in half-open paper"
+  },
+  {
+   "id": "cann",
+   "label": "Salt tin",
+   "shape": "cyl",
+   "x": -21.9,
+   "z": -12.5,
+   "y": 0,
+   "r": 1.2,
+   "h": 2.5,
+   "color": "#3f6fb5",
+   "look": "round tin with a lid: a step to the rack"
+  },
+  {
+   "id": "cans",
+   "label": "Cocoa tin",
+   "shape": "cyl",
+   "x": 21.9,
+   "z": 12.5,
+   "y": 0,
+   "r": 1.2,
+   "h": 2.5,
+   "color": "#7a4630",
+   "look": "round tin with a lid: a step to the rack"
+  },
+  {
+   "id": "bagn",
+   "label": "Flour bag",
+   "shape": "box",
+   "x": -14.5,
+   "z": -18,
+   "y": 0,
+   "w": 3,
+   "d": 2,
+   "h": 1.2,
+   "color": "#e9dcc0",
+   "look": "folded paper bag, low cover under the rack",
+   "minor": true
+  },
+  {
+   "id": "bags",
+   "label": "Oat bag",
+   "shape": "box",
+   "x": 14.5,
+   "z": 18,
+   "y": 0,
+   "w": 3,
+   "d": 2,
+   "h": 1.2,
+   "color": "#e9dcc0",
+   "look": "folded paper bag, low cover under the rack",
+   "minor": true
+  },
+  {
+   "id": "mbasen",
+   "label": "Mixer foot",
+   "shape": "box",
+   "x": 0,
+   "z": -16.8,
+   "y": 0,
+   "w": 6.4,
+   "d": 8,
+   "h": 0.5,
+   "color": "#c8364a",
+   "look": "heavy enamel foot",
+   "minor": true
+  },
+  {
+   "id": "mbases",
+   "label": "Coffee maker foot",
+   "shape": "box",
+   "x": 0,
+   "z": 16.8,
+   "y": 0,
+   "w": 6.4,
+   "d": 8,
+   "h": 0.5,
+   "color": "#3a3d4d",
+   "look": "heavy enamel foot",
+   "minor": true
+  },
+  {
+   "id": "mcoln",
+   "label": "Mixer neck",
+   "shape": "box",
+   "x": 0,
+   "z": -19.6,
+   "y": 0.5,
+   "w": 3,
+   "d": 2.4,
+   "h": 4.9,
+   "color": "#d8415a",
+   "look": "enamel column",
+   "minor": true
+  },
+  {
+   "id": "mcols",
+   "label": "Coffee maker back",
+   "shape": "box",
+   "x": 0,
+   "z": 19.6,
+   "y": 0.5,
+   "w": 3,
+   "d": 2.4,
+   "h": 4.9,
+   "color": "#4a4e63",
+   "look": "enamel column",
+   "minor": true
+  },
+  {
+   "id": "mheadn",
+   "label": "Stand Mixer",
+   "shape": "box",
+   "x": 0,
+   "z": -16.6,
+   "y": 5.4,
+   "w": 3.4,
+   "d": 8.4,
+   "h": 2.2,
+   "color": "#e8506a",
+   "look": "big red mixer head with a chrome band: landmark"
+  },
+  {
+   "id": "mheads",
+   "label": "Coffee Maker",
+   "shape": "box",
+   "x": 0,
+   "z": 16.6,
+   "y": 5.4,
+   "w": 3.4,
+   "d": 8.4,
+   "h": 2.2,
+   "color": "#565b73",
+   "look": "dark machine head with a small orange lamp: landmark"
+  },
+  {
+   "id": "bowln",
+   "label": "Mixing bowl",
+   "shape": "cyl",
+   "x": 0,
+   "z": -14.9,
+   "y": 0.5,
+   "r": 2.3,
+   "h": 1.9,
+   "color": "#c9d6e2",
+   "look": "steel bowl full of firm dough, a thin dough hook drawn above it: stand on it"
+  },
+  {
+   "id": "bowls",
+   "label": "Coffee pot",
+   "shape": "cyl",
+   "x": 0,
+   "z": 14.9,
+   "y": 0.5,
+   "r": 2.3,
+   "h": 1.9,
+   "color": "#6b3f2a",
+   "look": "glass pot with a wooden lid: stand on it"
+  },
+  {
+   "id": "book1n",
+   "label": "Recipe books",
+   "shape": "box",
+   "x": -6.6,
+   "z": -18,
+   "y": 0,
+   "w": 3.4,
+   "d": 4.4,
+   "h": 1.8,
+   "color": "#3f7f78",
+   "look": "two fat recipe books"
+  },
+  {
+   "id": "book1s",
+   "label": "Recipe books",
+   "shape": "box",
+   "x": 6.6,
+   "z": 18,
+   "y": 0,
+   "w": 3.4,
+   "d": 4.4,
+   "h": 1.8,
+   "color": "#3f7f78",
+   "look": "two fat recipe books"
+  },
+  {
+   "id": "book2n",
+   "label": "Top book",
+   "shape": "box",
+   "x": -6.6,
+   "z": -19.2,
+   "y": 1.8,
+   "w": 3.4,
+   "d": 2,
+   "h": 2.2,
+   "color": "#e0a33a",
+   "look": "books standing upright",
+   "minor": true
+  },
+  {
+   "id": "book2s",
+   "label": "Top book",
+   "shape": "box",
+   "x": 6.6,
+   "z": 19.2,
+   "y": 1.8,
+   "w": 3.4,
+   "d": 2,
+   "h": 2.2,
+   "color": "#e0a33a",
+   "look": "books standing upright",
+   "minor": true
+  },
+  {
+   "id": "patn",
+   "label": "Butter pat",
+   "shape": "box",
+   "x": -4.9,
+   "z": -7.7,
+   "y": 0,
+   "w": 2.4,
+   "d": 1.5,
+   "h": 1.2,
+   "color": "#ffe07a",
+   "look": "low pat of butter, cover near the middle",
+   "minor": true
+  },
+  {
+   "id": "pats",
+   "label": "Butter pat",
+   "shape": "box",
+   "x": 4.9,
+   "z": 7.7,
+   "y": 0,
+   "w": 2.4,
+   "d": 1.5,
+   "h": 1.2,
+   "color": "#ffe07a",
+   "look": "low pat of butter, cover near the middle",
+   "minor": true
+  },
+  {
+   "id": "milkn",
+   "label": "Milk carton",
+   "shape": "box",
+   "x": 8.3,
+   "z": -12,
+   "y": 0,
+   "w": 2.6,
+   "d": 2.6,
+   "h": 5,
+   "color": "#f4f7fb",
+   "look": "tall carton with a blue wave, the egg timer sits on top"
+  },
+  {
+   "id": "milks",
+   "label": "Cream carton",
+   "shape": "box",
+   "x": -8.3,
+   "z": 12,
+   "y": 0,
+   "w": 2.6,
+   "d": 2.6,
+   "h": 5,
+   "color": "#ffd9e4",
+   "look": "tall carton with a blue wave, the egg timer sits on top"
+  },
+  {
+   "id": "crockn",
+   "label": "Spoon crock",
+   "shape": "cyl",
+   "x": 9.6,
+   "z": -18.6,
+   "y": 0,
+   "r": 1.6,
+   "h": 4.6,
+   "color": "#3c5fa8",
+   "look": "blue jar full of wooden spoons (spoons only drawn)"
+  },
+  {
+   "id": "crocks",
+   "label": "Spoon crock",
+   "shape": "cyl",
+   "x": -9.6,
+   "z": 18.6,
+   "y": 0,
+   "r": 1.6,
+   "h": 4.6,
+   "color": "#3c5fa8",
+   "look": "blue jar full of wooden spoons (spoons only drawn)"
+  },
+  {
+   "id": "binbn",
+   "label": "Bread bin back",
+   "shape": "box",
+   "x": 16.5,
+   "z": -20.2,
+   "y": 0,
+   "w": 8,
+   "d": 0.6,
+   "h": 3,
+   "color": "#5d9c8c",
+   "look": "enamel bin wall",
+   "minor": true
+  },
+  {
+   "id": "binbs",
+   "label": "Bread bin back",
+   "shape": "box",
+   "x": -16.5,
+   "z": 20.2,
+   "y": 0,
+   "w": 8,
+   "d": 0.6,
+   "h": 3,
+   "color": "#d98c5f",
+   "look": "enamel bin wall",
+   "minor": true
+  },
+  {
+   "id": "binfn",
+   "label": "Bread bin front",
+   "shape": "box",
+   "x": 16.5,
+   "z": -14.8,
+   "y": 0,
+   "w": 8,
+   "d": 0.6,
+   "h": 3,
+   "color": "#5d9c8c",
+   "look": "enamel bin wall",
+   "minor": true
+  },
+  {
+   "id": "binfs",
+   "label": "Bread bin front",
+   "shape": "box",
+   "x": -16.5,
+   "z": 14.8,
+   "y": 0,
+   "w": 8,
+   "d": 0.6,
+   "h": 3,
+   "color": "#d98c5f",
+   "look": "enamel bin wall",
+   "minor": true
+  },
+  {
+   "id": "binrn",
+   "label": "Bread bin",
+   "shape": "box",
+   "x": 16.5,
+   "z": -17.5,
+   "y": 3,
+   "w": 8,
+   "d": 6,
+   "h": 0.4,
+   "color": "#74b8a6",
+   "look": "enamel bin lying down, open at both ends; roof to run on"
+  },
+  {
+   "id": "binrs",
+   "label": "Bun tin",
+   "shape": "box",
+   "x": -16.5,
+   "z": 17.5,
+   "y": 3,
+   "w": 8,
+   "d": 6,
+   "h": 0.4,
+   "color": "#eea575",
+   "look": "enamel bin lying down, open at both ends; roof to run on"
+  },
+  {
+   "id": "btinn",
+   "label": "Biscuit tin",
+   "shape": "box",
+   "x": 15.5,
+   "z": -15.6,
+   "y": 3.4,
+   "w": 3,
+   "d": 1.6,
+   "h": 1.7,
+   "color": "#4c6fb0",
+   "look": "flat tin that holds up the other end of the peel",
+   "minor": true
+  },
+  {
+   "id": "btins",
+   "label": "Biscuit tin",
+   "shape": "box",
+   "x": -15.5,
+   "z": 15.6,
+   "y": 3.4,
+   "w": 3,
+   "d": 1.6,
+   "h": 1.7,
+   "color": "#b65a86",
+   "look": "flat tin that holds up the other end of the peel",
+   "minor": true
+  },
+  {
+   "id": "cookn",
+   "label": "Cookie jar",
+   "shape": "cyl",
+   "x": 18.7,
+   "z": -18.3,
+   "y": 3.4,
+   "r": 1.6,
+   "h": 3,
+   "color": "#e9b25a",
+   "look": "fat cookie jar on the roof, flat cork lid: the perch of this corner"
+  },
+  {
+   "id": "cooks",
+   "label": "Cookie jar",
+   "shape": "cyl",
+   "x": -18.7,
+   "z": 18.3,
+   "y": 3.4,
+   "r": 1.6,
+   "h": 3,
+   "color": "#8fc1b5",
+   "look": "fat cookie jar on the roof, flat cork lid: the perch of this corner"
+  },
+  {
+   "id": "cupn",
+   "label": "Measuring cup",
+   "shape": "cyl",
+   "x": 12.6,
+   "z": -12.2,
+   "y": 0,
+   "r": 1.4,
+   "h": 2.2,
+   "color": "#ff8f5a",
+   "look": "upside-down orange cup"
+  },
+  {
+   "id": "cups",
+   "label": "Measuring cup",
+   "shape": "cyl",
+   "x": -12.6,
+   "z": 12.2,
+   "y": 0,
+   "r": 1.4,
+   "h": 2.2,
+   "color": "#ff8f5a",
+   "look": "upside-down orange cup"
+  },
+  {
+   "id": "jarn",
+   "label": "Cinnamon jar",
+   "shape": "cyl",
+   "x": 21.5,
+   "z": -12.3,
+   "y": 0,
+   "r": 1.1,
+   "h": 2.8,
+   "color": "#9a4f2c",
+   "look": "glass jar with a cork lid"
+  },
+  {
+   "id": "jars",
+   "label": "Vanilla jar",
+   "shape": "cyl",
+   "x": -21.5,
+   "z": 12.3,
+   "y": 0,
+   "r": 1.1,
+   "h": 2.8,
+   "color": "#e9c46a",
+   "look": "glass jar with a cork lid"
+  },
+  {
+   "id": "mufn",
+   "label": "Muffin",
+   "shape": "cyl",
+   "x": 18.4,
+   "z": -12.2,
+   "y": 0,
+   "r": 1.3,
+   "h": 1.4,
+   "color": "#8a5230",
+   "look": "muffin in a paper case: first step up"
+  },
+  {
+   "id": "mufs",
+   "label": "Cupcake",
+   "shape": "cyl",
+   "x": -18.4,
+   "z": 12.2,
+   "y": 0,
+   "r": 1.3,
+   "h": 1.4,
+   "color": "#f59ac0",
+   "look": "muffin in a paper case: first step up"
+  },
+  {
+   "id": "sugn",
+   "label": "Baking soda box",
+   "shape": "box",
+   "x": 22.8,
+   "z": -17.6,
+   "y": 0,
+   "w": 1.8,
+   "d": 3.6,
+   "h": 3.2,
+   "color": "#f0703f",
+   "look": "upright card box"
+  },
+  {
+   "id": "sugs",
+   "label": "Icing sugar box",
+   "shape": "box",
+   "x": -22.8,
+   "z": 17.6,
+   "y": 0,
+   "w": 1.8,
+   "d": 3.6,
+   "h": 3.2,
+   "color": "#7cc4e8",
+   "look": "upright card box"
+  },
+  {
+   "id": "tartn",
+   "label": "Tart tin",
+   "shape": "box",
+   "x": 28.8,
+   "z": -11.8,
+   "y": 0,
+   "w": 6,
+   "d": 1.8,
+   "h": 2.6,
+   "color": "#aab4c0",
+   "look": "fluted tins on edge"
+  },
+  {
+   "id": "tarts",
+   "label": "Cake stencil",
+   "shape": "box",
+   "x": -28.8,
+   "z": 11.8,
+   "y": 0,
+   "w": 6,
+   "d": 1.8,
+   "h": 2.6,
+   "color": "#e98aa8",
+   "look": "fluted tins on edge"
+  }
+ ],
+ "zones": [
+  {
+   "id": "lane",
+   "label": "Pin lane (danger)",
+   "shape": "box",
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "w": 64,
+   "d": 8.2,
+   "effect": "danger area while the pin warns and rolls: 40 damage and a throw that lands you on the nearer board; harmless otherwise",
+   "color": "#ffc4b4"
+  },
+  {
+   "id": "platen",
+   "label": "Handle plate",
+   "shape": "box",
+   "x": 4.5,
+   "z": -7.9,
+   "y": 0,
+   "w": 2.2,
+   "d": 2.2,
+   "effect": "stand on it for 1 s: the egg timers ring and the pin rolls to the other end",
+   "color": "#e2453c"
+  },
+  {
+   "id": "plates",
+   "label": "Handle plate",
+   "shape": "box",
+   "x": -4.5,
+   "z": 7.9,
+   "y": 0,
+   "w": 2.2,
+   "d": 2.2,
+   "effect": "stand on it for 1 s: the egg timers ring and the pin rolls to the other end",
+   "color": "#e2453c"
+  },
+  {
+   "id": "dustn",
+   "label": "Flour dust",
+   "shape": "cyl",
+   "x": -24.3,
+   "z": -13.8,
+   "y": 0,
+   "r": 1.9,
+   "h": 2.6,
+   "effect": "soft hiding place: you can walk through it, it only hides you",
+   "color": "#fff6e0"
+  },
+  {
+   "id": "dusts",
+   "label": "Flour dust",
+   "shape": "cyl",
+   "x": 24.3,
+   "z": 13.8,
+   "y": 0,
+   "r": 1.9,
+   "h": 2.6,
+   "effect": "soft hiding place: you can walk through it, it only hides you",
+   "color": "#fff6e0"
+  },
+  {
+   "id": "herbn",
+   "label": "Rosemary pot",
+   "shape": "cyl",
+   "x": 28.8,
+   "z": -14,
+   "y": 0,
+   "r": 1.7,
+   "h": 2.4,
+   "effect": "soft hiding place: leaves you can walk through",
+   "color": "#4f9a5b"
+  },
+  {
+   "id": "herbs",
+   "label": "Mint pot",
+   "shape": "cyl",
+   "x": -28.8,
+   "z": 14,
+   "y": 0,
+   "r": 1.7,
+   "h": 2.4,
+   "effect": "soft hiding place: leaves you can walk through",
+   "color": "#4f9a5b"
+  }
+ ],
+ "links": [],
+ "gimmick": {
+  "name": "The Rolling Pin",
+  "what": "One giant pin lies at one end of the middle lane. Ring it and it rolls the whole lane, flattens all the dough on its way and stays at the other end. The walled alley is then a straight shooting lane, until the dough rises again 8 s after the pin stops.",
+  "trigger": "Hit a yellow egg timer with any food (one on top of the milk carton, one on top of the cream carton, 29 m apart, high enough to be seen from the lane, the far board and the racks) OR stand on a red handle plate for 1 s (one on each oven cloth, 18 m apart). All four do the same: the pin rolls from the end where it lies to the other end.",
+  "parts": [
+   "pin_a",
+   "pin_b",
+   "pin_h1",
+   "pin_h2",
+   "dw1n",
+   "dw1s",
+   "dw2n",
+   "dw2s",
+   "db1n",
+   "db1s",
+   "db2n",
+   "db2s",
+   "db3n",
+   "db3s",
+   "fl1n",
+   "fl1s",
+   "fl2n",
+   "fl2s",
+   "timern",
+   "timers",
+   "lane",
+   "platen",
+   "plates"
+  ],
+  "timetable": {
+   "first": 5,
+   "warn": 2,
+   "on": 5,
+   "off": 5
+  },
+  "telegraph": "Both egg timers ring and hop, the pin rocks and its handles wobble, and a striped outline is drawn round the exact lane (8.2 m wide; pin and handles stay inside it) with arrows that point the way it will roll. Rolling has its own rumble, louder as it comes nearer. Stripes, arrows, movement and sound: never colour alone. While the pin is not ready the timers' dials wind back, so everyone can see when it can be rung again.",
+  "advantage": [
+   "Sniper, long range: ring the timer with a throw, wait for the dough to fall, and you have a clear 40 m carrot line for at least 8 s while the others still think they are behind a wall. Ring again as soon as the dial is back and the lane never closes.",
+   "Brawler, close range: hold someone in the alley with jelly while the pin warns. It takes 40 health and throws him onto the board at your side, where you are waiting.",
+   "Runner, mid range: follow 5 m behind the pin. It blocks throws from the front like a moving shield and brings you to the other end behind it.",
+   "Rider: land on top of the pin and it carries you along, 2.6 m up, from one end to the other in 5 s. Fastest trip on the map, and everybody sees you.",
+   "Jumper: stand on flat dough when it bubbles. It rises under you and lifts you 2.8 m, a free step to throw over everyone."
+  ],
+  "counter": "Jump over it or on top of it (one jump clears 2.6 m), step into a crossing, be up on a bread peel, or throw any food at its front while it rolls: it turns round, once per roll, and rolls back at whoever followed it.",
+  "risk": "The plates lie in the open on the middle crossings and the ring tells everyone that somebody is there. The pin hits the one who rang it too, and a hit on its front sends it back at you. The flat lane also lets others see you.",
+  "online": "One message: {rung, time}. The pin's place is worked out from the time on every screen. A turn-round is a second message {time, place of the pin}: the place must be in it because the speed is not constant. The host keeps the first ring and the first turn-round and ignores others until the pin is ready. Each player's game tests only its own Titan: distance to the pin along the lane, over the whole stretch it moved in the last step.",
+  "fallback": "If it is off, the pin is 2.6 m high cover at one end and the dough walls stay up: a good three-lane map with a mid-range middle.",
+  "numbers": {
+   "damage": 40,
+   "push": "an arc that always lands on the nearer board at |z| = 10, a line with floor everywhere and nothing standing on it (x is kept between -31 and 31); from the exact middle it goes to the side you were moving to. Top of the arc 2.8 m, so it passes under the bread peels; about 0.9 s in the air, you can steer a little after 0.3 s. It never drops you in a gap",
+   "speed": "starts at 8 m/s, ends at 16.4 m/s: 61 m in 5 s (from x = -30.5 to 30.5 or back)",
+   "turn_round": "once per roll, from the front only, not after 30 s; it starts again at 8 m/s and needs as long back as it had been rolling",
+   "touch_from_above": "no damage: you stand on it and ride; walk or jump off whenever you like",
+   "behind_it": "at its stop there is 1.2 m between pin and sacks; anyone in that slot is pushed straight out to the side, no damage",
+   "reset": "ready again 5 s after it stops: 12 s from ring to ring, so 2 rolls in most rounds, 3 if someone is quick",
+   "dough": "flat from the moment the pin passes until 8 s after it stops; bubbles for the last 1.5 s, then rises and lifts anyone on it. A new roll keeps it flat",
+   "hit_once": "a Titan is hit at most once per roll",
+   "sleeps": "no new ring after 29 s (it then stops at 36 s) and no turn-round after 30 s (it is then back by 35 s): always at rest before the last ring of 4.5 m stands at 37 s",
+   "soap": "the ring of soap reaches the timers at about 30 s and the plates at about 33 s: all four work as long as the pin does",
+   "start_end": "the end where it lies changes every round"
+  }
+ },
+ "states": [
+  {
+   "name": "Pin at the east end, dough flat",
+   "hide": [
+    "dw1n",
+    "dw1s",
+    "dw2n",
+    "dw2s",
+    "db1n",
+    "db1s",
+    "db2n",
+    "db2s",
+    "db3n",
+    "db3s"
+   ],
+   "show": [
+    "fl1n",
+    "fl1s",
+    "fl2n",
+    "fl2s"
+   ],
+   "move": {
+    "pin_a": [
+     61,
+     0
+    ],
+    "pin_b": [
+     61,
+     0
+    ],
+    "pin_h1": [
+     61,
+     0
+    ],
+    "pin_h2": [
+     61,
+     0
+    ]
+   }
+  },
+  {
+   "name": "Pin back at the west end, dough flat",
+   "hide": [
+    "dw1n",
+    "dw1s",
+    "dw2n",
+    "dw2s",
+    "db1n",
+    "db1s",
+    "db2n",
+    "db2s",
+    "db3n",
+    "db3s"
+   ],
+   "show": [
+    "fl1n",
+    "fl1s",
+    "fl2n",
+    "fl2s"
+   ]
+  },
+  {
+   "name": "Pin at the east end, dough risen",
+   "move": {
+    "pin_a": [
+     61,
+     0
+    ],
+    "pin_b": [
+     61,
+     0
+    ],
+    "pin_h1": [
+     61,
+     0
+    ],
+    "pin_h2": [
+     61,
+     0
+    ]
+   }
+  }
+ ],
+ "spawns4": [
+  [
+   -29.4,
+   -17.2,
+   0
+  ],
+  [
+   29.4,
+   17.2,
+   0
+  ],
+  [
+   29.4,
+   -17.2,
+   0
+  ],
+  [
+   -29.4,
+   17.2,
+   0
+  ]
+ ],
+ "spawns2": [
+  [
+   -29.4,
+   -17.2,
+   0
+  ],
+  [
+   29.4,
+   17.2,
+   0
+  ]
+ ],
+ "food": [
+  {
+   "id": "fan",
+   "x": -25.4,
+   "z": -15.9,
+   "y": 0,
+   "tier": "common",
+   "refill": 6
+  },
+  {
+   "id": "fas",
+   "x": 25.4,
+   "z": 15.9,
+   "y": 0,
+   "tier": "common",
+   "refill": 6
+  },
+  {
+   "id": "fbn",
+   "x": 25.6,
+   "z": -15.2,
+   "y": 0,
+   "tier": "common",
+   "refill": 6,
+   "only": [
+    "carrot"
+   ],
+   "why": "this corner has no rack beside it: a sure carrot answers the first sniper on the racks"
+  },
+  {
+   "id": "fbs",
+   "x": -25.6,
+   "z": 15.2,
+   "y": 0,
+   "tier": "common",
+   "refill": 6,
+   "only": [
+    "carrot"
+   ],
+   "why": "this corner has no rack beside it: a sure carrot answers the first sniper on the racks"
+  },
+  {
+   "id": "frn",
+   "x": -18.5,
+   "z": -17,
+   "y": 0,
+   "tier": "common",
+   "refill": 7,
+   "only": [
+    "chili",
+    "banana",
+    "ice"
+   ],
+   "why": "mid-range food for the fight round the rack"
+  },
+  {
+   "id": "frs",
+   "x": 18.5,
+   "z": 17,
+   "y": 0,
+   "tier": "common",
+   "refill": 7,
+   "only": [
+    "chili",
+    "banana",
+    "ice"
+   ],
+   "why": "mid-range food for the fight round the rack"
+  },
+  {
+   "id": "ftn",
+   "x": -15,
+   "z": -18,
+   "y": 3.4,
+   "tier": "common",
+   "refill": 9,
+   "only": [
+    "carrot",
+    "tomato"
+   ],
+   "why": "ammo for the rack sniper, one floor below the best view so you must come down"
+  },
+  {
+   "id": "fts",
+   "x": 15,
+   "z": 18,
+   "y": 3.4,
+   "tier": "common",
+   "refill": 9,
+   "only": [
+    "carrot",
+    "tomato"
+   ],
+   "why": "ammo for the rack sniper, one floor below the best view so you must come down"
+  },
+  {
+   "id": "fen",
+   "x": -0.6,
+   "z": -22.3,
+   "y": 0,
+   "tier": "common",
+   "refill": 7,
+   "why": "behind the mixer: a quiet meal, but you can be caught from both sides"
+  },
+  {
+   "id": "fes",
+   "x": 0.6,
+   "z": 22.3,
+   "y": 0,
+   "tier": "common",
+   "refill": 7,
+   "why": "behind the coffee maker: a quiet meal, but you can be caught from both sides"
+  },
+  {
+   "id": "fkn",
+   "x": 16.5,
+   "z": -17.5,
+   "y": 0,
+   "tier": "common",
+   "refill": 8,
+   "only": [
+    "grapes",
+    "cheese",
+    "jelly"
+   ],
+   "why": "close-up food inside the tight bin"
+  },
+  {
+   "id": "fks",
+   "x": -16.5,
+   "z": 17.5,
+   "y": 0,
+   "tier": "common",
+   "refill": 8,
+   "only": [
+    "grapes",
+    "cheese",
+    "jelly"
+   ],
+   "why": "close-up food inside the tight bin"
+  },
+  {
+   "id": "fpn",
+   "x": 14.6,
+   "z": -10.9,
+   "y": 0,
+   "tier": "common",
+   "refill": 7
+  },
+  {
+   "id": "fps",
+   "x": -14.6,
+   "z": 10.9,
+   "y": 0,
+   "tier": "common",
+   "refill": 7
+  },
+  {
+   "id": "fln",
+   "x": -12.6,
+   "z": 1.4,
+   "y": 0,
+   "tier": "common",
+   "refill": 8,
+   "only": [
+    "cookie",
+    "cheese",
+    "jelly"
+   ],
+   "why": "bait in the alley: the three foods that work best with the pin"
+  },
+  {
+   "id": "fls",
+   "x": 12.6,
+   "z": -1.4,
+   "y": 0,
+   "tier": "common",
+   "refill": 8,
+   "only": [
+    "cookie",
+    "cheese",
+    "jelly"
+   ],
+   "why": "bait in the alley: the three foods that work best with the pin"
+  },
+  {
+   "id": "pwn",
+   "x": 1.3,
+   "z": -13.6,
+   "y": 2.4,
+   "tier": "power",
+   "refill": 16,
+   "only": [
+    "cucumber",
+    "watermelon",
+    "soda"
+   ],
+   "why": "on the bowl under the mixer head: everyone can hear and see you there"
+  },
+  {
+   "id": "pws",
+   "x": -1.3,
+   "z": 13.6,
+   "y": 2.4,
+   "tier": "power",
+   "refill": 16,
+   "only": [
+    "cucumber",
+    "watermelon",
+    "soda"
+   ],
+   "why": "on the coffee pot under the coffee maker: everyone can hear and see you there"
+  },
+  {
+   "id": "utn",
+   "x": -26.6,
+   "z": -1.2,
+   "y": 0,
+   "tier": "utensil",
+   "refill": 18,
+   "why": "in the pin lane: quick hands only"
+  },
+  {
+   "id": "uts",
+   "x": 26.6,
+   "z": 1.2,
+   "y": 0,
+   "tier": "utensil",
+   "refill": 18,
+   "why": "in the pin lane: quick hands only"
+  },
+  {
+   "id": "hcn",
+   "x": -1.2,
+   "z": -7.1,
+   "y": 0,
+   "tier": "heal",
+   "refill": 20,
+   "why": "on the middle crossing, same run for all four"
+  },
+  {
+   "id": "hcs",
+   "x": 1.2,
+   "z": 7.1,
+   "y": 0,
+   "tier": "heal",
+   "refill": 20,
+   "why": "on the middle crossing, same run for all four"
+  }
+ ],
+ "foodWeights": {
+  "tomato": 14,
+  "carrot": 13,
+  "cookie": 12,
+  "blueberry": 10,
+  "banana": 9,
+  "cheese": 9,
+  "grapes": 8,
+  "ice": 7,
+  "soda": 6,
+  "jelly": 6,
+  "chili": 2,
+  "watermelon": 2,
+  "cucumber": 2
+ },
+ "featuredFoods": [
+  {
+   "food": "jelly",
+   "why": "Holds someone's feet in the lane while the pin warns, or bounces you over it and onto it."
+  },
+  {
+   "food": "cheese",
+   "why": "A shield in front and the pin behind you, or the pin in front and the shield behind: you walk down the open lane unhurt."
+  },
+  {
+   "food": "cookie",
+   "why": "A slow cookie that seeks is best when people have to leave cover, exactly when the timers ring; it also finds the pin's front for a turn-round."
+  }
+ ],
+ "utensils": [
+  "rolling-pin",
+  "whisk",
+  "mixer",
+  "oven-mitt",
+  "spatula",
+  "spoon",
+  "toaster"
+ ],
+ "spots": {
+  "hide": [
+   {
+    "label": "Under the cooling rack",
+    "at": [
+     -20,
+     -16,
+     0
+    ],
+    "why": "Roof, hanging towel in front, legs at the sides. Open to the west, east and half the front; splashes come under."
+   },
+   {
+    "label": "Under the pastry rack",
+    "at": [
+     20,
+     16,
+     0
+    ],
+    "why": "The same place on the other side, with a pink towel."
+   },
+   {
+    "label": "Inside the bread bin",
+    "at": [
+     16.5,
+     -17.5,
+     0
+    ],
+    "why": "Roof and two walls, open at both ends; a rolled melon goes right through."
+   },
+   {
+    "label": "Inside the bun tin",
+    "at": [
+     -16.5,
+     17.5,
+     0
+    ],
+    "why": "Its twin; bouncing food is nasty in here."
+   },
+   {
+    "label": "Behind the mixer",
+    "at": [
+     0,
+     -22.3,
+     0
+    ],
+    "why": "On the round mat behind the mixer, with a snack. Two ways in, and a drop at your back."
+   },
+   {
+    "label": "Flour dust",
+    "at": [
+     -24.3,
+     -13.8,
+     0
+    ],
+    "soft": true,
+    "why": "A cloud between egg carton, salt tin and rack: creep up to the rack sniper in it."
+   },
+   {
+    "label": "Rosemary pot",
+    "at": [
+     28.8,
+     -14,
+     0
+    ],
+    "soft": true,
+    "why": "Leaves behind the tart tin: wait here for someone who comes round the corner for the carrot."
+   }
+  ],
+  "run": [
+   {
+    "label": "The Front Row",
+    "path": [
+     [
+      -27,
+      -10.6,
+      0
+     ],
+     [
+      -10,
+      -10.6,
+      0
+     ],
+     [
+      4,
+      -10.6,
+      0
+     ],
+     [
+      11.2,
+      -10,
+      0
+     ],
+     [
+      24,
+      -9.8,
+      0
+     ],
+     [
+      27,
+      -7,
+      0
+     ],
+     [
+      27,
+      0,
+      0
+     ],
+     [
+      27,
+      7,
+      0
+     ],
+     [
+      21,
+      11,
+      0
+     ]
+    ],
+    "why": "Along the gap, past the milk carton, round the end of the alley. It goes under a bread peel; three crossings to break away; the carton and tins cut the view."
+   },
+   {
+    "label": "The Night Shift",
+    "path": [
+     [
+      -31,
+      -17,
+      0
+     ],
+     [
+      -24.3,
+      -16,
+      0
+     ],
+     [
+      -12,
+      -16,
+      0
+     ],
+     [
+      -7,
+      -12.5,
+      0
+     ],
+     [
+      0,
+      -10.5,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      10.5,
+      0
+     ],
+     [
+      7,
+      12.5,
+      0
+     ],
+     [
+      12,
+      16,
+      0
+     ],
+     [
+      24.3,
+      16,
+      0
+     ]
+    ],
+    "why": "Under one rack, past the mixer, across the alley and under the other rack: the S through the whole map."
+   },
+   {
+    "label": "Round the Mixer",
+    "path": [
+     [
+      4,
+      -10.6,
+      0
+     ],
+     [
+      4.6,
+      -16,
+      0
+     ],
+     [
+      3.4,
+      -22.4,
+      0
+     ],
+     [
+      -3.2,
+      -22.6,
+      0
+     ],
+     [
+      -4.1,
+      -17,
+      0
+     ],
+     [
+      -4,
+      -11,
+      0
+     ],
+     [
+      4,
+      -10.6,
+      0
+     ]
+    ],
+    "why": "A 38 m loop round the landmark, tight corners all the way: a chaser never gets a straight throw."
+   }
+  ],
+  "snipe": [
+   {
+    "label": "Top rack",
+    "at": [
+     -18.2,
+     -17,
+     6.8
+    ],
+    "ways_up": "Butter block and rack; or recipe books, rack and warm loaf; or back over the peel",
+    "beaten_by": "You come unseen under the rack or through the flour dust; only a low loaf for cover; no food on the top shelf; the cookie jar on the bin looks straight at it"
+   },
+   {
+    "label": "Cookie jar",
+    "at": [
+     18.7,
+     -18.3,
+     6.4
+    ],
+    "ways_up": "Soda box and bin roof; or muffin, cinnamon jar and bin roof; or over the peel from the other side",
+    "beaten_by": "Small and round with no cover at all; come through the bread bin below or past the rosemary"
+   },
+   {
+    "label": "Coffee maker top",
+    "at": [
+     0,
+     14.5,
+     7.6
+    ],
+    "ways_up": "Recipe books; or cupcake, vanilla jar, bun tin and crock",
+    "beaten_by": "No cover at all up there, seen from both racks; climbers come up at its back from the round tray"
+   },
+   {
+    "label": "Flour sacks",
+    "at": [
+     -34,
+     2.8,
+     3.4
+    ],
+    "ways_up": "One jump from the floor; a small sack at the side; or ride in on the pin",
+    "beaten_by": "Dough walls block the floor of the lane until the pin has rolled; the pin brings riders to your feet; the soap comes here first"
+   }
+  ],
+  "jump": [
+   {
+    "label": "Bread stairs",
+    "path": [
+     [
+      -25.2,
+      -19,
+      1.5
+     ],
+     [
+      -21.5,
+      -18,
+      3.4
+     ],
+     [
+      -14,
+      -17.8,
+      3.4
+     ],
+     [
+      -15.5,
+      -13,
+      5.4
+     ],
+     [
+      -18,
+      -17,
+      6.8
+     ]
+    ],
+    "leads_to": "The top rack, the best view of the north and the middle"
+   },
+   {
+    "label": "Tin hop",
+    "path": [
+     [
+      18.4,
+      -12.2,
+      1.4
+     ],
+     [
+      21.5,
+      -12.3,
+      2.8
+     ],
+     [
+      18.5,
+      -15.8,
+      3.4
+     ],
+     [
+      18.7,
+      -18.3,
+      6.4
+     ],
+     [
+      9.6,
+      -18.6,
+      4.6
+     ],
+     [
+      1.4,
+      -17.5,
+      7.6
+     ]
+    ],
+    "leads_to": "Over the bread bin and its cookie jar to the mixer's head, above the power food"
+   },
+   {
+    "label": "Over the mixer",
+    "path": [
+     [
+      -6.6,
+      -16.8,
+      1.8
+     ],
+     [
+      -6.6,
+      -19.2,
+      4
+     ],
+     [
+      1.2,
+      -18.5,
+      7.6
+     ],
+     [
+      9.6,
+      -18.6,
+      4.6
+     ],
+     [
+      12.6,
+      -12.2,
+      2.2
+     ],
+     [
+      15.5,
+      -7,
+      0
+     ]
+    ],
+    "leads_to": "A shortcut from the books over the mixer, crock and cup down to the spatula bridge"
+   },
+   {
+    "label": "Peel walk",
+    "path": [
+     [
+      -21.9,
+      -12.5,
+      2.5
+     ],
+     [
+      -19,
+      -17,
+      3.4
+     ],
+     [
+      -15.5,
+      -12.5,
+      5.4
+     ],
+     [
+      -15.5,
+      -6,
+      5.4
+     ],
+     [
+      -15.5,
+      1,
+      5.4
+     ],
+     [
+      -15.5,
+      8,
+      5.4
+     ],
+     [
+      -15.5,
+      14,
+      5.4
+     ],
+     [
+      -14,
+      18.6,
+      3.4
+     ],
+     [
+      -9.6,
+      18.6,
+      4.6
+     ],
+     [
+      -1.4,
+      17.5,
+      7.6
+     ]
+    ],
+    "leads_to": "Over the whole alley on the bread peel, 5 m above the rolling pin, to the bun tin and the coffee maker"
+   },
+   {
+    "label": "Breakfast hop",
+    "path": [
+     [
+      -21.9,
+      -12.5,
+      2.5
+     ],
+     [
+      -21.6,
+      -7,
+      0.5
+     ],
+     [
+      -21,
+      -1.8,
+      2.8
+     ],
+     [
+      -18.5,
+      2.9,
+      1.3
+     ],
+     [
+      -15.5,
+      7,
+      0
+     ]
+    ],
+    "leads_to": "A second way over the gaps: salt tin, honey jar, dough wall, dough ball, spatula bridge, and no crossing to be caught on"
+   }
+  ]
+ },
+ "ranges": {
+  "short": {
+   "where": "The tins: in, on and round the bread bin and bun tin, gaps of 3-5 m",
+   "from": [
+    13,
+    -17.5,
+    0
+   ],
+   "to": [
+    20,
+    -17.5,
+    0
+   ],
+   "who_wins": "Grapes, cheese and jelly; whoever comes in second",
+   "how_to_beat": "Roll something through the bin, or go over the roof and wait at the other end"
+  },
+  "mid": {
+   "where": "The middle crossing, mixer to coffee maker",
+   "from": [
+    1,
+    -8,
+    0
+   ],
+   "to": [
+    0,
+    8,
+    0
+   ],
+   "who_wins": "Tomato, banana and cookie, with the heal cross, plate and bowl to fight for",
+   "how_to_beat": "Use butter pats and dough balls, or come from the racks above"
+  },
+  "long": {
+   "where": "The Front Row along the north gap (always open); the alley itself after each roll",
+   "from": [
+    -26,
+    -10.4,
+    0
+   ],
+   "to": [
+    4,
+    -10.4,
+    0
+   ],
+   "who_wins": "Carrot and cucumber",
+   "how_to_beat": "Side ways at the ruler and the oven cloth, go under the rack, or roll the pin with him in the lane"
+  }
+ },
+ "soap": {
+  "x": 0,
+  "z": 0,
+  "start": 39,
+  "why": "The middle crossing: flat marble and cloth, two low dough balls and two butter pats as the only cover, same run for all. The pin sleeps before the ring is small."
+ },
+ "callouts": [
+  {
+   "label": "The Alley",
+   "x": 5.6,
+   "z": 3.2
+  },
+  {
+   "label": "Mixer",
+   "x": 0,
+   "z": -26.3
+  },
+  {
+   "label": "Coffee",
+   "x": 0,
+   "z": 26.3
+  },
+  {
+   "label": "Bread Rack",
+   "x": -15.5,
+   "z": -22.3
+  },
+  {
+   "label": "Pastry Rack",
+   "x": 15.5,
+   "z": 22.5
+  },
+  {
+   "label": "Bread Bin",
+   "x": 16.5,
+   "z": -22.3
+  },
+  {
+   "label": "The Peel",
+   "x": -15.5,
+   "z": -2.6
+  },
+  {
+   "label": "Bun Tin",
+   "x": -16.5,
+   "z": 22.5
+  },
+  {
+   "label": "Flour End",
+   "x": -31.5,
+   "z": -9.8
+  },
+  {
+   "label": "Sugar End",
+   "x": 31.5,
+   "z": 10
+  }
+ ],
+ "how_to_win": [
+  "Hit an egg timer from far away, then have a carrot ready: the walls are about to fall.",
+  "Pin coming? Jump late, step into a crossing, or land on top and ride it.",
+  "Hit the front of the rolling pin and it turns round on the one who followed it.",
+  "Cannot reach the sniper on the top rack? Go under it: the butter block is right behind him.",
+  "You keep your food: leave the last fight with a carrot for the next lane."
+ ],
+ "a_round": "0 s: four Titans behind their boxes, each grabs a food. 4 s: Red takes the utensil in front of the sleeping pin; Blue climbs the butter block. 9 s: Green is on the bowl for the cucumber under the mixer. 12 s: Red throws a tomato at the egg timer on the milk carton. It rings; stripes run down the alley. 14 s: the pin thunders off and the first dough goes flat. 16 s: Yellow, in the lane, hits its front with a cookie: it turns round and bowls Red, who was following it, onto the board by the salt tin. 18 s: the pin is back at the flour end and the west half of the lane is open: Blue hits Yellow from the top rack with a carrot. 26 s: the dough rises and lifts Green up to throw the cucumber over the wall: Blue is out. 27 s: Red has stood on the handle plate for a second; the timers ring again. 29 s: the pin rolls; Green jumps on top as it comes by, rides it to the oven cloth and is suddenly next to Red. 34 s: the pin stops at the sugar end and sleeps. 41 s: in the last ring Red pushes Yellow into the soap from behind a dough ball. 45 s: Green eats a banana, lands the last tomato, and keeps one carrot for the next map.",
+ "two_players": "They start at opposite corners. Pin times stay the same; refills are a quarter slower, so the alley stays a duel: one rings, the other turns it round. The same size works because five crossings bring them together quickly, and the soap starts at 37 m instead of 39. In the next round both start at the other two corners.",
+ "bots": "The lane counts as a danger area from the ring on: bots in it walk to the nearest crossing, or jump when the pin is under 6 m away. A bot within 6 m of a plate rings it when an enemy is in the lane and it is not (1 in 2, easy bots 1 in 5); good bots also throw at a timer they can see. Bots with a carrot look down the lane after a roll. They cross gaps on the five wide crossings and leave the honey and jam jars alone; the 3 m wide bread peels are only for good bots and for chasing someone up there. Good bots turn the pin round 1 time in 4. Bots never ride.",
+ "build_notes": "1. Floors with the bright rims, then the big pieces, then clutter. 2. One 'rolling lane' helper: place from the clock, a solid box that only blocks food and carries riders, and a distance test for your own Titan over the last step's whole path, so 16.4 m/s cannot skip anyone. Drawn as a real lying cylinder that turns. For the bots' grid use two fixed pins, one at each end, switched on and off (at x = -30.5 and 30.5); while it rolls only the danger area counts. 3. The throw reuses the launch pad's arc to a fixed spot (|z| = 10). Keep the strip |z| 9.5-10.5 free of solids when moving anything. 4. Dough walls and balls are parts that appear and disappear; flat sheets are 0.25 m high. On rising, lift whoever stands on them; never squash. 5. Handle plates and egg timers send the same message. 6. The bread peels are floors at 5.4 m with 5.1 m below: a Titan on the 2.6 m pin needs 4.6 m, so riding and jumping it work there too. A full jump under a peel, a rack (3.1 m below) or in the bins (3 m below) still hits the roof: this needs the shared head clamp in actors.js (stop rising when the head touches a solid, never push sideways). 7. Starts turn one place on every round (1 to 3 to 2 to 4), so nobody keeps the rack corner. 8. Morning look: dusty rose surroundings, low golden light from one side, orange glow from an oven far below; keep the play area bright. Wire racks are drawn open but block throws and sight. Risky: the turn-round online (host decides) and riding, which is faster than our usual moving floors: nobody has to ride, and if it feels bad on phones let the rider hop off behind instead.",
+ "balance_risks": [
+  "Turning the pin round may be too easy in a crowd: then ask for a heavy hit (20 damage or more).",
+  "Top rack plus open lane may be strong for carrots: take away the low loaf first.",
+  "Riding the pin may beat every other way across: then let riders slip off after 2 s.",
+  "Ringing again at once keeps the lane open for 20 s: if snipers rule, let the dough rise before the pin is ready."
+ ]
+}

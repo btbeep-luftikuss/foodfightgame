@@ -1,0 +1,3820 @@
+{
+"n": 10,
+"id": "jelly-jump",
+"name": "Jelly Jump",
+"setting": "A children's birthday table, balloons and party hats",
+"tagline": "The taller the jelly stands, the higher it throws you.",
+"story": "The candles were just blown out and everybody ran off to play. The cake is uncut, the presents are still shut, and ten jellies are wobbling all by themselves.",
+"skeleton": "Double ring: a round jelly garden, a ring path over six plates and under two tables, and a high road (rulers, cake tiers, prize baskets) on top. Flower-shaped outline.",
+"backdrop": "#f4a9c8",
+"palette": [
+"#bdebdc",
+"#ffd9e6",
+"#ffc933",
+"#e8305f",
+"#7d4fd0",
+"#ffffff"
+],
+"floors": [
+{
+"id": "rim_e",
+"label": "Plate rim",
+"shape": "cyl",
+"x": 21,
+"z": 0,
+"r": 9.5,
+"y": 0.1,
+"thick": 1.2,
+"color": "#f0417a",
+"look": "the bright painted rim of a paper plate: this is where you fall"
+},
+{
+"id": "rim_w",
+"label": "Plate rim",
+"shape": "cyl",
+"x": -21,
+"z": 0,
+"r": 9.5,
+"y": 0.1,
+"thick": 1.2,
+"color": "#2f8fe0",
+"look": "the bright painted rim of a paper plate: this is where you fall"
+},
+{
+"id": "rim_ne",
+"label": "Plate rim",
+"shape": "cyl",
+"x": 10.5,
+"z": -18.2,
+"r": 9.5,
+"y": 0.1,
+"thick": 1.2,
+"color": "#f59a1b",
+"look": "the bright painted rim of a paper plate: this is where you fall"
+},
+{
+"id": "rim_sw",
+"label": "Plate rim",
+"shape": "cyl",
+"x": -10.5,
+"z": 18.2,
+"r": 9.5,
+"y": 0.1,
+"thick": 1.2,
+"color": "#f59a1b",
+"look": "the bright painted rim of a paper plate: this is where you fall"
+},
+{
+"id": "rim_nw",
+"label": "Plate rim",
+"shape": "cyl",
+"x": -10.5,
+"z": -18.2,
+"r": 9.5,
+"y": 0.1,
+"thick": 1.2,
+"color": "#7d4fd0",
+"look": "the bright painted rim of a paper plate: this is where you fall"
+},
+{
+"id": "rim_se",
+"label": "Plate rim",
+"shape": "cyl",
+"x": 10.5,
+"z": 18.2,
+"r": 9.5,
+"y": 0.1,
+"thick": 1.2,
+"color": "#7d4fd0",
+"look": "the bright painted rim of a paper plate: this is where you fall"
+},
+{
+"id": "plate_e",
+"label": "Paper plate",
+"shape": "cyl",
+"x": 21,
+"z": 0,
+"r": 8.9,
+"y": 0.2,
+"thick": 0.8,
+"color": "#ffd9e6",
+"look": "a big paper plate with a wavy edge and a few crumbs"
+},
+{
+"id": "plate_w",
+"label": "Paper plate",
+"shape": "cyl",
+"x": -21,
+"z": 0,
+"r": 8.9,
+"y": 0.2,
+"thick": 0.8,
+"color": "#d5ecff",
+"look": "a big paper plate with a wavy edge and a few crumbs"
+},
+{
+"id": "plate_ne",
+"label": "Paper plate",
+"shape": "cyl",
+"x": 10.5,
+"z": -18.2,
+"r": 8.9,
+"y": 0.2,
+"thick": 0.8,
+"color": "#fff0b8",
+"look": "a big paper plate with a wavy edge and a few crumbs"
+},
+{
+"id": "plate_sw",
+"label": "Paper plate",
+"shape": "cyl",
+"x": -10.5,
+"z": 18.2,
+"r": 8.9,
+"y": 0.2,
+"thick": 0.8,
+"color": "#fff0b8",
+"look": "a big paper plate with a wavy edge and a few crumbs"
+},
+{
+"id": "plate_nw",
+"label": "Paper plate",
+"shape": "cyl",
+"x": -10.5,
+"z": -18.2,
+"r": 8.9,
+"y": 0.2,
+"thick": 0.8,
+"color": "#e6dbff",
+"look": "a big paper plate with a wavy edge and a few crumbs"
+},
+{
+"id": "plate_se",
+"label": "Paper plate",
+"shape": "cyl",
+"x": 10.5,
+"z": 18.2,
+"r": 8.9,
+"y": 0.2,
+"thick": 0.8,
+"color": "#e6dbff",
+"look": "a big paper plate with a wavy edge and a few crumbs"
+},
+{
+"id": "table",
+"label": "Party table",
+"shape": "cyl",
+"x": 0,
+"z": 0,
+"r": 20,
+"y": 0,
+"thick": 2,
+"color": "#bdebdc",
+"look": "mint tablecloth with confetti, a white lace ring round the middle"
+},
+{
+"id": "cakestand",
+"label": "Cake stand",
+"shape": "cyl",
+"x": 0,
+"z": -15,
+"r": 7,
+"y": 3.2,
+"thick": 0.4,
+"color": "#ffffff",
+"look": "a white china cake stand with a scalloped lip; you can run under it"
+},
+{
+"id": "gifttable",
+"label": "Present table",
+"shape": "box",
+"x": 0,
+"z": 14.9,
+"w": 12.6,
+"d": 12.6,
+"y": 3.2,
+"thick": 0.4,
+"color": "#fdf6e6",
+"look": "a low white play table; you can run under it"
+},
+{
+"id": "tree1_a",
+"label": "Cupcake tree",
+"shape": "cyl",
+"x": 22,
+"z": 0,
+"r": 5.5,
+"y": 3.2,
+"thick": 0.4,
+"color": "#ffffff",
+"look": "lower plate of a cupcake stand, gold lip; open below"
+},
+{
+"id": "tree2_a",
+"label": "Cupcake tree top",
+"shape": "cyl",
+"x": 22,
+"z": 0,
+"r": 3.5,
+"y": 6.4,
+"thick": 0.4,
+"color": "#ffe3ee",
+"look": "upper plate; a perch for snipers"
+},
+{
+"id": "ruler1_a",
+"label": "Ruler bridge",
+"shape": "box",
+"x": 9.9,
+"z": -11.5,
+"w": 8.8,
+"d": 3,
+"y": 3.3,
+"thick": 0.3,
+"color": "#ffc933",
+"look": "a yellow school ruler with centimetres on it"
+},
+{
+"id": "ruler2_a",
+"label": "Ruler bridge",
+"shape": "box",
+"x": 16.6,
+"z": -6.4,
+"w": 3,
+"d": 7.4,
+"y": 3.3,
+"thick": 0.3,
+"color": "#ffc933",
+"look": "a yellow school ruler with centimetres on it"
+},
+{
+"id": "mat_a",
+"label": "Place mat",
+"shape": "cyl",
+"x": -17.7,
+"z": -10.5,
+"r": 5,
+"y": 0.15,
+"thick": 0.8,
+"color": "#ff9d5c",
+"look": "a round raffia place mat, bright orange all over: firm floor all round the gift box"
+},
+{
+"id": "lid_a",
+"label": "Gift box roof",
+"shape": "box",
+"x": -14.8,
+"z": -10,
+"w": 7.6,
+"d": 6.6,
+"y": 3.3,
+"thick": 0.4,
+"color": "#9a6bf0",
+"look": "lid of an empty gift box lying open, ribbon across"
+},
+{
+"id": "basket_a",
+"label": "Prize basket",
+"shape": "cyl",
+"x": 0,
+"z": -5.5,
+"r": 2,
+"y": 13,
+"thick": 0.3,
+"color": "#e8b36a",
+"look": "a round wicker tray hanging from balloons, a party favour on it; bobs a hand high, no more. Titans and food pass through it from below"
+},
+{
+"id": "tree1_b",
+"label": "Cupcake tree",
+"shape": "cyl",
+"x": -22,
+"z": 0,
+"r": 5.5,
+"y": 3.2,
+"thick": 0.4,
+"color": "#ffffff",
+"look": "lower plate of a cupcake stand, gold lip; open below"
+},
+{
+"id": "tree2_b",
+"label": "Cupcake tree top",
+"shape": "cyl",
+"x": -22,
+"z": 0,
+"r": 3.5,
+"y": 6.4,
+"thick": 0.4,
+"color": "#ffe3ee",
+"look": "upper plate; a perch for snipers"
+},
+{
+"id": "ruler1_b",
+"label": "Ruler bridge",
+"shape": "box",
+"x": -9.9,
+"z": 11.5,
+"w": 8.8,
+"d": 3,
+"y": 3.3,
+"thick": 0.3,
+"color": "#4f9ff0",
+"look": "a blue school ruler with centimetres on it"
+},
+{
+"id": "ruler2_b",
+"label": "Ruler bridge",
+"shape": "box",
+"x": -16.6,
+"z": 6.4,
+"w": 3,
+"d": 7.4,
+"y": 3.3,
+"thick": 0.3,
+"color": "#4f9ff0",
+"look": "a blue school ruler with centimetres on it"
+},
+{
+"id": "mat_b",
+"label": "Place mat",
+"shape": "cyl",
+"x": 17.7,
+"z": 10.5,
+"r": 5,
+"y": 0.15,
+"thick": 0.8,
+"color": "#ff9d5c",
+"look": "a round raffia place mat, bright orange all over: firm floor all round the gift box"
+},
+{
+"id": "lid_b",
+"label": "Gift box roof",
+"shape": "box",
+"x": 14.8,
+"z": 10,
+"w": 7.6,
+"d": 6.6,
+"y": 3.3,
+"thick": 0.4,
+"color": "#ff8fb5",
+"look": "lid of an empty gift box lying open, ribbon across"
+},
+{
+"id": "basket_b",
+"label": "Prize basket",
+"shape": "cyl",
+"x": 0,
+"z": 5.5,
+"r": 2,
+"y": 13,
+"thick": 0.3,
+"color": "#e8b36a",
+"look": "a round wicker tray hanging from balloons, a party favour on it; bobs a hand high, no more. Titans and food pass through it from below"
+}
+],
+"solids": [
+{
+"id": "cake1",
+"label": "Birthday cake",
+"shape": "cyl",
+"x": 0,
+"z": -15,
+"r": 5,
+"y": 3.2,
+"h": 3.2,
+"color": "#ff9ec4",
+"look": "pink sponge cake, cream drips, sprinkles on the ledge"
+},
+{
+"id": "gift1",
+"label": "Big present",
+"shape": "box",
+"x": 0,
+"z": 15,
+"w": 9.2,
+"d": 9.2,
+"y": 3.2,
+"h": 3.2,
+"color": "#4f9ff0",
+"look": "blue paper with white stars"
+},
+{
+"id": "j_cake_a",
+"label": "Raspberry jelly",
+"shape": "cyl",
+"x": 5.8,
+"z": -7,
+"r": 2.4,
+"y": 0,
+"h": 0.6,
+"color": "#e8305f",
+"look": "see-through fluted jelly foot on a saucer, low enough to run on to; never goes away"
+},
+{
+"id": "j_side_a",
+"label": "Lime jelly",
+"shape": "cyl",
+"x": -5.8,
+"z": -7,
+"r": 2.4,
+"y": 0,
+"h": 0.6,
+"color": "#47b83a",
+"look": "see-through fluted jelly foot on a saucer, low enough to run on to; never goes away"
+},
+{
+"id": "j_small_a",
+"label": "Orange jelly",
+"shape": "cyl",
+"x": 3.1,
+"z": -2.5,
+"r": 1.5,
+"y": 0,
+"h": 0.6,
+"color": "#f5811f",
+"look": "see-through fluted jelly foot on a saucer, low enough to run on to; never goes away"
+},
+{
+"id": "j_gap_a",
+"label": "Blackcurrant jelly",
+"shape": "cyl",
+"x": 16.6,
+"z": -16.6,
+"r": 2.4,
+"y": 0,
+"h": 0.6,
+"color": "#7d3fc9",
+"look": "see-through fluted jelly foot on a saucer, low enough to run on to; never goes away"
+},
+{
+"id": "j_gap2_a",
+"label": "Lemon jelly",
+"shape": "cyl",
+"x": -16.6,
+"z": -16.6,
+"r": 2.4,
+"y": 0,
+"h": 0.6,
+"color": "#e8bd12",
+"look": "see-through fluted jelly foot on a saucer, low enough to run on to; never goes away"
+},
+{
+"id": "nap1_a",
+"label": "Paper napkin",
+"shape": "box",
+"x": 21.5,
+"z": -4.1,
+"w": 5,
+"d": 0.5,
+"y": 0.2,
+"h": 2.6,
+"color": "#ff8fb5",
+"look": "a spotted napkin hanging down from the plate"
+},
+{
+"id": "corner_a",
+"label": "Music box",
+"shape": "box",
+"x": 15.6,
+"z": -11.5,
+"w": 3,
+"d": 3,
+"y": 0,
+"h": 3.3,
+"color": "#2fb5a5",
+"look": "a teal music box that carries both rulers"
+},
+{
+"id": "den1_a",
+"label": "Gift box wall",
+"shape": "box",
+"x": -14.8,
+"z": -13.05,
+"w": 7.6,
+"d": 0.5,
+"y": 0,
+"h": 2.9,
+"color": "#7f4fe0",
+"look": "purple card with stripes"
+},
+{
+"id": "card_a",
+"label": "Birthday card",
+"shape": "box",
+"x": 6.9,
+"z": -21.8,
+"w": 0.6,
+"d": 4.2,
+"y": 0.2,
+"h": 3.9,
+"color": "#ffffff",
+"look": "a card standing open: HAPPY BIRTHDAY",
+"no_stand": true
+},
+{
+"id": "big_a",
+"label": "Big cupcake",
+"shape": "cyl",
+"x": 9.2,
+"z": -15.6,
+"r": 1.5,
+"y": 0.2,
+"h": 2.5,
+"color": "#c98a4c",
+"look": "a cupcake in a paper case, high swirl"
+},
+{
+"id": "card2_a",
+"label": "Birthday card",
+"shape": "box",
+"x": -6.9,
+"z": -21.8,
+"w": 0.6,
+"d": 4.2,
+"y": 0.2,
+"h": 3.9,
+"color": "#ffe08a",
+"look": "a card standing open: HAPPY BIRTHDAY",
+"no_stand": true
+},
+{
+"id": "big2_a",
+"label": "Big cupcake",
+"shape": "cyl",
+"x": -9.2,
+"z": -15.6,
+"r": 1.5,
+"y": 0.2,
+"h": 2.5,
+"color": "#8a5a3c",
+"look": "a cupcake in a paper case, high swirl"
+},
+{
+"id": "hat0_a",
+"label": "Party hat",
+"shape": "cyl",
+"x": 27.3,
+"z": 5.2,
+"r": 1.7,
+"y": 0.2,
+"h": 1.7,
+"color": "#ffd23a",
+"look": "a striped party hat with a pom-pom, 5 m high",
+"minor": false
+},
+{
+"id": "cube_a",
+"label": "Biscuit stack",
+"shape": "box",
+"x": 4.9,
+"z": 3.4,
+"w": 1.6,
+"d": 1.6,
+"y": 0,
+"h": 1.2,
+"color": "#d9a25a",
+"look": "ginger biscuits, knee-high cover"
+},
+{
+"id": "jar_a",
+"label": "Sweet jar",
+"shape": "cyl",
+"x": -8.2,
+"z": 2,
+"r": 1.2,
+"y": 0,
+"h": 2.5,
+"color": "#58c7ff",
+"look": "a jar full of sweets, flat lid: full cover beside the lane, a step on top"
+},
+{
+"id": "ring1_a",
+"label": "Doughnut stack",
+"shape": "cyl",
+"x": 12.5,
+"z": -3.7,
+"r": 1.9,
+"y": 0,
+"h": 1.3,
+"color": "#8a5a3c",
+"look": "a fat chocolate doughnut"
+},
+{
+"id": "j_cake_b",
+"label": "Raspberry jelly",
+"shape": "cyl",
+"x": -5.8,
+"z": 7,
+"r": 2.4,
+"y": 0,
+"h": 0.6,
+"color": "#e8305f",
+"look": "see-through fluted jelly foot on a saucer, low enough to run on to; never goes away"
+},
+{
+"id": "j_side_b",
+"label": "Lime jelly",
+"shape": "cyl",
+"x": 5.8,
+"z": 7,
+"r": 2.4,
+"y": 0,
+"h": 0.6,
+"color": "#47b83a",
+"look": "see-through fluted jelly foot on a saucer, low enough to run on to; never goes away"
+},
+{
+"id": "j_small_b",
+"label": "Orange jelly",
+"shape": "cyl",
+"x": -3.1,
+"z": 2.5,
+"r": 1.5,
+"y": 0,
+"h": 0.6,
+"color": "#f5811f",
+"look": "see-through fluted jelly foot on a saucer, low enough to run on to; never goes away"
+},
+{
+"id": "j_gap_b",
+"label": "Blackcurrant jelly",
+"shape": "cyl",
+"x": -16.6,
+"z": 16.6,
+"r": 2.4,
+"y": 0,
+"h": 0.6,
+"color": "#7d3fc9",
+"look": "see-through fluted jelly foot on a saucer, low enough to run on to; never goes away"
+},
+{
+"id": "j_gap2_b",
+"label": "Lemon jelly",
+"shape": "cyl",
+"x": 16.6,
+"z": 16.6,
+"r": 2.4,
+"y": 0,
+"h": 0.6,
+"color": "#e8bd12",
+"look": "see-through fluted jelly foot on a saucer, low enough to run on to; never goes away"
+},
+{
+"id": "nap1_b",
+"label": "Paper napkin",
+"shape": "box",
+"x": -21.5,
+"z": 4.1,
+"w": 5,
+"d": 0.5,
+"y": 0.2,
+"h": 2.6,
+"color": "#ff8fb5",
+"look": "a spotted napkin hanging down from the plate"
+},
+{
+"id": "corner_b",
+"label": "Music box",
+"shape": "box",
+"x": -15.6,
+"z": 11.5,
+"w": 3,
+"d": 3,
+"y": 0,
+"h": 3.3,
+"color": "#2fb5a5",
+"look": "a teal music box that carries both rulers"
+},
+{
+"id": "den1_b",
+"label": "Gift box wall",
+"shape": "box",
+"x": 14.8,
+"z": 13.05,
+"w": 7.6,
+"d": 0.5,
+"y": 0,
+"h": 2.9,
+"color": "#f0417a",
+"look": "pink card with white dots"
+},
+{
+"id": "card_b",
+"label": "Birthday card",
+"shape": "box",
+"x": -6.9,
+"z": 21.8,
+"w": 0.6,
+"d": 4.2,
+"y": 0.2,
+"h": 3.9,
+"color": "#ffffff",
+"look": "a card standing open: HAPPY BIRTHDAY",
+"no_stand": true
+},
+{
+"id": "big_b",
+"label": "Big cupcake",
+"shape": "cyl",
+"x": -9.2,
+"z": 15.6,
+"r": 1.5,
+"y": 0.2,
+"h": 2.5,
+"color": "#c98a4c",
+"look": "a cupcake in a paper case, high swirl"
+},
+{
+"id": "card2_b",
+"label": "Birthday card",
+"shape": "box",
+"x": 6.9,
+"z": 21.8,
+"w": 0.6,
+"d": 4.2,
+"y": 0.2,
+"h": 3.9,
+"color": "#ffe08a",
+"look": "a card standing open: HAPPY BIRTHDAY",
+"no_stand": true
+},
+{
+"id": "big2_b",
+"label": "Big cupcake",
+"shape": "cyl",
+"x": 9.2,
+"z": 15.6,
+"r": 1.5,
+"y": 0.2,
+"h": 2.5,
+"color": "#8a5a3c",
+"look": "a cupcake in a paper case, high swirl"
+},
+{
+"id": "hat0_b",
+"label": "Party hat",
+"shape": "cyl",
+"x": -27.3,
+"z": -5.2,
+"r": 1.7,
+"y": 0.2,
+"h": 1.7,
+"color": "#ffd23a",
+"look": "a striped party hat with a pom-pom, 5 m high",
+"minor": false
+},
+{
+"id": "cube_b",
+"label": "Biscuit stack",
+"shape": "box",
+"x": -4.9,
+"z": -3.4,
+"w": 1.6,
+"d": 1.6,
+"y": 0,
+"h": 1.2,
+"color": "#d9a25a",
+"look": "ginger biscuits, knee-high cover"
+},
+{
+"id": "jar_b",
+"label": "Sweet jar",
+"shape": "cyl",
+"x": 8.2,
+"z": -2,
+"r": 1.2,
+"y": 0,
+"h": 2.5,
+"color": "#58c7ff",
+"look": "a jar full of sweets, flat lid: full cover beside the lane, a step on top"
+},
+{
+"id": "ring1_b",
+"label": "Doughnut stack",
+"shape": "cyl",
+"x": -12.5,
+"z": 3.7,
+"r": 1.9,
+"y": 0,
+"h": 1.3,
+"color": "#8a5a3c",
+"look": "a fat chocolate doughnut"
+},
+{
+"id": "foot",
+"label": "Cake stand foot",
+"shape": "cyl",
+"x": 0,
+"z": -15,
+"r": 1.6,
+"y": 0,
+"h": 2.8,
+"color": "#eaf3ff",
+"look": "its round china foot",
+"minor": true
+},
+{
+"id": "cake2",
+"label": "Cake top",
+"shape": "cyl",
+"x": 0,
+"z": -15,
+"r": 2.6,
+"y": 6.4,
+"h": 3.2,
+"color": "#fff3d6",
+"look": "cream layer with a ring of strawberries",
+"minor": true
+},
+{
+"id": "candle0",
+"label": "Candle",
+"shape": "cyl",
+"x": -1.9,
+"z": -15.9,
+"r": 0.28,
+"y": 9.6,
+"h": 2.4,
+"color": "#3fb6ff",
+"look": "a striped candle, just blown out, thin smoke",
+"minor": true,
+"no_stand": true
+},
+{
+"id": "candle1",
+"label": "Candle",
+"shape": "cyl",
+"x": 0,
+"z": -16.9,
+"r": 0.28,
+"y": 9.6,
+"h": 3.4,
+"color": "#ff5a5a",
+"look": "a striped candle, just blown out, thin smoke",
+"minor": true,
+"no_stand": true
+},
+{
+"id": "candle2",
+"label": "Candle",
+"shape": "cyl",
+"x": 1.9,
+"z": -15.9,
+"r": 0.28,
+"y": 9.6,
+"h": 2.4,
+"color": "#ffd23a",
+"look": "a striped candle, just blown out, thin smoke",
+"minor": true,
+"no_stand": true
+},
+{
+"id": "leg0",
+"label": "Table leg",
+"shape": "box",
+"x": -4.6,
+"z": 10.6,
+"w": 1.2,
+"d": 1.2,
+"y": 0,
+"h": 2.8,
+"color": "#ffcf5c",
+"look": "a fat wooden leg",
+"minor": true
+},
+{
+"id": "leg1",
+"label": "Table leg",
+"shape": "box",
+"x": 4.6,
+"z": 10.6,
+"w": 1.2,
+"d": 1.2,
+"y": 0,
+"h": 2.8,
+"color": "#ffcf5c",
+"look": "a fat wooden leg",
+"minor": true
+},
+{
+"id": "leg2",
+"label": "Table leg",
+"shape": "box",
+"x": -4.6,
+"z": 18.8,
+"w": 1.2,
+"d": 1.2,
+"y": 0,
+"h": 2.8,
+"color": "#ffcf5c",
+"look": "a fat wooden leg",
+"minor": true
+},
+{
+"id": "leg3",
+"label": "Table leg",
+"shape": "box",
+"x": 4.6,
+"z": 18.8,
+"w": 1.2,
+"d": 1.2,
+"y": 0,
+"h": 2.8,
+"color": "#ffcf5c",
+"look": "a fat wooden leg",
+"minor": true
+},
+{
+"id": "drum",
+"label": "Toy drum",
+"shape": "cyl",
+"x": 0,
+"z": 14.6,
+"r": 1.9,
+"y": 0,
+"h": 2.8,
+"color": "#e8453f",
+"look": "a toy drum put away under the table, sticks on top",
+"minor": true
+},
+{
+"id": "gift2",
+"label": "Present on top",
+"shape": "box",
+"x": 0,
+"z": 15,
+"w": 4.8,
+"d": 4.8,
+"y": 6.4,
+"h": 3.2,
+"color": "#ff6b6b",
+"look": "red paper, gold ribbon",
+"minor": true
+},
+{
+"id": "bow1",
+"label": "Bow",
+"shape": "box",
+"x": -1.3,
+"z": 16.4,
+"w": 1.5,
+"d": 0.7,
+"y": 9.6,
+"h": 1.5,
+"color": "#ffd23a",
+"look": "a gold ribbon bow",
+"minor": true,
+"no_stand": true
+},
+{
+"id": "bow2",
+"label": "Bow",
+"shape": "box",
+"x": 1.3,
+"z": 16.4,
+"w": 1.5,
+"d": 0.7,
+"y": 9.6,
+"h": 1.5,
+"color": "#ffd23a",
+"look": "a gold ribbon bow",
+"minor": true,
+"no_stand": true
+},
+{
+"id": "j_cake_a_top",
+"label": "Raspberry jelly (top)",
+"shape": "cyl",
+"x": 5.8,
+"z": -7,
+"r": 1.75,
+"y": 0.6,
+"h": 2.0,
+"color": "#ff7d9b",
+"look": "the top of the mould: sinks into the foot when squashed, swells up again when rested",
+"minor": true
+},
+{
+"id": "j_side_a_top",
+"label": "Lime jelly (top)",
+"shape": "cyl",
+"x": -5.8,
+"z": -7,
+"r": 1.75,
+"y": 0.6,
+"h": 2.0,
+"color": "#96e67c",
+"look": "the top of the mould: sinks into the foot when squashed, swells up again when rested",
+"minor": true
+},
+{
+"id": "j_small_a_top",
+"label": "Orange jelly (top)",
+"shape": "cyl",
+"x": 3.1,
+"z": -2.5,
+"r": 1.05,
+"y": 0.6,
+"h": 1.0,
+"color": "#ffb765",
+"look": "the top of the mould: sinks into the foot when squashed, swells up again when rested",
+"minor": true
+},
+{
+"id": "j_gap_a_top",
+"label": "Blackcurrant jelly (top)",
+"shape": "cyl",
+"x": 16.6,
+"z": -16.6,
+"r": 1.75,
+"y": 0.6,
+"h": 2.0,
+"color": "#b98cf2",
+"look": "the top of the mould: sinks into the foot when squashed, swells up again when rested",
+"minor": true
+},
+{
+"id": "j_gap2_a_top",
+"label": "Lemon jelly (top)",
+"shape": "cyl",
+"x": -16.6,
+"z": -16.6,
+"r": 1.75,
+"y": 0.6,
+"h": 2.0,
+"color": "#ffe876",
+"look": "the top of the mould: sinks into the foot when squashed, swells up again when rested",
+"minor": true
+},
+{
+"id": "pole_a",
+"label": "Cupcake tree pole",
+"shape": "cyl",
+"x": 22,
+"z": 0,
+"r": 0.6,
+"y": 0,
+"h": 8.6,
+"color": "#d9a520",
+"look": "a gold pole through both plates, a heart on top",
+"minor": true,
+"no_stand": true
+},
+{
+"id": "nap2_a",
+"label": "Paper napkin",
+"shape": "box",
+"x": 23.5,
+"z": 4.1,
+"w": 5,
+"d": 0.5,
+"y": 0.2,
+"h": 2.6,
+"color": "#ff8fb5",
+"look": "a spotted napkin hanging down from the plate",
+"minor": true
+},
+{
+"id": "cup1_a",
+"label": "Cupcake",
+"shape": "cyl",
+"x": 22.3,
+"z": -4.1,
+"r": 0.95,
+"y": 3.2,
+"h": 1.4,
+"color": "#8a5a3c",
+"look": "chocolate cupcake, a step to the top plate",
+"minor": true
+},
+{
+"id": "cup2_a",
+"label": "Cupcake",
+"shape": "cyl",
+"x": 21.7,
+"z": 4.1,
+"r": 0.95,
+"y": 3.2,
+"h": 1.4,
+"color": "#f4a7c6",
+"look": "pink cupcake, a step to the top plate",
+"minor": true
+},
+{
+"id": "brick_a",
+"label": "Toy brick",
+"shape": "box",
+"x": 13,
+"z": -14.5,
+"w": 1.8,
+"d": 1.8,
+"y": 0,
+"h": 1.7,
+"color": "#f0533f",
+"look": "a red toy brick: step up to the rulers",
+"minor": true
+},
+{
+"id": "den2_a",
+"label": "Gift box wall",
+"shape": "box",
+"x": -14.8,
+"z": -6.95,
+"w": 7.6,
+"d": 0.5,
+"y": 0,
+"h": 2.9,
+"color": "#7f4fe0",
+"look": "purple card with stripes",
+"minor": true
+},
+{
+"id": "den3_a",
+"label": "Gift box flap",
+"shape": "box",
+"x": -11.25,
+"z": -11.5,
+"w": 0.5,
+"d": 2.6,
+"y": 0,
+"h": 2.9,
+"color": "#b795ff",
+"look": "half-open flap",
+"minor": true
+},
+{
+"id": "den4_a",
+"label": "Gift box flap",
+"shape": "box",
+"x": -18.35,
+"z": -8.5,
+"w": 0.5,
+"d": 2.6,
+"y": 0,
+"h": 2.9,
+"color": "#b795ff",
+"look": "half-open flap",
+"minor": true
+},
+{
+"id": "pcup_a",
+"label": "Party cup",
+"shape": "cyl",
+"x": -17.6,
+"z": -3.9,
+"r": 1.2,
+"y": 0,
+"h": 1.8,
+"color": "#ff5a4a",
+"look": "a red paper cup upside down: step up to the gift box roof",
+"minor": true
+},
+{
+"id": "cups_a",
+"label": "Cup stack",
+"shape": "cyl",
+"x": 3,
+"z": -18.3,
+"r": 0.9,
+"y": 0,
+"h": 2.7,
+"color": "#ff5a4a",
+"look": "paper cups stacked under the table",
+"minor": true
+},
+{
+"id": "carton_a",
+"label": "Juice carton",
+"shape": "box",
+"x": 16,
+"z": -22.3,
+"w": 1.9,
+"d": 1.9,
+"y": 0.2,
+"h": 3.2,
+"color": "#ff9f2e",
+"look": "a small juice carton, straw bent over the edge",
+"minor": true
+},
+{
+"id": "cups2_a",
+"label": "Cup stack",
+"shape": "cyl",
+"x": -4,
+"z": -12.3,
+"r": 0.9,
+"y": 0,
+"h": 2.7,
+"color": "#3fb6ff",
+"look": "paper cups stacked under the table",
+"minor": true
+},
+{
+"id": "carton2_a",
+"label": "Juice carton",
+"shape": "box",
+"x": -16,
+"z": -22.3,
+"w": 1.9,
+"d": 1.9,
+"y": 0.2,
+"h": 3.2,
+"color": "#5fcf6f",
+"look": "a small juice carton, straw bent over the edge",
+"minor": true
+},
+{
+"id": "hat1_a",
+"label": "Party hat",
+"shape": "cyl",
+"x": 27.3,
+"z": 5.2,
+"r": 1.15,
+"y": 1.9,
+"h": 1.7,
+"color": "#ff5a7a",
+"look": "a striped party hat with a pom-pom, 5 m high",
+"minor": true
+},
+{
+"id": "hat2_a",
+"label": "Party hat",
+"shape": "cyl",
+"x": 27.3,
+"z": 5.2,
+"r": 0.6,
+"y": 3.6,
+"h": 1.7,
+"color": "#3fb6ff",
+"look": "a striped party hat with a pom-pom, 5 m high",
+"minor": true,
+"no_stand": true
+},
+{
+"id": "parcel_a",
+"label": "Small present",
+"shape": "box",
+"x": 25.8,
+"z": -5.4,
+"w": 2,
+"d": 1.6,
+"y": 0.2,
+"h": 1.2,
+"color": "#5fcf6f",
+"look": "a small green present: low cover at the landing",
+"minor": true
+},
+{
+"id": "ring2_a",
+"label": "Doughnut stack",
+"shape": "cyl",
+"x": 12.5,
+"z": -3.7,
+"r": 1.6,
+"y": 1.3,
+"h": 1.3,
+"color": "#ff8fc4",
+"look": "a pink doughnut with sprinkles on top of it",
+"minor": true
+},
+{
+"id": "j_cake_b_top",
+"label": "Raspberry jelly (top)",
+"shape": "cyl",
+"x": -5.8,
+"z": 7,
+"r": 1.75,
+"y": 0.6,
+"h": 2.0,
+"color": "#ff7d9b",
+"look": "the top of the mould: sinks into the foot when squashed, swells up again when rested",
+"minor": true
+},
+{
+"id": "j_side_b_top",
+"label": "Lime jelly (top)",
+"shape": "cyl",
+"x": 5.8,
+"z": 7,
+"r": 1.75,
+"y": 0.6,
+"h": 2.0,
+"color": "#96e67c",
+"look": "the top of the mould: sinks into the foot when squashed, swells up again when rested",
+"minor": true
+},
+{
+"id": "j_small_b_top",
+"label": "Orange jelly (top)",
+"shape": "cyl",
+"x": -3.1,
+"z": 2.5,
+"r": 1.05,
+"y": 0.6,
+"h": 1.0,
+"color": "#ffb765",
+"look": "the top of the mould: sinks into the foot when squashed, swells up again when rested",
+"minor": true
+},
+{
+"id": "j_gap_b_top",
+"label": "Blackcurrant jelly (top)",
+"shape": "cyl",
+"x": -16.6,
+"z": 16.6,
+"r": 1.75,
+"y": 0.6,
+"h": 2.0,
+"color": "#b98cf2",
+"look": "the top of the mould: sinks into the foot when squashed, swells up again when rested",
+"minor": true
+},
+{
+"id": "j_gap2_b_top",
+"label": "Lemon jelly (top)",
+"shape": "cyl",
+"x": 16.6,
+"z": 16.6,
+"r": 1.75,
+"y": 0.6,
+"h": 2.0,
+"color": "#ffe876",
+"look": "the top of the mould: sinks into the foot when squashed, swells up again when rested",
+"minor": true
+},
+{
+"id": "pole_b",
+"label": "Cupcake tree pole",
+"shape": "cyl",
+"x": -22,
+"z": 0,
+"r": 0.6,
+"y": 0,
+"h": 8.6,
+"color": "#d9a520",
+"look": "a gold pole through both plates, a heart on top",
+"minor": true,
+"no_stand": true
+},
+{
+"id": "nap2_b",
+"label": "Paper napkin",
+"shape": "box",
+"x": -23.5,
+"z": -4.1,
+"w": 5,
+"d": 0.5,
+"y": 0.2,
+"h": 2.6,
+"color": "#ff8fb5",
+"look": "a spotted napkin hanging down from the plate",
+"minor": true
+},
+{
+"id": "cup1_b",
+"label": "Cupcake",
+"shape": "cyl",
+"x": -22.3,
+"z": 4.1,
+"r": 0.95,
+"y": 3.2,
+"h": 1.4,
+"color": "#8a5a3c",
+"look": "chocolate cupcake, a step to the top plate",
+"minor": true
+},
+{
+"id": "cup2_b",
+"label": "Cupcake",
+"shape": "cyl",
+"x": -21.7,
+"z": -4.1,
+"r": 0.95,
+"y": 3.2,
+"h": 1.4,
+"color": "#f4a7c6",
+"look": "pink cupcake, a step to the top plate",
+"minor": true
+},
+{
+"id": "brick_b",
+"label": "Toy brick",
+"shape": "box",
+"x": -13,
+"z": 14.5,
+"w": 1.8,
+"d": 1.8,
+"y": 0,
+"h": 1.7,
+"color": "#f0533f",
+"look": "a red toy brick: step up to the rulers",
+"minor": true
+},
+{
+"id": "den2_b",
+"label": "Gift box wall",
+"shape": "box",
+"x": 14.8,
+"z": 6.95,
+"w": 7.6,
+"d": 0.5,
+"y": 0,
+"h": 2.9,
+"color": "#f0417a",
+"look": "pink card with white dots",
+"minor": true
+},
+{
+"id": "den3_b",
+"label": "Gift box flap",
+"shape": "box",
+"x": 11.25,
+"z": 11.5,
+"w": 0.5,
+"d": 2.6,
+"y": 0,
+"h": 2.9,
+"color": "#ffc2d8",
+"look": "half-open flap",
+"minor": true
+},
+{
+"id": "den4_b",
+"label": "Gift box flap",
+"shape": "box",
+"x": 18.35,
+"z": 8.5,
+"w": 0.5,
+"d": 2.6,
+"y": 0,
+"h": 2.9,
+"color": "#ffc2d8",
+"look": "half-open flap",
+"minor": true
+},
+{
+"id": "pcup_b",
+"label": "Party cup",
+"shape": "cyl",
+"x": 17.6,
+"z": 3.9,
+"r": 1.2,
+"y": 0,
+"h": 1.8,
+"color": "#ff5a4a",
+"look": "a red paper cup upside down: step up to the gift box roof",
+"minor": true
+},
+{
+"id": "cups_b",
+"label": "Cup stack",
+"shape": "cyl",
+"x": -3,
+"z": 18.3,
+"r": 0.9,
+"y": 0,
+"h": 2.7,
+"color": "#ff5a4a",
+"look": "paper cups stacked under the table",
+"minor": true
+},
+{
+"id": "carton_b",
+"label": "Juice carton",
+"shape": "box",
+"x": -16,
+"z": 22.3,
+"w": 1.9,
+"d": 1.9,
+"y": 0.2,
+"h": 3.2,
+"color": "#ff9f2e",
+"look": "a small juice carton, straw bent over the edge",
+"minor": true
+},
+{
+"id": "cups2_b",
+"label": "Cup stack",
+"shape": "cyl",
+"x": 4,
+"z": 12.3,
+"r": 0.9,
+"y": 0,
+"h": 2.7,
+"color": "#3fb6ff",
+"look": "paper cups stacked under the table",
+"minor": true
+},
+{
+"id": "carton2_b",
+"label": "Juice carton",
+"shape": "box",
+"x": 16,
+"z": 22.3,
+"w": 1.9,
+"d": 1.9,
+"y": 0.2,
+"h": 3.2,
+"color": "#5fcf6f",
+"look": "a small juice carton, straw bent over the edge",
+"minor": true
+},
+{
+"id": "hat1_b",
+"label": "Party hat",
+"shape": "cyl",
+"x": -27.3,
+"z": -5.2,
+"r": 1.15,
+"y": 1.9,
+"h": 1.7,
+"color": "#ff5a7a",
+"look": "a striped party hat with a pom-pom, 5 m high",
+"minor": true
+},
+{
+"id": "hat2_b",
+"label": "Party hat",
+"shape": "cyl",
+"x": -27.3,
+"z": -5.2,
+"r": 0.6,
+"y": 3.6,
+"h": 1.7,
+"color": "#3fb6ff",
+"look": "a striped party hat with a pom-pom, 5 m high",
+"minor": true,
+"no_stand": true
+},
+{
+"id": "parcel_b",
+"label": "Small present",
+"shape": "box",
+"x": -25.8,
+"z": 5.4,
+"w": 2,
+"d": 1.6,
+"y": 0.2,
+"h": 1.2,
+"color": "#5fcf6f",
+"look": "a small green present: low cover at the landing",
+"minor": true
+},
+{
+"id": "ring2_b",
+"label": "Doughnut stack",
+"shape": "cyl",
+"x": -12.5,
+"z": 3.7,
+"r": 1.6,
+"y": 1.3,
+"h": 1.3,
+"color": "#ff8fc4",
+"look": "a pink doughnut with sprinkles on top of it",
+"minor": true
+}
+],
+"zones": [
+{
+"id": "lace",
+"label": "Lace ring",
+"shape": "cyl",
+"x": 0,
+"z": 0,
+"r": 5,
+"y": 0,
+"effect": "only drawn: here the last fight is",
+"color": "#ffffff",
+"minor": true
+},
+{
+"id": "conf0",
+"label": "Confetti",
+"shape": "box",
+"x": -9,
+"z": -1,
+"w": 0.7,
+"d": 0.5,
+"y": 0.2,
+"effect": "only to look at",
+"color": "#f0417a",
+"minor": true
+},
+{
+"id": "conf1",
+"label": "Confetti",
+"shape": "box",
+"x": 9,
+"z": 1.6,
+"w": 0.7,
+"d": 0.5,
+"y": 0.2,
+"effect": "only to look at",
+"color": "#f0417a",
+"minor": true
+},
+{
+"id": "conf2",
+"label": "Confetti",
+"shape": "box",
+"x": 2.5,
+"z": -9.5,
+"w": 0.7,
+"d": 0.5,
+"y": 0.2,
+"effect": "only to look at",
+"color": "#2f8fe0",
+"minor": true
+},
+{
+"id": "conf3",
+"label": "Confetti",
+"shape": "box",
+"x": -3,
+"z": 9.2,
+"w": 0.7,
+"d": 0.5,
+"y": 0.2,
+"effect": "only to look at",
+"color": "#2f8fe0",
+"minor": true
+},
+{
+"id": "conf4",
+"label": "Confetti",
+"shape": "box",
+"x": 8,
+"z": -3,
+"w": 0.7,
+"d": 0.5,
+"y": 0.2,
+"effect": "only to look at",
+"color": "#ffc933",
+"minor": true
+},
+{
+"id": "conf5",
+"label": "Confetti",
+"shape": "box",
+"x": -8,
+"z": 2.6,
+"w": 0.7,
+"d": 0.5,
+"y": 0.2,
+"effect": "only to look at",
+"color": "#ffc933",
+"minor": true
+},
+{
+"id": "conf6",
+"label": "Confetti",
+"shape": "box",
+"x": -3.5,
+"z": -5.5,
+"w": 0.7,
+"d": 0.5,
+"y": 0.2,
+"effect": "only to look at",
+"color": "#7d4fd0",
+"minor": true
+},
+{
+"id": "conf7",
+"label": "Confetti",
+"shape": "box",
+"x": 3.5,
+"z": 5.6,
+"w": 0.7,
+"d": 0.5,
+"y": 0.2,
+"effect": "only to look at",
+"color": "#7d4fd0",
+"minor": true
+},
+{
+"id": "conf8",
+"label": "Confetti",
+"shape": "box",
+"x": 10,
+"z": -22.5,
+"w": 0.7,
+"d": 0.5,
+"y": 0.2,
+"effect": "only to look at",
+"color": "#f0417a",
+"minor": true
+},
+{
+"id": "conf9",
+"label": "Confetti",
+"shape": "box",
+"x": -6,
+"z": -25,
+"w": 0.7,
+"d": 0.5,
+"y": 0.2,
+"effect": "only to look at",
+"color": "#2f8fe0",
+"minor": true
+},
+{
+"id": "conf10",
+"label": "Confetti",
+"shape": "box",
+"x": 13,
+"z": 23,
+"w": 0.7,
+"d": 0.5,
+"y": 0.2,
+"effect": "only to look at",
+"color": "#2f8fe0",
+"minor": true
+},
+{
+"id": "conf11",
+"label": "Confetti",
+"shape": "box",
+"x": -8,
+"z": 16,
+"w": 0.7,
+"d": 0.5,
+"y": 0.2,
+"effect": "only to look at",
+"color": "#7d4fd0",
+"minor": true
+},
+{
+"id": "conf12",
+"label": "Confetti",
+"shape": "box",
+"x": 28,
+"z": 1,
+"w": 0.7,
+"d": 0.5,
+"y": 0.2,
+"effect": "only to look at",
+"color": "#ffc933",
+"minor": true
+},
+{
+"id": "conf13",
+"label": "Confetti",
+"shape": "box",
+"x": -28,
+"z": 0,
+"w": 0.7,
+"d": 0.5,
+"y": 0.2,
+"effect": "only to look at",
+"color": "#f0417a",
+"minor": true
+},
+{
+"id": "j_cake_a_ring",
+"label": "Bouncy raspberry jelly",
+"shape": "cyl",
+"x": 5.8,
+"z": -7,
+"r": 2.75,
+"y": 0,
+"effect": "bouncy jelly: full lifts you to 16.6 m, half to 6.6 m, flat to 2.1 m; food bounces off its sides",
+"color": "#ff7d9b",
+"minor": true
+},
+{
+"id": "j_cake_a_cream",
+"label": "Cream and cherry",
+"shape": "cyl",
+"x": 5.8,
+"z": -7,
+"r": 0.8,
+"y": 2.6,
+"h": 0.5,
+"effect": "only to look at: sticks up when the jelly is full",
+"color": "#ffffff",
+"minor": true
+},
+{
+"id": "j_cake_a_cherry",
+"label": "Cherry",
+"shape": "cyl",
+"x": 5.8,
+"z": -7,
+"r": 0.35,
+"y": 3.1,
+"h": 0.5,
+"effect": "only to look at",
+"color": "#d0102a",
+"minor": true
+},
+{
+"id": "j_side_a_ring",
+"label": "Bouncy lime jelly",
+"shape": "cyl",
+"x": -5.8,
+"z": -7,
+"r": 2.75,
+"y": 0,
+"effect": "bouncy jelly: full lifts you to 16.6 m, half to 6.6 m, flat to 2.1 m; food bounces off its sides",
+"color": "#96e67c",
+"minor": true
+},
+{
+"id": "j_side_a_cream",
+"label": "Cream and cherry",
+"shape": "cyl",
+"x": -5.8,
+"z": -7,
+"r": 0.8,
+"y": 2.6,
+"h": 0.5,
+"effect": "only to look at: sticks up when the jelly is full",
+"color": "#ffffff",
+"minor": true
+},
+{
+"id": "j_side_a_cherry",
+"label": "Cherry",
+"shape": "cyl",
+"x": -5.8,
+"z": -7,
+"r": 0.35,
+"y": 3.1,
+"h": 0.5,
+"effect": "only to look at",
+"color": "#d0102a",
+"minor": true
+},
+{
+"id": "j_small_a_ring",
+"label": "Bouncy orange jelly",
+"shape": "cyl",
+"x": 3.1,
+"z": -2.5,
+"r": 1.85,
+"y": 0,
+"effect": "small bouncy jelly: tall lifts you to 6.6 m, flat to 2.1 m; food bounces off its sides",
+"color": "#ffb765",
+"minor": true
+},
+{
+"id": "j_gap_a_ring",
+"label": "Bouncy blackcurrant jelly",
+"shape": "cyl",
+"x": 16.6,
+"z": -16.6,
+"r": 2.75,
+"y": 0,
+"effect": "bouncy jelly: full lifts you to 16.6 m, half to 6.6 m, flat to 2.1 m; food bounces off its sides",
+"color": "#b98cf2",
+"minor": true
+},
+{
+"id": "j_gap_a_cream",
+"label": "Cream and cherry",
+"shape": "cyl",
+"x": 16.6,
+"z": -16.6,
+"r": 0.8,
+"y": 2.6,
+"h": 0.5,
+"effect": "only to look at: sticks up when the jelly is full",
+"color": "#ffffff",
+"minor": true
+},
+{
+"id": "j_gap_a_cherry",
+"label": "Cherry",
+"shape": "cyl",
+"x": 16.6,
+"z": -16.6,
+"r": 0.35,
+"y": 3.1,
+"h": 0.5,
+"effect": "only to look at",
+"color": "#d0102a",
+"minor": true
+},
+{
+"id": "j_gap2_a_ring",
+"label": "Bouncy lemon jelly",
+"shape": "cyl",
+"x": -16.6,
+"z": -16.6,
+"r": 2.75,
+"y": 0,
+"effect": "bouncy jelly: full lifts you to 16.6 m, half to 6.6 m, flat to 2.1 m; food bounces off its sides",
+"color": "#ffe876",
+"minor": true
+},
+{
+"id": "j_gap2_a_cream",
+"label": "Cream and cherry",
+"shape": "cyl",
+"x": -16.6,
+"z": -16.6,
+"r": 0.8,
+"y": 2.6,
+"h": 0.5,
+"effect": "only to look at: sticks up when the jelly is full",
+"color": "#ffffff",
+"minor": true
+},
+{
+"id": "j_gap2_a_cherry",
+"label": "Cherry",
+"shape": "cyl",
+"x": -16.6,
+"z": -16.6,
+"r": 0.35,
+"y": 3.1,
+"h": 0.5,
+"effect": "only to look at",
+"color": "#d0102a",
+"minor": true
+},
+{
+"id": "straw_a",
+"label": "Straw",
+"shape": "cyl",
+"x": 16.5,
+"z": -22.3,
+"r": 0.15,
+"y": 3.4,
+"h": 1.6,
+"effect": "only to look at",
+"color": "#ffffff",
+"minor": true
+},
+{
+"id": "straw2_a",
+"label": "Straw",
+"shape": "cyl",
+"x": -15.5,
+"z": -22.3,
+"r": 0.15,
+"y": 3.4,
+"h": 1.6,
+"effect": "only to look at",
+"color": "#ffffff",
+"minor": true
+},
+{
+"id": "bal0_a_0",
+"label": "Balloon",
+"shape": "cyl",
+"x": -2.3,
+"z": -6.04,
+"r": 0.47,
+"y": 15.6,
+"h": 0.3,
+"effect": "only to look at: you and food go through it",
+"color": "#ff5a7a",
+"minor": true
+},
+{
+"id": "bal0_a_1",
+"label": "Balloon",
+"shape": "cyl",
+"x": -2.3,
+"z": -6.04,
+"r": 0.77,
+"y": 15.9,
+"h": 0.38,
+"effect": "only to look at: you and food go through it",
+"color": "#ff5a7a",
+"minor": true
+},
+{
+"id": "bal0_a_2",
+"label": "Balloon",
+"shape": "cyl",
+"x": -2.3,
+"z": -6.04,
+"r": 0.85,
+"y": 16.28,
+"h": 0.94,
+"effect": "only to look at: you and food go through it",
+"color": "#ff5a7a",
+"minor": true
+},
+{
+"id": "bal0_a_3",
+"label": "Balloon",
+"shape": "cyl",
+"x": -2.3,
+"z": -6.04,
+"r": 0.64,
+"y": 17.21,
+"h": 0.3,
+"effect": "only to look at: you and food go through it",
+"color": "#ff5a7a",
+"minor": true
+},
+{
+"id": "bal1_a_0",
+"label": "Balloon",
+"shape": "cyl",
+"x": 2.3,
+"z": -6.04,
+"r": 0.47,
+"y": 16.2,
+"h": 0.3,
+"effect": "only to look at: you and food go through it",
+"color": "#3fb6ff",
+"minor": true
+},
+{
+"id": "bal1_a_1",
+"label": "Balloon",
+"shape": "cyl",
+"x": 2.3,
+"z": -6.04,
+"r": 0.77,
+"y": 16.5,
+"h": 0.38,
+"effect": "only to look at: you and food go through it",
+"color": "#3fb6ff",
+"minor": true
+},
+{
+"id": "bal1_a_2",
+"label": "Balloon",
+"shape": "cyl",
+"x": 2.3,
+"z": -6.04,
+"r": 0.85,
+"y": 16.88,
+"h": 0.94,
+"effect": "only to look at: you and food go through it",
+"color": "#3fb6ff",
+"minor": true
+},
+{
+"id": "bal1_a_3",
+"label": "Balloon",
+"shape": "cyl",
+"x": 2.3,
+"z": -6.04,
+"r": 0.64,
+"y": 17.81,
+"h": 0.3,
+"effect": "only to look at: you and food go through it",
+"color": "#3fb6ff",
+"minor": true
+},
+{
+"id": "bal2_a_0",
+"label": "Balloon",
+"shape": "cyl",
+"x": 0,
+"z": -7.06,
+"r": 0.47,
+"y": 16.8,
+"h": 0.3,
+"effect": "only to look at: you and food go through it",
+"color": "#ffd23a",
+"minor": true
+},
+{
+"id": "bal2_a_1",
+"label": "Balloon",
+"shape": "cyl",
+"x": 0,
+"z": -7.06,
+"r": 0.77,
+"y": 17.1,
+"h": 0.38,
+"effect": "only to look at: you and food go through it",
+"color": "#ffd23a",
+"minor": true
+},
+{
+"id": "bal2_a_2",
+"label": "Balloon",
+"shape": "cyl",
+"x": 0,
+"z": -7.06,
+"r": 0.85,
+"y": 17.48,
+"h": 0.94,
+"effect": "only to look at: you and food go through it",
+"color": "#ffd23a",
+"minor": true
+},
+{
+"id": "bal2_a_3",
+"label": "Balloon",
+"shape": "cyl",
+"x": 0,
+"z": -7.06,
+"r": 0.64,
+"y": 18.41,
+"h": 0.3,
+"effect": "only to look at: you and food go through it",
+"color": "#ffd23a",
+"minor": true
+},
+{
+"id": "balx1_a_0",
+"label": "Balloon",
+"shape": "cyl",
+"x": 28.7,
+"z": -2.6,
+"r": 0.66,
+"y": 7.0,
+"h": 0.42,
+"effect": "only to look at: you and food go through it",
+"color": "#ff5a7a",
+"minor": true
+},
+{
+"id": "balx1_a_1",
+"label": "Balloon",
+"shape": "cyl",
+"x": 28.7,
+"z": -2.6,
+"r": 1.08,
+"y": 7.42,
+"h": 0.54,
+"effect": "only to look at: you and food go through it",
+"color": "#ff5a7a",
+"minor": true
+},
+{
+"id": "balx1_a_2",
+"label": "Balloon",
+"shape": "cyl",
+"x": 28.7,
+"z": -2.6,
+"r": 1.2,
+"y": 7.96,
+"h": 1.32,
+"effect": "only to look at: you and food go through it",
+"color": "#ff5a7a",
+"minor": true
+},
+{
+"id": "balx1_a_3",
+"label": "Balloon",
+"shape": "cyl",
+"x": 28.7,
+"z": -2.6,
+"r": 0.9,
+"y": 9.28,
+"h": 0.42,
+"effect": "only to look at: you and food go through it",
+"color": "#ff5a7a",
+"minor": true
+},
+{
+"id": "balx2_a_0",
+"label": "Balloon",
+"shape": "cyl",
+"x": 28.9,
+"z": -0.7,
+"r": 0.66,
+"y": 8.3,
+"h": 0.42,
+"effect": "only to look at: you and food go through it",
+"color": "#ffd23a",
+"minor": true
+},
+{
+"id": "balx2_a_1",
+"label": "Balloon",
+"shape": "cyl",
+"x": 28.9,
+"z": -0.7,
+"r": 1.08,
+"y": 8.72,
+"h": 0.54,
+"effect": "only to look at: you and food go through it",
+"color": "#ffd23a",
+"minor": true
+},
+{
+"id": "balx2_a_2",
+"label": "Balloon",
+"shape": "cyl",
+"x": 28.9,
+"z": -0.7,
+"r": 1.2,
+"y": 9.26,
+"h": 1.32,
+"effect": "only to look at: you and food go through it",
+"color": "#ffd23a",
+"minor": true
+},
+{
+"id": "balx2_a_3",
+"label": "Balloon",
+"shape": "cyl",
+"x": 28.9,
+"z": -0.7,
+"r": 0.9,
+"y": 10.58,
+"h": 0.42,
+"effect": "only to look at: you and food go through it",
+"color": "#ffd23a",
+"minor": true
+},
+{
+"id": "stream_a",
+"label": "Streamer heap",
+"shape": "cyl",
+"x": -9.6,
+"z": -24.4,
+"r": 1.9,
+"y": 0.2,
+"h": 2.3,
+"effect": "walk through it: it only hides you; a splash blows it flat for 6 s",
+"color": "#ff7ad0",
+"minor": true
+},
+{
+"id": "stream2_a",
+"label": "Streamer heap",
+"shape": "cyl",
+"x": 9.6,
+"z": -24.4,
+"r": 1.9,
+"y": 0.2,
+"h": 2.3,
+"effect": "walk through it: it only hides you; a splash blows it flat for 6 s",
+"color": "#7adfff",
+"minor": true
+},
+{
+"id": "j_cake_b_ring",
+"label": "Bouncy raspberry jelly",
+"shape": "cyl",
+"x": -5.8,
+"z": 7,
+"r": 2.75,
+"y": 0,
+"effect": "bouncy jelly: full lifts you to 16.6 m, half to 6.6 m, flat to 2.1 m; food bounces off its sides",
+"color": "#ff7d9b",
+"minor": true
+},
+{
+"id": "j_cake_b_cream",
+"label": "Cream and cherry",
+"shape": "cyl",
+"x": -5.8,
+"z": 7,
+"r": 0.8,
+"y": 2.6,
+"h": 0.5,
+"effect": "only to look at: sticks up when the jelly is full",
+"color": "#ffffff",
+"minor": true
+},
+{
+"id": "j_cake_b_cherry",
+"label": "Cherry",
+"shape": "cyl",
+"x": -5.8,
+"z": 7,
+"r": 0.35,
+"y": 3.1,
+"h": 0.5,
+"effect": "only to look at",
+"color": "#d0102a",
+"minor": true
+},
+{
+"id": "j_side_b_ring",
+"label": "Bouncy lime jelly",
+"shape": "cyl",
+"x": 5.8,
+"z": 7,
+"r": 2.75,
+"y": 0,
+"effect": "bouncy jelly: full lifts you to 16.6 m, half to 6.6 m, flat to 2.1 m; food bounces off its sides",
+"color": "#96e67c",
+"minor": true
+},
+{
+"id": "j_side_b_cream",
+"label": "Cream and cherry",
+"shape": "cyl",
+"x": 5.8,
+"z": 7,
+"r": 0.8,
+"y": 2.6,
+"h": 0.5,
+"effect": "only to look at: sticks up when the jelly is full",
+"color": "#ffffff",
+"minor": true
+},
+{
+"id": "j_side_b_cherry",
+"label": "Cherry",
+"shape": "cyl",
+"x": 5.8,
+"z": 7,
+"r": 0.35,
+"y": 3.1,
+"h": 0.5,
+"effect": "only to look at",
+"color": "#d0102a",
+"minor": true
+},
+{
+"id": "j_small_b_ring",
+"label": "Bouncy orange jelly",
+"shape": "cyl",
+"x": -3.1,
+"z": 2.5,
+"r": 1.85,
+"y": 0,
+"effect": "small bouncy jelly: tall lifts you to 6.6 m, flat to 2.1 m; food bounces off its sides",
+"color": "#ffb765",
+"minor": true
+},
+{
+"id": "j_gap_b_ring",
+"label": "Bouncy blackcurrant jelly",
+"shape": "cyl",
+"x": -16.6,
+"z": 16.6,
+"r": 2.75,
+"y": 0,
+"effect": "bouncy jelly: full lifts you to 16.6 m, half to 6.6 m, flat to 2.1 m; food bounces off its sides",
+"color": "#b98cf2",
+"minor": true
+},
+{
+"id": "j_gap_b_cream",
+"label": "Cream and cherry",
+"shape": "cyl",
+"x": -16.6,
+"z": 16.6,
+"r": 0.8,
+"y": 2.6,
+"h": 0.5,
+"effect": "only to look at: sticks up when the jelly is full",
+"color": "#ffffff",
+"minor": true
+},
+{
+"id": "j_gap_b_cherry",
+"label": "Cherry",
+"shape": "cyl",
+"x": -16.6,
+"z": 16.6,
+"r": 0.35,
+"y": 3.1,
+"h": 0.5,
+"effect": "only to look at",
+"color": "#d0102a",
+"minor": true
+},
+{
+"id": "j_gap2_b_ring",
+"label": "Bouncy lemon jelly",
+"shape": "cyl",
+"x": 16.6,
+"z": 16.6,
+"r": 2.75,
+"y": 0,
+"effect": "bouncy jelly: full lifts you to 16.6 m, half to 6.6 m, flat to 2.1 m; food bounces off its sides",
+"color": "#ffe876",
+"minor": true
+},
+{
+"id": "j_gap2_b_cream",
+"label": "Cream and cherry",
+"shape": "cyl",
+"x": 16.6,
+"z": 16.6,
+"r": 0.8,
+"y": 2.6,
+"h": 0.5,
+"effect": "only to look at: sticks up when the jelly is full",
+"color": "#ffffff",
+"minor": true
+},
+{
+"id": "j_gap2_b_cherry",
+"label": "Cherry",
+"shape": "cyl",
+"x": 16.6,
+"z": 16.6,
+"r": 0.35,
+"y": 3.1,
+"h": 0.5,
+"effect": "only to look at",
+"color": "#d0102a",
+"minor": true
+},
+{
+"id": "straw_b",
+"label": "Straw",
+"shape": "cyl",
+"x": -15.5,
+"z": 22.3,
+"r": 0.15,
+"y": 3.4,
+"h": 1.6,
+"effect": "only to look at",
+"color": "#ffffff",
+"minor": true
+},
+{
+"id": "straw2_b",
+"label": "Straw",
+"shape": "cyl",
+"x": 16.5,
+"z": 22.3,
+"r": 0.15,
+"y": 3.4,
+"h": 1.6,
+"effect": "only to look at",
+"color": "#ffffff",
+"minor": true
+},
+{
+"id": "bal0_b_0",
+"label": "Balloon",
+"shape": "cyl",
+"x": 2.3,
+"z": 6.04,
+"r": 0.47,
+"y": 15.6,
+"h": 0.3,
+"effect": "only to look at: you and food go through it",
+"color": "#ff5a7a",
+"minor": true
+},
+{
+"id": "bal0_b_1",
+"label": "Balloon",
+"shape": "cyl",
+"x": 2.3,
+"z": 6.04,
+"r": 0.77,
+"y": 15.9,
+"h": 0.38,
+"effect": "only to look at: you and food go through it",
+"color": "#ff5a7a",
+"minor": true
+},
+{
+"id": "bal0_b_2",
+"label": "Balloon",
+"shape": "cyl",
+"x": 2.3,
+"z": 6.04,
+"r": 0.85,
+"y": 16.28,
+"h": 0.94,
+"effect": "only to look at: you and food go through it",
+"color": "#ff5a7a",
+"minor": true
+},
+{
+"id": "bal0_b_3",
+"label": "Balloon",
+"shape": "cyl",
+"x": 2.3,
+"z": 6.04,
+"r": 0.64,
+"y": 17.21,
+"h": 0.3,
+"effect": "only to look at: you and food go through it",
+"color": "#ff5a7a",
+"minor": true
+},
+{
+"id": "bal1_b_0",
+"label": "Balloon",
+"shape": "cyl",
+"x": -2.3,
+"z": 6.04,
+"r": 0.47,
+"y": 16.2,
+"h": 0.3,
+"effect": "only to look at: you and food go through it",
+"color": "#3fb6ff",
+"minor": true
+},
+{
+"id": "bal1_b_1",
+"label": "Balloon",
+"shape": "cyl",
+"x": -2.3,
+"z": 6.04,
+"r": 0.77,
+"y": 16.5,
+"h": 0.38,
+"effect": "only to look at: you and food go through it",
+"color": "#3fb6ff",
+"minor": true
+},
+{
+"id": "bal1_b_2",
+"label": "Balloon",
+"shape": "cyl",
+"x": -2.3,
+"z": 6.04,
+"r": 0.85,
+"y": 16.88,
+"h": 0.94,
+"effect": "only to look at: you and food go through it",
+"color": "#3fb6ff",
+"minor": true
+},
+{
+"id": "bal1_b_3",
+"label": "Balloon",
+"shape": "cyl",
+"x": -2.3,
+"z": 6.04,
+"r": 0.64,
+"y": 17.81,
+"h": 0.3,
+"effect": "only to look at: you and food go through it",
+"color": "#3fb6ff",
+"minor": true
+},
+{
+"id": "bal2_b_0",
+"label": "Balloon",
+"shape": "cyl",
+"x": 0,
+"z": 7.06,
+"r": 0.47,
+"y": 16.8,
+"h": 0.3,
+"effect": "only to look at: you and food go through it",
+"color": "#ffd23a",
+"minor": true
+},
+{
+"id": "bal2_b_1",
+"label": "Balloon",
+"shape": "cyl",
+"x": 0,
+"z": 7.06,
+"r": 0.77,
+"y": 17.1,
+"h": 0.38,
+"effect": "only to look at: you and food go through it",
+"color": "#ffd23a",
+"minor": true
+},
+{
+"id": "bal2_b_2",
+"label": "Balloon",
+"shape": "cyl",
+"x": 0,
+"z": 7.06,
+"r": 0.85,
+"y": 17.48,
+"h": 0.94,
+"effect": "only to look at: you and food go through it",
+"color": "#ffd23a",
+"minor": true
+},
+{
+"id": "bal2_b_3",
+"label": "Balloon",
+"shape": "cyl",
+"x": 0,
+"z": 7.06,
+"r": 0.64,
+"y": 18.41,
+"h": 0.3,
+"effect": "only to look at: you and food go through it",
+"color": "#ffd23a",
+"minor": true
+},
+{
+"id": "balx1_b_0",
+"label": "Balloon",
+"shape": "cyl",
+"x": -28.7,
+"z": 2.6,
+"r": 0.66,
+"y": 7.0,
+"h": 0.42,
+"effect": "only to look at: you and food go through it",
+"color": "#ff5a7a",
+"minor": true
+},
+{
+"id": "balx1_b_1",
+"label": "Balloon",
+"shape": "cyl",
+"x": -28.7,
+"z": 2.6,
+"r": 1.08,
+"y": 7.42,
+"h": 0.54,
+"effect": "only to look at: you and food go through it",
+"color": "#ff5a7a",
+"minor": true
+},
+{
+"id": "balx1_b_2",
+"label": "Balloon",
+"shape": "cyl",
+"x": -28.7,
+"z": 2.6,
+"r": 1.2,
+"y": 7.96,
+"h": 1.32,
+"effect": "only to look at: you and food go through it",
+"color": "#ff5a7a",
+"minor": true
+},
+{
+"id": "balx1_b_3",
+"label": "Balloon",
+"shape": "cyl",
+"x": -28.7,
+"z": 2.6,
+"r": 0.9,
+"y": 9.28,
+"h": 0.42,
+"effect": "only to look at: you and food go through it",
+"color": "#ff5a7a",
+"minor": true
+},
+{
+"id": "balx2_b_0",
+"label": "Balloon",
+"shape": "cyl",
+"x": -28.9,
+"z": 0.7,
+"r": 0.66,
+"y": 8.3,
+"h": 0.42,
+"effect": "only to look at: you and food go through it",
+"color": "#ffd23a",
+"minor": true
+},
+{
+"id": "balx2_b_1",
+"label": "Balloon",
+"shape": "cyl",
+"x": -28.9,
+"z": 0.7,
+"r": 1.08,
+"y": 8.72,
+"h": 0.54,
+"effect": "only to look at: you and food go through it",
+"color": "#ffd23a",
+"minor": true
+},
+{
+"id": "balx2_b_2",
+"label": "Balloon",
+"shape": "cyl",
+"x": -28.9,
+"z": 0.7,
+"r": 1.2,
+"y": 9.26,
+"h": 1.32,
+"effect": "only to look at: you and food go through it",
+"color": "#ffd23a",
+"minor": true
+},
+{
+"id": "balx2_b_3",
+"label": "Balloon",
+"shape": "cyl",
+"x": -28.9,
+"z": 0.7,
+"r": 0.9,
+"y": 10.58,
+"h": 0.42,
+"effect": "only to look at: you and food go through it",
+"color": "#ffd23a",
+"minor": true
+},
+{
+"id": "stream_b",
+"label": "Streamer heap",
+"shape": "cyl",
+"x": 9.6,
+"z": 24.4,
+"r": 1.9,
+"y": 0.2,
+"h": 2.3,
+"effect": "walk through it: it only hides you; a splash blows it flat for 6 s",
+"color": "#ff7ad0",
+"minor": true
+},
+{
+"id": "stream2_b",
+"label": "Streamer heap",
+"shape": "cyl",
+"x": -9.6,
+"z": 24.4,
+"r": 1.9,
+"y": 0.2,
+"h": 2.3,
+"effect": "walk through it: it only hides you; a splash blows it flat for 6 s",
+"color": "#7adfff",
+"minor": true
+}
+],
+"links": [
+{
+"label": "Raspberry jelly to the prize basket",
+"how": "bounce",
+"from_xyz": [
+5.8,
+-7,
+2.6
+],
+"to_xyz": [
+0.5,
+-5.5,
+13
+],
+"seconds": 1.9
+},
+{
+"label": "Lime jelly to the prize basket",
+"how": "bounce",
+"from_xyz": [
+-5.8,
+-7,
+2.6
+],
+"to_xyz": [
+-0.5,
+-5.5,
+13
+],
+"seconds": 1.9
+},
+{
+"label": "Blackcurrant jelly to the cupcake tree top",
+"how": "bounce",
+"from_xyz": [
+16.6,
+-16.6,
+2.6
+],
+"to_xyz": [
+21.5,
+-2.2,
+6.4
+],
+"seconds": 2.3
+},
+{
+"label": "Lemon jelly to the cupcake tree top",
+"how": "bounce",
+"from_xyz": [
+-16.6,
+-16.6,
+2.6
+],
+"to_xyz": [
+-21.5,
+-2.2,
+6.4
+],
+"seconds": 2.3
+},
+{
+"label": "Raspberry jelly to the prize basket",
+"how": "bounce",
+"from_xyz": [
+-5.8,
+7,
+2.6
+],
+"to_xyz": [
+-0.5,
+5.5,
+13
+],
+"seconds": 1.9
+},
+{
+"label": "Lime jelly to the prize basket",
+"how": "bounce",
+"from_xyz": [
+5.8,
+7,
+2.6
+],
+"to_xyz": [
+0.5,
+5.5,
+13
+],
+"seconds": 1.9
+},
+{
+"label": "Blackcurrant jelly to the cupcake tree top",
+"how": "bounce",
+"from_xyz": [
+-16.6,
+16.6,
+2.6
+],
+"to_xyz": [
+-21.5,
+2.2,
+6.4
+],
+"seconds": 2.3
+},
+{
+"label": "Lemon jelly to the cupcake tree top",
+"how": "bounce",
+"from_xyz": [
+16.6,
+16.6,
+2.6
+],
+"to_xyz": [
+21.5,
+2.2,
+6.4
+],
+"seconds": 2.3
+}
+],
+"gimmick": {
+"name": "Resting jellies",
+"what": "Ten jellies throw up whoever runs on to them. Only a rested one is worth it: full (2.6 m tall, cream and cherry on top) lifts you to 16.6 m, half (1.6 m) only to 6.6 m, flat (0.6 m) a sad 2.1 m. Every bounce squashes it flat; it is half again after 4 s and full after 8 s. The two small jellies in the middle stop growing at 1.6 m: height always tells the strength. Food never splats on a jelly: it bounces off once, hits 20% harder after that, and shakes the jelly down one size. So one jelly is a lift, a wall to bank food off, and cover that can be shot down. Jellies do no damage.",
+"trigger": "Run or land on it (bounce), or hit it with food (bank shot, one size down). Nothing runs by itself: resting is the only clock.",
+"parts": [
+"j_cake_a",
+"j_side_a",
+"j_small_a",
+"j_gap_a",
+"j_gap2_a",
+"j_cake_b",
+"j_side_b",
+"j_small_b",
+"j_gap_b",
+"j_gap2_b",
+"j_cake_a_top",
+"j_side_a_top",
+"j_gap_a_top",
+"j_gap2_a_top",
+"j_cake_b_top",
+"j_side_b_top",
+"j_gap_b_top",
+"j_gap2_b_top",
+"j_small_a_top",
+"j_small_b_top"
+],
+"timetable": {
+"first": 5,
+"warn": 1,
+"on": 8,
+"off": 8
+},
+"timetable_note": "All jellies are flat at FOOD FIGHT, half at 2 s and full at 5 s, all together (that shows everyone the rule). warn = the jelly shivers for the last second before it grows a size. on/off = a bounced jelly needs 8 s to be full again, a small one 4 s.",
+"telegraph": "Height is the sign: 0.6, 1.6 and 2.6 m can be told apart from 40 m. Full also has cream and a cherry sticking up and wobbles slowly; 1 s before growing it shivers; growing goes \"bloop\", a full bounce \"BOYOING\", a flat one \"blat\". A jumper high in the air has a round shadow on the floor where he comes down. Aim at a jelly and a dotted line shows how your food will bounce off.",
+"advantage": [
+"Lift: a full jelly puts you in the prize basket (power food) in about 2 s with all your stamina left. Climbing the cake takes about 4 s and 84 of your 100 stamina. Whoever waited for the cherry wins the prize; mid range.",
+"Bank shot: throw a tomato or soda at the side of a jelly and it turns the corner at somebody in cover, 20% harder. The one who reads the angle wins, 6 to 14 m.",
+"Pull the rug: somebody runs for the full jelly under a prize. One hit makes it half, and half never reaches the basket, not even with an air jump. He hangs in the air over the garden with nothing to show for it. The thrower wins, long range.",
+"Steal the height: bounce just before the one who chases you. You fly to 16.6 m, he gets 2.1 m and stands there looking up at your melon. Short range.",
+"Belly flop: come down from a full bounce next to somebody and he is knocked 3 m away, no damage. In the last ring that can mean: into the soap. Short range."
+],
+"counter": "In the air everyone flies a clean arc with a shadow under it: throw at the landing, or step aside from the flop. Two food hits flatten a full jelly. Use up a jelly yourself to spoil it for the others. Every place can also be reached by steps and jumps, only slower.",
+"risk": "You are in the open for about 2.5 s, your shadow shows where you land, and your jelly is flat for the way back. The prize basket has no cover and food comes through the wicker from below. Your own bank shot can hit you.",
+"online": "Each jelly has one time stamp: when it was last set to what size. Bounce and food hit send one small message (jelly number, new size, time); every screen works out the size from that clock. The bouncer is moved by his own game, as with pads today. Only the thrower's game decides whether and how food bounces: it sends the new flight as a fresh throw (place, direction, +20%), so nobody sees it bounce here and fly past there. If two messages cross, the lower size wins.",
+"fallback": "With the gimmick off all big jellies stay at half size (6.6 m, no more than a good jump) and food bounces off them. The prize baskets are then reached over the cake and the presents. The map plays on.",
+"numbers": {
+"damage": 0,
+"peak_above_floor_m": {
+"full": 16.6,
+"half": 6.6,
+"flat": 2.1,
+"small_jelly": 6.6
+},
+"start_speed_rule": "square root of (40 x (peak - height of your feet)): the same peak from foot, side or top",
+"start_speed_from_foot_m_s": {
+"full": 25.3,
+"half": 15.5,
+"flat": 7.7
+},
+"back_on_the_floor_after_s": {
+"full": 2.6,
+"half": 1.6,
+"flat": 0.8
+},
+"heights_m": {
+"full": 2.6,
+"half": 1.6,
+"flat": 0.6
+},
+"rest_s": {
+"to_half": 4,
+"to_full": 8
+},
+"highest_with_air_jump_m": {
+"from_floor": 9.5,
+"flat": 6.2,
+"half": 11.1,
+"basket": 13
+},
+"air_jump": "normal after a full or half bounce; locked for the first 0.6 s after a flat one, so a flat jelly is always worse than a plain double jump",
+"food_hit": "one size down, at most once every 0.3 s per jelly; the rest starts again from there (half needs 4 s to be full); a stream of blueberries or one grape volley counts as one hit",
+"bank": "one bounce, keeps 90% of its speed, 20% more damage; the higher of this and a utensil bonus counts, never both",
+"rollers": "watermelon and cheese wheel bounce off like other food and do not burst; they take a full jelly down one size",
+"homing": "chili, cookie and a returning banana also bounce once and then seek again after 0.3 s",
+"belly_flop": {
+"radius_m": 1.6,
+"push_m": 3,
+"damage": 0
+},
+"steering": "normal air control for people (about 15 m sideways in a full bounce); bots fly a fixed arc"
+}
+},
+"states": [
+{
+"name": "All jellies flat",
+"hide": [],
+"show": [],
+"dy": {
+"j_cake_a_top": -2.0,
+"j_side_a_top": -2.0,
+"j_gap_a_top": -2.0,
+"j_gap2_a_top": -2.0,
+"j_cake_b_top": -2.0,
+"j_side_b_top": -2.0,
+"j_gap_b_top": -2.0,
+"j_gap2_b_top": -2.0,
+"j_small_a_top": -1.0,
+"j_small_b_top": -1.0
+},
+"move": {}
+},
+{
+"name": "All jellies half rested",
+"hide": [],
+"show": [],
+"dy": {
+"j_cake_a_top": -1.0,
+"j_side_a_top": -1.0,
+"j_gap_a_top": -1.0,
+"j_gap2_a_top": -1.0,
+"j_cake_b_top": -1.0,
+"j_side_b_top": -1.0,
+"j_gap_b_top": -1.0,
+"j_gap2_b_top": -1.0
+},
+"move": {}
+}
+],
+"spawns4": [
+[
+11.5,
+-21.2,
+0.2
+],
+[
+-11.5,
+21.2,
+0.2
+],
+[
+-11.5,
+-21.2,
+0.2
+],
+[
+11.5,
+21.2,
+0.2
+]
+],
+"spawns2": [
+[
+11.5,
+-21.2,
+0.2
+],
+[
+-11.5,
+21.2,
+0.2
+]
+],
+"food": [
+{
+"id": "start1_a",
+"x": 12.7,
+"z": -17.4,
+"y": 0.2,
+"tier": "common",
+"refill": 14
+},
+{
+"id": "start2_a",
+"x": -12.7,
+"z": -17.4,
+"y": 0.2,
+"tier": "common",
+"refill": 14
+},
+{
+"id": "front_a",
+"x": 0,
+"z": -8,
+"y": 0,
+"tier": "common",
+"refill": 12,
+"only": [
+"jelly",
+"tomato",
+"soda"
+],
+"why": "soft, splashy food between two jellies: try a bank shot at once"
+},
+{
+"id": "den_a",
+"x": -14.8,
+"z": -10,
+"y": 0,
+"tier": "common",
+"refill": 14,
+"only": [
+"grapes",
+"cheese",
+"blueberry"
+],
+"why": "close-up food in the close-up room"
+},
+{
+"id": "ruler_a",
+"x": 12,
+"z": -9.6,
+"y": 0,
+"tier": "common",
+"refill": 16,
+"only": [
+"carrot",
+"cucumber"
+],
+"why": "long-range food at the foot of the way up to the perches"
+},
+{
+"id": "land1_a",
+"x": 25.6,
+"z": -3.2,
+"y": 0.2,
+"tier": "common",
+"refill": 14
+},
+{
+"id": "land2_a",
+"x": 22.2,
+"z": 7.1,
+"y": 0.2,
+"tier": "common",
+"refill": 14
+},
+{
+"id": "tree_a",
+"x": 21.8,
+"z": 1.3,
+"y": 6.4,
+"tier": "common",
+"refill": 14,
+"only": [
+"banana",
+"ice"
+],
+"why": "the reward for the rim jelly: a snack on the top plate, in full view"
+},
+{
+"id": "prize_a",
+"x": 0,
+"z": -5.5,
+"y": 13,
+"tier": "power",
+"refill": 26,
+"only": [
+"watermelon",
+"pineapple"
+],
+"why": "a full jelly gets you here in 2 seconds; climbing the cake takes 4 to 5 and most of your stamina; a half jelly never does"
+},
+{
+"id": "under_a",
+"x": 0,
+"z": -17.5,
+"y": 0,
+"tier": "utensil",
+"refill": 30,
+"why": "behind the foot of the cake stand: tight and dark"
+},
+{
+"id": "heal_a",
+"x": 25,
+"z": 0,
+"y": 3.2,
+"tier": "heal",
+"refill": 24,
+"why": "lower plate of the cupcake tree: open to the garden, covered from above"
+},
+{
+"id": "start1_b",
+"x": -12.7,
+"z": 17.4,
+"y": 0.2,
+"tier": "common",
+"refill": 14
+},
+{
+"id": "start2_b",
+"x": 12.7,
+"z": 17.4,
+"y": 0.2,
+"tier": "common",
+"refill": 14
+},
+{
+"id": "front_b",
+"x": 0,
+"z": 8,
+"y": 0,
+"tier": "common",
+"refill": 12,
+"only": [
+"jelly",
+"tomato",
+"soda"
+],
+"why": "soft, splashy food between two jellies: try a bank shot at once"
+},
+{
+"id": "den_b",
+"x": 14.8,
+"z": 10,
+"y": 0,
+"tier": "common",
+"refill": 14,
+"only": [
+"grapes",
+"cheese",
+"blueberry"
+],
+"why": "close-up food in the close-up room"
+},
+{
+"id": "ruler_b",
+"x": -12,
+"z": 9.6,
+"y": 0,
+"tier": "common",
+"refill": 16,
+"only": [
+"carrot",
+"cucumber"
+],
+"why": "long-range food at the foot of the way up to the perches"
+},
+{
+"id": "land1_b",
+"x": -25.6,
+"z": 3.2,
+"y": 0.2,
+"tier": "common",
+"refill": 14
+},
+{
+"id": "land2_b",
+"x": -22.2,
+"z": -7.1,
+"y": 0.2,
+"tier": "common",
+"refill": 14
+},
+{
+"id": "tree_b",
+"x": -21.8,
+"z": -1.3,
+"y": 6.4,
+"tier": "common",
+"refill": 14,
+"only": [
+"banana",
+"ice"
+],
+"why": "the reward for the rim jelly: a snack on the top plate, in full view"
+},
+{
+"id": "prize_b",
+"x": 0,
+"z": 5.5,
+"y": 13,
+"tier": "power",
+"refill": 26,
+"only": [
+"watermelon",
+"pineapple"
+],
+"why": "a full jelly gets you here in 2 seconds; climbing the presents takes 4 to 5 and most of your stamina; a half jelly never does"
+},
+{
+"id": "under_b",
+"x": 0,
+"z": 17.5,
+"y": 0,
+"tier": "utensil",
+"refill": 30,
+"why": "behind the toy drum under the present table: tight and dark"
+},
+{
+"id": "heal_b",
+"x": -25,
+"z": 0,
+"y": 3.2,
+"tier": "heal",
+"refill": 24,
+"why": "lower plate of the cupcake tree: open to the garden, covered from above"
+},
+{
+"id": "middle",
+"x": 0,
+"z": 0,
+"y": 0,
+"tier": "power",
+"refill": 26,
+"only": [
+"soda",
+"pineapple",
+"cucumber"
+],
+"why": "same run for everyone, in sight of all: take it with a jelly at your back"
+}
+],
+"foodWeights": {
+"tomato": 17,
+"carrot": 12,
+"banana": 11,
+"soda": 11,
+"blueberry": 10,
+"grapes": 10,
+"jelly": 9,
+"ice": 6,
+"cheese": 4,
+"cookie": 3,
+"cucumber": 3,
+"pineapple": 2,
+"watermelon": 2
+},
+"featuredFoods": [
+{
+"food": "soda",
+"why": "Its blast shakes every jelly in reach down a size, and it throws people out of a basket."
+},
+{
+"food": "tomato",
+"why": "The best bank shot: a splash round the corner also catches those who hide close to the jelly."
+},
+{
+"food": "grapes",
+"why": "A wide spray at the round landing shadow: the surest way to catch a jumper."
+}
+],
+"utensils": [
+"rolling-pin",
+"spatula",
+"mortar-and-pestle",
+"popcorn-popper",
+"cotton-candy-machine",
+"blender"
+],
+"spots": {
+"hide": [
+{
+"label": "Purple box, north-west",
+"at": [
+-16.8,
+-11.5,
+0.15
+],
+"why": "Walls and a roof, a door at each end, firm floor outside both; grapes inside. A splash through a door fills it."
+},
+{
+"label": "Dotty box, south-east",
+"at": [
+16.8,
+11.5,
+0.15
+],
+"why": "The same on the other side."
+},
+{
+"label": "Under the cake",
+"at": [
+1.6,
+-17.6,
+0
+],
+"why": "Dark, behind the china foot, next to the utensil. Open on three sides."
+},
+{
+"label": "Under the presents",
+"at": [
+-1.6,
+17.6,
+0
+],
+"why": "Behind the toy drum, between table legs and cup stacks. Food banked off the two front jellies rolls right in."
+},
+{
+"label": "Behind the napkin",
+"at": [
+23.6,
+-2.6,
+0.2
+],
+"why": "Under the cupcake tree: wait here for whoever drops off the top plate."
+},
+{
+"label": "Streamer heap",
+"at": [
+-9.6,
+-24.4,
+0.2
+],
+"soft": true,
+"why": "You are only hidden, not safe: one splash flattens it."
+}
+],
+"run": [
+{
+"label": "The Party Lap",
+"path": [
+[
+9.5,
+-19,
+0.2
+],
+[
+12,
+-7.4,
+0
+],
+[
+18.5,
+-3,
+0.2
+],
+[
+19,
+2,
+0.2
+],
+[
+13,
+5.5,
+0
+],
+[
+9,
+9,
+0
+],
+[
+8.5,
+18,
+0.2
+],
+[
+7.3,
+15,
+0
+],
+[
+0,
+13,
+0
+],
+[
+-7.5,
+14,
+0
+],
+[
+-12,
+7.4,
+0
+],
+[
+-18.5,
+3,
+0.2
+],
+[
+-19,
+-2,
+0.2
+],
+[
+-13,
+-5,
+0
+],
+[
+-9,
+-9.5,
+0
+],
+[
+-7.3,
+-15,
+0
+],
+[
+0,
+-12.2,
+0
+],
+[
+7.3,
+-14,
+0
+],
+[
+9.5,
+-19,
+0.2
+]
+],
+"why": "All the way round: under the cupcake trees, the present table and the cake. Six corners to break the view."
+},
+{
+"label": "Jelly Lane",
+"path": [
+[
+18,
+1,
+0.2
+],
+[
+8.2,
+0.9,
+0
+],
+[
+0,
+0,
+0
+],
+[
+-8.2,
+-0.9,
+0
+],
+[
+-18,
+-1,
+0.2
+]
+],
+"why": "Straight through the garden. Fast, long in view; a sweet jar on each half to duck behind, jellies left and right as ways out."
+}
+],
+"snipe": [
+{
+"label": "Cake top",
+"at": [
+0,
+-13.4,
+9.6
+],
+"ways_up": "the tiers (3.2, 6.4, 9.6 m) from any side, the yellow ruler, or a drop from the prize basket",
+"beaten_by": "No cover up there. A full jelly carries you higher than him in 2 s; bank shots and mortars reach it; the soap takes it at about 28 s."
+},
+{
+"label": "Present top",
+"at": [
+0,
+13.4,
+9.6
+],
+"ways_up": "the same: three steps, the blue ruler, the other basket",
+"beaten_by": "as the cake, and the cake top looks straight at it"
+},
+{
+"label": "Cupcake tree, east",
+"at": [
+19.3,
+1.2,
+6.4
+],
+"ways_up": "cupcakes from the lower plate, the ruler, or a rim jelly",
+"beaten_by": "You cannot see who stands below on the lower plate or under the tree; the lane has jars to hide behind. Soap at about 20 s."
+},
+{
+"label": "Cupcake tree, west",
+"at": [
+-19.3,
+-1.2,
+6.4
+],
+"ways_up": "the same on the other side",
+"beaten_by": "the same"
+}
+],
+"jump": [
+{
+"label": "Box to cake",
+"path": [
+[
+-17.6,
+-3.9,
+1.8
+],
+[
+-15.5,
+-9,
+3.3
+],
+[
+-11.8,
+-12,
+3.3
+],
+[
+-5.9,
+-14.6,
+3.2
+],
+[
+-3.9,
+-14.2,
+6.4
+],
+[
+-1.2,
+-14,
+9.6
+]
+],
+"leads_to": "the cake top"
+},
+{
+"label": "Ruler road",
+"path": [
+[
+13,
+-14.5,
+1.7
+],
+[
+15.6,
+-11.5,
+3.3
+],
+[
+16.6,
+-6.4,
+3.3
+],
+[
+18.6,
+-3,
+3.2
+],
+[
+22.3,
+-4.1,
+4.6
+],
+[
+22,
+-2.2,
+6.4
+]
+],
+"leads_to": "the heal cross, then the sniper plate of the cupcake tree"
+},
+{
+"label": "Basket bridge",
+"path": [
+[
+0,
+-12.8,
+9.6
+],
+[
+0,
+-6.3,
+13
+],
+[
+0,
+-4.3,
+13
+],
+[
+0,
+4.3,
+13
+],
+[
+0,
+6.3,
+13
+],
+[
+0,
+12.9,
+9.6
+]
+],
+"leads_to": "both prizes in one go, from cake to presents high over everybody: the boldest way there is. Miss, and you drop into the garden."
+},
+{
+"label": "Sweet steps",
+"path": [
+[
+4.9,
+3.4,
+1.2
+],
+[
+8.2,
+-2,
+2.5
+],
+[
+12.5,
+-3.7,
+2.6
+],
+[
+16.6,
+-5,
+3.3
+],
+[
+19,
+-2.5,
+3.2
+]
+],
+"leads_to": "from the middle to the heal cross without touching the floor"
+},
+{
+"label": "Cupcake climb",
+"path": [
+[
+9.2,
+-15.6,
+2.7
+],
+[
+9,
+-12,
+3.3
+],
+[
+5.9,
+-13.4,
+3.2
+],
+[
+3.8,
+-13,
+6.4
+],
+[
+1.2,
+-13.6,
+9.6
+]
+],
+"leads_to": "from the start plate up the yellow ruler to the cake top"
+}
+]
+},
+"ranges": {
+"short": {
+"where": "In the gift boxes and under the two tables",
+"from": [
+-17,
+-10,
+0.15
+],
+"to": [
+-12.2,
+-9.4,
+0
+],
+"who_wins": "grapes, cheese, blueberries, a blender",
+"how_to_beat": "Do not go in: bank a splash off the jelly by the door, or wait at the other door."
+},
+"mid": {
+"where": "The jelly garden, from jelly to jelly",
+"from": [
+0,
+-7.5,
+0
+],
+"to": [
+1,
+6.5,
+0
+],
+"who_wins": "tomato, soda and banana round the jellies",
+"how_to_beat": "Flatten the jelly they stand behind, or get above them."
+},
+"long": {
+"where": "Jelly Lane between the cupcake trees, and from perch to perch",
+"from": [
+-17,
+0,
+0.2
+],
+"to": [
+16,
+0,
+0
+],
+"who_wins": "carrot and cucumber",
+"how_to_beat": "A sweet jar on each half, two small jellies in the middle, ways out every 8 m; or bounce and come down on them."
+}
+},
+"soap": {
+"x": 0,
+"z": 0,
+"start": 31,
+"why": "The flat middle of the garden. Times on the clock: rim jellies in the soap at about 18 s, cupcake trees about 20 s, cake and present tops about 28 s, the four garden jellies about 32 s, prize baskets about 36 s. Each rim jelly is good for one or two lifts. The two small jellies stand inside the last ring, so the final still bounces."
+},
+"callouts": [
+{
+"label": "Birthday Cake",
+"x": 0,
+"z": -23.6
+},
+{
+"label": "The Presents",
+"x": 0,
+"z": 23.6
+},
+{
+"label": "Jelly Lane",
+"x": 13,
+"z": 2.6
+},
+{
+"label": "East Cupcakes",
+"x": 25,
+"z": -10.6
+},
+{
+"label": "West Cupcakes",
+"x": -25,
+"z": 11.6
+},
+{
+"label": "Purple Box",
+"x": -15,
+"z": -5.5
+},
+{
+"label": "Dotty Box",
+"x": 15,
+"z": 6.6
+},
+{
+"label": "Yellow Ruler",
+"x": 12.7,
+"z": -7.5
+},
+{
+"label": "Blue Ruler",
+"x": -12.7,
+"z": 8.4
+}
+],
+"how_to_win": [
+"See the cherry? Jump! No cherry: do not count on that jelly.",
+"Hit a jelly with food before someone uses it, and the big jump is gone.",
+"Throw at the side of a jelly to hit people behind a corner.",
+"Aim at the round shadow: that is where the jumper comes down.",
+"Two prizes hang over the garden. What you grab there you keep for the next round."
+],
+"a_round": "0 s: all jellies lie flat; four Titans grab their first food on the plates. 5 s: BLOOP, ten jellies stand tall. 7 s: Yellow takes the lemon jelly to the cupcake tree and eats a banana up there. 9 s: Red runs on to the raspberry jelly and sails into the basket: watermelon. 11 s: Blue wants to follow, but that jelly is flat and he only hops; the melon comes down at him. 16 s: Green runs for the lime jelly, Yellow hits it with a carrot: half size, no basket. 20 s: the soap has the cupcake trees; Yellow is on the run through the lane. 28 s: Green sprays grapes at the shadow of Yellow, who comes down from the second basket. Out. 35 s: Red, Green and Blue in the middle. 38 s: Blue banks a tomato off a small jelly, Red is out. 42 s: Green bounces over Blue, soda in hand, and throws it at the floor behind him. Boom. 45 s: point for Green.",
+"two_players": "Starts on opposite plates (north-east and south-west), 48 m apart with both tables between. Same map; half of the common food spots stay empty (start2, land2, tree), so you meet in the garden. Each has a prize basket on his own side. Soap starts at 31 m as well.",
+"bots": "A jelly is a one-way link that only counts while it is full; cost 2 s. Bots fly it like a launch pad: a fixed arc to the basket or the top plate, so they never miss, and they step off the basket towards the middle as soon as they have the food. Without a full jelly they leave the baskets alone. They use a jelly for power food, or to flee with under 70 health, but not with food flying at them. They shoot a full jelly when an enemy is about to run on to it within 6 m (30% on hard, 10% on easy). Bank shots: no planning, except one try when an enemy stands behind a jelly and another jelly stands at a mirror angle. They throw at the landing shadow. In the last ring they keep 2 m away from the small jellies.",
+"build_notes": "FIRST: the head clamp in actors.js (shared with other maps). The engine has no ceilings: without it a jump in a gift box, under the cake, the presents or the rulers pushes you out sideways, here even over the edge. Stop upward speed when the head meets the underside of a solid or floor. The two prize baskets get a one-way flag: Titans and food pass through from below, Titans stand on them from above. Then: 1 floors, tables, trees, rulers, gift boxes with plain colours and walk test. Plate and plate rim are two circles in this file only to show the colours: build each plate as ONE floor, r 9.5, y 0.2, and paint the rim (6 shapes saved). 2 One jelly: a fixed foot (0.6 m, people walk up it) and a top that slides 2 m down into it, size from one time stamp; touching foot, side or top throws you, never the floor beside it. Use the code of the Jelly Cube pad without wear, with the speed rule in numbers. 3 Food bounce before the wall-hit test: mirror the speed on the side normal of the cylinder (on top: upward), also for rolling food, which skips that test today, and before the melon bursts. 4 Shadow disc under anyone higher than 4 m, dotted bounce line in the aiming preview. 5 Bot links with fixed arcs. 6 Looks: fluted see-through jelly in five mould shapes (star, ring, dome, flutes, square top) for those who do not see colours well; balloons as one instanced mesh; lace, confetti. When the top grows under a Titan it bounces him at the new size. Risky: first-person camera in a 16 m flight (keep it level, no roll). The 4 checker warnings (prize_a and prize_b not reachable while all jellies are flat) are meant and harmless: the checker does not count running jumps over a lower floor. Players still reach a basket by a double jump from the cake ledge (6.4 m, 2.5 m gap) or a single one from the cake top (9.6 m, 5 m gap). The links in this file only count while the jelly is full.",
+"balance_risks": [
+"A player waiting in a prize basket with a carrot: food comes through the wicker from below, there is no cover, and two jellies bring others up. If still too strong, the basket sinks to the floor 4 s after the food is taken.",
+"One player taking both prizes over the basket bridge: if it happens often, move the baskets 2 m further apart.",
+"Rim jellies are in the soap at about 18 s: if nobody uses them, let them be full at 3 s.",
+"Bank bonus with spatula and rolling pin: never stack."
+]
+}

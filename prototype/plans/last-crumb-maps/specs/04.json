@@ -1,0 +1,4037 @@
+{
+ "n": 4,
+ "id": "grill-master",
+ "name": "Grill Master",
+ "setting": "A table grill restaurant, late in the evening, coals still glowing",
+ "tagline": "Hit a knob: that row burns. Stand on the meat!",
+ "story": "The cook went out to fetch more meat and left the gas on. The steaks are nearly done, the tea is boiling, and nobody is watching the knobs.",
+ "skeleton": "3 x 3 field inside a wooden frame: a grid of four lanes round a cool stone, an outer loop on the frame (with an alley behind each sauce rack) and a high crossing over the coal pits",
+ "backdrop": "#7d5a72",
+ "palette": [
+  "#dcb57c",
+  "#b9c7d4",
+  "#c9622b",
+  "#1d1f24",
+  "#ffe14d",
+  "#b3262b"
+ ],
+ "floors": [
+  {
+   "id": "bed",
+   "label": "Grill bed",
+   "shape": "box",
+   "x": 0,
+   "z": 0,
+   "w": 40,
+   "d": 36,
+   "y": 0,
+   "thick": 1.5,
+   "color": "#565c66",
+   "look": "grey grill bars running across, coals glowing between them"
+  },
+  {
+   "id": "raila",
+   "label": "Back rail",
+   "shape": "box",
+   "x": 0,
+   "z": -20.75,
+   "w": 64,
+   "d": 5.5,
+   "y": 1.2,
+   "thick": 2,
+   "color": "#dcb57c",
+   "look": "pale oiled ash wood with a burnt edge"
+  },
+  {
+   "id": "railb",
+   "label": "Front rail",
+   "shape": "box",
+   "x": 0,
+   "z": 20.75,
+   "w": 64,
+   "d": 5.5,
+   "y": 1.2,
+   "thick": 2,
+   "color": "#dcb57c",
+   "look": "pale oiled ash wood with a burnt edge"
+  },
+  {
+   "id": "decka",
+   "label": "Left deck",
+   "shape": "box",
+   "x": -28,
+   "z": 0,
+   "w": 8,
+   "d": 36,
+   "y": 0.6,
+   "thick": 1.6,
+   "color": "#c99a5f",
+   "look": "planks laid across, sauce rings on them"
+  },
+  {
+   "id": "deckb",
+   "label": "Right deck",
+   "shape": "box",
+   "x": 28,
+   "z": 0,
+   "w": 8,
+   "d": 36,
+   "y": 0.6,
+   "thick": 1.6,
+   "color": "#c99a5f",
+   "look": "planks laid across, sauce rings on them"
+  },
+  {
+   "id": "baya",
+   "label": "Kettle bay",
+   "shape": "box",
+   "x": 0,
+   "z": -26.75,
+   "w": 20,
+   "d": 6.5,
+   "y": 1.2,
+   "thick": 2,
+   "color": "#dcb57c",
+   "look": "a shelf that sticks out of the frame"
+  },
+  {
+   "id": "bayb",
+   "label": "Bottle bay",
+   "shape": "box",
+   "x": 0,
+   "z": 26.75,
+   "w": 20,
+   "d": 6.5,
+   "y": 1.2,
+   "thick": 2,
+   "color": "#dcb57c",
+   "look": "a shelf that sticks out of the frame"
+  },
+  {
+   "id": "shelfa",
+   "label": "Left side shelf",
+   "shape": "box",
+   "x": -33.75,
+   "z": 9.25,
+   "w": 3.5,
+   "d": 13.5,
+   "y": 0.6,
+   "thick": 1.2,
+   "color": "#dcb57c",
+   "look": "the fold-out shelf every table grill has, on two brass hinges"
+  },
+  {
+   "id": "shelfb",
+   "label": "Right side shelf",
+   "shape": "box",
+   "x": 33.75,
+   "z": -9.25,
+   "w": 3.5,
+   "d": 13.5,
+   "y": 0.6,
+   "thick": 1.2,
+   "color": "#dcb57c",
+   "look": "the fold-out shelf every table grill has, on two brass hinges"
+  },
+  {
+   "id": "bra",
+   "label": "Left spatula bridge",
+   "shape": "box",
+   "x": -22,
+   "z": 0,
+   "w": 4.4,
+   "d": 5,
+   "y": 0.3,
+   "thick": 0.5,
+   "color": "#e6ecf0",
+   "look": "the steel blade of a grill spatula, rivets show the edge"
+  },
+  {
+   "id": "brb",
+   "label": "Right spatula bridge",
+   "shape": "box",
+   "x": 22,
+   "z": 0,
+   "w": 4.4,
+   "d": 5,
+   "y": 0.3,
+   "thick": 0.5,
+   "color": "#e6ecf0",
+   "look": "the steel blade of a grill spatula, rivets show the edge"
+  },
+  {
+   "id": "sta",
+   "label": "Back step",
+   "shape": "box",
+   "x": 0,
+   "z": -17.4,
+   "w": 40,
+   "d": 1.2,
+   "y": 0.6,
+   "thick": 0.6,
+   "color": "#a9794a",
+   "look": "worn step the whole way along"
+  },
+  {
+   "id": "stb",
+   "label": "Front step",
+   "shape": "box",
+   "x": 0,
+   "z": 17.4,
+   "w": 40,
+   "d": 1.2,
+   "y": 0.6,
+   "thick": 0.6,
+   "color": "#a9794a",
+   "look": "worn step the whole way along"
+  },
+  {
+   "id": "pnw",
+   "label": "Steel Row plate",
+   "shape": "box",
+   "x": -14.5,
+   "z": -12.5,
+   "w": 11,
+   "d": 8.5,
+   "y": 0.1,
+   "thick": 0.3,
+   "color": "#b9c7d4",
+   "look": "bright brushed steel"
+  },
+  {
+   "id": "pnc",
+   "label": "Steel Row plate",
+   "shape": "box",
+   "x": 0,
+   "z": -12.5,
+   "w": 10,
+   "d": 8.5,
+   "y": 0.1,
+   "thick": 0.3,
+   "color": "#b9c7d4",
+   "look": "bright brushed steel"
+  },
+  {
+   "id": "pne",
+   "label": "Steel Row plate",
+   "shape": "box",
+   "x": 14.5,
+   "z": -12.5,
+   "w": 11,
+   "d": 8.5,
+   "y": 0.1,
+   "thick": 0.3,
+   "color": "#b9c7d4",
+   "look": "bright brushed steel"
+  },
+  {
+   "id": "pmw",
+   "label": "Copper Row plate",
+   "shape": "box",
+   "x": -14.5,
+   "z": 0,
+   "w": 11,
+   "d": 8.5,
+   "y": 0.1,
+   "thick": 0.3,
+   "color": "#c9622b",
+   "look": "hammered copper, rainbow marks from the heat"
+  },
+  {
+   "id": "pme",
+   "label": "Copper Row plate",
+   "shape": "box",
+   "x": 14.5,
+   "z": 0,
+   "w": 11,
+   "d": 8.5,
+   "y": 0.1,
+   "thick": 0.3,
+   "color": "#c9622b",
+   "look": "hammered copper, rainbow marks from the heat"
+  },
+  {
+   "id": "psw",
+   "label": "Iron Row plate",
+   "shape": "box",
+   "x": -14.5,
+   "z": 12.5,
+   "w": 11,
+   "d": 8.5,
+   "y": 0.1,
+   "thick": 0.3,
+   "color": "#1d1f24",
+   "look": "black cast iron with raised bars"
+  },
+  {
+   "id": "psc",
+   "label": "Iron Row plate",
+   "shape": "box",
+   "x": 0,
+   "z": 12.5,
+   "w": 10,
+   "d": 8.5,
+   "y": 0.1,
+   "thick": 0.3,
+   "color": "#1d1f24",
+   "look": "black cast iron with raised bars"
+  },
+  {
+   "id": "pse",
+   "label": "Iron Row plate",
+   "shape": "box",
+   "x": 14.5,
+   "z": 12.5,
+   "w": 11,
+   "d": 8.5,
+   "y": 0.1,
+   "thick": 0.3,
+   "color": "#1d1f24",
+   "look": "black cast iron with raised bars"
+  },
+  {
+   "id": "stone",
+   "label": "Resting stone",
+   "shape": "box",
+   "x": 0,
+   "z": 0,
+   "w": 10,
+   "d": 8.5,
+   "y": 0.1,
+   "thick": 0.3,
+   "color": "#f0e6cf",
+   "look": "pale stone where the meat rests, always cool"
+  },
+  {
+   "id": "racka",
+   "label": "Left warming rack",
+   "shape": "box",
+   "x": -15,
+   "z": 0,
+   "w": 8,
+   "d": 8,
+   "y": 3.8,
+   "thick": 0.3,
+   "color": "#d98a55",
+   "look": "copper wire rack: you see feet through it"
+  },
+  {
+   "id": "rackb",
+   "label": "Right warming rack",
+   "shape": "box",
+   "x": 15,
+   "z": 0,
+   "w": 8,
+   "d": 8,
+   "y": 3.8,
+   "thick": 0.3,
+   "color": "#d98a55",
+   "look": "copper wire rack: you see feet through it"
+  },
+  {
+   "id": "skewa",
+   "label": "Skewer bridge",
+   "shape": "box",
+   "x": -22.9,
+   "z": -3.3,
+   "w": 8,
+   "d": 2,
+   "y": 3.7,
+   "thick": 0.4,
+   "color": "#f0cd8a",
+   "look": "six bamboo skewers side by side, peppers on the tips"
+  },
+  {
+   "id": "skewb",
+   "label": "Skewer bridge",
+   "shape": "box",
+   "x": 22.9,
+   "z": 3.3,
+   "w": 8,
+   "d": 2,
+   "y": 3.7,
+   "thick": 0.4,
+   "color": "#f0cd8a",
+   "look": "six bamboo skewers side by side, peppers on the tips"
+  },
+  {
+   "id": "tonga",
+   "label": "Long tongs",
+   "shape": "box",
+   "x": -18.6,
+   "z": 10.8,
+   "w": 1.8,
+   "d": 13.8,
+   "y": 3.7,
+   "thick": 0.3,
+   "color": "#eef3f6",
+   "look": "steel tongs laid from the frame to the rack: a narrow way over Iron Row"
+  },
+  {
+   "id": "tongb",
+   "label": "Long tongs",
+   "shape": "box",
+   "x": 18.6,
+   "z": -10.8,
+   "w": 1.8,
+   "d": 13.8,
+   "y": 3.7,
+   "thick": 0.3,
+   "color": "#eef3f6",
+   "look": "steel tongs laid from the frame to the rack: a narrow way over Steel Row"
+  },
+  {
+   "id": "standa",
+   "label": "Kettle stand",
+   "shape": "box",
+   "x": 0,
+   "z": -26.6,
+   "w": 11,
+   "d": 6,
+   "y": 4.6,
+   "thick": 0.4,
+   "color": "#70472a",
+   "look": "a heavy trivet table with a cloth in front"
+  },
+  {
+   "id": "standb",
+   "label": "Bottle crate",
+   "shape": "box",
+   "x": 0,
+   "z": 26.6,
+   "w": 11,
+   "d": 6,
+   "y": 4.6,
+   "thick": 0.4,
+   "color": "#70472a",
+   "look": "an upturned drinks crate"
+  },
+  {
+   "id": "bentoa",
+   "label": "Red bento lid",
+   "shape": "box",
+   "x": -29.5,
+   "z": -5.6,
+   "w": 5,
+   "d": 6,
+   "y": 4.0,
+   "thick": 0.4,
+   "color": "#b3262b",
+   "look": "lacquer lid with a gold line"
+  },
+  {
+   "id": "bentob",
+   "label": "Blue bento lid",
+   "shape": "box",
+   "x": 29.5,
+   "z": 5.6,
+   "w": 5,
+   "d": 6,
+   "y": 4.0,
+   "thick": 0.4,
+   "color": "#2f5f9e",
+   "look": "lacquer lid with a gold line"
+  }
+ ],
+ "solids": [
+  {
+   "id": "legla",
+   "label": "Stand leg",
+   "shape": "box",
+   "x": -5,
+   "z": -29.1,
+   "w": 0.8,
+   "d": 0.8,
+   "y": 1.2,
+   "h": 3,
+   "color": "#5c3a22",
+   "minor": true
+  },
+  {
+   "id": "leglb",
+   "label": "Stand leg",
+   "shape": "box",
+   "x": 5,
+   "z": 29.1,
+   "w": 0.8,
+   "d": 0.8,
+   "y": 1.2,
+   "h": 3,
+   "color": "#5c3a22",
+   "minor": true
+  },
+  {
+   "id": "legra",
+   "label": "Stand leg",
+   "shape": "box",
+   "x": 5,
+   "z": -29.1,
+   "w": 0.8,
+   "d": 0.8,
+   "y": 1.2,
+   "h": 3,
+   "color": "#5c3a22",
+   "minor": true
+  },
+  {
+   "id": "legrb",
+   "label": "Stand leg",
+   "shape": "box",
+   "x": -5,
+   "z": 29.1,
+   "w": 0.8,
+   "d": 0.8,
+   "y": 1.2,
+   "h": 3,
+   "color": "#5c3a22",
+   "minor": true
+  },
+  {
+   "id": "clotha",
+   "label": "Checked cloth",
+   "shape": "box",
+   "x": 0,
+   "z": -23.9,
+   "w": 9,
+   "d": 0.4,
+   "y": 1.2,
+   "h": 3,
+   "color": "#e9e2d0",
+   "look": "a red and white cloth hangs to the floor"
+  },
+  {
+   "id": "clothb",
+   "label": "Crate slats",
+   "shape": "box",
+   "x": 0,
+   "z": 23.9,
+   "w": 9,
+   "d": 0.4,
+   "y": 1.2,
+   "h": 3,
+   "color": "#3f7d55",
+   "look": "green slats, a hand wide apart"
+  },
+  {
+   "id": "keta",
+   "label": "Copper kettle",
+   "shape": "cyl",
+   "x": 0,
+   "z": -27.1,
+   "r": 2.3,
+   "y": 4.6,
+   "h": 3.2,
+   "color": "#d9773a",
+   "look": "big beaten-copper barley tea kettle with a knob on the lid, steam from the spout"
+  },
+  {
+   "id": "ketb",
+   "label": "Green soda bottle",
+   "shape": "cyl",
+   "x": 0,
+   "z": 27.1,
+   "r": 2.3,
+   "y": 4.6,
+   "h": 3.2,
+   "color": "#2f9e62",
+   "look": "one huge green glass bottle, cap off, bubbles rising"
+  },
+  {
+   "id": "bn",
+   "label": "Bottle neck",
+   "shape": "cyl",
+   "x": 0,
+   "z": 27.1,
+   "r": 0.9,
+   "y": 7.8,
+   "h": 2.2,
+   "color": "#57c98a",
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "fana",
+   "label": "Paper fan",
+   "shape": "box",
+   "x": 0,
+   "z": -23.9,
+   "w": 5,
+   "d": 0.3,
+   "y": 4.6,
+   "h": 2.4,
+   "color": "#f6d5dc",
+   "no_stand": true,
+   "look": "the cook's fan for the coals, stood on edge: it cuts the ledge into two small seats, each with half of the view"
+  },
+  {
+   "id": "fanb",
+   "label": "Paper fan",
+   "shape": "box",
+   "x": 0,
+   "z": 23.9,
+   "w": 5,
+   "d": 0.3,
+   "y": 4.6,
+   "h": 2.4,
+   "color": "#d5e6f6",
+   "no_stand": true,
+   "look": "the cook's fan for the coals, stood on edge: it cuts the ledge into two small seats, each with half of the view"
+  },
+  {
+   "id": "tinla",
+   "label": "Tea tin",
+   "shape": "cyl",
+   "x": -7.4,
+   "z": -27.6,
+   "r": 1.5,
+   "y": 1.2,
+   "h": 1.6,
+   "color": "#2f7f8c",
+   "look": "round tin, one hop below the ledge"
+  },
+  {
+   "id": "tinlb",
+   "label": "Mustard pot",
+   "shape": "cyl",
+   "x": 7.4,
+   "z": 27.6,
+   "r": 1.5,
+   "y": 1.2,
+   "h": 1.6,
+   "color": "#e0a92e",
+   "look": "round tin, one hop below the ledge"
+  },
+  {
+   "id": "tinra",
+   "label": "Cup stack",
+   "shape": "cyl",
+   "x": 7.4,
+   "z": -26.2,
+   "r": 1.4,
+   "y": 1.2,
+   "h": 2,
+   "color": "#f3efe6",
+   "look": "small cups upside down"
+  },
+  {
+   "id": "tinrb",
+   "label": "Ketchup pots",
+   "shape": "cyl",
+   "x": -7.4,
+   "z": 26.2,
+   "r": 1.4,
+   "y": 1.2,
+   "h": 2,
+   "color": "#c9563f",
+   "look": "small cups upside down"
+  },
+  {
+   "id": "menu0a",
+   "label": "Menu card",
+   "shape": "box",
+   "x": -13,
+   "z": -20,
+   "w": 0.9,
+   "d": 4,
+   "y": 1.2,
+   "h": 5.2,
+   "color": "#f4e6c2",
+   "look": "big folded card on its stand"
+  },
+  {
+   "id": "menu0b",
+   "label": "Menu card",
+   "shape": "box",
+   "x": 13,
+   "z": 20,
+   "w": 0.9,
+   "d": 4,
+   "y": 1.2,
+   "h": 5.2,
+   "color": "#f4e6c2",
+   "look": "big folded card on its stand"
+  },
+  {
+   "id": "menu1a",
+   "label": "Specials card",
+   "shape": "box",
+   "x": 14,
+   "z": -21.5,
+   "w": 0.9,
+   "d": 4,
+   "y": 1.2,
+   "h": 5.2,
+   "color": "#2b2f36",
+   "look": "chalk board with today's meat"
+  },
+  {
+   "id": "menu1b",
+   "label": "Specials card",
+   "shape": "box",
+   "x": -14,
+   "z": 21.5,
+   "w": 0.9,
+   "d": 4,
+   "y": 1.2,
+   "h": 5.2,
+   "color": "#2b2f36",
+   "look": "chalk board with today's meat"
+  },
+  {
+   "id": "napla",
+   "label": "Lemon crates",
+   "shape": "box",
+   "x": 19.4,
+   "z": -21.2,
+   "w": 2.6,
+   "d": 3.6,
+   "y": 1.2,
+   "h": 2.6,
+   "color": "#f2cf3b",
+   "look": "two crates of lemons, one on the other"
+  },
+  {
+   "id": "naplb",
+   "label": "Lemon crates",
+   "shape": "box",
+   "x": -19.4,
+   "z": 21.2,
+   "w": 2.6,
+   "d": 3.6,
+   "y": 1.2,
+   "h": 2.6,
+   "color": "#f2cf3b",
+   "look": "two crates of lemons, one on the other"
+  },
+  {
+   "id": "glass1",
+   "label": "Iced tea glass",
+   "shape": "cyl",
+   "x": -23.4,
+   "z": -21.9,
+   "r": 1.3,
+   "y": 1.2,
+   "h": 3.2,
+   "color": "#d98b3e",
+   "look": "tall glass, amber tea and ice"
+  },
+  {
+   "id": "glass2",
+   "label": "Iced tea glass",
+   "shape": "cyl",
+   "x": 23.4,
+   "z": 21.9,
+   "r": 1.3,
+   "y": 1.2,
+   "h": 3.2,
+   "color": "#d98b3e",
+   "look": "tall glass, amber tea and ice"
+  },
+  {
+   "id": "glass3",
+   "label": "Iced tea glass",
+   "shape": "cyl",
+   "x": -23.4,
+   "z": 21.9,
+   "r": 1.3,
+   "y": 1.2,
+   "h": 3.2,
+   "color": "#d98b3e",
+   "look": "tall glass, amber tea and ice"
+  },
+  {
+   "id": "glass4",
+   "label": "Iced tea glass",
+   "shape": "cyl",
+   "x": 23.4,
+   "z": -21.9,
+   "r": 1.3,
+   "y": 1.2,
+   "h": 3.2,
+   "color": "#d98b3e",
+   "look": "tall glass, amber tea and ice"
+  },
+  {
+   "id": "chop1",
+   "label": "Chopstick box",
+   "shape": "box",
+   "x": -29.5,
+   "z": -16.6,
+   "w": 4.6,
+   "d": 1.3,
+   "y": 0.6,
+   "h": 3.2,
+   "color": "#7a2630",
+   "look": "long lacquer box, lid shut"
+  },
+  {
+   "id": "chop2",
+   "label": "Chopstick box",
+   "shape": "box",
+   "x": 29.5,
+   "z": 16.6,
+   "w": 4.6,
+   "d": 1.3,
+   "y": 0.6,
+   "h": 3.2,
+   "color": "#7a2630",
+   "look": "long lacquer box, lid shut"
+  },
+  {
+   "id": "chop3",
+   "label": "Chopstick box",
+   "shape": "box",
+   "x": -29.5,
+   "z": 16.6,
+   "w": 4.6,
+   "d": 1.3,
+   "y": 0.6,
+   "h": 3.2,
+   "color": "#7a2630",
+   "look": "long lacquer box, lid shut"
+  },
+  {
+   "id": "chop4",
+   "label": "Chopstick box",
+   "shape": "box",
+   "x": 29.5,
+   "z": -16.6,
+   "w": 4.6,
+   "d": 1.3,
+   "y": 0.6,
+   "h": 3.2,
+   "color": "#7a2630",
+   "look": "long lacquer box, lid shut"
+  },
+  {
+   "id": "bwa",
+   "label": "Bento side",
+   "shape": "box",
+   "x": -31.7,
+   "z": -5.6,
+   "w": 0.6,
+   "d": 6,
+   "y": 0.6,
+   "h": 3,
+   "color": "#8e1d22",
+   "minor": true
+  },
+  {
+   "id": "bwb",
+   "label": "Bento side",
+   "shape": "box",
+   "x": 31.7,
+   "z": 5.6,
+   "w": 0.6,
+   "d": 6,
+   "y": 0.6,
+   "h": 3,
+   "color": "#234a7d",
+   "minor": true
+  },
+  {
+   "id": "bea",
+   "label": "Bento side",
+   "shape": "box",
+   "x": -27.3,
+   "z": -5.6,
+   "w": 0.6,
+   "d": 6,
+   "y": 0.6,
+   "h": 3,
+   "color": "#8e1d22",
+   "minor": true
+  },
+  {
+   "id": "beb",
+   "label": "Bento side",
+   "shape": "box",
+   "x": 27.3,
+   "z": 5.6,
+   "w": 0.6,
+   "d": 6,
+   "y": 0.6,
+   "h": 3,
+   "color": "#234a7d",
+   "minor": true
+  },
+  {
+   "id": "disha",
+   "label": "Dip dish stack",
+   "shape": "cyl",
+   "x": -30.9,
+   "z": -12.4,
+   "r": 1.1,
+   "y": 0.6,
+   "h": 1.2,
+   "color": "#f3efe6",
+   "look": "first step of the crockery stairs"
+  },
+  {
+   "id": "dishb",
+   "label": "Dip dish stack",
+   "shape": "cyl",
+   "x": 30.9,
+   "z": 12.4,
+   "r": 1.1,
+   "y": 0.6,
+   "h": 1.2,
+   "color": "#f3efe6",
+   "look": "first step of the crockery stairs"
+  },
+  {
+   "id": "bowla",
+   "label": "Rice bowl stack",
+   "shape": "cyl",
+   "x": -30.9,
+   "z": -10,
+   "r": 1.1,
+   "y": 0.6,
+   "h": 2.2,
+   "color": "#5b86b5",
+   "look": "second step; the bento lid is the third"
+  },
+  {
+   "id": "bowlb",
+   "label": "Rice bowl stack",
+   "shape": "cyl",
+   "x": 30.9,
+   "z": 10,
+   "r": 1.1,
+   "y": 0.6,
+   "h": 2.2,
+   "color": "#5b86b5",
+   "look": "second step; the bento lid is the third"
+  },
+  {
+   "id": "saucea",
+   "label": "Sauce rack",
+   "shape": "box",
+   "x": -31.2,
+   "z": 9.3,
+   "w": 1.6,
+   "d": 7,
+   "y": 0.6,
+   "h": 1,
+   "color": "#8a5a34",
+   "look": "one long wooden rack with three big jars in it; you see through the slits between them"
+  },
+  {
+   "id": "sauceb",
+   "label": "Sauce rack",
+   "shape": "box",
+   "x": 31.2,
+   "z": -9.3,
+   "w": 1.6,
+   "d": 7,
+   "y": 0.6,
+   "h": 1,
+   "color": "#8a5a34",
+   "look": "one long wooden rack with three big jars in it; you see through the slits between them"
+  },
+  {
+   "id": "jar0a",
+   "label": "Pickle jar",
+   "shape": "cyl",
+   "x": -31.2,
+   "z": 6.950000000000001,
+   "r": 1.05,
+   "y": 1.6,
+   "h": 2.4,
+   "color": "#7fae4a",
+   "minor": true,
+   "look": "stands in the sauce rack, flat lid"
+  },
+  {
+   "id": "jar0b",
+   "label": "Pickle jar",
+   "shape": "cyl",
+   "x": 31.2,
+   "z": -6.950000000000001,
+   "r": 1.05,
+   "y": 1.6,
+   "h": 2.4,
+   "color": "#7fae4a",
+   "minor": true,
+   "look": "stands in the sauce rack, flat lid"
+  },
+  {
+   "id": "jar1a",
+   "label": "Chili sauce",
+   "shape": "cyl",
+   "x": -31.2,
+   "z": 9.3,
+   "r": 1.05,
+   "y": 1.6,
+   "h": 2.4,
+   "color": "#d8482f",
+   "minor": true,
+   "look": "stands in the sauce rack, flat lid"
+  },
+  {
+   "id": "jar1b",
+   "label": "Chili sauce",
+   "shape": "cyl",
+   "x": 31.2,
+   "z": -9.3,
+   "r": 1.05,
+   "y": 1.6,
+   "h": 2.4,
+   "color": "#d8482f",
+   "minor": true,
+   "look": "stands in the sauce rack, flat lid"
+  },
+  {
+   "id": "jar2a",
+   "label": "Mustard jar",
+   "shape": "cyl",
+   "x": -31.2,
+   "z": 11.65,
+   "r": 1.05,
+   "y": 1.6,
+   "h": 2.4,
+   "color": "#e8b62c",
+   "minor": true,
+   "look": "stands in the sauce rack, flat lid"
+  },
+  {
+   "id": "jar2b",
+   "label": "Mustard jar",
+   "shape": "cyl",
+   "x": 31.2,
+   "z": -11.65,
+   "r": 1.05,
+   "y": 1.6,
+   "h": 2.4,
+   "color": "#e8b62c",
+   "minor": true,
+   "look": "stands in the sauce rack, flat lid"
+  },
+  {
+   "id": "knw",
+   "label": "Steel knob",
+   "shape": "cyl",
+   "x": -25.7,
+   "z": -12.5,
+   "r": 1.25,
+   "y": 0.6,
+   "h": 1.2,
+   "color": "#dfe9f2",
+   "look": "fat knob of the same metal as its row, one raised dot, a pilot flame; a brass gas pipe runs to the row"
+  },
+  {
+   "id": "kne",
+   "label": "Steel knob",
+   "shape": "cyl",
+   "x": 25.7,
+   "z": -12.5,
+   "r": 1.25,
+   "y": 0.6,
+   "h": 1.2,
+   "color": "#dfe9f2",
+   "look": "fat knob of the same metal as its row, one raised dot, a pilot flame; a brass gas pipe runs to the row"
+  },
+  {
+   "id": "kmw",
+   "label": "Copper knob",
+   "shape": "cyl",
+   "x": -25.4,
+   "z": 4.2,
+   "r": 1.25,
+   "y": 0.6,
+   "h": 1.2,
+   "color": "#ff8a4a",
+   "look": "fat knob of the same metal as its row, two raised dots, a pilot flame; a brass gas pipe runs to the row"
+  },
+  {
+   "id": "kme",
+   "label": "Copper knob",
+   "shape": "cyl",
+   "x": 25.4,
+   "z": -4.2,
+   "r": 1.25,
+   "y": 0.6,
+   "h": 1.2,
+   "color": "#ff8a4a",
+   "look": "fat knob of the same metal as its row, two raised dots, a pilot flame; a brass gas pipe runs to the row"
+  },
+  {
+   "id": "ksw",
+   "label": "Iron knob",
+   "shape": "cyl",
+   "x": -25.7,
+   "z": 12.5,
+   "r": 1.25,
+   "y": 0.6,
+   "h": 1.2,
+   "color": "#2d3038",
+   "look": "fat knob of the same metal as its row, three raised dots, a pilot flame; a brass gas pipe runs to the row"
+  },
+  {
+   "id": "kse",
+   "label": "Iron knob",
+   "shape": "cyl",
+   "x": 25.7,
+   "z": 12.5,
+   "r": 1.25,
+   "y": 0.6,
+   "h": 1.2,
+   "color": "#2d3038",
+   "look": "fat knob of the same metal as its row, three raised dots, a pilot flame; a brass gas pipe runs to the row"
+  },
+  {
+   "id": "steaka",
+   "label": "Ribeye steak",
+   "shape": "box",
+   "x": -16.3,
+   "z": -13.8,
+   "w": 5,
+   "d": 3.6,
+   "y": 0.1,
+   "h": 1.2,
+   "color": "#8e3b2c",
+   "look": "thick steak, grill marks, white fat edge"
+  },
+  {
+   "id": "steakb",
+   "label": "Ribeye steak",
+   "shape": "box",
+   "x": 16.3,
+   "z": 13.8,
+   "w": 5,
+   "d": 3.6,
+   "y": 0.1,
+   "h": 1.2,
+   "color": "#8e3b2c",
+   "look": "thick steak, grill marks, white fat edge"
+  },
+  {
+   "id": "pepa",
+   "label": "Yellow pepper",
+   "shape": "cyl",
+   "x": -11.6,
+   "z": -9.7,
+   "r": 1.5,
+   "y": 0.1,
+   "h": 3.9,
+   "color": "#f5b820"
+  },
+  {
+   "id": "pepb",
+   "label": "Red pepper",
+   "shape": "cyl",
+   "x": 11.6,
+   "z": 9.7,
+   "r": 1.5,
+   "y": 0.1,
+   "h": 3.9,
+   "color": "#e2452f"
+  },
+  {
+   "id": "sausa",
+   "label": "Sausage stack",
+   "shape": "box",
+   "x": -3.2,
+   "z": -13.1,
+   "w": 2.2,
+   "d": 5,
+   "y": 0.1,
+   "h": 3,
+   "color": "#c0562f",
+   "look": "sausages piled three high"
+  },
+  {
+   "id": "sausb",
+   "label": "Sausage stack",
+   "shape": "box",
+   "x": 3.2,
+   "z": 13.1,
+   "w": 2.2,
+   "d": 5,
+   "y": 0.1,
+   "h": 3,
+   "color": "#c0562f",
+   "look": "sausages piled three high"
+  },
+  {
+   "id": "corna",
+   "label": "Corn cobs",
+   "shape": "box",
+   "x": 4.1,
+   "z": -10.3,
+   "w": 1.9,
+   "d": 4,
+   "y": 0.1,
+   "h": 2.8,
+   "color": "#ffd84a",
+   "look": "two cobs, one on the other, charred stripes"
+  },
+  {
+   "id": "cornb",
+   "label": "Corn cobs",
+   "shape": "box",
+   "x": -4.1,
+   "z": 10.3,
+   "w": 1.9,
+   "d": 4,
+   "y": 0.1,
+   "h": 2.8,
+   "color": "#ffd84a",
+   "look": "two cobs, one on the other, charred stripes"
+  },
+  {
+   "id": "musa",
+   "label": "Mushroom",
+   "shape": "cyl",
+   "x": 10.9,
+   "z": -14.2,
+   "r": 1.2,
+   "y": 0.1,
+   "h": 2.7,
+   "color": "#efe0c4",
+   "minor": true
+  },
+  {
+   "id": "musb",
+   "label": "Mushroom",
+   "shape": "cyl",
+   "x": -10.9,
+   "z": 14.2,
+   "r": 1.2,
+   "y": 0.1,
+   "h": 2.7,
+   "color": "#efe0c4",
+   "minor": true
+  },
+  {
+   "id": "capa",
+   "label": "Mushroom cap",
+   "shape": "cyl",
+   "x": 10.9,
+   "z": -14.2,
+   "r": 2.1,
+   "y": 2.8,
+   "h": 0.8,
+   "color": "#9c6a43",
+   "look": "king mushroom: cap to stand on, shade below"
+  },
+  {
+   "id": "capb",
+   "label": "Mushroom cap",
+   "shape": "cyl",
+   "x": -10.9,
+   "z": 14.2,
+   "r": 2.1,
+   "y": 2.8,
+   "h": 0.8,
+   "color": "#9c6a43",
+   "look": "king mushroom: cap to stand on, shade below"
+  },
+  {
+   "id": "tofua",
+   "label": "Tofu block",
+   "shape": "box",
+   "x": 15.3,
+   "z": -12.1,
+   "w": 3.2,
+   "d": 3,
+   "y": 0.1,
+   "h": 3,
+   "color": "#fbf3da",
+   "look": "golden edges"
+  },
+  {
+   "id": "tofub",
+   "label": "Tofu block",
+   "shape": "box",
+   "x": -15.3,
+   "z": 12.1,
+   "w": 3.2,
+   "d": 3,
+   "y": 0.1,
+   "h": 3,
+   "color": "#fbf3da",
+   "look": "golden edges"
+  },
+  {
+   "id": "rl0a",
+   "label": "Rack leg",
+   "shape": "box",
+   "x": -18.6,
+   "z": -3.6,
+   "w": 0.4,
+   "d": 0.4,
+   "y": 0.1,
+   "h": 3.4,
+   "color": "#8a5a3c",
+   "minor": true
+  },
+  {
+   "id": "rl0b",
+   "label": "Rack leg",
+   "shape": "box",
+   "x": 18.6,
+   "z": 3.6,
+   "w": 0.4,
+   "d": 0.4,
+   "y": 0.1,
+   "h": 3.4,
+   "color": "#8a5a3c",
+   "minor": true
+  },
+  {
+   "id": "rl1a",
+   "label": "Rack leg",
+   "shape": "box",
+   "x": -11.4,
+   "z": -3.6,
+   "w": 0.4,
+   "d": 0.4,
+   "y": 0.1,
+   "h": 3.4,
+   "color": "#8a5a3c",
+   "minor": true
+  },
+  {
+   "id": "rl1b",
+   "label": "Rack leg",
+   "shape": "box",
+   "x": 11.4,
+   "z": 3.6,
+   "w": 0.4,
+   "d": 0.4,
+   "y": 0.1,
+   "h": 3.4,
+   "color": "#8a5a3c",
+   "minor": true
+  },
+  {
+   "id": "rl2a",
+   "label": "Rack leg",
+   "shape": "box",
+   "x": -18.6,
+   "z": 3.6,
+   "w": 0.4,
+   "d": 0.4,
+   "y": 0.1,
+   "h": 3.4,
+   "color": "#8a5a3c",
+   "minor": true
+  },
+  {
+   "id": "rl2b",
+   "label": "Rack leg",
+   "shape": "box",
+   "x": 18.6,
+   "z": -3.6,
+   "w": 0.4,
+   "d": 0.4,
+   "y": 0.1,
+   "h": 3.4,
+   "color": "#8a5a3c",
+   "minor": true
+  },
+  {
+   "id": "rl3a",
+   "label": "Rack leg",
+   "shape": "box",
+   "x": -11.4,
+   "z": 3.6,
+   "w": 0.4,
+   "d": 0.4,
+   "y": 0.1,
+   "h": 3.4,
+   "color": "#8a5a3c",
+   "minor": true
+  },
+  {
+   "id": "rl3b",
+   "label": "Rack leg",
+   "shape": "box",
+   "x": 11.4,
+   "z": -3.6,
+   "w": 0.4,
+   "d": 0.4,
+   "y": 0.1,
+   "h": 3.4,
+   "color": "#8a5a3c",
+   "minor": true
+  },
+  {
+   "id": "bura",
+   "label": "Burger stack",
+   "shape": "cyl",
+   "x": -9.8,
+   "z": 2.6,
+   "r": 1.5,
+   "y": 0.1,
+   "h": 3.1,
+   "color": "#d98f45",
+   "look": "double burger: bun, patty, cheese, patty, bun"
+  },
+  {
+   "id": "burb",
+   "label": "Burger stack",
+   "shape": "cyl",
+   "x": 9.8,
+   "z": -2.6,
+   "r": 1.5,
+   "y": 0.1,
+   "h": 3.1,
+   "color": "#d98f45",
+   "look": "double burger: bun, patty, cheese, patty, bun"
+  },
+  {
+   "id": "riba",
+   "label": "Rib rack",
+   "shape": "box",
+   "x": -15.3,
+   "z": 1.4,
+   "w": 5.6,
+   "d": 1.2,
+   "y": 0.1,
+   "h": 3,
+   "color": "#9a4630",
+   "look": "ribs on edge under the warming rack"
+  },
+  {
+   "id": "ribb",
+   "label": "Rib rack",
+   "shape": "box",
+   "x": 15.3,
+   "z": -1.4,
+   "w": 5.6,
+   "d": 1.2,
+   "y": 0.1,
+   "h": 3,
+   "color": "#9a4630",
+   "look": "ribs on edge under the warming rack"
+  },
+  {
+   "id": "onia",
+   "label": "Half onion",
+   "shape": "cyl",
+   "x": 3.9,
+   "z": -3.2,
+   "r": 1,
+   "y": 0.1,
+   "h": 1.2,
+   "color": "#c879a8"
+  },
+  {
+   "id": "onib",
+   "label": "Half onion",
+   "shape": "cyl",
+   "x": -3.9,
+   "z": 3.2,
+   "r": 1,
+   "y": 0.1,
+   "h": 1.2,
+   "color": "#c879a8"
+  },
+  {
+   "id": "butta",
+   "label": "Butter block",
+   "shape": "box",
+   "x": 16.2,
+   "z": -6.9,
+   "w": 2.4,
+   "d": 2.4,
+   "y": 0,
+   "h": 3.2,
+   "color": "#ffe27a",
+   "look": "stands in the edge of the long lane: duck behind it on your way up"
+  },
+  {
+   "id": "buttb",
+   "label": "Butter block",
+   "shape": "box",
+   "x": -16.2,
+   "z": 6.9,
+   "w": 2.4,
+   "d": 2.4,
+   "y": 0,
+   "h": 3.2,
+   "color": "#ffe27a",
+   "look": "stands in the edge of the long lane: duck behind it on your way up"
+  },
+  {
+   "id": "leeka",
+   "label": "Leek bundle",
+   "shape": "box",
+   "x": 0.2,
+   "z": -15.9,
+   "w": 5.4,
+   "d": 1.1,
+   "y": 0.1,
+   "h": 3.6,
+   "color": "#7fc05a",
+   "look": "thick leeks tied with string, standing up: screens the prize from the ledge"
+  },
+  {
+   "id": "leekb",
+   "label": "Leek bundle",
+   "shape": "box",
+   "x": -0.2,
+   "z": 15.9,
+   "w": 5.4,
+   "d": 1.1,
+   "y": 0.1,
+   "h": 3.6,
+   "color": "#7fc05a",
+   "look": "thick leeks tied with string, standing up: screens the prize from the ledge"
+  },
+  {
+   "id": "traya",
+   "label": "Baking tray",
+   "shape": "box",
+   "x": -18.3,
+   "z": 0.5,
+   "w": 0.4,
+   "d": 4.4,
+   "y": 3.8,
+   "h": 2.4,
+   "color": "#7d8790",
+   "no_stand": true,
+   "look": "a tray leaning on the rack: a sniper cannot see the deck behind it"
+  },
+  {
+   "id": "trayb",
+   "label": "Baking tray",
+   "shape": "box",
+   "x": 18.3,
+   "z": -0.5,
+   "w": 0.4,
+   "d": 4.4,
+   "y": 3.8,
+   "h": 2.4,
+   "color": "#7d8790",
+   "no_stand": true,
+   "look": "a tray leaning on the rack: a sniper cannot see the deck behind it"
+  },
+  {
+   "id": "scra",
+   "label": "Napkin screen",
+   "shape": "box",
+   "x": -11.3,
+   "z": 0,
+   "w": 0.4,
+   "d": 4,
+   "y": 3.8,
+   "h": 2.4,
+   "color": "#f7f3ea",
+   "no_stand": true,
+   "look": "a stiff folded napkin: shoot past its left or its right side, never both"
+  },
+  {
+   "id": "scrb",
+   "label": "Napkin screen",
+   "shape": "box",
+   "x": 11.3,
+   "z": 0,
+   "w": 0.4,
+   "d": 4,
+   "y": 3.8,
+   "h": 2.4,
+   "color": "#f7f3ea",
+   "no_stand": true,
+   "look": "a stiff folded napkin: shoot past its left or its right side, never both"
+  },
+  {
+   "id": "lamp",
+   "label": "Grill lamp",
+   "shape": "cyl",
+   "x": 0,
+   "z": 0,
+   "r": 2.2,
+   "y": 9.5,
+   "h": 0.9,
+   "color": "#e0a33c",
+   "minor": true,
+   "no_stand": true,
+   "blocksSight": false,
+   "look": "brass lamp shade with a smoke pipe, high over the middle; looks only"
+  }
+ ],
+ "zones": [
+  {
+   "id": "pipe",
+   "label": "Smoke pipe",
+   "shape": "cyl",
+   "x": 0,
+   "z": 0,
+   "r": 0.6,
+   "y": 10.4,
+   "effect": "looks only",
+   "color": "#b9843a",
+   "minor": true,
+   "h": 4
+  },
+  {
+   "id": "kkn",
+   "label": "Kettle knob",
+   "shape": "cyl",
+   "x": 0,
+   "z": -27.1,
+   "r": 0.7,
+   "y": 7.8,
+   "effect": "looks only",
+   "color": "#2b1a12",
+   "minor": true,
+   "h": 0.8
+  },
+  {
+   "id": "kspt",
+   "label": "Kettle spout",
+   "shape": "box",
+   "x": 2.9,
+   "z": -26.9,
+   "w": 1.4,
+   "d": 0.7,
+   "y": 6,
+   "effect": "looks only",
+   "color": "#d9773a",
+   "minor": true,
+   "h": 1.5
+  },
+  {
+   "id": "hot_nw",
+   "label": "Steel Row",
+   "shape": "box",
+   "x": -14.5,
+   "z": -12.5,
+   "w": 11,
+   "d": 8.5,
+   "y": 0.1,
+   "effect": "burns when its knob is hit: hurts feet lower than 1 m above the plate (not on top of food), lights food that flies through lower than 2.5 m",
+   "color": "#b9c7d4",
+   "minor": true
+  },
+  {
+   "id": "hot_nc",
+   "label": "Steel Row",
+   "shape": "box",
+   "x": 0,
+   "z": -12.5,
+   "w": 10,
+   "d": 8.5,
+   "y": 0.1,
+   "effect": "burns when its knob is hit: hurts feet lower than 1 m above the plate (not on top of food), lights food that flies through lower than 2.5 m",
+   "color": "#b9c7d4",
+   "minor": true
+  },
+  {
+   "id": "hot_ne",
+   "label": "Steel Row",
+   "shape": "box",
+   "x": 14.5,
+   "z": -12.5,
+   "w": 11,
+   "d": 8.5,
+   "y": 0.1,
+   "effect": "burns when its knob is hit: hurts feet lower than 1 m above the plate (not on top of food), lights food that flies through lower than 2.5 m",
+   "color": "#b9c7d4",
+   "minor": true
+  },
+  {
+   "id": "gate_nw",
+   "label": "Steel Row gap",
+   "shape": "box",
+   "x": -7,
+   "z": -12.5,
+   "w": 4,
+   "d": 8.5,
+   "y": 0,
+   "effect": "flames close this gap too when the knob on THIS side was hit; the gap on the other side stays open",
+   "color": "#4a4f58",
+   "minor": true
+  },
+  {
+   "id": "gate_ne",
+   "label": "Steel Row gap",
+   "shape": "box",
+   "x": 7,
+   "z": -12.5,
+   "w": 4,
+   "d": 8.5,
+   "y": 0,
+   "effect": "flames close this gap too when the knob on THIS side was hit; the gap on the other side stays open",
+   "color": "#4a4f58",
+   "minor": true
+  },
+  {
+   "id": "vent_nw0",
+   "label": "Gas vents",
+   "shape": "box",
+   "x": -7,
+   "z": -14.5,
+   "w": 3.4,
+   "d": 0.3,
+   "y": 0,
+   "effect": "looks only: a row of small gas holes, the flames that close the gap come out here",
+   "color": "#ffa13a",
+   "minor": true,
+   "h": 0.06
+  },
+  {
+   "id": "vent_nw1",
+   "label": "Gas vents",
+   "shape": "box",
+   "x": -7,
+   "z": -12.5,
+   "w": 3.4,
+   "d": 0.3,
+   "y": 0,
+   "effect": "looks only: a row of small gas holes, the flames that close the gap come out here",
+   "color": "#ffa13a",
+   "minor": true,
+   "h": 0.06
+  },
+  {
+   "id": "vent_nw2",
+   "label": "Gas vents",
+   "shape": "box",
+   "x": -7,
+   "z": -10.5,
+   "w": 3.4,
+   "d": 0.3,
+   "y": 0,
+   "effect": "looks only: a row of small gas holes, the flames that close the gap come out here",
+   "color": "#ffa13a",
+   "minor": true,
+   "h": 0.06
+  },
+  {
+   "id": "vent_ne0",
+   "label": "Gas vents",
+   "shape": "box",
+   "x": 7,
+   "z": -14.5,
+   "w": 3.4,
+   "d": 0.3,
+   "y": 0,
+   "effect": "looks only: a row of small gas holes, the flames that close the gap come out here",
+   "color": "#ffa13a",
+   "minor": true,
+   "h": 0.06
+  },
+  {
+   "id": "vent_ne1",
+   "label": "Gas vents",
+   "shape": "box",
+   "x": 7,
+   "z": -12.5,
+   "w": 3.4,
+   "d": 0.3,
+   "y": 0,
+   "effect": "looks only: a row of small gas holes, the flames that close the gap come out here",
+   "color": "#ffa13a",
+   "minor": true,
+   "h": 0.06
+  },
+  {
+   "id": "vent_ne2",
+   "label": "Gas vents",
+   "shape": "box",
+   "x": 7,
+   "z": -10.5,
+   "w": 3.4,
+   "d": 0.3,
+   "y": 0,
+   "effect": "looks only: a row of small gas holes, the flames that close the gap come out here",
+   "color": "#ffa13a",
+   "minor": true,
+   "h": 0.06
+  },
+  {
+   "id": "ember_na",
+   "label": "Glowing coals",
+   "shape": "box",
+   "x": 0,
+   "z": -16.65,
+   "w": 40,
+   "d": 0.45,
+   "y": 0.1,
+   "effect": "looks only: coals glow under the edge of the plates",
+   "color": "#ff6a1a",
+   "minor": true,
+   "h": 0.1
+  },
+  {
+   "id": "ember_nb",
+   "label": "Glowing coals",
+   "shape": "box",
+   "x": 0,
+   "z": -8.35,
+   "w": 40,
+   "d": 0.45,
+   "y": 0.1,
+   "effect": "looks only: coals glow under the edge of the plates",
+   "color": "#ff6a1a",
+   "minor": true,
+   "h": 0.1
+  },
+  {
+   "id": "hot_mw",
+   "label": "Copper Row",
+   "shape": "box",
+   "x": -14.5,
+   "z": 0,
+   "w": 11,
+   "d": 8.5,
+   "y": 0.1,
+   "effect": "burns when its knob is hit: hurts feet lower than 1 m above the plate (not on top of food), lights food that flies through lower than 2.5 m",
+   "color": "#c9622b",
+   "minor": true
+  },
+  {
+   "id": "hot_me",
+   "label": "Copper Row",
+   "shape": "box",
+   "x": 14.5,
+   "z": 0,
+   "w": 11,
+   "d": 8.5,
+   "y": 0.1,
+   "effect": "burns when its knob is hit: hurts feet lower than 1 m above the plate (not on top of food), lights food that flies through lower than 2.5 m",
+   "color": "#c9622b",
+   "minor": true
+  },
+  {
+   "id": "ember_maw",
+   "label": "Glowing coals",
+   "shape": "box",
+   "x": -14.5,
+   "z": -4.15,
+   "w": 11,
+   "d": 0.45,
+   "y": 0.1,
+   "effect": "looks only: coals glow under the edge of the plates",
+   "color": "#ff6a1a",
+   "minor": true,
+   "h": 0.1
+  },
+  {
+   "id": "ember_mae",
+   "label": "Glowing coals",
+   "shape": "box",
+   "x": 14.5,
+   "z": -4.15,
+   "w": 11,
+   "d": 0.45,
+   "y": 0.1,
+   "effect": "looks only: coals glow under the edge of the plates",
+   "color": "#ff6a1a",
+   "minor": true,
+   "h": 0.1
+  },
+  {
+   "id": "ember_mbw",
+   "label": "Glowing coals",
+   "shape": "box",
+   "x": -14.5,
+   "z": 4.15,
+   "w": 11,
+   "d": 0.45,
+   "y": 0.1,
+   "effect": "looks only: coals glow under the edge of the plates",
+   "color": "#ff6a1a",
+   "minor": true,
+   "h": 0.1
+  },
+  {
+   "id": "ember_mbe",
+   "label": "Glowing coals",
+   "shape": "box",
+   "x": 14.5,
+   "z": 4.15,
+   "w": 11,
+   "d": 0.45,
+   "y": 0.1,
+   "effect": "looks only: coals glow under the edge of the plates",
+   "color": "#ff6a1a",
+   "minor": true,
+   "h": 0.1
+  },
+  {
+   "id": "hot_sw",
+   "label": "Iron Row",
+   "shape": "box",
+   "x": -14.5,
+   "z": 12.5,
+   "w": 11,
+   "d": 8.5,
+   "y": 0.1,
+   "effect": "burns when its knob is hit: hurts feet lower than 1 m above the plate (not on top of food), lights food that flies through lower than 2.5 m",
+   "color": "#1d1f24",
+   "minor": true
+  },
+  {
+   "id": "hot_sc",
+   "label": "Iron Row",
+   "shape": "box",
+   "x": 0,
+   "z": 12.5,
+   "w": 10,
+   "d": 8.5,
+   "y": 0.1,
+   "effect": "burns when its knob is hit: hurts feet lower than 1 m above the plate (not on top of food), lights food that flies through lower than 2.5 m",
+   "color": "#1d1f24",
+   "minor": true
+  },
+  {
+   "id": "hot_se",
+   "label": "Iron Row",
+   "shape": "box",
+   "x": 14.5,
+   "z": 12.5,
+   "w": 11,
+   "d": 8.5,
+   "y": 0.1,
+   "effect": "burns when its knob is hit: hurts feet lower than 1 m above the plate (not on top of food), lights food that flies through lower than 2.5 m",
+   "color": "#1d1f24",
+   "minor": true
+  },
+  {
+   "id": "gate_sw",
+   "label": "Iron Row gap",
+   "shape": "box",
+   "x": -7,
+   "z": 12.5,
+   "w": 4,
+   "d": 8.5,
+   "y": 0,
+   "effect": "flames close this gap too when the knob on THIS side was hit; the gap on the other side stays open",
+   "color": "#4a4f58",
+   "minor": true
+  },
+  {
+   "id": "gate_se",
+   "label": "Iron Row gap",
+   "shape": "box",
+   "x": 7,
+   "z": 12.5,
+   "w": 4,
+   "d": 8.5,
+   "y": 0,
+   "effect": "flames close this gap too when the knob on THIS side was hit; the gap on the other side stays open",
+   "color": "#4a4f58",
+   "minor": true
+  },
+  {
+   "id": "vent_sw0",
+   "label": "Gas vents",
+   "shape": "box",
+   "x": -7,
+   "z": 10.5,
+   "w": 3.4,
+   "d": 0.3,
+   "y": 0,
+   "effect": "looks only: a row of small gas holes, the flames that close the gap come out here",
+   "color": "#ffa13a",
+   "minor": true,
+   "h": 0.06
+  },
+  {
+   "id": "vent_sw1",
+   "label": "Gas vents",
+   "shape": "box",
+   "x": -7,
+   "z": 12.5,
+   "w": 3.4,
+   "d": 0.3,
+   "y": 0,
+   "effect": "looks only: a row of small gas holes, the flames that close the gap come out here",
+   "color": "#ffa13a",
+   "minor": true,
+   "h": 0.06
+  },
+  {
+   "id": "vent_sw2",
+   "label": "Gas vents",
+   "shape": "box",
+   "x": -7,
+   "z": 14.5,
+   "w": 3.4,
+   "d": 0.3,
+   "y": 0,
+   "effect": "looks only: a row of small gas holes, the flames that close the gap come out here",
+   "color": "#ffa13a",
+   "minor": true,
+   "h": 0.06
+  },
+  {
+   "id": "vent_se0",
+   "label": "Gas vents",
+   "shape": "box",
+   "x": 7,
+   "z": 10.5,
+   "w": 3.4,
+   "d": 0.3,
+   "y": 0,
+   "effect": "looks only: a row of small gas holes, the flames that close the gap come out here",
+   "color": "#ffa13a",
+   "minor": true,
+   "h": 0.06
+  },
+  {
+   "id": "vent_se1",
+   "label": "Gas vents",
+   "shape": "box",
+   "x": 7,
+   "z": 12.5,
+   "w": 3.4,
+   "d": 0.3,
+   "y": 0,
+   "effect": "looks only: a row of small gas holes, the flames that close the gap come out here",
+   "color": "#ffa13a",
+   "minor": true,
+   "h": 0.06
+  },
+  {
+   "id": "vent_se2",
+   "label": "Gas vents",
+   "shape": "box",
+   "x": 7,
+   "z": 14.5,
+   "w": 3.4,
+   "d": 0.3,
+   "y": 0,
+   "effect": "looks only: a row of small gas holes, the flames that close the gap come out here",
+   "color": "#ffa13a",
+   "minor": true,
+   "h": 0.06
+  },
+  {
+   "id": "ember_sa",
+   "label": "Glowing coals",
+   "shape": "box",
+   "x": 0,
+   "z": 8.35,
+   "w": 40,
+   "d": 0.45,
+   "y": 0.1,
+   "effect": "looks only: coals glow under the edge of the plates",
+   "color": "#ff6a1a",
+   "minor": true,
+   "h": 0.1
+  },
+  {
+   "id": "ember_sb",
+   "label": "Glowing coals",
+   "shape": "box",
+   "x": 0,
+   "z": 16.65,
+   "w": 40,
+   "d": 0.45,
+   "y": 0.1,
+   "effect": "looks only: coals glow under the edge of the plates",
+   "color": "#ff6a1a",
+   "minor": true,
+   "h": 0.1
+  },
+  {
+   "id": "hot_rw",
+   "label": "Hot rack",
+   "shape": "box",
+   "x": -15,
+   "z": 0,
+   "w": 8,
+   "d": 8,
+   "y": 3.8,
+   "effect": "burns together with Copper Row (an entry of its own, 3.8 m up)",
+   "color": "#d98a55",
+   "minor": true
+  },
+  {
+   "id": "hot_re",
+   "label": "Hot rack",
+   "shape": "box",
+   "x": 15,
+   "z": 0,
+   "w": 8,
+   "d": 8,
+   "y": 3.8,
+   "effect": "burns together with Copper Row (an entry of its own, 3.8 m up)",
+   "color": "#d98a55",
+   "minor": true
+  },
+  {
+   "id": "sw_nw",
+   "label": "Knob switch",
+   "shape": "cyl",
+   "x": -25.7,
+   "z": -12.5,
+   "r": 1.25,
+   "y": 1.8,
+   "effect": "stand 0.5 s, or hit the knob with food: this row is next",
+   "color": "#7ce8ff",
+   "minor": true
+  },
+  {
+   "id": "sw_ne",
+   "label": "Knob switch",
+   "shape": "cyl",
+   "x": 25.7,
+   "z": -12.5,
+   "r": 1.25,
+   "y": 1.8,
+   "effect": "stand 0.5 s, or hit the knob with food: this row is next",
+   "color": "#7ce8ff",
+   "minor": true
+  },
+  {
+   "id": "sw_mw",
+   "label": "Knob switch",
+   "shape": "cyl",
+   "x": -25.4,
+   "z": 4.2,
+   "r": 1.25,
+   "y": 1.8,
+   "effect": "stand 0.5 s, or hit the knob with food: this row is next",
+   "color": "#7ce8ff",
+   "minor": true
+  },
+  {
+   "id": "sw_me",
+   "label": "Knob switch",
+   "shape": "cyl",
+   "x": 25.4,
+   "z": -4.2,
+   "r": 1.25,
+   "y": 1.8,
+   "effect": "stand 0.5 s, or hit the knob with food: this row is next",
+   "color": "#7ce8ff",
+   "minor": true
+  },
+  {
+   "id": "sw_sw",
+   "label": "Knob switch",
+   "shape": "cyl",
+   "x": -25.7,
+   "z": 12.5,
+   "r": 1.25,
+   "y": 1.8,
+   "effect": "stand 0.5 s, or hit the knob with food: this row is next",
+   "color": "#7ce8ff",
+   "minor": true
+  },
+  {
+   "id": "sw_se",
+   "label": "Knob switch",
+   "shape": "cyl",
+   "x": 25.7,
+   "z": 12.5,
+   "r": 1.25,
+   "y": 1.8,
+   "effect": "stand 0.5 s, or hit the knob with food: this row is next",
+   "color": "#7ce8ff",
+   "minor": true
+  },
+  {
+   "id": "r1a",
+   "label": "Bright rim",
+   "shape": "box",
+   "x": -21,
+   "z": -23.3,
+   "w": 22,
+   "d": 0.4,
+   "y": 1.2,
+   "effect": "paint only: shows the drop",
+   "color": "#ffe14d",
+   "minor": true,
+   "h": 0.14
+  },
+  {
+   "id": "r1b",
+   "label": "Bright rim",
+   "shape": "box",
+   "x": 21,
+   "z": 23.3,
+   "w": 22,
+   "d": 0.4,
+   "y": 1.2,
+   "effect": "paint only: shows the drop",
+   "color": "#ffe14d",
+   "minor": true,
+   "h": 0.14
+  },
+  {
+   "id": "r2a",
+   "label": "Bright rim",
+   "shape": "box",
+   "x": 21,
+   "z": -23.3,
+   "w": 22,
+   "d": 0.4,
+   "y": 1.2,
+   "effect": "paint only: shows the drop",
+   "color": "#ffe14d",
+   "minor": true,
+   "h": 0.14
+  },
+  {
+   "id": "r2b",
+   "label": "Bright rim",
+   "shape": "box",
+   "x": -21,
+   "z": 23.3,
+   "w": 22,
+   "d": 0.4,
+   "y": 1.2,
+   "effect": "paint only: shows the drop",
+   "color": "#ffe14d",
+   "minor": true,
+   "h": 0.14
+  },
+  {
+   "id": "r3a",
+   "label": "Bright rim",
+   "shape": "box",
+   "x": 0,
+   "z": -29.8,
+   "w": 20,
+   "d": 0.4,
+   "y": 1.2,
+   "effect": "paint only: shows the drop",
+   "color": "#ffe14d",
+   "minor": true,
+   "h": 0.14
+  },
+  {
+   "id": "r3b",
+   "label": "Bright rim",
+   "shape": "box",
+   "x": 0,
+   "z": 29.8,
+   "w": 20,
+   "d": 0.4,
+   "y": 1.2,
+   "effect": "paint only: shows the drop",
+   "color": "#ffe14d",
+   "minor": true,
+   "h": 0.14
+  },
+  {
+   "id": "r4a",
+   "label": "Bright rim",
+   "shape": "box",
+   "x": -31.8,
+   "z": -7.75,
+   "w": 0.4,
+   "d": 20.5,
+   "y": 0.6,
+   "effect": "paint only: shows the drop",
+   "color": "#ffe14d",
+   "minor": true,
+   "h": 0.14
+  },
+  {
+   "id": "r4b",
+   "label": "Bright rim",
+   "shape": "box",
+   "x": 31.8,
+   "z": 7.75,
+   "w": 0.4,
+   "d": 20.5,
+   "y": 0.6,
+   "effect": "paint only: shows the drop",
+   "color": "#ffe14d",
+   "minor": true,
+   "h": 0.14
+  },
+  {
+   "id": "r5a",
+   "label": "Bright rim",
+   "shape": "box",
+   "x": -35.3,
+   "z": 9.25,
+   "w": 0.4,
+   "d": 13.5,
+   "y": 0.6,
+   "effect": "paint only: shows the drop",
+   "color": "#ffe14d",
+   "minor": true,
+   "h": 0.14
+  },
+  {
+   "id": "r5b",
+   "label": "Bright rim",
+   "shape": "box",
+   "x": 35.3,
+   "z": -9.25,
+   "w": 0.4,
+   "d": 13.5,
+   "y": 0.6,
+   "effect": "paint only: shows the drop",
+   "color": "#ffe14d",
+   "minor": true,
+   "h": 0.14
+  },
+  {
+   "id": "o0a",
+   "label": "Bright rim",
+   "shape": "box",
+   "x": -24.2,
+   "z": -10.25,
+   "w": 0.4,
+   "d": 15.4,
+   "y": 0.6,
+   "effect": "paint only: shows the drop",
+   "color": "#ffe14d",
+   "minor": true,
+   "h": 0.14
+  },
+  {
+   "id": "o0b",
+   "label": "Bright rim",
+   "shape": "box",
+   "x": 24.2,
+   "z": 10.25,
+   "w": 0.4,
+   "d": 15.4,
+   "y": 0.6,
+   "effect": "paint only: shows the drop",
+   "color": "#ffe14d",
+   "minor": true,
+   "h": 0.14
+  },
+  {
+   "id": "q0a",
+   "label": "Bright rim",
+   "shape": "box",
+   "x": -24.2,
+   "z": 10.25,
+   "w": 0.4,
+   "d": 15.4,
+   "y": 0.6,
+   "effect": "paint only: shows the drop",
+   "color": "#ffe14d",
+   "minor": true,
+   "h": 0.14
+  },
+  {
+   "id": "q0b",
+   "label": "Bright rim",
+   "shape": "box",
+   "x": 24.2,
+   "z": -10.25,
+   "w": 0.4,
+   "d": 15.4,
+   "y": 0.6,
+   "effect": "paint only: shows the drop",
+   "color": "#ffe14d",
+   "minor": true,
+   "h": 0.14
+  },
+  {
+   "id": "o1a",
+   "label": "Bright rim",
+   "shape": "box",
+   "x": -19.8,
+   "z": -10.25,
+   "w": 0.4,
+   "d": 15.4,
+   "y": 0,
+   "effect": "paint only: shows the drop",
+   "color": "#ffe14d",
+   "minor": true,
+   "h": 0.14
+  },
+  {
+   "id": "o1b",
+   "label": "Bright rim",
+   "shape": "box",
+   "x": 19.8,
+   "z": 10.25,
+   "w": 0.4,
+   "d": 15.4,
+   "y": 0,
+   "effect": "paint only: shows the drop",
+   "color": "#ffe14d",
+   "minor": true,
+   "h": 0.14
+  },
+  {
+   "id": "q1a",
+   "label": "Bright rim",
+   "shape": "box",
+   "x": -19.8,
+   "z": 10.25,
+   "w": 0.4,
+   "d": 15.4,
+   "y": 0,
+   "effect": "paint only: shows the drop",
+   "color": "#ffe14d",
+   "minor": true,
+   "h": 0.14
+  },
+  {
+   "id": "q1b",
+   "label": "Bright rim",
+   "shape": "box",
+   "x": 19.8,
+   "z": -10.25,
+   "w": 0.4,
+   "d": 15.4,
+   "y": 0,
+   "effect": "paint only: shows the drop",
+   "color": "#ffe14d",
+   "minor": true,
+   "h": 0.14
+  },
+  {
+   "id": "pipe_na",
+   "label": "Brass gas pipe",
+   "shape": "box",
+   "x": -22.2,
+   "z": -12.5,
+   "w": 4.5,
+   "d": 0.3,
+   "y": 0.3,
+   "effect": "glows from the knob to its row: too thin to walk on",
+   "color": "#ffc23a",
+   "minor": true,
+   "h": 0.14
+  },
+  {
+   "id": "pipe_nb",
+   "label": "Brass gas pipe",
+   "shape": "box",
+   "x": 22.2,
+   "z": 12.5,
+   "w": 4.5,
+   "d": 0.3,
+   "y": 0.3,
+   "effect": "glows from the knob to its row: too thin to walk on",
+   "color": "#ffc23a",
+   "minor": true,
+   "h": 0.14
+  },
+  {
+   "id": "pipe_sa",
+   "label": "Brass gas pipe",
+   "shape": "box",
+   "x": -22.2,
+   "z": 12.5,
+   "w": 4.5,
+   "d": 0.3,
+   "y": 0.3,
+   "effect": "glows from the knob to its row: too thin to walk on",
+   "color": "#ffc23a",
+   "minor": true,
+   "h": 0.14
+  },
+  {
+   "id": "pipe_sb",
+   "label": "Brass gas pipe",
+   "shape": "box",
+   "x": 22.2,
+   "z": -12.5,
+   "w": 4.5,
+   "d": 0.3,
+   "y": 0.3,
+   "effect": "glows from the knob to its row: too thin to walk on",
+   "color": "#ffc23a",
+   "minor": true,
+   "h": 0.14
+  },
+  {
+   "id": "pipe_ma",
+   "label": "Brass gas pipe",
+   "shape": "box",
+   "x": -24.5,
+   "z": 2.6,
+   "w": 0.3,
+   "d": 1.6,
+   "y": 0.6,
+   "effect": "glows from the knob to its row: too thin to walk on",
+   "color": "#ffc23a",
+   "minor": true,
+   "h": 0.14
+  },
+  {
+   "id": "pipe_mb",
+   "label": "Brass gas pipe",
+   "shape": "box",
+   "x": 24.5,
+   "z": -2.6,
+   "w": 0.3,
+   "d": 1.6,
+   "y": 0.6,
+   "effect": "glows from the knob to its row: too thin to walk on",
+   "color": "#ffc23a",
+   "minor": true,
+   "h": 0.14
+  },
+  {
+   "id": "pipe_ka",
+   "label": "Brass gas pipe",
+   "shape": "box",
+   "x": -22.2,
+   "z": 2,
+   "w": 4.6,
+   "d": 0.3,
+   "y": 0.35,
+   "effect": "glows from the knob to its row: too thin to walk on",
+   "color": "#ffc23a",
+   "minor": true,
+   "h": 0.14
+  },
+  {
+   "id": "pipe_kb",
+   "label": "Brass gas pipe",
+   "shape": "box",
+   "x": 22.2,
+   "z": -2,
+   "w": 4.6,
+   "d": 0.3,
+   "y": 0.35,
+   "effect": "glows from the knob to its row: too thin to walk on",
+   "color": "#ffc23a",
+   "minor": true,
+   "h": 0.14
+  },
+  {
+   "id": "bar0a",
+   "label": "Grill bar",
+   "shape": "box",
+   "x": 0,
+   "z": -5.2,
+   "w": 39.4,
+   "d": 0.3,
+   "y": 0,
+   "effect": "looks only: iron bars",
+   "color": "#2e3238",
+   "minor": true,
+   "h": 0.04
+  },
+  {
+   "id": "bar0b",
+   "label": "Grill bar",
+   "shape": "box",
+   "x": 0,
+   "z": 5.2,
+   "w": 39.4,
+   "d": 0.3,
+   "y": 0,
+   "effect": "looks only: iron bars",
+   "color": "#2e3238",
+   "minor": true,
+   "h": 0.04
+  },
+  {
+   "id": "bar1a",
+   "label": "Grill bar",
+   "shape": "box",
+   "x": 0,
+   "z": -6.25,
+   "w": 39.4,
+   "d": 0.3,
+   "y": 0,
+   "effect": "looks only: iron bars",
+   "color": "#2e3238",
+   "minor": true,
+   "h": 0.04
+  },
+  {
+   "id": "bar1b",
+   "label": "Grill bar",
+   "shape": "box",
+   "x": 0,
+   "z": 6.25,
+   "w": 39.4,
+   "d": 0.3,
+   "y": 0,
+   "effect": "looks only: iron bars",
+   "color": "#2e3238",
+   "minor": true,
+   "h": 0.04
+  },
+  {
+   "id": "bar2a",
+   "label": "Grill bar",
+   "shape": "box",
+   "x": 0,
+   "z": -7.3,
+   "w": 39.4,
+   "d": 0.3,
+   "y": 0,
+   "effect": "looks only: iron bars",
+   "color": "#2e3238",
+   "minor": true,
+   "h": 0.04
+  },
+  {
+   "id": "bar2b",
+   "label": "Grill bar",
+   "shape": "box",
+   "x": 0,
+   "z": 7.3,
+   "w": 39.4,
+   "d": 0.3,
+   "y": 0,
+   "effect": "looks only: iron bars",
+   "color": "#2e3238",
+   "minor": true,
+   "h": 0.04
+  },
+  {
+   "id": "grease0a",
+   "label": "Grease spot",
+   "shape": "cyl",
+   "x": -8,
+   "z": -5.6,
+   "r": 1.1,
+   "y": 0.02,
+   "effect": "looks only: a shiny spot",
+   "color": "#7a5a2c",
+   "minor": true,
+   "h": 0.03
+  },
+  {
+   "id": "grease0b",
+   "label": "Grease spot",
+   "shape": "cyl",
+   "x": 8,
+   "z": 5.6,
+   "r": 1.1,
+   "y": 0.02,
+   "effect": "looks only: a shiny spot",
+   "color": "#7a5a2c",
+   "minor": true,
+   "h": 0.03
+  },
+  {
+   "id": "grease1a",
+   "label": "Grease spot",
+   "shape": "cyl",
+   "x": 18,
+   "z": -5.5,
+   "r": 0.8,
+   "y": 0.02,
+   "effect": "looks only: a shiny spot",
+   "color": "#7a5a2c",
+   "minor": true,
+   "h": 0.03
+  },
+  {
+   "id": "grease1b",
+   "label": "Grease spot",
+   "shape": "cyl",
+   "x": -18,
+   "z": 5.5,
+   "r": 0.8,
+   "y": 0.02,
+   "effect": "looks only: a shiny spot",
+   "color": "#7a5a2c",
+   "minor": true,
+   "h": 0.03
+  },
+  {
+   "id": "grease2a",
+   "label": "Grease spot",
+   "shape": "cyl",
+   "x": -6.8,
+   "z": 2,
+   "r": 0.9,
+   "y": 0.02,
+   "effect": "looks only: a shiny spot",
+   "color": "#7a5a2c",
+   "minor": true,
+   "h": 0.03
+  },
+  {
+   "id": "grease2b",
+   "label": "Grease spot",
+   "shape": "cyl",
+   "x": 6.8,
+   "z": -2,
+   "r": 0.9,
+   "y": 0.02,
+   "effect": "looks only: a shiny spot",
+   "color": "#7a5a2c",
+   "minor": true,
+   "h": 0.03
+  },
+  {
+   "id": "mark_ra",
+   "label": "Flame mark",
+   "shape": "cyl",
+   "x": 5,
+   "z": -19.2,
+   "r": 0.9,
+   "y": 1.2,
+   "effect": "paint only, a little flame: throw over the fire from here",
+   "color": "#ff7a2a",
+   "minor": true,
+   "h": 0.05
+  },
+  {
+   "id": "mark_rb",
+   "label": "Flame mark",
+   "shape": "cyl",
+   "x": -5,
+   "z": 19.2,
+   "r": 0.9,
+   "y": 1.2,
+   "effect": "paint only, a little flame: throw over the fire from here",
+   "color": "#ff7a2a",
+   "minor": true,
+   "h": 0.05
+  },
+  {
+   "id": "mark_la",
+   "label": "Flame mark",
+   "shape": "cyl",
+   "x": -3,
+   "z": -6.25,
+   "r": 0.9,
+   "y": 0,
+   "effect": "paint only, a little flame: throw over the fire from here",
+   "color": "#ff7a2a",
+   "minor": true,
+   "h": 0.05
+  },
+  {
+   "id": "mark_lb",
+   "label": "Flame mark",
+   "shape": "cyl",
+   "x": 3,
+   "z": 6.25,
+   "r": 0.9,
+   "y": 0,
+   "effect": "paint only, a little flame: throw over the fire from here",
+   "color": "#ff7a2a",
+   "minor": true,
+   "h": 0.05
+  },
+  {
+   "id": "pit1a",
+   "label": "Coal pit",
+   "shape": "box",
+   "x": -22,
+   "z": -10.25,
+   "w": 4,
+   "d": 15.4,
+   "y": -1,
+   "effect": "a fall: out. Black, with a few embers 8 m down",
+   "color": "#050304",
+   "h": 0.1,
+   "minor": false
+  },
+  {
+   "id": "pit1b",
+   "label": "Coal pit",
+   "shape": "box",
+   "x": 22,
+   "z": 10.25,
+   "w": 4,
+   "d": 15.4,
+   "y": -1,
+   "effect": "a fall: out. Black, with a few embers 8 m down",
+   "color": "#050304",
+   "h": 0.1,
+   "minor": false
+  },
+  {
+   "id": "deep1a",
+   "label": "Coal pit floor",
+   "shape": "box",
+   "x": -22,
+   "z": -10.25,
+   "w": 4,
+   "d": 15.4,
+   "y": -8,
+   "effect": "where the embers lie (looks only, you are out at -7)",
+   "color": "#0a0304",
+   "minor": true
+  },
+  {
+   "id": "deep1b",
+   "label": "Coal pit floor",
+   "shape": "box",
+   "x": 22,
+   "z": 10.25,
+   "w": 4,
+   "d": 15.4,
+   "y": -8,
+   "effect": "where the embers lie (looks only, you are out at -7)",
+   "color": "#0a0304",
+   "minor": true
+  },
+  {
+   "id": "pit2a",
+   "label": "Coal pit",
+   "shape": "box",
+   "x": -22,
+   "z": 10.25,
+   "w": 4,
+   "d": 15.4,
+   "y": -1,
+   "effect": "a fall: out. Black, with a few embers 8 m down",
+   "color": "#050304",
+   "h": 0.1,
+   "minor": true
+  },
+  {
+   "id": "pit2b",
+   "label": "Coal pit",
+   "shape": "box",
+   "x": 22,
+   "z": -10.25,
+   "w": 4,
+   "d": 15.4,
+   "y": -1,
+   "effect": "a fall: out. Black, with a few embers 8 m down",
+   "color": "#050304",
+   "h": 0.1,
+   "minor": true
+  },
+  {
+   "id": "deep2a",
+   "label": "Coal pit floor",
+   "shape": "box",
+   "x": -22,
+   "z": 10.25,
+   "w": 4,
+   "d": 15.4,
+   "y": -8,
+   "effect": "where the embers lie (looks only, you are out at -7)",
+   "color": "#0a0304",
+   "minor": true
+  },
+  {
+   "id": "deep2b",
+   "label": "Coal pit floor",
+   "shape": "box",
+   "x": 22,
+   "z": -10.25,
+   "w": 4,
+   "d": 15.4,
+   "y": -8,
+   "effect": "where the embers lie (looks only, you are out at -7)",
+   "color": "#0a0304",
+   "minor": true
+  },
+  {
+   "id": "leta",
+   "label": "Lettuce basket",
+   "shape": "cyl",
+   "x": -33.7,
+   "z": 9.3,
+   "r": 1.65,
+   "y": 0.6,
+   "effect": "soft leaves: walk in, they only hide you",
+   "color": "#5cd048",
+   "h": 2.2
+  },
+  {
+   "id": "letb",
+   "label": "Lettuce basket",
+   "shape": "cyl",
+   "x": 33.7,
+   "z": -9.3,
+   "r": 1.65,
+   "y": 0.6,
+   "effect": "soft leaves: walk in, they only hide you",
+   "color": "#5cd048",
+   "h": 2.2
+  },
+  {
+   "id": "herba",
+   "label": "Herb bunch",
+   "shape": "cyl",
+   "x": 16.4,
+   "z": -21.7,
+   "r": 1.6,
+   "y": 1.2,
+   "effect": "soft leaves: walk in, they only hide you",
+   "color": "#2f9a4a",
+   "h": 2.1
+  },
+  {
+   "id": "herbb",
+   "label": "Herb bunch",
+   "shape": "cyl",
+   "x": -16.4,
+   "z": 21.7,
+   "r": 1.6,
+   "y": 1.2,
+   "effect": "soft leaves: walk in, they only hide you",
+   "color": "#2f9a4a",
+   "h": 2.1
+  }
+ ],
+ "links": [],
+ "states": [],
+ "gimmick": {
+  "name": "Pick the Row",
+  "what": "Three rows of grill plates: pale Steel Row (one dot), orange Copper Row (two dots), black Iron Row (three dots). Each row has a knob of its own metal at both its ends, on the side decks. Hit a knob with any food, or stand on it for half a second: 2 seconds later that row burns for 5 seconds. Bare metal burns; standing on top of the meat, tofu, peppers or corn is safe. On Steel Row and Iron Row the flames also close the gap between the plates on the side of the knob you hit: the row becomes a wall with one way through, the gap on the far side. Copper Row heats its two plates and the two warming racks over them; the stone in the middle is always cool. Food that flies through the flames comes out sizzling with a bright trail: it hits 20% harder and sets its target alight for a moment. Ice thrown on a hot plate puts that one plate (and the gap beside it) out and fills it with steam for 3 seconds: nobody can see who is inside. Nothing solid moves, so there are no other states.",
+  "trigger": "hit with food or stand on it: six knobs, one at each end of each row",
+  "parts": [
+   "hot_nw",
+   "hot_nc",
+   "hot_ne",
+   "gate_nw",
+   "gate_ne",
+   "hot_mw",
+   "hot_me",
+   "hot_sw",
+   "hot_sc",
+   "hot_se",
+   "gate_sw",
+   "gate_se",
+   "hot_rw",
+   "hot_re",
+   "sw_nw",
+   "sw_ne",
+   "sw_mw",
+   "sw_me",
+   "sw_sw",
+   "sw_se",
+   "knw",
+   "kne",
+   "kmw",
+   "kme",
+   "ksw",
+   "kse"
+  ],
+  "timetable": {
+   "first": 3,
+   "warn": 2,
+   "on": 5,
+   "off": 10,
+   "note": "Knobs wake up at 3 s, so nothing burns before 5 s. Each row rests on its own: 10 s after its flames end, while the other two stay ready. Another row can be lit as soon as the first one burns; never more than two rows burn at once. During a 2 s warning one hit on a knob of another row steals the gas, once: the warning starts again for the new row and the old row needs no rest. Room for 5 to 6 fires before the soap has eaten the outer rows at about 31 s."
+  },
+  "telegraph": "The chosen knob clunks round and its dots light up; the brass gas pipe glows from the knob to the row; a thick moving outline shows the exact plates, the gap that will close (with crossed bars in it) and, for Copper Row, the racks. The meat starts to jump, drops of fat hiss, and a rising gas sound runs for 2 s. Then flames: bright and solid to 1 m (that is what hurts feet), thin orange heat haze on top up to 2.5 m (that is what lights food). A burning row crackles, an ending one gives a long hiss. A resting knob folds its dots in and smokes until it is ready.",
+  "advantage": [
+   "Fire wall: light the row between you and a chaser from the knob on his side. His gap shuts, and you wait at mid range (8 to 15 m) at the only one left.",
+   "Flaming shot: throw a chili or carrot ACROSS a burning row, from the flame mark on the rail or in the long lane. It leaves a bright trail, hits 20% harder and burns, at 12 to 25 m.",
+   "Smoke out a sniper: the copper knob heats the rack under his feet, so a brawler below gets him at short range as he jumps down.",
+   "The heist: ice on the middle plate of a burning row. Walk in through the steam, take the pineapple unseen while everybody waits outside.",
+   "Steal the gas: when somebody lights a row, hit a knob of another row within 2 seconds. Now the row he trusted is the hot one."
+  ],
+  "counter": "You have 2 seconds to get off, food to stand on within a jump on every plate of Steel and Iron Row (a burger on Copper Row), and cold lanes on both sides. One gap always stays open, the one far from the knob. Steal the gas with another knob, or throw ice for a door of your own. Knobs are in view of the whole row.",
+  "risk": "The flames hurt you too. To light a row you stand at its end in the open, or spend a food on the knob, and everybody hears which knob clicked. Your own side is the side that closes. That row then rests for 10 s, and whoever stands ready at another knob has the next fire.",
+  "online": "One small message per knob hit: row number, side, round clock time. The host takes the first hit (and at most one steal per warning), sends row, side and start time; every game works out warning, fire, gap and rest from the clock. Ice sends the plate number with its own landing message.",
+  "fallback": "With the gas off it is still a full map: a grid of lanes, two decks over coal pits, racks, skewers and tongs as high roads, sauce alleys, and the knobs are low cover.",
+  "numbers": {
+   "hot_damage_per_second": 14,
+   "most_damage_per_burn": 55,
+   "afterburn": "2 s, 4 a second, counted inside the 55",
+   "flames_hurt_feet_below": 1,
+   "food_is_lit_below": 2.5,
+   "heat_haze_height": 2.5,
+   "warn": 2,
+   "burn": 5,
+   "rest_per_row": 10,
+   "rows_burning_at_once": 2,
+   "gap_closed": "1 of 2, on the side of the knob that was hit",
+   "steals_per_warning": 1,
+   "stand_time": 0.5,
+   "knob_hit_radius": 1.7,
+   "sizzle_damage": "+20%",
+   "sizzle_burn": "2 s, 4 a second; a chili burns 2 s longer instead",
+   "sizzle_trail": "bright orange sparks for the rest of its flight, 1 s to fade",
+   "ice_cools": "one plate and the gap beside it, for the rest of the burn",
+   "steam_seconds": 3,
+   "steam_radius": 4.5,
+   "share_of_floor_hot": "about 10% a row, 20% with two rows"
+  }
+ },
+ "spawns4": [
+  [
+   -28.6,
+   -20.6,
+   1.2
+  ],
+  [
+   28.6,
+   20.6,
+   1.2
+  ],
+  [
+   -28.6,
+   20.6,
+   1.2
+  ],
+  [
+   28.6,
+   -20.6,
+   1.2
+  ]
+ ],
+ "spawns2": [
+  [
+   -28.6,
+   -20.6,
+   1.2
+  ],
+  [
+   28.6,
+   20.6,
+   1.2
+  ]
+ ],
+ "food": [
+  {
+   "id": "home1",
+   "x": -24.6,
+   "z": -19.8,
+   "y": 1.2,
+   "tier": "common",
+   "refill": 8,
+   "why": "first throw, a few steps from each start"
+  },
+  {
+   "id": "home2",
+   "x": 24.6,
+   "z": 19.8,
+   "y": 1.2,
+   "tier": "common",
+   "refill": 8,
+   "why": "first throw, a few steps from each start"
+  },
+  {
+   "id": "home3",
+   "x": -24.6,
+   "z": 19.8,
+   "y": 1.2,
+   "tier": "common",
+   "refill": 8,
+   "why": "first throw, a few steps from each start"
+  },
+  {
+   "id": "home4",
+   "x": 24.6,
+   "z": -19.8,
+   "y": 1.2,
+   "tier": "common",
+   "refill": 8,
+   "why": "first throw, a few steps from each start"
+  },
+  {
+   "id": "knobfood1",
+   "x": -28.2,
+   "z": -14.2,
+   "y": 0.6,
+   "tier": "common",
+   "refill": 8,
+   "only": [
+    "tomato",
+    "blueberry",
+    "banana",
+    "carrot",
+    "grapes",
+    "cookie"
+   ],
+   "why": "ammunition beside the outer knobs"
+  },
+  {
+   "id": "knobfood2",
+   "x": 28.2,
+   "z": 14.2,
+   "y": 0.6,
+   "tier": "common",
+   "refill": 8,
+   "only": [
+    "tomato",
+    "blueberry",
+    "banana",
+    "carrot",
+    "grapes",
+    "cookie"
+   ],
+   "why": "ammunition beside the outer knobs"
+  },
+  {
+   "id": "knobfood3",
+   "x": -28.2,
+   "z": 14.2,
+   "y": 0.6,
+   "tier": "common",
+   "refill": 8,
+   "only": [
+    "tomato",
+    "blueberry",
+    "banana",
+    "carrot",
+    "grapes",
+    "cookie"
+   ],
+   "why": "ammunition beside the outer knobs"
+  },
+  {
+   "id": "knobfood4",
+   "x": 28.2,
+   "z": -14.2,
+   "y": 0.6,
+   "tier": "common",
+   "refill": 8,
+   "only": [
+    "tomato",
+    "blueberry",
+    "banana",
+    "carrot",
+    "grapes",
+    "cookie"
+   ],
+   "why": "ammunition beside the outer knobs"
+  },
+  {
+   "id": "lane1",
+   "x": -14.5,
+   "z": -9.5,
+   "y": 0.1,
+   "tier": "common",
+   "refill": 9,
+   "only": [
+    "chili",
+    "carrot",
+    "tomato",
+    "soda",
+    "ice"
+   ],
+   "why": "things worth throwing across the flames; they lie ON the corner plates, so you go onto the metal for them"
+  },
+  {
+   "id": "lane2",
+   "x": 14.5,
+   "z": 9.5,
+   "y": 0.1,
+   "tier": "common",
+   "refill": 9,
+   "only": [
+    "chili",
+    "carrot",
+    "tomato",
+    "soda",
+    "ice"
+   ],
+   "why": "things worth throwing across the flames; they lie ON the corner plates, so you go onto the metal for them"
+  },
+  {
+   "id": "lane3",
+   "x": -14.5,
+   "z": 9.5,
+   "y": 0.1,
+   "tier": "common",
+   "refill": 9,
+   "only": [
+    "chili",
+    "carrot",
+    "tomato",
+    "soda",
+    "ice"
+   ],
+   "why": "things worth throwing across the flames; they lie ON the corner plates, so you go onto the metal for them"
+  },
+  {
+   "id": "lane4",
+   "x": 14.5,
+   "z": -9.5,
+   "y": 0.1,
+   "tier": "common",
+   "refill": 9,
+   "only": [
+    "chili",
+    "carrot",
+    "tomato",
+    "soda",
+    "ice"
+   ],
+   "why": "things worth throwing across the flames; they lie ON the corner plates, so you go onto the metal for them"
+  },
+  {
+   "id": "rackf1",
+   "x": -15,
+   "z": -1,
+   "y": 3.8,
+   "tier": "common",
+   "refill": 12,
+   "only": [
+    "carrot",
+    "tomato"
+   ],
+   "why": "a sniper can restock, but the rack can be heated (not there with two players)"
+  },
+  {
+   "id": "rackf2",
+   "x": 15,
+   "z": 1,
+   "y": 3.8,
+   "tier": "common",
+   "refill": 12,
+   "only": [
+    "carrot",
+    "tomato"
+   ],
+   "why": "a sniper can restock, but the rack can be heated (not there with two players)"
+  },
+  {
+   "id": "cool1",
+   "x": -6.6,
+   "z": -0.5,
+   "y": 0,
+   "tier": "common",
+   "refill": 9,
+   "only": [
+    "ice",
+    "jelly",
+    "cheese"
+   ],
+   "why": "cold food between the hot plates"
+  },
+  {
+   "id": "cool2",
+   "x": 6.6,
+   "z": 0.5,
+   "y": 0,
+   "tier": "common",
+   "refill": 9,
+   "only": [
+    "ice",
+    "jelly",
+    "cheese"
+   ],
+   "why": "cold food between the hot plates"
+  },
+  {
+   "id": "sizzle1",
+   "x": 0,
+   "z": -12.5,
+   "y": 0.1,
+   "tier": "power",
+   "refill": 14,
+   "only": [
+    "pineapple",
+    "watermelon"
+   ],
+   "why": "the prize lies on hot metal: look at the knobs first"
+  },
+  {
+   "id": "sizzle2",
+   "x": 0,
+   "z": 12.5,
+   "y": 0.1,
+   "tier": "power",
+   "refill": 14,
+   "only": [
+    "pineapple",
+    "watermelon"
+   ],
+   "why": "the prize lies on hot metal: look at the knobs first"
+  },
+  {
+   "id": "feast1",
+   "x": 0,
+   "z": 0,
+   "y": 0.1,
+   "tier": "power",
+   "refill": 20,
+   "only": [
+    "cucumber",
+    "watermelon",
+    "chili"
+   ],
+   "why": "the same run for everybody"
+  },
+  {
+   "id": "box1",
+   "x": 0,
+   "z": -27,
+   "y": 1.2,
+   "tier": "utensil",
+   "refill": 22,
+   "why": "under the stands, behind the cloth"
+  },
+  {
+   "id": "box2",
+   "x": 0,
+   "z": 27,
+   "y": 1.2,
+   "tier": "utensil",
+   "refill": 22,
+   "why": "under the stands, behind the cloth"
+  },
+  {
+   "id": "cross1",
+   "x": -29.4,
+   "z": 0.4,
+   "y": 0.6,
+   "tier": "heal",
+   "refill": 20,
+   "why": "beside the copper knob, in the open"
+  },
+  {
+   "id": "cross2",
+   "x": 29.4,
+   "z": -0.4,
+   "y": 0.6,
+   "tier": "heal",
+   "refill": 20,
+   "why": "beside the copper knob, in the open"
+  }
+ ],
+ "foodWeights": {
+  "tomato": 14,
+  "chili": 12,
+  "ice": 12,
+  "carrot": 10,
+  "banana": 9,
+  "blueberry": 8,
+  "soda": 7,
+  "cheese": 7,
+  "grapes": 6,
+  "jelly": 5,
+  "cookie": 3,
+  "watermelon": 3,
+  "pineapple": 2,
+  "cucumber": 2
+ },
+ "featuredFoods": [
+  {
+   "food": "chili",
+   "why": "The fire food on the fire map: it homes, and thrown across a burning row it comes out sizzling and burns 2 s longer."
+  },
+  {
+   "food": "ice",
+   "why": "Puts out one hot plate and fills it with steam: your own door through a wall of fire, and a way to the prize unseen."
+  },
+  {
+   "food": "jelly",
+   "why": "Holds feet for a moment on a plate that is about to burn, or in the one gap that is left."
+  }
+ ],
+ "utensils": [
+  "spatula",
+  "blow-torch",
+  "deep-fryer",
+  "pan",
+  "knife",
+  "ice-cream-machine"
+ ],
+ "spots": {
+  "hide": [
+   {
+    "label": "Inside the red bento box",
+    "at": [
+     -29.5,
+     -5.6,
+     0.6
+    ],
+    "why": "lacquer walls and a lid; open at both ends; a splash or bounce at either end reaches in"
+   },
+   {
+    "label": "Inside the blue bento box",
+    "at": [
+     29.5,
+     5.6,
+     0.6
+    ],
+    "why": "the same on the other deck, facing the other way"
+   },
+   {
+    "label": "Under the kettle stand",
+    "at": [
+     2.6,
+     -26.8,
+     1.2
+    ],
+    "why": "the cloth hides you from the grill; open left and right; the soap gets here early"
+   },
+   {
+    "label": "Under the bottle crate",
+    "at": [
+     -2.6,
+     26.8,
+     1.2
+    ],
+    "why": "the crate slats hide you; two ways out, and everyone wants the utensil"
+   },
+   {
+    "label": "Left lettuce basket",
+    "at": [
+     -33.7,
+     9.3,
+     0.6
+    ],
+    "soft": true,
+    "why": "in the alley behind the sauce rack: peek through the slits at the iron knob; open at both ends of the alley"
+   },
+   {
+    "label": "Right lettuce basket",
+    "at": [
+     33.7,
+     -9.3,
+     0.6
+    ],
+    "soft": true,
+    "why": "the same behind the other sauce rack, watching the steel knob"
+   },
+   {
+    "label": "Back herb bunch",
+    "at": [
+     16.4,
+     -21.7,
+     1.2
+    ],
+    "soft": true,
+    "why": "between the specials card and the lemon crates: jump out on whoever runs along the rail"
+   },
+   {
+    "label": "Front herb bunch",
+    "at": [
+     -16.4,
+     21.7,
+     1.2
+    ],
+    "soft": true,
+    "why": "the same on the front rail"
+   }
+  ],
+  "run": [
+   {
+    "label": "Frame run",
+    "path": [
+     [
+      -26.5,
+      -20.9,
+      1.2
+     ],
+     [
+      -26,
+      -16.8,
+      0.6
+     ],
+     [
+      -28.2,
+      -12.4,
+      0.6
+     ],
+     [
+      -25.5,
+      -9,
+      0.6
+     ],
+     [
+      -25.5,
+      -3,
+      0.6
+     ],
+     [
+      -27.8,
+      0,
+      0.6
+     ],
+     [
+      -31,
+      4.2,
+      0.6
+     ],
+     [
+      -33.8,
+      6.5,
+      0.6
+     ],
+     [
+      -33.8,
+      12.5,
+      0.6
+     ],
+     [
+      -31,
+      14.3,
+      0.6
+     ],
+     [
+      -26.5,
+      15.2,
+      0.6
+     ],
+     [
+      -25.5,
+      19.9,
+      1.2
+     ],
+     [
+      -21.8,
+      19.6,
+      1.2
+     ],
+     [
+      -18,
+      18.7,
+      1.2
+     ],
+     [
+      -14,
+      18.5,
+      1.2
+     ],
+     [
+      -9.5,
+      19.8,
+      1.2
+     ],
+     [
+      0,
+      20.4,
+      1.2
+     ],
+     [
+      8,
+      20,
+      1.2
+     ],
+     [
+      11,
+      17.4,
+      0.6
+     ],
+     [
+      15,
+      17.4,
+      0.6
+     ],
+     [
+      18,
+      19.4,
+      1.2
+     ],
+     [
+      22,
+      19.6,
+      1.2
+     ],
+     [
+      26,
+      20.6,
+      1.2
+     ]
+    ],
+    "why": "round the frame: crockery stairs, bento box, under the skewers, behind the sauce rack and weaving between the cards; the other half is the same after a half-turn"
+   },
+   {
+    "label": "Ember loop",
+    "path": [
+     [
+      -7,
+      -6.25,
+      0
+     ],
+     [
+      -14,
+      -5.2,
+      0
+     ],
+     [
+      -18.8,
+      -5.2,
+      0
+     ],
+     [
+      -20,
+      -2,
+      0
+     ],
+     [
+      -22,
+      0,
+      0.3
+     ],
+     [
+      -20,
+      2,
+      0
+     ],
+     [
+      -18.8,
+      5.2,
+      0
+     ],
+     [
+      -14,
+      5.6,
+      0
+     ],
+     [
+      -7,
+      6.25,
+      0
+     ],
+     [
+      7,
+      6.25,
+      0
+     ],
+     [
+      14,
+      5.2,
+      0
+     ],
+     [
+      18.8,
+      5.2,
+      0
+     ],
+     [
+      20,
+      2,
+      0
+     ],
+     [
+      22,
+      0,
+      0.3
+     ],
+     [
+      20,
+      -2,
+      0
+     ],
+     [
+      18.8,
+      -5.2,
+      0
+     ],
+     [
+      14,
+      -5.6,
+      0
+     ],
+     [
+      7,
+      -6.25,
+      0
+     ],
+     [
+      -7,
+      -6.25,
+      0
+     ]
+    ],
+    "why": "both long lanes joined over the spatula bridges, close past the racks and under the skewers; four side lanes to slip into"
+   },
+   {
+    "label": "Under the racks",
+    "path": [
+     [
+      -25.4,
+      -1.6,
+      0.6
+     ],
+     [
+      -22,
+      -1.4,
+      0.3
+     ],
+     [
+      -15,
+      -1.3,
+      0.1
+     ],
+     [
+      -10,
+      -0.1,
+      0.1
+     ],
+     [
+      -7,
+      0,
+      0
+     ],
+     [
+      0,
+      1,
+      0.1
+     ],
+     [
+      7,
+      0,
+      0
+     ],
+     [
+      10,
+      0.1,
+      0.1
+     ],
+     [
+      15,
+      1.3,
+      0.1
+     ],
+     [
+      22,
+      1.4,
+      0.3
+     ],
+     [
+      25.4,
+      1.6,
+      0.6
+     ]
+    ],
+    "why": "straight through the middle, under both racks: fastest, and Copper Row can light it"
+   }
+  ],
+  "snipe": [
+   {
+    "label": "Kettle ledge",
+    "at": [
+     -4,
+     -25,
+     4.6
+    ],
+    "ways_up": "tea tin on the left, cup stack on the right, or one big jump from the rail",
+    "beaten_by": "the paper fan cuts away part of your view, and hides whoever comes over the kettle from the other seat"
+   },
+   {
+    "label": "Crate ledge",
+    "at": [
+     4,
+     25,
+     4.6
+    ],
+    "ways_up": "ketchup pots, mustard pot, or one big jump from the rail",
+    "beaten_by": "the same from the other end; the kettle ledge looks back at you"
+   },
+   {
+    "label": "Left warming rack",
+    "at": [
+     -13,
+     0,
+     3.8
+    ],
+    "ways_up": "skewer bridge, long tongs, burger stack, or a jump from a lane",
+    "beaten_by": "the copper knob heats it; the napkin screen and the tray leave you two narrow views, people come up on the side you do not watch"
+   },
+   {
+    "label": "Right warming rack",
+    "at": [
+     13,
+     0,
+     3.8
+    ],
+    "ways_up": "skewer bridge, long tongs, burger stack, or a jump from a lane",
+    "beaten_by": "the copper knob, or somebody under it"
+   }
+  ],
+  "jump": [
+   {
+    "label": "Skewer walk",
+    "path": [
+     [
+      -30.9,
+      -12.4,
+      1.8
+     ],
+     [
+      -30.9,
+      -10,
+      2.8
+     ],
+     [
+      -29.5,
+      -6,
+      4
+     ],
+     [
+      -26.5,
+      -3.3,
+      3.7
+     ],
+     [
+      -20,
+      -3.3,
+      3.7
+     ],
+     [
+      -15,
+      1,
+      3.8
+     ],
+     [
+      -10,
+      2.5,
+      3.2
+     ],
+     [
+      -7,
+      0,
+      0
+     ]
+    ],
+    "leads_to": "crockery stairs, bento lid, over the coals on the skewers to the rack, then down by the burger to the cool stone"
+   },
+   {
+    "label": "Meat ladder, Steel Row",
+    "path": [
+     [
+      -16.3,
+      -13.8,
+      1.3
+     ],
+     [
+      -11.6,
+      -9.7,
+      4
+     ],
+     [
+      -3.2,
+      -13.1,
+      3.1
+     ],
+     [
+      4.1,
+      -10.3,
+      2.9
+     ],
+     [
+      10.9,
+      -14.2,
+      3.6
+     ],
+     [
+      15.3,
+      -12.1,
+      3.1
+     ]
+    ],
+    "leads_to": "across a burning row without touching metal, past the prize between sausages and corn"
+   },
+   {
+    "label": "Meat ladder, Iron Row",
+    "path": [
+     [
+      16.3,
+      13.8,
+      1.3
+     ],
+     [
+      11.6,
+      9.7,
+      4
+     ],
+     [
+      3.2,
+      13.1,
+      3.1
+     ],
+     [
+      -4.1,
+      10.3,
+      2.9
+     ],
+     [
+      -10.9,
+      14.2,
+      3.6
+     ],
+     [
+      -15.3,
+      12.1,
+      3.1
+     ]
+    ],
+    "leads_to": "the same across Iron Row"
+   },
+   {
+    "label": "Tong walk",
+    "path": [
+     [
+      -19.3,
+      21.2,
+      3.8
+     ],
+     [
+      -18.6,
+      16.5,
+      3.7
+     ],
+     [
+      -18.6,
+      10,
+      3.7
+     ],
+     [
+      -15,
+      1.5,
+      3.8
+     ],
+     [
+      -15.6,
+      -5.5,
+      0
+     ]
+    ],
+    "leads_to": "from the lemon crates over Iron Row to the left rack; the right rack has the same from the back"
+   },
+   {
+    "label": "Kettle climb",
+    "path": [
+     [
+      0.4,
+      -15.9,
+      3.7
+     ],
+     [
+      -4,
+      -20,
+      1.2
+     ],
+     [
+      -7.4,
+      -27.6,
+      2.8
+     ],
+     [
+      -4,
+      -25.6,
+      4.6
+     ],
+     [
+      0,
+      -27.1,
+      7.8
+     ],
+     [
+      4,
+      -25.6,
+      4.6
+     ],
+     [
+      7.4,
+      -26.2,
+      3.2
+     ]
+    ],
+    "leads_to": "one sniper seat, over the top of the kettle to the other seat, and down the cups"
+   }
+  ]
+ },
+ "ranges": {
+  "short": {
+   "where": "Under the warming racks, between rack legs, ribs and burgers; also the sauce alleys and the bento boxes",
+   "from": [
+    -17.5,
+    -1.6,
+    0.1
+   ],
+   "to": [
+    -12.5,
+    -1.2,
+    0.1
+   ],
+   "who_wins": "grapes, cheese, jelly and the spatula: no room to back away",
+   "how_to_beat": "hit the copper knob: everybody has to come out from under the rack; in the alley, come in by the other end"
+  },
+  "mid": {
+   "where": "The cool stone and the cold lanes round it, with the prizes on the plates",
+   "from": [
+    -6.6,
+    -5.6,
+    0
+   ],
+   "to": [
+    6.6,
+    5.6,
+    0
+   ],
+   "who_wins": "tomato, soda, banana and chili over the low onions",
+   "how_to_beat": "come in by another of the four lanes, or put a burning row between you"
+  },
+  "long": {
+   "where": "The two long lanes beside Copper Row, from the coal pit to the far butter block",
+   "from": [
+    -18.5,
+    -6.25,
+    0
+   ],
+   "to": [
+    14,
+    -6.25,
+    0
+   ],
+   "who_wins": "carrot and cucumber, most of all across a burning row",
+   "how_to_beat": "side lanes every 10 m, peppers and tofu beside it, the butter block to come round"
+  }
+ },
+ "soap": {
+  "x": 0,
+  "z": 0,
+  "start": 41,
+  "why": "It ends on the cool stone, which never burns, equally far from every start. The decks go at about 20 s (you can still hit the knobs with food from the grill), the outer rows by about 31 s: the last fight is a clean one."
+ },
+ "callouts": [
+  {
+   "label": "Copper Kettle",
+   "x": 0,
+   "z": -30.8
+  },
+  {
+   "label": "Bottle Crate",
+   "x": 0,
+   "z": 32.2
+  },
+  {
+   "label": "Cool Stone",
+   "x": 0,
+   "z": 3.9
+  },
+  {
+   "label": "Left Rack",
+   "x": -15,
+   "z": -4.6
+  },
+  {
+   "label": "Right Rack",
+   "x": 15,
+   "z": 5.6
+  },
+  {
+   "label": "Steel Row",
+   "x": -7.6,
+   "z": -16.8
+  },
+  {
+   "label": "Iron Row",
+   "x": 7.6,
+   "z": 18
+  },
+  {
+   "label": "Red Bento",
+   "x": -29.3,
+   "z": -1.5
+  },
+  {
+   "label": "Blue Bento",
+   "x": 29,
+   "z": 2.4
+  },
+  {
+   "label": "Coal Pit",
+   "x": -22,
+   "z": -14.8
+  }
+ ],
+ "how_to_win": [
+  "See which knob clicked: pale, copper or black, the row has the same metal.",
+  "Stand on food when the metal burns: steaks, peppers and tofu are safe.",
+  "Throw across the flames: your food comes out sizzling.",
+  "Somebody camping on a rack? Hit a copper knob.",
+  "Keep one ice: it opens a door in the fire, and the steam hides you."
+ ],
+ "a_round": "0 s: four Titans start in the corners of the frame, each grabs a food. 3 s: the knobs wake up. Mia, back left, hits the left steel knob with a tomato. 5 s: Steel Row burns and the left gap shuts; Ben, on his way to the pineapple, jumps onto the sausages and waits. 7 s: from the flame mark on the back rail Mia throws a chili across the fire: it comes out with a bright trail, and Ben has 140 left. 7.5 s: Zoe steps on the right iron knob; from 10 s Iron Row burns, its right gap shut. 10 s: Steel Row goes out, Ben takes the pineapple. 14 s: Leo snipes from the left rack. 16 s: Ben hits a copper knob; Leo sees the rack glow and at 17 s hits the steel knob: too early, it still rests until 20 s and smokes. He jumps down at 18 s, into Ben's pineapple. 21 s: Mia lights Steel Row again, hitting the knob with a banana from the grill, because the soap has the decks. 23 s: fire; Zoe throws ice on the middle plate, walks in through the steam and comes out with the watermelon. 26 s: a soda blast from Ben sends Leo over the edge into the coal pit. 31 s: the soap has the outer rows, all three left are round the stone. 38 s: Zoe rolls her watermelon at Ben and he is out. 45 s: Mia has one tomato, Zoe only grapes; Mia ducks behind the onion, lets her come and wins the point. She keeps what she still carries for the next table.",
+ "two_players": "Starts in opposite corners (A and B). Each row rests 6 s instead of 10, so the two have the gas more often and the grill feels as full as with four. The carrots and tomatoes on the warming racks are not there: a rack is a good seat for a few shots, not for the whole round. Stealing the gas becomes a duel of nerves: each can see what the other holds.",
+ "bots": "They already avoid a warm or hot burner within its radius plus 3 m; that becomes the plate rectangle plus 1.5 m, with the closed gap as one more rectangle. Paths: the grill lanes, bridges, rails and both bridge mouths are 4 m or wider; the decks narrow to about 3 m beside the bento boxes and knobs, where bots keep to the middle line; skewers and tongs (2 m) are for people and hard bots only. Use: if an enemy stands on bare metal of a row and a knob of that row is free within 22 m and in view, 35% (easy) to 75% (hard) throw a cheap food at it. Chased bots take the gap and hit the knob on the chaser's side. If on a rack or plate when a warning starts: nearest lane, hard bots hop onto food instead. With a chili or carrot and a burning row between them and their target, they throw across it. Hard bots steal the gas one time in four when the new row would catch someone. They never fetch a prize in a row that is warning or hot. At 4 s one bot lights a row if nobody has, so new players see it work.",
+ "build_notes": "FIRST: roofs. The engine has no ceilings yet: jumping under a roof pushes you out through the wall, and here that can be over the edge (bento boxes, stands, warming racks). The shared head clamp in actors.js must exist before this map: when the head meets the underside of a floor, stop the upward speed, never push sideways. Then: 1 floors, rails, decks, side shelves, coal pits. 2 racks, skewers, tongs, stands, bento boxes (roofs are thin floors on posts). 3 food on the plates. 4 gimmick: world._burner needs a rectangular shape, a start time set from outside instead of its fixed timetable, a damage rate of its own (14 a second, not 20) and a limit per burn (55). The engine's own burn() lasts 3 s at 4 a second and is renewed every step: count it inside the 55, or the real total is about 67. Use the height of the feet (under 1 m above the plate), so standing on food is safe. onBurner ignores anyone more than 1.2 m off, so each rack gets an entry of its own, started together with its plate. The bots' burner rule in bots.js needs the same rectangle test. 5 knobs as hit targets that take food from any side plus a stand test; the side that was hit chooses the gap. 6 sizzling food: when a flying food crosses a hot rectangle lower than 2.5 m above the plate, set a flag once (+20%, burn, trail). A carrot leaves the hand at about 1.45 m, so a level throw is lit. 7 ice and steam (radius 4.5 m, hides names and arrows too). 8 bots. Engine parts used: burner, burning, ice/water puts fire out, steam as in the stove. New: switchable burner rows, the flag on food. Risky: the crossing test on rapid food (do it per throw, not per berry) and food dropped through the wire racks (they are solid floors, only look like wire). The frame is one pale wood all round; the three rows are three metals, and knob, plate and sign on screen use the same one. Bright yellow strips mark every drop, outside and at the coal pits; the pits are near black, the embers lie 8 m down: whoever falls is out at 7 m, with a puff of sparks. The lamp, grill bars, grease, pipes and flame marks are looks only, without collision. All flames use soft, slow shapes: no flashing. Keep one real light for the burning rows.",
+ "balance_risks": [
+  "The flaming chili or carrot may be too strong with the blow-torch: bonuses do not add up, the bigger one counts.",
+  "Two rows at once may be too much with four busy players: if more than one in five dies by fire, allow one row at a time but keep the separate rests.",
+  "If players ignore the knobs, widen the hit radius from 1.7 to 2.2 m before adding more knobs.",
+  "If the coal pits decide too many rounds, lift the rim strip to 0.4 m or widen the spatula bridges to 7 m.",
+  "The sauce alley could suit campers: if so, let the lettuce shake whenever somebody in it throws."
+ ]
+}

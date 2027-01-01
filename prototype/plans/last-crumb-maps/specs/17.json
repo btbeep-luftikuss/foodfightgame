@@ -1,0 +1,3584 @@
+{
+ "n": 17,
+ "id": "drawer-dash",
+ "name": "Drawer Dash",
+ "setting": "A chef's workbench with six drawers, a knife block and a crock of ladles",
+ "tagline": "Hit a handle: that drawer slides out, the open one slides shut.",
+ "story": "The chef pulled out drawer after drawer looking for one clean spoon, then the phone rang. The bench is all yours, and every handle still works.",
+ "skeleton": "Double comb: a deck with three sliding fingers on each side. Two end wings and two towel rails close it into a figure 8, and a cellar under the deck makes a third loop.",
+ "backdrop": "#4fa3a8",
+ "palette": [
+  "#e9b56f",
+  "#6a4030",
+  "#e6e3e6",
+  "#6fd044",
+  "#ff5c94",
+  "#38b2ff"
+ ],
+ "floors": [
+  {
+   "id": "deck",
+   "label": "Butcher-block deck",
+   "shape": "box",
+   "x": 0.0,
+   "z": 0.0,
+   "w": 30,
+   "d": 10,
+   "y": 0,
+   "thick": 0.35,
+   "color": "#e9b56f",
+   "look": "striped maple"
+  },
+  {
+   "id": "dk_ln",
+   "label": "Deck",
+   "shape": "box",
+   "x": 0.0,
+   "z": -9.5,
+   "w": 41.0,
+   "d": 3,
+   "y": 0,
+   "thick": 0.35,
+   "color": "#e9b56f",
+   "look": "striped maple, red edge band"
+  },
+  {
+   "id": "dk_mn",
+   "label": "Deck",
+   "shape": "box",
+   "x": 0.0,
+   "z": -6.5,
+   "w": 24,
+   "d": 3,
+   "y": 0,
+   "thick": 0.35,
+   "color": "#e9b56f"
+  },
+  {
+   "id": "dk_onw",
+   "label": "Deck",
+   "shape": "box",
+   "x": -17.75,
+   "z": -5.0,
+   "w": 5.5,
+   "d": 6,
+   "y": 0,
+   "thick": 0.35,
+   "color": "#dba057"
+  },
+  {
+   "id": "dk_one",
+   "label": "Deck",
+   "shape": "box",
+   "x": 17.75,
+   "z": -5.0,
+   "w": 5.5,
+   "d": 6,
+   "y": 0,
+   "thick": 0.35,
+   "color": "#dba057"
+  },
+  {
+   "id": "rail_n",
+   "label": "Towel Rail",
+   "shape": "box",
+   "x": 0.0,
+   "z": -21.0,
+   "w": 41.0,
+   "d": 4,
+   "y": 0,
+   "thick": 0.6,
+   "color": "#f2c14e",
+   "look": "flat brass bar along the front of the bench, red edge bands on both sides"
+  },
+  {
+   "id": "dk_ls",
+   "label": "Deck",
+   "shape": "box",
+   "x": 0.0,
+   "z": 9.5,
+   "w": 41.0,
+   "d": 3,
+   "y": 0,
+   "thick": 0.35,
+   "color": "#e9b56f",
+   "look": "striped maple, red edge band"
+  },
+  {
+   "id": "dk_ms",
+   "label": "Deck",
+   "shape": "box",
+   "x": 0.0,
+   "z": 6.5,
+   "w": 24,
+   "d": 3,
+   "y": 0,
+   "thick": 0.35,
+   "color": "#e9b56f"
+  },
+  {
+   "id": "dk_osw",
+   "label": "Deck",
+   "shape": "box",
+   "x": -17.75,
+   "z": 5.0,
+   "w": 5.5,
+   "d": 6,
+   "y": 0,
+   "thick": 0.35,
+   "color": "#dba057"
+  },
+  {
+   "id": "dk_ose",
+   "label": "Deck",
+   "shape": "box",
+   "x": 17.75,
+   "z": 5.0,
+   "w": 5.5,
+   "d": 6,
+   "y": 0,
+   "thick": 0.35,
+   "color": "#dba057"
+  },
+  {
+   "id": "rail_s",
+   "label": "Towel Rail",
+   "shape": "box",
+   "x": 0.0,
+   "z": 21.0,
+   "w": 41.0,
+   "d": 4,
+   "y": 0,
+   "thick": 0.6,
+   "color": "#f2c14e",
+   "look": "flat brass bar along the front of the bench, red edge bands on both sides"
+  },
+  {
+   "id": "wing_w",
+   "label": "Knife End",
+   "shape": "box",
+   "x": -26.75,
+   "z": 0.0,
+   "w": 12.5,
+   "d": 46,
+   "y": 0,
+   "thick": 4.2,
+   "color": "#6a4030",
+   "look": "dark walnut cupboard top, red edge band"
+  },
+  {
+   "id": "wing_e",
+   "label": "Crock End",
+   "shape": "box",
+   "x": 26.75,
+   "z": 0.0,
+   "w": 12.5,
+   "d": 46,
+   "y": 0,
+   "thick": 4.2,
+   "color": "#e6e3e6",
+   "look": "white marble worktop with grey veins, red edge band"
+  },
+  {
+   "id": "cellar",
+   "label": "Cellar",
+   "shape": "box",
+   "x": 0.0,
+   "z": 0.0,
+   "w": 41.0,
+   "d": 22,
+   "y": -3.3,
+   "thick": 0.6,
+   "color": "#54382c",
+   "look": "the inside of the bench, where shut drawers sit; strips of warm light under the deck"
+  },
+  {
+   "id": "core",
+   "label": "Bench core",
+   "shape": "box",
+   "x": 0.0,
+   "z": 0.0,
+   "w": 22,
+   "d": 8.4,
+   "y": -0.36,
+   "thick": 2.94,
+   "color": "#c99a5f",
+   "minor": true,
+   "look": "solid wood under the middle of the deck"
+  },
+  {
+   "id": "stw0",
+   "label": "Cookbook stair",
+   "shape": "box",
+   "x": -16.0,
+   "z": 0.0,
+   "w": 1.0,
+   "d": 4,
+   "y": -2.75,
+   "thick": 0.55,
+   "color": "#c8553d",
+   "minor": true,
+   "look": "a big cookbook as a stair step"
+  },
+  {
+   "id": "stw1",
+   "label": "Cookbook stair",
+   "shape": "box",
+   "x": -17.0,
+   "z": 0.0,
+   "w": 1.0,
+   "d": 4,
+   "y": -2.2,
+   "thick": 1.1,
+   "color": "#e0a13c",
+   "minor": true,
+   "look": "a big cookbook as a stair step"
+  },
+  {
+   "id": "stw2",
+   "label": "Cookbook stair",
+   "shape": "box",
+   "x": -18.0,
+   "z": 0.0,
+   "w": 1.0,
+   "d": 4,
+   "y": -1.65,
+   "thick": 1.6500000000000001,
+   "color": "#4f8f7c",
+   "minor": true,
+   "look": "a big cookbook as a stair step"
+  },
+  {
+   "id": "stw3",
+   "label": "Cookbook stair",
+   "shape": "box",
+   "x": -19.0,
+   "z": 0.0,
+   "w": 1.0,
+   "d": 4,
+   "y": -1.1,
+   "thick": 2.2,
+   "color": "#3f6b9a",
+   "minor": true,
+   "look": "a big cookbook as a stair step"
+  },
+  {
+   "id": "stw4",
+   "label": "Cookbook stair",
+   "shape": "box",
+   "x": -20.0,
+   "z": 0.0,
+   "w": 1.0,
+   "d": 4,
+   "y": -0.55,
+   "thick": 2.75,
+   "color": "#8c5a9e",
+   "minor": true,
+   "look": "a big cookbook as a stair step"
+  },
+  {
+   "id": "ste0",
+   "label": "Cookbook stair",
+   "shape": "box",
+   "x": 16.0,
+   "z": 0.0,
+   "w": 1.0,
+   "d": 4,
+   "y": -2.75,
+   "thick": 0.55,
+   "color": "#c8553d",
+   "minor": true,
+   "look": "a big cookbook as a stair step"
+  },
+  {
+   "id": "ste1",
+   "label": "Cookbook stair",
+   "shape": "box",
+   "x": 17.0,
+   "z": 0.0,
+   "w": 1.0,
+   "d": 4,
+   "y": -2.2,
+   "thick": 1.1,
+   "color": "#e0a13c",
+   "minor": true,
+   "look": "a big cookbook as a stair step"
+  },
+  {
+   "id": "ste2",
+   "label": "Cookbook stair",
+   "shape": "box",
+   "x": 18.0,
+   "z": 0.0,
+   "w": 1.0,
+   "d": 4,
+   "y": -1.65,
+   "thick": 1.6500000000000001,
+   "color": "#4f8f7c",
+   "minor": true,
+   "look": "a big cookbook as a stair step"
+  },
+  {
+   "id": "ste3",
+   "label": "Cookbook stair",
+   "shape": "box",
+   "x": 19.0,
+   "z": 0.0,
+   "w": 1.0,
+   "d": 4,
+   "y": -1.1,
+   "thick": 2.2,
+   "color": "#3f6b9a",
+   "minor": true,
+   "look": "a big cookbook as a stair step"
+  },
+  {
+   "id": "ste4",
+   "label": "Cookbook stair",
+   "shape": "box",
+   "x": 20.0,
+   "z": 0.0,
+   "w": 1.0,
+   "d": 4,
+   "y": -0.55,
+   "thick": 2.75,
+   "color": "#8c5a9e",
+   "minor": true,
+   "look": "a big cookbook as a stair step"
+  },
+  {
+   "id": "d_nw",
+   "label": "Veg drawer",
+   "shape": "box",
+   "x": -13.05,
+   "z": -8.3,
+   "w": 13.7,
+   "d": 7.8,
+   "y": -3.26,
+   "thick": 0.3,
+   "color": "#6fd044",
+   "look": "bright felt inside, red edge bands on both sides that slide with it"
+  },
+  {
+   "id": "d_nw_front",
+   "label": "Veg drawer front",
+   "shape": "box",
+   "x": -13.05,
+   "z": -11.7,
+   "w": 13.7,
+   "d": 1.0,
+   "y": -1.96,
+   "thick": 1.3,
+   "color": "#a5ec7c",
+   "minor": true,
+   "look": "1 m thick front, a big food picture outside and on top. Shut, it sticks out 1.2 m from under the deck: a ledge to stand on"
+  },
+  {
+   "id": "d_nw_d",
+   "label": "Peeler box",
+   "shape": "box",
+   "x": -11.45,
+   "z": -8.9,
+   "w": 1.0,
+   "d": 2.8,
+   "y": -0.91,
+   "thick": 2.35,
+   "color": "#fff1b8",
+   "minor": true,
+   "look": "long box: hides you from one side and is a step up to the deck"
+  },
+  {
+   "id": "d_ne",
+   "label": "Fizz drawer",
+   "shape": "box",
+   "x": 13.05,
+   "z": -8.3,
+   "w": 13.7,
+   "d": 7.8,
+   "y": -3.26,
+   "thick": 0.3,
+   "color": "#38b2ff",
+   "look": "bright felt inside, red edge bands on both sides that slide with it"
+  },
+  {
+   "id": "d_ne_front",
+   "label": "Fizz drawer front",
+   "shape": "box",
+   "x": 13.05,
+   "z": -11.7,
+   "w": 13.7,
+   "d": 1.0,
+   "y": -1.96,
+   "thick": 1.3,
+   "color": "#8ed6ff",
+   "minor": true,
+   "look": "1 m thick front, a big food picture outside and on top. Shut, it sticks out 1.2 m from under the deck: a ledge to stand on"
+  },
+  {
+   "id": "d_ne_d",
+   "label": "Lolly mould box",
+   "shape": "box",
+   "x": 11.45,
+   "z": -8.9,
+   "w": 1.0,
+   "d": 2.8,
+   "y": -0.91,
+   "thick": 2.35,
+   "color": "#dff4ff",
+   "minor": true,
+   "look": "long box: hides you from one side and is a step up to the deck"
+  },
+  {
+   "id": "d_sw",
+   "label": "Fizz drawer",
+   "shape": "box",
+   "x": -13.05,
+   "z": 8.3,
+   "w": 13.7,
+   "d": 7.8,
+   "y": -3.26,
+   "thick": 0.3,
+   "color": "#38b2ff",
+   "look": "bright felt inside, red edge bands on both sides that slide with it"
+  },
+  {
+   "id": "d_sw_front",
+   "label": "Fizz drawer front",
+   "shape": "box",
+   "x": -13.05,
+   "z": 11.7,
+   "w": 13.7,
+   "d": 1.0,
+   "y": -1.96,
+   "thick": 1.3,
+   "color": "#8ed6ff",
+   "minor": true,
+   "look": "1 m thick front, a big food picture outside and on top. Shut, it sticks out 1.2 m from under the deck: a ledge to stand on"
+  },
+  {
+   "id": "d_sw_d",
+   "label": "Lolly mould box",
+   "shape": "box",
+   "x": -11.45,
+   "z": 8.9,
+   "w": 1.0,
+   "d": 2.8,
+   "y": -0.91,
+   "thick": 2.35,
+   "color": "#dff4ff",
+   "minor": true,
+   "look": "long box: hides you from one side and is a step up to the deck"
+  },
+  {
+   "id": "d_se",
+   "label": "Veg drawer",
+   "shape": "box",
+   "x": 13.05,
+   "z": 8.3,
+   "w": 13.7,
+   "d": 7.8,
+   "y": -3.26,
+   "thick": 0.3,
+   "color": "#6fd044",
+   "look": "bright felt inside, red edge bands on both sides that slide with it"
+  },
+  {
+   "id": "d_se_front",
+   "label": "Veg drawer front",
+   "shape": "box",
+   "x": 13.05,
+   "z": 11.7,
+   "w": 13.7,
+   "d": 1.0,
+   "y": -1.96,
+   "thick": 1.3,
+   "color": "#a5ec7c",
+   "minor": true,
+   "look": "1 m thick front, a big food picture outside and on top. Shut, it sticks out 1.2 m from under the deck: a ledge to stand on"
+  },
+  {
+   "id": "d_se_d",
+   "label": "Peeler box",
+   "shape": "box",
+   "x": 11.45,
+   "z": 8.9,
+   "w": 1.0,
+   "d": 2.8,
+   "y": -0.91,
+   "thick": 2.35,
+   "color": "#fff1b8",
+   "minor": true,
+   "look": "long box: hides you from one side and is a step up to the deck"
+  },
+  {
+   "id": "d_nm",
+   "label": "Fruit drawer",
+   "shape": "box",
+   "x": 0.0,
+   "z": -14.9,
+   "w": 11.2,
+   "d": 7.8,
+   "y": -3.26,
+   "thick": 0.3,
+   "color": "#ff5c94",
+   "look": "bright felt inside, red edge bands on both sides that slide with it"
+  },
+  {
+   "id": "d_nm_front",
+   "label": "Fruit drawer front",
+   "shape": "box",
+   "x": 0.0,
+   "z": -18.3,
+   "w": 11.2,
+   "d": 1.0,
+   "y": -1.96,
+   "thick": 1.3,
+   "color": "#ff9dbe",
+   "minor": true,
+   "look": "1 m thick front, a big food picture outside and on top. Shut, it sticks out 1.2 m from under the deck: a ledge to stand on"
+  },
+  {
+   "id": "d_nm_da",
+   "label": "Cutlery tray wall",
+   "shape": "box",
+   "x": -2.3,
+   "z": -15.5,
+   "w": 0.7,
+   "d": 2.8,
+   "y": -0.91,
+   "thick": 2.35,
+   "color": "#fff1cf",
+   "minor": true,
+   "look": "pale wood divider, forks and spoons on both sides"
+  },
+  {
+   "id": "d_nm_db",
+   "label": "Cutlery tray wall",
+   "shape": "box",
+   "x": 2.3,
+   "z": -15.5,
+   "w": 0.7,
+   "d": 2.8,
+   "y": -0.91,
+   "thick": 2.35,
+   "color": "#fff1cf",
+   "minor": true,
+   "look": "pale wood divider, forks and spoons on both sides"
+  },
+  {
+   "id": "d_sm",
+   "label": "Fruit drawer",
+   "shape": "box",
+   "x": 0.0,
+   "z": 14.9,
+   "w": 11.2,
+   "d": 7.8,
+   "y": -3.26,
+   "thick": 0.3,
+   "color": "#ff5c94",
+   "look": "bright felt inside, red edge bands on both sides that slide with it"
+  },
+  {
+   "id": "d_sm_front",
+   "label": "Fruit drawer front",
+   "shape": "box",
+   "x": 0.0,
+   "z": 18.3,
+   "w": 11.2,
+   "d": 1.0,
+   "y": -1.96,
+   "thick": 1.3,
+   "color": "#ff9dbe",
+   "minor": true,
+   "look": "1 m thick front, a big food picture outside and on top. Shut, it sticks out 1.2 m from under the deck: a ledge to stand on"
+  },
+  {
+   "id": "d_sm_da",
+   "label": "Cutlery tray wall",
+   "shape": "box",
+   "x": -2.3,
+   "z": 15.5,
+   "w": 0.7,
+   "d": 2.8,
+   "y": -0.91,
+   "thick": 2.35,
+   "color": "#fff1cf",
+   "minor": true,
+   "look": "pale wood divider, forks and spoons on both sides"
+  },
+  {
+   "id": "d_sm_db",
+   "label": "Cutlery tray wall",
+   "shape": "box",
+   "x": 2.3,
+   "z": 15.5,
+   "w": 0.7,
+   "d": 2.8,
+   "y": -0.91,
+   "thick": 2.35,
+   "color": "#fff1cf",
+   "minor": true,
+   "look": "pale wood divider, forks and spoons on both sides"
+  }
+ ],
+ "solids": [
+  {
+   "id": "k_nw",
+   "label": "Veg handle",
+   "shape": "box",
+   "x": -13,
+   "z": -10,
+   "w": 3.4,
+   "d": 0.8,
+   "y": 0,
+   "h": 1.8,
+   "color": "#6fd044",
+   "look": "big drawer handle on the deck edge: brass arch with a glowing enamel plate, food picture on both sides and on top; dull while locked"
+  },
+  {
+   "id": "k_ne",
+   "label": "Fizz handle",
+   "shape": "box",
+   "x": 13,
+   "z": -10,
+   "w": 3.4,
+   "d": 0.8,
+   "y": 0,
+   "h": 1.8,
+   "color": "#38b2ff",
+   "look": "big drawer handle on the deck edge: brass arch with a glowing enamel plate, food picture on both sides and on top; dull while locked"
+  },
+  {
+   "id": "k_sw",
+   "label": "Fizz handle",
+   "shape": "box",
+   "x": -13,
+   "z": 10,
+   "w": 3.4,
+   "d": 0.8,
+   "y": 0,
+   "h": 1.8,
+   "color": "#38b2ff",
+   "look": "big drawer handle on the deck edge: brass arch with a glowing enamel plate, food picture on both sides and on top; dull while locked"
+  },
+  {
+   "id": "k_se",
+   "label": "Veg handle",
+   "shape": "box",
+   "x": 13,
+   "z": 10,
+   "w": 3.4,
+   "d": 0.8,
+   "y": 0,
+   "h": 1.8,
+   "color": "#6fd044",
+   "look": "big drawer handle on the deck edge: brass arch with a glowing enamel plate, food picture on both sides and on top; dull while locked"
+  },
+  {
+   "id": "k_nm",
+   "label": "Fruit handle",
+   "shape": "box",
+   "x": 0,
+   "z": -10,
+   "w": 3.4,
+   "d": 0.8,
+   "y": 0,
+   "h": 1.8,
+   "color": "#ff5c94",
+   "look": "big drawer handle on the deck edge: brass arch with a glowing enamel plate, food picture on both sides and on top; dull while locked"
+  },
+  {
+   "id": "k_sm",
+   "label": "Fruit handle",
+   "shape": "box",
+   "x": 0,
+   "z": 10,
+   "w": 3.4,
+   "d": 0.8,
+   "y": 0,
+   "h": 1.8,
+   "color": "#ff5c94",
+   "look": "big drawer handle on the deck edge: brass arch with a glowing enamel plate, food picture on both sides and on top; dull while locked"
+  },
+  {
+   "id": "shelf_n",
+   "label": "Spice Shelf",
+   "shape": "box",
+   "x": 0,
+   "z": -7.2,
+   "w": 14,
+   "d": 3.2,
+   "y": 3.1,
+   "h": 0.5,
+   "color": "#4a8f8a",
+   "look": "open shelf on two spice cupboards, tiny jars painted along its back"
+  },
+  {
+   "id": "shp_nw",
+   "label": "Spice cupboard",
+   "shape": "box",
+   "x": -6.1,
+   "z": -7.2,
+   "w": 1.6,
+   "d": 3.2,
+   "y": 0,
+   "h": 3.1,
+   "color": "#35706c",
+   "look": "little cupboard with two doors",
+   "minor": true
+  },
+  {
+   "id": "shp_ne",
+   "label": "Spice cupboard",
+   "shape": "box",
+   "x": 6.1,
+   "z": -7.2,
+   "w": 1.6,
+   "d": 3.2,
+   "y": 0,
+   "h": 3.1,
+   "color": "#35706c",
+   "look": "little cupboard with two doors",
+   "minor": true
+  },
+  {
+   "id": "shelf_s",
+   "label": "Book Shelf",
+   "shape": "box",
+   "x": 0,
+   "z": 7.2,
+   "w": 14,
+   "d": 3.2,
+   "y": 3.1,
+   "h": 0.5,
+   "color": "#c2543f",
+   "look": "open shelf on two tea cupboards, recipe cards pinned under it"
+  },
+  {
+   "id": "shp_sw",
+   "label": "Tea cupboard",
+   "shape": "box",
+   "x": -6.1,
+   "z": 7.2,
+   "w": 1.6,
+   "d": 3.2,
+   "y": 0,
+   "h": 3.1,
+   "color": "#93402f",
+   "look": "little cupboard with two doors",
+   "minor": true
+  },
+  {
+   "id": "shp_se",
+   "label": "Tea cupboard",
+   "shape": "box",
+   "x": 6.1,
+   "z": 7.2,
+   "w": 1.6,
+   "d": 3.2,
+   "y": 0,
+   "h": 3.1,
+   "color": "#93402f",
+   "look": "little cupboard with two doors",
+   "minor": true
+  },
+  {
+   "id": "salt_nw",
+   "label": "Salt tub",
+   "shape": "cyl",
+   "x": -10,
+   "z": -6.6,
+   "r": 1.25,
+   "y": 0,
+   "h": 2.8,
+   "color": "#3d7fc0",
+   "look": "tub with a flat lid"
+  },
+  {
+   "id": "oil_nw",
+   "label": "Oil crate",
+   "shape": "box",
+   "x": -17.3,
+   "z": -7.2,
+   "w": 3,
+   "d": 2.8,
+   "y": 0,
+   "h": 3.2,
+   "color": "#93a236",
+   "look": "wooden crate of bottles"
+  },
+  {
+   "id": "flour_nw",
+   "label": "Flour bag",
+   "shape": "box",
+   "x": -24.3,
+   "z": -14.6,
+   "w": 3.2,
+   "d": 4.4,
+   "y": 0,
+   "h": 3.4,
+   "color": "#7fb0e6",
+   "look": "paper bag with a rolled top: flat to stand on"
+  },
+  {
+   "id": "egg_nw",
+   "label": "Butter pack",
+   "shape": "box",
+   "x": -22.4,
+   "z": -11,
+   "w": 2.4,
+   "d": 1.8,
+   "y": 0,
+   "h": 1.4,
+   "color": "#ffe066",
+   "look": "low pack, a step to the bag",
+   "minor": true
+  },
+  {
+   "id": "on_nw",
+   "label": "Onion",
+   "shape": "cyl",
+   "x": -29.6,
+   "z": -12.9,
+   "r": 1.3,
+   "y": 0,
+   "h": 1.4,
+   "color": "#b964ad",
+   "look": "low cover by the start",
+   "minor": true
+  },
+  {
+   "id": "mill_nw",
+   "label": "Pepper mill",
+   "shape": "cyl",
+   "x": -30.3,
+   "z": -20.7,
+   "r": 1.4,
+   "y": 0,
+   "h": 5,
+   "color": "#8a5230",
+   "look": "tall turned mill with a round metal cap: hides you from the rail and from the bag"
+  },
+  {
+   "id": "cloth_nw",
+   "label": "Folded cloth",
+   "shape": "box",
+   "x": -24.7,
+   "z": -20.3,
+   "w": 3,
+   "d": 1.8,
+   "y": 0,
+   "h": 1.2,
+   "color": "#e85f7a",
+   "look": "folded checked cloth: duck behind it as you leave the rail, or hop from it to the bag",
+   "minor": true
+  },
+  {
+   "id": "bin_nwa",
+   "label": "Bread bin wall",
+   "shape": "box",
+   "x": -29.25,
+   "z": -8,
+   "w": 0.4,
+   "d": 4.6,
+   "y": 0,
+   "h": 2.8,
+   "color": "#3f9f88",
+   "minor": true
+  },
+  {
+   "id": "bin_nwb",
+   "label": "Bread bin wall",
+   "shape": "box",
+   "x": -32.75,
+   "z": -8,
+   "w": 0.4,
+   "d": 4.6,
+   "y": 0,
+   "h": 2.8,
+   "color": "#3f9f88",
+   "minor": true
+  },
+  {
+   "id": "bin_nw",
+   "label": "Bread bin",
+   "shape": "box",
+   "x": -31,
+   "z": -8,
+   "w": 3.9,
+   "d": 4.6,
+   "y": 2.8,
+   "h": 0.5,
+   "color": "#62c9ae",
+   "look": "tipped enamel bread bin, open at both ends"
+  },
+  {
+   "id": "salt_se",
+   "label": "Salt tub",
+   "shape": "cyl",
+   "x": 10,
+   "z": 6.6,
+   "r": 1.25,
+   "y": 0,
+   "h": 2.8,
+   "color": "#3d7fc0",
+   "look": "tub with a flat lid"
+  },
+  {
+   "id": "oil_se",
+   "label": "Oil crate",
+   "shape": "box",
+   "x": 17.3,
+   "z": 7.2,
+   "w": 3,
+   "d": 2.8,
+   "y": 0,
+   "h": 3.2,
+   "color": "#93a236",
+   "look": "wooden crate of bottles"
+  },
+  {
+   "id": "flour_se",
+   "label": "Flour bag",
+   "shape": "box",
+   "x": 24.3,
+   "z": 14.6,
+   "w": 3.2,
+   "d": 4.4,
+   "y": 0,
+   "h": 3.4,
+   "color": "#7fb0e6",
+   "look": "paper bag with a rolled top: flat to stand on"
+  },
+  {
+   "id": "egg_se",
+   "label": "Butter pack",
+   "shape": "box",
+   "x": 22.4,
+   "z": 11,
+   "w": 2.4,
+   "d": 1.8,
+   "y": 0,
+   "h": 1.4,
+   "color": "#ffe066",
+   "look": "low pack, a step to the bag",
+   "minor": true
+  },
+  {
+   "id": "on_se",
+   "label": "Onion",
+   "shape": "cyl",
+   "x": 29.6,
+   "z": 12.9,
+   "r": 1.3,
+   "y": 0,
+   "h": 1.4,
+   "color": "#b964ad",
+   "look": "low cover by the start",
+   "minor": true
+  },
+  {
+   "id": "mill_se",
+   "label": "Pepper mill",
+   "shape": "cyl",
+   "x": 30.3,
+   "z": 20.7,
+   "r": 1.4,
+   "y": 0,
+   "h": 5,
+   "color": "#8a5230",
+   "look": "tall turned mill with a round metal cap: hides you from the rail and from the bag"
+  },
+  {
+   "id": "cloth_se",
+   "label": "Folded cloth",
+   "shape": "box",
+   "x": 24.7,
+   "z": 20.3,
+   "w": 3,
+   "d": 1.8,
+   "y": 0,
+   "h": 1.2,
+   "color": "#e85f7a",
+   "look": "folded checked cloth: duck behind it as you leave the rail, or hop from it to the bag",
+   "minor": true
+  },
+  {
+   "id": "bin_sea",
+   "label": "Bread bin wall",
+   "shape": "box",
+   "x": 29.25,
+   "z": 8,
+   "w": 0.4,
+   "d": 4.6,
+   "y": 0,
+   "h": 2.8,
+   "color": "#3f9f88",
+   "minor": true
+  },
+  {
+   "id": "bin_seb",
+   "label": "Bread bin wall",
+   "shape": "box",
+   "x": 32.75,
+   "z": 8,
+   "w": 0.4,
+   "d": 4.6,
+   "y": 0,
+   "h": 2.8,
+   "color": "#3f9f88",
+   "minor": true
+  },
+  {
+   "id": "bin_se",
+   "label": "Bread bin",
+   "shape": "box",
+   "x": 31,
+   "z": 8,
+   "w": 3.9,
+   "d": 4.6,
+   "y": 2.8,
+   "h": 0.5,
+   "color": "#62c9ae",
+   "look": "tipped enamel bread bin, open at both ends"
+  },
+  {
+   "id": "salt_ne",
+   "label": "Sugar tub",
+   "shape": "cyl",
+   "x": 10,
+   "z": -6.6,
+   "r": 1.25,
+   "y": 0,
+   "h": 2.8,
+   "color": "#f4eee0",
+   "look": "tub with a flat lid"
+  },
+  {
+   "id": "oil_ne",
+   "label": "Vinegar crate",
+   "shape": "box",
+   "x": 17.3,
+   "z": -7.2,
+   "w": 3,
+   "d": 2.8,
+   "y": 0,
+   "h": 3.2,
+   "color": "#9a4a6a",
+   "look": "wooden crate of bottles"
+  },
+  {
+   "id": "flour_ne",
+   "label": "Rice bag",
+   "shape": "box",
+   "x": 24.3,
+   "z": -14.6,
+   "w": 3.2,
+   "d": 4.4,
+   "y": 0,
+   "h": 3.4,
+   "color": "#cf9650",
+   "look": "paper bag with a rolled top: flat to stand on"
+  },
+  {
+   "id": "egg_ne",
+   "label": "Yeast pack",
+   "shape": "box",
+   "x": 22.4,
+   "z": -11,
+   "w": 2.4,
+   "d": 1.8,
+   "y": 0,
+   "h": 1.4,
+   "color": "#a9d8a0",
+   "look": "low pack, a step to the bag",
+   "minor": true
+  },
+  {
+   "id": "on_ne",
+   "label": "Tomato can",
+   "shape": "cyl",
+   "x": 29.6,
+   "z": -12.9,
+   "r": 1.3,
+   "y": 0,
+   "h": 1.4,
+   "color": "#e8622f",
+   "look": "low cover by the start",
+   "minor": true
+  },
+  {
+   "id": "mill_ne",
+   "label": "Salt mill",
+   "shape": "cyl",
+   "x": 30.3,
+   "z": -20.7,
+   "r": 1.4,
+   "y": 0,
+   "h": 5,
+   "color": "#5d7f92",
+   "look": "tall turned mill with a round metal cap: hides you from the rail and from the bag"
+  },
+  {
+   "id": "cloth_ne",
+   "label": "Folded cloth",
+   "shape": "box",
+   "x": 24.7,
+   "z": -20.3,
+   "w": 3,
+   "d": 1.8,
+   "y": 0,
+   "h": 1.2,
+   "color": "#58b7c9",
+   "look": "folded checked cloth: duck behind it as you leave the rail, or hop from it to the bag",
+   "minor": true
+  },
+  {
+   "id": "rack_nea",
+   "label": "Plate",
+   "shape": "box",
+   "x": 31.3,
+   "z": -5.95,
+   "w": 2.2,
+   "d": 0.5,
+   "y": 0,
+   "h": 2.8,
+   "color": "#bcd9f0",
+   "look": "a dinner plate standing in the rack",
+   "minor": true
+  },
+  {
+   "id": "rack_nec",
+   "label": "Plate",
+   "shape": "box",
+   "x": 31.3,
+   "z": -10.05,
+   "w": 2.2,
+   "d": 0.5,
+   "y": 0,
+   "h": 2.8,
+   "color": "#bcd9f0",
+   "look": "a dinner plate standing in the rack",
+   "minor": true
+  },
+  {
+   "id": "rack_ne",
+   "label": "Plate rack",
+   "shape": "box",
+   "x": 31,
+   "z": -8,
+   "w": 3.9,
+   "d": 4.6,
+   "y": 2.8,
+   "h": 0.5,
+   "color": "#8497a6",
+   "look": "wire rack top over two big standing plates"
+  },
+  {
+   "id": "salt_sw",
+   "label": "Sugar tub",
+   "shape": "cyl",
+   "x": -10,
+   "z": 6.6,
+   "r": 1.25,
+   "y": 0,
+   "h": 2.8,
+   "color": "#f4eee0",
+   "look": "tub with a flat lid"
+  },
+  {
+   "id": "oil_sw",
+   "label": "Vinegar crate",
+   "shape": "box",
+   "x": -17.3,
+   "z": 7.2,
+   "w": 3,
+   "d": 2.8,
+   "y": 0,
+   "h": 3.2,
+   "color": "#9a4a6a",
+   "look": "wooden crate of bottles"
+  },
+  {
+   "id": "flour_sw",
+   "label": "Rice bag",
+   "shape": "box",
+   "x": -24.3,
+   "z": 14.6,
+   "w": 3.2,
+   "d": 4.4,
+   "y": 0,
+   "h": 3.4,
+   "color": "#cf9650",
+   "look": "paper bag with a rolled top: flat to stand on"
+  },
+  {
+   "id": "egg_sw",
+   "label": "Yeast pack",
+   "shape": "box",
+   "x": -22.4,
+   "z": 11,
+   "w": 2.4,
+   "d": 1.8,
+   "y": 0,
+   "h": 1.4,
+   "color": "#a9d8a0",
+   "look": "low pack, a step to the bag",
+   "minor": true
+  },
+  {
+   "id": "on_sw",
+   "label": "Tomato can",
+   "shape": "cyl",
+   "x": -29.6,
+   "z": 12.9,
+   "r": 1.3,
+   "y": 0,
+   "h": 1.4,
+   "color": "#e8622f",
+   "look": "low cover by the start",
+   "minor": true
+  },
+  {
+   "id": "mill_sw",
+   "label": "Salt mill",
+   "shape": "cyl",
+   "x": -30.3,
+   "z": 20.7,
+   "r": 1.4,
+   "y": 0,
+   "h": 5,
+   "color": "#5d7f92",
+   "look": "tall turned mill with a round metal cap: hides you from the rail and from the bag"
+  },
+  {
+   "id": "cloth_sw",
+   "label": "Folded cloth",
+   "shape": "box",
+   "x": -24.7,
+   "z": 20.3,
+   "w": 3,
+   "d": 1.8,
+   "y": 0,
+   "h": 1.2,
+   "color": "#58b7c9",
+   "look": "folded checked cloth: duck behind it as you leave the rail, or hop from it to the bag",
+   "minor": true
+  },
+  {
+   "id": "rack_swa",
+   "label": "Plate",
+   "shape": "box",
+   "x": -31.3,
+   "z": 5.95,
+   "w": 2.2,
+   "d": 0.5,
+   "y": 0,
+   "h": 2.8,
+   "color": "#bcd9f0",
+   "look": "a dinner plate standing in the rack",
+   "minor": true
+  },
+  {
+   "id": "rack_swc",
+   "label": "Plate",
+   "shape": "box",
+   "x": -31.3,
+   "z": 10.05,
+   "w": 2.2,
+   "d": 0.5,
+   "y": 0,
+   "h": 2.8,
+   "color": "#bcd9f0",
+   "look": "a dinner plate standing in the rack",
+   "minor": true
+  },
+  {
+   "id": "rack_sw",
+   "label": "Plate rack",
+   "shape": "box",
+   "x": -31,
+   "z": 8,
+   "w": 3.9,
+   "d": 4.6,
+   "y": 2.8,
+   "h": 0.5,
+   "color": "#8497a6",
+   "look": "wire rack top over two big standing plates"
+  },
+  {
+   "id": "pot_w",
+   "label": "Copper pot",
+   "shape": "cyl",
+   "x": -10,
+   "z": 0,
+   "r": 1.9,
+   "y": 0,
+   "h": 3,
+   "color": "#e07a3c",
+   "look": "lidded stock pot, flat lid"
+  },
+  {
+   "id": "gar_w",
+   "label": "Garlic bulb",
+   "shape": "cyl",
+   "x": -5.3,
+   "z": -1.6,
+   "r": 0.9,
+   "y": 0,
+   "h": 1.2,
+   "color": "#d9a8dc",
+   "look": "purple garlic, low cover by the middle",
+   "minor": true
+  },
+  {
+   "id": "pot_e",
+   "label": "Steel pot",
+   "shape": "cyl",
+   "x": 10,
+   "z": 0,
+   "r": 1.9,
+   "y": 0,
+   "h": 3,
+   "color": "#a9bccb",
+   "look": "lidded stock pot, flat lid"
+  },
+  {
+   "id": "gar_e",
+   "label": "Garlic bulb",
+   "shape": "cyl",
+   "x": 5.3,
+   "z": 1.6,
+   "r": 0.9,
+   "y": 0,
+   "h": 1.2,
+   "color": "#d9a8dc",
+   "look": "purple garlic, low cover by the middle",
+   "minor": true
+  },
+  {
+   "id": "stack",
+   "label": "Board stack",
+   "shape": "box",
+   "x": 3.3,
+   "z": -4.95,
+   "w": 3,
+   "d": 1.3,
+   "y": 0,
+   "h": 1.2,
+   "color": "#3fa7a0",
+   "look": "pile of little cutting boards: low cover and a step to the Spice Shelf"
+  },
+  {
+   "id": "grate",
+   "label": "Box grater",
+   "shape": "box",
+   "x": -3.3,
+   "z": 4.95,
+   "w": 2.2,
+   "d": 1.2,
+   "y": 0,
+   "h": 2.6,
+   "color": "#8d9bab",
+   "look": "steel box grater: full cover and a step to the Book Shelf"
+  },
+  {
+   "id": "blk_lo",
+   "label": "Knife block step",
+   "shape": "box",
+   "x": -26,
+   "z": 0,
+   "w": 2.2,
+   "d": 9,
+   "y": 0,
+   "h": 4.2,
+   "color": "#a8683a",
+   "look": "front step of the slanted block"
+  },
+  {
+   "id": "blk_hi",
+   "label": "Knife block",
+   "shape": "box",
+   "x": -28.6,
+   "z": 0,
+   "w": 3,
+   "d": 9,
+   "y": 0,
+   "h": 7.4,
+   "color": "#8a5029",
+   "look": "beech block, slanted look by two steps",
+   "no_stand": true
+  },
+  {
+   "id": "kn0",
+   "label": "Knife handle",
+   "shape": "box",
+   "x": -28.6,
+   "z": -2.4,
+   "w": 1.5,
+   "d": 1.3,
+   "y": 7.4,
+   "h": 3,
+   "color": "#e23b4e",
+   "look": "knife handle sticking up",
+   "no_stand": true,
+   "minor": true
+  },
+  {
+   "id": "kn1",
+   "label": "Knife handle",
+   "shape": "box",
+   "x": -28.6,
+   "z": 2.4,
+   "w": 1.5,
+   "d": 1.3,
+   "y": 7.4,
+   "h": 3.8,
+   "color": "#2f78b5",
+   "look": "knife handle sticking up",
+   "no_stand": true,
+   "minor": true
+  },
+  {
+   "id": "crk_lo",
+   "label": "Cookbook pile",
+   "shape": "box",
+   "x": 26,
+   "z": 0,
+   "w": 2.2,
+   "d": 9,
+   "y": 0,
+   "h": 4.2,
+   "color": "#d0503e",
+   "look": "pile of fat cookbooks"
+  },
+  {
+   "id": "crk_hi",
+   "label": "Utensil crock",
+   "shape": "cyl",
+   "x": 28.6,
+   "z": 0,
+   "r": 2.2,
+   "y": 0,
+   "h": 7.4,
+   "color": "#2f8a94",
+   "look": "tall glazed crock full of ladles and whisks",
+   "no_stand": true
+  },
+  {
+   "id": "cadn",
+   "label": "Tea caddy",
+   "shape": "box",
+   "x": 28.6,
+   "z": -3.5,
+   "w": 2.6,
+   "d": 2,
+   "y": 0,
+   "h": 5.4,
+   "color": "#e5a93a",
+   "look": "square tin tea caddy",
+   "minor": true
+  },
+  {
+   "id": "cads",
+   "label": "Tea caddy",
+   "shape": "box",
+   "x": 28.6,
+   "z": 3.5,
+   "w": 2.6,
+   "d": 2,
+   "y": 0,
+   "h": 5.4,
+   "color": "#e5a93a",
+   "look": "square tin tea caddy",
+   "minor": true
+  },
+  {
+   "id": "ldl0",
+   "label": "Wooden spoon",
+   "shape": "cyl",
+   "x": 27.8,
+   "z": -0.8,
+   "r": 0.55,
+   "y": 7.4,
+   "h": 3.8,
+   "color": "#d8a868",
+   "no_stand": true,
+   "minor": true
+  },
+  {
+   "id": "ldl1",
+   "label": "Ladle",
+   "shape": "cyl",
+   "x": 29.3,
+   "z": 0.6,
+   "r": 0.55,
+   "y": 7.4,
+   "h": 2.8,
+   "color": "#7f93a3",
+   "no_stand": true,
+   "minor": true
+  },
+  {
+   "id": "roll_n",
+   "label": "Paper towel roll",
+   "shape": "cyl",
+   "x": 0,
+   "z": -21.9,
+   "r": 1,
+   "y": 0,
+   "h": 2.8,
+   "color": "#fbfbf6",
+   "look": "standing paper roll, half way along the rail: full cover, flat top to jump on"
+  },
+  {
+   "id": "tow_nw",
+   "label": "Tea towel",
+   "shape": "box",
+   "x": -11.5,
+   "z": -21.9,
+   "w": 1.4,
+   "d": 1.8,
+   "y": 0,
+   "h": 1.2,
+   "color": "#3f78c2",
+   "look": "rolled towel: hop over it or duck behind it from shots along the rail",
+   "minor": true
+  },
+  {
+   "id": "tow_ne",
+   "label": "Tea towel",
+   "shape": "box",
+   "x": 11.5,
+   "z": -21.9,
+   "w": 1.4,
+   "d": 1.8,
+   "y": 0,
+   "h": 1.2,
+   "color": "#3f78c2",
+   "look": "rolled towel: hop over it or duck behind it from shots along the rail",
+   "minor": true
+  },
+  {
+   "id": "roll_s",
+   "label": "Paper towel roll",
+   "shape": "cyl",
+   "x": 0,
+   "z": 21.9,
+   "r": 1,
+   "y": 0,
+   "h": 2.8,
+   "color": "#ffd9a8",
+   "look": "standing paper roll, half way along the rail: full cover, flat top to jump on"
+  },
+  {
+   "id": "tow_sw",
+   "label": "Tea towel",
+   "shape": "box",
+   "x": -11.5,
+   "z": 21.9,
+   "w": 1.4,
+   "d": 1.8,
+   "y": 0,
+   "h": 1.2,
+   "color": "#f7f3ea",
+   "look": "rolled towel: hop over it or duck behind it from shots along the rail",
+   "minor": true
+  },
+  {
+   "id": "tow_se",
+   "label": "Tea towel",
+   "shape": "box",
+   "x": 11.5,
+   "z": 21.9,
+   "w": 1.4,
+   "d": 1.8,
+   "y": 0,
+   "h": 1.2,
+   "color": "#f7f3ea",
+   "look": "rolled towel: hop over it or duck behind it from shots along the rail",
+   "minor": true
+  }
+ ],
+ "zones": [
+  {
+   "id": "line01",
+   "label": "Red edge",
+   "shape": "box",
+   "x": 0.0,
+   "z": -10.75,
+   "w": 41.0,
+   "d": 0.5,
+   "y": 0,
+   "h": 0.12,
+   "effect": "looks only: raised cherry-red band. Red = you fall and are out",
+   "color": "#ff3320",
+   "minor": true
+  },
+  {
+   "id": "line02",
+   "label": "Red edge",
+   "shape": "box",
+   "x": 0.0,
+   "z": -19.25,
+   "w": 41.0,
+   "d": 0.5,
+   "y": 0,
+   "h": 0.12,
+   "effect": "looks only: raised cherry-red band. Red = you fall and are out",
+   "color": "#ff3320",
+   "minor": true
+  },
+  {
+   "id": "line03",
+   "label": "Red edge",
+   "shape": "box",
+   "x": 0.0,
+   "z": -22.75,
+   "w": 41.0,
+   "d": 0.5,
+   "y": 0,
+   "h": 0.12,
+   "effect": "looks only: raised cherry-red band. Red = you fall and are out",
+   "color": "#ff3320",
+   "minor": true
+  },
+  {
+   "id": "line04",
+   "label": "Red edge",
+   "shape": "box",
+   "x": -26.75,
+   "z": -22.75,
+   "w": 12.5,
+   "d": 0.5,
+   "y": 0,
+   "h": 0.12,
+   "effect": "looks only: raised cherry-red band. Red = you fall and are out",
+   "color": "#ff3320",
+   "minor": true
+  },
+  {
+   "id": "line05",
+   "label": "Red edge",
+   "shape": "box",
+   "x": -20.75,
+   "z": -15.0,
+   "w": 0.5,
+   "d": 8,
+   "y": 0,
+   "h": 0.12,
+   "effect": "looks only: raised cherry-red band. Red = you fall and are out",
+   "color": "#ff3320",
+   "minor": true
+  },
+  {
+   "id": "line06",
+   "label": "Brass frame",
+   "shape": "box",
+   "x": -13.5,
+   "z": -4.825,
+   "w": 3.7,
+   "d": 0.35,
+   "y": 0,
+   "h": 0.06,
+   "effect": "looks only: flat brass frame with round studs. Brass = safe drop to the cellar",
+   "color": "#ffd21f",
+   "minor": true
+  },
+  {
+   "id": "line07",
+   "label": "Brass frame",
+   "shape": "box",
+   "x": -13.5,
+   "z": -8.175,
+   "w": 3.7,
+   "d": 0.35,
+   "y": 0,
+   "h": 0.06,
+   "effect": "looks only: flat brass frame with round studs. Brass = safe drop to the cellar",
+   "color": "#ffd21f",
+   "minor": true
+  },
+  {
+   "id": "line08",
+   "label": "Brass frame",
+   "shape": "box",
+   "x": -11.825,
+   "z": -6.5,
+   "w": 0.35,
+   "d": 3,
+   "y": 0,
+   "h": 0.06,
+   "effect": "looks only: flat brass frame with round studs. Brass = safe drop to the cellar",
+   "color": "#ffd21f",
+   "minor": true
+  },
+  {
+   "id": "line09",
+   "label": "Brass frame",
+   "shape": "box",
+   "x": -15.175,
+   "z": -6.5,
+   "w": 0.35,
+   "d": 3,
+   "y": 0,
+   "h": 0.06,
+   "effect": "looks only: flat brass frame with round studs. Brass = safe drop to the cellar",
+   "color": "#ffd21f",
+   "minor": true
+  },
+  {
+   "id": "line10",
+   "label": "Brass frame",
+   "shape": "box",
+   "x": -17.75,
+   "z": -2.175,
+   "w": 5.5,
+   "d": 0.35,
+   "y": 0,
+   "h": 0.06,
+   "effect": "looks only: flat brass frame with round studs. Brass = safe drop to the cellar",
+   "color": "#ffd21f",
+   "minor": true
+  },
+  {
+   "id": "line11",
+   "label": "Red edge",
+   "shape": "box",
+   "x": -5.4,
+   "z": -14.4,
+   "w": 0.4,
+   "d": 6.8,
+   "y": -3.26,
+   "h": 0.12,
+   "effect": "looks only: raised cherry-red band. Red = you fall and are out",
+   "color": "#ff3320",
+   "minor": true
+  },
+  {
+   "id": "line12",
+   "label": "Red edge",
+   "shape": "box",
+   "x": 26.75,
+   "z": -22.75,
+   "w": 12.5,
+   "d": 0.5,
+   "y": 0,
+   "h": 0.12,
+   "effect": "looks only: raised cherry-red band. Red = you fall and are out",
+   "color": "#ff3320",
+   "minor": true
+  },
+  {
+   "id": "line13",
+   "label": "Red edge",
+   "shape": "box",
+   "x": 20.75,
+   "z": -15.0,
+   "w": 0.5,
+   "d": 8,
+   "y": 0,
+   "h": 0.12,
+   "effect": "looks only: raised cherry-red band. Red = you fall and are out",
+   "color": "#ff3320",
+   "minor": true
+  },
+  {
+   "id": "line14",
+   "label": "Brass frame",
+   "shape": "box",
+   "x": 13.5,
+   "z": -4.825,
+   "w": 3.7,
+   "d": 0.35,
+   "y": 0,
+   "h": 0.06,
+   "effect": "looks only: flat brass frame with round studs. Brass = safe drop to the cellar",
+   "color": "#ffd21f",
+   "minor": true
+  },
+  {
+   "id": "line15",
+   "label": "Brass frame",
+   "shape": "box",
+   "x": 13.5,
+   "z": -8.175,
+   "w": 3.7,
+   "d": 0.35,
+   "y": 0,
+   "h": 0.06,
+   "effect": "looks only: flat brass frame with round studs. Brass = safe drop to the cellar",
+   "color": "#ffd21f",
+   "minor": true
+  },
+  {
+   "id": "line16",
+   "label": "Brass frame",
+   "shape": "box",
+   "x": 11.825,
+   "z": -6.5,
+   "w": 0.35,
+   "d": 3,
+   "y": 0,
+   "h": 0.06,
+   "effect": "looks only: flat brass frame with round studs. Brass = safe drop to the cellar",
+   "color": "#ffd21f",
+   "minor": true
+  },
+  {
+   "id": "line17",
+   "label": "Brass frame",
+   "shape": "box",
+   "x": 15.175,
+   "z": -6.5,
+   "w": 0.35,
+   "d": 3,
+   "y": 0,
+   "h": 0.06,
+   "effect": "looks only: flat brass frame with round studs. Brass = safe drop to the cellar",
+   "color": "#ffd21f",
+   "minor": true
+  },
+  {
+   "id": "line18",
+   "label": "Brass frame",
+   "shape": "box",
+   "x": 17.75,
+   "z": -2.175,
+   "w": 5.5,
+   "d": 0.35,
+   "y": 0,
+   "h": 0.06,
+   "effect": "looks only: flat brass frame with round studs. Brass = safe drop to the cellar",
+   "color": "#ffd21f",
+   "minor": true
+  },
+  {
+   "id": "line19",
+   "label": "Red edge",
+   "shape": "box",
+   "x": 5.4,
+   "z": -14.4,
+   "w": 0.4,
+   "d": 6.8,
+   "y": -3.26,
+   "h": 0.12,
+   "effect": "looks only: raised cherry-red band. Red = you fall and are out",
+   "color": "#ff3320",
+   "minor": true
+  },
+  {
+   "id": "line20",
+   "label": "Red edge",
+   "shape": "box",
+   "x": 0.0,
+   "z": 10.75,
+   "w": 41.0,
+   "d": 0.5,
+   "y": 0,
+   "h": 0.12,
+   "effect": "looks only: raised cherry-red band. Red = you fall and are out",
+   "color": "#ff3320",
+   "minor": true
+  },
+  {
+   "id": "line21",
+   "label": "Red edge",
+   "shape": "box",
+   "x": 0.0,
+   "z": 19.25,
+   "w": 41.0,
+   "d": 0.5,
+   "y": 0,
+   "h": 0.12,
+   "effect": "looks only: raised cherry-red band. Red = you fall and are out",
+   "color": "#ff3320",
+   "minor": true
+  },
+  {
+   "id": "line22",
+   "label": "Red edge",
+   "shape": "box",
+   "x": 0.0,
+   "z": 22.75,
+   "w": 41.0,
+   "d": 0.5,
+   "y": 0,
+   "h": 0.12,
+   "effect": "looks only: raised cherry-red band. Red = you fall and are out",
+   "color": "#ff3320",
+   "minor": true
+  },
+  {
+   "id": "line23",
+   "label": "Red edge",
+   "shape": "box",
+   "x": -26.75,
+   "z": 22.75,
+   "w": 12.5,
+   "d": 0.5,
+   "y": 0,
+   "h": 0.12,
+   "effect": "looks only: raised cherry-red band. Red = you fall and are out",
+   "color": "#ff3320",
+   "minor": true
+  },
+  {
+   "id": "line24",
+   "label": "Red edge",
+   "shape": "box",
+   "x": -20.75,
+   "z": 15.0,
+   "w": 0.5,
+   "d": 8,
+   "y": 0,
+   "h": 0.12,
+   "effect": "looks only: raised cherry-red band. Red = you fall and are out",
+   "color": "#ff3320",
+   "minor": true
+  },
+  {
+   "id": "line25",
+   "label": "Brass frame",
+   "shape": "box",
+   "x": -13.5,
+   "z": 4.825,
+   "w": 3.7,
+   "d": 0.35,
+   "y": 0,
+   "h": 0.06,
+   "effect": "looks only: flat brass frame with round studs. Brass = safe drop to the cellar",
+   "color": "#ffd21f",
+   "minor": true
+  },
+  {
+   "id": "line26",
+   "label": "Brass frame",
+   "shape": "box",
+   "x": -13.5,
+   "z": 8.175,
+   "w": 3.7,
+   "d": 0.35,
+   "y": 0,
+   "h": 0.06,
+   "effect": "looks only: flat brass frame with round studs. Brass = safe drop to the cellar",
+   "color": "#ffd21f",
+   "minor": true
+  },
+  {
+   "id": "line27",
+   "label": "Brass frame",
+   "shape": "box",
+   "x": -11.825,
+   "z": 6.5,
+   "w": 0.35,
+   "d": 3,
+   "y": 0,
+   "h": 0.06,
+   "effect": "looks only: flat brass frame with round studs. Brass = safe drop to the cellar",
+   "color": "#ffd21f",
+   "minor": true
+  },
+  {
+   "id": "line28",
+   "label": "Brass frame",
+   "shape": "box",
+   "x": -15.175,
+   "z": 6.5,
+   "w": 0.35,
+   "d": 3,
+   "y": 0,
+   "h": 0.06,
+   "effect": "looks only: flat brass frame with round studs. Brass = safe drop to the cellar",
+   "color": "#ffd21f",
+   "minor": true
+  },
+  {
+   "id": "line29",
+   "label": "Brass frame",
+   "shape": "box",
+   "x": -17.75,
+   "z": 2.175,
+   "w": 5.5,
+   "d": 0.35,
+   "y": 0,
+   "h": 0.06,
+   "effect": "looks only: flat brass frame with round studs. Brass = safe drop to the cellar",
+   "color": "#ffd21f",
+   "minor": true
+  },
+  {
+   "id": "line30",
+   "label": "Red edge",
+   "shape": "box",
+   "x": -5.4,
+   "z": 14.4,
+   "w": 0.4,
+   "d": 6.8,
+   "y": -3.26,
+   "h": 0.12,
+   "effect": "looks only: raised cherry-red band. Red = you fall and are out",
+   "color": "#ff3320",
+   "minor": true
+  },
+  {
+   "id": "line31",
+   "label": "Red edge",
+   "shape": "box",
+   "x": 26.75,
+   "z": 22.75,
+   "w": 12.5,
+   "d": 0.5,
+   "y": 0,
+   "h": 0.12,
+   "effect": "looks only: raised cherry-red band. Red = you fall and are out",
+   "color": "#ff3320",
+   "minor": true
+  },
+  {
+   "id": "line32",
+   "label": "Red edge",
+   "shape": "box",
+   "x": 20.75,
+   "z": 15.0,
+   "w": 0.5,
+   "d": 8,
+   "y": 0,
+   "h": 0.12,
+   "effect": "looks only: raised cherry-red band. Red = you fall and are out",
+   "color": "#ff3320",
+   "minor": true
+  },
+  {
+   "id": "line33",
+   "label": "Brass frame",
+   "shape": "box",
+   "x": 13.5,
+   "z": 4.825,
+   "w": 3.7,
+   "d": 0.35,
+   "y": 0,
+   "h": 0.06,
+   "effect": "looks only: flat brass frame with round studs. Brass = safe drop to the cellar",
+   "color": "#ffd21f",
+   "minor": true
+  },
+  {
+   "id": "line34",
+   "label": "Brass frame",
+   "shape": "box",
+   "x": 13.5,
+   "z": 8.175,
+   "w": 3.7,
+   "d": 0.35,
+   "y": 0,
+   "h": 0.06,
+   "effect": "looks only: flat brass frame with round studs. Brass = safe drop to the cellar",
+   "color": "#ffd21f",
+   "minor": true
+  },
+  {
+   "id": "line35",
+   "label": "Brass frame",
+   "shape": "box",
+   "x": 11.825,
+   "z": 6.5,
+   "w": 0.35,
+   "d": 3,
+   "y": 0,
+   "h": 0.06,
+   "effect": "looks only: flat brass frame with round studs. Brass = safe drop to the cellar",
+   "color": "#ffd21f",
+   "minor": true
+  },
+  {
+   "id": "line36",
+   "label": "Brass frame",
+   "shape": "box",
+   "x": 15.175,
+   "z": 6.5,
+   "w": 0.35,
+   "d": 3,
+   "y": 0,
+   "h": 0.06,
+   "effect": "looks only: flat brass frame with round studs. Brass = safe drop to the cellar",
+   "color": "#ffd21f",
+   "minor": true
+  },
+  {
+   "id": "line37",
+   "label": "Brass frame",
+   "shape": "box",
+   "x": 17.75,
+   "z": 2.175,
+   "w": 5.5,
+   "d": 0.35,
+   "y": 0,
+   "h": 0.06,
+   "effect": "looks only: flat brass frame with round studs. Brass = safe drop to the cellar",
+   "color": "#ffd21f",
+   "minor": true
+  },
+  {
+   "id": "line38",
+   "label": "Red edge",
+   "shape": "box",
+   "x": 5.4,
+   "z": 14.4,
+   "w": 0.4,
+   "d": 6.8,
+   "y": -3.26,
+   "h": 0.12,
+   "effect": "looks only: raised cherry-red band. Red = you fall and are out",
+   "color": "#ff3320",
+   "minor": true
+  },
+  {
+   "id": "line39",
+   "label": "Red edge",
+   "shape": "box",
+   "x": -32.75,
+   "z": 0.0,
+   "w": 0.5,
+   "d": 46,
+   "y": 0,
+   "h": 0.12,
+   "effect": "looks only: raised cherry-red band. Red = you fall and are out",
+   "color": "#ff3320",
+   "minor": true
+  },
+  {
+   "id": "line40",
+   "label": "Brass frame",
+   "shape": "box",
+   "x": -14.825,
+   "z": 0.0,
+   "w": 0.35,
+   "d": 4.7,
+   "y": 0,
+   "h": 0.06,
+   "effect": "looks only: flat brass frame with round studs. Brass = safe drop to the cellar",
+   "color": "#ffd21f",
+   "minor": true
+  },
+  {
+   "id": "line41",
+   "label": "Red edge",
+   "shape": "box",
+   "x": 32.75,
+   "z": 0.0,
+   "w": 0.5,
+   "d": 46,
+   "y": 0,
+   "h": 0.12,
+   "effect": "looks only: raised cherry-red band. Red = you fall and are out",
+   "color": "#ff3320",
+   "minor": true
+  },
+  {
+   "id": "line42",
+   "label": "Brass frame",
+   "shape": "box",
+   "x": 14.825,
+   "z": 0.0,
+   "w": 0.35,
+   "d": 4.7,
+   "y": 0,
+   "h": 0.06,
+   "effect": "looks only: flat brass frame with round studs. Brass = safe drop to the cellar",
+   "color": "#ffd21f",
+   "minor": true
+  },
+  {
+   "id": "line43",
+   "label": "Veg drawer path",
+   "shape": "box",
+   "x": -6.35,
+   "z": -15.5,
+   "w": 0.3,
+   "d": 6.6,
+   "y": -3.26,
+   "h": 0.06,
+   "effect": "looks only: line of light in the air, shows exactly where this drawer will lie. Brighter and dashed in the 2 s before it slides",
+   "color": "#6fd044",
+   "minor": true
+  },
+  {
+   "id": "line44",
+   "label": "Veg drawer path",
+   "shape": "box",
+   "x": -19.75,
+   "z": -15.5,
+   "w": 0.3,
+   "d": 6.6,
+   "y": -3.26,
+   "h": 0.06,
+   "effect": "looks only: line of light in the air, shows exactly where this drawer will lie. Brighter and dashed in the 2 s before it slides",
+   "color": "#6fd044",
+   "minor": true
+  },
+  {
+   "id": "line45",
+   "label": "Veg drawer path",
+   "shape": "box",
+   "x": -13.05,
+   "z": -18.65,
+   "w": 13.1,
+   "d": 0.3,
+   "y": -3.26,
+   "h": 0.06,
+   "effect": "looks only: line of light in the air, shows exactly where this drawer will lie. Brighter and dashed in the 2 s before it slides",
+   "color": "#6fd044",
+   "minor": true
+  },
+  {
+   "id": "line46",
+   "label": "Fizz drawer path",
+   "shape": "box",
+   "x": 6.35,
+   "z": -15.5,
+   "w": 0.3,
+   "d": 6.6,
+   "y": -3.26,
+   "h": 0.06,
+   "effect": "looks only: line of light in the air, shows exactly where this drawer will lie. Brighter and dashed in the 2 s before it slides",
+   "color": "#38b2ff",
+   "minor": true
+  },
+  {
+   "id": "line47",
+   "label": "Fizz drawer path",
+   "shape": "box",
+   "x": 19.75,
+   "z": -15.5,
+   "w": 0.3,
+   "d": 6.6,
+   "y": -3.26,
+   "h": 0.06,
+   "effect": "looks only: line of light in the air, shows exactly where this drawer will lie. Brighter and dashed in the 2 s before it slides",
+   "color": "#38b2ff",
+   "minor": true
+  },
+  {
+   "id": "line48",
+   "label": "Fizz drawer path",
+   "shape": "box",
+   "x": 13.05,
+   "z": -18.65,
+   "w": 13.1,
+   "d": 0.3,
+   "y": -3.26,
+   "h": 0.06,
+   "effect": "looks only: line of light in the air, shows exactly where this drawer will lie. Brighter and dashed in the 2 s before it slides",
+   "color": "#38b2ff",
+   "minor": true
+  },
+  {
+   "id": "line49",
+   "label": "Fizz drawer path",
+   "shape": "box",
+   "x": -6.35,
+   "z": 15.5,
+   "w": 0.3,
+   "d": 6.6,
+   "y": -3.26,
+   "h": 0.06,
+   "effect": "looks only: line of light in the air, shows exactly where this drawer will lie. Brighter and dashed in the 2 s before it slides",
+   "color": "#38b2ff",
+   "minor": true
+  },
+  {
+   "id": "line50",
+   "label": "Fizz drawer path",
+   "shape": "box",
+   "x": -19.75,
+   "z": 15.5,
+   "w": 0.3,
+   "d": 6.6,
+   "y": -3.26,
+   "h": 0.06,
+   "effect": "looks only: line of light in the air, shows exactly where this drawer will lie. Brighter and dashed in the 2 s before it slides",
+   "color": "#38b2ff",
+   "minor": true
+  },
+  {
+   "id": "line51",
+   "label": "Fizz drawer path",
+   "shape": "box",
+   "x": -13.05,
+   "z": 18.65,
+   "w": 13.1,
+   "d": 0.3,
+   "y": -3.26,
+   "h": 0.06,
+   "effect": "looks only: line of light in the air, shows exactly where this drawer will lie. Brighter and dashed in the 2 s before it slides",
+   "color": "#38b2ff",
+   "minor": true
+  },
+  {
+   "id": "line52",
+   "label": "Veg drawer path",
+   "shape": "box",
+   "x": 6.35,
+   "z": 15.5,
+   "w": 0.3,
+   "d": 6.6,
+   "y": -3.26,
+   "h": 0.06,
+   "effect": "looks only: line of light in the air, shows exactly where this drawer will lie. Brighter and dashed in the 2 s before it slides",
+   "color": "#6fd044",
+   "minor": true
+  },
+  {
+   "id": "line53",
+   "label": "Veg drawer path",
+   "shape": "box",
+   "x": 19.75,
+   "z": 15.5,
+   "w": 0.3,
+   "d": 6.6,
+   "y": -3.26,
+   "h": 0.06,
+   "effect": "looks only: line of light in the air, shows exactly where this drawer will lie. Brighter and dashed in the 2 s before it slides",
+   "color": "#6fd044",
+   "minor": true
+  },
+  {
+   "id": "line54",
+   "label": "Veg drawer path",
+   "shape": "box",
+   "x": 13.05,
+   "z": 18.65,
+   "w": 13.1,
+   "d": 0.3,
+   "y": -3.26,
+   "h": 0.06,
+   "effect": "looks only: line of light in the air, shows exactly where this drawer will lie. Brighter and dashed in the 2 s before it slides",
+   "color": "#6fd044",
+   "minor": true
+  },
+  {
+   "id": "board",
+   "label": "Chopping board",
+   "shape": "box",
+   "x": 0,
+   "z": 0,
+   "w": 15.4,
+   "d": 8.2,
+   "y": 0,
+   "h": 0.05,
+   "effect": "looks only: a pale chopping board let into the deck, level with it",
+   "color": "#ffffff",
+   "minor": true
+  },
+  {
+   "id": "herb_w",
+   "label": "Parsley pot",
+   "shape": "cyl",
+   "x": -23.4,
+   "z": 6.9,
+   "r": 1.9,
+   "y": 0,
+   "h": 2.3,
+   "effect": "leaves: walk in, nobody sees you until you throw",
+   "color": "#4fae4a"
+  },
+  {
+   "id": "herc_w",
+   "label": "Basil pot",
+   "shape": "cyl",
+   "x": -23.4,
+   "z": -6.9,
+   "r": 1.9,
+   "y": 0,
+   "h": 2.3,
+   "effect": "leaves: walk in, nobody sees you until you throw",
+   "color": "#2f9a55"
+  },
+  {
+   "id": "herb_e",
+   "label": "Parsley pot",
+   "shape": "cyl",
+   "x": 23.4,
+   "z": -6.9,
+   "r": 1.9,
+   "y": 0,
+   "h": 2.3,
+   "effect": "leaves: walk in, nobody sees you until you throw",
+   "color": "#4fae4a"
+  },
+  {
+   "id": "herc_e",
+   "label": "Basil pot",
+   "shape": "cyl",
+   "x": 23.4,
+   "z": 6.9,
+   "r": 1.9,
+   "y": 0,
+   "h": 2.3,
+   "effect": "leaves: walk in, nobody sees you until you throw",
+   "color": "#2f9a55"
+  }
+ ],
+ "links": [],
+ "gimmick": {
+  "name": "One drawer at a time",
+  "what": "Each long side of the bench has three drawers and room for only one to be open. Hit a handle on the deck edge with any food: after 2 s its drawer slides out full of food, and the open one on that side slides shut under the deck. Anyone standing in or on a drawer rides along. Green Veg holds long-range food, blue Fizz mid-range, pink Fruit close-up food and the best prize. The Fruit drawers are open at the start. Veg and Fizz change places every round (handle, colour, picture and food), so nobody lives next to the sniper food. The plan shows rounds 1, 3, 5...",
+  "trigger": "Food hits one of the six handles (any food, any player, from any side). The open drawer's own handle does nothing.",
+  "parts": [
+   "d_nw",
+   "d_ne",
+   "d_sw",
+   "d_se",
+   "d_nm",
+   "d_sm",
+   "k_nw",
+   "k_nm",
+   "k_ne",
+   "k_sw",
+   "k_sm",
+   "k_se"
+  ],
+  "timetable": {
+   "first": 5,
+   "warn": 2,
+   "on": 2.2,
+   "off": 10
+  },
+  "telegraph": "Both drawers of the move rattle for 2 s with a wooden clatter. The line of light round the place where the new one will lie gets thick and dashed, arrows on the floor of the open one point inward, and the handle that was hit swings. After the move all three handles of that side go dull, with a ring that refills in 10 s.",
+  "advantage": [
+   "Reel them in (long to short range): someone is shooting from the open drawer. Hit another handle on that side, and they ride under the deck to you, waiting in the cellar.",
+   "Ride out (surprise, short range): hit a handle, drop through its hatch within 2 s and come out with the drawer, next to whoever is on the Towel Rail.",
+   "Pick the range: with a good arm, open Veg and keep your distance. With grapes in hand, shut Veg and make them come close.",
+   "Floor where there was none: hit the handle, run at the gap, and jump as the drawer comes out. Whoever chases you must stop or fall.",
+   "Shut the shop: close the Fruit drawer from up to 30 m away just as a rival runs for the watermelon. It is still there, but now it's in the cellar."
+  ],
+  "counter": "2 s is enough to jump out to the deck or the rail. Riding in hurts nobody: throw over the front, or leave through a hatch, the next bay or the stairs. After a move the side is locked for 10 s, so the opener can't shut it on you at once. The other side of the bench still works.",
+  "risk": "The handles stand on the open deck edge, so you can be seen and knocked off while you aim. What you open is open to everyone, and it may bring your rival out of the cellar behind you.",
+  "online": "One message per move: side, drawer, time of the hit. The host takes the first hit. Everyone works out the slide from that time. Drawer food is stored by drawer and place, so it moves with it. Whether Veg is left or right comes from the round number.",
+  "fallback": "With the handles off, the two Fruit drawers stay open. The Veg and Fizz drawers stay shut and can be raided through the hatches and the cellar. The map is complete.",
+  "numbers": {
+   "damage": 0,
+   "slide_m": 6.6,
+   "slide_speed": 3,
+   "slide_seconds": 2.2,
+   "warning_s": 2,
+   "locked_s": 10,
+   "locked_s_two_players": 6,
+   "live_from_s": 5,
+   "open_per_side": 1,
+   "push": "standing on a front or a divider as it shuts: the deck edge stops you, and you end up on the drawer front. It is 1 m thick and stays 1.2 m outside the deck, so there is wood under your feet. 0 damage, no fall",
+   "refill_on_open": "both food places of a drawer are full when it comes out, at most once every 20 s per drawer",
+   "swap": "Veg and Fizz change places every round"
+  }
+ },
+ "states": [
+  {
+   "name": "Veg drawers out, Fruit shut (also the start with 2 players)",
+   "hide": [],
+   "show": [],
+   "dy": {},
+   "move": {
+    "d_nm": [
+     0,
+     6.6
+    ],
+    "d_nm_front": [
+     0,
+     6.6
+    ],
+    "d_nm_da": [
+     0,
+     6.6
+    ],
+    "d_nm_db": [
+     0,
+     6.6
+    ],
+    "d_sm": [
+     0,
+     -6.6
+    ],
+    "d_sm_front": [
+     0,
+     -6.6
+    ],
+    "d_sm_da": [
+     0,
+     -6.6
+    ],
+    "d_sm_db": [
+     0,
+     -6.6
+    ],
+    "d_nw": [
+     0,
+     -6.6
+    ],
+    "d_nw_front": [
+     0,
+     -6.6
+    ],
+    "d_nw_d": [
+     0,
+     -6.6
+    ],
+    "d_se": [
+     0,
+     6.6
+    ],
+    "d_se_front": [
+     0,
+     6.6
+    ],
+    "d_se_d": [
+     0,
+     6.6
+    ]
+   }
+  },
+  {
+   "name": "Fizz drawers out, Fruit shut",
+   "hide": [],
+   "show": [],
+   "dy": {},
+   "move": {
+    "d_nm": [
+     0,
+     6.6
+    ],
+    "d_nm_front": [
+     0,
+     6.6
+    ],
+    "d_nm_da": [
+     0,
+     6.6
+    ],
+    "d_nm_db": [
+     0,
+     6.6
+    ],
+    "d_sm": [
+     0,
+     -6.6
+    ],
+    "d_sm_front": [
+     0,
+     -6.6
+    ],
+    "d_sm_da": [
+     0,
+     -6.6
+    ],
+    "d_sm_db": [
+     0,
+     -6.6
+    ],
+    "d_ne": [
+     0,
+     -6.6
+    ],
+    "d_ne_front": [
+     0,
+     -6.6
+    ],
+    "d_ne_d": [
+     0,
+     -6.6
+    ],
+    "d_sw": [
+     0,
+     6.6
+    ],
+    "d_sw_front": [
+     0,
+     6.6
+    ],
+    "d_sw_d": [
+     0,
+     6.6
+    ]
+   }
+  }
+ ],
+ "spawns4": [
+  [
+   -29.3,
+   -16.2,
+   0
+  ],
+  [
+   29.3,
+   16.2,
+   0
+  ],
+  [
+   -29.3,
+   16.2,
+   0
+  ],
+  [
+   29.3,
+   -16.2,
+   0
+  ]
+ ],
+ "spawns2": [
+  [
+   -29.3,
+   -16.2,
+   0
+  ],
+  [
+   29.3,
+   16.2,
+   0
+  ]
+ ],
+ "food": [
+  {
+   "id": "d_nw_h",
+   "x": -13.5,
+   "z": -6.7,
+   "y": -3.26,
+   "tier": "common",
+   "refill": 12,
+   "only": [
+    "carrot",
+    "soda"
+   ],
+   "why": "Right under the hatch. The same two foods in all four corners, so nobody starts with a better gun."
+  },
+  {
+   "id": "d_nw_s",
+   "x": -16.6,
+   "z": -9.0,
+   "y": -3.26,
+   "tier": "common",
+   "refill": 12,
+   "only": [
+    "carrot",
+    "cucumber"
+   ],
+   "why": "Veg speciality: long-range food."
+  },
+  {
+   "id": "d_ne_h",
+   "x": 13.5,
+   "z": -6.7,
+   "y": -3.26,
+   "tier": "common",
+   "refill": 12,
+   "only": [
+    "carrot",
+    "soda"
+   ],
+   "why": "Right under the hatch. The same two foods in all four corners, so nobody starts with a better gun."
+  },
+  {
+   "id": "d_ne_s",
+   "x": 16.6,
+   "z": -9.0,
+   "y": -3.26,
+   "tier": "common",
+   "refill": 12,
+   "only": [
+    "soda",
+    "ice"
+   ],
+   "why": "Fizz speciality: mid-range food."
+  },
+  {
+   "id": "d_sw_h",
+   "x": -13.5,
+   "z": 6.7,
+   "y": -3.26,
+   "tier": "common",
+   "refill": 12,
+   "only": [
+    "carrot",
+    "soda"
+   ],
+   "why": "Right under the hatch. The same two foods in all four corners, so nobody starts with a better gun."
+  },
+  {
+   "id": "d_sw_s",
+   "x": -16.6,
+   "z": 9.0,
+   "y": -3.26,
+   "tier": "common",
+   "refill": 12,
+   "only": [
+    "soda",
+    "ice"
+   ],
+   "why": "Fizz speciality: mid-range food."
+  },
+  {
+   "id": "d_se_h",
+   "x": 13.5,
+   "z": 6.7,
+   "y": -3.26,
+   "tier": "common",
+   "refill": 12,
+   "only": [
+    "carrot",
+    "soda"
+   ],
+   "why": "Right under the hatch. The same two foods in all four corners, so nobody starts with a better gun."
+  },
+  {
+   "id": "d_se_s",
+   "x": 16.6,
+   "z": 9.0,
+   "y": -3.26,
+   "tier": "common",
+   "refill": 12,
+   "only": [
+    "carrot",
+    "cucumber"
+   ],
+   "why": "Veg speciality: long-range food."
+  },
+  {
+   "id": "d_nm_p",
+   "x": 0,
+   "z": -15.3,
+   "y": -3.26,
+   "tier": "power",
+   "refill": 18,
+   "only": [
+    "watermelon",
+    "pineapple"
+   ],
+   "why": "Best food, in a slot between two walls. Everybody has the same run to it."
+  },
+  {
+   "id": "d_nm_c",
+   "x": 3.55,
+   "z": -13.6,
+   "y": -3.26,
+   "tier": "common",
+   "refill": 10,
+   "only": [
+    "grapes",
+    "cheese",
+    "banana"
+   ],
+   "why": "Fruit drawer: close-up food."
+  },
+  {
+   "id": "d_sm_p",
+   "x": 0,
+   "z": 15.3,
+   "y": -3.26,
+   "tier": "power",
+   "refill": 18,
+   "only": [
+    "watermelon",
+    "pineapple"
+   ],
+   "why": "Best food, in a slot between two walls. Everybody has the same run to it."
+  },
+  {
+   "id": "d_sm_c",
+   "x": -3.55,
+   "z": 13.6,
+   "y": -3.26,
+   "tier": "common",
+   "refill": 10,
+   "only": [
+    "grapes",
+    "cheese",
+    "banana"
+   ],
+   "why": "Fruit drawer: close-up food."
+  },
+  {
+   "id": "start_nw",
+   "x": -27.2,
+   "z": -11.2,
+   "y": 0,
+   "tier": "common",
+   "refill": 9,
+   "only": [
+    "tomato",
+    "banana",
+    "blueberry",
+    "chili"
+   ],
+   "why": "First food for this corner."
+  },
+  {
+   "id": "start_se",
+   "x": 27.2,
+   "z": 11.2,
+   "y": 0,
+   "tier": "common",
+   "refill": 9,
+   "only": [
+    "tomato",
+    "banana",
+    "blueberry",
+    "chili"
+   ],
+   "why": "First food for this corner."
+  },
+  {
+   "id": "start_ne",
+   "x": 27.2,
+   "z": -11.2,
+   "y": 0,
+   "tier": "common",
+   "refill": 9,
+   "only": [
+    "tomato",
+    "banana",
+    "blueberry",
+    "chili"
+   ],
+   "why": "First food for this corner."
+  },
+  {
+   "id": "start_sw",
+   "x": -27.2,
+   "z": 11.2,
+   "y": 0,
+   "tier": "common",
+   "refill": 9,
+   "only": [
+    "tomato",
+    "banana",
+    "blueberry",
+    "chili"
+   ],
+   "why": "First food for this corner."
+  },
+  {
+   "id": "mid_w",
+   "x": -6.8,
+   "z": 1.2,
+   "y": 0,
+   "tier": "common",
+   "refill": 12,
+   "only": [
+    "tomato",
+    "blueberry",
+    "jelly"
+   ],
+   "why": "Keeps the middle worth a visit."
+  },
+  {
+   "id": "heal_w",
+   "x": -13,
+   "z": 0,
+   "y": -3.3,
+   "tier": "heal",
+   "refill": 22,
+   "why": "In the cellar at the foot of the stair: three ways in, no long view."
+  },
+  {
+   "id": "mid_e",
+   "x": 6.8,
+   "z": -1.2,
+   "y": 0,
+   "tier": "common",
+   "refill": 12,
+   "only": [
+    "tomato",
+    "blueberry",
+    "jelly"
+   ],
+   "why": "Keeps the middle worth a visit."
+  },
+  {
+   "id": "heal_e",
+   "x": 13,
+   "z": 0,
+   "y": -3.3,
+   "tier": "heal",
+   "refill": 22,
+   "why": "In the cellar at the foot of the stair: three ways in, no long view."
+  },
+  {
+   "id": "ut_n",
+   "x": 0,
+   "z": -7.2,
+   "y": 3.6,
+   "tier": "utensil",
+   "refill": 20,
+   "why": "On the open shelf: everyone sees you take it."
+  },
+  {
+   "id": "ut_s",
+   "x": 0,
+   "z": 7.2,
+   "y": 3.6,
+   "tier": "utensil",
+   "refill": 20,
+   "why": "On the open shelf: everyone sees you take it."
+  }
+ ],
+ "foodWeights": {
+  "carrot": 16,
+  "tomato": 15,
+  "soda": 11,
+  "banana": 10,
+  "grapes": 10,
+  "ice": 9,
+  "blueberry": 8,
+  "cucumber": 6,
+  "cheese": 5,
+  "watermelon": 4,
+  "pineapple": 3,
+  "jelly": 2,
+  "chili": 1
+ },
+ "featuredFoods": [
+  {
+   "food": "carrot",
+   "why": "Flies straight down The Gap, 41 m from wing to wing, and still hits a handle at 30 m: a sniper can move the floor. The Veg drawers hold it."
+  },
+  {
+   "food": "watermelon",
+   "why": "Roll it into the cellar as a drawer slides shut: the lane by the core is 3 m wide and the riders are right there."
+  },
+  {
+   "food": "grapes",
+   "why": "The chaser's answer to the snipers: full spray in the cellar, where nobody is farther than 8 m. The Fruit drawers hold it."
+  }
+ ],
+ "utensils": [
+  "knife",
+  "peeler",
+  "whisk",
+  "spatula",
+  "oven-mitt",
+  "grater"
+ ],
+ "spots": {
+  "hide": [
+   {
+    "label": "Bread bin",
+    "at": [
+     -31,
+     -9.7,
+     0
+    ],
+    "why": "Roof, two walls, open at both ends. A bounce or a rolling melon comes right through."
+   },
+   {
+    "label": "Bread bin by the crock",
+    "at": [
+     31,
+     9.7,
+     0
+    ],
+    "why": "The same hiding place for the other end."
+   },
+   {
+    "label": "Plate rack",
+    "at": [
+     31.2,
+     -7,
+     0
+    ],
+    "why": "Two plates front and back, open to the sides. Jump on top when they come."
+   },
+   {
+    "label": "Plate rack by the block",
+    "at": [
+     -31.2,
+     7,
+     0
+    ],
+    "why": "The same between the plates at the knife end."
+   },
+   {
+    "label": "Cellar by the heal",
+    "at": [
+     -13,
+     -2.6,
+     -3.3
+    ],
+    "why": "Dark room with the heal: in from the stair and from both bays."
+   },
+   {
+    "label": "Shut Veg drawer",
+    "at": [
+     16.4,
+     6.6,
+     -3.3
+    ],
+    "why": "Food for two and nobody looks in, until someone hits the handle and you slide out into the light."
+   },
+   {
+    "label": "Drawer ledge",
+    "at": [
+     -13.5,
+     11.7,
+     -1.96
+    ],
+    "why": "On the front of a shut drawer, just under the deck edge: nobody on the deck sees you, the rail does. Hit the handle above and it carries you out."
+   },
+   {
+    "label": "Parsley pot",
+    "at": [
+     23.4,
+     -6.9,
+     0
+    ],
+    "soft": true,
+    "why": "Leaves between the deck and the wing. Throwing shakes them."
+   }
+  ],
+  "run": [
+   {
+    "label": "Round the bench",
+    "path": [
+     [
+      -22,
+      -8.6,
+      0
+     ],
+     [
+      -21.7,
+      -18.3,
+      0
+     ],
+     [
+      -10,
+      -20.1,
+      0
+     ],
+     [
+      10,
+      -20.1,
+      0
+     ],
+     [
+      22.5,
+      -18.1,
+      0
+     ],
+     [
+      28,
+      -18.1,
+      0
+     ],
+     [
+      31.8,
+      -16,
+      0
+     ],
+     [
+      31.8,
+      -12.4,
+      0
+     ],
+     [
+      27.5,
+      -9,
+      0
+     ],
+     [
+      23.5,
+      -4,
+      0
+     ],
+     [
+      23.5,
+      4,
+      0
+     ],
+     [
+      27.5,
+      9,
+      0
+     ]
+    ],
+    "why": "Rail, corner, wing. The bags, mills and cookbook pile break the view of a chaser, and you can drop to a drawer at any time."
+   },
+   {
+    "label": "Cellar dash",
+    "path": [
+     [
+      22,
+      0,
+      0
+     ],
+     [
+      18,
+      0,
+      -1.65
+     ],
+     [
+      13,
+      0,
+      -3.3
+     ],
+     [
+      13,
+      5.8,
+      -3.3
+     ],
+     [
+      6.5,
+      5.8,
+      -3.3
+     ],
+     [
+      0,
+      5.8,
+      -3.3
+     ],
+     [
+      -6.5,
+      5.8,
+      -3.3
+     ],
+     [
+      -13,
+      5.8,
+      -3.3
+     ],
+     [
+      -13,
+      0,
+      -3.3
+     ],
+     [
+      -18,
+      0,
+      -1.65
+     ],
+     [
+      -22,
+      0,
+      0
+     ]
+    ],
+    "why": "Down one stair, under the whole deck and up the other. Nobody on top can see you."
+   },
+   {
+    "label": "Through the bin",
+    "path": [
+     [
+      -27,
+      -18.3,
+      0
+     ],
+     [
+      -31.6,
+      -15.5,
+      0
+     ],
+     [
+      -31.4,
+      -11.5,
+      0
+     ],
+     [
+      -31.2,
+      -8,
+      0
+     ],
+     [
+      -31.5,
+      -3,
+      0
+     ],
+     [
+      -31.5,
+      3,
+      0
+     ],
+     [
+      -28,
+      6.8,
+      0
+     ],
+     [
+      -23,
+      4,
+      0
+     ],
+     [
+      -23,
+      -3.5,
+      0
+     ],
+     [
+      -15,
+      -3.6,
+      0
+     ],
+     [
+      -7,
+      -3.2,
+      0
+     ],
+     [
+      0,
+      -3.4,
+      0
+     ]
+    ],
+    "why": "Through the bread bin, behind the knife block and out to the middle."
+   }
+  ],
+  "snipe": [
+   {
+    "label": "Flour bag",
+    "at": [
+     -24,
+     -13.4,
+     3.4
+    ],
+    "ways_up": "One jump from the wing, or butter pack then bag, or folded cloth then bag",
+    "beaten_by": "No cover on top. Come round behind it from the mill in the corner, or run along the deck edge below it."
+   },
+   {
+    "label": "Rice bag",
+    "at": [
+     24,
+     -13.4,
+     3.4
+    ],
+    "ways_up": "One jump, or yeast pack then bag, or folded cloth then bag",
+    "beaten_by": "The flour bag looks straight at it. Come up from behind, past the mill."
+   },
+   {
+    "label": "Spice Shelf",
+    "at": [
+     -5,
+     -7.2,
+     3.6
+    ],
+    "ways_up": "One jump from the deck, off the board stack, or over the tubs at its ends",
+    "beaten_by": "Walk under it, it has no rail. A hit from behind drops you to the deck."
+   },
+   {
+    "label": "Cookbook pile",
+    "at": [
+     26,
+     2.5,
+     4.2
+    ],
+    "ways_up": "One jump from the wing, or from the tea caddies and the bread bin roof",
+    "beaten_by": "The herb pots hide anyone coming close."
+   }
+  ],
+  "jump": [
+   {
+    "label": "Jar highway",
+    "path": [
+     [
+      24.7,
+      20.3,
+      1.2
+     ],
+     [
+      24.3,
+      14,
+      3.4
+     ],
+     [
+      22.4,
+      11,
+      1.4
+     ],
+     [
+      17.3,
+      7.2,
+      3.2
+     ],
+     [
+      10,
+      6.6,
+      2.8
+     ],
+     [
+      5,
+      7.2,
+      3.6
+     ],
+     [
+      -3.5,
+      7.2,
+      3.6
+     ],
+     [
+      -10,
+      6.6,
+      2.8
+     ],
+     [
+      -17.3,
+      7.2,
+      3.2
+     ],
+     [
+      -22.4,
+      11,
+      1.4
+     ],
+     [
+      -24.3,
+      14,
+      3.4
+     ],
+     [
+      -24.7,
+      20.3,
+      1.2
+     ]
+    ],
+    "leads_to": "From wing to wing over the map, past the utensil on the Book Shelf, without touching the deck"
+   },
+   {
+    "label": "Drawer hop",
+    "path": [
+     [
+      10,
+      0,
+      3
+     ],
+     [
+      10,
+      -6.6,
+      2.8
+     ],
+     [
+      5,
+      -7.2,
+      3.6
+     ],
+     [
+      3.2,
+      -9.5,
+      0
+     ],
+     [
+      2.3,
+      -15.5,
+      -0.91
+     ],
+     [
+      2.5,
+      -20.3,
+      0
+     ],
+     [
+      0,
+      -21.9,
+      2.8
+     ]
+    ],
+    "leads_to": "From the steel pot over the Fruit drawer to the Top Rail: a shortcut to the other corner"
+   },
+   {
+    "label": "Up the knife block",
+    "path": [
+     [
+      -29.6,
+      -12.9,
+      1.4
+     ],
+     [
+      -31,
+      -8,
+      3.3
+     ],
+     [
+      -26,
+      -3.5,
+      4.2
+     ],
+     [
+      -26,
+      3.5,
+      4.2
+     ],
+     [
+      -31,
+      8,
+      3.3
+     ],
+     [
+      -29.6,
+      12.9,
+      1.4
+     ]
+    ],
+    "leads_to": "The knife block step: a view over the deck, and a way past anyone waiting in the lane"
+   },
+   {
+    "label": "Pot hop",
+    "path": [
+     [
+      17.3,
+      -7.2,
+      3.2
+     ],
+     [
+      10,
+      -6.6,
+      2.8
+     ],
+     [
+      10,
+      0,
+      3
+     ],
+     [
+      10,
+      6.6,
+      2.8
+     ],
+     [
+      17.3,
+      7.2,
+      3.2
+     ]
+    ],
+    "leads_to": "Across the deck over the steel pot, from one side of the bench to the other"
+   }
+  ]
+ },
+ "ranges": {
+  "short": {
+   "where": "The cellar and the slot in the Fruit drawer",
+   "from": [
+    13,
+    5,
+    -3.3
+   ],
+   "to": [
+    13,
+    -2,
+    -3.3
+   ],
+   "who_wins": "Grapes, cheese, watermelon, jelly: 2.95 m of headroom and corners everywhere",
+   "how_to_beat": "Leave by a hatch and throw down it, or open the drawer and let the light in"
+  },
+  "mid": {
+   "where": "The deck between the two shelves, pots and tubs",
+   "from": [
+    -7,
+    -3.4,
+    0
+   ],
+   "to": [
+    7,
+    -3.4,
+    0
+   ],
+   "who_wins": "Tomato, banana, soda: cover every 5 to 8 m",
+   "how_to_beat": "Go under it through a hatch, or over it by the jars"
+  },
+  "long": {
+   "where": "The Gap: from wing to wing over the drawers",
+   "from": [
+    -20.9,
+    -12.9,
+    0
+   ],
+   "to": [
+    20.9,
+    -12.9,
+    0
+   ],
+   "who_wins": "Carrot and cucumber, from the bags, the rails or the wing edge",
+   "how_to_beat": "Stay low in a drawer behind its box, go through the cellar, go from towel to paper roll to towel, or come along the deck edge behind the shelf cupboards"
+  }
+ },
+ "soap": {
+  "x": 0,
+  "z": 0,
+  "start": 40,
+  "why": "The middle of the deck lies on the solid bench core. It never moves and is the same run from every start. Solid wood lies under the last ring, so nobody can wait it out below."
+ },
+ "callouts": [
+  {
+   "label": "Knife Block",
+   "x": -28,
+   "z": -5.1
+  },
+  {
+   "label": "The Crock",
+   "x": 28.4,
+   "z": -5
+  },
+  {
+   "label": "Top Rail",
+   "x": 5,
+   "z": -20.3
+  },
+  {
+   "label": "Low Rail",
+   "x": 5,
+   "z": 21.7
+  },
+  {
+   "label": "Spice Shelf",
+   "x": -3.6,
+   "z": -4.6
+  },
+  {
+   "label": "Book Shelf",
+   "x": 3.6,
+   "z": 5.8
+  },
+  {
+   "label": "West Stair",
+   "x": -17.3,
+   "z": 3.6
+  },
+  {
+   "label": "East Stair",
+   "x": 17.3,
+   "z": -2.5
+  },
+  {
+   "label": "The Gap",
+   "x": -13,
+   "z": -14.8
+  },
+  {
+   "label": "Chopping Board",
+   "x": 0,
+   "z": 0.6
+  }
+ ],
+ "how_to_win": [
+  "Look at the colours: green is Veg for far, blue is Fizz for the middle, pink is Fruit for close. Open what suits your hands.",
+  "Keep one cheap food for the handles.",
+  "If the drawer under you rattles, decide at once: jump out, or ride in and be ready.",
+  "Red edge: you fall and are out. Brass frame: you land in the cellar, and the heals are there.",
+  "When the soap comes, leave the cellar before the last ring. Only the deck is left."
+ ],
+ "a_round": "0 s: four Titans leave their corners and grab a first food. 4 s: Red drops into the top Fruit drawer and takes the watermelon. 7 s: Blue, on the rice bag, puts a tomato on the Veg handle. Everything rattles. 9 s: the Fruit drawer starts to slide in with Red on it, and the Veg drawer comes out. 12 s: Red rolls the melon through the dark and catches Green at the heal. 16 s: Blue jumps down for the carrots. 21 s: Yellow comes over the jars, takes the knife from the Book Shelf and hits the Fizz handle at the bottom. 25 s: Red, still below, rides out in that Fizz drawer, hops to the Low Rail and is pushed off it by a soda. 34 s: the soap fills the wings. Blue and Yellow meet on the Chopping Board, a pot between them. 41 s: Blue's carrot misses, and Yellow's two tomatoes don't. 45 s: point for Yellow, who keeps the knife for the next round.",
+ "two_players": "Starts are in opposite corners, one by the knife block and one behind the crock. Both Veg drawers are open at the start instead of Fruit, so the long gap is in play at once. A side is locked for 6 s after a move instead of 10, so a handle is never dead for long. Veg and Fizz still change places every round. The soap starts at 36 m, so the far wing corners go first. Watch which colour the other one wants.",
+ "bots": "Walk the deck, wings, cellar and stairs on the normal 2 m squares; the squares meet the stairs in the middle of steps 2 and 4, so they climb in three hops of 1.1 m. The rails are 4 m wide with about 2 m clear beside each towel and paper roll: used to flee and to fetch a drawer. A drawer counts as floor only where its still copy is switched on, so never while it slides. On the rattle, a bot in a closing drawer leaves if the edge is under 4 m away; if not it rides in and walks out by the nearest gap. A bot hits a handle when it has 2 or more foods and (a) an enemy stands on the open drawer of that side, 60% of the time on hard, 20% on easy, or (b) it has no food for its range and the right drawer is shut. Never while another bot hit one under 3 s ago. They leave the cellar when the soap is at 14 m.",
+ "build_notes": "NEEDED FIRST, or the cellar is unplayable: a head stop. Today a Titan who jumps under a floor is pushed sideways to its nearest outer edge, here up to 11 m. Rising into an underside must only stop the rise. Put the middle of the map on even coordinates, so the 2 m squares fit the stairs and hatches. Order: 1 head stop; 2 floors with holes, cellar and stairs (rise 0.55 m, under the 0.6 limit); 3 drawers; 4 handles as hit targets; 5 rattle, outline and sound; 6 looks. DRAWERS: make each one as a group (floor, front, boxes, food places, red bands) with three versions: a still copy SHUT, a still copy OPEN, and one sliding version that only carries people in between. Switching the still copies on and off makes the bots' map update itself (nav.refresh looks only at on/off, not at moved shapes). Only one version is on at a time; the extra copies come on top of the pieces in this file (40 more shapes). Register the sliding version in every 8 m square of its whole 6.6 m path, not only where it starts, or the floor stops being solid on the way out. Riders move at 3 m/s, slow enough for other screens to follow. NOBODY DROPS: the front is 1 m thick and a shut drawer sticks out 1.2 m beyond the deck, so a rider on a front or a box who is stopped by the deck edge at z 11.45 stands on the front (z 11.2 to 12.2). Boxes end at -0.91, the deck's underside is at -0.35. The 2.9 m next to the core hold no box, so nobody is squeezed, and that is the lane when a drawer is shut. The slits between neighbouring drawers and at the wings are 0.6 m, too narrow to fall through. From an open drawer you get back up with one 3.3 m jump, by its box, or on foot through the cellar and up a stair. CAMERA in the cellar: a job of its own. Fade the deck to a see-through outline for a player below it, pull the camera in to 3 m, and light the cellar with warm strips. EDGES: red raised band 0.5 m wide on every deadly edge (deck, wings, rails, drawers); flat brass frame with studs round the 4 hatches and 2 stairs, which only lead to the cellar. Differing in height and pattern, not only colour. PLAN: the blocks of the cellar are listed under floors so that they are drawn below the deck. Food dots and heals at (+-13,0) and (+-16.6,+-9) lie in the cellar. pics/17-cellar-plan.png and pics/17-cellar-3d.jpg show the cellar with the deck taken off. SMALLER VERSION if time is short: one fixed Fruit drawer and one handle pair (Veg, Fizz) per side.",
+ "levels": {
+  "deck": {
+   "y": 0,
+   "picture": "pics/17-plan.png"
+  },
+  "cellar": {
+   "y": -3.3,
+   "headroom": 2.95,
+   "picture": "pics/17-cellar-plan.png",
+   "picture3d": "pics/17-cellar-3d.jpg"
+  }
+ },
+ "balance_risks": [
+  "The cellar could be too safe: the heals bring people in, the view through the hatches and the soap bring them out. If not, add a third hatch per side.",
+  "Two players could trade handle hits and keep drawers moving: raise their lock from 6 to 8 s.",
+  "Veg and Fizz change places every round, so with an odd number of rounds one pair of corners has Veg nearer once more. If it shows, stock all four corner drawers with one Veg and one Fizz place.",
+  "The Gap is 41 m: if cucumbers rule it, let Veg hold carrots only."
+ ]
+}

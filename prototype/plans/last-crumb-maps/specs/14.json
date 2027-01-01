@@ -1,0 +1,3577 @@
+{
+ "n": 14,
+ "id": "extractor-fan",
+ "name": "Extractor Fan",
+ "setting": "A noodle stall at night: striped roof, hanging bowl sign, steam, and a giant fan at each end of a sunken steel lane",
+ "tagline": "Hit the middle of a fan: its wind blows down the lane. Ride it!",
+ "story": "The cook ran after a customer who forgot their change. The broth still boils, one dumpling hangs on its strings, both fans are plugged in, and nobody is guarding the noodles.",
+ "skeleton": "A big S on two levels. Top counter, round west bend, down three round steps into the sunken wind lane, up three steps to the round east bend, bottom counter. Each open end of the S is tied to the lane by a folded mat (a figure 8); four tubs are short cuts and a high road of two shelves and the Dumpling runs on top.",
+ "backdrop": "#4a4677",
+ "palette": [
+  "#a9bac2",
+  "#d8a561",
+  "#d5392f",
+  "#2f6fc4",
+  "#4fb08a",
+  "#ffd23f"
+ ],
+ "floors": [
+  {
+   "id": "rimL",
+   "label": "Yellow safety edge",
+   "shape": "box",
+   "x": 0,
+   "z": 0,
+   "w": 64.8,
+   "d": 11.8,
+   "y": -0.04,
+   "color": "#ffd23f",
+   "look": "bright yellow tape: here you can fall",
+   "thick": 0.9
+  },
+  {
+   "id": "rimBN",
+   "label": "Yellow safety edge",
+   "shape": "box",
+   "x": -3,
+   "z": -17.5,
+   "w": 38.8,
+   "d": 11.8,
+   "y": 1.76,
+   "color": "#ffd23f",
+   "look": "bright yellow tape: here you can fall",
+   "thick": 0.9
+  },
+  {
+   "id": "rimBS",
+   "label": "Yellow safety edge",
+   "shape": "box",
+   "x": 3,
+   "z": 17.5,
+   "w": 38.8,
+   "d": 11.8,
+   "y": 1.76,
+   "color": "#ffd23f",
+   "look": "bright yellow tape: here you can fall",
+   "thick": 0.9
+  },
+  {
+   "id": "rimCN",
+   "label": "Yellow safety edge",
+   "shape": "cyl",
+   "x": -22,
+   "z": -14,
+   "r": 10.9,
+   "y": 1.75,
+   "color": "#ffd23f",
+   "look": "bright yellow tape: here you can fall",
+   "thick": 0.9
+  },
+  {
+   "id": "rimCS",
+   "label": "Yellow safety edge",
+   "shape": "cyl",
+   "x": 22,
+   "z": 14,
+   "r": 10.9,
+   "y": 1.75,
+   "color": "#ffd23f",
+   "look": "bright yellow tape: here you can fall",
+   "thick": 0.9
+  },
+  {
+   "id": "rimEN",
+   "label": "Yellow safety edge",
+   "shape": "cyl",
+   "x": -22,
+   "z": -11.8,
+   "r": 10.85,
+   "y": 0.54,
+   "color": "#ffd23f",
+   "look": "bright yellow tape: here you can fall; on the lane side it marks the lowest step",
+   "thick": 0.9
+  },
+  {
+   "id": "rimES",
+   "label": "Yellow safety edge",
+   "shape": "cyl",
+   "x": 22,
+   "z": 11.8,
+   "r": 10.85,
+   "y": 0.54,
+   "color": "#ffd23f",
+   "look": "bright yellow tape: here you can fall; on the lane side it marks the lowest step",
+   "thick": 0.9
+  },
+  {
+   "id": "rimDN",
+   "label": "Yellow safety edge",
+   "shape": "cyl",
+   "x": 16,
+   "z": -17.5,
+   "r": 5.9,
+   "y": 1.75,
+   "color": "#ffd23f",
+   "look": "bright yellow tape: here you can fall",
+   "thick": 0.9
+  },
+  {
+   "id": "rimDS",
+   "label": "Yellow safety edge",
+   "shape": "cyl",
+   "x": -16,
+   "z": 17.5,
+   "r": 5.9,
+   "y": 1.75,
+   "color": "#ffd23f",
+   "look": "bright yellow tape: here you can fall",
+   "thick": 0.9
+  },
+  {
+   "id": "lane",
+   "label": "Wind lane (sunken steel canal)",
+   "shape": "box",
+   "x": 0,
+   "z": 0,
+   "w": 64,
+   "d": 11,
+   "y": 0,
+   "color": "#a9bac2",
+   "look": "brushed steel, 1.8 m lower than the counters, with long wind-worn streaks and small steam holes",
+   "thick": 1.6
+  },
+  {
+   "id": "barN",
+   "label": "Chopping counter",
+   "shape": "box",
+   "x": -3,
+   "z": -17.5,
+   "w": 38,
+   "d": 11,
+   "y": 1.8,
+   "color": "#d8a561",
+   "look": "thick wood, knife marks, flour dust",
+   "thick": 3.4
+  },
+  {
+   "id": "barS",
+   "label": "Serving counter",
+   "shape": "box",
+   "x": 3,
+   "z": 17.5,
+   "w": 38,
+   "d": 11,
+   "y": 1.8,
+   "color": "#cf8455",
+   "look": "red-brown wood, wet rings of bowls",
+   "thick": 3.4
+  },
+  {
+   "id": "bendN",
+   "label": "West bend",
+   "shape": "cyl",
+   "x": -22,
+   "z": -14,
+   "r": 10.5,
+   "y": 1.78,
+   "color": "#ecc587",
+   "look": "a huge round chopping board: the wide turn of the S",
+   "thick": 3.4
+  },
+  {
+   "id": "bendS",
+   "label": "East bend",
+   "shape": "cyl",
+   "x": 22,
+   "z": 14,
+   "r": 10.5,
+   "y": 1.78,
+   "color": "#e39a68",
+   "look": "a huge round serving board: the other turn of the S",
+   "thick": 3.4
+  },
+  {
+   "id": "stepAN",
+   "label": "Bend step",
+   "shape": "cyl",
+   "x": -22,
+   "z": -12.9,
+   "r": 10.5,
+   "y": 1.2,
+   "color": "#c98f4e",
+   "look": "second round board, slid out under the first: a wide round step",
+   "thick": 1.2
+  },
+  {
+   "id": "stepAS",
+   "label": "Bend step",
+   "shape": "cyl",
+   "x": 22,
+   "z": 12.9,
+   "r": 10.5,
+   "y": 1.2,
+   "color": "#b96f45",
+   "look": "second round board, slid out under the first: a wide round step",
+   "thick": 1.2
+  },
+  {
+   "id": "stepBN",
+   "label": "Bend step",
+   "shape": "cyl",
+   "x": -22,
+   "z": -11.8,
+   "r": 10.5,
+   "y": 0.6,
+   "color": "#a87238",
+   "look": "third round board: the lowest step into the lane",
+   "thick": 1
+  },
+  {
+   "id": "stepBS",
+   "label": "Bend step",
+   "shape": "cyl",
+   "x": 22,
+   "z": 11.8,
+   "r": 10.5,
+   "y": 0.6,
+   "color": "#96532f",
+   "look": "third round board: the lowest step into the lane",
+   "thick": 1
+  },
+  {
+   "id": "capN",
+   "label": "Counter end",
+   "shape": "cyl",
+   "x": 16,
+   "z": -17.5,
+   "r": 5.5,
+   "y": 1.78,
+   "color": "#e0b377",
+   "look": "round end of the counter",
+   "thick": 3.4
+  },
+  {
+   "id": "capS",
+   "label": "Counter end",
+   "shape": "cyl",
+   "x": -16,
+   "z": 17.5,
+   "r": 5.5,
+   "y": 1.78,
+   "color": "#d99a66",
+   "look": "round end of the counter",
+   "thick": 3.4
+  },
+  {
+   "id": "matAN",
+   "label": "Folded bamboo mat",
+   "shape": "box",
+   "x": 14,
+   "z": -10.4,
+   "w": 5,
+   "d": 3.3,
+   "y": 1.2,
+   "color": "#e9cf8f",
+   "look": "a sushi mat folded into two broad steps over the gap: upper step",
+   "thick": 0.6
+  },
+  {
+   "id": "matAS",
+   "label": "Folded bamboo mat",
+   "shape": "box",
+   "x": -14,
+   "z": 10.4,
+   "w": 5,
+   "d": 3.3,
+   "y": 1.2,
+   "color": "#e9cf8f",
+   "look": "a sushi mat folded into two broad steps over the gap: upper step",
+   "thick": 0.6
+  },
+  {
+   "id": "matBN",
+   "label": "Folded bamboo mat",
+   "shape": "box",
+   "x": 14,
+   "z": -7.1,
+   "w": 5,
+   "d": 3.3,
+   "y": 0.6,
+   "color": "#d9bb74",
+   "look": "lower step of the mat",
+   "thick": 0.6
+  },
+  {
+   "id": "matBS",
+   "label": "Folded bamboo mat",
+   "shape": "box",
+   "x": -14,
+   "z": 7.1,
+   "w": 5,
+   "d": 3.3,
+   "y": 0.6,
+   "color": "#d9bb74",
+   "look": "lower step of the mat",
+   "thick": 0.6
+  },
+  {
+   "id": "tub0N",
+   "label": "Miso tub",
+   "shape": "cyl",
+   "x": -6.5,
+   "z": -8.75,
+   "r": 1.3,
+   "y": 0.9,
+   "color": "#b98a4a",
+   "look": "a full tub standing in the gap, lid half-way between counter and lane, 2 m of air on both sides: hop, hop",
+   "thick": 7
+  },
+  {
+   "id": "tub0S",
+   "label": "Miso tub",
+   "shape": "cyl",
+   "x": 6.5,
+   "z": 8.75,
+   "r": 1.3,
+   "y": 0.9,
+   "color": "#b98a4a",
+   "look": "a full tub standing in the gap, lid half-way between counter and lane, 2 m of air on both sides: hop, hop",
+   "thick": 7
+  },
+  {
+   "id": "tub1N",
+   "label": "Chilli paste tub",
+   "shape": "cyl",
+   "x": 3.2,
+   "z": -8.75,
+   "r": 1.3,
+   "y": 0.9,
+   "color": "#c8452f",
+   "look": "a full tub standing in the gap, lid half-way between counter and lane, 2 m of air on both sides: hop, hop",
+   "thick": 7
+  },
+  {
+   "id": "tub1S",
+   "label": "Chilli paste tub",
+   "shape": "cyl",
+   "x": -3.2,
+   "z": 8.75,
+   "r": 1.3,
+   "y": 0.9,
+   "color": "#c8452f",
+   "look": "a full tub standing in the gap, lid half-way between counter and lane, 2 m of air on both sides: hop, hop",
+   "thick": 7
+  }
+ ],
+ "solids": [
+  {
+   "id": "fanRa",
+   "label": "Red Fan",
+   "shape": "box",
+   "x": -31.4,
+   "z": 0,
+   "w": 1.2,
+   "d": 11,
+   "y": 3.6,
+   "h": 5,
+   "color": "#d5392f",
+   "look": "stepped round lacquer ring, ONE white stripe",
+   "no_stand": true,
+   "minor": true
+  },
+  {
+   "id": "fanRb",
+   "label": "Red Fan",
+   "shape": "box",
+   "x": -31.4,
+   "z": 0,
+   "w": 1.2,
+   "d": 9.2,
+   "y": 1.9,
+   "h": 8.4,
+   "color": "#d5392f",
+   "look": "stepped round lacquer ring, ONE white stripe",
+   "no_stand": true,
+   "minor": true
+  },
+  {
+   "id": "fanRc",
+   "label": "Red Fan",
+   "shape": "box",
+   "x": -31.4,
+   "z": 0,
+   "w": 1.2,
+   "d": 5.4,
+   "y": 0.6,
+   "h": 11,
+   "color": "#d5392f",
+   "look": "stepped round lacquer ring, ONE white stripe",
+   "no_stand": true,
+   "minor": true
+  },
+  {
+   "id": "grilleRd",
+   "label": "Red Fan grille",
+   "shape": "box",
+   "x": -30.9,
+   "z": 0,
+   "w": 0.7,
+   "d": 8.2,
+   "y": 4.1,
+   "h": 4,
+   "color": "#2c3540",
+   "look": "dark round mouth of the fan behind a wire grille: nothing can be sucked in",
+   "no_stand": true,
+   "minor": true
+  },
+  {
+   "id": "grilleRe",
+   "label": "Red Fan grille",
+   "shape": "box",
+   "x": -30.9,
+   "z": 0,
+   "w": 0.7,
+   "d": 4.6,
+   "y": 1.9,
+   "h": 8.4,
+   "color": "#2c3540",
+   "look": "dark round mouth of the fan behind a wire grille: nothing can be sucked in",
+   "no_stand": true,
+   "minor": true
+  },
+  {
+   "id": "btnR",
+   "label": "Red Fan button",
+   "shape": "box",
+   "x": -30,
+   "z": 0,
+   "w": 1.2,
+   "d": 2.2,
+   "y": 5,
+   "h": 2.2,
+   "color": "#ff5a4a",
+   "look": "the fat glowing hub of the fan, 5 to 7.2 m up, over every lid; round dome with a white target ring",
+   "no_stand": true
+  },
+  {
+   "id": "fanBa",
+   "label": "Blue Fan",
+   "shape": "box",
+   "x": 31.4,
+   "z": 0,
+   "w": 1.2,
+   "d": 11,
+   "y": 3.6,
+   "h": 5,
+   "color": "#2f6fc4",
+   "look": "stepped round lacquer ring, TWO white stripes",
+   "no_stand": true,
+   "minor": true
+  },
+  {
+   "id": "fanBb",
+   "label": "Blue Fan",
+   "shape": "box",
+   "x": 31.4,
+   "z": 0,
+   "w": 1.2,
+   "d": 9.2,
+   "y": 1.9,
+   "h": 8.4,
+   "color": "#2f6fc4",
+   "look": "stepped round lacquer ring, TWO white stripes",
+   "no_stand": true,
+   "minor": true
+  },
+  {
+   "id": "fanBc",
+   "label": "Blue Fan",
+   "shape": "box",
+   "x": 31.4,
+   "z": 0,
+   "w": 1.2,
+   "d": 5.4,
+   "y": 0.6,
+   "h": 11,
+   "color": "#2f6fc4",
+   "look": "stepped round lacquer ring, TWO white stripes",
+   "no_stand": true,
+   "minor": true
+  },
+  {
+   "id": "grilleBd",
+   "label": "Blue Fan grille",
+   "shape": "box",
+   "x": 30.9,
+   "z": 0,
+   "w": 0.7,
+   "d": 8.2,
+   "y": 4.1,
+   "h": 4,
+   "color": "#2c3540",
+   "look": "dark round mouth of the fan behind a wire grille: nothing can be sucked in",
+   "no_stand": true,
+   "minor": true
+  },
+  {
+   "id": "grilleBe",
+   "label": "Blue Fan grille",
+   "shape": "box",
+   "x": 30.9,
+   "z": 0,
+   "w": 0.7,
+   "d": 4.6,
+   "y": 1.9,
+   "h": 8.4,
+   "color": "#2c3540",
+   "look": "dark round mouth of the fan behind a wire grille: nothing can be sucked in",
+   "no_stand": true,
+   "minor": true
+  },
+  {
+   "id": "btnB",
+   "label": "Blue Fan button",
+   "shape": "box",
+   "x": 30,
+   "z": 0,
+   "w": 1.2,
+   "d": 2.2,
+   "y": 5,
+   "h": 2.2,
+   "color": "#4f9bff",
+   "look": "the fat glowing hub of the fan, 5 to 7.2 m up, over every lid; square dome with a white target ring",
+   "no_stand": true
+  },
+  {
+   "id": "shelfN",
+   "label": "Long bowl shelf",
+   "shape": "box",
+   "x": -19.25,
+   "z": -4,
+   "w": 13.5,
+   "d": 3,
+   "y": 6.4,
+   "h": 0.6,
+   "color": "#9c5a34",
+   "look": "a plank 7 m above the lane on sauce bottles: run along it, or under it"
+  },
+  {
+   "id": "shelfS",
+   "label": "Long cup shelf",
+   "shape": "box",
+   "x": 19.25,
+   "z": 4,
+   "w": 13.5,
+   "d": 3,
+   "y": 6.4,
+   "h": 0.6,
+   "color": "#7d4a73",
+   "look": "a plank 7 m above the lane on sauce bottles: run along it, or under it"
+  },
+  {
+   "id": "leg0N",
+   "label": "Sauce bottle leg",
+   "shape": "cyl",
+   "x": -25,
+   "z": -4.8,
+   "r": 0.55,
+   "y": 0,
+   "h": 6.4,
+   "color": "#5b2b1c",
+   "look": "tall glass sauce bottle holding up the shelf",
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "leg0S",
+   "label": "Sauce bottle leg",
+   "shape": "cyl",
+   "x": 25,
+   "z": 4.8,
+   "r": 0.55,
+   "y": 0,
+   "h": 6.4,
+   "color": "#5b2b1c",
+   "look": "tall glass sauce bottle holding up the shelf",
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "leg1N",
+   "label": "Sauce bottle leg",
+   "shape": "cyl",
+   "x": -13.4,
+   "z": -4.8,
+   "r": 0.55,
+   "y": 0,
+   "h": 6.4,
+   "color": "#3d7a4b",
+   "look": "tall glass sauce bottle holding up the shelf",
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "leg1S",
+   "label": "Sauce bottle leg",
+   "shape": "cyl",
+   "x": 13.4,
+   "z": 4.8,
+   "r": 0.55,
+   "y": 0,
+   "h": 6.4,
+   "color": "#3d7a4b",
+   "look": "tall glass sauce bottle holding up the shelf",
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "spanN",
+   "label": "Giant chopsticks",
+   "shape": "box",
+   "x": -14,
+   "z": -9.1,
+   "w": 2.4,
+   "d": 7.8,
+   "y": 6.5,
+   "h": 0.5,
+   "color": "#c98a4a",
+   "look": "a pair of giant chopsticks laid from a soy bottle to the shelf: a high bridge"
+  },
+  {
+   "id": "spanS",
+   "label": "Giant soup ladle",
+   "shape": "box",
+   "x": 14,
+   "z": 9.1,
+   "w": 2.4,
+   "d": 7.8,
+   "y": 6.5,
+   "h": 0.5,
+   "color": "#8a63ad",
+   "look": "a long flat ladle handle laid from a bottle to the shelf"
+  },
+  {
+   "id": "propN",
+   "label": "Soy bottle",
+   "shape": "cyl",
+   "x": -14,
+   "z": -12.6,
+   "r": 0.5,
+   "y": 1.8,
+   "h": 4.7,
+   "color": "#3a2118",
+   "look": "bottle that carries the counter end of the bridge",
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "propS",
+   "label": "Soy bottle",
+   "shape": "cyl",
+   "x": 14,
+   "z": 12.6,
+   "r": 0.5,
+   "y": 1.8,
+   "h": 4.7,
+   "color": "#3a2118",
+   "look": "bottle that carries the counter end of the bridge",
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "dump",
+   "label": "The Dumpling",
+   "shape": "cyl",
+   "x": 0,
+   "z": 0,
+   "r": 2,
+   "y": 9.5,
+   "h": 1.4,
+   "color": "#fff0d8",
+   "look": "one giant soup dumpling, pleated top, hanging from both beams on four strings, 10.9 m above the middle; it wobbles when you land and bounces you off"
+  },
+  {
+   "id": "lidAN",
+   "label": "Grease lid",
+   "shape": "box",
+   "x": -20.6,
+   "z": 3,
+   "w": 0.7,
+   "d": 3.4,
+   "y": 0,
+   "h": 2.9,
+   "color": "#c6ccd0",
+   "look": "a greasy pan lid on its edge in a wooden stand; behind it the air is still"
+  },
+  {
+   "id": "lidAS",
+   "label": "Grease lid",
+   "shape": "box",
+   "x": 20.6,
+   "z": -3,
+   "w": 0.7,
+   "d": 3.4,
+   "y": 0,
+   "h": 2.9,
+   "color": "#d9a066",
+   "look": "a copper pan lid on its edge in a stand"
+  },
+  {
+   "id": "lidBN",
+   "label": "Grease lid",
+   "shape": "box",
+   "x": -11,
+   "z": 0.9,
+   "w": 0.7,
+   "d": 3.4,
+   "y": 0,
+   "h": 2.9,
+   "color": "#d9a066",
+   "look": "a copper pan lid on its edge in a stand"
+  },
+  {
+   "id": "lidBS",
+   "label": "Grease lid",
+   "shape": "box",
+   "x": 11,
+   "z": -0.9,
+   "w": 0.7,
+   "d": 3.4,
+   "y": 0,
+   "h": 2.9,
+   "color": "#c6ccd0",
+   "look": "a copper pan lid on its edge in a stand"
+  },
+  {
+   "id": "dishN",
+   "label": "Soy dish",
+   "shape": "cyl",
+   "x": -3.6,
+   "z": -3.4,
+   "r": 1,
+   "y": 0,
+   "h": 1.1,
+   "color": "#26345f",
+   "look": "low blue dish, throw over it",
+   "minor": true
+  },
+  {
+   "id": "dishS",
+   "label": "Soy dish",
+   "shape": "cyl",
+   "x": 3.6,
+   "z": 3.4,
+   "r": 1,
+   "y": 0,
+   "h": 1.1,
+   "color": "#26345f",
+   "look": "low blue dish, throw over it",
+   "minor": true
+  },
+  {
+   "id": "sackN",
+   "label": "Rice sack",
+   "shape": "box",
+   "x": -25,
+   "z": -14.9,
+   "w": 4.6,
+   "d": 1.9,
+   "y": 1.8,
+   "h": 2.6,
+   "color": "#f7ecd2",
+   "look": "fat rice sack with a red stamp"
+  },
+  {
+   "id": "sackS",
+   "label": "Flour sack",
+   "shape": "box",
+   "x": 25,
+   "z": 14.9,
+   "w": 4.6,
+   "d": 1.9,
+   "y": 1.8,
+   "h": 2.6,
+   "color": "#efe3d3",
+   "look": "fat rice sack with a red stamp"
+  },
+  {
+   "id": "tinAN",
+   "label": "Tea tin",
+   "shape": "cyl",
+   "x": -28.3,
+   "z": -9.2,
+   "r": 1.3,
+   "y": 1.8,
+   "h": 1.2,
+   "color": "#4fb08a",
+   "look": "flat jade tea tin: first step",
+   "minor": true
+  },
+  {
+   "id": "tinAS",
+   "label": "Tea tin",
+   "shape": "cyl",
+   "x": 28.3,
+   "z": 9.2,
+   "r": 1.3,
+   "y": 1.8,
+   "h": 1.2,
+   "color": "#4fb08a",
+   "look": "flat jade tea tin: first step",
+   "minor": true
+  },
+  {
+   "id": "tinBN",
+   "label": "Curry tin",
+   "shape": "cyl",
+   "x": -23.9,
+   "z": -8.9,
+   "r": 1.5,
+   "y": 1.8,
+   "h": 2.6,
+   "color": "#e39a2d",
+   "look": "curry tin: second step"
+  },
+  {
+   "id": "tinBS",
+   "label": "Curry tin",
+   "shape": "cyl",
+   "x": 23.9,
+   "z": 8.9,
+   "r": 1.5,
+   "y": 1.8,
+   "h": 2.6,
+   "color": "#e39a2d",
+   "look": "curry tin: second step"
+  },
+  {
+   "id": "kegN",
+   "label": "Ginger keg",
+   "shape": "cyl",
+   "x": -18.9,
+   "z": -7.8,
+   "r": 1.4,
+   "y": 1.8,
+   "h": 3.2,
+   "color": "#b9567a",
+   "look": "pink pickled-ginger keg: last step up to the shelf"
+  },
+  {
+   "id": "kegS",
+   "label": "Wasabi keg",
+   "shape": "cyl",
+   "x": 18.9,
+   "z": 7.8,
+   "r": 1.4,
+   "y": 1.8,
+   "h": 3.2,
+   "color": "#7b9a3f",
+   "look": "green wasabi keg: last step up to the shelf"
+  },
+  {
+   "id": "bowlN",
+   "label": "Ramen bowl",
+   "shape": "cyl",
+   "x": -20.7,
+   "z": -12.9,
+   "r": 2,
+   "y": 1.8,
+   "h": 1.1,
+   "color": "#d5392f",
+   "look": "somebody's half-eaten ramen in a red bowl: low cover in the middle of the yard, hop on the noodles"
+  },
+  {
+   "id": "bowlS",
+   "label": "Udon bowl",
+   "shape": "cyl",
+   "x": 20.7,
+   "z": 12.9,
+   "r": 2,
+   "y": 1.8,
+   "h": 1.1,
+   "color": "#2f6fc4",
+   "look": "half-eaten udon in a blue bowl: low cover"
+  },
+  {
+   "id": "cartN",
+   "label": "Noodle carton",
+   "shape": "box",
+   "x": -20.9,
+   "z": -20.4,
+   "w": 1.9,
+   "d": 3.6,
+   "y": 1.8,
+   "h": 1.8,
+   "color": "#f4f1e6",
+   "look": "box of dry noodles: a step up to the rack"
+  },
+  {
+   "id": "cartS",
+   "label": "Noodle carton",
+   "shape": "box",
+   "x": 20.9,
+   "z": 20.4,
+   "w": 1.9,
+   "d": 3.6,
+   "y": 1.8,
+   "h": 1.8,
+   "color": "#f4f1e6",
+   "look": "box of dry noodles: a step up to the rack"
+  },
+  {
+   "id": "rackN",
+   "label": "Bowl rack",
+   "shape": "box",
+   "x": -14,
+   "z": -20.6,
+   "w": 10.6,
+   "d": 4.4,
+   "y": 4.8,
+   "h": 0.5,
+   "color": "#7a4b2c",
+   "look": "dark rack over a hollow: bowls on top, a hideout below"
+  },
+  {
+   "id": "rackS",
+   "label": "Glass rack",
+   "shape": "box",
+   "x": 14,
+   "z": 20.6,
+   "w": 10.6,
+   "d": 4.4,
+   "y": 4.8,
+   "h": 0.5,
+   "color": "#5b4a73",
+   "look": "dark rack over a hollow: bowls on top, a hideout below"
+  },
+  {
+   "id": "rackbN",
+   "label": "Rack back",
+   "shape": "box",
+   "x": -14,
+   "z": -22.65,
+   "w": 10.6,
+   "d": 0.4,
+   "y": 1.8,
+   "h": 3,
+   "color": "#5e3820",
+   "look": "slatted back wall",
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "rackbS",
+   "label": "Rack back",
+   "shape": "box",
+   "x": 14,
+   "z": 22.65,
+   "w": 10.6,
+   "d": 0.4,
+   "y": 1.8,
+   "h": 3,
+   "color": "#483a5c",
+   "look": "slatted back wall",
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "norenN",
+   "label": "Shop board",
+   "shape": "box",
+   "x": -15.6,
+   "z": -18.3,
+   "w": 5.6,
+   "d": 0.25,
+   "y": 1.8,
+   "h": 3,
+   "color": "#2b3f7f",
+   "look": "indigo board with a white noodle bowl painted on it, leaning on the rack",
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "norenS",
+   "label": "Shop board",
+   "shape": "box",
+   "x": 15.6,
+   "z": 18.3,
+   "w": 5.6,
+   "d": 0.25,
+   "y": 1.8,
+   "h": 3,
+   "color": "#a8322c",
+   "look": "indigo board with a white noodle bowl painted on it, leaning on the rack",
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "rowN",
+   "label": "Sauce bottle row",
+   "shape": "box",
+   "x": -1.6,
+   "z": -12.9,
+   "w": 4.6,
+   "d": 1,
+   "y": 1.8,
+   "h": 3.2,
+   "color": "#8c2f2a",
+   "look": "six red sauce bottles in a wire holder at the edge of the counter: full cover between yard, pot and lane"
+  },
+  {
+   "id": "rowS",
+   "label": "Sauce bottle row",
+   "shape": "box",
+   "x": 1.6,
+   "z": 12.9,
+   "w": 4.6,
+   "d": 1,
+   "y": 1.8,
+   "h": 3.2,
+   "color": "#3f7d4e",
+   "look": "six green sauce bottles in a wire holder: full cover"
+  },
+  {
+   "id": "rbowlN",
+   "label": "Ramen bowls",
+   "shape": "cyl",
+   "x": -12.6,
+   "z": -21.4,
+   "r": 1.25,
+   "y": 5.3,
+   "h": 1.2,
+   "color": "#d5392f",
+   "look": "stack of bowls: low cover on the rack",
+   "minor": true
+  },
+  {
+   "id": "rbowlS",
+   "label": "Cup stack",
+   "shape": "cyl",
+   "x": 12.6,
+   "z": 21.4,
+   "r": 1.25,
+   "y": 5.3,
+   "h": 1.2,
+   "color": "#67b7d1",
+   "look": "stack of bowls: low cover on the rack",
+   "minor": true
+  },
+  {
+   "id": "bstN",
+   "label": "Tall bowl stack",
+   "shape": "cyl",
+   "x": -6.3,
+   "z": -21.2,
+   "r": 1.4,
+   "y": 1.8,
+   "h": 4.9,
+   "color": "#e8eef0",
+   "look": "wobbly stack of white bowls with blue rims: a step from rack to pot"
+  },
+  {
+   "id": "bstS",
+   "label": "Tall bowl stack",
+   "shape": "cyl",
+   "x": 6.3,
+   "z": 21.2,
+   "r": 1.4,
+   "y": 1.8,
+   "h": 4.9,
+   "color": "#e8eef0",
+   "look": "wobbly stack of white bowls with blue rims: a step from rack to pot"
+  },
+  {
+   "id": "soyN",
+   "label": "Soy milk carton",
+   "shape": "box",
+   "x": -10.6,
+   "z": -14.4,
+   "w": 2.1,
+   "d": 2.1,
+   "y": 1.8,
+   "h": 3.2,
+   "color": "#8fc7e0",
+   "look": "milk carton with its folded top: the step to the giant chopsticks"
+  },
+  {
+   "id": "soyS",
+   "label": "Oolong carton",
+   "shape": "box",
+   "x": 10.6,
+   "z": 14.4,
+   "w": 2.1,
+   "d": 2.1,
+   "y": 1.8,
+   "h": 3.2,
+   "color": "#7fae58",
+   "look": "milk carton with its folded top: the step to the giant chopsticks"
+  },
+  {
+   "id": "stockN",
+   "label": "Broth Pot",
+   "shape": "cyl",
+   "x": -1.5,
+   "z": -19.7,
+   "r": 2.8,
+   "y": 1.8,
+   "h": 7,
+   "color": "#c8743a",
+   "look": "giant copper broth pot, still boiling, lid on, noodles hanging over its rim: the landmark of the north"
+  },
+  {
+   "id": "stockS",
+   "label": "Dumpling Tower",
+   "shape": "cyl",
+   "x": 1.5,
+   "z": 19.7,
+   "r": 2.8,
+   "y": 1.8,
+   "h": 7,
+   "color": "#ecd08a",
+   "look": "three bamboo steamer rings with dark bands and a flat lid: the landmark of the south"
+  },
+  {
+   "id": "bandN",
+   "label": "Copper rim",
+   "shape": "cyl",
+   "x": -1.5,
+   "z": -19.7,
+   "r": 3,
+   "y": 7.9,
+   "h": 0.5,
+   "color": "#8f4a20",
+   "look": "dark rolled rim of the pot",
+   "minor": true,
+   "no_stand": true,
+   "blocksSight": false,
+   "collider": false
+  },
+  {
+   "id": "bandS0",
+   "label": "Steamer band",
+   "shape": "cyl",
+   "x": 1.5,
+   "z": 19.7,
+   "r": 3.02,
+   "y": 3.9,
+   "h": 0.45,
+   "color": "#7a5426",
+   "look": "dark band between two steamer rings",
+   "minor": true,
+   "no_stand": true,
+   "blocksSight": false,
+   "collider": false
+  },
+  {
+   "id": "bandS1",
+   "label": "Steamer band",
+   "shape": "cyl",
+   "x": 1.5,
+   "z": 19.7,
+   "r": 3.02,
+   "y": 6.3,
+   "h": 0.45,
+   "color": "#7a5426",
+   "look": "dark band between two steamer rings",
+   "minor": true,
+   "no_stand": true,
+   "blocksSight": false,
+   "collider": false
+  },
+  {
+   "id": "cupTN",
+   "label": "Tea cup stack",
+   "shape": "cyl",
+   "x": 4.3,
+   "z": -21.2,
+   "r": 1.4,
+   "y": 1.8,
+   "h": 4.4,
+   "color": "#4fb08a",
+   "look": "tall stack of green cups, a step to the pot lid"
+  },
+  {
+   "id": "cupTS",
+   "label": "Tea cup stack",
+   "shape": "cyl",
+   "x": -4.3,
+   "z": 21.2,
+   "r": 1.4,
+   "y": 1.8,
+   "h": 4.4,
+   "color": "#d98aa8",
+   "look": "tall stack of green cups, a step to the pot lid"
+  },
+  {
+   "id": "cupLN",
+   "label": "Rice bowls",
+   "shape": "cyl",
+   "x": 8,
+   "z": -21.2,
+   "r": 1.45,
+   "y": 1.8,
+   "h": 2.3,
+   "color": "#f1f1ea",
+   "look": "rice bowls, a step",
+   "minor": true
+  },
+  {
+   "id": "cupLS",
+   "label": "Rice bowls",
+   "shape": "cyl",
+   "x": -8,
+   "z": 21.2,
+   "r": 1.45,
+   "y": 1.8,
+   "h": 2.3,
+   "color": "#f1f1ea",
+   "look": "rice bowls, a step",
+   "minor": true
+  },
+  {
+   "id": "nbaN",
+   "label": "Tipped noodle box",
+   "shape": "box",
+   "x": 13,
+   "z": -22.65,
+   "w": 6,
+   "d": 0.4,
+   "y": 1.8,
+   "h": 2.9,
+   "color": "#fbf6ea",
+   "look": "side of a takeaway box lying on its side",
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "nbaS",
+   "label": "Tipped noodle box",
+   "shape": "box",
+   "x": -13,
+   "z": 22.65,
+   "w": 6,
+   "d": 0.4,
+   "y": 1.8,
+   "h": 2.9,
+   "color": "#f3d9c9",
+   "look": "side of a takeaway box lying on its side",
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "nbbN",
+   "label": "Tipped noodle box",
+   "shape": "box",
+   "x": 13,
+   "z": -18.4,
+   "w": 6,
+   "d": 0.4,
+   "y": 1.8,
+   "h": 2.9,
+   "color": "#fbf6ea",
+   "look": "side of a takeaway box lying on its side",
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "nbbS",
+   "label": "Tipped noodle box",
+   "shape": "box",
+   "x": -13,
+   "z": 18.4,
+   "w": 6,
+   "d": 0.4,
+   "y": 1.8,
+   "h": 2.9,
+   "color": "#f3d9c9",
+   "look": "side of a takeaway box lying on its side",
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "nbrN",
+   "label": "Tipped noodle box",
+   "shape": "box",
+   "x": 13,
+   "z": -20.52,
+   "w": 6,
+   "d": 4.66,
+   "y": 4.7,
+   "h": 0.5,
+   "color": "#f2502f",
+   "look": "red roof side of the box; open at both ends, noodles spilling out"
+  },
+  {
+   "id": "nbrS",
+   "label": "Tipped noodle box",
+   "shape": "box",
+   "x": -13,
+   "z": 20.52,
+   "w": 6,
+   "d": 4.66,
+   "y": 4.7,
+   "h": 0.5,
+   "color": "#e9a23b",
+   "look": "red roof side of the box; open at both ends, noodles spilling out"
+  },
+  {
+   "id": "pepN",
+   "label": "Pepper jar",
+   "shape": "cyl",
+   "x": 17.5,
+   "z": -21.2,
+   "r": 1.2,
+   "y": 1.8,
+   "h": 1.9,
+   "color": "#55504c",
+   "look": "squat pepper jar: step to the box roof",
+   "minor": true
+  },
+  {
+   "id": "pepS",
+   "label": "Pepper jar",
+   "shape": "cyl",
+   "x": -17.5,
+   "z": 21.2,
+   "r": 1.2,
+   "y": 1.8,
+   "h": 1.9,
+   "color": "#55504c",
+   "look": "squat pepper jar: step to the box roof",
+   "minor": true
+  },
+  {
+   "id": "teaN",
+   "label": "Chilli oil tin",
+   "shape": "cyl",
+   "x": 6.6,
+   "z": -17.5,
+   "r": 1.3,
+   "y": 1.8,
+   "h": 2.9,
+   "color": "#b72a25",
+   "look": "red oil tin"
+  },
+  {
+   "id": "teaS",
+   "label": "Sesame oil tin",
+   "shape": "cyl",
+   "x": -6.6,
+   "z": 17.5,
+   "r": 1.3,
+   "y": 1.8,
+   "h": 2.9,
+   "color": "#d9b13a",
+   "look": "red oil tin"
+  },
+  {
+   "id": "garN",
+   "label": "Garlic",
+   "shape": "cyl",
+   "x": 7,
+   "z": -13.5,
+   "r": 1.2,
+   "y": 1.8,
+   "h": 1.2,
+   "color": "#f5eef2",
+   "look": "a fat garlic bulb, low cover",
+   "minor": true
+  },
+  {
+   "id": "garS",
+   "label": "Lime",
+   "shape": "cyl",
+   "x": -7,
+   "z": 13.5,
+   "r": 1.2,
+   "y": 1.8,
+   "h": 1.2,
+   "color": "#8cc63e",
+   "look": "a fat garlic bulb, low cover",
+   "minor": true
+  },
+  {
+   "id": "crateN",
+   "label": "Sauce crate",
+   "shape": "box",
+   "x": 10,
+   "z": -14.3,
+   "w": 1.9,
+   "d": 1.9,
+   "y": 1.8,
+   "h": 2.8,
+   "color": "#3f8f6b",
+   "look": "green plastic bottle crate"
+  },
+  {
+   "id": "crateS",
+   "label": "Sauce crate",
+   "shape": "box",
+   "x": -10,
+   "z": 14.3,
+   "w": 1.9,
+   "d": 1.9,
+   "y": 1.8,
+   "h": 2.8,
+   "color": "#4a79b8",
+   "look": "green plastic bottle crate"
+  },
+  {
+   "id": "napN",
+   "label": "Napkin holder",
+   "shape": "box",
+   "x": 16.3,
+   "z": -15.2,
+   "w": 3,
+   "d": 1.5,
+   "y": 1.8,
+   "h": 2.7,
+   "color": "#cfd6da",
+   "look": "steel napkin holder, full cover"
+  },
+  {
+   "id": "napS",
+   "label": "Napkin holder",
+   "shape": "box",
+   "x": -16.3,
+   "z": 15.2,
+   "w": 3,
+   "d": 1.5,
+   "y": 1.8,
+   "h": 2.7,
+   "color": "#cfd6da",
+   "look": "steel napkin holder, full cover"
+  },
+  {
+   "id": "roof",
+   "label": "Stall roof",
+   "shape": "box",
+   "x": 4,
+   "z": -27,
+   "w": 40,
+   "d": 3.6,
+   "y": 11.6,
+   "h": 0.5,
+   "color": "#f7ecd2",
+   "look": "cream cloth roof edge of the stall, outside the map and above every jump",
+   "minor": true,
+   "no_stand": true,
+   "blocksSight": false,
+   "collider": false
+  },
+  {
+   "id": "stripe0",
+   "label": "Stall roof stripe",
+   "shape": "box",
+   "x": -12,
+   "z": -26.9,
+   "w": 4,
+   "d": 3.9,
+   "y": 11.5,
+   "h": 0.75,
+   "color": "#d5392f",
+   "look": "red stripe with a flap hanging down in front",
+   "minor": true,
+   "no_stand": true,
+   "blocksSight": false,
+   "collider": false
+  },
+  {
+   "id": "stripe1",
+   "label": "Stall roof stripe",
+   "shape": "box",
+   "x": -4,
+   "z": -26.9,
+   "w": 4,
+   "d": 3.9,
+   "y": 11.5,
+   "h": 0.75,
+   "color": "#d5392f",
+   "look": "red stripe with a flap hanging down in front",
+   "minor": true,
+   "no_stand": true,
+   "blocksSight": false,
+   "collider": false
+  },
+  {
+   "id": "stripe2",
+   "label": "Stall roof stripe",
+   "shape": "box",
+   "x": 4,
+   "z": -26.9,
+   "w": 4,
+   "d": 3.9,
+   "y": 11.5,
+   "h": 0.75,
+   "color": "#d5392f",
+   "look": "red stripe with a flap hanging down in front",
+   "minor": true,
+   "no_stand": true,
+   "blocksSight": false,
+   "collider": false
+  },
+  {
+   "id": "stripe3",
+   "label": "Stall roof stripe",
+   "shape": "box",
+   "x": 12,
+   "z": -26.9,
+   "w": 4,
+   "d": 3.9,
+   "y": 11.5,
+   "h": 0.75,
+   "color": "#d5392f",
+   "look": "red stripe with a flap hanging down in front",
+   "minor": true,
+   "no_stand": true,
+   "blocksSight": false,
+   "collider": false
+  },
+  {
+   "id": "stripe4",
+   "label": "Stall roof stripe",
+   "shape": "box",
+   "x": 20,
+   "z": -26.9,
+   "w": 4,
+   "d": 3.9,
+   "y": 11.5,
+   "h": 0.75,
+   "color": "#d5392f",
+   "look": "red stripe with a flap hanging down in front",
+   "minor": true,
+   "no_stand": true,
+   "blocksSight": false,
+   "collider": false
+  },
+  {
+   "id": "sign",
+   "label": "Bowl sign",
+   "shape": "box",
+   "x": 0,
+   "z": -4.9,
+   "w": 9,
+   "d": 0.3,
+   "y": 12.7,
+   "h": 4.9,
+   "color": "#2b3f7f",
+   "look": "night-blue board on the north beam over the lane, with a big red bowl painted on",
+   "minor": true,
+   "no_stand": true,
+   "blocksSight": false,
+   "collider": false
+  },
+  {
+   "id": "sb0",
+   "label": "Bowl on the sign",
+   "shape": "box",
+   "x": 0,
+   "z": -4.65,
+   "w": 6,
+   "d": 0.3,
+   "y": 14.8,
+   "h": 1.1,
+   "color": "#e2463a",
+   "look": "the red bowl on the sign",
+   "minor": true,
+   "no_stand": true,
+   "blocksSight": false,
+   "collider": false
+  },
+  {
+   "id": "sb1",
+   "label": "Bowl on the sign",
+   "shape": "box",
+   "x": 0,
+   "z": -4.65,
+   "w": 3.8,
+   "d": 0.3,
+   "y": 13.6,
+   "h": 1.2,
+   "color": "#e2463a",
+   "look": "the red bowl on the sign",
+   "minor": true,
+   "no_stand": true,
+   "blocksSight": false,
+   "collider": false
+  },
+  {
+   "id": "sn",
+   "label": "Noodles on the sign",
+   "shape": "box",
+   "x": 0,
+   "z": -4.65,
+   "w": 5.2,
+   "d": 0.3,
+   "y": 15.9,
+   "h": 0.6,
+   "color": "#ffe9a0",
+   "look": "a heap of noodles on top",
+   "minor": true,
+   "no_stand": true,
+   "blocksSight": false,
+   "collider": false
+  }
+ ],
+ "zones": [
+  {
+   "id": "swR",
+   "label": "Red Fan target ring: any food that hits it",
+   "shape": "box",
+   "x": -29.9,
+   "z": 0,
+   "w": 1.5,
+   "d": 2.8,
+   "y": 4.7,
+   "h": 2.8,
+   "color": "#ffffff",
+   "look": "white target ring round the hub; it empties while the fan blows and fills while it rests",
+   "effect": "switch: hit with any food, from the front or from either side; the wind then blows away from this fan",
+   "minor": true
+  },
+  {
+   "id": "bladeVR",
+   "label": "Fan blade",
+   "shape": "box",
+   "x": -30.45,
+   "z": 0,
+   "w": 0.25,
+   "d": 1.3,
+   "y": 2.3,
+   "h": 7.6,
+   "color": "#f7ecd2",
+   "look": "turning blades (looks only, behind the grille)",
+   "effect": "looks only: no collider, no effect",
+   "minor": true
+  },
+  {
+   "id": "bladeHR",
+   "label": "Fan blade",
+   "shape": "box",
+   "x": -30.45,
+   "z": 0,
+   "w": 0.25,
+   "d": 7.4,
+   "y": 5.45,
+   "h": 1.3,
+   "color": "#f7ecd2",
+   "look": "turning blades (looks only, behind the grille)",
+   "effect": "looks only: no collider, no effect",
+   "minor": true
+  },
+  {
+   "id": "swB",
+   "label": "Blue Fan target ring: any food that hits it",
+   "shape": "box",
+   "x": 29.9,
+   "z": 0,
+   "w": 1.5,
+   "d": 2.8,
+   "y": 4.7,
+   "h": 2.8,
+   "color": "#ffffff",
+   "look": "white target ring round the hub; it empties while the fan blows and fills while it rests",
+   "effect": "switch: hit with any food, from the front or from either side; the wind then blows away from this fan",
+   "minor": true
+  },
+  {
+   "id": "bladeVB",
+   "label": "Fan blade",
+   "shape": "box",
+   "x": 30.45,
+   "z": 0,
+   "w": 0.25,
+   "d": 1.3,
+   "y": 2.3,
+   "h": 7.6,
+   "color": "#f7ecd2",
+   "look": "turning blades (looks only, behind the grille)",
+   "effect": "looks only: no collider, no effect",
+   "minor": true
+  },
+  {
+   "id": "bladeHB",
+   "label": "Fan blade",
+   "shape": "box",
+   "x": 30.45,
+   "z": 0,
+   "w": 0.25,
+   "d": 7.4,
+   "y": 5.45,
+   "h": 1.3,
+   "color": "#f7ecd2",
+   "look": "turning blades (looks only, behind the grille)",
+   "effect": "looks only: no collider, no effect",
+   "minor": true
+  },
+  {
+   "id": "beamN",
+   "label": "Lantern beam",
+   "shape": "box",
+   "x": 0,
+   "z": -4.7,
+   "w": 63.2,
+   "d": 0.25,
+   "y": 12.4,
+   "h": 0.25,
+   "color": "#8a3b2a",
+   "look": "red beam from fan to fan, 12 m up; lanterns swing from it as the warning",
+   "effect": "looks only: no collider, no effect",
+   "minor": true
+  },
+  {
+   "id": "beamS",
+   "label": "Lantern beam",
+   "shape": "box",
+   "x": 0,
+   "z": 4.7,
+   "w": 63.2,
+   "d": 0.25,
+   "y": 12.4,
+   "h": 0.25,
+   "color": "#8a3b2a",
+   "look": "red beam from fan to fan, 12 m up; lanterns swing from it as the warning",
+   "effect": "looks only: no collider, no effect",
+   "minor": true
+  },
+  {
+   "id": "lan0N",
+   "label": "Paper lantern",
+   "shape": "cyl",
+   "x": -19,
+   "z": -4.7,
+   "r": 0.9,
+   "y": 10.2,
+   "h": 1.9,
+   "color": "#ff6a4a",
+   "look": "glowing paper lantern with two long ribbons: ribbons hang limp in still air and fly straight out in a gust, so you read the wind from anywhere",
+   "effect": "looks only: no collider, no effect",
+   "minor": true
+  },
+  {
+   "id": "lan0S",
+   "label": "Paper lantern",
+   "shape": "cyl",
+   "x": 19,
+   "z": 4.7,
+   "r": 0.9,
+   "y": 10.2,
+   "h": 1.9,
+   "color": "#ff6a4a",
+   "look": "glowing paper lantern with two long ribbons: ribbons hang limp in still air and fly straight out in a gust, so you read the wind from anywhere",
+   "effect": "looks only: no collider, no effect",
+   "minor": true
+  },
+  {
+   "id": "lan1N",
+   "label": "Paper lantern",
+   "shape": "cyl",
+   "x": -9,
+   "z": -4.7,
+   "r": 0.9,
+   "y": 10.2,
+   "h": 1.9,
+   "color": "#ff6a4a",
+   "look": "glowing paper lantern with two long ribbons: ribbons hang limp in still air and fly straight out in a gust, so you read the wind from anywhere",
+   "effect": "looks only: no collider, no effect",
+   "minor": true
+  },
+  {
+   "id": "lan1S",
+   "label": "Paper lantern",
+   "shape": "cyl",
+   "x": 9,
+   "z": 4.7,
+   "r": 0.9,
+   "y": 10.2,
+   "h": 1.9,
+   "color": "#ff6a4a",
+   "look": "glowing paper lantern with two long ribbons: ribbons hang limp in still air and fly straight out in a gust, so you read the wind from anywhere",
+   "effect": "looks only: no collider, no effect",
+   "minor": true
+  },
+  {
+   "id": "lan2N",
+   "label": "Paper lantern",
+   "shape": "cyl",
+   "x": 9,
+   "z": -4.7,
+   "r": 0.9,
+   "y": 10.2,
+   "h": 1.9,
+   "color": "#ff6a4a",
+   "look": "glowing paper lantern with two long ribbons: ribbons hang limp in still air and fly straight out in a gust, so you read the wind from anywhere",
+   "effect": "looks only: no collider, no effect",
+   "minor": true
+  },
+  {
+   "id": "lan2S",
+   "label": "Paper lantern",
+   "shape": "cyl",
+   "x": -9,
+   "z": 4.7,
+   "r": 0.9,
+   "y": 10.2,
+   "h": 1.9,
+   "color": "#ff6a4a",
+   "look": "glowing paper lantern with two long ribbons: ribbons hang limp in still air and fly straight out in a gust, so you read the wind from anywhere",
+   "effect": "looks only: no collider, no effect",
+   "minor": true
+  },
+  {
+   "id": "lan3N",
+   "label": "Paper lantern",
+   "shape": "cyl",
+   "x": 19,
+   "z": -4.7,
+   "r": 0.9,
+   "y": 10.2,
+   "h": 1.9,
+   "color": "#ff6a4a",
+   "look": "glowing paper lantern with two long ribbons: ribbons hang limp in still air and fly straight out in a gust, so you read the wind from anywhere",
+   "effect": "looks only: no collider, no effect",
+   "minor": true
+  },
+  {
+   "id": "lan3S",
+   "label": "Paper lantern",
+   "shape": "cyl",
+   "x": -19,
+   "z": 4.7,
+   "r": 0.9,
+   "y": 10.2,
+   "h": 1.9,
+   "color": "#ff6a4a",
+   "look": "glowing paper lantern with two long ribbons: ribbons hang limp in still air and fly straight out in a gust, so you read the wind from anywhere",
+   "effect": "looks only: no collider, no effect",
+   "minor": true
+  },
+  {
+   "id": "str0",
+   "label": "Dumpling string",
+   "shape": "box",
+   "x": -1.3,
+   "z": -3,
+   "w": 0.15,
+   "d": 3.2,
+   "y": 11,
+   "h": 1.4,
+   "color": "#e8d6a8",
+   "look": "strings up to the beams",
+   "effect": "looks only: no collider, no effect",
+   "minor": true
+  },
+  {
+   "id": "str1",
+   "label": "Dumpling string",
+   "shape": "box",
+   "x": 1.3,
+   "z": 3,
+   "w": 0.15,
+   "d": 3.2,
+   "y": 11,
+   "h": 1.4,
+   "color": "#e8d6a8",
+   "look": "strings up to the beams",
+   "effect": "looks only: no collider, no effect",
+   "minor": true
+  },
+  {
+   "id": "nooN",
+   "label": "Noodles",
+   "shape": "cyl",
+   "x": -20.7,
+   "z": -12.9,
+   "r": 1.7,
+   "y": 2.9,
+   "h": 0.2,
+   "color": "#ffe08a",
+   "look": "noodles, half an egg and a pink fish-cake swirl",
+   "effect": "looks only: no collider, no effect",
+   "minor": true
+  },
+  {
+   "id": "nooS",
+   "label": "Noodles",
+   "shape": "cyl",
+   "x": 20.7,
+   "z": 12.9,
+   "r": 1.7,
+   "y": 2.9,
+   "h": 0.2,
+   "color": "#ffe08a",
+   "look": "noodles, half an egg and a pink fish-cake swirl",
+   "effect": "looks only: no collider, no effect",
+   "minor": true
+  },
+  {
+   "id": "hang0",
+   "label": "Hanging noodles",
+   "shape": "box",
+   "x": -3.1,
+   "z": -16.3,
+   "w": 0.7,
+   "d": 0.3,
+   "y": 5.65,
+   "h": 3.2,
+   "color": "#fff3b8",
+   "look": "fat noodles hanging over the rim of the pot",
+   "effect": "looks only: no collider, no effect",
+   "minor": true
+  },
+  {
+   "id": "hang1",
+   "label": "Hanging noodles",
+   "shape": "box",
+   "x": -1.9,
+   "z": -16.75,
+   "w": 0.7,
+   "d": 0.3,
+   "y": 4.45,
+   "h": 4.4,
+   "color": "#fff3b8",
+   "look": "fat noodles hanging over the rim of the pot",
+   "effect": "looks only: no collider, no effect",
+   "minor": true
+  },
+  {
+   "id": "hang2",
+   "label": "Hanging noodles",
+   "shape": "box",
+   "x": -0.6,
+   "z": -16.65,
+   "w": 0.7,
+   "d": 0.3,
+   "y": 6.15,
+   "h": 2.7,
+   "color": "#fff3b8",
+   "look": "fat noodles hanging over the rim of the pot",
+   "effect": "looks only: no collider, no effect",
+   "minor": true
+  },
+  {
+   "id": "flap0",
+   "label": "Roof flap",
+   "shape": "box",
+   "x": -12,
+   "z": -24.9,
+   "w": 4,
+   "d": 0.2,
+   "y": 10.3,
+   "h": 1.3,
+   "color": "#d5392f",
+   "look": "scalloped red flap; flutters in a gust",
+   "effect": "looks only: no collider, no effect",
+   "minor": true
+  },
+  {
+   "id": "flap1",
+   "label": "Roof flap",
+   "shape": "box",
+   "x": -4,
+   "z": -24.9,
+   "w": 4,
+   "d": 0.2,
+   "y": 10.3,
+   "h": 1.3,
+   "color": "#d5392f",
+   "look": "scalloped red flap; flutters in a gust",
+   "effect": "looks only: no collider, no effect",
+   "minor": true
+  },
+  {
+   "id": "flap2",
+   "label": "Roof flap",
+   "shape": "box",
+   "x": 4,
+   "z": -24.9,
+   "w": 4,
+   "d": 0.2,
+   "y": 10.3,
+   "h": 1.3,
+   "color": "#d5392f",
+   "look": "scalloped red flap; flutters in a gust",
+   "effect": "looks only: no collider, no effect",
+   "minor": true
+  },
+  {
+   "id": "flap3",
+   "label": "Roof flap",
+   "shape": "box",
+   "x": 12,
+   "z": -24.9,
+   "w": 4,
+   "d": 0.2,
+   "y": 10.3,
+   "h": 1.3,
+   "color": "#d5392f",
+   "look": "scalloped red flap; flutters in a gust",
+   "effect": "looks only: no collider, no effect",
+   "minor": true
+  },
+  {
+   "id": "flap4",
+   "label": "Roof flap",
+   "shape": "box",
+   "x": 20,
+   "z": -24.9,
+   "w": 4,
+   "d": 0.2,
+   "y": 10.3,
+   "h": 1.3,
+   "color": "#d5392f",
+   "look": "scalloped red flap; flutters in a gust",
+   "effect": "looks only: no collider, no effect",
+   "minor": true
+  },
+  {
+   "id": "post0",
+   "label": "Roof post",
+   "shape": "cyl",
+   "x": -15,
+   "z": -27.5,
+   "r": 0.45,
+   "y": -6,
+   "h": 17.6,
+   "color": "#a04a30",
+   "look": "red post of the stall, out of reach",
+   "effect": "looks only: no collider, no effect",
+   "minor": true
+  },
+  {
+   "id": "post1",
+   "label": "Roof post",
+   "shape": "cyl",
+   "x": 23,
+   "z": -27.5,
+   "r": 0.45,
+   "y": -6,
+   "h": 17.6,
+   "color": "#a04a30",
+   "look": "red post of the stall, out of reach",
+   "effect": "looks only: no collider, no effect",
+   "minor": true
+  },
+  {
+   "id": "wind",
+   "label": "Full wind: 3.2 m/s along the lane",
+   "shape": "box",
+   "x": 0,
+   "z": 0,
+   "w": 59,
+   "d": 11,
+   "y": 0.02,
+   "h": 0.12,
+   "color": "#b4d3df",
+   "look": "dashed white outline with slow arrows while a fan blows",
+   "effect": "wind, up to 16 m high, for Titans, rolling food and soft lobs; away from the fan that was hit; not on the green mats",
+   "minor": true
+  },
+  {
+   "id": "sideaN",
+   "label": "Side wind line",
+   "shape": "box",
+   "x": -22.5,
+   "z": -11.2,
+   "w": 12,
+   "d": 0.3,
+   "y": 1.83,
+   "h": 0.05,
+   "color": "#e6f8ff",
+   "look": "thin dashed line with arrows on the wood: it shows which way the side wind blows",
+   "effect": "marks the half wind: 1.6 m/s, same direction as the lane, over everything from the lane edge (z 5.5) to z 15: bends, steps, mats, tubs, front 3 m of the counter; the exact boxes are in gimmick.numbers",
+   "minor": true
+  },
+  {
+   "id": "sideaS",
+   "label": "Side wind line",
+   "shape": "box",
+   "x": 22.5,
+   "z": 11.2,
+   "w": 12,
+   "d": 0.3,
+   "y": 1.83,
+   "h": 0.05,
+   "color": "#e6f8ff",
+   "look": "thin dashed line with arrows on the wood: it shows which way the side wind blows",
+   "effect": "marks the half wind: 1.6 m/s, same direction as the lane, over everything from the lane edge (z 5.5) to z 15: bends, steps, mats, tubs, front 3 m of the counter; the exact boxes are in gimmick.numbers",
+   "minor": true
+  },
+  {
+   "id": "sidebN",
+   "label": "Side wind line",
+   "shape": "box",
+   "x": -0.5,
+   "z": -14.95,
+   "w": 30,
+   "d": 0.3,
+   "y": 1.83,
+   "h": 0.05,
+   "color": "#e6f8ff",
+   "look": "thin dashed line with arrows on the wood: it shows which way the side wind blows",
+   "effect": "marks the half wind: 1.6 m/s, same direction as the lane, over everything from the lane edge (z 5.5) to z 15: bends, steps, mats, tubs, front 3 m of the counter; the exact boxes are in gimmick.numbers",
+   "minor": true
+  },
+  {
+   "id": "sidebS",
+   "label": "Side wind line",
+   "shape": "box",
+   "x": 0.5,
+   "z": 14.95,
+   "w": 30,
+   "d": 0.3,
+   "y": 1.83,
+   "h": 0.05,
+   "color": "#e6f8ff",
+   "look": "thin dashed line with arrows on the wood: it shows which way the side wind blows",
+   "effect": "marks the half wind: 1.6 m/s, same direction as the lane, over everything from the lane edge (z 5.5) to z 15: bends, steps, mats, tubs, front 3 m of the counter; the exact boxes are in gimmick.numbers",
+   "minor": true
+  },
+  {
+   "id": "calmAN",
+   "label": "Green rubber mat: no wind",
+   "shape": "box",
+   "x": -20.6,
+   "z": 3,
+   "w": 6,
+   "d": 3.4,
+   "y": 0.05,
+   "h": 0.12,
+   "color": "#3fae5d",
+   "look": "bumpy green rubber",
+   "effect": "calm: the wind does not push anyone who stands here",
+   "minor": true
+  },
+  {
+   "id": "calmAS",
+   "label": "Green rubber mat: no wind",
+   "shape": "box",
+   "x": 20.6,
+   "z": -3,
+   "w": 6,
+   "d": 3.4,
+   "y": 0.05,
+   "h": 0.12,
+   "color": "#3fae5d",
+   "look": "bumpy green rubber",
+   "effect": "calm: the wind does not push anyone who stands here",
+   "minor": true
+  },
+  {
+   "id": "calmBN",
+   "label": "Green rubber mat: no wind",
+   "shape": "box",
+   "x": -11,
+   "z": 0.9,
+   "w": 6,
+   "d": 3.4,
+   "y": 0.05,
+   "h": 0.12,
+   "color": "#3fae5d",
+   "look": "bumpy green rubber",
+   "effect": "calm: the wind does not push anyone who stands here",
+   "minor": true
+  },
+  {
+   "id": "calmBS",
+   "label": "Green rubber mat: no wind",
+   "shape": "box",
+   "x": 11,
+   "z": -0.9,
+   "w": 6,
+   "d": 3.4,
+   "y": 0.05,
+   "h": 0.12,
+   "color": "#3fae5d",
+   "look": "bumpy green rubber",
+   "effect": "calm: the wind does not push anyone who stands here",
+   "minor": true
+  },
+  {
+   "id": "flagN",
+   "label": "Hanging cloth",
+   "shape": "box",
+   "x": -5.6,
+   "z": -3.2,
+   "w": 0.25,
+   "d": 3.6,
+   "y": 0.35,
+   "h": 3.1,
+   "color": "#f2e6ff",
+   "look": "long cloth with a wave pattern on a string over the lane",
+   "effect": "soft cloth: hides you, walk and throw through it; flies up flat while a fan blows and 1 s after, so the lane is open"
+  },
+  {
+   "id": "flagS",
+   "label": "Hanging cloth",
+   "shape": "box",
+   "x": 5.6,
+   "z": 3.2,
+   "w": 0.25,
+   "d": 3.6,
+   "y": 0.35,
+   "h": 3.1,
+   "color": "#ffd9c2",
+   "look": "long cloth with a wave pattern on a string over the lane",
+   "effect": "soft cloth: hides you, walk and throw through it; flies up flat while a fan blows and 1 s after, so the lane is open"
+  },
+  {
+   "id": "st1N",
+   "label": "Lane steam",
+   "shape": "cyl",
+   "x": -15.9,
+   "z": 1,
+   "r": 2.1,
+   "y": 0,
+   "h": 3.2,
+   "color": "#ffffff",
+   "look": "white steam from the holes in the steel",
+   "effect": "steam: hides you, walk through; gone while a fan blows and 2 s after"
+  },
+  {
+   "id": "st1S",
+   "label": "Lane steam",
+   "shape": "cyl",
+   "x": 15.9,
+   "z": -1,
+   "r": 2.1,
+   "y": 0,
+   "h": 3.2,
+   "color": "#ffffff",
+   "look": "white steam from the holes in the steel",
+   "effect": "steam: hides you, walk through; gone while a fan blows and 2 s after"
+  },
+  {
+   "id": "st2N",
+   "label": "Lane steam",
+   "shape": "cyl",
+   "x": -26.6,
+   "z": 2.6,
+   "r": 1.7,
+   "y": 0,
+   "h": 3.2,
+   "color": "#ffffff",
+   "look": "white steam from the holes in the steel",
+   "effect": "steam: hides you, walk through; gone while a fan blows and 2 s after"
+  },
+  {
+   "id": "st2S",
+   "label": "Lane steam",
+   "shape": "cyl",
+   "x": 26.6,
+   "z": -2.6,
+   "r": 1.7,
+   "y": 0,
+   "h": 3.2,
+   "color": "#ffffff",
+   "look": "white steam from the holes in the steel",
+   "effect": "steam: hides you, walk through; gone while a fan blows and 2 s after"
+  },
+  {
+   "id": "st3N",
+   "label": "Pot steam",
+   "shape": "cyl",
+   "x": 3,
+   "z": -14.1,
+   "r": 1.9,
+   "y": 1.8,
+   "h": 3.2,
+   "color": "#ffffff",
+   "look": "steam rolling down from the pot",
+   "effect": "steam: hides you, walk through; the side wind takes it too, gone while a fan blows and 2 s after"
+  },
+  {
+   "id": "st3S",
+   "label": "Pot steam",
+   "shape": "cyl",
+   "x": -3,
+   "z": 14.1,
+   "r": 1.9,
+   "y": 1.8,
+   "h": 3.2,
+   "color": "#ffffff",
+   "look": "steam rolling down from the pot",
+   "effect": "steam: hides you, walk through; the side wind takes it too, gone while a fan blows and 2 s after"
+  },
+  {
+   "id": "bushN",
+   "label": "Spring onions",
+   "shape": "cyl",
+   "x": -6.7,
+   "z": -16.2,
+   "r": 1.8,
+   "y": 1.8,
+   "h": 2.4,
+   "color": "#3aa04a",
+   "look": "a bunch of spring onions standing up",
+   "effect": "hide: soft leaves, walk through; they rustle when you run"
+  },
+  {
+   "id": "bushS",
+   "label": "Coriander",
+   "shape": "cyl",
+   "x": 6.7,
+   "z": 16.2,
+   "r": 1.8,
+   "y": 1.8,
+   "h": 2.4,
+   "color": "#3aa04a",
+   "look": "a bunch of coriander",
+   "effect": "hide: soft leaves, walk through; they rustle when you run"
+  },
+  {
+   "id": "boing",
+   "label": "The Dumpling bounces",
+   "shape": "cyl",
+   "x": 0,
+   "z": 0,
+   "r": 1.9,
+   "y": 10.92,
+   "h": 0.1,
+   "color": "#ffb3c8",
+   "look": "pink pleats",
+   "effect": "bouncy, as jelly: throws you 6 m up each time you land; you keep your speed",
+   "minor": true
+  },
+  {
+   "id": "bpostRN",
+   "label": "Beam post",
+   "shape": "box",
+   "x": -31.4,
+   "z": -4.7,
+   "w": 0.35,
+   "d": 0.35,
+   "y": 8.6,
+   "h": 3.8,
+   "color": "#8a3b2a",
+   "look": "short red post on the fan house, holds the lantern beam",
+   "effect": "looks only: no collider, no effect",
+   "minor": true
+  },
+  {
+   "id": "bpostRS",
+   "label": "Beam post",
+   "shape": "box",
+   "x": -31.4,
+   "z": 4.7,
+   "w": 0.35,
+   "d": 0.35,
+   "y": 8.6,
+   "h": 3.8,
+   "color": "#8a3b2a",
+   "look": "short red post on the fan house, holds the lantern beam",
+   "effect": "looks only: no collider, no effect",
+   "minor": true
+  },
+  {
+   "id": "bpostBN",
+   "label": "Beam post",
+   "shape": "box",
+   "x": 31.4,
+   "z": -4.7,
+   "w": 0.35,
+   "d": 0.35,
+   "y": 8.6,
+   "h": 3.8,
+   "color": "#8a3b2a",
+   "look": "short red post on the fan house, holds the lantern beam",
+   "effect": "looks only: no collider, no effect",
+   "minor": true
+  },
+  {
+   "id": "bpostBS",
+   "label": "Beam post",
+   "shape": "box",
+   "x": 31.4,
+   "z": 4.7,
+   "w": 0.35,
+   "d": 0.35,
+   "y": 8.6,
+   "h": 3.8,
+   "color": "#8a3b2a",
+   "look": "short red post on the fan house, holds the lantern beam",
+   "effect": "looks only: no collider, no effect",
+   "minor": true
+  }
+ ],
+ "states": [],
+ "links": [
+  {
+   "label": "Gust leap west to middle: your own running jump, NOT a machine. In the Red Fan's wind one jump, in still air both jumps",
+   "how": "bounce",
+   "from_xyz": [
+    -13.3,
+    -3,
+    7
+   ],
+   "to_xyz": [
+    0,
+    0,
+    10.9
+   ],
+   "seconds": 1.1
+  },
+  {
+   "label": "Gust leap east to middle: your own running jump, NOT a machine. In the Blue Fan's wind one jump, in still air both jumps",
+   "how": "bounce",
+   "from_xyz": [
+    13.3,
+    3,
+    7
+   ],
+   "to_xyz": [
+    0,
+    0,
+    10.9
+   ],
+   "seconds": 1.1
+  },
+  {
+   "label": "The Dumpling throws you on to the east shelf",
+   "how": "bounce",
+   "from_xyz": [
+    0,
+    0,
+    10.9
+   ],
+   "to_xyz": [
+    14.2,
+    3.4,
+    7
+   ],
+   "seconds": 1.8
+  },
+  {
+   "label": "The Dumpling throws you on to the west shelf",
+   "how": "bounce",
+   "from_xyz": [
+    0,
+    0,
+    10.9
+   ],
+   "to_xyz": [
+    -14.2,
+    -3.4,
+    7
+   ],
+   "seconds": 1.8
+  }
+ ],
+ "gimmick": {
+  "name": "The Two Fans",
+  "what": "A round fan stands at each end of the 64 m steel lane. Its glowing hub, 5 to 7.2 m up, is the button. Hit it with any food and that fan blows for 5 s, away from itself, along the whole lane; over the bends, steps, mats, tubs and the front 3 m of both counters the same wind blows half as hard. With full wind you sprint at 11.7 m/s, against it at 5.3; a running jump of 12 m becomes 16.5. Watermelons and cheese wheels roll faster with it and slower against it. Soft lobs (tomato, banana, jelly, cookie) fly farther downwind; thrown upwind they fall at half the distance. Carrot, cucumber and everything thrown hard fly straight. The wind tears away all steam in the lane and in front of both pots, and lifts the two hanging cloths: whoever hid there stands in the open. Hit the OTHER fan and the wind turns round, once a gust, for the time that is left. Green rubber mats beside the lids are calm. Nothing solid moves, so there is no second state of the layout.",
+  "trigger": "Any food that hits a hub. You see both hubs from most of the lane, from both long shelves and most of both bends, a few steps from every start. One clock for both fans: the first hit starts the 1.5 s warning. A hit on the other hub during that warning or later is the one turn-round of this gust: it comes 1.5 s after the hit, but never before the wind has blown for 1 s. Other hits, and a turn with under 1 s left to blow, only make a dull clonk.",
+  "parts": [
+   "btnR",
+   "btnB",
+   "swR",
+   "swB",
+   "wind",
+   "sideaN",
+   "sideaS",
+   "sidebN",
+   "sidebS",
+   "calmAN",
+   "calmAS",
+   "calmBN",
+   "calmBS",
+   "flagN",
+   "flagS",
+   "st1N",
+   "st1S",
+   "st2N",
+   "st2S",
+   "st3N",
+   "st3S"
+  ],
+  "timetable": {
+   "first": 4,
+   "warn": 1.5,
+   "on": 5,
+   "off": 7
+  },
+  "telegraph": "1.5 s: the fan coughs and spins up with a rising hum from its end, lanterns and their ribbons lean the way the wind will go, white arrows run along the lane inside a dashed outline, the steam starts to stream. The target ring empties while the fan blows and fills while it rests. A turn-round has the same 1.5 s with a second cough from the other end. In still air the ribbons hang limp. Arrows, sound and ribbons tell the direction; colour is never needed.",
+  "advantage": [
+   "Runner, long to short: hit the fan BEHIND you, then sprint. 20 m take 1.7 s instead of 2.4 and you are in the sniper's face before the second carrot.",
+   "Jumper, high: run off the inner end of a long shelf with the wind and ONE jump carries you 10.5 m to the Dumpling: a power food in the bounce, then on to the other shelf. In still air it costs both jumps, and everybody sees you hang.",
+   "Roller, long: a melon or cheese wheel rolled downwind crosses the lane 30% faster; one that comes at you slows by 40% if you turn the wind.",
+   "Owner of the wind, mid: blow towards somebody and their tomatoes drop at half the distance as harmless splats while yours reach.",
+   "Hunter, mid: someone in the lane steam, behind a cloth, or in the pot steam up on the counter? One hit and they stand in the open for 7 s; you throw first."
+  ],
+  "counter": "Stand on a green mat, go to the back of a counter, or hit the other hub to turn the wind against its owner. Hard straight food ignores it. From anywhere in the lane you are never more than about 14 m from a mat.",
+  "risk": "You spend a food, and the hum tells everyone which end you hit. You feel the wind too, your own steam and cloth are gone, and a rival can turn it after 1 s of blowing, when you are in the air. Then you land short, over steel if you left the shelf, over nothing if you were hopping tubs.",
+  "online": "The host accepts the hit and sends one message: {fan: R or B, at: round clock}. Strength, arrows, ribbons, cloths, steam, end and rest time follow from it and the clock on every screen. A turn-round is a second message of the same shape: new direction at max(hit + 1.5 s, gust start + 1 s), same end time. Each game pushes only its own Titan (the host pushes bots and rolling food); the wind is also added to where other players' Titans are predicted, so they do not trail.",
+  "fallback": "Fans stand still: a two-level S with a steam-broken sniper lane, two calm yards, two tight alleys and the high road. Every jump can be done with a double jump.",
+  "numbers": {
+   "damage": 0,
+   "wind_speed": 3.2,
+   "side_wind_speed": 1.6,
+   "full_wind_z": [
+    -5.5,
+    5.5
+   ],
+   "side_wind_boxes": [
+    "x -29.5..29.5, z -15..-5.5",
+    "x -29.5..29.5, z 5.5..15"
+   ],
+   "height_m": 16,
+   "ramp_up_s": 0.4,
+   "sprint_with": 11.7,
+   "sprint_against": 5.3,
+   "running_jump_calm_m": 12,
+   "running_jump_with_wind_m": 16.5,
+   "shelf_to_dumpling_gap_m": 10.5,
+   "one_jump_calm_reach_to_dumpling_m": 8.8,
+   "one_jump_with_wind_reach_to_dumpling_m": 12.1,
+   "dumpling_bounce_m": 6,
+   "rolling_food_speed_factor": [
+    1.3,
+    0.6
+   ],
+   "soft_food_range_factor": [
+    1.3,
+    0.5
+   ],
+   "reverse_warn_s": 1.5,
+   "reverse_not_before_s_of_gust": 1,
+   "reverses_per_gust": 1,
+   "turned_gust_lasts": "only the rest of the same gust",
+   "steam_back_after_s": 2,
+   "cloth_back_after_s": 1,
+   "rest_s": 7,
+   "last_call_at_s": 32,
+   "all_wind_stops_at_s": 36
+  }
+ },
+ "spawns4": [
+  [
+   -26,
+   -18.6,
+   1.8
+  ],
+  [
+   19.2,
+   -18.8,
+   1.8
+  ],
+  [
+   26,
+   18.6,
+   1.8
+  ],
+  [
+   -19.2,
+   18.8,
+   1.8
+  ]
+ ],
+ "spawns2": [
+  [
+   -26,
+   -18.6,
+   1.8
+  ],
+  [
+   26,
+   18.6,
+   1.8
+  ]
+ ],
+ "food": [
+  {
+   "id": "c1N",
+   "x": -23.4,
+   "z": -21,
+   "y": 1.8,
+   "tier": "common",
+   "refill": 10,
+   "why": "first bite for the yard start"
+  },
+  {
+   "id": "c1S",
+   "x": 23.4,
+   "z": 21,
+   "y": 1.8,
+   "tier": "common",
+   "refill": 10,
+   "why": "first bite for the yard start"
+  },
+  {
+   "id": "c2N",
+   "x": 12.3,
+   "z": -16.4,
+   "y": 1.8,
+   "tier": "common",
+   "refill": 10,
+   "why": "first bite for the alley start"
+  },
+  {
+   "id": "c2S",
+   "x": -12.3,
+   "z": 16.4,
+   "y": 1.8,
+   "tier": "common",
+   "refill": 10,
+   "why": "first bite for the alley start"
+  },
+  {
+   "id": "c3N",
+   "x": -14,
+   "z": -20.4,
+   "y": 1.8,
+   "tier": "common",
+   "refill": 12,
+   "only": [
+    "grapes",
+    "blueberry",
+    "cheese"
+   ],
+   "why": "close-up food where close-up fights happen: under the rack"
+  },
+  {
+   "id": "c3S",
+   "x": 14,
+   "z": 20.4,
+   "y": 1.8,
+   "tier": "common",
+   "refill": 12,
+   "only": [
+    "grapes",
+    "blueberry",
+    "cheese"
+   ],
+   "why": "close-up food where close-up fights happen: under the rack"
+  },
+  {
+   "id": "c4N",
+   "x": 13,
+   "z": -20.5,
+   "y": 1.8,
+   "tier": "common",
+   "refill": 12,
+   "only": [
+    "grapes",
+    "pineapple",
+    "jelly"
+   ],
+   "why": "trap food in the tipped box"
+  },
+  {
+   "id": "c4S",
+   "x": -13,
+   "z": 20.5,
+   "y": 1.8,
+   "tier": "common",
+   "refill": 12,
+   "only": [
+    "grapes",
+    "pineapple",
+    "jelly"
+   ],
+   "why": "trap food in the tipped box"
+  },
+  {
+   "id": "c5N",
+   "x": -14.6,
+   "z": -16,
+   "y": 1.8,
+   "tier": "common",
+   "refill": 10,
+   "why": "yard crossing"
+  },
+  {
+   "id": "c5S",
+   "x": 14.6,
+   "z": 16,
+   "y": 1.8,
+   "tier": "common",
+   "refill": 10,
+   "why": "yard crossing"
+  },
+  {
+   "id": "c6N",
+   "x": 9.4,
+   "z": -17.2,
+   "y": 1.8,
+   "tier": "common",
+   "refill": 10,
+   "why": "alley crossing"
+  },
+  {
+   "id": "c6S",
+   "x": -9.4,
+   "z": 17.2,
+   "y": 1.8,
+   "tier": "common",
+   "refill": 10,
+   "why": "alley crossing"
+  },
+  {
+   "id": "c7N",
+   "x": -15.8,
+   "z": 2.9,
+   "y": 0,
+   "tier": "common",
+   "refill": 12,
+   "only": [
+    "carrot",
+    "cucumber",
+    "tomato"
+   ],
+   "why": "long-lane food at the edge of the lane"
+  },
+  {
+   "id": "c7S",
+   "x": 15.8,
+   "z": -2.9,
+   "y": 0,
+   "tier": "common",
+   "refill": 12,
+   "only": [
+    "carrot",
+    "cucumber",
+    "tomato"
+   ],
+   "why": "long-lane food at the edge of the lane"
+  },
+  {
+   "id": "c8N",
+   "x": 24.5,
+   "z": -2.6,
+   "y": 0,
+   "tier": "common",
+   "refill": 12,
+   "only": [
+    "watermelon",
+    "cheese",
+    "soda"
+   ],
+   "why": "something that rolls or jumps in the wind, beside each fan"
+  },
+  {
+   "id": "c8S",
+   "x": -24.5,
+   "z": 2.6,
+   "y": 0,
+   "tier": "common",
+   "refill": 12,
+   "only": [
+    "watermelon",
+    "cheese",
+    "soda"
+   ],
+   "why": "something that rolls or jumps in the wind, beside each fan"
+  },
+  {
+   "id": "p0",
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "tier": "power",
+   "refill": 16,
+   "only": [
+    "cucumber",
+    "pineapple",
+    "watermelon"
+   ],
+   "why": "the open middle, equally far from all"
+  },
+  {
+   "id": "p1",
+   "x": 0,
+   "z": 0,
+   "y": 10.9,
+   "tier": "power",
+   "refill": 16,
+   "only": [
+    "watermelon",
+    "soda",
+    "cheese"
+   ],
+   "why": "on the Dumpling: the prize of the gust leap. You grab it in the bounce"
+  },
+  {
+   "id": "u9N",
+   "x": -3.2,
+   "z": -14.8,
+   "y": 1.8,
+   "tier": "utensil",
+   "refill": 20,
+   "why": "in front of each landmark, between two starts"
+  },
+  {
+   "id": "u9S",
+   "x": 3.2,
+   "z": 14.8,
+   "y": 1.8,
+   "tier": "utensil",
+   "refill": 20,
+   "why": "in front of each landmark, between two starts"
+  },
+  {
+   "id": "h10N",
+   "x": -8.9,
+   "z": 1.1,
+   "y": 0,
+   "tier": "heal",
+   "refill": 20,
+   "why": "on a calm mat: safe from wind, not from throws"
+  },
+  {
+   "id": "h10S",
+   "x": 8.9,
+   "z": -1.1,
+   "y": 0,
+   "tier": "heal",
+   "refill": 20,
+   "why": "on a calm mat: safe from wind, not from throws"
+  }
+ ],
+ "foodWeights": {
+  "tomato": 16,
+  "carrot": 10,
+  "watermelon": 10,
+  "grapes": 9,
+  "blueberry": 9,
+  "cheese": 9,
+  "soda": 9,
+  "banana": 8,
+  "cucumber": 6,
+  "jelly": 4,
+  "pineapple": 3,
+  "chili": 3,
+  "ice": 3,
+  "cookie": 1
+ },
+ "featuredFoods": [
+  {
+   "food": "watermelon",
+   "why": "A bowling lane with wind: downwind it thunders through at 25 m/s, upwind it crawls. It bursts on a lid or a fan. It also rolls up and down the round steps."
+  },
+  {
+   "food": "cheese",
+   "why": "The wheel does not burst: rolled with the wind it hits the far fan, bounces off and comes back. And it is a shield for whoever walks upwind."
+  },
+  {
+   "food": "soda",
+   "why": "Its rocket jump in the wind is the longest flight on the map: from the lane floor to the Dumpling, or right across the S."
+  }
+ ],
+ "utensils": [
+  "blow-torch",
+  "oven-mitt",
+  "deep-fryer",
+  "whisk",
+  "spoon",
+  "pan"
+ ],
+ "spots": {
+  "hide": [
+   {
+    "label": "Under the bowl rack",
+    "at": [
+     -16,
+     -20.7,
+     1.8
+    ],
+    "why": "Roof, back wall and a board in front. Ways in: left, right and the open part of the front. Splashes and bounces reach in."
+   },
+   {
+    "label": "Under the glass rack",
+    "at": [
+     16,
+     20.7,
+     1.8
+    ],
+    "why": "The same hollow in the south."
+   },
+   {
+    "label": "In the tipped noodle box (N)",
+    "at": [
+     13,
+     -20.5,
+     1.8
+    ],
+    "why": "Two walls and a roof, open at both ends. A grape spray down its length empties it."
+   },
+   {
+    "label": "In the tipped noodle box (S)",
+    "at": [
+     -13,
+     20.5,
+     1.8
+    ],
+    "why": "The same box in the south-west."
+   },
+   {
+    "label": "Lane steam",
+    "at": [
+     -14.9,
+     -0.3,
+     0
+    ],
+    "soft": true,
+    "why": "Best ambush on the map: between two lids, beside the shelf. Until somebody hits a fan."
+   },
+   {
+    "label": "Behind the hanging cloth",
+    "at": [
+     -7.6,
+     -3.4,
+     0
+    ],
+    "soft": true,
+    "why": "One step from the middle, unseen from the far half of the lane. A gust lifts the cloth like a theatre curtain."
+   },
+   {
+    "label": "Pot steam",
+    "at": [
+     4.2,
+     -15.2,
+     1.8
+    ],
+    "soft": true,
+    "why": "On the way to the utensil, so others come close. The side wind takes it as well."
+   },
+   {
+    "label": "Spring onions",
+    "at": [
+     -5.6,
+     -17.4,
+     1.8
+    ],
+    "soft": true,
+    "why": "The wind never takes the leaves. They rustle when you run."
+   }
+  ],
+  "run": [
+   {
+    "label": "The north loop",
+    "path": [
+     [
+      -28,
+      -15.6,
+      1.8
+     ],
+     [
+      -24,
+      -19.5,
+      1.8
+     ],
+     [
+      -22.9,
+      -16.4,
+      1.8
+     ],
+     [
+      -16,
+      -17.2,
+      1.8
+     ],
+     [
+      -8,
+      -18.3,
+      1.8
+     ],
+     [
+      -3,
+      -15.6,
+      1.8
+     ],
+     [
+      4.3,
+      -15.6,
+      1.8
+     ],
+     [
+      12,
+      -16.3,
+      1.8
+     ],
+     [
+      13,
+      -12.8,
+      1.8
+     ],
+     [
+      14,
+      -7,
+      0.6
+     ],
+     [
+      14,
+      -3.5,
+      0
+     ],
+     [
+      6,
+      -1.5,
+      0
+     ],
+     [
+      -4,
+      2.5,
+      0
+     ],
+     [
+      -13.5,
+      -2.2,
+      0
+     ],
+     [
+      -18.5,
+      0,
+      0
+     ],
+     [
+      -25.8,
+      -1.6,
+      0
+     ],
+     [
+      -26.2,
+      -6.5,
+      1.8
+     ],
+     [
+      -30.5,
+      -11,
+      1.8
+     ]
+    ],
+    "why": "Yard, past the pot, alley, down the mat, back along the lane past cloth, lid and steam, under the long shelf and up the round steps. Half of it is pushed or braked by the wind; seven corners hide you."
+   },
+   {
+    "label": "The south loop",
+    "path": [
+     [
+      28,
+      15.6,
+      1.8
+     ],
+     [
+      24,
+      19.5,
+      1.8
+     ],
+     [
+      22.9,
+      16.4,
+      1.8
+     ],
+     [
+      16,
+      17.2,
+      1.8
+     ],
+     [
+      8,
+      18.3,
+      1.8
+     ],
+     [
+      3,
+      15.6,
+      1.8
+     ],
+     [
+      -4.3,
+      15.6,
+      1.8
+     ],
+     [
+      -12,
+      16.3,
+      1.8
+     ],
+     [
+      -13,
+      12.8,
+      1.8
+     ],
+     [
+      -14,
+      7,
+      0.6
+     ],
+     [
+      -14,
+      3.5,
+      0
+     ],
+     [
+      -6,
+      1.5,
+      0
+     ],
+     [
+      4,
+      -2.5,
+      0
+     ],
+     [
+      13.5,
+      2.2,
+      0
+     ],
+     [
+      18.5,
+      0,
+      0
+     ],
+     [
+      25.8,
+      1.6,
+      0
+     ],
+     [
+      26.2,
+      6.5,
+      1.8
+     ],
+     [
+      30.5,
+      11,
+      1.8
+     ]
+    ],
+    "why": "The same loop by half-turn; the Red Fan is its tailwind."
+   },
+   {
+    "label": "The gust run",
+    "path": [
+     [
+      -28.5,
+      -0.6,
+      0
+     ],
+     [
+      -18,
+      0,
+      0
+     ],
+     [
+      -13.5,
+      -2.2,
+      0
+     ],
+     [
+      -4,
+      -0.3,
+      0
+     ],
+     [
+      4,
+      0.3,
+      0
+     ],
+     [
+      13.5,
+      2.2,
+      0
+     ],
+     [
+      18,
+      0,
+      0
+     ],
+     [
+      28.5,
+      0.6,
+      0
+     ]
+    ],
+    "why": "End to end of the lane in 5 s with the wind, weaving between the lids, under the Dumpling."
+   }
+  ],
+  "snipe": [
+   {
+    "label": "Broth Pot lid",
+    "at": [
+     -1.5,
+     -17.6,
+     8.8
+    ],
+    "ways_up": "Bowl rack and tall bowl stack from the west; rice bowls and cup stack from the east.",
+    "beaten_by": "No cover at all up there. It cannot see the floor right below it, and both ways up come from behind. The view down the lane is broken by the shelves and the Dumpling."
+   },
+   {
+    "label": "Dumpling Tower lid",
+    "at": [
+     1.5,
+     17.6,
+     8.8
+    ],
+    "ways_up": "Glass rack and bowl stack from the east; rice bowls and cup stack from the west.",
+    "beaten_by": "The same, plus a mortar or popcorn burst on the small lid."
+   },
+   {
+    "label": "Long bowl shelf",
+    "at": [
+     -17,
+     -3.2,
+     7
+    ],
+    "ways_up": "Tea tin, curry tin and ginger keg at the bend; the giant chopsticks from the yard; a double jump from the lane.",
+    "beaten_by": "Whoever runs under it cannot be seen. A gust carries you along it, so you cannot stand and aim; upwind your lobs fall short."
+   },
+   {
+    "label": "Long cup shelf",
+    "at": [
+     17,
+     3.2,
+     7
+    ],
+    "ways_up": "The same three ways at the east bend.",
+    "beaten_by": "The same."
+   }
+  ],
+  "jump": [
+   {
+    "label": "The shelf way",
+    "path": [
+     [
+      -28.3,
+      -9.2,
+      3
+     ],
+     [
+      -23.9,
+      -8.9,
+      4.4
+     ],
+     [
+      -18.9,
+      -7.8,
+      5
+     ],
+     [
+      -20,
+      -3.8,
+      7
+     ],
+     [
+      -13.5,
+      -3.6,
+      7
+     ]
+    ],
+    "leads_to": "The shelf's inner end, the start of the gust leap: Dumpling, power food, bounce, far shelf. Run the whole high road and you never touch the floor."
+   },
+   {
+    "label": "The cup shelf way",
+    "path": [
+     [
+      28.3,
+      9.2,
+      3
+     ],
+     [
+      23.9,
+      8.9,
+      4.4
+     ],
+     [
+      18.9,
+      7.8,
+      5
+     ],
+     [
+      20,
+      3.8,
+      7
+     ],
+     [
+      13.5,
+      3.6,
+      7
+     ]
+    ],
+    "leads_to": "The same from the east, with the Blue Fan behind you."
+   },
+   {
+    "label": "Rack to pot",
+    "path": [
+     [
+      -20.9,
+      -20.4,
+      3.6
+     ],
+     [
+      -17.5,
+      -20,
+      5.3
+     ],
+     [
+      -10,
+      -20,
+      5.3
+     ],
+     [
+      -6.3,
+      -21.2,
+      6.7
+     ],
+     [
+      -1.5,
+      -19.7,
+      8.8
+     ]
+    ],
+    "leads_to": "The sniper's place on the Broth Pot."
+   },
+   {
+    "label": "Chopstick bridge",
+    "path": [
+     [
+      -20.9,
+      -20.4,
+      3.6
+     ],
+     [
+      -15,
+      -19.8,
+      5.3
+     ],
+     [
+      -10.6,
+      -14.4,
+      5
+     ],
+     [
+      -14,
+      -11,
+      7
+     ],
+     [
+      -14,
+      -4,
+      7
+     ]
+    ],
+    "leads_to": "From the back of the yard to the long shelf without touching the floor."
+   },
+   {
+    "label": "Box to pot",
+    "path": [
+     [
+      17.5,
+      -21.2,
+      3.7
+     ],
+     [
+      13,
+      -20.5,
+      5.2
+     ],
+     [
+      8,
+      -21.2,
+      4.1
+     ],
+     [
+      4.3,
+      -21.2,
+      6.2
+     ],
+     [
+      -1.5,
+      -19.7,
+      8.8
+     ]
+    ],
+    "leads_to": "The Broth Pot from behind a sniper's back."
+   },
+   {
+    "label": "Box to tower",
+    "path": [
+     [
+      -17.5,
+      21.2,
+      3.7
+     ],
+     [
+      -13,
+      20.5,
+      5.2
+     ],
+     [
+      -8,
+      21.2,
+      4.1
+     ],
+     [
+      -4.3,
+      21.2,
+      6.2
+     ],
+     [
+      1.5,
+      19.7,
+      8.8
+     ]
+    ],
+    "leads_to": "The Dumpling Tower lid."
+   },
+   {
+    "label": "Tub hop",
+    "path": [
+     [
+      3.2,
+      -12.8,
+      1.8
+     ],
+     [
+      3.2,
+      -8.8,
+      0.9
+     ],
+     [
+      2.5,
+      -4.8,
+      0
+     ],
+     [
+      -3.6,
+      -3.4,
+      1.1
+     ],
+     [
+      -3.2,
+      4.6,
+      0
+     ],
+     [
+      -3.2,
+      8.8,
+      0.9
+     ],
+     [
+      -3.2,
+      12.8,
+      1.8
+     ]
+    ],
+    "leads_to": "The shortest way from counter to counter, right through the middle. Over nothing twice, with the side wind in it."
+   }
+  ]
+ },
+ "ranges": {
+  "short": {
+   "where": "Dish Alley and Sauce Alley: tins, crates and the tipped box 2.5 to 5 m apart",
+   "from": [
+    9.4,
+    -17,
+    1.8
+   ],
+   "to": [
+    13.2,
+    -13.4,
+    1.8
+   ],
+   "who_wins": "Grapes, cheese, pineapple, spoon",
+   "how_to_beat": "Leave by the mat, the tub or over the box roof and make them follow you into the yard or the lane"
+  },
+  "mid": {
+   "where": "Chopping Yard and Serving Yard: low and full cover 4 to 8 m apart, two height levels",
+   "from": [
+    -26.5,
+    -16.4,
+    1.8
+   ],
+   "to": [
+    -12.5,
+    -17,
+    1.8
+   ],
+   "who_wins": "Tomato, banana, soda, cookie",
+   "how_to_beat": "Go under the rack to get close, or up onto it to throw over the low cover"
+  },
+  "long": {
+   "where": "The Wind Lane",
+   "from": [
+    -24,
+    -1.5,
+    0
+   ],
+   "to": [
+    7.5,
+    -0.95,
+    0
+   ],
+   "who_wins": "Carrot, cucumber, a melon or cheese with the wind",
+   "how_to_beat": "Lids, steam and cloths every 5 to 10 m; ways out at the bend steps, both tubs and the mat; or hit the fan behind you and come with the wind"
+  }
+ },
+ "soap": {
+  "x": 0,
+  "z": 0,
+  "start": 38,
+  "why": "The open middle of the lane is as far from every start. Two low soy dishes, no standing place above it: the Dumpling bounces everybody off. The soap passes the fans at about 17 s; their hubs hang high, so you still hit them from the lane. It shorts the fans: the last call is at 32 s, every gust is cut off at 36 s, so the last ring (4.5 m, from 37 s) is still air."
+ },
+ "callouts": [
+  {
+   "label": "Red Fan",
+   "x": -31,
+   "z": 8.3
+  },
+  {
+   "label": "Blue Fan",
+   "x": 31,
+   "z": -7.3
+  },
+  {
+   "label": "Broth Pot",
+   "x": -1.5,
+   "z": -24.2
+  },
+  {
+   "label": "Dumpling Tower",
+   "x": 1.5,
+   "z": 25.6
+  },
+  {
+   "label": "Chopping Yard",
+   "x": -26,
+   "z": -25.4
+  },
+  {
+   "label": "Serving Yard",
+   "x": 22,
+   "z": 26.8
+  },
+  {
+   "label": "Dish Alley",
+   "x": 13,
+   "z": -24.2
+  },
+  {
+   "label": "Sauce Alley",
+   "x": -13,
+   "z": 25.6
+  },
+  {
+   "label": "The Dumpling",
+   "x": 0,
+   "z": 8.1
+  }
+ ],
+ "how_to_win": [
+  "Hit the fan BEHIND you, then run. Hit the one in front of you only to stop somebody coming.",
+  "Keep one cheap food for the hubs. They hang high: aim over the lids.",
+  "Shelf end, tailwind, one jump: the Dumpling gives a power food and throws you on.",
+  "Green mats are calm: stand there when you hear the hum.",
+  "Do not trust steam or cloth: both are gone the moment a fan starts."
+ ],
+ "a_round": "0 s: four starts, each grabs the food in front. 4 s: from the bend Ana throws a blueberry up at the Red hub and runs up tin, tin, keg. Ben waits in the lane steam with grapes, Cem goes for the utensil by the Broth Pot, Dia for the cheese beside the Blue Fan. 5.5 s: gust! Steam and cloths fly, Ben stands in the open. 7 s: Ana runs off the shelf, one jump, Dumpling, soda in hand, boing, on to the cup shelf. Dia has hit the Blue hub: at 8.5 s the wind turns and the tomato Ben throws after her drops in front of his own feet. 10.5 s: still air. 17.5 s: the fans are ready. Cem, up on the pot lid, sends a carrot into the Red hub; at 19 s his pot steam is gone as well and Ana sees who was hiding in it: Ben. 24 s: still. 31 s: last call, Dia hits the Blue hub from the middle and rolls the cheese. 32.5 s: it comes at 29 m/s; Cem steps onto a green mat behind the lid, Ben does not. 36 s: the fans cut out. 42 s: tiny ring, two soy dishes, Ana has one carrot, Dia a jelly. Point to Dia.",
+ "two_players": "Starts A and B on the two round bends, opposite by half-turn. Each has a fan about 19 m away, so both may call at 4 s. The first hit wins and sets the wind (blows from 5.5 s); the other hit counts as the turn-round, so it turns at 6.5 s at the earliest and blows until 10.5 s. Calling second can be the better choice. Same rest time of 7 s. Food: the spots on the yards and the lane refill, the two alley boxes stay empty.",
+ "bots": "Bots plan over the bends, round steps and mats (all 5 m wide or more); tubs only when chased. They add the wind to the cost of lane cells: with it half price, against it double. A bot that wants to run more than 15 m down the lane, or sees someone walking against the wind, throws its weakest food at the right hub if the line is clear and under 25 m. In a headwind they go to the nearest green mat or off the lane, throw hard food only and roll nothing. They never stand in steam or behind a cloth after the hum. They use the shelves for sniping, but leave the gust leap and the Dumpling to people.",
+ "build_notes": "Order: 1 floors, round steps and yellow edges, 2 head clamp, 3 hubs and wind, 4 steam and cloths on/off, 5 Dumpling, 6 soft food in the wind, 7 looks. HEAD CLAMP needed in actors.js (shared job): stop an upward jump at the underside of a solid, or a jump under the rack or in the box slides you out sideways; shelves and bridge are high (undersides 6.4) but a double jump still reaches them. WIND: add it to extVel (already added to the place on the ground and in the air), in three boxes (lane 3.2, two sides 1.6: see numbers), except when standing on the 4 green rectangles; add the same to the predicted place of remote Titans. ROLLING FOOD: melon 19 and cheese 22 m/s: multiply the lane-wise speed towards the factor (1.3 / 0.6); rolling food under 2.5 m/s ends by itself. SOFT LOBS need a push in projectiles.js AND in the aim line, from one shared function: step 6, and the map ships without it if it is late (then drop the lob sentence). HUBS: reuse a target that takes a food hit; the blades never block it. DUMPLING: a solid cylinder with the jelly bounce (6 m); the four links only draw the flight: the two to the Dumpling are normal jumps, never auto-launch anyone. The checker has no long jumps over floor, so they are also what makes p1 reachable for it. Jump sums with gravity 20: up 3.9 m takes 1.04 s, so 8.8 m calm and 12.1 m with wind for a 10.5 m gap; test this first. Pieces with collider:false and zones marked \"looks only\" (beams, lanterns, blades, roof, sign, noodles, bands) get no collider: 105 of the 118 shapes stay solid. Cloths are soft: they only block sight. Fan houses and lids are not perches. The two sides are the same by half-turn; only names, colours, the roof and the sign differ.",
+ "balance_risks": [
+  "Two power foods lie in the middle, one on the floor, one above: watch that the centre does not decide every round; if so, slow the floor one to 22 s.",
+  "Starts at the bends reach the lane by round steps, starts 2 and 4 by the mat: watch win rates.",
+  "A cheese at 29 m/s could be too strong: cap at 26.",
+  "If the first call comes late there are two gusts, not three: that is fine, but bots should call one by about 7 s.",
+  "A hub 5 m up may be hard on a phone: if under half the throws hit from 20 m, make the target ring 3.4 m."
+ ]
+}

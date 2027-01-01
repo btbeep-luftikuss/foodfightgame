@@ -1,0 +1,3095 @@
+{
+ "n": 7,
+ "id": "brain-freeze",
+ "name": "Brain Freeze",
+ "setting": "Inside the chest freezer of an ice cream truck",
+ "tagline": "Hit an ice block: it slides away from you. Hide, ride or ram!",
+ "story": "The truck braked too hard: the big cone on its roof came through the freezer lid and every tub slid out of line. The driver is at the front, arguing with a pigeon, so the ice cream is yours.",
+ "skeleton": "Pinwheel: four straight ice lanes, each running past one side of a grippy waffle mat, join into a fast inner loop; four flavour yards make the outer loop; four wire shelves and the lids between them make a third loop up high.",
+ "family": "pinwheel",
+ "backdrop": "#d5ecf4",
+ "palette": [
+  "#62b4e4",
+  "#d79a54",
+  "#f58fb0",
+  "#8a5a3c",
+  "#6fcfa8",
+  "#ffd95a"
+ ],
+ "floors": [
+  {
+   "id": "mat",
+   "label": "Waffle mat",
+   "shape": "box",
+   "x": 0,
+   "z": 0,
+   "w": 13.5,
+   "d": 13.5,
+   "y": 0,
+   "thick": 1.6,
+   "color": "#d79a54",
+   "look": "giant waffle squares, dry and grippy; the ice stops at its edge"
+  },
+  {
+   "id": "lane1",
+   "label": "Ice lane",
+   "shape": "box",
+   "x": 9.0,
+   "z": -12.12,
+   "w": 4.5,
+   "d": 37.75,
+   "y": 0,
+   "thick": 1.2,
+   "color": "#62b4e4",
+   "look": "glassy blue ice with two steel rails sunk in it, faint arrows both ways"
+  },
+  {
+   "id": "yard1",
+   "label": "Strawberry yard",
+   "shape": "box",
+   "x": 18.62,
+   "z": -5.62,
+   "w": 14.75,
+   "d": 24.75,
+   "y": 0,
+   "thick": 1.6,
+   "color": "#fbdbe5",
+   "look": "packed frost tinted by spilt ice cream, dry and grippy"
+  },
+  {
+   "id": "porch1",
+   "label": "Strawberry porch",
+   "shape": "box",
+   "x": 28.5,
+   "z": 3.88,
+   "w": 5,
+   "d": 5.75,
+   "y": 0,
+   "thick": 1.2,
+   "color": "#fbdbe5",
+   "look": "frosty metal step at the end of the lane"
+  },
+  {
+   "id": "rack1",
+   "label": "Wire shelf",
+   "shape": "box",
+   "x": 10.5,
+   "z": -15.0,
+   "w": 15,
+   "d": 4,
+   "y": 5.6,
+   "thick": 0.4,
+   "color": "#93aabb",
+   "look": "grey wire freezer shelf, frozen on to an ice pillar at one end, two roof hooks at the other; you see feet and shadows through it"
+  },
+  {
+   "id": "lane2",
+   "label": "Ice lane",
+   "shape": "box",
+   "x": 12.12,
+   "z": 9.0,
+   "w": 37.75,
+   "d": 4.5,
+   "y": 0,
+   "thick": 1.2,
+   "color": "#62b4e4",
+   "look": "glassy blue ice with two steel rails sunk in it, faint arrows both ways"
+  },
+  {
+   "id": "yard2",
+   "label": "Choc yard",
+   "shape": "box",
+   "x": 5.62,
+   "z": 18.62,
+   "w": 24.75,
+   "d": 14.75,
+   "y": 0,
+   "thick": 1.6,
+   "color": "#e3cdbb",
+   "look": "packed frost tinted by spilt ice cream, dry and grippy"
+  },
+  {
+   "id": "porch2",
+   "label": "Choc porch",
+   "shape": "box",
+   "x": -3.88,
+   "z": 28.5,
+   "w": 5.75,
+   "d": 5,
+   "y": 0,
+   "thick": 1.2,
+   "color": "#e3cdbb",
+   "look": "frosty metal step at the end of the lane"
+  },
+  {
+   "id": "rack2",
+   "label": "Wire shelf",
+   "shape": "box",
+   "x": 15.0,
+   "z": 10.5,
+   "w": 4,
+   "d": 15,
+   "y": 5.6,
+   "thick": 0.4,
+   "color": "#93aabb",
+   "look": "grey wire freezer shelf, frozen on to an ice pillar at one end, two roof hooks at the other; you see feet and shadows through it"
+  },
+  {
+   "id": "lane3",
+   "label": "Ice lane",
+   "shape": "box",
+   "x": -9.0,
+   "z": 12.12,
+   "w": 4.5,
+   "d": 37.75,
+   "y": 0,
+   "thick": 1.2,
+   "color": "#62b4e4",
+   "look": "glassy blue ice with two steel rails sunk in it, faint arrows both ways"
+  },
+  {
+   "id": "yard3",
+   "label": "Mint yard",
+   "shape": "box",
+   "x": -18.62,
+   "z": 5.62,
+   "w": 14.75,
+   "d": 24.75,
+   "y": 0,
+   "thick": 1.6,
+   "color": "#cdeee0",
+   "look": "packed frost tinted by spilt ice cream, dry and grippy"
+  },
+  {
+   "id": "porch3",
+   "label": "Mint porch",
+   "shape": "box",
+   "x": -28.5,
+   "z": -3.88,
+   "w": 5,
+   "d": 5.75,
+   "y": 0,
+   "thick": 1.2,
+   "color": "#cdeee0",
+   "look": "frosty metal step at the end of the lane"
+  },
+  {
+   "id": "rack3",
+   "label": "Wire shelf",
+   "shape": "box",
+   "x": -10.5,
+   "z": 15.0,
+   "w": 15,
+   "d": 4,
+   "y": 5.6,
+   "thick": 0.4,
+   "color": "#93aabb",
+   "look": "grey wire freezer shelf, frozen on to an ice pillar at one end, two roof hooks at the other; you see feet and shadows through it"
+  },
+  {
+   "id": "lane4",
+   "label": "Ice lane",
+   "shape": "box",
+   "x": -12.12,
+   "z": -9.0,
+   "w": 37.75,
+   "d": 4.5,
+   "y": 0,
+   "thick": 1.2,
+   "color": "#62b4e4",
+   "look": "glassy blue ice with two steel rails sunk in it, faint arrows both ways"
+  },
+  {
+   "id": "yard4",
+   "label": "Lemon yard",
+   "shape": "box",
+   "x": -5.62,
+   "z": -18.62,
+   "w": 24.75,
+   "d": 14.75,
+   "y": 0,
+   "thick": 1.6,
+   "color": "#fff0bd",
+   "look": "packed frost tinted by spilt ice cream, dry and grippy"
+  },
+  {
+   "id": "porch4",
+   "label": "Lemon porch",
+   "shape": "box",
+   "x": 3.88,
+   "z": -28.5,
+   "w": 5.75,
+   "d": 5,
+   "y": 0,
+   "thick": 1.2,
+   "color": "#fff0bd",
+   "look": "frosty metal step at the end of the lane"
+  },
+  {
+   "id": "rack4",
+   "label": "Wire shelf",
+   "shape": "box",
+   "x": -15.0,
+   "z": -10.5,
+   "w": 4,
+   "d": 15,
+   "y": 5.6,
+   "thick": 0.4,
+   "color": "#93aabb",
+   "look": "grey wire freezer shelf, frozen on to an ice pillar at one end, two roof hooks at the other; you see feet and shadows through it"
+  }
+ ],
+ "solids": [
+  {
+   "id": "block1",
+   "label": "Cherry block",
+   "shape": "box",
+   "x": 9.0,
+   "z": -13.6,
+   "w": 4,
+   "d": 5,
+   "y": 0,
+   "h": 2.6,
+   "color": "#dff8ff",
+   "look": "clear white ice block on rails with a cherry bunch frozen inside; flat rough top to ride on, a prize stuck to it, and a big arrow on top and sides: the way it will go if YOU hit it now"
+  },
+  {
+   "id": "wafA1",
+   "label": "Waffle slab",
+   "shape": "box",
+   "x": 6.2,
+   "z": -5.2,
+   "w": 1,
+   "d": 2.8,
+   "y": 0,
+   "h": 3,
+   "color": "#b57433",
+   "look": "half a waffle standing on edge: the one full cover on the mat, one at each corner",
+   "minor": true
+  },
+  {
+   "id": "wafB1",
+   "label": "Waffle wall",
+   "shape": "box",
+   "x": 6.2,
+   "z": 3.6,
+   "w": 1,
+   "d": 3.2,
+   "y": 0,
+   "h": 1.2,
+   "color": "#c07f3a",
+   "look": "thick broken waffle on edge",
+   "minor": true
+  },
+  {
+   "id": "kerb1",
+   "label": "Kerb rail",
+   "shape": "box",
+   "x": 11.65,
+   "z": -24.55,
+   "w": 0.8,
+   "d": 12.9,
+   "y": -1,
+   "h": 2.2,
+   "color": "#ff7a2f",
+   "look": "orange rubber rail along the drop: no one slides off by accident",
+   "minor": true
+  },
+  {
+   "id": "fan1",
+   "label": "Cold fan",
+   "shape": "box",
+   "x": 9.0,
+   "z": -31.5,
+   "w": 6.5,
+   "d": 1,
+   "y": -1,
+   "h": 5.4,
+   "color": "#8fa6b8",
+   "look": "fan grille with a striped bumper: the rail stop",
+   "no_stand": true
+  },
+  {
+   "id": "tunA1",
+   "label": "Carton side",
+   "shape": "box",
+   "x": 21.2,
+   "z": -17.55,
+   "w": 5,
+   "d": 0.5,
+   "y": 0,
+   "h": 3,
+   "color": "#d6476f",
+   "look": "side of the carton",
+   "minor": true
+  },
+  {
+   "id": "tunB1",
+   "label": "Carton side",
+   "shape": "box",
+   "x": 21.2,
+   "z": -13.65,
+   "w": 5,
+   "d": 0.5,
+   "y": 0,
+   "h": 3,
+   "color": "#d6476f",
+   "look": "side of the carton",
+   "minor": true
+  },
+  {
+   "id": "tunR1",
+   "label": "Lolly carton",
+   "shape": "box",
+   "x": 21.2,
+   "z": -15.6,
+   "w": 5,
+   "d": 4.4,
+   "y": 3,
+   "h": 0.5,
+   "color": "#f58fb0",
+   "look": "open lolly carton on its side: run through it or jump on it"
+  },
+  {
+   "id": "towA1",
+   "label": "Strawberry tub",
+   "shape": "cyl",
+   "x": 18.0,
+   "z": -5.5,
+   "r": 3.3,
+   "y": 0,
+   "h": 3.7,
+   "color": "#f58fb0",
+   "look": "big ice cream tub, ring of frost, white lid: a broad ledge",
+   "minor": true
+  },
+  {
+   "id": "towB1",
+   "label": "Strawberry tubs",
+   "shape": "cyl",
+   "x": 18.9,
+   "z": -6.4,
+   "r": 1.9,
+   "y": 3.7,
+   "h": 3.1,
+   "color": "#d6476f",
+   "look": "second tub on top, lid on"
+  },
+  {
+   "id": "tin1",
+   "label": "Wafer tin",
+   "shape": "cyl",
+   "x": 15.7,
+   "z": -0.9,
+   "r": 1.1,
+   "y": 0,
+   "h": 4.2,
+   "color": "#e9b44c",
+   "look": "tall gold wafer tin: a step up to shelf and lid"
+  },
+  {
+   "id": "bigA1",
+   "label": "Ice cream scoop",
+   "shape": "cyl",
+   "x": 20.6,
+   "z": -9.6,
+   "r": 0.6,
+   "y": 0,
+   "h": 7.4,
+   "color": "#dfe7ec",
+   "look": "steel scoop standing on its handle, seen over everything",
+   "no_stand": true
+  },
+  {
+   "id": "bigB1",
+   "label": "Scoop bowl",
+   "shape": "cyl",
+   "x": 20.6,
+   "z": -9.6,
+   "r": 1.5,
+   "y": 7.4,
+   "h": 1.5,
+   "color": "#f58fb0",
+   "look": "the bowl, with a last ball of ice cream in it",
+   "no_stand": true,
+   "minor": true
+  },
+  {
+   "id": "coin1",
+   "label": "Cherry tins",
+   "shape": "cyl",
+   "x": 14.9,
+   "z": -9.9,
+   "r": 0.95,
+   "y": 0,
+   "h": 3.1,
+   "color": "#c9304a",
+   "look": "a wobbly stack, glued by frost; stand on it to look over the ice"
+  },
+  {
+   "id": "cst1",
+   "label": "Cone stack",
+   "shape": "cyl",
+   "x": 13.6,
+   "z": -5.2,
+   "r": 1,
+   "y": 0,
+   "h": 3.4,
+   "color": "#e6ad5c",
+   "look": "ice cream cones stacked point down in each other: full cover in front of the tub, and a step on to its lid"
+  },
+  {
+   "id": "cup1",
+   "label": "Sundae cup",
+   "shape": "cyl",
+   "x": 16.0,
+   "z": -23.3,
+   "r": 2.1,
+   "y": -5,
+   "h": 6.2,
+   "color": "#f3d9a4",
+   "look": "a tall cup standing on the freezer floor, its rim level with the kerb: a shortcut over the drop"
+  },
+  {
+   "id": "coil1",
+   "label": "Frost pipes",
+   "shape": "box",
+   "x": 25.5,
+   "z": -7.6,
+   "w": 1,
+   "d": 7,
+   "y": -1,
+   "h": 4.4,
+   "color": "#d5e6ef",
+   "look": "fat cooling pipes furred with frost"
+  },
+  {
+   "id": "waf1",
+   "label": "Wafer pack",
+   "shape": "box",
+   "x": 21.6,
+   "z": 5.2,
+   "w": 6.2,
+   "d": 1.2,
+   "y": 0,
+   "h": 3.2,
+   "color": "#dca35b",
+   "look": "pack of wafers standing on edge, the board lies on it",
+   "minor": true
+  },
+  {
+   "id": "syr1",
+   "label": "Strawberry sauce",
+   "shape": "cyl",
+   "x": 23.5,
+   "z": -0.8,
+   "r": 1.1,
+   "y": 0,
+   "h": 4.2,
+   "color": "#d6476f",
+   "look": "squat sauce bottle with a flat cap"
+  },
+  {
+   "id": "chy1",
+   "label": "Frozen cherry",
+   "shape": "cyl",
+   "x": 13.2,
+   "z": 2.6,
+   "r": 0.85,
+   "y": 0,
+   "h": 3.1,
+   "color": "#c9304a",
+   "look": "a fat frosty topping, half way along the yard line: full cover, flat enough to stand on, a step up to the shelf"
+  },
+  {
+   "id": "san1",
+   "label": "Ice sandwich",
+   "shape": "box",
+   "x": 25.0,
+   "z": -3.1,
+   "w": 1.8,
+   "d": 1.9,
+   "y": 0,
+   "h": 1.2,
+   "color": "#6b4630",
+   "look": "ice cream sandwich: first step of the climb",
+   "minor": true
+  },
+  {
+   "id": "awn1",
+   "label": "Price board",
+   "shape": "box",
+   "x": 21.6,
+   "z": 4.0,
+   "w": 4.6,
+   "d": 3.6,
+   "y": 3.2,
+   "h": 0.4,
+   "color": "#fbdbe5",
+   "look": "the truck's fallen price board, flat on the wafer pack: a low roof over the nook, a landing on top"
+  },
+  {
+   "id": "pil1",
+   "label": "Frost pillar",
+   "shape": "cyl",
+   "x": 13.6,
+   "z": -14.0,
+   "r": 0.75,
+   "y": 0,
+   "h": 5.199999999999999,
+   "color": "#f4fcff",
+   "look": "years of frost grown from the floor up to the shelf: it holds the shelf and hides you from the mat"
+  },
+  {
+   "id": "block2",
+   "label": "Cookie block",
+   "shape": "box",
+   "x": 13.6,
+   "z": 9.0,
+   "w": 5,
+   "d": 4,
+   "y": 0,
+   "h": 2.6,
+   "color": "#dff8ff",
+   "look": "clear white ice block on rails with three choc cookies frozen inside; flat rough top to ride on, a prize stuck to it, and a big arrow on top and sides: the way it will go if YOU hit it now"
+  },
+  {
+   "id": "wafA2",
+   "label": "Waffle slab",
+   "shape": "box",
+   "x": 5.2,
+   "z": 6.2,
+   "w": 2.8,
+   "d": 1,
+   "y": 0,
+   "h": 3,
+   "color": "#b57433",
+   "look": "half a waffle standing on edge: the one full cover on the mat, one at each corner",
+   "minor": true
+  },
+  {
+   "id": "wafB2",
+   "label": "Waffle wall",
+   "shape": "box",
+   "x": -3.6,
+   "z": 6.2,
+   "w": 3.2,
+   "d": 1,
+   "y": 0,
+   "h": 1.2,
+   "color": "#c07f3a",
+   "look": "thick broken waffle on edge",
+   "minor": true
+  },
+  {
+   "id": "kerb2",
+   "label": "Kerb rail",
+   "shape": "box",
+   "x": 24.55,
+   "z": 11.65,
+   "w": 12.9,
+   "d": 0.8,
+   "y": -1,
+   "h": 2.2,
+   "color": "#ff7a2f",
+   "look": "orange rubber rail along the drop: no one slides off by accident",
+   "minor": true
+  },
+  {
+   "id": "fan2",
+   "label": "Cold fan",
+   "shape": "box",
+   "x": 31.5,
+   "z": 9.0,
+   "w": 1,
+   "d": 6.5,
+   "y": -1,
+   "h": 5.4,
+   "color": "#8fa6b8",
+   "look": "fan grille with a striped bumper: the rail stop",
+   "no_stand": true
+  },
+  {
+   "id": "tunA2",
+   "label": "Carton side",
+   "shape": "box",
+   "x": 17.55,
+   "z": 21.2,
+   "w": 0.5,
+   "d": 5,
+   "y": 0,
+   "h": 3,
+   "color": "#5b3722",
+   "look": "side of the carton",
+   "minor": true
+  },
+  {
+   "id": "tunB2",
+   "label": "Carton side",
+   "shape": "box",
+   "x": 13.65,
+   "z": 21.2,
+   "w": 0.5,
+   "d": 5,
+   "y": 0,
+   "h": 3,
+   "color": "#5b3722",
+   "look": "side of the carton",
+   "minor": true
+  },
+  {
+   "id": "tunR2",
+   "label": "Lolly carton",
+   "shape": "box",
+   "x": 15.6,
+   "z": 21.2,
+   "w": 4.4,
+   "d": 5,
+   "y": 3,
+   "h": 0.5,
+   "color": "#8a5a3c",
+   "look": "open lolly carton on its side: run through it or jump on it"
+  },
+  {
+   "id": "towA2",
+   "label": "Choc bar box",
+   "shape": "box",
+   "x": 5.5,
+   "z": 18.0,
+   "w": 6.2,
+   "d": 6.2,
+   "y": 0,
+   "h": 3.7,
+   "color": "#8a5a3c",
+   "look": "big box of ice cream bars, lid pushed down: a broad ledge",
+   "minor": true
+  },
+  {
+   "id": "towB2",
+   "label": "Choc bar boxes",
+   "shape": "box",
+   "x": 6.4,
+   "z": 18.9,
+   "w": 3.6,
+   "d": 3.6,
+   "y": 3.7,
+   "h": 3.1,
+   "color": "#5b3722",
+   "look": "a second pack of bars on top"
+  },
+  {
+   "id": "tin2",
+   "label": "Cone sleeve",
+   "shape": "box",
+   "x": 1.05,
+   "z": 15.9,
+   "w": 2.2,
+   "d": 2.2,
+   "y": 0,
+   "h": 4.2,
+   "color": "#e9b44c",
+   "look": "paper sleeve of stacked cones: a step up to shelf and lid"
+  },
+  {
+   "id": "bigA2",
+   "label": "Rocket lolly",
+   "shape": "box",
+   "x": 9.7,
+   "z": 20.4,
+   "w": 1,
+   "d": 2.2,
+   "y": 0,
+   "h": 6.6,
+   "color": "#5b3722",
+   "look": "giant rocket lolly stuck upright in the frost, seen over everything",
+   "no_stand": true
+  },
+  {
+   "id": "bigB2",
+   "label": "Lolly tip",
+   "shape": "box",
+   "x": 9.7,
+   "z": 20.4,
+   "w": 0.8,
+   "d": 1.2,
+   "y": 6.6,
+   "h": 2.2,
+   "color": "#8a5a3c",
+   "look": "its tip, one bite gone",
+   "no_stand": true,
+   "minor": true
+  },
+  {
+   "id": "coin2",
+   "label": "Choc coins",
+   "shape": "cyl",
+   "x": 9.9,
+   "z": 14.9,
+   "r": 0.95,
+   "y": 0,
+   "h": 3.1,
+   "color": "#d8a52c",
+   "look": "a wobbly stack, glued by frost; stand on it to look over the ice"
+  },
+  {
+   "id": "cst2",
+   "label": "Cone stack",
+   "shape": "cyl",
+   "x": 5.2,
+   "z": 13.6,
+   "r": 1,
+   "y": 0,
+   "h": 3.4,
+   "color": "#e6ad5c",
+   "look": "ice cream cones stacked point down in each other: full cover in front of the tub, and a step on to its lid"
+  },
+  {
+   "id": "cup2",
+   "label": "Sundae cup",
+   "shape": "cyl",
+   "x": 23.3,
+   "z": 16.0,
+   "r": 2.1,
+   "y": -5,
+   "h": 6.2,
+   "color": "#f3d9a4",
+   "look": "a tall cup standing on the freezer floor, its rim level with the kerb: a shortcut over the drop"
+  },
+  {
+   "id": "coil2",
+   "label": "Frost pipes",
+   "shape": "box",
+   "x": 7.6,
+   "z": 25.5,
+   "w": 7,
+   "d": 1,
+   "y": -1,
+   "h": 4.4,
+   "color": "#d5e6ef",
+   "look": "fat cooling pipes furred with frost"
+  },
+  {
+   "id": "waf2",
+   "label": "Wafer pack",
+   "shape": "box",
+   "x": -5.2,
+   "z": 21.6,
+   "w": 1.2,
+   "d": 6.2,
+   "y": 0,
+   "h": 3.2,
+   "color": "#dca35b",
+   "look": "pack of wafers standing on edge, the board lies on it",
+   "minor": true
+  },
+  {
+   "id": "syr2",
+   "label": "Choc sauce",
+   "shape": "cyl",
+   "x": 0.8,
+   "z": 23.5,
+   "r": 1.1,
+   "y": 0,
+   "h": 4.2,
+   "color": "#5b3722",
+   "look": "squat sauce bottle with a flat cap"
+  },
+  {
+   "id": "chy2",
+   "label": "Frozen cookie",
+   "shape": "cyl",
+   "x": -2.6,
+   "z": 13.2,
+   "r": 0.85,
+   "y": 0,
+   "h": 3.1,
+   "color": "#d8a52c",
+   "look": "a fat frosty topping, half way along the yard line: full cover, flat enough to stand on, a step up to the shelf"
+  },
+  {
+   "id": "san2",
+   "label": "Ice sandwich",
+   "shape": "box",
+   "x": 3.1,
+   "z": 25.0,
+   "w": 1.9,
+   "d": 1.8,
+   "y": 0,
+   "h": 1.2,
+   "color": "#6b4630",
+   "look": "ice cream sandwich: first step of the climb",
+   "minor": true
+  },
+  {
+   "id": "awn2",
+   "label": "Price board",
+   "shape": "box",
+   "x": -4.0,
+   "z": 21.6,
+   "w": 3.6,
+   "d": 4.6,
+   "y": 3.2,
+   "h": 0.4,
+   "color": "#e3cdbb",
+   "look": "the truck's fallen price board, flat on the wafer pack: a low roof over the nook, a landing on top"
+  },
+  {
+   "id": "pil2",
+   "label": "Frost pillar",
+   "shape": "cyl",
+   "x": 14.0,
+   "z": 13.6,
+   "r": 0.75,
+   "y": 0,
+   "h": 5.199999999999999,
+   "color": "#f4fcff",
+   "look": "years of frost grown from the floor up to the shelf: it holds the shelf and hides you from the mat"
+  },
+  {
+   "id": "block3",
+   "label": "Mint block",
+   "shape": "box",
+   "x": -9.0,
+   "z": 13.6,
+   "w": 4,
+   "d": 5,
+   "y": 0,
+   "h": 2.6,
+   "color": "#dff8ff",
+   "look": "clear white ice block on rails with a sprig of mint frozen inside; flat rough top to ride on, a prize stuck to it, and a big arrow on top and sides: the way it will go if YOU hit it now"
+  },
+  {
+   "id": "wafA3",
+   "label": "Waffle slab",
+   "shape": "box",
+   "x": -6.2,
+   "z": 5.2,
+   "w": 1,
+   "d": 2.8,
+   "y": 0,
+   "h": 3,
+   "color": "#b57433",
+   "look": "half a waffle standing on edge: the one full cover on the mat, one at each corner",
+   "minor": true
+  },
+  {
+   "id": "wafB3",
+   "label": "Waffle wall",
+   "shape": "box",
+   "x": -6.2,
+   "z": -3.6,
+   "w": 1,
+   "d": 3.2,
+   "y": 0,
+   "h": 1.2,
+   "color": "#c07f3a",
+   "look": "thick broken waffle on edge",
+   "minor": true
+  },
+  {
+   "id": "kerb3",
+   "label": "Kerb rail",
+   "shape": "box",
+   "x": -11.65,
+   "z": 24.55,
+   "w": 0.8,
+   "d": 12.9,
+   "y": -1,
+   "h": 2.2,
+   "color": "#ff7a2f",
+   "look": "orange rubber rail along the drop: no one slides off by accident",
+   "minor": true
+  },
+  {
+   "id": "fan3",
+   "label": "Cold fan",
+   "shape": "box",
+   "x": -9.0,
+   "z": 31.5,
+   "w": 6.5,
+   "d": 1,
+   "y": -1,
+   "h": 5.4,
+   "color": "#8fa6b8",
+   "look": "fan grille with a striped bumper: the rail stop",
+   "no_stand": true
+  },
+  {
+   "id": "tunA3",
+   "label": "Carton side",
+   "shape": "box",
+   "x": -21.2,
+   "z": 17.55,
+   "w": 5,
+   "d": 0.5,
+   "y": 0,
+   "h": 3,
+   "color": "#2b9273",
+   "look": "side of the carton",
+   "minor": true
+  },
+  {
+   "id": "tunB3",
+   "label": "Carton side",
+   "shape": "box",
+   "x": -21.2,
+   "z": 13.65,
+   "w": 5,
+   "d": 0.5,
+   "y": 0,
+   "h": 3,
+   "color": "#2b9273",
+   "look": "side of the carton",
+   "minor": true
+  },
+  {
+   "id": "tunR3",
+   "label": "Lolly carton",
+   "shape": "box",
+   "x": -21.2,
+   "z": 15.6,
+   "w": 5,
+   "d": 4.4,
+   "y": 3,
+   "h": 0.5,
+   "color": "#6fcfa8",
+   "look": "open lolly carton on its side: run through it or jump on it"
+  },
+  {
+   "id": "towA3",
+   "label": "Mint tub",
+   "shape": "cyl",
+   "x": -18.0,
+   "z": 5.5,
+   "r": 3.3,
+   "y": 0,
+   "h": 3.7,
+   "color": "#6fcfa8",
+   "look": "big ice cream tub, ring of frost, white lid: a broad ledge",
+   "minor": true
+  },
+  {
+   "id": "towB3",
+   "label": "Mint tubs",
+   "shape": "cyl",
+   "x": -18.9,
+   "z": 6.4,
+   "r": 1.9,
+   "y": 3.7,
+   "h": 3.1,
+   "color": "#2b9273",
+   "look": "second tub on top, lid on"
+  },
+  {
+   "id": "tin3",
+   "label": "Wafer tin",
+   "shape": "cyl",
+   "x": -15.7,
+   "z": 0.9,
+   "r": 1.1,
+   "y": 0,
+   "h": 4.2,
+   "color": "#e9b44c",
+   "look": "tall gold wafer tin: a step up to shelf and lid"
+  },
+  {
+   "id": "bigA3",
+   "label": "Ice cream scoop",
+   "shape": "cyl",
+   "x": -20.6,
+   "z": 9.6,
+   "r": 0.6,
+   "y": 0,
+   "h": 7.4,
+   "color": "#dfe7ec",
+   "look": "steel scoop standing on its handle, seen over everything",
+   "no_stand": true
+  },
+  {
+   "id": "bigB3",
+   "label": "Scoop bowl",
+   "shape": "cyl",
+   "x": -20.6,
+   "z": 9.6,
+   "r": 1.5,
+   "y": 7.4,
+   "h": 1.5,
+   "color": "#6fcfa8",
+   "look": "the bowl, with a last ball of ice cream in it",
+   "no_stand": true,
+   "minor": true
+  },
+  {
+   "id": "coin3",
+   "label": "Mint drops",
+   "shape": "cyl",
+   "x": -14.9,
+   "z": 9.9,
+   "r": 0.95,
+   "y": 0,
+   "h": 3.1,
+   "color": "#3fa583",
+   "look": "a wobbly stack, glued by frost; stand on it to look over the ice"
+  },
+  {
+   "id": "cst3",
+   "label": "Cone stack",
+   "shape": "cyl",
+   "x": -13.6,
+   "z": 5.2,
+   "r": 1,
+   "y": 0,
+   "h": 3.4,
+   "color": "#e6ad5c",
+   "look": "ice cream cones stacked point down in each other: full cover in front of the tub, and a step on to its lid"
+  },
+  {
+   "id": "cup3",
+   "label": "Sundae cup",
+   "shape": "cyl",
+   "x": -16.0,
+   "z": 23.3,
+   "r": 2.1,
+   "y": -5,
+   "h": 6.2,
+   "color": "#f3d9a4",
+   "look": "a tall cup standing on the freezer floor, its rim level with the kerb: a shortcut over the drop"
+  },
+  {
+   "id": "coil3",
+   "label": "Frost pipes",
+   "shape": "box",
+   "x": -25.5,
+   "z": 7.6,
+   "w": 1,
+   "d": 7,
+   "y": -1,
+   "h": 4.4,
+   "color": "#d5e6ef",
+   "look": "fat cooling pipes furred with frost"
+  },
+  {
+   "id": "waf3",
+   "label": "Wafer pack",
+   "shape": "box",
+   "x": -21.6,
+   "z": -5.2,
+   "w": 6.2,
+   "d": 1.2,
+   "y": 0,
+   "h": 3.2,
+   "color": "#dca35b",
+   "look": "pack of wafers standing on edge, the board lies on it",
+   "minor": true
+  },
+  {
+   "id": "syr3",
+   "label": "Mint sauce",
+   "shape": "cyl",
+   "x": -23.5,
+   "z": 0.8,
+   "r": 1.1,
+   "y": 0,
+   "h": 4.2,
+   "color": "#2b9273",
+   "look": "squat sauce bottle with a flat cap"
+  },
+  {
+   "id": "chy3",
+   "label": "Mint drop",
+   "shape": "cyl",
+   "x": -13.2,
+   "z": -2.6,
+   "r": 0.85,
+   "y": 0,
+   "h": 3.1,
+   "color": "#3fa583",
+   "look": "a fat frosty topping, half way along the yard line: full cover, flat enough to stand on, a step up to the shelf"
+  },
+  {
+   "id": "san3",
+   "label": "Ice sandwich",
+   "shape": "box",
+   "x": -25.0,
+   "z": 3.1,
+   "w": 1.8,
+   "d": 1.9,
+   "y": 0,
+   "h": 1.2,
+   "color": "#6b4630",
+   "look": "ice cream sandwich: first step of the climb",
+   "minor": true
+  },
+  {
+   "id": "awn3",
+   "label": "Price board",
+   "shape": "box",
+   "x": -21.6,
+   "z": -4.0,
+   "w": 4.6,
+   "d": 3.6,
+   "y": 3.2,
+   "h": 0.4,
+   "color": "#cdeee0",
+   "look": "the truck's fallen price board, flat on the wafer pack: a low roof over the nook, a landing on top"
+  },
+  {
+   "id": "pil3",
+   "label": "Frost pillar",
+   "shape": "cyl",
+   "x": -13.6,
+   "z": 14.0,
+   "r": 0.75,
+   "y": 0,
+   "h": 5.199999999999999,
+   "color": "#f4fcff",
+   "look": "years of frost grown from the floor up to the shelf: it holds the shelf and hides you from the mat"
+  },
+  {
+   "id": "block4",
+   "label": "Lemon block",
+   "shape": "box",
+   "x": -13.6,
+   "z": -9.0,
+   "w": 5,
+   "d": 4,
+   "y": 0,
+   "h": 2.6,
+   "color": "#dff8ff",
+   "look": "clear white ice block on rails with lemon slices frozen inside; flat rough top to ride on, a prize stuck to it, and a big arrow on top and sides: the way it will go if YOU hit it now"
+  },
+  {
+   "id": "wafA4",
+   "label": "Waffle slab",
+   "shape": "box",
+   "x": -5.2,
+   "z": -6.2,
+   "w": 2.8,
+   "d": 1,
+   "y": 0,
+   "h": 3,
+   "color": "#b57433",
+   "look": "half a waffle standing on edge: the one full cover on the mat, one at each corner",
+   "minor": true
+  },
+  {
+   "id": "wafB4",
+   "label": "Waffle wall",
+   "shape": "box",
+   "x": 3.6,
+   "z": -6.2,
+   "w": 3.2,
+   "d": 1,
+   "y": 0,
+   "h": 1.2,
+   "color": "#c07f3a",
+   "look": "thick broken waffle on edge",
+   "minor": true
+  },
+  {
+   "id": "kerb4",
+   "label": "Kerb rail",
+   "shape": "box",
+   "x": -24.55,
+   "z": -11.65,
+   "w": 12.9,
+   "d": 0.8,
+   "y": -1,
+   "h": 2.2,
+   "color": "#ff7a2f",
+   "look": "orange rubber rail along the drop: no one slides off by accident",
+   "minor": true
+  },
+  {
+   "id": "fan4",
+   "label": "Cold fan",
+   "shape": "box",
+   "x": -31.5,
+   "z": -9.0,
+   "w": 1,
+   "d": 6.5,
+   "y": -1,
+   "h": 5.4,
+   "color": "#8fa6b8",
+   "look": "fan grille with a striped bumper: the rail stop",
+   "no_stand": true
+  },
+  {
+   "id": "tunA4",
+   "label": "Carton side",
+   "shape": "box",
+   "x": -17.55,
+   "z": -21.2,
+   "w": 0.5,
+   "d": 5,
+   "y": 0,
+   "h": 3,
+   "color": "#d99a16",
+   "look": "side of the carton",
+   "minor": true
+  },
+  {
+   "id": "tunB4",
+   "label": "Carton side",
+   "shape": "box",
+   "x": -13.65,
+   "z": -21.2,
+   "w": 0.5,
+   "d": 5,
+   "y": 0,
+   "h": 3,
+   "color": "#d99a16",
+   "look": "side of the carton",
+   "minor": true
+  },
+  {
+   "id": "tunR4",
+   "label": "Lolly carton",
+   "shape": "box",
+   "x": -15.6,
+   "z": -21.2,
+   "w": 4.4,
+   "d": 5,
+   "y": 3,
+   "h": 0.5,
+   "color": "#ffd95a",
+   "look": "open lolly carton on its side: run through it or jump on it"
+  },
+  {
+   "id": "towA4",
+   "label": "Lemon bar box",
+   "shape": "box",
+   "x": -5.5,
+   "z": -18.0,
+   "w": 6.2,
+   "d": 6.2,
+   "y": 0,
+   "h": 3.7,
+   "color": "#ffd95a",
+   "look": "big box of ice cream bars, lid pushed down: a broad ledge",
+   "minor": true
+  },
+  {
+   "id": "towB4",
+   "label": "Lemon bar boxes",
+   "shape": "box",
+   "x": -6.4,
+   "z": -18.9,
+   "w": 3.6,
+   "d": 3.6,
+   "y": 3.7,
+   "h": 3.1,
+   "color": "#d99a16",
+   "look": "a second pack of bars on top"
+  },
+  {
+   "id": "tin4",
+   "label": "Cone sleeve",
+   "shape": "box",
+   "x": -1.05,
+   "z": -15.9,
+   "w": 2.2,
+   "d": 2.2,
+   "y": 0,
+   "h": 4.2,
+   "color": "#e9b44c",
+   "look": "paper sleeve of stacked cones: a step up to shelf and lid"
+  },
+  {
+   "id": "bigA4",
+   "label": "Rocket lolly",
+   "shape": "box",
+   "x": -9.7,
+   "z": -20.4,
+   "w": 1,
+   "d": 2.2,
+   "y": 0,
+   "h": 6.6,
+   "color": "#d99a16",
+   "look": "giant rocket lolly stuck upright in the frost, seen over everything",
+   "no_stand": true
+  },
+  {
+   "id": "bigB4",
+   "label": "Lolly tip",
+   "shape": "box",
+   "x": -9.7,
+   "z": -20.4,
+   "w": 0.8,
+   "d": 1.2,
+   "y": 6.6,
+   "h": 2.2,
+   "color": "#ffd95a",
+   "look": "its tip, one bite gone",
+   "no_stand": true,
+   "minor": true
+  },
+  {
+   "id": "coin4",
+   "label": "Lemon slices",
+   "shape": "cyl",
+   "x": -9.9,
+   "z": -14.9,
+   "r": 0.95,
+   "y": 0,
+   "h": 3.1,
+   "color": "#f2b632",
+   "look": "a wobbly stack, glued by frost; stand on it to look over the ice"
+  },
+  {
+   "id": "cst4",
+   "label": "Cone stack",
+   "shape": "cyl",
+   "x": -5.2,
+   "z": -13.6,
+   "r": 1,
+   "y": 0,
+   "h": 3.4,
+   "color": "#e6ad5c",
+   "look": "ice cream cones stacked point down in each other: full cover in front of the tub, and a step on to its lid"
+  },
+  {
+   "id": "cup4",
+   "label": "Sundae cup",
+   "shape": "cyl",
+   "x": -23.3,
+   "z": -16.0,
+   "r": 2.1,
+   "y": -5,
+   "h": 6.2,
+   "color": "#f3d9a4",
+   "look": "a tall cup standing on the freezer floor, its rim level with the kerb: a shortcut over the drop"
+  },
+  {
+   "id": "coil4",
+   "label": "Frost pipes",
+   "shape": "box",
+   "x": -7.6,
+   "z": -25.5,
+   "w": 7,
+   "d": 1,
+   "y": -1,
+   "h": 4.4,
+   "color": "#d5e6ef",
+   "look": "fat cooling pipes furred with frost"
+  },
+  {
+   "id": "waf4",
+   "label": "Wafer pack",
+   "shape": "box",
+   "x": 5.2,
+   "z": -21.6,
+   "w": 1.2,
+   "d": 6.2,
+   "y": 0,
+   "h": 3.2,
+   "color": "#dca35b",
+   "look": "pack of wafers standing on edge, the board lies on it",
+   "minor": true
+  },
+  {
+   "id": "syr4",
+   "label": "Honey bottle",
+   "shape": "cyl",
+   "x": -0.8,
+   "z": -23.5,
+   "r": 1.1,
+   "y": 0,
+   "h": 4.2,
+   "color": "#d99a16",
+   "look": "squat sauce bottle with a flat cap"
+  },
+  {
+   "id": "chy4",
+   "label": "Lemon drop",
+   "shape": "cyl",
+   "x": 2.6,
+   "z": -13.2,
+   "r": 0.85,
+   "y": 0,
+   "h": 3.1,
+   "color": "#f2b632",
+   "look": "a fat frosty topping, half way along the yard line: full cover, flat enough to stand on, a step up to the shelf"
+  },
+  {
+   "id": "san4",
+   "label": "Ice sandwich",
+   "shape": "box",
+   "x": -3.1,
+   "z": -25.0,
+   "w": 1.9,
+   "d": 1.8,
+   "y": 0,
+   "h": 1.2,
+   "color": "#6b4630",
+   "look": "ice cream sandwich: first step of the climb",
+   "minor": true
+  },
+  {
+   "id": "awn4",
+   "label": "Price board",
+   "shape": "box",
+   "x": 4.0,
+   "z": -21.6,
+   "w": 3.6,
+   "d": 4.6,
+   "y": 3.2,
+   "h": 0.4,
+   "color": "#fff0bd",
+   "look": "the truck's fallen price board, flat on the wafer pack: a low roof over the nook, a landing on top"
+  },
+  {
+   "id": "pil4",
+   "label": "Frost pillar",
+   "shape": "cyl",
+   "x": -14.0,
+   "z": -13.6,
+   "r": 0.75,
+   "y": 0,
+   "h": 5.199999999999999,
+   "color": "#f4fcff",
+   "look": "years of frost grown from the floor up to the shelf: it holds the shelf and hides you from the mat"
+  },
+  {
+   "id": "cone0",
+   "label": "Roof cone",
+   "shape": "cyl",
+   "x": 0,
+   "z": 0,
+   "r": 0.6,
+   "y": 9.2,
+   "h": 1.8,
+   "color": "#e0a04a",
+   "look": "the truck's big plastic roof cone, point down, stuck through the broken lid",
+   "no_stand": true,
+   "minor": true
+  },
+  {
+   "id": "cone1",
+   "label": "Roof cone",
+   "shape": "cyl",
+   "x": 0,
+   "z": 0,
+   "r": 1.2,
+   "y": 11,
+   "h": 2,
+   "color": "#d8953f",
+   "look": "the truck's big plastic roof cone, point down, stuck through the broken lid",
+   "no_stand": true,
+   "minor": true
+  },
+  {
+   "id": "cone2",
+   "label": "Roof cone",
+   "shape": "cyl",
+   "x": 0,
+   "z": 0,
+   "r": 2.0,
+   "y": 13,
+   "h": 1.8,
+   "color": "#ff9dbd",
+   "look": "the truck's big plastic roof cone, point down, stuck through the broken lid",
+   "no_stand": true,
+   "minor": true
+  },
+  {
+   "id": "beam",
+   "label": "Lid beam",
+   "shape": "box",
+   "x": 0,
+   "z": 0,
+   "w": 66,
+   "d": 0.8,
+   "y": 11,
+   "h": 0.8,
+   "color": "#8fb6ca",
+   "look": "steel beam of the freezer lid from wall to wall: the cone is stuck in it",
+   "no_stand": true,
+   "minor": true
+  },
+  {
+   "id": "wall1",
+   "label": "Freezer wall",
+   "shape": "box",
+   "x": 33.0,
+   "z": 0.0,
+   "w": 1,
+   "d": 66,
+   "y": -7,
+   "h": 12.5,
+   "color": "#e6f5fb",
+   "look": "white frosted freezer wall, 5.5 m above the floor, with the fan of this side set in it; between it and the map is the drop",
+   "no_stand": true,
+   "minor": true
+  },
+  {
+   "id": "wall2",
+   "label": "Freezer wall",
+   "shape": "box",
+   "x": 0.0,
+   "z": 33.0,
+   "w": 66,
+   "d": 1,
+   "y": -7,
+   "h": 12.5,
+   "color": "#e6f5fb",
+   "look": "white frosted freezer wall, 5.5 m above the floor, with the fan of this side set in it; between it and the map is the drop",
+   "no_stand": true,
+   "minor": true
+  },
+  {
+   "id": "wall3",
+   "label": "Freezer wall",
+   "shape": "box",
+   "x": -33.0,
+   "z": 0.0,
+   "w": 1,
+   "d": 66,
+   "y": -7,
+   "h": 12.5,
+   "color": "#e6f5fb",
+   "look": "white frosted freezer wall, 5.5 m above the floor, with the fan of this side set in it; between it and the map is the drop",
+   "no_stand": true,
+   "minor": true
+  },
+  {
+   "id": "wall4",
+   "label": "Freezer wall",
+   "shape": "box",
+   "x": 0.0,
+   "z": -33.0,
+   "w": 66,
+   "d": 1,
+   "y": -7,
+   "h": 12.5,
+   "color": "#e6f5fb",
+   "look": "white frosted freezer wall, 5.5 m above the floor, with the fan of this side set in it; between it and the map is the drop",
+   "no_stand": true,
+   "minor": true
+  }
+ ],
+ "zones": [
+  {
+   "id": "ice1",
+   "label": "Slick ice",
+   "shape": "box",
+   "x": 9.0,
+   "z": -12.12,
+   "w": 4.5,
+   "d": 37.75,
+   "y": 0,
+   "effect": "slick floor: 30% faster, hardly any turning",
+   "color": "#7fd3ff",
+   "h": 0.1,
+   "minor": true
+  },
+  {
+   "id": "bayOut1",
+   "label": "Bay (out)",
+   "shape": "box",
+   "x": 9.0,
+   "z": -27.25,
+   "w": 4.2,
+   "d": 5.2,
+   "y": 0.02,
+   "effect": "parking place of the ice block: painted outline, lit when a block is coming",
+   "color": "#1f5fae",
+   "h": 0.1,
+   "minor": true
+  },
+  {
+   "id": "bayMid1",
+   "label": "Bay (mid)",
+   "shape": "box",
+   "x": 9.0,
+   "z": -13.6,
+   "w": 4.2,
+   "d": 5.2,
+   "y": 0.02,
+   "effect": "parking place of the ice block: painted outline, lit when a block is coming",
+   "color": "#1f5fae",
+   "h": 0.1,
+   "minor": true
+  },
+  {
+   "id": "bayIn1",
+   "label": "Bay (in)",
+   "shape": "box",
+   "x": 9.0,
+   "z": -1.25,
+   "w": 4.2,
+   "d": 5.2,
+   "y": 0.02,
+   "effect": "parking place of the ice block: painted outline, lit when a block is coming",
+   "color": "#1f5fae",
+   "h": 0.1,
+   "minor": true
+  },
+  {
+   "id": "mist1",
+   "label": "Cold mist",
+   "shape": "cyl",
+   "x": 15.6,
+   "z": -15.2,
+   "r": 2.6,
+   "y": 0,
+   "effect": "knee-to-head cold mist under the shelf: walk through it, it only hides you",
+   "color": "#ffffff",
+   "h": 2.1,
+   "minor": true
+  },
+  {
+   "id": "rim01",
+   "label": "Edge light",
+   "shape": "box",
+   "x": 25.8,
+   "z": -9.0,
+   "w": 0.4,
+   "d": 18,
+   "y": 0.02,
+   "effect": "none: glowing orange edge, mind the drop",
+   "color": "#ff7a2f",
+   "h": 0.12,
+   "minor": true
+  },
+  {
+   "id": "rim11",
+   "label": "Edge light",
+   "shape": "box",
+   "x": 18.6,
+   "z": -17.8,
+   "w": 14.7,
+   "d": 0.4,
+   "y": 0.02,
+   "effect": "none: glowing orange edge, mind the drop",
+   "color": "#ff7a2f",
+   "h": 0.12,
+   "minor": true
+  },
+  {
+   "id": "rim21",
+   "label": "Edge light",
+   "shape": "box",
+   "x": 30.8,
+   "z": 4.0,
+   "w": 0.4,
+   "d": 5.7,
+   "y": 0.02,
+   "effect": "none: glowing orange edge, mind the drop",
+   "color": "#ff7a2f",
+   "h": 0.12,
+   "minor": true
+  },
+  {
+   "id": "rim31",
+   "label": "Edge light",
+   "shape": "box",
+   "x": 28.5,
+   "z": 1.2,
+   "w": 5,
+   "d": 0.4,
+   "y": 0.02,
+   "effect": "none: glowing orange edge, mind the drop",
+   "color": "#ff7a2f",
+   "h": 0.12,
+   "minor": true
+  },
+  {
+   "id": "ice2",
+   "label": "Slick ice",
+   "shape": "box",
+   "x": 12.12,
+   "z": 9.0,
+   "w": 37.75,
+   "d": 4.5,
+   "y": 0,
+   "effect": "slick floor: 30% faster, hardly any turning",
+   "color": "#7fd3ff",
+   "h": 0.1,
+   "minor": true
+  },
+  {
+   "id": "bayOut2",
+   "label": "Bay (out)",
+   "shape": "box",
+   "x": 27.25,
+   "z": 9.0,
+   "w": 5.2,
+   "d": 4.2,
+   "y": 0.02,
+   "effect": "parking place of the ice block: painted outline, lit when a block is coming",
+   "color": "#1f5fae",
+   "h": 0.1,
+   "minor": true
+  },
+  {
+   "id": "bayMid2",
+   "label": "Bay (mid)",
+   "shape": "box",
+   "x": 13.6,
+   "z": 9.0,
+   "w": 5.2,
+   "d": 4.2,
+   "y": 0.02,
+   "effect": "parking place of the ice block: painted outline, lit when a block is coming",
+   "color": "#1f5fae",
+   "h": 0.1,
+   "minor": true
+  },
+  {
+   "id": "bayIn2",
+   "label": "Bay (in)",
+   "shape": "box",
+   "x": 1.25,
+   "z": 9.0,
+   "w": 5.2,
+   "d": 4.2,
+   "y": 0.02,
+   "effect": "parking place of the ice block: painted outline, lit when a block is coming",
+   "color": "#1f5fae",
+   "h": 0.1,
+   "minor": true
+  },
+  {
+   "id": "mist2",
+   "label": "Cold mist",
+   "shape": "cyl",
+   "x": 15.2,
+   "z": 15.6,
+   "r": 2.6,
+   "y": 0,
+   "effect": "knee-to-head cold mist under the shelf: walk through it, it only hides you",
+   "color": "#ffffff",
+   "h": 2.1,
+   "minor": true
+  },
+  {
+   "id": "rim02",
+   "label": "Edge light",
+   "shape": "box",
+   "x": 9.0,
+   "z": 25.8,
+   "w": 18,
+   "d": 0.4,
+   "y": 0.02,
+   "effect": "none: glowing orange edge, mind the drop",
+   "color": "#ff7a2f",
+   "h": 0.12,
+   "minor": true
+  },
+  {
+   "id": "rim12",
+   "label": "Edge light",
+   "shape": "box",
+   "x": 17.8,
+   "z": 18.6,
+   "w": 0.4,
+   "d": 14.7,
+   "y": 0.02,
+   "effect": "none: glowing orange edge, mind the drop",
+   "color": "#ff7a2f",
+   "h": 0.12,
+   "minor": true
+  },
+  {
+   "id": "rim22",
+   "label": "Edge light",
+   "shape": "box",
+   "x": -4.0,
+   "z": 30.8,
+   "w": 5.7,
+   "d": 0.4,
+   "y": 0.02,
+   "effect": "none: glowing orange edge, mind the drop",
+   "color": "#ff7a2f",
+   "h": 0.12,
+   "minor": true
+  },
+  {
+   "id": "rim32",
+   "label": "Edge light",
+   "shape": "box",
+   "x": -1.2,
+   "z": 28.5,
+   "w": 0.4,
+   "d": 5,
+   "y": 0.02,
+   "effect": "none: glowing orange edge, mind the drop",
+   "color": "#ff7a2f",
+   "h": 0.12,
+   "minor": true
+  },
+  {
+   "id": "ice3",
+   "label": "Slick ice",
+   "shape": "box",
+   "x": -9.0,
+   "z": 12.12,
+   "w": 4.5,
+   "d": 37.75,
+   "y": 0,
+   "effect": "slick floor: 30% faster, hardly any turning",
+   "color": "#7fd3ff",
+   "h": 0.1,
+   "minor": true
+  },
+  {
+   "id": "bayOut3",
+   "label": "Bay (out)",
+   "shape": "box",
+   "x": -9.0,
+   "z": 27.25,
+   "w": 4.2,
+   "d": 5.2,
+   "y": 0.02,
+   "effect": "parking place of the ice block: painted outline, lit when a block is coming",
+   "color": "#1f5fae",
+   "h": 0.1,
+   "minor": true
+  },
+  {
+   "id": "bayMid3",
+   "label": "Bay (mid)",
+   "shape": "box",
+   "x": -9.0,
+   "z": 13.6,
+   "w": 4.2,
+   "d": 5.2,
+   "y": 0.02,
+   "effect": "parking place of the ice block: painted outline, lit when a block is coming",
+   "color": "#1f5fae",
+   "h": 0.1,
+   "minor": true
+  },
+  {
+   "id": "bayIn3",
+   "label": "Bay (in)",
+   "shape": "box",
+   "x": -9.0,
+   "z": 1.25,
+   "w": 4.2,
+   "d": 5.2,
+   "y": 0.02,
+   "effect": "parking place of the ice block: painted outline, lit when a block is coming",
+   "color": "#1f5fae",
+   "h": 0.1,
+   "minor": true
+  },
+  {
+   "id": "mist3",
+   "label": "Cold mist",
+   "shape": "cyl",
+   "x": -15.6,
+   "z": 15.2,
+   "r": 2.6,
+   "y": 0,
+   "effect": "knee-to-head cold mist under the shelf: walk through it, it only hides you",
+   "color": "#ffffff",
+   "h": 2.1,
+   "minor": true
+  },
+  {
+   "id": "rim03",
+   "label": "Edge light",
+   "shape": "box",
+   "x": -25.8,
+   "z": 9.0,
+   "w": 0.4,
+   "d": 18,
+   "y": 0.02,
+   "effect": "none: glowing orange edge, mind the drop",
+   "color": "#ff7a2f",
+   "h": 0.12,
+   "minor": true
+  },
+  {
+   "id": "rim13",
+   "label": "Edge light",
+   "shape": "box",
+   "x": -18.6,
+   "z": 17.8,
+   "w": 14.7,
+   "d": 0.4,
+   "y": 0.02,
+   "effect": "none: glowing orange edge, mind the drop",
+   "color": "#ff7a2f",
+   "h": 0.12,
+   "minor": true
+  },
+  {
+   "id": "rim23",
+   "label": "Edge light",
+   "shape": "box",
+   "x": -30.8,
+   "z": -4.0,
+   "w": 0.4,
+   "d": 5.7,
+   "y": 0.02,
+   "effect": "none: glowing orange edge, mind the drop",
+   "color": "#ff7a2f",
+   "h": 0.12,
+   "minor": true
+  },
+  {
+   "id": "rim33",
+   "label": "Edge light",
+   "shape": "box",
+   "x": -28.5,
+   "z": -1.2,
+   "w": 5,
+   "d": 0.4,
+   "y": 0.02,
+   "effect": "none: glowing orange edge, mind the drop",
+   "color": "#ff7a2f",
+   "h": 0.12,
+   "minor": true
+  },
+  {
+   "id": "ice4",
+   "label": "Slick ice",
+   "shape": "box",
+   "x": -12.12,
+   "z": -9.0,
+   "w": 37.75,
+   "d": 4.5,
+   "y": 0,
+   "effect": "slick floor: 30% faster, hardly any turning",
+   "color": "#7fd3ff",
+   "h": 0.1,
+   "minor": true
+  },
+  {
+   "id": "bayOut4",
+   "label": "Bay (out)",
+   "shape": "box",
+   "x": -27.25,
+   "z": -9.0,
+   "w": 5.2,
+   "d": 4.2,
+   "y": 0.02,
+   "effect": "parking place of the ice block: painted outline, lit when a block is coming",
+   "color": "#1f5fae",
+   "h": 0.1,
+   "minor": true
+  },
+  {
+   "id": "bayMid4",
+   "label": "Bay (mid)",
+   "shape": "box",
+   "x": -13.6,
+   "z": -9.0,
+   "w": 5.2,
+   "d": 4.2,
+   "y": 0.02,
+   "effect": "parking place of the ice block: painted outline, lit when a block is coming",
+   "color": "#1f5fae",
+   "h": 0.1,
+   "minor": true
+  },
+  {
+   "id": "bayIn4",
+   "label": "Bay (in)",
+   "shape": "box",
+   "x": -1.25,
+   "z": -9.0,
+   "w": 5.2,
+   "d": 4.2,
+   "y": 0.02,
+   "effect": "parking place of the ice block: painted outline, lit when a block is coming",
+   "color": "#1f5fae",
+   "h": 0.1,
+   "minor": true
+  },
+  {
+   "id": "mist4",
+   "label": "Cold mist",
+   "shape": "cyl",
+   "x": -15.2,
+   "z": -15.6,
+   "r": 2.6,
+   "y": 0,
+   "effect": "knee-to-head cold mist under the shelf: walk through it, it only hides you",
+   "color": "#ffffff",
+   "h": 2.1,
+   "minor": true
+  },
+  {
+   "id": "rim04",
+   "label": "Edge light",
+   "shape": "box",
+   "x": -9.0,
+   "z": -25.8,
+   "w": 18,
+   "d": 0.4,
+   "y": 0.02,
+   "effect": "none: glowing orange edge, mind the drop",
+   "color": "#ff7a2f",
+   "h": 0.12,
+   "minor": true
+  },
+  {
+   "id": "rim14",
+   "label": "Edge light",
+   "shape": "box",
+   "x": -17.8,
+   "z": -18.6,
+   "w": 0.4,
+   "d": 14.7,
+   "y": 0.02,
+   "effect": "none: glowing orange edge, mind the drop",
+   "color": "#ff7a2f",
+   "h": 0.12,
+   "minor": true
+  },
+  {
+   "id": "rim24",
+   "label": "Edge light",
+   "shape": "box",
+   "x": 4.0,
+   "z": -30.8,
+   "w": 5.7,
+   "d": 0.4,
+   "y": 0.02,
+   "effect": "none: glowing orange edge, mind the drop",
+   "color": "#ff7a2f",
+   "h": 0.12,
+   "minor": true
+  },
+  {
+   "id": "rim34",
+   "label": "Edge light",
+   "shape": "box",
+   "x": 1.2,
+   "z": -28.5,
+   "w": 0.4,
+   "d": 5,
+   "y": 0.02,
+   "effect": "none: glowing orange edge, mind the drop",
+   "color": "#ff7a2f",
+   "h": 0.12,
+   "minor": true
+  }
+ ],
+ "links": [],
+ "gimmick": {
+  "name": "Ice block shunt",
+  "what": "Each lane has one ice block, as big as a van to you, on rails with three bays: OUT (the lane end), MID (under the wire shelf) and IN (beside the mat). Hit it with any food and it slides one bay AWAY from you. A watermelon sends it two bays. A prize is stuck on top and travels with it: power food on the Cherry and Mint blocks, a utensil on the Cookie and Lemon blocks. It is frozen in until second 5, when the blocks come loose too. MID shuts the 43 m gap between two yards and is a step up to the shelf; IN is tall cover beside the mat; OUT opens the gap and takes the prize to the lane end. With 3 or 4 players all start in MID: the map starts closed and the players open it. You can stand on a block and ride it.",
+  "trigger": "Hit it with any thrown food, from either end or from the side, at any distance. A big arrow on its top and sides shows YOU which way it will go before you throw (each player sees their own). The rule: away from where you stand along the lane. If you stand level with its middle 2 m, the half of the side you hit counts: hit the left half and it goes right. If you stand ON it, it goes the way you look. At its last bay it only rattles and the arrow is crossed out. A spray counts once.",
+  "parts": [
+   "block1",
+   "block2",
+   "block3",
+   "block4",
+   "lane1",
+   "lane2",
+   "lane3",
+   "lane4",
+   "fan1",
+   "fan2",
+   "fan3",
+   "fan4"
+  ],
+  "timetable": {
+   "first": 5,
+   "warn": 1.5,
+   "on": 3.3,
+   "off": 8
+  },
+  "telegraph": "The block shivers and sheds frost for 1.5 s with a rising creak; the painted outline of the bay it is going to fills in, arrows run along the rails and the fan of that lane spins up; then it grinds along with snow at its front. After it stops, frost creeps over it for 8 s (it cannot be shoved and shows no arrow); when the frost falls off with a tinkle it is ready.",
+  "advantage": [
+   "Sniper, long range: shove a MID block away and a 43 m line opens through two yards. You chose the moment, so your carrot is already charged.",
+   "Brawler, short range: walk behind a block you shoved IN. It eats carrots and cucumbers for 13 m and you arrive at the mat beside the sniper.",
+   "Anyone, mid range: jump on, take the prize and ride. You throw over the edge from 2.6 m up, and can jump to the wire shelf halfway.",
+   "Thief, mid range: someone runs for the prize? Hit the block from their side of it or ahead of them and the prize drives off at 4 m/s before they can jump.",
+   "Trapper: freeze or jelly someone in the lane, then shove the block: 20 damage and a shove off the ice, off balance, ready for a tomato.",
+   "Runner: while a block moves, the fan of its lane blows the same way. Run behind it and you are 3 m/s faster than anyone chasing you on dry floor."
+  ],
+  "counter": "Hit it from the other end once its frost falls off and it comes back. One jump (2.6 m) gets you on top of it. Food thrown in an arc (tomato, soda, jelly) drops behind it. Whoever takes the prize stands 2.6 m up with no cover from the yards, the shelf or the far end. Side-step to the dry side of the lane.",
+  "risk": "You spend a food and make a loud creak that tells everyone where you are. The block leaves you: the cover you were using, and the prize on it, slide away. It then sits frozen for 8 s, and it shields the other side just as well. You can be rammed by your own block.",
+  "online": "The thrower sends one small message: block number, direction, bays, bout time; the direction is the one the arrow showed on the thrower's screen. The host accepts the first one, repeats it, and ignores any other hit on that block for 0.3 s, so two players who hit together see one direction. Each game works out the place from the time (start bay, end bay, 4 m/s). The host owns the prize; its place is always \"on block N\". State for late joiners: four numbers 0-2 and the last shove time.",
+  "fallback": "Blocks stay in MID with their prizes on top: four solid covers under the shelves. Every path, food and start still works, as a pinwheel with slick lanes.",
+  "numbers": {
+   "block_size": "4 x 5 x 2.6 m",
+   "slide_speed": "4 m/s",
+   "one_bay": "about 13 m in 3.3 s",
+   "watermelon": "2 bays, 6.6 s",
+   "ram_damage": 20,
+   "ram_push": "up to 4 m sideways on to dry floor, once per slide; stops at walls; no crushing: the block moves through and you are set beside it",
+   "ram_side": {
+    "Cherry block (lane 1)": "z below -18: push to -x (left on the plan, Lemon side). Everywhere else: +x (right, Strawberry yard)",
+    "Cookie block (lane 2)": "x above 18: push to -z (up, Strawberry side). Everywhere else: +z (down, Choc yard)",
+    "Mint block (lane 3)": "z above 18: push to +x (right, Choc side). Everywhere else: -x (left, Mint yard)",
+    "Lemon block (lane 4)": "x below -18: push to +z (down, Mint side). Everywhere else: -z (up, Lemon yard)"
+   },
+   "fan_wind": "3 m/s along the lane, the way the block goes, only while it moves; felt by Titans on the lane, riders and food in the air above it",
+   "rehit_wait": "8 s after it stops",
+   "lane_speed": "+30% run speed, hardly any turning",
+   "reset": "each round: all to MID (2 players: Cherry and Mint blocks OUT, the others MID)"
+  }
+ },
+ "states": [
+  {
+   "name": "2-player start: Cherry and Mint blocks OUT",
+   "hide": [],
+   "show": [],
+   "move": {
+    "block1": [
+     0.0,
+     -13.65
+    ],
+    "block3": [
+     0.0,
+     13.65
+    ]
+   }
+  },
+  {
+   "name": "all blocks IN (round the mat)",
+   "hide": [],
+   "show": [],
+   "move": {
+    "block1": [
+     0.0,
+     12.35
+    ],
+    "block2": [
+     -12.35,
+     0.0
+    ],
+    "block3": [
+     0.0,
+     -12.35
+    ],
+    "block4": [
+     12.35,
+     0.0
+    ]
+   }
+  },
+  {
+   "name": "all blocks OUT (gaps open)",
+   "hide": [],
+   "show": [],
+   "move": {
+    "block1": [
+     0.0,
+     -13.65
+    ],
+    "block2": [
+     13.65,
+     0.0
+    ],
+    "block3": [
+     0.0,
+     13.65
+    ],
+    "block4": [
+     -13.65,
+     0.0
+    ]
+   }
+  },
+  {
+   "name": "two IN, two OUT",
+   "hide": [],
+   "show": [],
+   "move": {
+    "block1": [
+     0.0,
+     12.35
+    ],
+    "block3": [
+     0.0,
+     -12.35
+    ],
+    "block2": [
+     13.65,
+     0.0
+    ],
+    "block4": [
+     -13.65,
+     0.0
+    ]
+   }
+  }
+ ],
+ "spawns4": [
+  [
+   23.3,
+   -5.5,
+   0
+  ],
+  [
+   5.5,
+   23.3,
+   0
+  ],
+  [
+   -23.3,
+   5.5,
+   0
+  ],
+  [
+   -5.5,
+   -23.3,
+   0
+  ]
+ ],
+ "spawns2": [
+  [
+   23.3,
+   -5.5,
+   0
+  ],
+  [
+   -23.3,
+   5.5,
+   0
+  ]
+ ],
+ "food": [
+  {
+   "id": "start1",
+   "x": 22.4,
+   "z": -10.6,
+   "y": 0,
+   "tier": "common",
+   "refill": 14,
+   "only": [
+    "tomato",
+    "banana",
+    "blueberry",
+    "ice"
+   ],
+   "why": "first grab: always something you can fight with"
+  },
+  {
+   "id": "path1",
+   "x": 12.9,
+   "z": -8.3,
+   "y": 0,
+   "tier": "common",
+   "refill": 12,
+   "only": [
+    "carrot",
+    "cucumber",
+    "tomato",
+    "soda"
+   ],
+   "why": "long-range food beside the long gap"
+  },
+  {
+   "id": "snack1",
+   "x": 28.6,
+   "z": 3.9,
+   "y": 0,
+   "tier": "common",
+   "refill": 12,
+   "only": [
+    "grapes",
+    "blueberry",
+    "cheese",
+    "jelly",
+    "watermelon"
+   ],
+   "why": "close-up food, the same kind on all four porches: the reason to go through the nook"
+  },
+  {
+   "id": "ride1",
+   "x": 9.0,
+   "z": -15.4,
+   "y": 2.6,
+   "tier": "power",
+   "refill": 22,
+   "only": [
+    "watermelon",
+    "pineapple",
+    "cucumber"
+   ],
+   "why": "stuck to the top of the ice block and travels with it; halfway between two starts, so both neighbours can fight for it"
+  },
+  {
+   "id": "roof1",
+   "x": 21.2,
+   "z": -15.6,
+   "y": 3.5,
+   "tier": "common",
+   "refill": 14,
+   "why": "any food: pays you for the first jump of the climb"
+  },
+  {
+   "id": "heal1",
+   "x": 9.0,
+   "z": -18.3,
+   "y": 0,
+   "tier": "heal",
+   "refill": 20,
+   "why": "on the ice behind the block, halfway between two starts"
+  },
+  {
+   "id": "start2",
+   "x": 10.6,
+   "z": 22.4,
+   "y": 0,
+   "tier": "common",
+   "refill": 14,
+   "only": [
+    "tomato",
+    "banana",
+    "blueberry",
+    "ice"
+   ],
+   "why": "first grab: always something you can fight with"
+  },
+  {
+   "id": "path2",
+   "x": 8.3,
+   "z": 12.9,
+   "y": 0,
+   "tier": "common",
+   "refill": 12,
+   "only": [
+    "carrot",
+    "cucumber",
+    "tomato",
+    "soda"
+   ],
+   "why": "long-range food beside the long gap"
+  },
+  {
+   "id": "snack2",
+   "x": -3.9,
+   "z": 28.6,
+   "y": 0,
+   "tier": "common",
+   "refill": 12,
+   "only": [
+    "grapes",
+    "blueberry",
+    "cheese",
+    "jelly",
+    "watermelon"
+   ],
+   "why": "close-up food, the same kind on all four porches: the reason to go through the nook"
+  },
+  {
+   "id": "ride2",
+   "x": 15.4,
+   "z": 9.0,
+   "y": 2.6,
+   "tier": "utensil",
+   "refill": 25,
+   "why": "the same on the two other blocks: every start has one power block and one utensil block beside it"
+  },
+  {
+   "id": "roof2",
+   "x": 15.6,
+   "z": 21.2,
+   "y": 3.5,
+   "tier": "common",
+   "refill": 14,
+   "why": "any food: pays you for the first jump of the climb"
+  },
+  {
+   "id": "start3",
+   "x": -22.4,
+   "z": 10.6,
+   "y": 0,
+   "tier": "common",
+   "refill": 14,
+   "only": [
+    "tomato",
+    "banana",
+    "blueberry",
+    "ice"
+   ],
+   "why": "first grab: always something you can fight with"
+  },
+  {
+   "id": "path3",
+   "x": -12.9,
+   "z": 8.3,
+   "y": 0,
+   "tier": "common",
+   "refill": 12,
+   "only": [
+    "carrot",
+    "cucumber",
+    "tomato",
+    "soda"
+   ],
+   "why": "long-range food beside the long gap"
+  },
+  {
+   "id": "snack3",
+   "x": -28.6,
+   "z": -3.9,
+   "y": 0,
+   "tier": "common",
+   "refill": 12,
+   "only": [
+    "grapes",
+    "blueberry",
+    "cheese",
+    "jelly",
+    "watermelon"
+   ],
+   "why": "close-up food, the same kind on all four porches: the reason to go through the nook"
+  },
+  {
+   "id": "ride3",
+   "x": -9.0,
+   "z": 15.4,
+   "y": 2.6,
+   "tier": "power",
+   "refill": 22,
+   "only": [
+    "watermelon",
+    "pineapple",
+    "cucumber"
+   ],
+   "why": "stuck to the top of the ice block and travels with it; halfway between two starts, so both neighbours can fight for it"
+  },
+  {
+   "id": "roof3",
+   "x": -21.2,
+   "z": 15.6,
+   "y": 3.5,
+   "tier": "common",
+   "refill": 14,
+   "why": "any food: pays you for the first jump of the climb"
+  },
+  {
+   "id": "heal3",
+   "x": -9.0,
+   "z": 18.3,
+   "y": 0,
+   "tier": "heal",
+   "refill": 20,
+   "why": "on the ice behind the block, halfway between two starts"
+  },
+  {
+   "id": "start4",
+   "x": -10.6,
+   "z": -22.4,
+   "y": 0,
+   "tier": "common",
+   "refill": 14,
+   "only": [
+    "tomato",
+    "banana",
+    "blueberry",
+    "ice"
+   ],
+   "why": "first grab: always something you can fight with"
+  },
+  {
+   "id": "path4",
+   "x": -8.3,
+   "z": -12.9,
+   "y": 0,
+   "tier": "common",
+   "refill": 12,
+   "only": [
+    "carrot",
+    "cucumber",
+    "tomato",
+    "soda"
+   ],
+   "why": "long-range food beside the long gap"
+  },
+  {
+   "id": "snack4",
+   "x": 3.9,
+   "z": -28.6,
+   "y": 0,
+   "tier": "common",
+   "refill": 12,
+   "only": [
+    "grapes",
+    "blueberry",
+    "cheese",
+    "jelly",
+    "watermelon"
+   ],
+   "why": "close-up food, the same kind on all four porches: the reason to go through the nook"
+  },
+  {
+   "id": "ride4",
+   "x": -15.4,
+   "z": -9.0,
+   "y": 2.6,
+   "tier": "utensil",
+   "refill": 25,
+   "why": "the same on the two other blocks: every start has one power block and one utensil block beside it"
+  },
+  {
+   "id": "roof4",
+   "x": -15.6,
+   "z": -21.2,
+   "y": 3.5,
+   "tier": "common",
+   "refill": 14,
+   "why": "any food: pays you for the first jump of the climb"
+  },
+  {
+   "id": "heart",
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "tier": "power",
+   "refill": 20,
+   "only": [
+    "watermelon",
+    "soda",
+    "pineapple"
+   ],
+   "why": "same run for all four; the melon moves a block two bays"
+  }
+ ],
+ "foodWeights": {
+  "tomato": 15,
+  "carrot": 12,
+  "ice": 11,
+  "blueberry": 10,
+  "banana": 9,
+  "watermelon": 8,
+  "soda": 8,
+  "cheese": 8,
+  "grapes": 6,
+  "jelly": 5,
+  "cucumber": 5,
+  "pineapple": 3
+ },
+ "featuredFoods": [
+  {
+   "food": "watermelon",
+   "why": "The only food heavy enough to send a block two bays: from cover at the mat right out to the lane end, or the other way with you riding."
+  },
+  {
+   "food": "ice",
+   "why": "Lanes give nobody grip: a frozen Titan stays right in the path of the block. On a dry yard it makes your own bit of rink."
+  },
+  {
+   "food": "pineapple",
+   "why": "It sticks to the block. The same hit shoves the block away, so you send a bomb on rails to whoever hides behind it or rides it."
+  }
+ ],
+ "utensils": [
+  "ice-cream-machine",
+  "spoon",
+  "blender",
+  "rolling-pin",
+  "spatula",
+  "blow-torch"
+ ],
+ "spots": {
+  "hide": [
+   {
+    "label": "Mist under the shelf",
+    "at": [
+     -15.0,
+     -16.8,
+     0
+    ],
+    "soft": true,
+    "why": "white cold air behind the frost pillar: nobody sees you, every splash still hits you"
+   },
+   {
+    "label": "Strawberry carton",
+    "at": [
+     19.8,
+     -15.6,
+     0
+    ],
+    "why": "walls and a roof, open at both ends; grapes or a rolled melon clear it out"
+   },
+   {
+    "label": "Mint carton",
+    "at": [
+     -19.8,
+     15.6,
+     0
+    ],
+    "why": "the same on the other side; people on the roof hear you"
+   },
+   {
+    "label": "Choc carton",
+    "at": [
+     15.6,
+     19.8,
+     0
+    ],
+    "why": "on the way from the shelf to the yard: good for an ambush"
+   },
+   {
+    "label": "Behind the frost block",
+    "at": [
+     -20.3,
+     -9.0,
+     0
+    ],
+    "why": "only until somebody shoves it: then you are on a bare lane"
+   },
+   {
+    "label": "Strawberry nook",
+    "at": [
+     20.4,
+     3.5,
+     0
+    ],
+    "why": "under the fallen price board, back to the wafers; a wide way in from the yard and one from the porch"
+   },
+   {
+    "label": "Mint nook",
+    "at": [
+     -20.4,
+     -3.5,
+     0
+    ],
+    "why": "the same on the other side; jelly bounces in under the board"
+   }
+  ],
+  "run": [
+   {
+    "label": "The Rink",
+    "path": [
+     [
+      9.0,
+      -9.0,
+      0
+     ],
+     [
+      9.0,
+      9.0,
+      0
+     ],
+     [
+      -9.0,
+      9.0,
+      0
+     ],
+     [
+      -9.0,
+      -9.0,
+      0
+     ],
+     [
+      9.0,
+      -9.0,
+      0
+     ]
+    ],
+    "why": "72 m lap on ice round the mat: fastest way anywhere, but you turn late and everyone on the mat sees you; grab the corner by stepping on dry floor"
+   },
+   {
+    "label": "Flavour lap",
+    "path": [
+     [
+      22.8,
+      -5.5,
+      0
+     ],
+     [
+      22.9,
+      -11.6,
+      0
+     ],
+     [
+      13.0,
+      -12.2,
+      0
+     ],
+     [
+      11.6,
+      -9.4,
+      0
+     ],
+     [
+      5.6,
+      -9.6,
+      0
+     ],
+     [
+      4.8,
+      -13.0,
+      0
+     ],
+     [
+      2.0,
+      -17.5,
+      0
+     ],
+     [
+      1.6,
+      -19.0,
+      0
+     ],
+     [
+      -3.4,
+      -22.6,
+      0
+     ],
+     [
+      -5.5,
+      -22.9,
+      0
+     ],
+     [
+      -11.6,
+      -22.9,
+      0
+     ],
+     [
+      -12.2,
+      -13.0,
+      0
+     ]
+    ],
+    "why": "dry outer loop from yard to yard: behind the tub, along the gap, one hop over the ice and under the wire shelf; six corners to shake someone off, and it repeats round all four yards"
+   }
+  ],
+  "snipe": [
+   {
+    "label": "North shelf",
+    "at": [
+     12.6,
+     -15.5,
+     5.6
+    ],
+    "ways_up": "from the ice block (one jump), the lolly carton at the east end, the tub lid",
+    "beaten_by": "there is no cover up there; people come along under the shelf or ride the block right below you"
+   },
+   {
+    "label": "South shelf",
+    "at": [
+     -12.6,
+     15.5,
+     5.6
+    ],
+    "ways_up": "block, carton or tub lid",
+    "beaten_by": "the same; a soda splash on the wire throws you off it"
+   },
+   {
+    "label": "Choc box top",
+    "at": [
+     6.4,
+     18.9,
+     6.8
+    ],
+    "ways_up": "cone stack and box lid, sauce bottle or shelf",
+    "beaten_by": "no cover at all up there and the box hides whoever stands at its foot"
+   }
+  ],
+  "jump": [
+   {
+    "label": "Top Shelf ring",
+    "path": [
+     [
+      21.2,
+      -15.6,
+      3.5
+     ],
+     [
+      16.5,
+      -13.8,
+      5.6
+     ],
+     [
+      15.7,
+      -7.1,
+      3.7
+     ],
+     [
+      15.9,
+      -3.6,
+      3.7
+     ],
+     [
+      15.9,
+      -1.0,
+      4.2
+     ],
+     [
+      15.0,
+      4.5,
+      5.6
+     ],
+     [
+      15.0,
+      11.0,
+      5.6
+     ],
+     [
+      13.8,
+      16.5,
+      5.6
+     ],
+     [
+      7.1,
+      15.7,
+      3.7
+     ]
+    ],
+    "leads_to": "the next shelf without touching the floor: you can go round the whole map above the lanes, and take the roof food of each yard on the way"
+   },
+   {
+    "label": "Sauce climb",
+    "path": [
+     [
+      24.9,
+      -3.1,
+      1.2
+     ],
+     [
+      23.5,
+      -0.9,
+      4.2
+     ],
+     [
+      18.9,
+      -6.4,
+      6.8
+     ],
+     [
+      16.5,
+      -13.8,
+      5.6
+     ],
+     [
+      10.5,
+      -15.0,
+      5.6
+     ],
+     [
+      5.0,
+      -15.0,
+      5.6
+     ]
+    ],
+    "leads_to": "up from the nook to the highest lid, then over the north lane into the Lemon yard from above"
+   },
+   {
+    "label": "Mint climb",
+    "path": [
+     [
+      -24.9,
+      3.1,
+      1.2
+     ],
+     [
+      -23.5,
+      0.9,
+      4.2
+     ],
+     [
+      -18.9,
+      6.4,
+      6.8
+     ],
+     [
+      -16.5,
+      13.8,
+      5.6
+     ],
+     [
+      -10.5,
+      15.0,
+      5.6
+     ],
+     [
+      -5.0,
+      15.0,
+      5.6
+     ]
+    ],
+    "leads_to": "the same on the other side, over the south lane into the Choc yard"
+   },
+   {
+    "label": "Cherry cup cut",
+    "path": [
+     [
+      9.0,
+      -22.5,
+      0
+     ],
+     [
+      11.65,
+      -23.2,
+      1.2
+     ],
+     [
+      16.0,
+      -23.3,
+      1.2
+     ],
+     [
+      20.6,
+      -16.2,
+      3.5
+     ],
+     [
+      16.5,
+      -14.8,
+      5.6
+     ]
+    ],
+    "leads_to": "from the lane end over the drop straight on to the carton roof food: half the way of going round, and the getaway when a block has carried its prize out here"
+   },
+   {
+    "label": "Mint cup cut",
+    "path": [
+     [
+      -9.0,
+      22.5,
+      0
+     ],
+     [
+      -11.65,
+      23.2,
+      1.2
+     ],
+     [
+      -16.0,
+      23.3,
+      1.2
+     ],
+     [
+      -20.6,
+      16.2,
+      3.5
+     ],
+     [
+      -16.5,
+      14.8,
+      5.6
+     ]
+    ],
+    "leads_to": "the same shortcut at the south lane end"
+   }
+  ]
+ },
+ "ranges": {
+  "short": {
+   "where": "the nook and porch of each yard: a low roof, a wafer wall and a sauce bottle 3 to 4 m apart, then a small step over the drop with the close-up food on it",
+   "from": [
+    21.6,
+    2.6,
+    0
+   ],
+   "to": [
+    20.9,
+    -1.6,
+    0
+   ],
+   "who_wins": "grapes, blueberries, cheese, a spoon; the porch food is all close-up food, and a shove there means a fall",
+   "how_to_beat": "never walk in: roll a melon or bounce a jelly in from one way and wait at the other. Or stand on the board above and drop behind them."
+  },
+  "mid": {
+   "where": "between yard and mat, over the ice, and from cone stack to topping along the front of each tub",
+   "from": [
+    13.0,
+    -3.6,
+    0
+   ],
+   "to": [
+    -0.5,
+    -2.0,
+    0
+   ],
+   "who_wins": "tomatoes, bananas and soda: the low waffle walls stop straight shots only from people who duck",
+   "how_to_beat": "shove a block IN between you, or cross the ice fast: nobody there can turn to follow"
+  },
+  "long": {
+   "where": "Along the edge of each ice lane, from the block over the crossing to the far yard: 25 m, always open (drawn). When a block is shoved out of MID, also the gap along z = -11.6 (and its three turns): 43 m across two yards. And from the shelves.",
+   "from": [
+    9.5,
+    -10.5,
+    0
+   ],
+   "to": [
+    8.5,
+    13.5,
+    0
+   ],
+   "who_wins": "carrot and cucumber: the path food right there gives them",
+   "how_to_beat": "cone stack, topping and coin stack stand every 5 to 8 m beside the line; side doors on both sides; shove the block back into the gap"
+  }
+ },
+ "soap": {
+  "x": 0,
+  "z": 0,
+  "start": 36,
+  "why": "The waffle mat is flat, dry, never moves and is the same run from all starts. Blocks at the IN bay stand 7 m from the middle: cover until about second 33, then the soap has them. They can never push anyone in the last ring."
+ },
+ "callouts": [
+  {
+   "label": "The Mat",
+   "x": 0,
+   "z": 3.4
+  },
+  {
+   "label": "Top Shelf",
+   "x": 2,
+   "z": -9.5
+  },
+  {
+   "label": "The Rink",
+   "x": -9,
+   "z": 3.4
+  },
+  {
+   "label": "Strawberry",
+   "x": 19,
+   "z": -11.6
+  },
+  {
+   "label": "Choc Yard",
+   "x": 11,
+   "z": 27.9
+  },
+  {
+   "label": "Mint Yard",
+   "x": -18.6,
+   "z": 12.6
+  },
+  {
+   "label": "Lemon Yard",
+   "x": -11.5,
+   "z": -26.9
+  },
+  {
+   "label": "Cherry End",
+   "x": 9,
+   "z": -25.5
+  },
+  {
+   "label": "Mint End",
+   "x": -9,
+   "z": 26.3
+  },
+  {
+   "label": "Sauce Nook",
+   "x": 22.5,
+   "z": 7.3
+  }
+ ],
+ "how_to_win": [
+  "Look at the arrow on the block before you throw. Wrong way? Walk to the other end.",
+  "Get on the block first, then take the prize: it can drive off while you stand below.",
+  "Listen: a creak means someone just spent a food, and it tells you where they stand.",
+  "On ice, do not fight. Cross it, or ride it. Turn by stepping on dry floor.",
+  "Carry a melon into the next round: nobody expects a block to go two bays."
+ ],
+ "a_round": "0 s: you start behind the Strawberry tub and grab tomatoes. 2 s: a pineapple is frozen on top of the Cherry block; Lemon runs for it too. 5 s: the frost falls off the blocks. 6 s: Lemon is two steps away from it, you throw a tomato from the north side: the block creaks and slides IN with the pineapple on it. Lemon jumps at nothing. 11 s: a carrot comes straight through the open gap, 40 m: Mint. 14 s: you go round the cone stack, up on the block and take the pineapple. 20 s: the soap moves; Lemon flees over the ice, too fast to turn. 24 s: the Cookie block grinds OUT, somebody hit it from the mat, and knocks Lemon into the Choc yard: splat. 30 s: Mint hides behind the Mint block by the mat. You stick the pineapple to it: the block slides away from you, and the bomb with it. 41 s: last ring, flat mat. Mint has one banana, you kept a soda. You jump, throw it at the floor, and Mint slides into the soap. Point to you, and the blueberries you did not use come along to the next round.",
+ "two_players": "Starts in Strawberry and Mint, 46 m apart with the mat between. The Cherry and Mint blocks start OUT with their power food: two gaps are open at once, each player has one power prize on their own side, and the first shove (it can only come IN) matters. The Cookie and Lemon blocks start in MID. The soap starts at 30 m.",
+ "bots": "Paths: bots treat the lanes as dear floor: they cross them straight, never run along them, and the orange kerb stops a slide at the drop. Prize: they jump on a block that stands still, take what is on it and hop off; they do not ride. Use: a bot that is shot at from over 18 m with a block within 10 m shoves the block into the line if its arrow points that way; a brawler bot walks behind a block going its way. Survive: when the outline of a bay lights up, every bot in that lane steps to the dry side (same table as the ram). They climb to shelf and lids only for the roof food (the shelf is 4 m wide, too narrow to fight on).",
+ "build_notes": "FIRST: the head clamp in actors.js. The engine has no ceilings: a full jump in a carton (3 m), under a shelf (5.2 m) or on a block in MID pushes you out sideways, in a carton even over the edge. Stop upward speed when the head meets the underside of a solid. This map must not ship without it. Then: 1) floors, yards once and turn them by 90 degrees; 2) slick grid on the four lanes: add a rectangle stamp to slickSpots, laid once per round and not every 4 s, leaving out 0.5 m along the kerb and the porch edge; the height check keeps the shelf above dry; 3) blocks: three still shapes each (OUT, MID, IN) switched on and off, so the bot grid updates by itself, plus one moving box that is on only while it slides; register that box once over its whole 31 m path or it stops colliding outside its first grid cells; riders get its speed through extVel; 4) the hit: any projectile on the block, direction as in \"trigger\", arrow drawn for the local player only; 5) the prize is a normal food spot whose place is read from the block, locked until second 5; 6) bots: dearer cost for lane cells; 7) ram side from the table in \"numbers\", never \"the nearest side\": beside the mat and beyond z = -18 that would be a wall or the void; 8) fan wind (Titans through extVel; if wind on food in the air is too much work, leave that out). Risky: riders on remote screens (send offset to the block, not the place), and throwing from a moving block. The heal and the lane food are hidden below a passing block for a moment. The warning is 1.5 s because the whole lane is its path. Edge lights and bays are painted zones, not shapes. Cone and beam are over 9 m up and can be pictures only, and so can the walls. Cold fog lies between map and walls, below the floor. Cup, kerb and carton are ordinary solids, so the shortcut over the drop needs no code. Map list: family \"pinwheel\", never play it right before or after maps 8 or 12.",
+ "balance_risks": [
+  "Two neighbours both wait at the block for second 5. If that gets crowded, thaw the prizes at second 8 and the blocks at 5.",
+  "Shelves have no cover now. If nobody goes up, put one 1.2 m price card back on each.",
+  "If people only ever shove blocks IN, start two of the four OUT in every game, as with two players.",
+  "Four blocks with 8 s of frost could be too rare: try 6 s.",
+  "Fan and ice together are fast (about 14 m/s sprinting): if people fly off the lane ends, drop the wind to 2 m/s."
+ ]
+}

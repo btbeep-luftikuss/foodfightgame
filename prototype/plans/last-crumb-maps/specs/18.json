@@ -1,0 +1,2636 @@
+{
+ "n": 18,
+ "id": "microwave-madness",
+ "name": "Microwave Madness",
+ "setting": "An office break room, one minute after lunch",
+ "tagline": "Throw food in a microwave. 5... 4... DING! Two hot helpings come out.",
+ "story": "Lunch ran late and the whole office has just sprinted to the one o'clock meeting. Mugs are half full, a paper bag is torn open, and both microwaves were left with their doors wide open.",
+ "skeleton": "Square spiral with two arms: each counter arm winds round the lunch table and ends at a saucer; bridges and two walk-through microwaves cut across it into five loops",
+ "backdrop": "#8fb4bd",
+ "palette": [
+  "#cdeadf",
+  "#f0d6a4",
+  "#ff6a13",
+  "#e0443a",
+  "#2f74c0",
+  "#ffe14d"
+ ],
+ "floors": [
+  {
+   "id": "mid_rim",
+   "label": "Table edge",
+   "shape": "box",
+   "x": 0,
+   "z": 0,
+   "w": 34.8,
+   "d": 24.8,
+   "y": -0.04,
+   "thick": 1.6,
+   "color": "#ff6a13",
+   "look": "bright orange edge band"
+  },
+  {
+   "id": "mid",
+   "label": "Lunch table",
+   "shape": "box",
+   "x": 0,
+   "z": 0,
+   "w": 34,
+   "d": 24,
+   "y": 0,
+   "thick": 1.2,
+   "color": "#cdeadf",
+   "look": "speckled mint laminate with a few crumbs and mug rings"
+  },
+  {
+   "id": "long_rim_a",
+   "label": "Counter edge",
+   "shape": "box",
+   "x": 6,
+   "z": -21,
+   "w": 50.8,
+   "d": 10.8,
+   "y": -0.04,
+   "thick": 1.6,
+   "color": "#ff6a13",
+   "look": "bright orange edge band"
+  },
+  {
+   "id": "long_rim_b",
+   "label": "Counter edge",
+   "shape": "box",
+   "x": -6,
+   "z": 21,
+   "w": 50.8,
+   "d": 10.8,
+   "y": -0.04,
+   "thick": 1.6,
+   "color": "#ff6a13",
+   "look": "bright orange edge band"
+  },
+  {
+   "id": "long_a",
+   "label": "Long counter",
+   "shape": "box",
+   "x": 6,
+   "z": -21,
+   "w": 50,
+   "d": 10,
+   "y": 0,
+   "thick": 1.2,
+   "color": "#f0d6a4",
+   "look": "birch plywood counter"
+  },
+  {
+   "id": "long_b",
+   "label": "Long counter",
+   "shape": "box",
+   "x": -6,
+   "z": 21,
+   "w": 50,
+   "d": 10,
+   "y": 0,
+   "thick": 1.2,
+   "color": "#f0d6a4",
+   "look": "birch plywood counter"
+  },
+  {
+   "id": "side_rim_a",
+   "label": "Counter edge",
+   "shape": "box",
+   "x": 26,
+   "z": -4.5,
+   "w": 10.8,
+   "d": 23.8,
+   "y": -0.04,
+   "thick": 1.6,
+   "color": "#ff6a13",
+   "look": "bright orange edge band"
+  },
+  {
+   "id": "side_rim_b",
+   "label": "Counter edge",
+   "shape": "box",
+   "x": -26,
+   "z": 4.5,
+   "w": 10.8,
+   "d": 23.8,
+   "y": -0.04,
+   "thick": 1.6,
+   "color": "#ff6a13",
+   "look": "bright orange edge band"
+  },
+  {
+   "id": "side_a",
+   "label": "Side counter",
+   "shape": "box",
+   "x": 26,
+   "z": -4.5,
+   "w": 10,
+   "d": 23,
+   "y": 0,
+   "thick": 1.2,
+   "color": "#f0d6a4",
+   "look": "birch plywood counter"
+  },
+  {
+   "id": "side_b",
+   "label": "Side counter",
+   "shape": "box",
+   "x": -26,
+   "z": 4.5,
+   "w": 10,
+   "d": 23,
+   "y": 0,
+   "thick": 1.2,
+   "color": "#f0d6a4",
+   "look": "birch plywood counter"
+  },
+  {
+   "id": "ruler_a",
+   "label": "Ruler bridge",
+   "shape": "box",
+   "x": -14,
+   "z": -14,
+   "w": 6,
+   "d": 4.4,
+   "y": 0.1,
+   "thick": 0.5,
+   "color": "#f5c542",
+   "look": "a wooden ruler, black marks along both edges"
+  },
+  {
+   "id": "ruler_b",
+   "label": "Ruler bridge",
+   "shape": "box",
+   "x": 14,
+   "z": 14,
+   "w": 6,
+   "d": 4.4,
+   "y": 0.1,
+   "thick": 0.5,
+   "color": "#f5c542",
+   "look": "a wooden ruler, black marks along both edges"
+  },
+  {
+   "id": "mat_a",
+   "label": "Mat bridge",
+   "shape": "box",
+   "x": 14,
+   "z": -14,
+   "w": 5.4,
+   "d": 4.4,
+   "y": 0.1,
+   "thick": 0.5,
+   "color": "#7fb7d9",
+   "look": "a folded checked place mat from the microwave hatch to the counter"
+  },
+  {
+   "id": "mat_b",
+   "label": "Mat bridge",
+   "shape": "box",
+   "x": -14,
+   "z": 14,
+   "w": 5.4,
+   "d": 4.4,
+   "y": 0.1,
+   "thick": 0.5,
+   "color": "#7fb7d9",
+   "look": "a folded checked place mat from the microwave hatch to the counter"
+  },
+  {
+   "id": "fork_a",
+   "label": "Notepad bridge",
+   "shape": "box",
+   "x": -0.8,
+   "z": -14,
+   "w": 3.6,
+   "d": 4.4,
+   "y": 0.1,
+   "thick": 0.5,
+   "color": "#fff3b0",
+   "look": "a reporter notepad laid across the gap"
+  },
+  {
+   "id": "fork_b",
+   "label": "Notepad bridge",
+   "shape": "box",
+   "x": 0.8,
+   "z": 14,
+   "w": 3.6,
+   "d": 4.4,
+   "y": 0.1,
+   "thick": 0.5,
+   "color": "#fff3b0",
+   "look": "a reporter notepad laid across the gap"
+  },
+  {
+   "id": "ruler2_a",
+   "label": "Ruler bridge",
+   "shape": "box",
+   "x": 19,
+   "z": 3.5,
+   "w": 4.4,
+   "d": 5,
+   "y": 0.1,
+   "thick": 0.5,
+   "color": "#f5c542",
+   "look": "a wooden ruler, black marks along both edges"
+  },
+  {
+   "id": "ruler2_b",
+   "label": "Ruler bridge",
+   "shape": "box",
+   "x": -19,
+   "z": -3.5,
+   "w": 4.4,
+   "d": 5,
+   "y": 0.1,
+   "thick": 0.5,
+   "color": "#f5c542",
+   "look": "a wooden ruler, black marks along both edges"
+  },
+  {
+   "id": "stick_a",
+   "label": "Lolly stick",
+   "shape": "box",
+   "x": 25.5,
+   "z": 8.8,
+   "w": 4,
+   "d": 3.6,
+   "y": 0.1,
+   "thick": 0.4,
+   "color": "#e9b872",
+   "look": "two ice lolly sticks side by side"
+  },
+  {
+   "id": "stick_b",
+   "label": "Lolly stick",
+   "shape": "box",
+   "x": -25.5,
+   "z": -8.8,
+   "w": 4,
+   "d": 3.6,
+   "y": 0.1,
+   "thick": 0.4,
+   "color": "#e9b872",
+   "look": "two ice lolly sticks side by side"
+  },
+  {
+   "id": "saucer_a",
+   "label": "Saucer",
+   "shape": "cyl",
+   "x": 25.5,
+   "z": 14.5,
+   "r": 4.5,
+   "y": 0.2,
+   "thick": 0.8,
+   "color": "#f7f4ec",
+   "look": "a big saucer hanging over the corner, orange ring painted on the rim"
+  },
+  {
+   "id": "saucer_b",
+   "label": "Saucer",
+   "shape": "cyl",
+   "x": -25.5,
+   "z": -14.5,
+   "r": 4.5,
+   "y": 0.2,
+   "thick": 0.8,
+   "color": "#f7f4ec",
+   "look": "a big saucer hanging over the corner, orange ring painted on the rim"
+  }
+ ],
+ "solids": [
+  {
+   "id": "mw_roof_a",
+   "label": "Red microwave",
+   "shape": "box",
+   "x": 11.1,
+   "z": -7.5,
+   "w": 4.8,
+   "d": 9.4,
+   "y": 3.4,
+   "h": 1.8,
+   "color": "#e0443a",
+   "look": "rounded red steel top, flat enough to stand on, a steam grille in the middle"
+  },
+  {
+   "id": "mw_roof_b",
+   "label": "Blue microwave",
+   "shape": "box",
+   "x": -11.1,
+   "z": 7.5,
+   "w": 4.8,
+   "d": 9.4,
+   "y": 3.4,
+   "h": 1.8,
+   "color": "#2f74c0",
+   "look": "rounded blue steel top, flat enough to stand on, a steam grille in the middle"
+  },
+  {
+   "id": "mw_fins_a",
+   "label": "Cooling fins",
+   "shape": "box",
+   "x": 15.4,
+   "z": -7.5,
+   "w": 3.8,
+   "d": 9.4,
+   "y": 3.4,
+   "h": 3,
+   "color": "#b8332b",
+   "look": "the higher back half: a row of sharp cooling fins, whoever lands on it slides off to the flat side",
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "mw_fins_b",
+   "label": "Cooling fins",
+   "shape": "box",
+   "x": -15.4,
+   "z": 7.5,
+   "w": 3.8,
+   "d": 9.4,
+   "y": 3.4,
+   "h": 3,
+   "color": "#235a97",
+   "look": "the higher back half: a row of sharp cooling fins, whoever lands on it slides off to the flat side",
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "mw_frame_a",
+   "label": "Door frame",
+   "shape": "box",
+   "x": 8.95,
+   "z": -11.4,
+   "w": 0.5,
+   "d": 1.6,
+   "y": 0,
+   "h": 3.4,
+   "color": "#f7f4ec",
+   "look": "white door post at the corner",
+   "minor": true
+  },
+  {
+   "id": "mw_frame_b",
+   "label": "Door frame",
+   "shape": "box",
+   "x": -8.95,
+   "z": 11.4,
+   "w": 0.5,
+   "d": 1.6,
+   "y": 0,
+   "h": 3.4,
+   "color": "#f7f4ec",
+   "look": "white door post at the corner",
+   "minor": true
+  },
+  {
+   "id": "mw_lintel_a",
+   "label": "Door frame",
+   "shape": "box",
+   "x": 8.55,
+   "z": -8.3,
+   "w": 0.3,
+   "d": 5.4,
+   "y": 3.4,
+   "h": 0.5,
+   "color": "#f7f4ec",
+   "look": "white strip over the door opening",
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "mw_lintel_b",
+   "label": "Door frame",
+   "shape": "box",
+   "x": -8.55,
+   "z": 8.3,
+   "w": 0.3,
+   "d": 5.4,
+   "y": 3.4,
+   "h": 0.5,
+   "color": "#f7f4ec",
+   "look": "white strip over the door opening",
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "mw_back_a",
+   "label": "Microwave back",
+   "shape": "box",
+   "x": 16.7,
+   "z": -9,
+   "w": 0.6,
+   "d": 6,
+   "y": 0,
+   "h": 3.4,
+   "color": "#e0443a",
+   "look": "steel back with vents",
+   "minor": true
+  },
+  {
+   "id": "mw_back_b",
+   "label": "Microwave back",
+   "shape": "box",
+   "x": -16.7,
+   "z": 9,
+   "w": 0.6,
+   "d": 6,
+   "y": 0,
+   "h": 3.4,
+   "color": "#2f74c0",
+   "look": "steel back with vents",
+   "minor": true
+  },
+  {
+   "id": "mw_panel_a",
+   "label": "Button side",
+   "shape": "box",
+   "x": 13,
+   "z": -4.4,
+   "w": 8,
+   "d": 2.8,
+   "y": 0,
+   "h": 3.4,
+   "color": "#2b3038",
+   "look": "dark side with the big clock, number buttons and dial facing the plaza",
+   "minor": true
+  },
+  {
+   "id": "mw_panel_b",
+   "label": "Button side",
+   "shape": "box",
+   "x": -13,
+   "z": 4.4,
+   "w": 8,
+   "d": 2.8,
+   "y": 0,
+   "h": 3.4,
+   "color": "#2b3038",
+   "look": "dark side with the big clock, number buttons and dial facing the plaza",
+   "minor": true
+  },
+  {
+   "id": "mw_jamb_a",
+   "label": "Hatch post",
+   "shape": "box",
+   "x": 10.2,
+   "z": -11.7,
+   "w": 2.6,
+   "d": 0.6,
+   "y": 0,
+   "h": 3.4,
+   "color": "#e0443a",
+   "look": "steel post beside the side hatch",
+   "minor": true
+  },
+  {
+   "id": "mw_jamb_b",
+   "label": "Hatch post",
+   "shape": "box",
+   "x": -10.2,
+   "z": 11.7,
+   "w": 2.6,
+   "d": 0.6,
+   "y": 0,
+   "h": 3.4,
+   "color": "#2f74c0",
+   "look": "steel post beside the side hatch",
+   "minor": true
+  },
+  {
+   "id": "mw_clock_a",
+   "label": "Clock",
+   "shape": "box",
+   "x": 8.75,
+   "z": -4.4,
+   "w": 0.5,
+   "d": 2.4,
+   "y": 2.1,
+   "h": 1.1,
+   "color": "#58ff9a",
+   "look": "big glowing 5-4-3-2-1 clock, readable from 30 m",
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "mw_clock_b",
+   "label": "Clock",
+   "shape": "box",
+   "x": -8.75,
+   "z": 4.4,
+   "w": 0.5,
+   "d": 2.4,
+   "y": 2.1,
+   "h": 1.1,
+   "color": "#58ff9a",
+   "look": "big glowing 5-4-3-2-1 clock, readable from 30 m",
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "mw_clock2_a",
+   "label": "Hatch clock",
+   "shape": "box",
+   "x": 14,
+   "z": -12.3,
+   "w": 3.2,
+   "d": 0.3,
+   "y": 3.6,
+   "h": 1.1,
+   "color": "#58ff9a",
+   "look": "the same clock over the side hatch, for the whole long counter",
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "mw_clock2_b",
+   "label": "Hatch clock",
+   "shape": "box",
+   "x": -14,
+   "z": 12.3,
+   "w": 3.2,
+   "d": 0.3,
+   "y": 3.6,
+   "h": 1.1,
+   "color": "#58ff9a",
+   "look": "the same clock over the side hatch, for the whole long counter",
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "mw_keys_a",
+   "label": "Buttons",
+   "shape": "box",
+   "x": 8.85,
+   "z": -4.4,
+   "w": 0.35,
+   "d": 2,
+   "y": 0.5,
+   "h": 1.3,
+   "color": "#f7f4ec",
+   "look": "nine worn number buttons, the START one rubbed clean",
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "mw_keys_b",
+   "label": "Buttons",
+   "shape": "box",
+   "x": -8.85,
+   "z": 4.4,
+   "w": 0.35,
+   "d": 2,
+   "y": 0.5,
+   "h": 1.3,
+   "color": "#f7f4ec",
+   "look": "nine worn number buttons, the START one rubbed clean",
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "door_open_a",
+   "label": "Open door",
+   "shape": "box",
+   "x": 6.4,
+   "z": -10.6,
+   "w": 4.6,
+   "d": 0.5,
+   "y": 0,
+   "h": 3.4,
+   "color": "#f7f4ec",
+   "look": "the glass door swung wide open: thick white frame round a dark window. Cover from the counter, until someone cooks",
+   "no_stand": true
+  },
+  {
+   "id": "door_open_b",
+   "label": "Open door",
+   "shape": "box",
+   "x": -6.4,
+   "z": 10.6,
+   "w": 4.6,
+   "d": 0.5,
+   "y": 0,
+   "h": 3.4,
+   "color": "#f7f4ec",
+   "look": "the glass door swung wide open: thick white frame round a dark window. Cover from the counter, until someone cooks",
+   "no_stand": true
+  },
+  {
+   "id": "door_glass_a",
+   "label": "Door window",
+   "shape": "box",
+   "x": 6.4,
+   "z": -10.6,
+   "w": 3.3,
+   "d": 0.7,
+   "y": 0.7,
+   "h": 2,
+   "color": "#2b3038",
+   "look": "dark door glass with the dotted mesh",
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "door_glass_b",
+   "label": "Door window",
+   "shape": "box",
+   "x": -6.4,
+   "z": 10.6,
+   "w": 3.3,
+   "d": 0.7,
+   "y": 0.7,
+   "h": 2,
+   "color": "#2b3038",
+   "look": "dark door glass with the dotted mesh",
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "door_shut_a",
+   "label": "Shut door",
+   "shape": "box",
+   "x": 8.9,
+   "z": -8.3,
+   "w": 0.5,
+   "d": 4.6,
+   "y": 0,
+   "h": 3.4,
+   "color": "#3a3f48",
+   "look": "the same door when shut: dark window with an orange glow",
+   "off_at_start": true,
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "door_shut_b",
+   "label": "Shut door",
+   "shape": "box",
+   "x": -8.9,
+   "z": 8.3,
+   "w": 0.5,
+   "d": 4.6,
+   "y": 0,
+   "h": 3.4,
+   "color": "#3a3f48",
+   "look": "the same door when shut: dark window with an orange glow",
+   "off_at_start": true,
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "hatch_shut_a",
+   "label": "Shut hatch",
+   "shape": "box",
+   "x": 14,
+   "z": -11.8,
+   "w": 4.9,
+   "d": 0.4,
+   "y": 0,
+   "h": 3.4,
+   "color": "#3a3f48",
+   "look": "side hatch, slides down from the roof",
+   "off_at_start": true,
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "hatch_shut_b",
+   "label": "Shut hatch",
+   "shape": "box",
+   "x": -14,
+   "z": 11.8,
+   "w": 4.9,
+   "d": 0.4,
+   "y": 0,
+   "h": 3.4,
+   "color": "#3a3f48",
+   "look": "side hatch, slides down from the roof",
+   "off_at_start": true,
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "lunchbox_a",
+   "label": "Lunchbox",
+   "shape": "box",
+   "x": 13,
+   "z": -1.5,
+   "w": 5.6,
+   "d": 3,
+   "y": 0,
+   "h": 2.5,
+   "color": "#37b98a",
+   "look": "hard plastic lunchbox with a handle, stickers"
+  },
+  {
+   "id": "lunchbox_b",
+   "label": "Bento box",
+   "shape": "box",
+   "x": -13,
+   "z": 1.5,
+   "w": 5.6,
+   "d": 3,
+   "y": 0,
+   "h": 2.5,
+   "color": "#8e5bd0",
+   "look": "hard plastic lunchbox with a handle, stickers"
+  },
+  {
+   "id": "mug_a",
+   "label": "Coffee mug",
+   "shape": "cyl",
+   "x": 13,
+   "z": 7.2,
+   "r": 1.9,
+   "y": 0,
+   "h": 3,
+   "color": "#ff9a4d",
+   "look": "thick office mug, half full, \"No. 1 Boss\" worn off"
+  },
+  {
+   "id": "mug_b",
+   "label": "Tea mug",
+   "shape": "cyl",
+   "x": -13,
+   "z": -7.2,
+   "r": 1.9,
+   "y": 0,
+   "h": 3,
+   "color": "#63b7ff",
+   "look": "thick office mug, half full, \"No. 1 Boss\" worn off"
+  },
+  {
+   "id": "mug_ear_a",
+   "label": "Mug ear",
+   "shape": "box",
+   "x": 15.4,
+   "z": 7.2,
+   "w": 1.2,
+   "d": 0.6,
+   "y": 0.8,
+   "h": 1.5,
+   "color": "#ff9a4d",
+   "look": "handle",
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "mug_ear_b",
+   "label": "Mug ear",
+   "shape": "box",
+   "x": -15.4,
+   "z": -7.2,
+   "w": 1.2,
+   "d": 0.6,
+   "y": 0.8,
+   "h": 1.5,
+   "color": "#63b7ff",
+   "look": "handle",
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "can_a",
+   "label": "Soda can",
+   "shape": "cyl",
+   "x": 7.4,
+   "z": 1.3,
+   "r": 1.3,
+   "y": 0,
+   "h": 4.2,
+   "color": "#d83a63",
+   "look": "tall fizzy drink can, unbranded stripes"
+  },
+  {
+   "id": "can_b",
+   "label": "Juice can",
+   "shape": "cyl",
+   "x": -7.4,
+   "z": -1.3,
+   "r": 1.3,
+   "y": 0,
+   "h": 4.2,
+   "color": "#f2a516",
+   "look": "tall fizzy drink can, unbranded stripes"
+  },
+  {
+   "id": "sugar_a",
+   "label": "Sugar packet",
+   "shape": "box",
+   "x": 2.8,
+   "z": -3.2,
+   "w": 3,
+   "d": 1.5,
+   "y": 0,
+   "h": 1.2,
+   "color": "#f7f4ec",
+   "look": "fat paper sugar packet"
+  },
+  {
+   "id": "sugar_b",
+   "label": "Sugar packet",
+   "shape": "box",
+   "x": -2.8,
+   "z": 3.2,
+   "w": 3,
+   "d": 1.5,
+   "y": 0,
+   "h": 1.2,
+   "color": "#f7f4ec",
+   "look": "fat paper sugar packet"
+  },
+  {
+   "id": "bag_n_a",
+   "label": "Paper lunch bag",
+   "shape": "box",
+   "x": 5.3,
+   "z": 7,
+   "w": 6.4,
+   "d": 0.5,
+   "y": 0,
+   "h": 2.9,
+   "color": "#c99a62",
+   "look": "side of a tipped paper bag",
+   "minor": true
+  },
+  {
+   "id": "bag_n_b",
+   "label": "Paper lunch bag",
+   "shape": "box",
+   "x": -5.3,
+   "z": -7,
+   "w": 6.4,
+   "d": 0.5,
+   "y": 0,
+   "h": 2.9,
+   "color": "#c99a62",
+   "look": "side of a tipped paper bag",
+   "minor": true
+  },
+  {
+   "id": "bag_s_a",
+   "label": "Paper lunch bag",
+   "shape": "box",
+   "x": 5.3,
+   "z": 11.4,
+   "w": 6.4,
+   "d": 0.5,
+   "y": 0,
+   "h": 2.9,
+   "color": "#c99a62",
+   "look": "side of a tipped paper bag",
+   "minor": true
+  },
+  {
+   "id": "bag_s_b",
+   "label": "Paper lunch bag",
+   "shape": "box",
+   "x": -5.3,
+   "z": -11.4,
+   "w": 6.4,
+   "d": 0.5,
+   "y": 0,
+   "h": 2.9,
+   "color": "#c99a62",
+   "look": "side of a tipped paper bag",
+   "minor": true
+  },
+  {
+   "id": "bag_top_a",
+   "label": "Paper lunch bag",
+   "shape": "box",
+   "x": 5.3,
+   "z": 9.2,
+   "w": 6.6,
+   "d": 5,
+   "y": 2.9,
+   "h": 0.5,
+   "color": "#d9ab72",
+   "look": "a brown paper bag tipped on its side, both ends torn open: run through it, or stand on it"
+  },
+  {
+   "id": "bag_top_b",
+   "label": "Paper lunch bag",
+   "shape": "box",
+   "x": -5.3,
+   "z": -9.2,
+   "w": 6.6,
+   "d": 5,
+   "y": 2.9,
+   "h": 0.5,
+   "color": "#d9ab72",
+   "look": "a brown paper bag tipped on its side, both ends torn open: run through it, or stand on it"
+  },
+  {
+   "id": "tray1_a",
+   "label": "In-tray",
+   "shape": "box",
+   "x": -1,
+   "z": -23.7,
+   "w": 12,
+   "d": 4.6,
+   "y": 3,
+   "h": 0.4,
+   "color": "#8b95a1",
+   "look": "steel letter tray, paper on it, IN sign on the front"
+  },
+  {
+   "id": "tray1_b",
+   "label": "Out-tray",
+   "shape": "box",
+   "x": 1,
+   "z": 23.7,
+   "w": 12,
+   "d": 4.6,
+   "y": 3,
+   "h": 0.4,
+   "color": "#8b95a1",
+   "look": "steel letter tray, paper on it, IN sign on the front"
+  },
+  {
+   "id": "tray2_a",
+   "label": "Top tray",
+   "shape": "box",
+   "x": -4,
+   "z": -23.7,
+   "w": 6,
+   "d": 4.6,
+   "y": 6.2,
+   "h": 0.4,
+   "color": "#a9b3bf",
+   "look": "upper letter tray, one memo lying on it: a clear view, no cover"
+  },
+  {
+   "id": "tray2_b",
+   "label": "Top tray",
+   "shape": "box",
+   "x": 4,
+   "z": 23.7,
+   "w": 6,
+   "d": 4.6,
+   "y": 6.2,
+   "h": 0.4,
+   "color": "#a9b3bf",
+   "look": "upper letter tray, one memo lying on it: a clear view, no cover"
+  },
+  {
+   "id": "leg0_a",
+   "label": "Tray leg",
+   "shape": "box",
+   "x": -6.7,
+   "z": -21.65,
+   "w": 0.5,
+   "d": 0.5,
+   "y": 0,
+   "h": 6.2,
+   "color": "#5d6772",
+   "look": "steel post",
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "leg0_b",
+   "label": "Tray leg",
+   "shape": "box",
+   "x": 6.7,
+   "z": 21.65,
+   "w": 0.5,
+   "d": 0.5,
+   "y": 0,
+   "h": 6.2,
+   "color": "#5d6772",
+   "look": "steel post",
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "leg1_a",
+   "label": "Tray leg",
+   "shape": "box",
+   "x": -1.3,
+   "z": -21.65,
+   "w": 0.5,
+   "d": 0.5,
+   "y": 0,
+   "h": 6.2,
+   "color": "#5d6772",
+   "look": "steel post",
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "leg1_b",
+   "label": "Tray leg",
+   "shape": "box",
+   "x": 1.3,
+   "z": 21.65,
+   "w": 0.5,
+   "d": 0.5,
+   "y": 0,
+   "h": 6.2,
+   "color": "#5d6772",
+   "look": "steel post",
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "legs0_a",
+   "label": "Tray leg",
+   "shape": "box",
+   "x": 4.7,
+   "z": -25.7,
+   "w": 0.5,
+   "d": 0.5,
+   "y": 0,
+   "h": 3,
+   "color": "#5d6772",
+   "look": "steel post",
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "legs0_b",
+   "label": "Tray leg",
+   "shape": "box",
+   "x": -4.7,
+   "z": 25.7,
+   "w": 0.5,
+   "d": 0.5,
+   "y": 0,
+   "h": 3,
+   "color": "#5d6772",
+   "look": "steel post",
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "legs1_a",
+   "label": "Tray leg",
+   "shape": "box",
+   "x": 4.7,
+   "z": -21.65,
+   "w": 0.5,
+   "d": 0.5,
+   "y": 0,
+   "h": 3,
+   "color": "#5d6772",
+   "look": "steel post",
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "legs1_b",
+   "label": "Tray leg",
+   "shape": "box",
+   "x": -4.7,
+   "z": 21.65,
+   "w": 0.5,
+   "d": 0.5,
+   "y": 0,
+   "h": 3,
+   "color": "#5d6772",
+   "look": "steel post",
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "files_a",
+   "label": "Tray back",
+   "shape": "box",
+   "x": -4,
+   "z": -25.75,
+   "w": 6,
+   "d": 0.5,
+   "y": 0,
+   "h": 6.2,
+   "color": "#5d6772",
+   "look": "steel back of the letter tray, folders hanging on it",
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "files_b",
+   "label": "Tray back",
+   "shape": "box",
+   "x": 4,
+   "z": 25.75,
+   "w": 6,
+   "d": 0.5,
+   "y": 0,
+   "h": 6.2,
+   "color": "#5d6772",
+   "look": "steel back of the letter tray, folders hanging on it",
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "plates_a",
+   "label": "Plate stack",
+   "shape": "cyl",
+   "x": -10.2,
+   "z": -23.6,
+   "r": 1.9,
+   "y": 0,
+   "h": 1.2,
+   "color": "#f7f4ec",
+   "look": "dirty plates, sauce between them"
+  },
+  {
+   "id": "plates_b",
+   "label": "Plate stack",
+   "shape": "cyl",
+   "x": 10.2,
+   "z": 23.6,
+   "r": 1.9,
+   "y": 0,
+   "h": 1.2,
+   "color": "#f7f4ec",
+   "look": "dirty plates, sauce between them"
+  },
+  {
+   "id": "tissue_a",
+   "label": "Tissue box",
+   "shape": "box",
+   "x": -9.4,
+   "z": -17.7,
+   "w": 3.2,
+   "d": 2.3,
+   "y": 0,
+   "h": 2.6,
+   "color": "#6ec3c0",
+   "look": "tissue box, one tissue sticking out"
+  },
+  {
+   "id": "tissue_b",
+   "label": "Napkin box",
+   "shape": "box",
+   "x": 9.4,
+   "z": 17.7,
+   "w": 3.2,
+   "d": 2.3,
+   "y": 0,
+   "h": 2.6,
+   "color": "#f58f7c",
+   "look": "tissue box, one tissue sticking out"
+  },
+  {
+   "id": "punch_a",
+   "label": "Stapler",
+   "shape": "box",
+   "x": 3.4,
+   "z": -17.4,
+   "w": 4.2,
+   "d": 1.3,
+   "y": 0,
+   "h": 1.2,
+   "color": "#c6283c",
+   "look": "a stapler lying on the counter"
+  },
+  {
+   "id": "punch_b",
+   "label": "Hole punch",
+   "shape": "box",
+   "x": -3.4,
+   "z": 17.4,
+   "w": 4.2,
+   "d": 1.3,
+   "y": 0,
+   "h": 1.2,
+   "color": "#3d5a99",
+   "look": "a stapler lying on the counter"
+  },
+  {
+   "id": "penpot_a",
+   "label": "Pen pot",
+   "shape": "cyl",
+   "x": -17.9,
+   "z": -18.1,
+   "r": 0.9,
+   "y": 0,
+   "h": 3.2,
+   "color": "#ff4fa0",
+   "look": "a mug full of pens and highlighters at the end of the counter",
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "penpot_b",
+   "label": "Straw pot",
+   "shape": "cyl",
+   "x": 17.9,
+   "z": 18.1,
+   "r": 0.9,
+   "y": 0,
+   "h": 3.2,
+   "color": "#4fd16a",
+   "look": "a pot of paper straws",
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "cup_a",
+   "label": "Paper cup",
+   "shape": "cyl",
+   "x": 9,
+   "z": -23.6,
+   "r": 1.7,
+   "y": 0,
+   "h": 4.6,
+   "color": "#a5713f",
+   "look": "tall paper coffee cup, cardboard sleeve, flat white lid"
+  },
+  {
+   "id": "cup_b",
+   "label": "Paper cup",
+   "shape": "cyl",
+   "x": -9,
+   "z": 23.6,
+   "r": 1.7,
+   "y": 0,
+   "h": 4.6,
+   "color": "#4e8d6a",
+   "look": "tall paper coffee cup, cardboard sleeve, flat white lid"
+  },
+  {
+   "id": "soup_a",
+   "label": "Soup tub",
+   "shape": "cyl",
+   "x": 9.3,
+   "z": -17.8,
+   "r": 1.5,
+   "y": 0,
+   "h": 3.2,
+   "color": "#f7b23b",
+   "look": "takeaway soup tub with lid"
+  },
+  {
+   "id": "soup_b",
+   "label": "Noodle tub",
+   "shape": "cyl",
+   "x": -9.3,
+   "z": 17.8,
+   "r": 1.5,
+   "y": 0,
+   "h": 3.2,
+   "color": "#e96a4b",
+   "look": "takeaway soup tub with lid"
+  },
+  {
+   "id": "eraser_a",
+   "label": "Sticky notes",
+   "shape": "box",
+   "x": -17.4,
+   "z": -24.4,
+   "w": 2.2,
+   "d": 2.2,
+   "y": 0,
+   "h": 1.2,
+   "color": "#ff8ad0",
+   "look": "a block of sticky notes",
+   "minor": true
+  },
+  {
+   "id": "eraser_b",
+   "label": "Sticky notes",
+   "shape": "box",
+   "x": 17.4,
+   "z": 24.4,
+   "w": 2.2,
+   "d": 2.2,
+   "y": 0,
+   "h": 1.2,
+   "color": "#ffe14d",
+   "look": "a block of sticky notes",
+   "minor": true
+  },
+  {
+   "id": "memo_a",
+   "label": "Memo stand",
+   "shape": "box",
+   "x": -13,
+   "z": -23.2,
+   "w": 0.7,
+   "d": 3.4,
+   "y": 0,
+   "h": 2.2,
+   "color": "#fff8e2",
+   "look": "a folded meeting card: \"1 pm SHARP!\"",
+   "no_stand": true
+  },
+  {
+   "id": "memo_b",
+   "label": "Menu card",
+   "shape": "box",
+   "x": 13,
+   "z": 23.2,
+   "w": 0.7,
+   "d": 3.4,
+   "y": 0,
+   "h": 2.2,
+   "color": "#fff8e2",
+   "look": "a folded card: \"Today: lasagne\"",
+   "no_stand": true
+  },
+  {
+   "id": "big_head_a",
+   "label": "Coffee machine",
+   "shape": "box",
+   "x": 26.2,
+   "z": -21.6,
+   "w": 9,
+   "d": 7.6,
+   "y": 3.2,
+   "h": 4,
+   "color": "#2b3038",
+   "look": "the head of the coffee machine, a smiling row of lamps; walk under it",
+   "no_stand": true
+  },
+  {
+   "id": "big_head_b",
+   "label": "Water cooler",
+   "shape": "box",
+   "x": -26.2,
+   "z": 21.6,
+   "w": 9,
+   "d": 7.6,
+   "y": 3.2,
+   "h": 4,
+   "color": "#e9eef2",
+   "look": "white water cooler body; walk under it",
+   "no_stand": true
+  },
+  {
+   "id": "big_back_a",
+   "label": "Machine back",
+   "shape": "box",
+   "x": 29.3,
+   "z": -21.6,
+   "w": 2.8,
+   "d": 7.6,
+   "y": 0,
+   "h": 3.2,
+   "color": "#444b55",
+   "look": "water tank at the back",
+   "minor": true
+  },
+  {
+   "id": "big_back_b",
+   "label": "Cooler back",
+   "shape": "box",
+   "x": -29.3,
+   "z": 21.6,
+   "w": 2.8,
+   "d": 7.6,
+   "y": 0,
+   "h": 3.2,
+   "color": "#c3d0da",
+   "look": "water tank at the back",
+   "minor": true
+  },
+  {
+   "id": "big_leg_a",
+   "label": "Machine leg",
+   "shape": "box",
+   "x": 22.4,
+   "z": -24.6,
+   "w": 1.2,
+   "d": 1.6,
+   "y": 0,
+   "h": 3.2,
+   "color": "#444b55",
+   "look": "front leg",
+   "minor": true
+  },
+  {
+   "id": "big_leg_b",
+   "label": "Cooler leg",
+   "shape": "box",
+   "x": -22.4,
+   "z": 24.6,
+   "w": 1.2,
+   "d": 1.6,
+   "y": 0,
+   "h": 3.2,
+   "color": "#c3d0da",
+   "look": "front leg",
+   "minor": true
+  },
+  {
+   "id": "big_top_a",
+   "label": "Bean jar",
+   "shape": "cyl",
+   "x": 26.2,
+   "z": -21.6,
+   "r": 3.1,
+   "y": 7.2,
+   "h": 3.4,
+   "color": "#7b4a2a",
+   "look": "clear jar of coffee beans on top",
+   "no_stand": true
+  },
+  {
+   "id": "big_top_b",
+   "label": "Water bottle",
+   "shape": "cyl",
+   "x": -26.2,
+   "z": 21.6,
+   "r": 3.1,
+   "y": 7.2,
+   "h": 3.4,
+   "color": "#4db7ff",
+   "look": "huge blue water bottle upside down",
+   "no_stand": true
+  },
+  {
+   "id": "big_lid_a",
+   "label": "Jar lid",
+   "shape": "cyl",
+   "x": 26.2,
+   "z": -21.6,
+   "r": 2.1,
+   "y": 10.6,
+   "h": 0.7,
+   "color": "#d8dde2",
+   "look": "lid",
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "big_lid_b",
+   "label": "Bottle end",
+   "shape": "cyl",
+   "x": -26.2,
+   "z": 21.6,
+   "r": 2.1,
+   "y": 10.6,
+   "h": 0.7,
+   "color": "#2f86d6",
+   "look": "lid",
+   "minor": true,
+   "no_stand": true
+  },
+  {
+   "id": "tubs1_a",
+   "label": "Food tubs",
+   "shape": "box",
+   "x": 22.9,
+   "z": -9.5,
+   "w": 3.2,
+   "d": 4,
+   "y": 0,
+   "h": 1.8,
+   "color": "#7cc7ff",
+   "look": "clear food tub, leftovers",
+   "minor": true
+  },
+  {
+   "id": "tubs1_b",
+   "label": "Food tubs",
+   "shape": "box",
+   "x": -22.9,
+   "z": 9.5,
+   "w": 3.2,
+   "d": 4,
+   "y": 0,
+   "h": 1.8,
+   "color": "#ffb18a",
+   "look": "clear food tub, leftovers",
+   "minor": true
+  },
+  {
+   "id": "tubs2_a",
+   "label": "Food tubs",
+   "shape": "box",
+   "x": 22.9,
+   "z": -9.5,
+   "w": 2.8,
+   "d": 3.6,
+   "y": 1.8,
+   "h": 1.7,
+   "color": "#ff8f5a",
+   "look": "a second tub on top"
+  },
+  {
+   "id": "tubs2_b",
+   "label": "Food tubs",
+   "shape": "box",
+   "x": -22.9,
+   "z": 9.5,
+   "w": 2.8,
+   "d": 3.6,
+   "y": 1.8,
+   "h": 1.7,
+   "color": "#8fd06a",
+   "look": "a second tub on top"
+  },
+  {
+   "id": "cal_a",
+   "label": "Desk calendar",
+   "shape": "box",
+   "x": 28,
+   "z": -3,
+   "w": 6,
+   "d": 1,
+   "y": 0,
+   "h": 4,
+   "color": "#f7f4ec",
+   "look": "standing calendar, Friday ringed in red",
+   "no_stand": true
+  },
+  {
+   "id": "cal_b",
+   "label": "Photo frame",
+   "shape": "box",
+   "x": -28,
+   "z": 3,
+   "w": 6,
+   "d": 1,
+   "y": 0,
+   "h": 4,
+   "color": "#d9b15f",
+   "look": "team photo in a gold frame",
+   "no_stand": true
+  },
+  {
+   "id": "dish_a",
+   "label": "Bowl",
+   "shape": "cyl",
+   "x": 23.6,
+   "z": -4.3,
+   "r": 1.5,
+   "y": 0,
+   "h": 1.3,
+   "color": "#5aa9e6",
+   "look": "upside-down cereal bowl",
+   "minor": true
+  },
+  {
+   "id": "dish_b",
+   "label": "Bowl",
+   "shape": "cyl",
+   "x": -23.6,
+   "z": 4.3,
+   "r": 1.5,
+   "y": 0,
+   "h": 1.3,
+   "color": "#5aa9e6",
+   "look": "upside-down cereal bowl",
+   "minor": true
+  },
+  {
+   "id": "apple_a",
+   "label": "Apple",
+   "shape": "cyl",
+   "x": 18.2,
+   "z": -23.4,
+   "r": 1.3,
+   "y": 0,
+   "h": 2.4,
+   "color": "#d6303a",
+   "look": "one bite gone"
+  },
+  {
+   "id": "apple_b",
+   "label": "Pear",
+   "shape": "cyl",
+   "x": -18.2,
+   "z": 23.4,
+   "r": 1.3,
+   "y": 0,
+   "h": 2.4,
+   "color": "#b7cf3c",
+   "look": "one bite gone"
+  },
+  {
+   "id": "crumbcup_a",
+   "label": "Espresso cup",
+   "shape": "cyl",
+   "x": 28.2,
+   "z": 16.2,
+   "r": 1.2,
+   "y": 0.2,
+   "h": 1.8,
+   "color": "#ff9a4d",
+   "look": "cup on the saucer",
+   "minor": true
+  },
+  {
+   "id": "crumbcup_b",
+   "label": "Espresso cup",
+   "shape": "cyl",
+   "x": -28.2,
+   "z": -16.2,
+   "r": 1.2,
+   "y": 0.2,
+   "h": 1.8,
+   "color": "#63b7ff",
+   "look": "cup on the saucer",
+   "minor": true
+  },
+  {
+   "id": "teabags_a",
+   "label": "Tea-bag box",
+   "shape": "box",
+   "x": 28.5,
+   "z": 6,
+   "w": 2.4,
+   "d": 1.6,
+   "y": 0,
+   "h": 1.2,
+   "color": "#9fd06a",
+   "look": "a flat box of tea bags: duck behind it on the way to the saucer"
+  },
+  {
+   "id": "teabags_b",
+   "label": "Mint box",
+   "shape": "box",
+   "x": -28.5,
+   "z": -6,
+   "w": 2.4,
+   "d": 1.6,
+   "y": 0,
+   "h": 1.2,
+   "color": "#7fd6c2",
+   "look": "a flat box of tea bags: duck behind it on the way to the saucer"
+  }
+ ],
+ "zones": [
+  {
+   "id": "plate_a",
+   "label": "Glass plate",
+   "shape": "cyl",
+   "x": 12.4,
+   "z": -8.6,
+   "r": 2.2,
+   "y": 0,
+   "h": 0.15,
+   "effect": "microwave: food that lands inside starts it; the two hot helpings wait here",
+   "color": "#ffb347",
+   "minor": true
+  },
+  {
+   "id": "plate_b",
+   "label": "Glass plate",
+   "shape": "cyl",
+   "x": -12.4,
+   "z": 8.6,
+   "r": 2.2,
+   "y": 0,
+   "h": 0.15,
+   "effect": "microwave: food that lands inside starts it; the two hot helpings wait here",
+   "color": "#ffb347",
+   "minor": true
+  },
+  {
+   "id": "vent_a",
+   "label": "Steam grille",
+   "shape": "box",
+   "x": 11.1,
+   "z": -7.5,
+   "w": 3.6,
+   "d": 7,
+   "y": 5.2,
+   "h": 0.15,
+   "effect": "steam blows here for the last 2 s of the count: throws you 4 m up and off, over the lunchbox",
+   "color": "#ffffff",
+   "minor": true
+  },
+  {
+   "id": "vent_b",
+   "label": "Steam grille",
+   "shape": "box",
+   "x": -11.1,
+   "z": 7.5,
+   "w": 3.6,
+   "d": 7,
+   "y": 5.2,
+   "h": 0.15,
+   "effect": "steam blows here for the last 2 s of the count: throws you 4 m up and off, over the lunchbox",
+   "color": "#ffffff",
+   "minor": true
+  },
+  {
+   "id": "bush_a",
+   "label": "Salad bowl",
+   "shape": "cyl",
+   "x": 29,
+   "z": -8,
+   "r": 1.9,
+   "y": 0,
+   "h": 2.3,
+   "effect": "soft hiding place: leaves you can walk through",
+   "color": "#57c44f"
+  },
+  {
+   "id": "bush_b",
+   "label": "Desk plant",
+   "shape": "cyl",
+   "x": -29,
+   "z": 8,
+   "r": 1.9,
+   "y": 0,
+   "h": 2.3,
+   "effect": "soft hiding place: leaves you can walk through",
+   "color": "#57c44f"
+  }
+ ],
+ "links": [],
+ "gimmick": {
+  "name": "Two for One",
+  "what": "Throw one piece of food in a microwave; when it goes DING, two hot helpings are on the plate for whoever gets there first. Details: a microwave is a little house you can walk through, with a front door to the lunch table and a side hatch to the long counter. Any thrown food that lands inside starts it. The plate hums for 2 s, anyone still inside is slid out of the nearer opening, both openings shut, the clock counts 5-4-3-2-1, DING, both open. Common food comes out as two whole pick-ups, both hot. Watermelon and pineapple come out as one hot and one cold. Hot food also sets the Titan it hits on fire. It stays hot for 12 s after the DING, in your hand or on the plate.",
+  "trigger": "Food thrown in through the front door (4.6 m wide, 3.4 m high) or the side hatch (4.9 m wide, 3.4 m high): two sides, easy from over 20 m. One piece is enough, one berry too. Food that hits the door, the walls or the roof does nothing special. Splashes, pieces made by a utensil and hot food do not start it.",
+  "parts": [
+   "plate_a",
+   "plate_b",
+   "vent_a",
+   "vent_b",
+   "door_open_a",
+   "door_open_b",
+   "door_glass_a",
+   "door_glass_b",
+   "door_shut_a",
+   "door_shut_b",
+   "hatch_shut_a",
+   "hatch_shut_b",
+   "mw_clock_a",
+   "mw_clock_b",
+   "mw_clock2_a",
+   "mw_clock2_b"
+  ],
+  "timetable": {
+   "first": 5,
+   "warn": 2,
+   "on": 5,
+   "off": 8
+  },
+  "telegraph": "Hum (2 s): a click, a low hum, the plate glows, an orange line is drawn round the inside and both doorways, and both clocks show an arrow pointing out. Cooking (5 s): a beep and a big number each second on both clocks, the door window glows softly (steady, no flashing), thin steam rises from the roof grille. On 2 and 1 a glowing steam column 6 m high stands on the roof with a loud hiss. Ready: one DING heard everywhere, and the clocks show a picture of the food. The steam stays over the microwave until the plate is empty. Resting: the clocks show a broom.",
+  "advantage": [
+   "Two for one: one tomato in, two whole pick-ups out, and every hit burns. The cook gains up close and at mid range, and keeps what is left for the next round.",
+   "Smoke him out: somebody is hiding in the microwave or camping on its roof? Throw any food in. After 2 s the hider is slid out of the nearer opening, and on 2 the steam throws the camper over the lunchbox. You know where both come down: a sure hit under 8 m.",
+   "DING as bait: start it with one blueberry you do not need, climb the in-tray, and shoot whoever comes for the noise. The sniper gains at 20 m and more.",
+   "Take away cover: the open door is the only wall along that table edge. Start the microwave and the door swings shut: whoever stood behind it is open to the long counter. The carrot and cucumber thrower gains.",
+   "Close a road: a cooking microwave shuts the quickest way between counter and table for 5 s. Someone running from the soap has to take a ruler or jump; a hunter who knows that cuts him off."
+  ],
+  "counter": "Be there at the DING: the food belongs to whoever touches it first, and there are two openings. Whoever fetches it must cross open floor to get out. Hot hands steam, so you see who has it, even in the salad bowl. The heat is gone 12 s after the DING: keep away that long and it is only lunch. Nobody can stop a microwave by standing in it.",
+  "risk": "Everybody hears where your food is, and you wait 7 s for it. Going in to fetch it puts you in a room with two doors. Your own hot splash or bounce sets you on fire too.",
+  "online": "The host decides and sends two messages: start (which microwave, which food, when) and taken (which helping, by whom). Hum, doors, count, steam, DING, cooling and rest all follow from the start time. HEAT MUST TRAVEL TOO: each throw message of a hot food carries one extra hot mark, or other screens will not burn; a dropped or knocked-out hot pile carries the time it goes cold. If two foods land inside together the host takes the first and lets the other slide out on the mat.",
+  "fallback": "Doors stay open and nothing cooks: the microwaves are two houses to run through, hide in and stand on. All routes, cover and food still work.",
+  "numbers": {
+   "goes_in": "1 thrown piece of any food",
+   "comes_out": "2 helpings. Pieces in ONE helping: tomato, carrot, ice, chili, cookie 8 pieces; banana, soda, grapes, jelly 6; cheese 4; cucumber 3; blueberry 50. All of it hot.",
+   "rare_food": "watermelon and pineapple: 1 hot and 1 cold piece, so you gain exactly one",
+   "pocket_limit": "taking a helping never fills a slot above 15 pieces (blueberry 90, cucumber 6, watermelon and pineapple 2); what does not fit stays on the plate",
+   "burn": "the burn the game already has: 4 health a second for 3 s (12 in all). A new hit starts the 3 s again, it never adds up",
+   "hot_until": "12 s after the DING, in the hand or on the plate; the food is kept for the next round, the heat is not",
+   "slide_out": "0.5 s, no damage: to (6.5,-8.3) in front of the door or (14,-13.6) on the mat bridge, whichever opening is nearer; turned round for the blue one",
+   "steam": "last 2 s of the count: 4 m up and over the lunchbox to about (12,2), 1.6 s in the air, no damage",
+   "door_opens": "the door swings in again 1.4 m from the table edge; anyone in its way is pushed towards the middle of the table, never to the edge",
+   "reset": "ready again 8 s after the DING, if the plate is empty or cold; cold leftovers slide out on the mat when it starts",
+   "two_surprises": "Hot cheese lands melted: a sticky patch 2 m wide for 4 s (the sticky floor the game has). Hot ice lands as a puddle that puts out fire (the water the game has) instead of freezing."
+  }
+ },
+ "states": [
+  {
+   "name": "red microwave cooking",
+   "hide": [
+    "door_open_a",
+    "door_glass_a"
+   ],
+   "show": [
+    "door_shut_a",
+    "hatch_shut_a"
+   ],
+   "dy": {},
+   "move": {}
+  },
+  {
+   "name": "both cooking",
+   "hide": [
+    "door_open_a",
+    "door_glass_a",
+    "door_open_b",
+    "door_glass_b"
+   ],
+   "show": [
+    "door_shut_a",
+    "hatch_shut_a",
+    "door_shut_b",
+    "hatch_shut_b"
+   ],
+   "dy": {},
+   "move": {}
+  }
+ ],
+ "spawns4": [
+  [
+   -15.6,
+   -22.4,
+   0
+  ],
+  [
+   27.5,
+   1.5,
+   0
+  ],
+  [
+   15.6,
+   22.4,
+   0
+  ],
+  [
+   -27.5,
+   -1.5,
+   0
+  ]
+ ],
+ "spawns2": [
+  [
+   27.5,
+   1.5,
+   0
+  ],
+  [
+   -27.5,
+   -1.5,
+   0
+  ]
+ ],
+ "food": [
+  {
+   "id": "f_start1_a",
+   "x": -14.6,
+   "z": -17.9,
+   "y": 0,
+   "tier": "common",
+   "refill": 8,
+   "why": "first bite for the counter starts"
+  },
+  {
+   "id": "f_start1_b",
+   "x": 14.6,
+   "z": 17.9,
+   "y": 0,
+   "tier": "common",
+   "refill": 8,
+   "why": "first bite for the counter starts"
+  },
+  {
+   "id": "f_start2_a",
+   "x": 23.9,
+   "z": 4,
+   "y": 0,
+   "tier": "common",
+   "refill": 8,
+   "why": "first bite for the side starts"
+  },
+  {
+   "id": "f_start2_b",
+   "x": -23.9,
+   "z": -4,
+   "y": 0,
+   "tier": "common",
+   "refill": 8,
+   "why": "first bite for the side starts"
+  },
+  {
+   "id": "f_lane_a",
+   "x": 13.5,
+   "z": -19.6,
+   "y": 0,
+   "tier": "common",
+   "refill": 10,
+   "only": [
+    "carrot",
+    "cucumber",
+    "tomato"
+   ],
+   "why": "long lane, in front of the microwave hatch: a shot straight down the lane or something to cook"
+  },
+  {
+   "id": "f_lane_b",
+   "x": -13.5,
+   "z": 19.6,
+   "y": 0,
+   "tier": "common",
+   "refill": 10,
+   "only": [
+    "carrot",
+    "cucumber",
+    "tomato"
+   ],
+   "why": "long lane, in front of the microwave hatch: a shot straight down the lane or something to cook"
+  },
+  {
+   "id": "f_tray_a",
+   "x": 1.2,
+   "z": -23.2,
+   "y": 0,
+   "tier": "common",
+   "refill": 9,
+   "only": [
+    "grapes",
+    "cheese",
+    "blueberry",
+    "jelly"
+   ],
+   "why": "under the tray: close-up food for a close-up place"
+  },
+  {
+   "id": "f_tray_b",
+   "x": -1.2,
+   "z": 23.2,
+   "y": 0,
+   "tier": "common",
+   "refill": 9,
+   "only": [
+    "grapes",
+    "cheese",
+    "blueberry",
+    "jelly"
+   ],
+   "why": "under the tray: close-up food for a close-up place"
+  },
+  {
+   "id": "f_side_a",
+   "x": 28,
+   "z": -13,
+   "y": 0,
+   "tier": "common",
+   "refill": 9
+  },
+  {
+   "id": "f_side_b",
+   "x": -28,
+   "z": 13,
+   "y": 0,
+   "tier": "common",
+   "refill": 9
+  },
+  {
+   "id": "f_yard_a",
+   "x": 11,
+   "z": 3.4,
+   "y": 0,
+   "tier": "common",
+   "refill": 9
+  },
+  {
+   "id": "f_yard_b",
+   "x": -11,
+   "z": -3.4,
+   "y": 0,
+   "tier": "common",
+   "refill": 9
+  },
+  {
+   "id": "f_mouth_a",
+   "x": 5.9,
+   "z": -5.2,
+   "y": 0,
+   "tier": "common",
+   "refill": 8,
+   "only": [
+    "tomato",
+    "banana",
+    "soda"
+   ],
+   "why": "cheap food 4 m from the microwave door: always something to cook"
+  },
+  {
+   "id": "f_mouth_b",
+   "x": -5.9,
+   "z": 5.2,
+   "y": 0,
+   "tier": "common",
+   "refill": 8,
+   "only": [
+    "tomato",
+    "banana",
+    "soda"
+   ],
+   "why": "cheap food 4 m from the microwave door: always something to cook"
+  },
+  {
+   "id": "p_mid",
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "tier": "power",
+   "refill": 20,
+   "only": [
+    "watermelon",
+    "pineapple"
+   ],
+   "why": "the best thing to cook, 12 m from both microwaves"
+  },
+  {
+   "id": "u_saucer_a",
+   "x": 25.2,
+   "z": 17.6,
+   "y": 0.2,
+   "tier": "utensil",
+   "refill": 25,
+   "why": "end of a spiral arm: the same run (2 s) from the two nearest starts, far from both microwaves"
+  },
+  {
+   "id": "u_saucer_b",
+   "x": -25.2,
+   "z": -17.6,
+   "y": 0.2,
+   "tier": "utensil",
+   "refill": 25,
+   "why": "end of a spiral arm: the same run (2 s) from the two nearest starts, far from both microwaves"
+  },
+  {
+   "id": "h__a",
+   "x": 25,
+   "z": -20.5,
+   "y": 0,
+   "tier": "heal",
+   "refill": 22,
+   "why": "under the big machine: shade, but the soap comes here first"
+  },
+  {
+   "id": "h__b",
+   "x": -25,
+   "z": 20.5,
+   "y": 0,
+   "tier": "heal",
+   "refill": 22,
+   "why": "under the big machine: shade, but the soap comes here first"
+  }
+ ],
+ "foodWeights": {
+  "tomato": 15,
+  "carrot": 14,
+  "banana": 10,
+  "blueberry": 9,
+  "soda": 9,
+  "cheese": 7,
+  "cookie": 7,
+  "grapes": 6,
+  "watermelon": 5,
+  "ice": 5,
+  "jelly": 5,
+  "cucumber": 4,
+  "chili": 3,
+  "pineapple": 1
+ },
+ "featuredFoods": [
+  {
+   "food": "watermelon",
+   "why": "Rare, heavy and slow: the one everybody wants to cook. It lies in the middle, the same run from both microwaves, and a hot one rolled through the paper bag clears it."
+  },
+  {
+   "food": "banana",
+   "why": "Heals when you eat it, so two helpings of bananas are a whole lunch. Eating one hot gives no burn."
+  },
+  {
+   "food": "cookie",
+   "why": "Flies slowly after the nearest Titan by itself. Hot cookies make him run, because being touched once means three seconds on fire."
+  }
+ ],
+ "utensils": [
+  "popcorn-popper",
+  "oven-mitt",
+  "spoon",
+  "mixer",
+  "deep-fryer"
+ ],
+ "spots": {
+  "hide": [
+   {
+    "label": "In the microwave",
+    "at": [
+     15.4,
+     -6.9,
+     0
+    ],
+    "why": "Roof and three walls, and two ways out. Good until someone throws food in: 2 s later you are slid out of the nearer opening. A splash on the plate reaches every corner."
+   },
+   {
+    "label": "In the paper bag",
+    "at": [
+     5.3,
+     9.2,
+     0
+    ],
+    "why": "Dark tunnel that looks straight at the blue microwave's door, 11 m away: two dashes from the DING. Open at both ends."
+   },
+   {
+    "label": "Under the in-tray",
+    "at": [
+     -1.5,
+     -22,
+     0
+    ],
+    "why": "Tray above, open on three sides. Close-up food lies next to it."
+   },
+   {
+    "label": "Under the coffee machine",
+    "at": [
+     26.6,
+     -19.4,
+     0
+    ],
+    "why": "Deep shade in the corner with a heal cross; the soap gets here first."
+   },
+   {
+    "label": "Salad bowl",
+    "at": [
+     29,
+     -8,
+     0
+    ],
+    "soft": true,
+    "why": "Leaves you walk through. Steaming hot food in your hand gives you away."
+   },
+   {
+    "label": "Behind the calendar",
+    "at": [
+     29,
+     -1.5,
+     0
+    ],
+    "why": "Blocks the view from the whole side counter; can be walked round on the left."
+   }
+  ],
+  "run": [
+   {
+    "label": "The big spiral",
+    "path": [
+     [
+      -17,
+      -19.6,
+      0
+     ],
+     [
+      9,
+      -20.6,
+      0
+     ],
+     [
+      25,
+      -20,
+      0
+     ],
+     [
+      26.4,
+      -14,
+      0
+     ],
+     [
+      26,
+      -7,
+      0
+     ],
+     [
+      23.4,
+      -1,
+      0
+     ],
+     [
+      25.5,
+      8.8,
+      0
+     ],
+     [
+      24.5,
+      15,
+      0.2
+     ],
+     [
+      17.5,
+      19,
+      0
+     ],
+     [
+      -9,
+      20.6,
+      0
+     ],
+     [
+      -25,
+      20,
+      0
+     ],
+     [
+      -26.4,
+      14,
+      0
+     ],
+     [
+      -26,
+      7,
+      0
+     ],
+     [
+      -23.4,
+      1,
+      0
+     ],
+     [
+      -25.5,
+      -8.8,
+      0
+     ],
+     [
+      -24.5,
+      -15,
+      0.2
+     ],
+     [
+      -17,
+      -19.6,
+      0
+     ]
+    ],
+    "why": "About 170 m round everything, under the coffee machine and the water cooler, with two small jumps from saucer to counter. Each corner breaks the view."
+   },
+   {
+    "label": "Zap run",
+    "path": [
+     [
+      14,
+      -19,
+      0
+     ],
+     [
+      14,
+      -14,
+      0
+     ],
+     [
+      13.5,
+      -9,
+      0
+     ],
+     [
+      7,
+      -8,
+      0
+     ],
+     [
+      0,
+      -5.5,
+      0
+     ],
+     [
+      0,
+      5.5,
+      0
+     ],
+     [
+      -7,
+      8,
+      0
+     ],
+     [
+      -13.5,
+      9,
+      0
+     ],
+     [
+      -14,
+      14,
+      0
+     ],
+     [
+      -14,
+      19,
+      0
+     ]
+    ],
+    "why": "In one microwave, across the lunch table, out through the other: the fastest way across, but a cooking microwave shuts it in front of you."
+   }
+  ],
+  "snipe": [
+   {
+    "label": "Top of the in-tray",
+    "at": [
+     -5.8,
+     -23,
+     6.6
+    ],
+    "ways_up": "Plate stack then lower tray; or paper cup then lower tray; then one more jump",
+    "beaten_by": "No cover up there. Come along under the tray, unseen from above, and jump up on its open end; or splash the steel."
+   },
+   {
+    "label": "Red microwave roof",
+    "at": [
+     11.1,
+     -7.5,
+     5.2
+    ],
+    "ways_up": "Lunchbox on the table side; soup tub on the counter side; or a double jump straight up from the table",
+    "beaten_by": "The flat part is only 4.8 m wide, so you can be seen and splashed from everywhere. Throw any food into the microwave below and on 2 the steam throws the sniper off."
+   },
+   {
+    "label": "Top of the out-tray",
+    "at": [
+     5.8,
+     23,
+     6.6
+    ],
+    "ways_up": "The same as the in-tray, other side",
+    "beaten_by": "The same as the in-tray"
+   },
+   {
+    "label": "Blue microwave roof",
+    "at": [
+     -11.1,
+     7.5,
+     5.2
+    ],
+    "ways_up": "Bento box, noodle tub, or a double jump",
+    "beaten_by": "The same as the red one"
+   }
+  ],
+  "jump": [
+   {
+    "label": "Paper trail",
+    "path": [
+     [
+      -10.2,
+      -23.6,
+      1.2
+     ],
+     [
+      -4,
+      -25,
+      3.4
+     ],
+     [
+      3.6,
+      -24.8,
+      3.4
+     ],
+     [
+      9,
+      -23.6,
+      4.6
+     ],
+     [
+      9.3,
+      -17.8,
+      3.2
+     ],
+     [
+      10.6,
+      -10.5,
+      5.2
+     ],
+     [
+      11.1,
+      -4.4,
+      5.2
+     ],
+     [
+      13,
+      -1.5,
+      2.5
+     ]
+    ],
+    "leads_to": "From the start end of the counter to the red microwave roof without touching the floor, then down on the lunchbox: a shortcut over its closed doors"
+   },
+   {
+    "label": "High wire",
+    "path": [
+     [
+      11.1,
+      -4.4,
+      5.2
+     ],
+     [
+      7.4,
+      1.3,
+      4.2
+     ],
+     [
+      -1.6,
+      3.2,
+      1.2
+     ],
+     [
+      -7.4,
+      -1.3,
+      4.2
+     ],
+     [
+      -11.1,
+      4.4,
+      5.2
+     ]
+    ],
+    "leads_to": "From the red roof to the blue roof over the lunch table: can, sugar packet, can. Right over the watermelon, and the quickest way from one DING to the other"
+   },
+   {
+    "label": "Leftover leap",
+    "path": [
+     [
+      23.6,
+      -4.3,
+      1.3
+     ],
+     [
+      22,
+      -8.2,
+      3.5
+     ],
+     [
+      15.4,
+      -2.4,
+      2.5
+     ],
+     [
+      7.4,
+      1.3,
+      4.2
+     ],
+     [
+      5.3,
+      7.6,
+      3.4
+     ]
+    ],
+    "leads_to": "The long hop from the side counter over the gap to the lunchbox, then over the can to the top of the paper bag, above whoever waits in it"
+   },
+   {
+    "label": "Cup and saucer",
+    "path": [
+     [
+      28.5,
+      6,
+      1.2
+     ],
+     [
+      25.5,
+      8.8,
+      0.1
+     ],
+     [
+      28.2,
+      16.2,
+      2
+     ],
+     [
+      22.9,
+      16.2,
+      0.2
+     ],
+     [
+      18,
+      18.6,
+      0
+     ],
+     [
+      17.4,
+      24.4,
+      1.2
+     ],
+     [
+      10.2,
+      23.6,
+      1.2
+     ],
+     [
+      5,
+      22.6,
+      3.4
+     ],
+     [
+      4,
+      23.5,
+      6.6
+     ]
+    ],
+    "leads_to": "The utensil on the saucer, then over the corner gap and up to the top of the out-tray"
+   }
+  ]
+ },
+ "ranges": {
+  "short": {
+   "where": "The red microwave's doorway and the paper bag: walls on both sides",
+   "from": [
+    12.6,
+    -8.3,
+    0
+   ],
+   "to": [
+    6.2,
+    -8.3,
+    0
+   ],
+   "who_wins": "Grapes, cheese, jelly, a melon rolled in",
+   "how_to_beat": "There is always the second way in; or start the microwave and wait outside for him"
+  },
+  "mid": {
+   "where": "The lunch table: from the mouth of the paper bag past the sugar packet to the red microwave's door",
+   "from": [
+    3.4,
+    5.4,
+    0
+   ],
+   "to": [
+    6.6,
+    -8.8,
+    0
+   ],
+   "who_wins": "Tomato splash, banana from behind, soda",
+   "how_to_beat": "Cut through the bag or a microwave and close in; cover every 5 to 8 m"
+  },
+  "long": {
+   "where": "The long counter, ruler end to coffee machine",
+   "from": [
+    -14,
+    -20,
+    0
+   ],
+   "to": [
+    20,
+    -20,
+    0
+   ],
+   "who_wins": "Carrot, cucumber",
+   "how_to_beat": "Three bridges and the whole open gap lead in from the side; stapler, tissue box and tray legs give cover along it"
+  }
+ },
+ "soap": {
+  "x": 0,
+  "z": 0,
+  "start": 42,
+  "why": "The middle of the lunch table: flat, nothing moves, 12 m from both microwaves. They stay dry until about 26 s, time for two goes each. The two sugar packets stand at the edge of the last ring: something to duck behind when the hot melon comes."
+ },
+ "callouts": [
+  {
+   "label": "RED ZAP",
+   "x": 20.2,
+   "z": -13.2
+  },
+  {
+   "label": "BLUE ZAP",
+   "x": -20.2,
+   "z": 14.4
+  },
+  {
+   "label": "In-tray",
+   "x": -0.6,
+   "z": -26.6
+  },
+  {
+   "label": "Out-tray",
+   "x": 0.6,
+   "z": 27.4
+  },
+  {
+   "label": "Coffee machine",
+   "x": 24,
+   "z": -26.6
+  },
+  {
+   "label": "Water cooler",
+   "x": -24,
+   "z": 27.4
+  },
+  {
+   "label": "Paper bag",
+   "x": 5.3,
+   "z": 13.1
+  },
+  {
+   "label": "Saucer",
+   "x": 25.5,
+   "z": 20.6
+  },
+  {
+   "label": "Calendar",
+   "x": 27,
+   "z": -5.2
+  },
+  {
+   "label": "Lunch Table",
+   "x": -0.6,
+   "z": -5.6
+  }
+ ],
+ "how_to_win": [
+  "Feed it on your way past and come back on 2: do not stand and wait at the door.",
+  "One tomato makes two whole pick-ups. Nothing good to shoot? Cook.",
+  "See steam over someone's hands? Stay away for 12 seconds and it is only lunch.",
+  "Someone in the microwave or on top of it? Throw food in and wait for him outside.",
+  "Last cook before the soap: throw at 19 seconds and it is still hot in the last ring."
+ ],
+ "a_round": "0 s: four Titans, four bites. 4 s: Ana takes the watermelon in the middle under two tomatoes. 6 s: she throws it in the red microwave from behind the sugar packet. It hums, and Ben, who was hiding inside, slides out of the door into her second throw. 8 s: doors shut, 5... 4... Ana waits on the roof, until the steam on 2 throws her over the lunchbox. 13 s: DING. Cy comes over the mat bridge, in by the hatch, and has one hot melon and one cold one. 15 s: he bowls the hot one at Ana as he comes out of the door; she burns and jumps on the can. 19 s: Dee, forgotten, throws one cookie in the blue one. 26 s: DING, sixteen hot cookies, and the soap is at the back wall behind her. 31 s: Ben runs from the cookies, on fire, and the soap takes him. 38 s: last ring, still hot. Cy rolls his cold melon, Dee hops on the sugar packet and lets it pass. 39 s: one cookie too many for Cy. Point to Dee, who takes nine cookies, cold by now, into the next round.",
+ "two_players": "Starts behind the calendar and the photo frame, 55 m apart. Each reaches both microwaves in about the same time, so it becomes: cook in the one he is not watching, or wait for his DING? Nobody can camp in a microwave or block it. Same times, common food refills half as fast.",
+ "bots": "A bot with two or more of a food and no enemy within 10 m throws one into a microwave it can see within 14 m, then moves to cover 6 to 10 m away and returns when the clock shows 1. Within 15 m of a DING it goes for the food if its health is over 40%. It throws one in to turn out an enemy who is inside or on the roof. When the plate hums a bot inside walks out of the nearer opening at once; it never stands on the steam grille while the clock counts. Paths are planned with the microwave as a door link, switched off while it cooks; the other bridges stay open. The notepad (3.6 m) is not used by bots. They carry hot food towards the nearest enemy, and keep 9 m away from a steaming one. Easy bots only cook, they do not lie in wait.",
+ "build_notes": "NEEDED FIRST (engine, shared with the other maps with roofs): a head stop in actors.update. When a Titan's head meets the underside of a solid, set the upward speed to 0 and leave that solid out of the sideways push. Without it a jump inside (3.4 m of room, a jump is 5 m) throws him out through a closed wall; the same under the paper bag, trays and machines. No map with a low roof goes in before that works. Order: 1 floors, rims and bridges, 2 the two microwaves (open door with its glass, shut door, hatch: solids that appear and disappear), 3 cover, trays and corner machines, 4 food spots, 5 clock, slide-out, steam and messages, 6 hot food, 7 bots, 8 looks and sounds, 9 last: the two surprises (melted cheese, hot ice). All solids come in half-turn pairs: _a is north and east, _b is its twin; only colours and labels differ. Inner box for the slide-out: x 9.2 to 16.4, z -11.4 to -5.8, feet under 3 m, plus both doorways. It runs in the last 0.5 s of the hum and again in the instant the doors shut, so nobody is ever shut in; he stops dead on his landing spot, so he cannot slide off the bridge. Door coming back: push everyone in its box towards z = -9.9 (the middle of the table), never by nearest side. Hot food: one slot per food holds how many are hot and until when; hot pieces are thrown first. Burn is the game's own burn(3). A door that shuts on flying food wins, the food splats. Only for looks, no collider needed: clocks, buttons, mug ears, door glass, white strip over the door, jar lid and bottle end. That brings 120 shapes down to 106 solid ones. The camera must fade the microwave roof, the trays and the bag when you are inside. The clock that says 5 starts when the doors are shut: from throw to DING is 7 s.",
+ "balance_risks": [
+  "Free food: one piece in, two pick-ups out is a good deal on purpose, so that people cook. If pockets are always full, halve the helpings before touching the heat.",
+  "Carrying the lead: the pocket limit and the one hot, one cold rule for rare food should hold the winner back. If not, lower the limit from 15 to 10.",
+  "The trays could make one sniper rule the long counter: lower the top tray to 5 m if carrots win over 35% of rounds.",
+  "If nobody dares to fetch the food, cut the count to 4 s before adding damage."
+ ]
+}

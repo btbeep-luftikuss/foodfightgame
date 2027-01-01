@@ -1,0 +1,77 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Last Crumb map plan</title>
+<meta name="claude:search" content="A plan for 20 new maps for a food-fight party game mode. Pick a map to see it in 3D and as a labelled layout from above, with its gimmick, hiding places, running routes, sniper spots, jumps, food chances and utensils. Also covers the new point and food rules and the order of building. A level design book, in tomato red and butter yellow.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito+Sans:wght@400;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#241110);--ink:light-dark(#2b1310,#fff3e6);--soft:light-dark(#fff0c2,#3a1d19);--red:#d8321f;--line:light-dark(#e9cfc0,#57332c);--link:light-dark(#b3200f,#ffb199)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+h1,h2,h3{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:1.08;margin:0 0 .4em;text-wrap:balance}h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:21px}
+p{margin:0 0 .8em;max-width:70ch}ul,ol{margin:0;padding-left:1.2em}li{margin:0 0 .45em;max-width:70ch}
+.top{background:var(--red);color:#fff}.top p{font-size:17px}
+#pick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:22px}
+#pick a{display:block;color:#2b1310;background:#ffd35c;border-radius:10px;overflow:hidden;text-decoration:none;font-weight:900;font-size:14px;line-height:1.2}#pick img{display:block;width:100%;height:auto;aspect-ratio:11/7;object-fit:cover}#pick span{display:block;padding:8px 9px 10px}#pick a[aria-current]{outline:4px solid #fff}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #2f8cff;outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}button{font:700 15px "Nunito Sans",sans-serif;min-height:44px;padding:0 15px;border-radius:22px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.head{display:flex;justify-content:space-between;gap:16px;align-items:start;flex-wrap:wrap}.tag{font-size:20px;font-weight:900;line-height:1.3}
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start}
+#plan svg{display:block;width:100%;height:auto;border-radius:12px;touch-action:manipulation}#say{min-height:3.2em;margin:8px 0 0;font-weight:700}#pic{display:block;width:100%;height:auto;border-radius:12px;margin-top:12px}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;margin-top:8px}.key i{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:6px;vertical-align:-1px;border:1px solid #0006}
+.box{background:var(--soft);border-radius:12px;padding:18px 20px;margin-bottom:18px}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:26px 34px;margin-top:28px}
+.f{display:grid;grid-template-columns:96px 1fr 40px;gap:8px;align-items:center;font-size:15px;margin:3px 0}.f b{display:block;height:13px;border-radius:7px;background:var(--red)}.f span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+details{border-top:2px solid var(--line);padding:4px 0}summary{cursor:pointer;font-weight:900;padding:11px 0;min-height:44px}#all{columns:3 220px;font-size:14px;padding-left:2.4em}
+.yel{background:#ffd35c;color:#2b1310}.pts{display:grid;gap:7px;max-width:760px}.pts div{display:grid;grid-template-columns:92px 1fr;gap:10px;align-items:center}.pts b{display:block;background:var(--red);color:#fff;border-radius:6px;padding:5px 10px;white-space:nowrap;min-width:max-content}
+.step{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;padding:14px 0;border-top:2px solid var(--line)}.step h3{margin:0}.step ul{grid-column:2}.step p{margin:0}
+.g text{pointer-events:none}a{color:var(--link)}.top a{color:#fff}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}#pick{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:560px){#pick{grid-template-columns:repeat(2,minmax(0,1fr))}.step{grid-template-columns:1fr;gap:4px}.step ul{grid-column:1}}
+</style></head><body>
+<header class="band top"><div class="in"><h1>20 new maps for Last Crumb</h1>
+<p>Every map has its own gimmick, and using it well gives you an edge. Every map has places to hide, run, snipe and jump. You play to 3 to 15 points, and you keep your food for the next fight. This is the plan; nothing is in the game yet. Pick a map.</p><nav id="pick" aria-label="Maps"></nav></div></header>
+<main><section class="band" id="view"><div class="in"><p>Loading the maps…</p></div></section>
+<section class="band yel"><div class="in"><h2>New rules for the mode</h2><div class="cols">
+<div><h3>3 to 15 points to win</h3><p>A slider in the menu, for bots and for online rooms. It starts at 3, as now. Next to it you see about how long that takes. The old limit of 12 rounds goes.</p></div>
+<div><h3>Food like Classic</h3><p>Food lies on the map and comes back after you take it. Nothing is endless any more. Each map has its own food chances. Eating heals you, as in Classic.</p></div>
+<div><h3>You keep it</h3><p>What you carry when a round ends, you have in the next one: food and utensil. That also counts if you were splatted, so your food doesn't drop on the floor in this mode.</p></div>
+<div><h3>Nobody starts with nothing</h3><p>In round one everyone has the same two foods. Later, whoever has fewer than two throws left is filled up to two tomatoes. The leader never loses anything.</p></div>
+<div><h3>A new map every round</h3><p>“Mix” plays all maps you switched on, and none comes back until you have seen them all. Or pick one map for the whole match.</p></div>
+<div><h3>Upgrades stay</h3><p>Losers of a round still pick a card, up to 10 cards each. After that the next round starts at once, so long matches don't drag or run out of cards.</p></div>
+</div></div></section>
+<section class="band"><div class="in"><h2>A match to 15 takes about 37 minutes with four</h2><p>An estimate for 4 equally good players at about 50 seconds a round, upgrades included. With 2 players, 15 points take about 21 minutes.</p><div class="pts" id="pts"></div></div></section>
+<section class="band yel"><div class="in"><h2>How we build it</h2><div>
+<div class="step"><h3>1. Groundwork</h3><p>One agent builds what all maps share: roofs that stop your head (today a jump under a roof pushes you out sideways), things you can hit with food, moving floors, the gimmick clock, food chances per map, keeping food, the points slider, and changing maps between rounds without a wait.</p></div>
+<div class="step"><h3>2. Two trial maps</h3><p>Biscuit Bridges and Rolling Pin Alley. We play them with bots, online and at phone size, and fix the groundwork before the rest starts.</p></div>
+<div class="step"><h3>3. Groups of maps</h3><p>One agent per map, each in its own file, so nobody gets in another's way. One more agent puts them together and is the only one to touch shared code. You get each group as soon as it is good.</p><ul id="grp"></ul></div>
+<div class="step"><h3>4. Tests for every map</h3><p>At least 100 bot rounds with 2, 3 and 4 players. A map goes back if a start wins too often, if the map itself knocks out more than 1 in 10, if rounds last too long, or if the gimmick is ignored or wins every time. Then speed on a phone-size screen, and two games online side by side.</p></div>
+</div></div></section>
+<section class="band"><div class="in two"><div><h2>How the maps were made</h2><p>Six agents did the research and read the game's code. Then one agent designed each map. Seven others reviewed them: four level designers, two who checked that it can be built, and one who looked at all 20 side by side. A new agent improved each map, and four more did a last check.</p><p>A program measured every layout: can you reach everything, are the starts fair, how far can you see, who can see the hiding places. All 20 pass.</p>
+<p>The ideas behind it: one clear trick per map, always a warning, always a way to beat it, loops with no dead ends. Boomerang Fu inspired the idea of small arenas with their own tools and traps. No map, name or look is copied from it or any other game.</p></div>
+<div class="box"><h2>What we don't know yet</h2><ul><li>Nobody has played these maps. Damage, speeds and waiting times are first guesses for the tests to correct.</li><li>The map pictures are simple block models. The real maps get proper food, cups and tins like the rest of the game.</li><li>Keeping food could help whoever is ahead. We will measure it.</li><li>The hardest to build: Drawer Dash (floors under floors), Teacup Tunnels (food flying through cups) and everything that carries you along online.</li><li>Jelly Jump's two best foods can only be reached with a grown jelly. That is on purpose.</li></ul></div></div></section></main>
+<script src="plan.js"></script><script>{
+const $=(i)=>document.getElementById(i),X=esc,nn=(n)=>String(n).padStart(2,'0');
+const P={3:5,5:10,7:15,10:23,15:37};$('pts').innerHTML=Object.entries(P).map(([p,m])=>`<div><span>${p} points</span><b style="width:${m/37*100}%">${m} min</b></div>`).join('');
+const FN={tomato:'Tomato',banana:'Banana',carrot:'Carrot',ice:'Ice cube',soda:'Soda can',cheese:'Cheese wheel',blueberry:'Blueberries',grapes:'Grapes',chili:'Chili',cookie:'Cookie',watermelon:'Watermelon',pineapple:'Pineapple',cucumber:'Cucumber',jelly:'Jelly cube'};
+const UN=(u)=>u==='mortar-and-pestle'?'Mortar and Pestle':u.split('-').map((w)=>w[0].toUpperCase()+w.slice(1)).join(' ');
+const on={names:1,food:1,starts:1,hide:1,jump:0,run:0,range:0,nums:0},LB={names:'Place names',food:'Food',starts:'Starts',hide:'Hide and snipe',jump:'Jumps',run:'Running routes',range:'Short, mid, long',nums:'Piece numbers'};
+let D=[],cur=0;
+const li=(a)=>`<ul>${a.map((s)=>`<li>${X(s)}</li>`).join('')}</ul>`;
+const layers=()=>{const s=$('plan').querySelector('svg');for(const k in on)s.querySelectorAll('.L-'+k).forEach((g)=>g.style.display=on[k]?'':'none');document.querySelectorAll('[data-l]').forEach((b)=>b.setAttribute('aria-pressed',!!on[b.dataset.l]))};
+const show=(i)=>{cur=(i+20)%20;const M=D[cur],g=M.g,t=g.t,fw=Object.entries(M.foodWeights).filter((e)=>e[1]>0).sort((a,b)=>b[1]-a[1]),mx=fw[0][1],C=(f)=>M.food.filter((x)=>x.tier===f);
+document.querySelectorAll('#pick a').forEach((a,k)=>k===cur?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+const spot=(k,f)=>li(M.spots[k].map(f));
+$('view').innerHTML=`<div class="in"><div class="head"><div><h2>${M.n}. ${X(M.name)}</h2><p>${X(M.setting[0].toUpperCase()+M.setting.slice(1))}. ${X(M.story)}</p></div><div class="bar"><button id="prev">Previous</button><button id="next">Next map</button></div></div>
+<div class="two"><div><div class="bar" role="group" aria-label="Show on the plan">${Object.keys(on).map((k)=>`<button data-l="${k}">${LB[k]}</button>`).join('')}</div><div id="plan">${planSVG(M)}</div><p id="say" aria-live="polite">Tap anything on the plan to see what it is.</p>
+<div class="key"><span><i style="background:#fff"></i>food</span><span><i style="background:#ff8f1f"></i>strong food</span><span><i style="background:#35d06a"></i>healing cross</span><span><i style="background:#b98cff"></i>utensil</span><span><i style="background:#ffd447"></i>start with 3 or 4</span><span><i style="background:#ff5fa8"></i>start with 2</span><span><i style="background:#5b3fa0"></i>H hide</span><span><i style="background:#00806e"></i>S snipe</span><span>White dashed circle: where the soap ends</span></div>
+<img id="pic" src="img/${nn(M.n)}.jpg" alt="Block model of ${X(M.name)}, seen from the side" width="1100" height="720"></div>
+<div><div class="box"><h3>The gimmick: ${X(g.name)}</h3><p class="tag">${X(M.tagline)}</p><p>${X(g.what)}</p>${t.warn?`<p><b>Warning first:</b> ${t.warn} s. ${X(g.telegraph)}</p>`:''}</div><h3>Use it to win</h3>${li(g.advantage)}<h3 style="margin-top:20px">How rivals beat it</h3><p>${X(g.counter)}</p></div></div>
+<div class="cols"><div><h3>Hide</h3>${spot('hide',(q)=>`${q.label}. ${q.why||''}`)}</div><div><h3>Snipe</h3>${spot('snipe',(q)=>`${q.label}. Ways up: ${[].concat(q.ways_up||'').join('; ')}. Beaten by: ${[].concat(q.beaten_by||'').join('; ')}`)}</div><div><h3>Run</h3>${spot('run',(q)=>`${q.label}. ${q.why||''}`)}</div><div><h3>Jump</h3>${spot('jump',(q)=>`${q.label}. Leads to: ${q.leads_to||''}`)}</div>
+<div><h3>Short, mid and long fights</h3><ul>${[['short','Short, under 8 m'],['mid','Mid, 8 to 18 m'],['long','Long, over 18 m']].map(([k,l])=>`<li><b>${l}:</b> ${X(M.ranges[k].where)}. Best: ${X(M.ranges[k].who_wins||'')}</li>`).join('')}</ul></div>
+<div><h3>Most likely foods here</h3>${fw.map(([k,v])=>`<div class="f"><span>${FN[k]}</span><span><b style="width:${v/mx*100}%"></b></span><span>${v}%</span></div>`).join('')}<p style="margin-top:10px">${C('common').length} food spots, ${C('power').length} for strong food, ${C('heal').length} for healing.</p></div>
+<div><h3>Star foods of this map</h3><ul>${M.featuredFoods.map((f)=>`<li><b>${FN[f.food]||X(f.food)}:</b> ${X(f.why)}</li>`).join('')}</ul></div><div><h3>Utensils you can find</h3><p>${M.utensils.map(UN).join(', ')}</p><h3>Soap</h3><p>Starts ${M.soap.start} m from its middle. ${X(M.soap.why)}</p></div><div><h3>Tips</h3>${li(M.how_to_win)}</div></div>
+<div style="margin-top:26px"><details><summary>All pieces, by number</summary><ol id="all">${[...M.solids,...M.zones].map((s,i)=>`<li value="${i+1}">${X(s.label)}</li>`).join('')}</ol></details><details><summary>One good round, second by second</summary><p>${X(M.a_round)}</p></details><details><summary>With two players, and what bots do</summary><p>${X(M.two_players)}</p><p>${X(M.bots)}</p></details><details><summary>Notes for the agent who builds it</summary><p>${X(M.build_notes)}</p>${li([].concat(M.balance_risks))}</details></div></div>`;
+layers();$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);document.querySelectorAll('[data-l]').forEach((b)=>b.onclick=()=>{on[b.dataset.l]^=1;layers()});
+$('plan').onclick=(e)=>{const q=e.target.closest('[data-t]');$('say').textContent=q?q.dataset.t:'Nothing here but air.'}};
+const go=(i)=>{location.hash='map-'+nn((i+20)%20+1)},route=()=>{const m=/^#map-(\d\d)$/.exec(location.hash),i=m?+m[1]-1:0;show(i>=0&&i<20?i:0);if(m)$('view').scrollIntoView()};
+const G=[['Break and squirt',[11,12,13]],['Things that slide',[7,17,19,20,15]],['Floors that carry you',[2,3,14]],['Flying and tunnels',[1,5,10]],['Timed danger and prizes',[4,6,16,18]]];
+fetch('maps.json').then((r)=>r.json()).then((d)=>{D=d;$('pick').innerHTML=D.map((M)=>`<a href="#map-${nn(M.n)}"><img src="img/${nn(M.n)}.jpg" alt="" width="1100" height="720"><span>${M.n}. ${X(M.name)}</span></a>`).join('');$('grp').innerHTML=G.map(([n,a])=>`<li><b>${n}:</b> ${a.map((i)=>X(D[i-1].name)).join(', ')}</li>`).join('');addEventListener('hashchange',route);route()}).catch(()=>{$('view').textContent='The maps could not be loaded. Reload the page to try again.'});
+}</script></body></html>
