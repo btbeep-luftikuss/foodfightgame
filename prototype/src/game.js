@@ -179,7 +179,7 @@ export class Game {
     this.state = 'lobby'; this.stateT = 0;
     this.respawnAt = 0;
     this.spectator.reset();
-    this.hud.banner('Online food fight', `Room "${esc(net.roomName)}" · finding the room…`, 2.4);
+    this.hud.banner('Online food fight', net.open ? 'Public room · bots fill up until more people come' : `Room "${esc(net.roomName)}" · finding the room…`, 2.4);
   }
 
   // (0.68) Back to the room's lobby (the host decided; everyone follows): no round, no bots, everyone
@@ -230,6 +230,7 @@ export class Game {
     this.cutShort(); // (1.3.8: the round before was still going)
     this.matchNo = (this.matchNo || 0) + 1; // (1.3.7: a round is a match of its own: the first Top Chef of a second round got only the small note)
     this.highlights.stop(); // (a reel still playing ends: a new round, maybe a new map)
+    this.net.begun = true;
     if (this.net.isHost) this.net.matchSettings = { ...rs }; // (0.68: this round's, whatever the votes say meanwhile)
     if (!this.player.nemesis?.isRemote || this.player.nemesis.isBotProxy) this.player.nemesis = null; // (0.96: a bot is someone else each round)
     this.net.rematch = null; // (0.86) my vote was for the round before
@@ -313,7 +314,9 @@ export class Game {
     p.applySkin(this.playerSkin);
     p.team = this.myTeam();
     if (p.team != null) p.color = TEAMS[p.team].color;
-    let seat = this.arena.crumbMode ? this.arena.crumb.seatOf(p) : null; // (1.6.1) Save the Cake: round the cake, each in their own place
+    const bot = this._late() ? this.swapBot() : null; // (1.8)
+    if (bot) { net.teamPick = -1; p.team = this.autoTeam = bot.team; if (p.team != null) p.color = TEAMS[p.team].color; }
+    let seat = bot ? { x: bot.pos.x, y: bot.pos.y, z: bot.pos.z } : this.arena.crumbMode ? this.arena.crumb.seatOf(p) : null; // (1.6.1) Save the Cake: round the cake, each in their own place
     if (this.arena.cakeMode) { const all = [net.myPeer || '', ...net.proxies.keys()].sort(), n = Math.max(2, this.arena.cake.crewNow().length + 1); seat = this.arena.cake.seat(all.indexOf(net.myPeer || ''), n); }
     this._dropIn(p, p.team != null ? teamHome(this.world, teamCount(this.teamSize), p.team) : this.world.playerRegion, seat);
     if (this.pots.active) { this.pots._setHp(p); p.potRole = 'guard'; }
@@ -325,7 +328,7 @@ export class Game {
     const chef = this.mode === 'chef';
     const what = this.mode === 'crumb' ? 'Last Crumb: win three rounds' : this.mode === 'cake' ? 'Save the Cake: splat the bugs before they carry it off' : this.mode === 'rotten' ? 'Gone Rotten: claim the zones, get to the fridge' : this.mode === 'king' ? 'King of the Utensil: grab a Legendary in the middle' : this.mode === 'squads' ? `Squads: ${TEAMS[p.team]?.name || ''}, splat the other team` : chef ? "Chef's Choice: your 3 foods never run out" : 'Drop in and grab food';
     if (this.arena.crumbMode) this.hud.banner('Last Crumb', 'Last one standing takes the crumb. Three crumbs win', 2.4);
-    else this.hud.banner(`Round ${R.id + 1}`, R.state === 'drop' ? what : this.arena.active ? `Joining: ${what}` : 'Dropping in late: watch out below', 2.4);
+    else this.hud.banner(`Round ${R.id + 1}`, R.state === 'drop' ? what : this.arena.active ? `Joining: ${what}` : bot ? `Match on: you take over from ${esc(bot.name)}` : 'Dropping in late: watch out below', 2.4);
     this.onMatchEvent?.('joined');
   }
   // Online: could I drop into the current round right now? (the loadout card's Ready button)
@@ -340,9 +343,38 @@ export class Game {
     }
     if (this.arena.crumbMode) return this.arena.crumb.phase === 'drop' && !!this.arena.crumb.entry(this.player); // (1.7: the host says who's in; later ones come in between rounds)
     if (this.arena.active) return this.mode !== 'squads' || this.net.squadTeam() != null; // (Squads, King of the Utensil: join any time, everyone respawns; Squads once the host has put me in a team)
+    if (this._late() && this.swapBot()) return true; // (1.8)
     if (!this.pots.active) return R.t < LATE_JOIN;
     const pot = this.pots.pots[this.myTeam()];
     return R.t < POT_SETUP + LATE_JOIN && (!pot || pot.alive);
+  }
+  _late() { return this.round.t >= (this.pots.active ? POT_SETUP + LATE_JOIN : LATE_JOIN); }
+  // (1.8) In a public room nobody has to sit a match out: someone who comes in the middle of it takes over from a bot (the
+  // one with the most space around it), while there are enough of them and the soap leaves room. The host takes the bot out.
+  swapBot() {
+    const R = this.round;
+    if (!this.net?.open || this.arena.active || R.state !== 'play' || this.tide.r < 24) return null;
+    const on = this.actors.filter((a) => a.alive), bots = on.filter((a) => a.isBotProxy || (a.isBot && !a.isRemote));
+    if (bots.length < 2) return null;
+    let best = null, far = -1;
+    for (const b of bots) {
+      if (this.pots.active) { const pot = this.pots.pots[b.team]; if (!pot?.alive) continue; }
+      if (Math.hypot(b.pos.x - this.tide.x, b.pos.z - this.tide.z) > this.tide.r - 4) continue;
+      let near = 60; for (const a of on) if (a !== b && (a.team == null || a.team !== b.team)) near = Math.min(near, a.pos.distanceTo(b.pos));
+      if (near > far) { far = near; best = b; }
+    }
+    return best;
+  }
+  // (1.8, host) Somebody new is in the round: the bot they came for (the nearest of their team) makes way.
+  _makeWay() {
+    const R = this.round, late = this._late(), seen = (R.seen ||= new Set());
+    for (const a of [this.player, ...[...this.net.proxies.values()].map((pr) => pr.actor)]) {
+      if (!a.alive || seen.has(a)) continue;
+      seen.add(a); if (!late) continue;
+      const bot = this.actors.filter((b) => b.alive && b.isBot && !b.isRemote && (b.team ?? null) === (a.team ?? null)).sort((x, y) => x.pos.distanceToSquared(a.pos) - y.pos.distanceToSquared(a.pos))[0];
+      if (!bot) continue;
+      this.fx.burst('dust', bot.pos, 1.5); bot.alive = false; bot.respawnAt = 0; bot.hide(); this.brains.delete(bot); this.actors.splice(this.actors.indexOf(bot), 1);
+    }
   }
   // My team online: the one I picked, or (letting the game choose) the emptiest one, kept while it has room.
   myTeam() {
@@ -401,10 +433,10 @@ export class Game {
     if (R.id < 0) { // (0.68) the lobby: the match starts once everyone's ready (5 s), or when I say so (3 s)
       // (0.69) ... or 30 s after most of the room (3 players or more) is ready: nobody waits on someone who's away
       const ppl = net.people(), ready = ppl.filter((p) => p.ready).length;
-      const why = net.startReq ? 3 : ready === ppl.length ? 1 : ppl.length >= 3 && ready * 2 > ppl.length ? 2 : 0;
+      const why = net.startReq ? 3 : ready === ppl.length ? 1 : net.open || (ppl.length >= 3 && ready * 2 > ppl.length) ? 2 : 0; // (1.8: a public room waits for nobody)
       if (!why) net.lobbyAt = null;
       else if (net.lobbyAt == null || why !== net.lobbyWhy) {
-        const at = this.time + [0, 5, 30, 3][why];
+        const at = this.time + [0, net.open && !net.begun ? 2.5 : 5, net.open ? 20 : 30, 3][why]; // (1.8: a new public room starts at once: whoever comes drops in)
         net.lobbyAt = net.lobbyAt == null || why === 2 ? at : Math.min(net.lobbyAt, at); // (everyone ready, or the host: never later than it was)
       }
       net.lobbyWhy = why;
@@ -420,6 +452,7 @@ export class Game {
       if (this.arena.decided()) this._roundOver();
     } else if (R.state === 'play') {
       this._tideUpdate(dt);
+      if (net.open) this._makeWay(); // (1.8)
       const sides = sidesLeft(this);
       R.started = Math.max(R.started, sides); // late joiners count too
       const h = this._humans();
@@ -1318,6 +1351,8 @@ export class Game {
     for (const [a, brain] of this.brains) if (a.alive) { try { a.update(dt, this.arena.crumbMode ? this.arena.crumb.gate(a, brain.intent(dt)) : brain.intent(dt)); } catch (e) { if (oops('bot', e) % 20 === 0) this.brains.set(a, new brain.constructor(a, this)); } } // (1.1: a bot that's stuck on something starts thinking afresh)
     if (this.online) {
       if (this.net.isHost) this._hostRound(dt); else this._followRound(dt);
+      const N = this.net, cd = N.open && !N.ready && !N.watching && this.round.id < 0 ? N.countdown() : null;
+      if (cd != null && cd < 1.6) { N.ready = true; this.onMatchEvent?.('autoready'); } // (1.8: a public room's match starts with everyone)
       this._lateJoin();
     } else if (this.state === 'drop') {
       this.stateT += dt;

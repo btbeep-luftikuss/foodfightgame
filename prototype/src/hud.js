@@ -180,8 +180,8 @@ export class HUD {
     let tt, urgent = false, ico = 'bubble', tip = 'Soap Tide';
     const few = !!game.arena?.crumbMode; // (1.7: the crumbs say it all there)
     if (!few && ((game.online && game.net) || game.arena?.active)) this._scoreboard(game);
-    if (game.online && game.net && !game.net.connected) { ico = 'online'; tt = game.net.lost ? 'Offline' : 'Reconnecting'; urgent = true; tip = `Room ${game.net.roomName}`; }
-    else if (game.state === 'lobby') { const c = game.net?.countdown?.(); ico = 'online'; tt = c != null ? `Starting ${Math.ceil(c)}` : 'Lobby'; tip = `Room ${game.net?.roomName || ''}`; } // (0.68)
+    if (game.online && game.net && !game.net.connected) { ico = 'online'; tt = game.net.lost ? 'Offline' : 'Reconnecting'; urgent = true; tip = game.net.label; }
+    else if (game.state === 'lobby') { const c = game.net?.countdown?.(); ico = 'online'; tt = c != null ? `Starting ${Math.ceil(c)}` : 'Lobby'; tip = game.net?.label || ''; } // (0.68)
     else if (game.mode === 'pots' && game.pots.active && game.state !== 'over') { tt = game.pots.pill(); ico = 'titan'; tip = 'Cooking Pot Wars'; }
     else if (game.sandbox?.active) { tt = 'Test World'; tip = 'T: the test tools'; ico = 'titan'; }
     else if (game.arena?.rottenMode && game.state !== 'over') { tt = game.arena.pill(); urgent = game.arena.rot.state === 2 || (game.state === 'play' && game.arena.freshLeft() <= 2 && game.arena.rot.roles); tip = 'Gone Rotten: the Fresh win in the fridge, the Rotten when nobody Fresh is left'; ico = 'titan'; } // (0.79)

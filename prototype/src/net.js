@@ -67,6 +67,7 @@
 // send their pot moves as events: set the pot down (pp), a ladle hit (lh), a pot carried home (pc);
 // the host announces who smashed a pot (ps). Turret shots carry their power (tm).
 import * as THREE from 'three';
+import { rude } from './board.js';
 import { clamp, rand, FLOOR_BOUNDS, hashStr, forwardOf } from './core.js';
 import { FOODS, FOOD_IDS, SHOOTER_DECIDES } from './foods.js';
 import { Actor } from './actors.js';
@@ -95,7 +96,7 @@ const MIN_SENT = 6;     // an event leaves the log once it went out this often a
 const BUDGET = 3900;    // bytes of one player's presence (the claude.ai room refuses over 4096)
 // (0.51) The game's version, in every update: players on different copies of the game (one browser still
 // showing an older one) play by different rules, so each is told to reload. Bump it with every release.
-export const NET_VERSION = 91; // (1.7: Last Crumb) (1.6.1: Save the Cake) (1.4.4: which match of the room this is) (1.3.6: green crosses from splats, the Top Chef) (1.3.2: Gone Rotten: several zones at once) (1.2: the Pan's swing) (0.98: the bots and the moves) (0.97: Gone Rotten made over) (0.96: the countdown fixes when the fight starts) (0.95: combos, fire that is someone's, the soap's next circle, the Golden Lunchbox) (0.94: the maps built again) (0.90: super moves acted out, 'aa') (0.88: a more crooked Blender) (0.83: the Cucumber; 0.84: cut into slices; 0.85: charged, the swing)
+export const NET_VERSION = 92; // (1.8: public rooms) (1.7: Last Crumb) (1.6.1: Save the Cake) (1.4.4: which match of the room this is) (1.3.6: green crosses from splats, the Top Chef) (1.3.2: Gone Rotten: several zones at once) (1.2: the Pan's swing) (0.98: the bots and the moves) (0.97: Gone Rotten made over) (0.96: the countdown fixes when the fight starts) (0.95: combos, fire that is someone's, the soap's next circle, the Golden Lunchbox) (0.94: the maps built again) (0.90: super moves acted out, 'aa') (0.88: a more crooked Blender) (0.83: the Cucumber; 0.84: cut into slices; 0.85: charged, the swing)
 // What a hit did besides its damage, merged into the claim for it (freezes add up to 3, shoves add up)
 function mergeStatus(a, s) {
   for (const [k, v] of Object.entries(s)) {
@@ -126,6 +127,11 @@ const cleanRS = (rs) => { // eslint-disable-line arrow-body-style
 const cleanVotes = (v) => (Array.isArray(v) ? { mode: MODES_OK.includes(v[0]) || v[0] === '?' ? v[0] : '', map: MAPS_OK.includes(v[1]) || v[1] === '?' ? v[1] : '', team: [1, 2, 3, 4].includes(v[2]) ? v[2] : 0, bots: BOTS_OK.includes(v[3]) ? v[3] : '' } : { mode: '', map: '', team: 0, bots: '' });
 export const VOTE_OPTIONS = { mode: [...MODES_OK, '?'], map: [...MAPS_OK, '?'], team: [1, 2, 3, 4], bots: BOTS_OK }; // ('?': surprise me)
 // (0.69) the next settings as voted: like the room settings, but the mode and the map may still be '?'
+// (1.8) Public rooms: anyone who presses Play now. They have names everyone knows (the version is in it, so that only games
+// of the same version meet): open.<version>.<kind>.<number>. You get the lowest number with room.
+export const OPEN = { any: { max: 8, modes: ['classic', 'chef', 'pots', 'squads', 'king', 'rotten'] }, cake: { max: 4, modes: ['cake'] }, crumb: { max: 4, modes: ['crumb'] } };
+export const openName = (kind, n) => `open.${NET_VERSION}.${kind}.${n}`;
+export const openOf = (name) => { const m = /^open\.\d+\.(any|cake|crumb)\.(\d{1,3})$/.exec(name); return m ? { kind: m[1], n: +m[2], ...OPEN[m[1]] } : null; };
 const cleanNext = (rs) => {
   if (!rs || typeof rs !== 'object') return null;
   const mode = MODES_OK.includes(rs.mode) || rs.mode === '?' ? rs.mode : 'classic';
@@ -245,13 +251,13 @@ export async function roomAvailable() {
   const p2p = p2pLobby(window.__peerServer || {});
   const lobby = {
     via: onClaude() && !window.__forceP2P ? 'claude' : 'p2p',
-    async join(name) {
+    async join(name, max = 0) {
       if (lobby.via === 'claude') {
         const room = await claudeRoom();
         if (!room) throw Object.assign(new Error('the claude.ai room is not available to this viewer'), { code: 'claude_room' });
         try { return await room.join(name); } catch (e) { throw Object.assign(new Error(e?.message || 'could not join'), { code: e?.code === 'not_granted' || e?.code === 'not_permitted' ? 'claude_room' : e?.code || 'claude_room' }); }
       }
-      return p2p.join(name, lobby.onTry); // rejects with code 'p2p_server' or 'p2p_host'
+      return p2p.join(name, lobby.onTry, max); // rejects with code 'p2p_server' or 'p2p_host'
     },
   };
   return lobby;
@@ -312,7 +318,7 @@ export class Net {
   resolve(rs) {
     const pick = (opts, last) => { const o = opts.filter((x) => x !== last); return o[(Math.random() * o.length) | 0] || opts[0]; };
     const out = { ...rs };
-    if (out.mode === '?') out.mode = pick(MODES_OK, this.matchSettings?.mode);
+    if (out.mode === '?') out.mode = pick(this.open?.modes || MODES_OK, this.matchSettings?.mode);
     if (out.map === '?') out.map = pick(MAPS_OK, this.matchSettings?.map);
     return cleanRS(out);
   }
@@ -333,8 +339,8 @@ export class Net {
   // (host) count the votes: the most votes wins; a tie keeps what was winning, else my vote, else the first option
   tally() {
     const prev = this.lastTally || this.settings, people = this.people(), out = {};
-    for (const [k, opts] of Object.entries(VOTE_OPTIONS)) {
-      const n = new Map();
+    for (const k of Object.keys(VOTE_OPTIONS)) {
+      const opts = this.options(k), n = new Map();
       for (const p of people) if (p.votes[k]) n.set(p.votes[k], (n.get(p.votes[k]) || 0) + 1);
       const top = Math.max(0, ...n.values());
       const tied = opts.filter((o) => (n.get(o) || 0) === top && top > 0);
@@ -363,6 +369,7 @@ export class Net {
   // (0.68) Chat: say something to the room
   say(text) {
     const t = cleanChat(text), now = performance.now();
+    if (this.open && !this.phrases?.has(t)) return false; // (1.8: in a public room only the ready-made messages)
     if (!t || now - this.chatAt < 600) return false;
     this.chatAt = now;
     this.event('ch', t);
@@ -384,13 +391,41 @@ export class Net {
     this.joinedAt = performance.now();
     this.name = cleanName(name);
     this.roomName = cleanRoom(roomName);
+    this.open = openOf(this.roomName); this.watching = false; // (1.8) a public room; I only want to watch
+    if (this.open) {
+      const O = this.open, S = this.settings; this.name = this._nm(this.name);
+      if (O.modes.length === 1) { S.mode = O.modes[0]; S.team = 4; } else if (!O.modes.includes(S.mode)) { S.mode = '?'; S.team = 1; }
+      S.bots = S.bots === 'off' ? 'medium' : S.bots;
+    }
     this.color = COLORS[(Math.random() * COLORS.length) | 0];
     this.via = lobby.via || '';
-    this.room = await lobby.join(this.roomName);
+    this.room = await lobby.join(this.roomName, this.open?.max || 0);
+    if (this.open && this.via !== 'p2p') await this._roomFor(this.open.max); // (1.8: a peer-to-peer room says so itself)
     const ended = (e) => this._ended(e);
     this.room.onConnection((c) => { this.connected = c; }, ended);
     this.room.onPeers(() => {}, ended); // (keeps the room's list of players coming, and hears if the room ends)
     this.connected = typeof this.room.connected === 'function' ? this.room.connected() : true;
+  }
+
+  // (1.8) Was there room for me? (a claude.ai room lets everyone in: count who was there before me)
+  async _roomFor(max) {
+    this.room.onPeers(() => {}, () => {}); // (the list only comes while somebody listens)
+    let there = 0;
+    for (let i = 0; i < 10 && there < max; i++) { // (in steps: on a busy start the list comes late)
+      await new Promise((r) => setTimeout(r, 180));
+      there = this.room.peers().filter((p) => !p.sameTab && p.kind === 'viewer' && Array.isArray(p.presence?.s)).length;
+    }
+    if (there < max) return;
+    const r = this.room; this.room = null; await r.leave().catch(() => {});
+    throw Object.assign(new Error('the room is full'), { code: 'full' });
+  }
+  // (1.8) Among strangers: no rude names
+  _nm(s) { const n = cleanName(s); return this.open && rude(n) ? 'Titan' : n; }
+  get label() { return this.open ? 'Public room' : `Room "${this.roomName}"`; }
+  // (1.8) what can be voted for here
+  options(k) {
+    const o = VOTE_OPTIONS[k], O = this.open; if (!O) return o;
+    return k === 'mode' ? (O.modes.length > 1 ? [...O.modes, '?'] : O.modes) : k === 'bots' ? o.filter((x) => x !== 'off') : o;
   }
 
   async leave() {
@@ -744,7 +779,7 @@ export class Net {
         let pr = this.botProxies.get(key);
         if (!pr) {
           if (!meta) continue; // a new bot: it shows up once its name comes round
-          const actor = new Actor(this.game, { id: 200 + this.botProxies.size, name: cleanName(meta[0]), color: /^#[0-9a-f]{6}$/i.test(meta[1]) ? meta[1] : '#f2f2f2', isBot: false });
+          const actor = new Actor(this.game, { id: 200 + this.botProxies.size, name: this._nm(meta[0]), color: /^#[0-9a-f]{6}$/i.test(meta[1]) ? meta[1] : '#f2f2f2', isBot: false });
           actor.isRemote = true; actor.isBotProxy = true; actor.gliding = false;
           actor.applySkin(safeId(meta[2]) || 'chef');
           pr = { actor, lastSeq: 0, presence: null, recvAt: this.game.time, target: new THREE.Vector3(), netVel: new THREE.Vector3(), throws: [] };
@@ -753,7 +788,7 @@ export class Net {
         }
         seen.add(key);
         if (meta) {
-          pr.actor.name = cleanName(meta[0]);
+          pr.actor.name = this._nm(meta[0]);
           if (/^#[0-9a-f]{6}$/i.test(meta[1])) pr.actor.ownColor = meta[1];
           if (safeId(meta[2]) && meta[2] !== pr.actor.skinId) pr.actor.applySkin(meta[2]);
         }
@@ -775,7 +810,7 @@ export class Net {
 
   _add(peer, pres) {
     const game = this.game;
-    const actor = new Actor(game, { id: 100 + this.proxies.size, name: cleanName(pres.n), color: /^#[0-9a-f]{6}$/i.test(pres.c) ? pres.c : '#f2f2f2', isBot: false });
+    const actor = new Actor(game, { id: 100 + this.proxies.size, name: this._nm(pres.n), color: /^#[0-9a-f]{6}$/i.test(pres.c) ? pres.c : '#f2f2f2', isBot: false });
     actor.isRemote = true;
     actor.gliding = false;
     actor.applySkin(safeId(pres.k) || 'chef'); // unknown ids fall back to the chef
@@ -805,7 +840,7 @@ export class Net {
     pr.presence = pres;
     pr.ready = pres.w !== 0; // wants to play (older games always did)
     pr.watching = pres.hl === 1; // (0.38) watching the round's highlight reel (the next round waits for them)
-    pr.actor.name = cleanName(pres.n);
+    pr.actor.name = this._nm(pres.n);
     this._checkVersion(pr, pres.v);
     if (/^#[0-9a-f]{6}$/i.test(pres.c)) pr.actor.ownColor = pres.c;
     pr.potMenu = typeof pres.pm === 'string' && pres.pm.length <= 5 ? [...pres.pm].map((c) => FOOD_IDS[parseInt(c, 36)]).filter(Boolean) : null;
@@ -924,6 +959,7 @@ export class Net {
     }
     let a = pr.actor;
     if (CAKE_EVENTS.has(type)) { if (game.arena.cakeMode) game.arena.cake.link.hear(pr, type, d, peer); else if (game.arena.crumbMode) game.arena.crumb.hear(pr, type, d, peer); return; } // (1.6.1)
+    if (type === 'ch' && this.open && !this.phrases?.has(cleanChat(d[0]))) return; // (1.8)
     if (type === 'ch') { // (0.68) a chat message (plain text, at most 5 every 4 s from one player)
       const t = cleanChat(d[0]), now = this.game.time;
       pr.chatTimes = (pr.chatTimes || []).filter((x) => now - x < 4);

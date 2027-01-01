@@ -63,6 +63,16 @@ You play one Tiny Titan against 11 bots across the whole Grand Kitchen. You drop
 
 ## Run it
 
+**Version 1.8: Play now, online with anyone** (`src/p2p.js`, `src/net.js`, `src/game.js`, `src/main.js`)
+
+- **Play online > Play now** puts you in a public room: no code, no lobby, straight into the match with the foods you picked last (random ones if none). Any mode (8 to a room; everyone votes after a round), Save the Cake or Last Crumb (4 to a room).
+- **Rooms** have names every game knows: `open.<NET_VERSION>.<any|cake|crumb>.<number>` (`openName`, `OPEN`). You get the lowest number with room, so people end up together. No server of our own: as in friend rooms, one player's browser is the middle of the room; it turns newcomers away when full (`{t:'full'}`), and a room whose host can't be reached is skipped. In a claude.ai room the newcomer counts who is there.
+- **Coming in late:** you take over from a bot in the middle of the match (`swapBot`, `_makeWay`), while two or more are left and the soap leaves room. Last Crumb: between rounds; Save the Cake: any time there's a place.
+- **After a round:** the usual vote. In the lobby nobody can hold the others up: it starts after 20 s, or as soon as everyone is ready.
+- **Among strangers:** only the ready-made messages (sent and received), rude names show as "Titan", a made-up name if you leave yours empty. Players' devices connect to each other directly, as in every peer-to-peer room, so they can technically see each other's internet address; the screen says that they connect directly.
+- **Gone for a while:** a game asleep in another tab would hold everyone up, so you leave the room (the host after 5 s, others after 20 s) and go back into one when you return. 3 minutes without touching anything: you leave too.
+- Checked with a matchmaking server on the same computer and with the pretend room: 2 to 5 players, full rooms, late joins, the host leaving, the vote, friend rooms by code. Not yet with real players over the internet. Two people joining a claude.ai room at the same moment can put one too many in it: they watch until there's a place. `NET_VERSION` 92.
+
 **Version 1.7.1:** the Alt button of the touch controls is bigger (64 px, was 54; 60, was 50, on a phone held upright), round the same middle, and every label fits in it. Nothing else moved.
 
 **World board, built and switched off** (`src/board.js`, `src/boardui.js`, `leaderboard/`)

@@ -109,6 +109,7 @@ class P2PRoom {
     this.hubSeen = 0;
     this.ok = false; this.closed = false;
     this.snap = this._snapshot();
+    this.max = 0; this.back = false; // (1.8) a public room: how many fit; have I been in?
     this.sweep = setInterval(() => this._sweep(), 1000); // also the keep-alive both ways
     this.low = false; this.held = []; // (0.45) Low internet; when updates were held back
     this.pump = setInterval(() => this._flush(), LOW_EVERY / 2);
@@ -193,8 +194,9 @@ class P2PRoom {
       this.tries++;
       this.onTry?.(this.tries);
       const r = await this._attempt();
-      if (r === 'ok') return;
-      if (performance.now() > until) {
+      if (r === 'ok') { this.back = true; return; }
+      if (r === 'full') throw Object.assign(new Error('the room is full'), { code: 'full' });
+      if (performance.now() > until || (this.max && this.triedHub && performance.now() > until - timeoutMs + 7000)) { // (1.8: a public room whose host can't be reached: on to the next one)
         throw Object.assign(new Error(this.triedHub ? 'could not connect to the room\'s host' : 'the peer-to-peer service is unreachable'), { code: this.triedHub ? 'p2p_host' : 'p2p_server' });
       }
       await wait(r === 'fatal' ? Math.min(4000, 700 * this.tries) : 300 + Math.random() * 700); // (a failed try: a little longer before the next)
@@ -247,18 +249,26 @@ class P2PRoom {
     }
     this.triedHub = true;
     return new Promise((resolve) => {
-      const c = this.client.connect(this.hubId, { reliable: false, serialization: 'json' });
-      const t = setTimeout(() => { c.close(); resolve('retry'); }, 8000); // (a line through a relay takes a few seconds)
+      const c = this.client.connect(this.hubId, { reliable: false, serialization: 'json', metadata: { new: this.back ? 0 : 1 } });
+      let first = !!this.max && !this.back; // (1.8) a public room: the first thing the hub says is whether there's room
+      const t = setTimeout(() => { if (first && this.conn === c) { this.conn = null; this._setOk(false); } c.close(); resolve('retry'); }, 8000); // (a line through a relay takes a few seconds)
       c.on('open', () => {
-        clearTimeout(t);
-        this.conn = c; this.missing = null; this.hubSeen = Date.now(); this._setOk(true);
+        if (!first) clearTimeout(t);
+        this.conn = c; this.missing = null; this.hubSeen = Date.now(); if (!first) this._setOk(true);
         for (const h of this.others.values()) h.kn.clear(); // (0.53) a new line: its updates are numbered afresh
-        this._send(c, this.me, this.self, true);
-        resolve('ok');
+        if (!first) { this._send(c, this.me, this.self, true); resolve('ok'); }
       });
-      c.on('data', (m) => this._fromHub(m));
-      c.on('close', () => this._hubGone(c));
-      c.on('error', (e) => { if (!harmless(e)) this._hubGone(c); });
+      c.on('data', (m) => {
+        if (first && this.conn === c) {
+          clearTimeout(t); first = false;
+          if (m?.t === 'full') { this.conn = null; c.close(); resolve('full'); return; }
+          this.back = true; this._setOk(true); this._send(c, this.me, this.self, true); resolve('ok');
+        }
+        this._fromHub(m);
+      });
+      const gone = () => { if (first) { if (this.conn === c) this.conn = null; clearTimeout(t); resolve('retry'); } else this._hubGone(c); };
+      c.on('close', gone);
+      c.on('error', (e) => { if (!harmless(e)) gone(); });
       this.missing = () => { clearTimeout(t); this.missing = null; resolve('retry'); };
     });
   }
@@ -296,6 +306,11 @@ class P2PRoom {
   }
   // (hub) a player connects: tell them about everyone, then pass on what they send.
   _accept(c) {
+    if (this.max && c.metadata?.new === 1 && this.heard.size + 1 >= this.max) { // (1.8) a full public room (not for someone coming back after the hub changed)
+      c.on('open', () => { try { c.send({ t: 'full' }); } catch { /* they'll give up by themselves */ } });
+      setTimeout(() => { try { c.close(); } catch { /* gone already */ } }, 2500);
+      return;
+    }
     c.on('open', () => {
       // everyone in the room so far, one message each (all in one could pass the size limit)
       this._send(c, this.me, this.self, true);
@@ -384,8 +399,9 @@ class P2PRoom {
 export function p2pLobby(opts = {}) {
   return {
     kind: 'p2p',
-    async join(name, onTry = null) {
+    async join(name, onTry = null, max = 0) {
       const room = new P2PRoom(name, opts);
+      room.max = max; // (1.8)
       room.onTry = onTry; // (0.82: each try, for the "still connecting" note)
       try { await room.start(); } catch (e) { await room.leave(); throw e; }
       return room;

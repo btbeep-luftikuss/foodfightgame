@@ -21,7 +21,7 @@ import { TITANS } from './game.js';
 import { BOT_LEVELS } from './bots.js';
 import { MAPS } from './world.js';
 import { TEAMS, TEAM_LABEL, teamCount, cleanSize } from './teams.js';
-import { Net, roomAvailable, cleanRoom, netPref, setNetPref, VOTE_OPTIONS } from './net.js';
+import { Net, OPEN, openName, openOf, roomAvailable, cleanRoom, netPref, setNetPref, VOTE_OPTIONS } from './net.js';
 import { Sandbox } from './sandbox.js';
 import { colliders, solidAt, groundHeight, raycastWorld, table, __rayOne } from './core.js';
 
@@ -1053,8 +1053,8 @@ async function boot() {
     else note = 'A round is on: you drop in at the next one (watch until then).';
     if ($('lo-note').textContent !== note) $('lo-note').textContent = note;
     const btn = $('lo-ready');
-    btn.disabled = left > 0;
-    const label = left > 0 ? `Pick ${left} more food${left > 1 ? 's' : ''}` : lobby ? (net.ready ? 'Ready ✓ (press to wait)' : 'Ready') : game.joinableNow() ? 'Drop in' : game.player?.alive ? 'Save picks' : 'Ready';
+    const any = left > 0 && lobby && !!net.open; btn.disabled = left > 0 && !any; // (1.8: a public room: no foods picked: random ones)
+    const label = any ? (net.ready ? 'Ready ✓ (press to wait)' : 'Ready (random foods)') : left > 0 ? `Pick ${left} more food${left > 1 ? 's' : ''}` : lobby ? (net.ready ? 'Ready ✓ (press to wait)' : 'Ready') : game.joinableNow() ? 'Drop in' : game.player?.alive ? 'Save picks' : 'Ready';
     if (btn.textContent !== label) btn.textContent = label;
   }
   // Online: pick your team (players who picked are listed; bots fill the empty places).
@@ -1089,18 +1089,18 @@ async function boot() {
   }
   $('lo-ready').addEventListener('click', () => {
     const net = game.net;
-    if (!net || (!crumbCard() && !myFoods(onCard()))) return;
+    if (!net || (!crumbCard() && !myFoods(onCard()) && !(net.open && net.inLobby()))) return;
     if (net.inLobby()) { // (0.68) in the lobby: ready, or not (the card stays open: vote, chat, wait for the rest)
-      giveNet(); net.ready = !net.ready;
+      giveNet(); net.ready = !net.ready; net.watching = false;
       renderLoadout();
       return;
     }
-    giveNet(); net.ready = true;
+    giveNet(); net.ready = true; net.watching = false;
     loadout.hidden = true;
     game.joinNow(); // in a young round, drop in right away
     if (game.player?.alive && !input.isTouch) input.requestLock(true);
   });
-  $('lo-watch').addEventListener('click', () => { if (game.net) game.net.ready = false; loadout.hidden = true; });
+  $('lo-watch').addEventListener('click', () => { if (game.net) { game.net.ready = false; game.net.watching = true; } loadout.hidden = true; });
 
   // (0.68) The room lobby: who's here, the votes on the game, the chat; the host starts the match (or it
   // starts by itself once everyone's ready) and can take everyone back to the lobby.
@@ -1118,12 +1118,13 @@ async function boot() {
     if (!net) return;
     const lobby = net.inLobby(), next = net.nextSettings(), counts = net.voteCounts(), people = net.people();
     const ready = people.filter((p) => p.ready).length, cd = net.countdown();
-    const title = lobby ? 'Room lobby' : 'Your loadout';
+    const open = !!net.open; loadout.classList.toggle('open-room', open); // (1.8: a public room: no code, ready-made messages only)
+    const title = lobby ? (open ? 'Public room' : 'Room lobby') : 'Your loadout';
     if ($('lo-title').textContent !== title) $('lo-title').textContent = title;
     const waiting = people.filter((p) => !p.ready).map((p) => (p.me ? 'you' : p.name)), why = net.countdownWhy();
     const wait = waiting.length ? ` · waiting for ${waiting.slice(0, 3).join(', ')}${waiting.length > 3 ? ` and ${waiting.length - 3} more` : ''}` : '';
     const st = lobby
-      ? (cd != null ? `${why === 3 ? 'The host started it' : why === 2 ? 'Most of you are ready' : 'Everyone is ready!'} · starting in ${Math.ceil(cd)}…${why === 2 ? wait : ''}`
+      ? (cd != null ? `${why === 3 ? 'The host started it' : why === 2 ? (open ? 'Vote now' : 'Most of you are ready') : 'Everyone is ready!'} · starting in ${Math.ceil(cd)}…${why !== 2 ? '' : open ? ' or as soon as everyone is ready' : wait}`
         : `${ready} of ${people.length} ready${wait} · it starts when everyone is ready${people.length >= 3 ? ' (30 s once most are)' : ''}${net.isHost ? ', or press Start' : ''}`)
       : `Match on · round ${Math.max(1, (game.round?.id ?? 0) + 1)} · after every round you vote: play again, or back here for a new vote`;
     if ($('lo-code').textContent !== net.roomName) $('lo-code').textContent = net.roomName;
@@ -1137,7 +1138,7 @@ async function boot() {
     }).join('');
     if ($('lo-players').innerHTML !== ph) $('lo-players').innerHTML = ph;
     const fixedTeams = FIXED_TEAMS.has(next.mode), few = CREW[next.mode]; // (1.3.2: no vote on teams there) (a surprise mode: the size you vote for, where it applies)
-    const vh = Object.entries(VOTE_OPTIONS).filter(([k]) => (k !== 'team' || !fixedTeams || few) && (k !== 'bots' || !few || next.mode === 'crumb')).map(([k, opts]) => `<div class="lo-vrow"><span>${few && k === 'team' ? (next.mode === 'crumb' ? 'Players' : 'Crew') : VOTE_TITLE[k]}</span><div>${opts.filter((o) => !few || k !== 'team' || o >= few[0]).map((o) => {
+    const vh = Object.keys(VOTE_OPTIONS).map((k) => [k, net.options(k)]).filter(([k, o]) => (k !== 'mode' || o.length > 1) && (k !== 'team' || !fixedTeams || few) && (k !== 'bots' || !few || next.mode === 'crumb')).map(([k, opts]) => `<div class="lo-vrow"><span>${few && k === 'team' ? (next.mode === 'crumb' ? 'Players' : 'Crew') : VOTE_TITLE[k]}</span><div>${opts.filter((o) => !few || k !== 'team' || o >= few[0]).map((o) => {
       const n = counts[k][o] || 0, off = k === 'team' && next.mode === 'pots' && o === 1;
       return `<button type="button" data-vk="${k}" data-vv="${o}" aria-pressed="${net.votes[k] === o}" class="${next[k] === o ? 'win' : ''}"${off ? ' disabled' : ''}>${few && k === 'team' ? CREW_LABEL[o] : VOTE_LABEL[k][o]}${n ? `<b>${n}</b>` : ''}</button>`;
     }).join('')}</div></div>`).join('');
@@ -1225,7 +1226,7 @@ async function boot() {
   chatbar.addEventListener('submit', (e) => { e.preventDefault(); sendChat(chatIn); closeChat(); });
   for (const el of [chatIn, $('lo-chatin')]) el.addEventListener('keydown', (e) => { e.stopPropagation(); if (e.code === 'Escape' && el === chatIn) closeChat(); }); // (the keys are for the text, not the game)
   addEventListener('keydown', (e) => {
-    if (e.code !== 'Enter' || !playing || !game.online || !chatbar.hidden || !loadout.hidden || !pause.hidden || !victory.hidden || game.highlights.playing || input.isTouch) return;
+    if (e.code !== 'Enter' || !playing || !game.online || !chatbar.hidden || !loadout.hidden || !pause.hidden || !victory.hidden || game.highlights.playing || input.isTouch || game.net?.open) return;
     e.preventDefault();
     input.keys.clear(); input.lmb = false;
     chatbar.hidden = false; chatIn.value = ''; chatIn.focus();
@@ -1253,9 +1254,10 @@ async function boot() {
     if (link) { const a = document.createElement('a'); a.href = link; a.target = '_blank'; a.rel = 'noopener'; a.textContent = link.replace(/^https:\/\//, '').replace(/\/$/, ''); status.append(' ', a); }
   };
   const onlineHelp = () => {
-    const how = 'Everyone who types the same room code meets in its lobby: vote on the mode, map, teams and bots, pick your team and food, chat and ready up. Copy the invite from the lobby to bring friends. After every round you vote: play again, or a new vote.';
-    if (onClaude()) say('', `${how} Here on claude.ai, online play is for people signed in to claude.ai whom you have shared the game with. To play with anyone else, everyone opens the public game page:`, PUBLIC_URL);
-    else say('', `${how} To invite friends, send them this page's link and your room code; nobody needs to sign in.`);
+    const how = onClaude() ? 'Play now: a room with whoever else is playing.' : 'Play now: players from anywhere. They see your name and a few ready-made messages. Online, players\' devices connect to each other directly.'; // (1.8)
+    const how2 = 'With friends: everyone who types the same room code meets in its lobby, votes on the game, chats and readies up.';
+    if (onClaude()) say('', `${how} ${how2} Here on claude.ai, online play is for people signed in to claude.ai whom you have shared the game with. To play with anyone else, everyone opens the public game page:`, PUBLIC_URL);
+    else say('', `${how} ${how2} To invite them, press Copy invite in the lobby; nobody needs to sign in.`);
   };
   const nameMe = () => { let n = ''; try { n = localStorage.getItem(key('tt-nick')) || ''; } catch { /* storage blocked */ } $('nick').value = n || account.name(); };
   nameMe();
@@ -1263,6 +1265,7 @@ async function boot() {
   const CODE_A = ['spicy', 'crispy', 'soggy', 'zesty', 'sticky', 'saucy', 'fizzy', 'sneaky', 'jolly', 'mighty', 'tiny', 'grumpy', 'sizzling', 'frosty', 'bouncy', 'cheesy'];
   const CODE_B = ['tomato', 'carrot', 'banana', 'pickle', 'muffin', 'waffle', 'noodle', 'dumpling', 'pretzel', 'taco', 'melon', 'pancake', 'nacho', 'biscuit', 'cookie', 'grape'];
   const pickOf = (a) => a[(Math.random() * a.length) | 0];
+  const PHRASES = new Set([...[...$('lo-quick').children].map((b) => b.textContent), 'GG! 🍅']); // (1.8: all there is to say in a public room)
   $('online-create').addEventListener('click', () => {
     $('roomcode').value = `${pickOf(CODE_A)}-${pickOf(CODE_B)}-${10 + ((Math.random() * 90) | 0)}`;
     $('online').requestSubmit();
@@ -1274,24 +1277,62 @@ async function boot() {
     showScreen('online');
     setTimeout(() => { say('', `You're invited to room "${invited}": type your name and press Join room.`); $('nick').focus(); }, 0);
   }
+  // (1.8) Play now: a public room. Not a room full of the same people every time: the lowest number with room for me; the
+  // first one there opens it, bots fill it up, and whoever comes later takes over from a bot.
+  let openKind = 'any', away = '', lastAct = performance.now();
+  for (const b of $('open-kind').children) b.addEventListener('click', () => { openKind = b.dataset.k; for (const x of $('open-kind').children) x.setAttribute('aria-pressed', String(x === b)); });
+  async function findOpen(connect, kind) {
+    let bad = 0;
+    for (let n = 1, full = 0; n < 200; n += full > 4 ? 1 + ((Math.random() * 4) | 0) : 1) {
+      try { return await connect(openName(kind, n)); } catch (e) {
+        if (e?.code === 'full') { full++; continue; }
+        if (e?.code === 'p2p_host' && ++bad < 4) continue; // (its host can't be reached from here: the next one)
+        throw e;
+      }
+    }
+    throw Object.assign(new Error('no room'), { code: 'p2p_server' });
+  }
+  $('open-go').addEventListener('click', () => { $('online').dataset.open = openKind; $('online').requestSubmit(); });
+  // Away from a public room, you leave it: a game that sleeps in another tab would hold everyone up (the host's most of
+  // all). Back again: straight into a room.
+  const stepOut = async (text, back) => { const k = game.net.open.kind; away = back ? k : ''; await toMenu(); showScreen('online'); say('', text); if (back && !document.hidden) comeBack(); };
+  const comeBack = () => { if (!away || playing || menu.hidden) return; const k = away; away = ''; $('online').dataset.open = k; $('online').requestSubmit(); };
+  let hideT = 0;
+  document.addEventListener('visibilitychange', () => {
+    clearTimeout(hideT);
+    if (!document.hidden) { lastAct = performance.now(); comeBack(); return; }
+    if (playing && game.net?.open) hideT = setTimeout(() => { if (document.hidden && playing && game.net?.open) stepOut('You were away, so you left the public room.', true); }, game.net.isHost ? 5000 : 20000);
+  });
+  for (const t of ['pointerdown', 'pointermove', 'keydown', 'touchstart', 'touchmove', 'wheel']) addEventListener(t, () => { lastAct = performance.now(); }, { passive: true, capture: true });
+  setInterval(() => { if (playing && game.net?.open && performance.now() - lastAct > 180000) stepOut('You were away for 3 minutes, so you left the public room. Press Play now to go back in.', false); }, 5000);
+
   $('online').addEventListener('submit', async (e) => {
     e.preventDefault();
     sfx.unlock();
+    const pub = $('online').dataset.open || ''; delete $('online').dataset.open; // (1.8)
     const btn = $('online-join');
-    btn.disabled = true;
-    say('', 'Connecting…');
+    if (btn.disabled) return;
+    btn.disabled = $('open-go').disabled = $('online-create').disabled = true;
+    say('', pub ? 'Finding a room…' : 'Connecting…');
     const slow = setTimeout(() => { if (btn.disabled) say('', 'Still connecting… (finding the room can take up to half a minute)'); }, 4000);
     const lobby = await roomAvailable();
     lobby.onTry = (n) => { if (n > 1) say('', `Still connecting… (try ${n}: the free matchmaking server can be slow; this can take up to half a minute)`); }; // (0.82)
-    const code = cleanRoom($('roomcode').value);
+    let code = cleanRoom($('roomcode').value);
     try {
-      const net = new Net(game);
-      const nick = $('nick').value || 'Titan';
+      let net = null;
+      const typed = $('nick').value.trim(), cap = (s) => s[0].toUpperCase() + s.slice(1);
+      const nick = typed || (pub || openOf(code) ? `${cap(pickOf(CODE_A.filter((w) => w.length < 7)))} ${cap(pickOf(CODE_B))}`.slice(0, 16) : 'Titan'); // (1.8: a made-up name among strangers)
       // what I'd host with (if the room has no host yet); joiners take the room's settings
-      await net.connect(lobby, code, nick, { map: mapId, mode: selMode, team: CREW[selMode] ? crew[selMode] : teamSize, bots: onlineBots, loadout: myFoods(stack), chefFoods: myFoods(chef), utensil: chefUtensil || null });
+      const gone = () => playing || menu.hidden || document.querySelector('.screen[data-screen="online"]')?.hidden;
+      const connect = async (name) => {
+        if (gone()) throw Object.assign(new Error('went elsewhere'), { code: 'gone' });
+        net = new Net(game); net.phrases = PHRASES; code = name;
+      await net.connect(lobby, name, nick, { map: mapId, mode: selMode, team: CREW[selMode] ? crew[selMode] : teamSize, bots: onlineBots, loadout: myFoods(stack), chefFoods: myFoods(chef), utensil: chefUtensil || null });
+      };
+      if (pub) await findOpen(connect, OPEN[pub] ? pub : 'any'); else await connect(code);
       // (0.86) gave up waiting and went elsewhere (back to the menu, a match vs bots): don't pull them into the room now
       if (playing || menu.hidden || document.querySelector('.screen[data-screen="online"]')?.hidden) { net.leave().catch(() => {}); return; }
-      try { localStorage.setItem(key('tt-nick'), nick); } catch { /* storage blocked */ }
+      if (typed || !net.open) try { localStorage.setItem(key('tt-nick'), nick); } catch { /* storage blocked */ }
       game.startOnline(net);
       net.onChat = (m) => { // (0.68) chat: in the lobby card, else in the feed
         if (!loadout.hidden) renderChat();
@@ -1299,17 +1340,20 @@ async function boot() {
       };
       chatShown = -1;
       onlineHelp();
-      game.hud.toast(`Joined room "${code}"`);
-      enterPlay(false);
-      openLoadout(); // pick foods and a utensil (or spectate)
+      if (!net.open) game.hud.toast(`Joined room "${code}"`);
+      enterPlay(false); lastAct = performance.now();
+      if (net.open) { giveNet(); net.ready = true; loadout.hidden = true; if (!input.isTouch) input.requestLock(true); } // (1.8: nothing to fill in: straight into the game, with the foods picked last)
+      else openLoadout(); // pick foods and a utensil (or spectate)
     } catch (err) {
-      const why = err && err.code;
+      const why = err && err.code; if (why === 'gone') return;
       console.warn('[online] could not join:', why, err && err.message);
       if (why === 'claude_room') say('err', 'This claude.ai page lets only people who are signed in to claude.ai, and whom the game is shared with, play online. Anyone can play together on the public game page:', PUBLIC_URL);
       else if (why === 'p2p_server') say('err', "Couldn't reach the free matchmaking server after half a minute of trying. It may be busy (wait a minute and press Join again), or this network blocks it: school and work networks often do. Then try another network, like a phone hotspot.");
+      else if (why === 'full') say('err', 'That public room is full. Press Play now: you get one with room.');
+      else if (why === 'p2p_host' && pub) say('err', "Couldn't link up with the players in the public rooms. School and work networks often block that: try another network, like a phone hotspot.");
       else if (why === 'p2p_host') say('err', `Found room "${code}" but couldn't link up with the player hosting it. If they just left or reloaded, wait 30 seconds and press Join again (or pick a new room code); school and work networks can also block the link between players.`);
       else say('err', `Couldn't join that room (${why || (err && err.message) || 'unknown error'}). Wait a moment and try again.`);
-    } finally { clearTimeout(slow); btn.disabled = false; }
+    } finally { clearTimeout(slow); btn.disabled = $('open-go').disabled = $('online-create').disabled = false; }
   });
   $('spectate').addEventListener('click', () => { end.hidden = true; });
   $('resume').addEventListener('click', () => { pause.hidden = true; game.paused = false; if (!input.isTouch && !game.spectator.active) input.requestLock(true); });
@@ -1643,6 +1687,7 @@ async function boot() {
       return;
     }
     if (type === 'joined') { loadout.hidden = true; showTouch(); return; } // online: dropped into a round (0.82: the touch controls back, whatever hid them)
+    if (type === 'autoready') { giveNet(); loadout.hidden = true; return; } // (1.8)
     if (type === 'lobby') { end.hidden = true; hideVictory(); openLoadout(); return; } // (0.68) the room went back to its lobby
     if (!playing || !game.player) {
       const n = game.matchNo; if (type === 'over') setTimeout(() => { if (!playing && game.matchNo === n) game.newMatch(false); }, 5000);

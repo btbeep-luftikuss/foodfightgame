@@ -750,6 +750,8 @@ body { background: radial-gradient(120% 90% at 70% 40%, #f7e3bf 0, #dcae7c 55%, 
 .lo-quick button { padding: 3px 8px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.06); color: var(--paper); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
 .lo-quick button:hover { border-color: var(--butter); }
 .lo-players li.wait .nm { color: var(--butter); }
+.open-box { display: grid; gap: 8px; justify-items: start; padding: 12px; border-radius: 14px; border: 2px solid var(--butter); background: var(--ink); } .open-box .btn { width: 100%; font-size: 22px; } .open-box .botlevel { width: 100%; display: grid; grid-template-columns: 1fr 1.3fr 1.1fr; } .open-box .botlevel button { padding: 8px 2px; } .open-box p { margin: 0; font-size: 13px; color: var(--paper-dim); } .online h3.sub { margin: 4px 0 0; } /* (1.8) */
+.open-room .lo-code span, .open-room #lo-code, .open-room .lo-chatform, .open-room .lo-chatbox .lo-h span { display: none; }
 .online-more { margin: 2px 0 6px; }
 .online-more summary { cursor: pointer; font-weight: 800; color: var(--paper); }
 .online-more summary span { font-weight: 500; color: var(--paper-dim); font-size: 13px; }
@@ -1334,7 +1336,7 @@ body.reeling #hud, body.reeling #touch, body.reeling #end, body.reeling #pause {
   <div class="menu-panel">
     <!-- home -->
     <div class="screen" data-screen="home">
-      <p class="eyebrow">Prototype 1.7.1 · Last Crumb: a battle for 2 to 4</p>
+      <p class="eyebrow">Prototype 1.8 · Play now: online with anyone</p>
       <div class="title-row">
         <h1 class="title"><span class="big">Tiny Titans</span><span class="small">Food Fight</span></h1>
         <div class="perks"><button id="gift-chip" class="giftchip" type="button" hidden>🎁 Gift</button><button id="home-level" class="lvchip" type="button" data-go="locker" title="Your level: every coin you earn counts"></button></div>
@@ -1347,7 +1349,7 @@ body.reeling #hud, body.reeling #touch, body.reeling #end, body.reeling #pause {
       <nav class="homenav" aria-label="Main menu">
         <button id="quick" class="navbtn main quick" type="button"><b>PLAY</b><span id="quick-what">Classic · Kitchen · Solo</span></button>
         <button id="play" class="navbtn" type="button" data-go="play"><b>Choose mode</b><span>8 modes, 3 maps, teams, bots</span></button>
-        <button id="online-open" class="navbtn" type="button" data-go="online"><b>Play online</b><span>With friends, by code</span></button>
+        <button id="online-open" class="navbtn" type="button" data-go="online"><b>Play online</b><span>Anyone, or friends by code</span></button>
         <button id="locker-open" class="navbtn" type="button" data-go="locker"><b>Locker</b><span>Pick your skin</span><em id="home-coins" class="coinpill"></em></button>
         <button id="gfx-open" class="navbtn" type="button" data-go="settings"><b>Settings</b><span>Controls, graphics, music</span></button>
         <button id="test-open" class="navbtn" type="button"><b>Test World</b><span>Try any food or utensil</span></button>
@@ -1458,6 +1460,9 @@ body.reeling #hud, body.reeling #touch, body.reeling #end, body.reeling #pause {
       <header class="scr-head"><button class="back" type="button" data-go="home" aria-label="Back to the main menu">‹ Back</button><h2>Play online</h2></header>
       <form id="online" class="online">
         <label for="nick">Your name<input id="nick" maxlength="16" autocomplete="nickname" value=""></label>
+        <div class="open-box"><button id="open-go" class="btn" type="button">Play now</button><p>Puts you in a public room right away. Bots fill it up until more people come.</p>
+          <div id="open-kind" class="botlevel" role="group" aria-label="What to play"><button type="button" data-k="any" aria-pressed="true">Any mode</button><button type="button" data-k="cake" aria-pressed="false">Save the Cake</button><button type="button" data-k="crumb" aria-pressed="false">Last Crumb</button></div></div>
+        <h3 class="sub">Or with friends</h3>
         <label for="roomcode">Room code (friends type the same one)<input id="roomcode" maxlength="40" value="kitchen" autocapitalize="off" spellcheck="false"></label>
         <div class="row"><button id="online-join" class="btn" type="submit">Join room</button><button id="online-create" class="btn ghost" type="button" title="A new room with a fresh code: invite your friends from its lobby">Create a new room</button></div>
         <details id="online-more" class="online-more"><summary>Starting settings <span>(optional: everyone votes in the room's lobby)</span></summary><div id="online-settings"></div></details>
@@ -1608,7 +1613,7 @@ body.reeling #hud, body.reeling #touch, body.reeling #end, body.reeling #pause {
         <p class="lo-h"><b>Chat</b><span>press Enter to chat in a match too</span></p>
         <ul id="lo-chat" class="lo-chat" aria-live="polite"></ul>
         <form id="lo-chatform" class="lo-chatform" autocomplete="off"><input id="lo-chatin" maxlength="140" placeholder="Say something…" aria-label="Chat message"><button class="btn small" type="submit">Send</button></form>
-        <div id="lo-quick" class="lo-quick" role="group" aria-label="Quick chat"><button type="button">👋 Hi!</button><button type="button">✅ Ready!</button><button type="button">⏳ Wait for me</button><button type="button">🔥 Let's go!</button><button type="button">🍅 Food fight!</button><button type="button">😂</button></div>
+        <div id="lo-quick" class="lo-quick" role="group" aria-label="Quick chat"><button type="button">👋 Hi!</button><button type="button">👍 Nice one!</button><button type="button">🎉 Well played!</button><button type="button">✅ Ready!</button><button type="button">⏳ Wait for me</button><button type="button">🔥 Let's go!</button><button type="button">🍅 Food fight!</button><button type="button">😂</button></div>
       </div>
     </div>
     <div id="lo-teams-row" class="teampick-row" hidden>
