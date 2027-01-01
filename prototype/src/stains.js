@@ -135,7 +135,7 @@ export class Stains {
   // what isn't a surface (unlit see-through glows).
   _collect(scene) {
     scene.updateMatrixWorld(true);
-    const jobs = [], nm = new THREE.Matrix3(), IM = new THREE.Matrix4(); let total = 0;
+    const jobs = [], IM = new THREE.Matrix4(); let total = 0;
     const out = (o) => { for (let p = o; p && p !== scene; p = p.parent) if (p.userData.dyn || p.userData.noStain || !p.visible) return true; return false; };
     const add = (o, mw) => {
       const g = o.geometry, pos = g?.attributes.position, nor = g?.attributes.normal;
@@ -156,7 +156,20 @@ export class Stains {
       }
       add(o, o.matrixWorld);
     });
-    const P = this.P = new Float32Array(total * 3), N = this.N = new Float32Array(total * 3); let at = 0;
+    this.cells = new Map(); this._lay(jobs, total);
+    this.own = this.count; this.extra = false; // (1.9: what extend() adds comes after these)
+  }
+  // (1.9) More scenery, which may come and go (the table's leaves): splats stick to it only while `extra` is on.
+  extend(meshes) {
+    const jobs = []; let total = 0;
+    for (const o of meshes) { const g = o.geometry; if (o.userData.noStain) continue; const n = g.index ? g.index.count : g.attributes.position.count; jobs.push([g.attributes.position, g.attributes.normal, g.index, n, o.matrixWorld]); total += n; }
+    this._lay(jobs, total); this.stamp = new Uint32Array(this.count); this.stampN = 0;
+  }
+  // The triangles of these, after those there are, into the grid.
+  _lay(jobs, total) {
+    const nm = new THREE.Matrix3(), P0 = this.P, N0 = this.N, F0 = this.F, had = P0 ? this.count : 0;
+    const P = this.P = new Float32Array(had * 9 + total * 3), N = this.N = new Float32Array(had * 9 + total * 3); let at = had * 9;
+    if (had) { P.set(P0); N.set(N0); }
     for (const [pos, nor, idx, n, mw] of jobs) {
       const e = mw.elements, q = nm.getNormalMatrix(mw).elements;
       for (let i = 0; i < n; i++, at += 3) {
@@ -166,10 +179,10 @@ export class Stains {
         N[at] = u / l; N[at + 1] = v / l; N[at + 2] = w / l;
       }
     }
-    this.count = total / 3;
-    const F = this.F = new Float32Array(this.count * 3); // face normals
+    this.count = had + total / 3;
+    const F = this.F = new Float32Array(this.count * 3); if (had) F.set(F0); // face normals
     const cells = new Map();
-    for (let t = 0; t < this.count; t++) {
+    for (let t = had; t < this.count; t++) {
       const o = t * 9, ax = P[o], ay = P[o + 1], az = P[o + 2], bx = P[o + 3], by = P[o + 4], bz = P[o + 5], cx = P[o + 6], cy = P[o + 7], cz = P[o + 8];
       const ux = bx - ax, uy = by - ay, uz = bz - az, vx = cx - ax, vy = cy - ay, vz = cz - az, fx = uy * vz - uz * vy, fy = uz * vx - ux * vz, fz = ux * vy - uy * vx, l = Math.sqrt(fx * fx + fy * fy + fz * fz);
       if (l < 1e-8) continue; // degenerate
@@ -183,8 +196,7 @@ export class Stains {
         list.push(t);
       }
     }
-    this.cells = new Map();
-    for (const [k, list] of cells) this.cells.set(k, Int32Array.from(list));
+    for (const [k, list] of cells) { const was = this.cells.get(k); this.cells.set(k, Int32Array.from(was ? [...was, ...list] : list)); }
   }
   _tri(t, a, b, c) {
     const P = this.P, o = t * 9;
@@ -193,12 +205,12 @@ export class Stains {
   // triangles whose grid cells overlap a square around (x, z); each listed once
   _near(x, z, rad, out) {
     out.length = 0;
-    const s = ++this.stampN;
+    const s = ++this.stampN, end = this.extra ? Infinity : this.own;
     const x0 = Math.floor((x - rad) / CELL), x1 = Math.floor((x + rad) / CELL), z0 = Math.floor((z - rad) / CELL), z1 = Math.floor((z + rad) / CELL);
     for (let ix = x0; ix <= x1; ix++) for (let iz = z0; iz <= z1; iz++) {
       const list = this.cells.get((ix + 2048) * 4096 + iz + 2048);
       if (!list) continue;
-      for (let i = 0; i < list.length; i++) { const t = list[i]; if (this.stamp[t] !== s) { this.stamp[t] = s; out.push(t); } }
+      for (let i = 0; i < list.length; i++) { const t = list[i]; if (t < end && this.stamp[t] !== s) { this.stamp[t] = s; out.push(t); } }
     }
     return out;
   }

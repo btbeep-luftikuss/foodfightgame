@@ -384,7 +384,7 @@ function fromTris(T) {
   return g;
 }
 // Several painted shapes as one (corners without a colour are white).
-function join(list) {
+export function join(list) {
   list = list.flat(Infinity);
   let n = 0, t = 0; for (const g of list) { const m = g.attributes.position.count; n += m; t += g.index ? g.index.count : m; }
   const out = blank(n, t / 3), I = out.index.array, to = ['position', 'normal', 'uv', 'color'].map((k) => [k, out.attributes[k].array, out.attributes[k].itemSize]);
@@ -423,7 +423,7 @@ function rbox(w, h, d, r = null, seg = 1) {
 // The same box with nothing spent on its flat sides: k 1 one slanted strip an edge (44 triangles), 2 two (92), 3 (156),
 // shaded round. For everything that needs no picture on its faces (its u and v are only roughly laid).
 const _chips = {};
-function chip(w, h, d, r = null, k = 1) {
+export function chip(w, h, d, r = null, k = 1) {
   const T = _chips[k] ||= (() => {
     const N = [], S = [], I = [], id = new Map();
     const at = (q, u) => { const key = `${q}|${u}`; if (!id.has(key)) { id.set(key, N.length / 3); const m = u.map((v, i) => q[i] * Math.sin((v / k) * Math.PI / 2)), l = Math.hypot(...m); N.push(...m.map((v) => v / l)); S.push(...q); } return id.get(key); };
@@ -466,7 +466,7 @@ function trim(g, gone) {
 }
 // Turned on a lathe: pts [radius, height, colour] go up the outside, over the top and down the inside. Corners
 // sharper than 40 degrees stay crisp; the same point twice in two colours makes a clean band.
-function turn(pts, n = 32) {
+export function turn(pts, n = 32) {
   const segs = [];
   let last = hue(pts.find((p) => p[2])?.[2] || '#ffffff'), len = 0, count = 0;
   const Q = pts.map((p) => { if (p[2]) last = hue(p[2]); return [p[0], p[1], last]; });
@@ -570,9 +570,9 @@ function steady(n, fn) {
   return withSeed(Math.floor(Math.random() * 4294967296), fn);
 }
 const block = (w, h, d, r, color, seg = 1) => paint(chip(w, h, d, r, seg), color);
-const slab = (w, h, d, color) => paint(new THREE.BoxGeometry(w, h, d), color); // (plain: for small or far things)
+export const slab = (w, h, d, color) => paint(new THREE.BoxGeometry(w, h, d), color); // (plain: for small or far things)
 // Butcher block laid on by the metre, wrapping over the edges of the top as real strips do. tint: a deeper wood.
-function plank(geo, tint = '#ffffff', { across = 40, along = 80, ox = 0, oz = 0, turn: q = false } = {}) {
+export function plank(geo, tint = '#ffffff', { across = 40, along = 80, ox = 0, oz = 0, turn: q = false } = {}) {
   const p = geo.attributes.position, n = geo.attributes.normal, uv = geo.attributes.uv; geo.computeBoundingBox();
   const T = geo.boundingBox.max.y;
   for (let i = 0; i < p.count; i++) {
@@ -655,15 +655,15 @@ const STEEL = '#cdd4da', BRASS = '#d8ac52', COPPER = '#cf8256', IRON = '#34323a'
 // Crockery and tools, each one painted shape standing on (or hanging from) y 0.
 const CHINA = '#f3ece0';
 // far: a simple one, for a shelf or the top of a stack; under: one with another plate on top of it.
-function plateGeo(r, h, band = '#5b9aa8', n = 40, far = false, under = false, back = CHINA) { // (back: its glaze underneath)
+export function plateGeo(r, h, band = '#5b9aa8', n = 40, far = false, under = false, back = CHINA) { // (back: its glaze underneath)
   if (under) return turn([[r * 0.7, h * 0.08, back], [r * 0.99, h * 0.78], [r, h, band], [r * 0.93, h * 0.95, band], [r * 0.68, h * 0.66, back]], n); // (0.94: closed inwards too: between two rims you saw right through the stack)
   if (far) return turn([[r * 0.64, 0, back], [r * 0.99, h * 0.78], [r, h, band], [r * 0.9, h * 0.94, band], [r * 0.9, h * 0.94, CHINA], [r * 0.66, h * 0.68], [0, h * 0.68]], n);
   return turn([[r * 0.62, 0, CHINA], [r * 0.66, h * 0.12], [r * 0.985, h * 0.7], [r, h * 0.9], [r * 0.985, h, band], [r * 0.955, h * 0.99, band], [r * 0.955, h * 0.99, CHINA], [r * 0.88, h * 0.94, CHINA], [r * 0.88, h * 0.94, band], [r * 0.865, h * 0.93, band], [r * 0.865, h * 0.93, CHINA], [r * 0.7, h * 0.74], [r * 0.64, h * 0.68], [0, h * 0.68]], n);
 }
-function mugGeo(r, h, c, n = 12) { // (few sides: a small one, far off)
+export function mugGeo(r, h, c, n = 12) { // (few sides: a small one, far off)
   return join([turn([[r * 0.86, 0, c], [r, h * 0.12], [r, h * 0.94], [r * 0.96, h, CHINA], [r * 0.86, h * 0.95, '#d9cfbf'], [0, h * 0.7, '#cfc3b0']], n), paint(new THREE.TorusGeometry(h * 0.27, r * 0.15, n < 8 ? 3 : 4, n < 8 ? 5 : 7, Math.PI * 1.2).rotateZ(-Math.PI * 0.6).translate(r + h * 0.04, h * 0.52, 0), c)]);
 }
-function jarGeo(r, h, c, lid, n = 14) {
+export function jarGeo(r, h, c, lid, n = 14) {
   return turn([[r * 0.92, 0, c], [r, h * 0.06], [r, h * 0.68], [r * 0.86, h * 0.77], [r * 0.96, h * 0.78, lid], [r * 0.95, h * 0.9, lid], [r * 0.45, h * 0.97], [0, h * 1.03]], n);
 }
 // A tool hung by its handle from (0, 0, 0): len long in all, flat enough to lie along a wall.
@@ -2285,7 +2285,7 @@ export class World {
     this.batched = []; this.batches = [];
     this.scene.updateMatrixWorld(true);
     for (const o of this.scene.children) {
-      if (!o.isMesh || o.isInstancedMesh || !(o.userData.world || o.userData.merged) || o.userData.dyn || !o.visible) continue;
+      if (!o.isMesh || o.isInstancedMesh || !(o.userData.world || o.userData.merged) || o.userData.dyn || o.userData.leaf || !o.visible) continue; // (1.9: the table's leaves come and go)
       const m = o.material;
       if (Array.isArray(m) || !m.isMeshStandardMaterial || m.transparent || m.map || m.alphaMap || (m.onBeforeCompile !== THREE.Material.prototype.onBeforeCompile && !m.userData.look)) continue; // (0.94: fine surface detail is dropped there)
       if (m.emissive.r + m.emissive.g + m.emissive.b > 0.004) continue; // (glows, or will: 0.94: a burner that was cold just then stayed grey for good)

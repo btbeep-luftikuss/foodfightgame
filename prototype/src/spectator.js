@@ -322,6 +322,7 @@ export class Spectator {
     this.cardEl = $('spec-card');
     this.playBtn = $('spec-play');
     this.leaveBtn = $('spec-leave');
+    this.skipBtn = $('spec-skip'); this.skipBtn.addEventListener('click', () => this.game.arena.crumb.skip()); // (1.9) Last Crumb
     $('spec-cams').addEventListener('click', (e) => {
       const b = e.target.closest('button[data-cam]');
       if (b) this.setMode(b.dataset.cam);
@@ -351,12 +352,13 @@ export class Spectator {
       if (e.code === 'ArrowRight' || e.code === 'ArrowLeft') { this.step(e.code === 'ArrowRight' ? 1 : -1); e.preventDefault(); }
       else if (e.code === 'KeyC') this.setMode('cinematic');
       else if (e.code === 'KeyO') this.setMode('overview');
+      else if (e.code === 'KeyK') this.game.arena.crumb.skip();
     });
   }
 
   updateUI(dt) {
     const g = this.game;
-    if (this.mapWorld !== g.world) this._snapshot();
+    if (this.mapWorld !== g.world || this.mapLeaves !== !!g.world.leaves?.on) this._snapshot(); // (1.9: the bigger table)
     this.mmT -= dt;
     if (this.mmT <= 0) { this.mmT = 1 / 30; this._minimap(); }
     this.uiT -= dt;
@@ -371,6 +373,7 @@ export class Spectator {
     // (1.3.4) back in a few seconds: no 'Play again' to press by mistake (it threw the match away)
     const P = this.game.player, soon = !online && !!P && !P.alive && P.respawnAt > 0 && this.game.state !== 'over';
     if (this.playBtn.hidden !== soon) this.playBtn.hidden = soon;
+    const skip = g.arena.crumbMode && g.arena.crumb.canSkip(); if (this.skipBtn.hidden === skip) this.skipBtn.hidden = !skip;
     if (this.leaveBtn.textContent !== leave) this.leaveBtn.textContent = leave;
     this.playBtn.classList.toggle('go', !ready);
     for (const b of $('spec-cams').children) b.setAttribute('aria-pressed', String(b.dataset.cam === this.mode));
@@ -433,7 +436,7 @@ export class Spectator {
   // When you're back in.
   _status() {
     const g = this.game, P = g.player;
-    if (g.arena.crumbMode && g.state !== 'over' && P && !P.alive && (P.respawnAt > 0 || g.round?.joined)) return 'You\'re back in the next round'; // (1.7)
+    if (g.arena.crumbMode && g.state !== 'over' && P && !P.alive && (P.respawnAt > 0 || g.round?.joined)) return g.arena.crumb.canSkip() ? 'Only bots left: skip to the next round?' : 'You\'re back in the next round'; // (1.7)
     if (P && !P.alive && P.respawnAt > 0 && g.state !== 'over' && (!g.online || g.net?.ready)) return `Back in ${Math.max(1, Math.ceil(P.respawnAt - g.time))} s`; // (0.96: Squads, King, Rotten, Pots: nobody has placed yet)
     if (!g.online || !g.net) return g.state === 'over' ? 'Match over' : `Splatted · you placed #${P?.placement || '?'}`;
     const R = g.round, next = g.nextRoundIn();
@@ -506,7 +509,7 @@ export class Spectator {
   // the game canvas just before the frame and copied out at once, so it is never seen there.
   _snapshot() {
     const g = this.game, r = g.renderer, scene = g.scene, world = g.world;
-    this.mapWorld = world;
+    this.mapWorld = world; this.mapLeaves = !!world.leaves?.on;
     const out = document.createElement('canvas');
     let pictured = false;
     const hidden = [], buf = r.getDrawingBufferSize(new THREE.Vector2()), size = r.getSize(new THREE.Vector2()), pr = r.getPixelRatio();

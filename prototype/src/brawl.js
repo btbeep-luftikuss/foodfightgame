@@ -35,7 +35,7 @@ export class Brawl {
     this.roster = []; this.perks = new BrawlPerks(this); this.reset();
   }
   reset() {
-    this.on = false; this.phase = 'drop'; this.bout = 1; this.t = 0; this.roster = []; this.foods = []; this.toy = ''; this.winner = null; this.champion = null; this.soloAt = 0; this.crossN = 0; this.last = ''; this.sig = ''; this.result = null; this.fast = false;
+    this.on = false; this.phase = 'drop'; this.bout = 1; this.t = 0; this.roster = []; this.foods = []; this.toy = ''; this.winner = null; this.champion = null; this.soloAt = 0; this.crossN = 0; this.last = ''; this.sig = ''; this.asked = 0; this.result = null; this.fast = false;
     this.line?.removeFromParent();
     this.perks.reset(); this._hud(false); document.documentElement.classList.remove('crumbset');
   }
@@ -119,7 +119,7 @@ export class Brawl {
   }
 
   // ---------------------------------------------------------------- the ring
-  size() { return this.roster.length > 2 || this.game.actors.length > 2 ? 21 : 17; }
+  size() { return this.roster.length > 2 || this.game.actors.length > 2 ? 36 : 28; } // (1.9: it was 21 and 17)
   // How big it is f seconds into the fight.
   radius(f) { const R = this.size(); return f < WAIT ? R : f < WAIT + CLOSE ? lerp(R, SMALL, (f - WAIT) / CLOSE) : f < WAIT + CLOSE + STAND ? SMALL : Math.max(0, lerp(SMALL, 0, (f - WAIT - CLOSE - STAND) / LAST)); }
   _ring(f) {
@@ -173,9 +173,25 @@ export class Brawl {
     const up = this.inIt().filter((a) => a.alive || (a.isRemote && !a.isBotProxy && this.t < 3.5 && !this.seen?.has(a))); for (const a of up) if (a.alive) (this.seen ||= new Set()).add(a);
     if (up.length > 1 || this.t < 0.4) { this.soloAt = 0; return; }
     this.soloAt ||= now; if (now - this.soloAt < 0.35) return; // (both at once: nobody's)
-    const w = up[0] || null; this.winner = w; if (w) { const e = this.entry(w); e.wins++; if (e.wins >= WINS) this.champion = w; }
+    this._take(up[0] || null);
+  }
+  _take(w) {
+    this.winner = w; if (w) { const e = this.entry(w); e.wins++; if (e.wins >= WINS) this.champion = w; }
     if (!this.champion && this.bout >= ROUNDS_MAX) this.champion = this.ranking()[0]?.actor || null;
     this._to('won');
+  }
+
+  // (1.9) Only bots left in this round: whoever was in it may skip the rest. The healthier a bot, the likelier the crumb is its.
+  onlyBots() { const A = this.inIt(), bot = (a) => a.isBot || a.isBotProxy; return this.phase === 'fight' && this.t > 0.5 && A.some((a) => !bot(a)) && A.every((a) => bot(a) || !a.alive) && A.filter((a) => a.alive).length > 1; }
+  canSkip() { const P = this.game.player; return this.on && !!P && !P.alive && this.asked !== this.bout && this.onlyBots() && !!this.entry(P); }
+  skip() {
+    const g = this.game; if (!this.canSkip()) return; this.asked = this.bout;
+    if (this.host) this._skip(); else g.net.event('kq', g.round.id, this.bout);
+  }
+  _skip() {
+    if (!this.onlyBots()) return;
+    const up = this.inIt().filter((a) => a.alive), sum = up.reduce((t, a) => t + Math.max(1, a.hp), 0); let k = Math.random() * sum;
+    this._take(up.find((a) => (k -= Math.max(1, a.hp)) <= 0) || up[0]);
   }
 
   // A part of the match begins (every game).
@@ -264,7 +280,8 @@ export class Brawl {
   }
   // Someone picked a card.
   hear(pr, type, d, peer) {
-    const g = this.game, net = g.net; if (type !== 'kp' || d[0] !== g.round.id || typeof d[1] !== 'string') return;
+    const g = this.game, net = g.net; if (type === 'kq' && net.isHost && d[0] === g.round.id && d[1] === this.bout && this.entry(pr.actor)) { this._skip(); return; } // (1.9)
+    if (type !== 'kp' || d[0] !== g.round.id || typeof d[1] !== 'string') return;
     const top = peer === net.hostPeer && !net.isHost, a = typeof d[2] === 'string' && top && d[2].startsWith(`${peer}|b`) ? net._actorOf(d[2]) : pr.actor; if (!a || !this.perks.wait.has(a)) return; this.perks.wait.delete(a); if (net.isHost) this.perks.give(a, d[1]); else this.perks.say(a, d[1]); // (the host's list says what everyone has: read)
   }
   // The host left: this game runs the match from here.

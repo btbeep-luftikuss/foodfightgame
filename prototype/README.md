@@ -63,6 +63,14 @@ You play one Tiny Titan against 11 bots across the whole Grand Kitchen. You drop
 
 ## Run it
 
+**Version 1.9: a bigger table for Save the Cake and Last Crumb, and Skip round** (`src/leaves.js`, `src/brawl.js`, `src/stains.js`, `src/spectator.js`)
+
+- **The table** of each map has a leaf folded out along both long sides, 12 m deep each (the kitchen counter is 88 m across instead of 64), with a jar, a mug and a pile of plates to hide behind. Only in the two modes for a few; in every other mode the leaves are away (`setLeaves`, called by `arena.start`). Made the first time a map needs them. The solid shapes, the bots' map, the splats (`Stains.extend`) and the spectator's map follow.
+- **Last Crumb's ring** starts 36 m wide from its middle (28 for two players); it was 21 and 17. It closes at the same times, so a round lasts about as long.
+- **Skip round:** once every person in a Last Crumb round is out and only bots still fight, the spectator bar has a Skip round button (key K). The crumb goes to one of the bots left, the healthier the likelier, and the game goes on to the upgrades. Online anyone who was in the round can press it; the host's game does it (`kq`).
+- Save the Cake: the bugs come from a little further off, about 8 s more a wave. Bots got as far as before.
+- `NET_VERSION` 93.
+
 **Version 1.8: Play now, online with anyone** (`src/p2p.js`, `src/net.js`, `src/game.js`, `src/main.js`)
 
 - **Play online > Play now** puts you in a public room: no code, no lobby, straight into the match with the foods you picked last (random ones if none). Any mode (8 to a room; everyone votes after a round), Save the Cake or Last Crumb (4 to a room).

@@ -29,6 +29,7 @@ import { TEAMS, CREW } from './teams.js';
 import { Rot, ROT, ROT_SIDES } from './rotten.js';
 import { Cake } from './cake.js';
 import { Brawl } from './brawl.js';
+import { setLeaves } from './leaves.js';
 
 export const ARENA_MODES = new Set(['squads', 'king', 'rotten', 'cake', 'crumb']);
 export { CREW };
@@ -58,6 +59,7 @@ export class Arena {
   start(mode) {
     this.clear();
     this.active = ARENA_MODES.has(mode); this.mode = this.active ? mode : null;
+    setLeaves(this.game.world, !!CREW[mode]); // (1.9: a bigger table in the modes for a few)
     this.score = [0, 0]; this.t = 0; this.over = false; this.sudden = false; this.legendsIn = false; this.missing.clear();
     this.inPlay = new Set(); // (0.86) this match's Legendaries (last match's used to land in the middle too)
     this.rot.reset();
