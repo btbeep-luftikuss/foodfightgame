@@ -43,7 +43,8 @@ export class Director {
   // ---------------------------------------------------------------- the plan of a play
   // Its shots and how time runs through them, in beats: { segs, beats, marks (the music's parts), cap (when its caption comes) }.
   // brief: online (the room waits): no second look.
-  plan(c, n, best, brief) {
+  // (1.5.1) more: beats on top, for the plays without a card before them: they start earlier and go on longer.
+  plan(c, n, best, brief, more = 0) {
     const hl = this.hl, H = c.hits, h = H[0], P = h.path, segs = [], marks = [], here = (t) => hl.seen(t);
     let b = 0, shot = null;
     const mark = (sec) => { const m = marks.at(-1); if (m) m.b1 = b; marks.push({ sec, b0: b, b1: b }); };
@@ -54,6 +55,9 @@ export class Director {
     };
     const dodge = c.kind === 'dodge', up = P ? P.s[0] : null, D = P ? flownTo(P, h.ti) : 0;
     const wind = P ? [1.3, 1, 0.75, 0.4].map((x) => up - x).find((x) => here(x) && here(x + 0.25)) ?? null : null;
+    // how far back it can start: recorded all the way, with the two of them there
+    const from0 = up ?? h.ti, there = (x) => { for (let t = from0 - x; t < from0; t += 0.1) if (!here(t) || !hl._aliveAt(c.a, t) || !hl._aliveAt(h.b, Math.min(t, h.tk - 0.1))) return false; return true; };
+    const lead = more ? (c.ko ? [2.9, 2.4, 2.1, 1.8] : [2.4, 2.1, 1.8]).find(there) || 0 : 0, early = lead ? Math.min(more, lead > 2.5 ? 3 : lead > 2 ? 2 : 1) : 0, late = more - early; // (beats more before it, beats more after it: after a splat there's nobody left to look at)
     c.side = this._side(c, h);
     mark('build');
     // (1.3.5) A play is always told the same way, in as few pictures as can be: over the shoulder of whoever throws, with who
@@ -61,12 +65,12 @@ export class Director {
     // into up to seven: the hits that wore them down first, by others; who throws, but not at whom; the flight; the landing.)
     if (P && D >= 9) {
       const near = timeLeft(P, h.ti, dodge ? 6 : 5), t0 = Math.max(up, hl.first(up, near));
-      if (wind != null) { cut('throw', 3, wind, up + 0.03, 'even', { who: dodge ? h.b : c.a }); shot.upB = b; }
+      if (wind != null) { cut('throw', 3 + early, early ? up - lead : wind, up + 0.03, 'even', { who: dodge ? h.b : c.a }); shot.upB = b; }
       cut('throw', D >= 30 ? 5 : D >= 19 ? 4 : 3, t0, near, 'ride', { who: dodge ? h.b : c.a, same: wind != null });
       if (dodge) cut('orbit', 2, near, h.tk, 'brake'); else cut('impact', 2, near, h.ti, 'brake');
     } else { // close together, or no throw to follow (a super move, a fire): both of them in one picture, that goes in on it
-      const near = P ? Math.max(up + 0.02, timeLeft(P, h.ti, 2.6)) : h.ti - 0.36, from = wind ?? (here(h.ti - 1.5) ? h.ti - 1.5 : h.ti - 0.8);
-      cut('duel', 3, Math.min(from, near - 0.1), near, 'even'); const duel = shot;
+      const near = P ? Math.max(up + 0.02, timeLeft(P, h.ti, 2.6)) : h.ti - 0.36, from = early ? from0 - lead : wind ?? (here(h.ti - 1.5) ? h.ti - 1.5 : h.ti - 0.8);
+      cut('duel', 3 + early, Math.min(from, near - 0.1), near, 'even'); const duel = shot;
       if (dodge) cut('orbit', 2, near, h.tk, 'brake'); else { cut('impact', 2, near, h.ti, 'brake'); shot.after = duel; }
     }
     shot.hitB = b; mark('drop');
@@ -88,6 +92,7 @@ export class Director {
         mark('drop'); cut('again', 3, x.ti, x.ti + 0.5, 'crawl', { same: true, after: true });
       }
     }
+    if (late) { const s = segs.at(-1); s.b1 += late; b += late; shot.b1 = b; shot.t1 = s.t1 = Math.max(s.t1, Math.min(s.t1 + late * 0.45, c.t1)); }
     // (1.1: the last play only) whoever did it, the moment they stand (soon after); none if they went down too
     if (best) {
       const x = H.at(-1), from = segs.at(-1).t1;

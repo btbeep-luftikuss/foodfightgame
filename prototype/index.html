@@ -1086,7 +1086,7 @@ kbd { font-family: var(--body); font-weight: 700; font-size: 11px; background: v
 .gfx-lost { position: fixed; left: 50%; top: 42%; transform: translate(-50%, -50%); z-index: 9999; display: grid; justify-items: center; gap: 8px; padding: 18px 28px; border-radius: 18px; background: rgba(34,20,42,0.94); color: var(--paper); text-align: center; font-weight: 700; }
 .gfx-lost b { font-family: var(--display); font-weight: 400; font-size: 26px; color: var(--butter); }
 .reel-tag { gap: 4px; }
-.reel-tag, .reel-cap, .reel-pop, .reel-dist { transition: opacity 0.14s; } .reel.wiping :is(.reel-tag, .reel-cap, .reel-pop, .reel-dist) { opacity: 0; } /* (the splat between plays: nothing written on it) */
+.reel-tag, .reel-cap, .reel-pop, .reel-dist { transition: opacity 0.14s; } .reel.wiping :is(.reel-tag, .reel-cap, .reel-pop, .reel-dist) { opacity: 0 !important; } /* (the splat between plays: nothing written on it) */
 .plate.reel-tag .name { font-size: clamp(14px, 3vh, 26px); font-weight: 900; line-height: 1.2; padding: 0 0.5em 0.06em; border-radius: 0.4em; text-shadow: none; box-shadow: 0 2px 0 rgba(20,8,24,0.5); } /* (1.3.5: the star gold, who it's for red) */
 .plate.reel-tag:not(.potplate) .mini, .plate.reel-tag.fx-rot:not(.potplate) .mini { width: clamp(60px, 11vh, 96px); height: clamp(8px, 1.3vh, 11px); border-radius: 6px; }
 .plate.reel-tag .fx-was { background: color-mix(in srgb, var(--c) 52%, #1a0f20); transition: none; } .plate.reel-tag.fx-rot .fx-was { background: #46601a; }
@@ -1318,7 +1318,7 @@ body.reeling #hud, body.reeling #touch, body.reeling #end, body.reeling #pause {
   <div class="menu-panel">
     <!-- home -->
     <div class="screen" data-screen="home">
-      <p class="eyebrow">Prototype 1.5 · accounts, no email needed</p>
+      <p class="eyebrow">Prototype 1.5.1 · highlights with more of the action</p>
       <div class="title-row">
         <h1 class="title"><span class="big">Tiny Titans</span><span class="small">Food Fight</span></h1>
         <div class="perks"><button id="gift-chip" class="giftchip" type="button" hidden>🎁 Gift</button><button id="home-level" class="lvchip" type="button" data-go="locker" title="Your level: every coin you earn counts"></button></div>

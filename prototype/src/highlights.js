@@ -67,7 +67,7 @@ function aimAt(S, t) {
   return { dir: _aimDir, reach: lerp(S[i + 4], S[j + 4], k), st: Math.max(0, k < 0.5 ? S[i + 5] : S[j + 5]) };
 }
 const HOW = { roast: 'Fire', bat: 'Bat Swing', bite: 'Bite', stink: 'Stink' }; // (1.3.5) what did it, where that's no food with a picture
-const VS = 3; // (1.3.5) beats the card between two plays stays
+const VS = 3; // (1.3.5) beats the card before a play stays (1.5.1: if it's the only one; the others get them as longer shots)
 const KO_HOLD = 0.05;         // seconds a splatted Titan stands there after the hit, before they're sent tumbling
 const UP = new THREE.Vector3(0, 1, 0), WHITE = new THREE.Color('#ffffff'), _col = new THREE.Color();
 
@@ -230,7 +230,7 @@ export class Highlights {
     const t = this.game.time;
     this.pruneAt = t + 1;
     const from = t - KEEP;
-    const wins = this.moments.map((m) => [m.t0 - 0.7, m.t1 + 0.7]);
+    const wins = this.moments.map((m) => [Math.min(m.t0 - 0.7, (m.hits[0].tt ?? m.hits[0].tk) - 3.3), m.t1 + 0.7]); // (1.5.1: the plays start earlier)
     for (const c of this.playing?.clips || []) wins.push([c.t0 - 1, c.t1 + 2]); // (online, the reel playing over the match)
     this.actors.forEach((a, i) => { this.meta[i].name = a.name; this.meta[i].color = a.color; });
     // (0.98) the stretches to keep, joined where they overlap: late in a long match each of thousands of frames was held
@@ -539,16 +539,18 @@ class Reel {
     // (1.0) the whole reel laid out in beats: a title, the plays, a card before the best one, the end
     this.tl = []; let b = 0;
     const add = (type, beats, o = {}) => { this.tl.push({ type, b0: b, b1: b + beats, ...o }); b += beats; };
-    clips.forEach((c, i) => { this._prepare(c); c.plan = this.dir.plan(c, i, i === clips.length - 1, this.live); });
-    if (this.live) while (clips.length > 1 && clips.reduce((n, c) => n + c.plan.beats + VS, 12 - VS) > 60) { // (the room waits for it: 30 seconds at most)
+    // (1.5.1) Who hit whom is told before the last play only. The others have those beats for the play itself.
+    const plan = () => clips.forEach((c, i) => { const last = i === clips.length - 1; c.plan = this.dir.plan(c, i, last, this.live, last ? 0 : VS); });
+    for (const c of clips) this._prepare(c); plan();
+    if (this.live) while (clips.length > 1 && clips.reduce((n, c) => n + c.plan.beats, 12) > 60) { // (the room waits for it: 30 seconds at most)
       const i = opts.mine ? clips.findIndex((c) => c.a !== me) : 0; // (1.4.4: your best play stays: being the smallest it was the first to go)
-      clips.splice(Math.max(0, i), 1);
+      clips.splice(Math.max(0, i), 1); plan();
     }
     clips.forEach((c, i) => {
       const best = i === clips.length - 1 && clips.length > 1, p = c.plan;
       c.t0 = Math.min(...p.segs.map((x) => x.t0)); c.t1 = Math.max(c.t1, ...p.segs.map((x) => x.t1)); // (what online keeps of the recording)
       if (!i) add('title', 4, { i });
-      if (best && i) add('card', 5, { i, wipe: true }); else add('vs', VS, { i, wipe: true });
+      if (best) add('card', 5, { i, wipe: true }); else if (clips.length === 1) add('vs', VS, { i, wipe: true });
       add('clip', p.beats, { i, plan: p, best, wipe: !best || !i });
     });
     add('end', 3, { i: clips.length - 1 });
@@ -871,7 +873,7 @@ class Reel {
   // and once it lands, what came of it in the middle. The star of the play gold, who it's for red: as over their heads, and
   // round them in the picture. (It was a sentence, then another one, then a badge and a third.)
   _line(how) {
-    if (this.lineIs === how) return; const was = this.lineIs; this.lineIs = how;
+    if (this.lineIs === how || this.clip !== this.clips.at(-1)) return; const was = this.lineIs; this.lineIs = how;
     const c = this.clip, line = this.el('reel-line');
     if (how === 'hero') { line.classList.remove('on'); this._caption(c, true); return; }
     const next = how.startsWith('next') ? +how.slice(4) : 0, n = next || (how.startsWith('done') ? +how.slice(4) || c.hits.length : 0), fresh = !was;
@@ -902,7 +904,7 @@ class Reel {
   // A Titan's picture (the Locker's, if it's drawn: icons.js), on their role's colour.
   _face(i) { const a = this.hl.actors[i]; return a?.skinId ? this.hl.pics?.(`skin:${a.skinId}`) || '' : ''; }
   _pic(i) { const f = this._face(i), rot = this.g.arena?.rottenMode && this.hl.rotAt(i, this.clip.hits[0].tk - 0.1); return `<i class="rf${rot ? ' rot' : ''}">${f ? `<img ${f} alt="">` : ''}</i>`; }
-  // The card on the paint between two plays: which one, what to look out for, who does it to whom.
+  // The card on the paint before the only play: which one, what to look out for, who does it to whom.
   _card(c, i) {
     const v = this.el('reel-vs'); v.innerHTML = `<p>Play ${i + 1} of ${this.clips.length}</p><strong>${this._kind(c)}</strong><div class="reel-line big on">${this._match(c, 0, true)}</div>`;
     v.classList.remove('on'); void v.offsetWidth; v.classList.add('on');
@@ -1021,7 +1023,7 @@ class Reel {
         this._sfx('swish', null, 0.8);
       }
     } else if (it.wipe && b < it.b0 + 1.1) k = 1 + Math.max(0, b - it.b0) / 1.1;
-    this.root.classList.toggle('wiping', k > 0.2 && k < 1.35);
+    this.root.classList.toggle('wiping', k > 0.2 && k < 1.7);
     W.k = Math.min(1.999, k); W.draw(dt);
   }
 

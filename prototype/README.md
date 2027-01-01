@@ -63,6 +63,12 @@ You play one Tiny Titan against 11 bots across the whole Grand Kitchen. You drop
 
 ## Run it
 
+**Version 1.5.1: highlights with more of the action** (`src/director.js`, `src/highlights.js`)
+
+- **Who hit whom is only told for the last play.** The other plays have no card before them and no line at the bottom; the splat on the lens goes straight into the next play. The names and health bars over the two Titans stay.
+- **Same length:** the 3 beats (1.5 s) a card took go to the play it stood before. It starts up to 1.6 s earlier, so you see them run, aim and throw; a hit that doesn't splat is also followed half a second longer. If one of the two wasn't there yet, or it wasn't recorded, the time goes to the landing (`plan(…, more)`).
+- A reel with a single play keeps its card, and so does the play of the match.
+
 **Version 1.5: accounts with a username and a password** (`src/accounts.js`, `src/accountui.js`, `src/who.js`)
 
 - **No email, no Google.** The button beside "Food is the only weapon" (also in the Locker and Settings): create an account, sign in, sign out. Usernames: 3 to 14 letters, numbers, - or _, upper or lower case all the same. Passwords: 6 characters or more.
