@@ -422,9 +422,10 @@ export const FOODS = table({
     },
     release(a, c, game) {
       const mine = game.projectiles.list.filter((p) => p.food === 'cookie' && p.owner === a && !p.done);
-      if (mine.length >= 2) { mine[0].done = true; game.fx.burst('crumb', mine[0].pos); } // max 2 cookies in the air
+      const cake = game.arena.cakeMode; // (1.6: quicker, and more of them, after the bugs)
+      if (mine.length >= (cake ? 6 : 2)) { mine[0].done = true; game.fx.burst('crumb', mine[0].pos); } // max 2 cookies in the air
       const dir = a.aimDir.clone(); dir.y = Math.max(dir.y, 0.15); dir.normalize();
-      game.projectiles.launch({ food: 'cookie', owner: a, pos: a.handPos(), vel: dir.multiplyScalar(this.speed), gravity: 0, life: 12, spin: 5, seek: game.nearestEnemy(a, 30), turn: 1.6, retarget: 30, shootable: true });
+      game.projectiles.launch({ food: 'cookie', owner: a, pos: a.handPos(), vel: dir.multiplyScalar(this.speed * (cake ? 1.7 : 1)), gravity: 0, life: 12, spin: 5, seek: game.nearestEnemy(a, 30), turn: cake ? 5 : 1.6, retarget: 30, shootable: !cake });
       a.consume(1);
       game.sfx.play('throw', a.pos);
     },
@@ -651,7 +652,7 @@ export const FOODS = table({
     },
     impact(p, hit, game) {
       const c = p.charge ?? 1, k = this.far(p), B = this.blast(c, k), pt = hit.point, me = p.owner === game.player;
-      const far = me && k > 0.6 ? game.actors.find((a) => a.alive && a !== p.owner && !game.teammates(p.owner, a) && a.center(_v).distanceTo(pt) < B.r) : null;
+      const far = me && k > 0.6 ? game.targets.find((a) => a.alive && a !== p.owner && !game.teammates(p.owner, a) && a.center(_v).distanceTo(pt) < B.r) : null;
       if (far) game.hud.call('LONG SHOT!', '#9be15d', 0.8);
       if (hit.actor) game.damage(hit.actor, (4 + 4 * c) * (1 + 0.4 * k), p.owner, 'cucumber'); // (a direct hit: a little extra)
       game.explode(pt, B.r, B.dmg, p.owner, 'cucumber', B.force, 1, B.self);
@@ -665,7 +666,7 @@ export const FOODS = table({
       if (!a.canControl?.()) return false;
       const fwd = (a.isBot || !a.aimDir ? forwardOf(a.yaw, _s) : _s.set(a.aimDir.x, 0, a.aimDir.z)).normalize();
       let hits = 0;
-      for (const o of game.actors) {
+      for (const o of game.targetsFor(a)) {
         if (o === a || !o.alive || game.teammates(a, o)) continue;
         _v.subVectors(o.pos, a.pos);
         const dy = _v.y; _v.y = 0;

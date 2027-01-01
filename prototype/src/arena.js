@@ -27,8 +27,11 @@ import { FOOD_IDS, pickupAmmo } from './foods.js';
 import { LEGENDARY_IDS, UTENSIL_BY_ID, isLegendary } from './utensils.js';
 import { TEAMS } from './teams.js';
 import { Rot, ROT, ROT_SIDES } from './rotten.js';
+import { Cake } from './cake.js';
 
-export const ARENA_MODES = new Set(['squads', 'king', 'rotten']);
+export const ARENA_MODES = new Set(['squads', 'king', 'rotten', 'cake']);
+// (1.6) The modes for a few: how many Titans, from, to, and to begin with.
+export const CREW = { cake: [1, 4, 2] };
 export { ROT, ROT_SIDES }; // (Gone Rotten: rotten.js)
 export const MATCH_LEN = 240, OVERTIME = 60, RESPAWN = 4, SPAWN_SHIELD = 2, LEGEND_IDLE = 30;
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -42,10 +45,12 @@ export class Arena {
     this.score = [0, 0]; this.t = 0; this.over = false; this.legendsAt = 0; this.missing = new Map();
     this.marks = new Map(); // holder -> the beam over them
     this.rot = new Rot(this); // (Gone Rotten)
+    this.cake = new Cake(this); // (1.6: Save the Cake)
   }
   get king() { return this.active && this.mode === 'king'; }
   get rottenMode() { return this.active && this.mode === 'rotten'; }
   get squads() { return this.active && this.mode === 'squads'; }
+  get cakeMode() { return this.active && this.mode === 'cake'; }
 
   start(mode) {
     this.clear();
@@ -57,6 +62,7 @@ export class Arena {
   }
   clear() {
     this.rot.reset();
+    if (this.cake.on) this.cake.reset();
     for (const m of this.marks.values()) this.game.scene.remove(m);
     this.marks.clear();
     this.active = false; this.mode = null;
@@ -70,10 +76,11 @@ export class Arena {
     const R = g.round;
     return R && R.state !== 'drop' && R.id >= 0 ? Math.max(0, R.t - (R.playAt ?? 0)) : 0;
   }
-  timeLeft() { return this.rottenMode ? Infinity : Math.max(0, MATCH_LEN - this.clock()); }
+  timeLeft() { return this.rottenMode || this.cakeMode ? Infinity : Math.max(0, MATCH_LEN - this.clock()); }
   pill() {
     if (this.game.state === 'drop') return 'Drop in';
     if (this.rottenMode) return this.rot.pill();
+    if (this.cakeMode) return this.cake.pill();
     const left = this.timeLeft();
     if (left <= 0) return 'Sudden death';
     const s = Math.ceil(left);
@@ -82,6 +89,7 @@ export class Arena {
   // Is the match decided (time's up and not level, or the overtime ran out)?
   decided() {
     if (this.rottenMode) return !!this.rot.winner;
+    if (this.cakeMode) return !!this.cake.result;
     const c = this.clock();
     if (c < MATCH_LEN) return false;
     if (c >= MATCH_LEN + OVERTIME) return true;
@@ -91,7 +99,7 @@ export class Arena {
   // Teams (Squads) or Titans (King), best first: [{ team | actor, score, name, color }]
   ranking() {
     const g = this.game;
-    if (this.rottenMode) return g.actors.filter((a) => a.isBot || a.isRemote || a === g.player).map((a) => ({ actor: a, score: a.kills, name: a.name, color: a.color })).sort((a, b) => b.score - a.score);
+    if (this.rottenMode || this.cakeMode) return g.actors.filter((a) => a.isBot || a.isRemote || a === g.player).map((a) => ({ actor: a, score: a.kills, name: a.name, color: a.color })).sort((a, b) => b.score - a.score);
     if (this.squads) return [0, 1].map((t) => ({ team: t, score: this.teamScore(t), name: TEAMS[t].name, color: TEAMS[t].color })).sort((a, b) => b.score - a.score);
     return g.actors.filter((a) => a.isBot || a.isRemote || a === g.player).map((a) => ({ actor: a, score: a.kills, name: a.name, color: a.color })).sort((a, b) => b.score - a.score);
   }
@@ -113,6 +121,7 @@ export class Arena {
       if (now >= a.respawnAt) this.respawn(a);
     }
     if (this.rottenMode) this.rot.update(dt);
+    if (this.cakeMode) { this.cake.update(dt); return; } // (it says itself when it's over)
     if (!g.online && g.state === 'play' && !this.over && this.decided()) this.finish();
     if (this.king) this._kingStep();
   }

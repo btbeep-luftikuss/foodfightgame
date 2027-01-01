@@ -410,9 +410,11 @@ export class FX {
 // (0.96) How long each sound sounds (s): its voice is free again after that. The rest: 0.6.
 const LEN = { berry: 0.1, hit: 0.15, headshot: 0.3, tick: 0.05, coin: 0.18, throw: 0.25, crunch: 0.15, thud: 0.2, squish: 0.24, slam: 0.32, shield: 0.14, dodge: 0.26, skid: 0.14, charge: 0.14,
   splat: 0.45, splatout: 0.55, shatter: 0.4, freeze: 0.55, boom: 0.8, fizz: 0.95, sniff: 0.9, slip: 0.65, whirr: 0.4, spike: 0.22, storm: 1, slosh: 0.45, flame: 0.45, tide: 1.45, tpcharge: 1.4, win: 0.9, streak: 0.7,
-  boxrise: 1.1, boxburst: 0.7, climb: 0.55, tally: 0.09, levelup: 1.5, stamp: 0.3, fan1: 1, fan2: 1.1, fan3: 1.6, fan4: 2.1, fan5: 2.6, pickup: 0.15, ouch: 0.35, whizz: 0.24, beep: 0.09, heart: 0.42, splatme: 0.6, combo: 0.5, yum: 0.4, count: 0.35, go: 0.75, final: 1.5, growl: 0.6, snarl: 0.6, maul: 0.62, rake: 0.2, chomp: 0.3, gurgle: 0.9, lose: 1.3, lunch: 1.1, crumble: 0.75 };
+  boxrise: 1.1, boxburst: 0.7, climb: 0.55, tally: 0.09, levelup: 1.5, stamp: 0.3, fan1: 1, fan2: 1.1, fan3: 1.6, fan4: 2.1, fan5: 2.6, pickup: 0.15, ouch: 0.35, whizz: 0.24, beep: 0.09, heart: 0.42, splatme: 0.6, combo: 0.5, yum: 0.4, count: 0.35, go: 0.75, final: 1.5, growl: 0.6, snarl: 0.6, maul: 0.62, rake: 0.2, chomp: 0.3, gurgle: 0.9, lose: 1.3, lunch: 1.1, crumble: 0.75,
+  bug: 0.24, spit: 0.24, popcorn: 0.4, tink: 0.22, buzz: 0.6, stolen: 0.45, home: 0.5, lost: 0.95, lift: 0.4, ting: 0.14, coins: 0.55, skitter: 0.7, toast: 0.2, jelly: 0.7, stomp: 0.3, party: 1.5, fanfare: 1.3, cards: 0.45, perk: 0.8, squeak: 0.6, stampede: 1.1, dizzy: 1.1, tailspin: 0.6,
+  hiss: 0.7, grumble: 0.7, roll: 1.1, lay: 0.24, hatch: 0.35, heal: 0.55, curl: 0.8, flop: 0.45, zap: 0.24, treat: 0.6, present: 0.95, bubble: 0.34, freezeall: 1.1, cream: 0.8, magnet: 0.8, shuffle: 0.5, record: 1.6, spare: 0.9, whistle: 0.85, meat: 0.6, rare: 1.1, donut: 0.12 }; // (1.6: the bugs and the cake)
 // Tunes: always at their pitch (every other sound comes out a little different each time).
-const TUNE = new Set(['streak', 'win', 'coin', 'ready', 'headshot', 'boxrise', 'boxburst', 'climb', 'tally', 'levelup', 'stamp', 'fan1', 'fan2', 'fan3', 'fan4', 'fan5', 'splatme', 'combo', 'yum', 'count', 'go', 'final', 'lose', 'lunch', 'beep', 'heart', 'tick', 'charge', 'tpcharge', 'pickup']);
+const TUNE = new Set(['streak', 'win', 'coin', 'ready', 'headshot', 'boxrise', 'boxburst', 'climb', 'tally', 'levelup', 'stamp', 'fan1', 'fan2', 'fan3', 'fan4', 'fan5', 'splatme', 'combo', 'yum', 'count', 'go', 'final', 'lose', 'lunch', 'beep', 'heart', 'tick', 'charge', 'tpcharge', 'pickup', 'stolen', 'home', 'lost', 'ting', 'coins', 'party', 'fanfare', 'cards', 'perk', 'dizzy', 'heal', 'treat', 'present', 'record', 'spare', 'rare']);
 // Once in a moment, whoever asks (the match and the feel of it may both).
 const ONCE = new Set(['final', 'lose', 'lunch', 'go', 'win', 'crumble']);
 // What a food sounds like when it lands.
@@ -862,6 +864,178 @@ export class Sfx {
       case 'flame':
         this._noise(o, t, 0.42, { type: 'bandpass', f0: 650, f1: 330, q: 0.7, vol: 0.85 });
         this._noise(o, t, 0.42, { type: 'lowpass', f0: 320, f1: 110, vol: 0.6 });
+        break;
+      // ---- (1.6) Save the Cake
+      case 'bug': { // a bug splatted: a juicy pop and a tiny squeal; mine in a row climb a scale (the number)
+        const n = +arg || 0, f = 523.25 * Math.pow(2, (12 * ((n / 5) | 0) + [0, 2, 4, 7, 9][n % 5]) / 12);
+        this._tone(o, t, 0.055, { f0: 230, f1: 980, vol: 0.6, attack: 0.003 });
+        this._noise(o, t + 0.012, 0.15, { f0: 3000, f1: 320, vol: 0.95 });
+        this._tone(o, t, 0.1, { f0: 150, f1: 58, vol: 0.55 });
+        this._tone(o, t + 0.02, 0.12, { type: 'triangle', f0: rand(1500, 2100), f1: 900, vol: 0.08 });
+        if (n) { this._tone(o, t + 0.03, 0.2, { type: 'triangle', f0: f, vol: 0.2 }); this._tone(o, t + 0.03, 0.09, { f0: f * 4, vol: 0.06, attack: 0.002 }); }
+        break;
+      }
+      case 'spit': // ptooey
+        this._noise(o, t, 0.07, { type: 'bandpass', f0: 2200, f1: 900, q: 1.4, vol: 0.9 });
+        this._tone(o, t + 0.03, 0.18, { type: 'sine', f0: 190, f1: 520, vol: 0.45 });
+        this._noise(o, t + 0.04, 0.16, { type: 'bandpass', f0: 600, f1: 1500, q: 3, vol: 0.6 });
+        break;
+      case 'popcorn': // a bang, then a handful of small ones
+        this._noise(o, t, 0.16, { f0: 5200, f1: 380, vol: 1.1 });
+        this._tone(o, t, 0.14, { f0: 260, f1: 70, vol: 0.8, attack: 0.002 });
+        for (let i = 0; i < 5; i++) this._noise(o, t + 0.05 + i * rand(0.03, 0.06), 0.04, { type: 'bandpass', f0: rand(1600, 3600), f1: 1100, q: 1.4, vol: 0.8 });
+        break;
+      case 'tink': // food on a bottle cap
+        for (const [f, v, d] of [[2349, 0.24, 0.2], [3951, 0.14, 0.14], [6271, 0.08, 0.08]]) this._tone(o, t, d, { f0: f, f1: f * 0.99, vol: v, attack: 0.001 });
+        this._noise(o, t, 0.03, { type: 'highpass', f0: 5000, f1: 3500, vol: 0.5 });
+        break;
+      case 'buzz': // a wasp making up its mind
+        for (const k of [1, 1.03, 2.01]) this._tone(o, t, 0.55, { type: 'sawtooth', f0: 150 * k, f1: 300 * k, vol: k > 1.5 ? 0.07 : 0.17, attack: 0.05 });
+        this._noise(o, t, 0.5, { type: 'bandpass', f0: 500, f1: 1100, q: 5, vol: 0.5 });
+        break;
+      case 'stolen': // uh-oh
+        this._wood(o, t, 587.33, 0.38, 0.2); this._wood(o, t + 0.13, 440, 0.42, 0.3);
+        this._noise(o, t, 0.1, { type: 'bandpass', f0: 900, f1: 2200, q: 1.2, vol: 0.5 });
+        break;
+      case 'home': // a slice lands back in its place
+        this._tone(o, t, 0.12, { f0: 200, f1: 80, vol: 0.6 }); this._noise(o, t, 0.12, { f0: 700, f1: 160, vol: 0.8 });
+        this._wood(o, t + 0.05, 783.99, 0.34, 0.25); this._wood(o, t + 0.14, 1174.7, 0.38, 0.35);
+        break;
+      case 'lift': // and on its way there
+        this._tone(o, t, 0.36, { f0: 520, f1: 1560, vol: 0.16, attack: 0.04 });
+        for (let i = 0; i < 4; i++) this._tone(o, t + 0.05 + i * 0.055, 0.14, { f0: 1568 + i * 392, vol: 0.07 });
+        break;
+      case 'lost': // gone for good
+        [[392, 0], [349.2, 0.18], [261.6, 0.38]].forEach(([f, d], i) => { this._tone(o, t + d, i === 2 ? 0.5 : 0.24, { type: 'triangle', f0: f, f1: f * (i === 2 ? 0.94 : 1), vol: 0.3, attack: 0.015 }); this._tone(o, t + d, 0.2, { f0: f / 2, vol: 0.24 }); });
+        break;
+      case 'ting': { // candy caught (tingN: how many in a row): up a scale
+        const n = this.tingN || 0, f = 1046.5 * Math.pow(2, (12 * ((n / 5) | 0) + [0, 2, 4, 7, 9][n % 5]) / 12);
+        this._tone(o, t, 0.11, { f0: f, vol: 0.26, attack: 0.002 }); this._tone(o, t, 0.05, { f0: f * 3, vol: 0.06, attack: 0.001 });
+        break;
+      }
+      case 'coins':
+        [1046.5, 1318.5, 1568, 2093].forEach((f, i) => { this._tone(o, t + i * 0.06, 0.07, { type: 'square', f0: f, vol: 0.09 }); this._tone(o, t + i * 0.06 + 0.02, 0.22, { f0: f * 2, vol: 0.12 }); });
+        break;
+      case 'skitter': // a lot of little feet
+        for (let i = 0; i < 16; i++) this._noise(o, t + i * 0.036 + rand(0, 0.014), 0.022, { type: 'bandpass', f0: rand(2200, 4200), f1: 1800, q: 2.4, vol: 0.3 + 0.5 * Math.sin(i / 15 * Math.PI) });
+        break;
+      case 'toast':
+        this._noise(o, t, 0.03, { type: 'highpass', f0: 3400, f1: 2200, vol: 0.7 });
+        this._tone(o, t + 0.01, 0.13, { type: 'triangle', f0: 330, f1: 880, vol: 0.4 });
+        break;
+      case 'jelly': // sealed in: a deep wobble
+        this._noise(o, t, 0.2, { type: 'bandpass', f0: 380, f1: 1300, q: 2.6, vol: 0.9 });
+        for (let i = 0; i < 4; i++) this._tone(o, t + i * 0.12, 0.15, { f0: 250 - i * 34, f1: 120 - i * 14, vol: 0.5 - i * 0.09, attack: 0.02 });
+        break;
+      case 'stomp': // feet first
+        this._tone(o, t, 0.14, { f0: 140, f1: 48, vol: 0.8 }); this._noise(o, t, 0.13, { f0: 1500, f1: 200, vol: 0.8 });
+        this._tone(o, t + 0.05, 0.22, { f0: 230, f1: 760, vol: 0.34, attack: 0.01 });
+        break;
+      case 'party': // Party Time: a run up into a big bright chord
+        [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => this._tone(o, t + i * 0.055, 0.14, { type: 'square', f0: f, vol: 0.13 }));
+        for (const f of [523.25, 659.25, 783.99, 1046.5]) this._tone(o, t + 0.29, 1.05, { type: 'sawtooth', f0: f, f1: f, vol: 0.075, attack: 0.02 });
+        for (const f of [1568, 2093, 2637]) this._tone(o, t + 0.29, 0.9, { f0: f, vol: 0.07 });
+        this._tone(o, t + 0.28, 0.4, { f0: 120, f1: 42, vol: 0.9 });
+        this._noise(o, t, 0.3, { type: 'bandpass', f0: 500, f1: 6000, q: 1.2, vol: 0.5 }); this._noise(o, t + 0.28, 0.7, { type: 'highpass', f0: 5000, f1: 8000, vol: 0.22 });
+        break;
+      case 'fanfare': // a wave is done
+        [[523.25, 0, 0.1], [523.25, 0.11, 0.1], [523.25, 0.22, 0.1], [698.46, 0.33, 0.22], [659.25, 0.53, 0.12], [783.99, 0.65, 0.6]].forEach(([f, d, l]) => { this._tone(o, t + d, l, { type: 'square', f0: f, vol: 0.12, attack: 0.008 }); this._tone(o, t + d, l + 0.05, { type: 'triangle', f0: f / 2, vol: 0.24, attack: 0.008 }); });
+        for (const f of [1046.5, 1318.5, 1568]) this._tone(o, t + 0.65, 0.6, { f0: f, vol: 0.09 });
+        break;
+      case 'cards': // three cards dealt
+        for (let i = 0; i < 3; i++) { this._noise(o, t + i * 0.09, 0.07, { type: 'bandpass', f0: 1500, f1: 3800, q: 1, vol: 0.75 }); this._wood(o, t + i * 0.09 + 0.02, [523.25, 659.25, 783.99][i], 0.2, 0.2); }
+        break;
+      case 'perk': // one of them is mine
+        [659.25, 880, 1108.7, 1318.5].forEach((f, i) => this._wood(o, t + i * 0.055, f, 0.3, 0.42));
+        this._tone(o, t, 0.4, { f0: 220, f1: 880, vol: 0.16, attack: 0.05 }); this._noise(o, t + 0.16, 0.5, { type: 'highpass', f0: 6000, f1: 9000, vol: 0.16 });
+        break;
+      case 'squeak': // the Big Cheese speaks
+        this._tone(o, t, 0.16, { type: 'triangle', f0: 900, f1: 2300, vol: 0.6, attack: 0.02 }); this._tone(o, t + 0.15, 0.32, { type: 'triangle', f0: 2400, f1: 1150, vol: 0.6, attack: 0.01 });
+        this._tone(o, t, 0.45, { type: 'sawtooth', f0: 450, f1: 640, vol: 0.12, attack: 0.03 }); this._noise(o, t + 0.05, 0.35, { type: 'bandpass', f0: 2600, f1: 1700, q: 4, vol: 0.6 });
+        break;
+      case 'stampede': // it comes running
+        for (let i = 0; i < 9; i++) { this._tone(o, t + i * 0.11, 0.12, { f0: 120 + (i % 2) * 24, f1: 44, vol: 0.8 }); this._noise(o, t + i * 0.11, 0.07, { f0: 900, f1: 140, vol: 0.55 }); }
+        break;
+      case 'dizzy': // little birds
+        for (let i = 0; i < 6; i++) this._tone(o, t + i * 0.15, 0.13, { f0: i % 2 ? 1318.5 : 1760, f1: i % 2 ? 1480 : 1568, vol: 0.2, attack: 0.02 });
+        break;
+      case 'hiss': // the Ant Queen speaks
+        this._noise(o, t, 0.6, { type: 'bandpass', f0: 2600, f1: 5200, q: 2.2, vol: 1 });
+        for (const k of [1, 1.5]) this._tone(o, t, 0.5, { type: 'sawtooth', f0: 320 * k, f1: 520 * k, vol: 0.12, attack: 0.04 });
+        this._tone(o, t + 0.05, 0.4, { type: 'square', f0: 660, f1: 980, vol: 0.08, attack: 0.05 });
+        break;
+      case 'grumble': // Big Roly speaks
+        for (let i = 0; i < 4; i++) this._tone(o, t + i * 0.12, 0.16, { type: 'sawtooth', f0: 130 - i * 9, f1: 80, vol: 0.32, attack: 0.02 });
+        this._noise(o, t, 0.5, { type: 'bandpass', f0: 420, f1: 200, q: 3, vol: 0.9 });
+        break;
+      case 'roll': // a big ball coming down the counter
+        this._noise(o, t, 1, { f0: 420, f1: 240, vol: 1.2 });
+        for (let i = 0; i < 8; i++) this._tone(o, t + i * 0.12, 0.13, { f0: 96 + (i % 2) * 26, f1: 50, vol: 0.6 });
+        break;
+      case 'lay': // plop
+        this._tone(o, t, 0.13, { f0: 260, f1: 760, vol: 0.55, attack: 0.004 }); this._noise(o, t + 0.05, 0.1, { type: 'bandpass', f0: 900, f1: 400, q: 2, vol: 0.6 });
+        break;
+      case 'hatch': // an eggshell gives way
+        for (let i = 0; i < 6; i++) this._noise(o, t + i * 0.03, 0.03, { type: 'bandpass', f0: rand(2600, 5200), f1: 2200, q: 2, vol: 0.9 });
+        this._tone(o, t + 0.14, 0.14, { type: 'triangle', f0: 1300, f1: 2100, vol: 0.2 });
+        break;
+      case 'heal': // the nurse's care
+        [880, 1108.7, 1318.5].forEach((f, i) => { this._tone(o, t + i * 0.08, 0.26, { f0: f, vol: 0.2, attack: 0.02 }); this._tone(o, t + i * 0.08, 0.12, { f0: f * 2, vol: 0.06 }); });
+        break;
+      case 'curl': // winding itself up
+        this._noise(o, t, 0.75, { type: 'bandpass', f0: 260, f1: 1500, q: 1.6, vol: 1 }); this._tone(o, t, 0.75, { type: 'triangle', f0: 120, f1: 420, vol: 0.4, attack: 0.05 });
+        break;
+      case 'flop': // on its back
+        this._tone(o, t, 0.15, { f0: 180, f1: 60, vol: 0.8 }); this._noise(o, t, 0.12, { f0: 900, f1: 160, vol: 0.8 }); this._tone(o, t + 0.16, 0.22, { type: 'triangle', f0: 620, f1: 300, vol: 0.22 });
+        break;
+      case 'zap':
+        for (let i = 0; i < 4; i++) this._noise(o, t + i * 0.035, 0.03, { type: 'highpass', f0: 4200, f1: 2600, vol: 0.8 }); this._tone(o, t, 0.14, { type: 'sawtooth', f0: 1900, f1: 300, vol: 0.2, attack: 0.001 });
+        break;
+      case 'treat': // something nice is lying there; and then it's yours
+        [783.99, 1046.5, 1318.5, 1568].forEach((f, i) => this._wood(o, t + i * 0.07, f, 0.26, 0.3));
+        break;
+      case 'present': // paper off, and out it comes
+        this._noise(o, t, 0.18, { type: 'bandpass', f0: 1800, f1: 4200, q: 1, vol: 0.9 });
+        [523.25, 659.25, 783.99, 1046.5, 1318.5, 1568].forEach((f, i) => { this._wood(o, t + 0.12 + i * 0.06, f, 0.26, 0.4); }); this._noise(o, t + 0.4, 0.5, { type: 'highpass', f0: 6000, f1: 9000, vol: 0.14 });
+        break;
+      case 'bubble': // it bursts, and you're fine
+        this._tone(o, t, 0.09, { f0: 480, f1: 1500, vol: 0.5, attack: 0.002 }); this._noise(o, t + 0.05, 0.1, { type: 'highpass', f0: 3000, f1: 6000, vol: 0.5 }); this._tone(o, t + 0.09, 0.2, { f0: 1760, f1: 1240, vol: 0.12 });
+        break;
+      case 'freezeall': // everything stands still
+        for (let i = 0; i < 9; i++) this._tone(o, t + i * 0.045, 0.5, { f0: 3200 - i * 190 + rand(-60, 60), vol: 0.1 }); this._noise(o, t, 0.8, { type: 'highpass', f0: 7000, f1: 2500, vol: 0.45 }); this._tone(o, t, 0.7, { f0: 660, f1: 130, vol: 0.24 });
+        break;
+      case 'cream':
+        this._noise(o, t, 0.5, { f0: 2600, f1: 240, vol: 1.3 }); this._tone(o, t, 0.4, { f0: 160, f1: 46, vol: 0.9 }); for (let i = 0; i < 5; i++) this._noise(o, t + 0.12 + i * 0.07, 0.09, { type: 'bandpass', f0: 700, f1: 300, q: 1.4, vol: 0.7 });
+        break;
+      case 'magnet':
+        for (const k of [1, 1.01, 2]) this._tone(o, t, 0.6, { type: 'triangle', f0: 180 * k, f1: 720 * k, vol: 0.2, attack: 0.08 }); this._wood(o, t + 0.55, 1174.7, 0.34, 0.3);
+        break;
+      case 'shuffle': // three new cards
+        for (let i = 0; i < 7; i++) this._noise(o, t + i * 0.038, 0.035, { type: 'bandpass', f0: 1700 + i * 260, f1: 2600, q: 1.4, vol: 0.7 }); this._wood(o, t + 0.3, 880, 0.24, 0.2);
+        break;
+      case 'record': // further than ever
+        [[659.25, 0, 0.12], [783.99, 0.12, 0.12], [1046.5, 0.24, 0.12], [1318.5, 0.36, 0.3], [1174.7, 0.62, 0.12], [1318.5, 0.76, 0.75]].forEach(([f, d, l]) => { this._tone(o, t + d, l, { type: 'square', f0: f, vol: 0.12, attack: 0.008 }); this._tone(o, t + d, l + 0.06, { type: 'triangle', f0: f / 2, vol: 0.26, attack: 0.008 }); });
+        for (const f of [1568, 2093, 2637]) this._tone(o, t + 0.76, 0.75, { f0: f, vol: 0.08 }); this._noise(o, t + 0.74, 0.7, { type: 'highpass', f0: 5000, f1: 9000, vol: 0.2 });
+        break;
+      case 'spare': // up again
+        this._tone(o, t, 0.45, { f0: 160, f1: 900, vol: 0.4, attack: 0.03 }); [587.33, 880, 1174.7, 1760].forEach((f, i) => this._wood(o, t + 0.28 + i * 0.07, f, 0.3, 0.4));
+        break;
+      case 'whistle': // something big is on its way down
+        this._tone(o, t, 0.8, { f0: 1700, f1: 420, vol: 0.2, attack: 0.05 }); this._tone(o, t, 0.8, { type: 'triangle', f0: 1705, f1: 425, vol: 0.1, attack: 0.05 });
+        break;
+      case 'meat': // and here it is
+        this._tone(o, t, 0.4, { f0: 120, f1: 34, vol: 1.1, attack: 0.002 }); this._noise(o, t, 0.3, { f0: 1600, f1: 120, vol: 1.2 }); this._noise(o, t + 0.06, 0.24, { type: 'bandpass', f0: 700, f1: 260, q: 1.6, vol: 0.9 });
+        break;
+      case 'rare': { // a better hand than usual (how good: the number)
+        const k = Math.pow(2, ((+arg || 1) - 1) * 2 / 12); [523.25, 783.99, 1046.5, 1318.5, 1568].forEach((f, i) => { this._tone(o, t + i * 0.075, 0.5, { type: 'triangle', f0: f * k, vol: 0.2, attack: 0.01 }); this._tone(o, t + i * 0.075, 0.3, { f0: f * 2 * k, vol: 0.08 }); }); this._noise(o, t + 0.3, 0.7, { type: 'highpass', f0: 5000, f1: 9000, vol: 0.12 + 0.05 * (+arg || 1) });
+        break;
+      }
+      case 'donut':
+        this._tone(o, t, 0.08, { f0: 330, f1: 180, vol: 0.4 }); this._noise(o, t, 0.06, { f0: 1500, f1: 400, vol: 0.6 });
+        break;
+      case 'tailspin': // a heavy tail through the air
+        this._noise(o, t, 0.26, { type: 'bandpass', f0: 220, f1: 1500, q: 1.4, vol: 1.2 }); this._noise(o, t + 0.22, 0.3, { type: 'bandpass', f0: 1500, f1: 240, q: 1.4, vol: 1 });
+        this._tone(o, t, 0.5, { f0: 90, f1: 150, vol: 0.3, attack: 0.1 });
         break;
       case 'ready': // an alt is ready again
         this._tone(o, t, 0.14, { type: 'triangle', f0: 1320, f1: 1320, vol: 0.1 });

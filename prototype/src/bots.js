@@ -72,7 +72,7 @@ const flatD = (p, q) => Math.hypot(p.x - q.x, p.z - q.z);
 export class BotBrain {
   constructor(actor, game, skill) {
     this.a = actor; this.game = game;
-    this.lv = BOT_LEVELS[game.botLevel] || BOT_LEVELS.medium;
+    this.lv = BOT_LEVELS[game.arena?.cakeMode ? game.arena.cake.rules.bots : game.botLevel] || BOT_LEVELS.medium;
     this.skill = skill ?? rand(...this.lv.skill);
     this.trait = traitFor(actor, game); // (0.95)
     this.thinkT = rand(0, 0.3);
@@ -100,6 +100,7 @@ export class BotBrain {
   }
 
   think() {
+    if (this.game.arena?.cakeMode) return this.game.arena.cake.think(this); // (1.6)
     const a = this.a, g = this.game, now = g.time;
     // choose target: whoever hit me recently, else the nearest visible enemy
     let best = null, bestD = this.lv.sight;
@@ -146,7 +147,7 @@ export class BotBrain {
       else { this.goal = new THREE.Vector3(safe.x, a.pos.y, safe.z); this.goalKind = 'tide'; } // may mean jumping off a counter
     } else if (!gold && this._retreat(now, threat, bestD, tide)) {
       this.goal = this.fleeGoal; this.goalKind = 'retreat';
-    } else if (g.mode === 'chef' && a.hp < a.maxHp * 0.6 && (!this.target || pressD > 14) && this._nearestItem(90)) {
+    } else if (g.endless && a.hp < a.maxHp * 0.6 && (!this.target || pressD > 14) && this._nearestItem(90)) {
       this.goal = this._nearestItem(90).pos; this.goalKind = 'item'; // hurt: go get a heal cross
     } else if (food && this._wantsBox(tide)) { // (0.95) the Golden Lunchbox
       this.goal = g.utensils.goldBox.pos; this.goalKind = 'box';
@@ -227,7 +228,7 @@ export class BotBrain {
 
     // heal with a banana when hurt and not under pressure
     const bananaSlot = a.inv.findIndex((s) => s && s.id === 'banana');
-    if (a.hp < a.maxHp * 0.7 && bananaSlot >= 0 && !a.eat && !this.leap && (!this.target || pressD > (this.goalKind === 'retreat' ? 10 : 13)) && g.mode !== 'chef') {
+    if (a.hp < a.maxHp * 0.7 && bananaSlot >= 0 && !a.eat && !this.leap && (!this.target || pressD > (this.goalKind === 'retreat' ? 10 : 13)) && !g.endless) {
       a.select(bananaSlot);
       this.pendingAlt = true;
       this.foodLockUntil = now + 1.4;
@@ -663,7 +664,7 @@ export class BotBrain {
   _mend(now) {
     const a = this.a, g = this.game, T = g.tide, hn = g.world.nearestHoney(a.pos);
     if (hn && a.glaze < 60 && hn.h.cap > 30 && hn.d < 70 && Math.hypot(hn.h.x - T.x, hn.h.z - T.z) < T.r - 2) { this.goal = new THREE.Vector3(hn.h.x, hn.h.y, hn.h.z); this.goalKind = 'honey'; return true; }
-    const it = g.mode !== 'chef' && !a.inv.some((s) => s && s.id === 'banana') ? this._nearestItem(60, null, 'banana') : null;
+    const it = !g.endless && !a.inv.some((s) => s && s.id === 'banana') ? this._nearestItem(60, null, 'banana') : null;
     if (it) { this.goal = it.pos; this.goalKind = 'item'; }
     return !!it;
   }
@@ -690,8 +691,8 @@ export class BotBrain {
     const ok = (x, z) => (!T || Math.hypot(x - T.x, z - T.z) < T.r - 4) && (x - a.pos.x) * ax + (z - a.pos.z) * az > -0.35 * Math.hypot(x - a.pos.x, z - a.pos.z); // (in the circle, and not back through them)
     const hn = g.world.nearestHoney(a.pos);
     if (hn && a.glaze < 60 && hn.h.cap > 30 && hn.d < 40 && ok(hn.h.x, hn.h.z)) return _r.set(hn.h.x, hn.h.y, hn.h.z);
-    if (g.mode === 'chef' || g.mode === 'classic') { const it = this._nearestItem(30, null, 'heal'); if (it && ok(it.pos.x, it.pos.z)) return _r.copy(it.pos); } // (1.3.6)
-    if (g.mode !== 'chef' && !a.inv.some((s) => s && s.id === 'banana')) { const it = this._nearestItem(30, null, 'banana'); if (it && ok(it.pos.x, it.pos.z)) return _r.copy(it.pos); }
+    if (g.endless || g.mode === 'classic') { const it = this._nearestItem(30, null, 'heal'); if (it && ok(it.pos.x, it.pos.z)) return _r.copy(it.pos); } // (1.3.6)
+    if (!g.endless && !a.inv.some((s) => s && s.id === 'banana')) { const it = this._nearestItem(30, null, 'banana'); if (it && ok(it.pos.x, it.pos.z)) return _r.copy(it.pos); }
     let best = -9; // cover: somewhere on this level they can't see, the more away from them the better
     const eye = t.headPos(_w), B = FLOOR_BOUNDS;
     for (let k = 0; k < 12; k++) {
@@ -746,7 +747,7 @@ export class BotBrain {
     const next = T && (T.mode === 'shrink' || T.t < 15) ? nextCircle(T) : null;
     const foe = this.target?.alive && this.game.state !== 'drop' ? this.target : null;
     for (const it of this.game.items.pickables()) {
-      if (only ? it.id !== only : it.id === 'heal' && this.game.mode !== 'chef') continue; // (1.3.6: Classic: a green cross is no food)
+      if (only ? it.id !== only : it.id === 'heal' && !this.game.endless) continue; // (1.3.6: Classic: a green cross is no food)
       if (Math.abs(it.pos.y - a.pos.y) > (this.game.world.nav ? 8 : 3)) continue; // (0.88: up a jump or two: the way there jumps)
       if (insideTide && Math.hypot(it.pos.x - insideTide.x, it.pos.z - insideTide.z) > insideTide.r) continue;
       if (T && Math.hypot(it.pos.x - T.x, it.pos.z - T.z) > T.r - 2) continue; // (0.95: not out in the soap)
@@ -827,7 +828,8 @@ export class BotBrain {
       if (this.strafeT <= 0) { this.strafeDir *= -1; this.strafeT = rand(0.8, 2.4); }
       mv.set(_w.x * approach - _w.z * this.strafeDir * 0.8, 0, _w.z * approach + _w.x * this.strafeDir * 0.8);
       if (Math.random() < dt * 0.35) { it.jump = true; if (Math.random() < 0.35) this.doubleJumpAt = now + 0.4; }
-    } else {
+    } else if (g.arena?.cakeMode) mv.set(0, 0, 0); // (1.6: at its post by the cake: it looks out)
+    else {
       // wander toward the middle of the tide circle
       const tide = g.tide;
       mv.set((tide ? tide.x : 0) - a.pos.x + Math.sin(now * 0.3 + a.id) * 20, 0, (tide ? tide.z : 0) - a.pos.z + Math.cos(now * 0.23 + a.id) * 12);
@@ -901,7 +903,7 @@ export class BotBrain {
       else if (d <= R[2] && sees && now > this.nextShotAt && now >= a.recoverUntil && !a.charging) { it.primary = !a.primaryPrev; this.nextShotAt = now + 0.3; }
     } else if (t && food && calm && !(slot.id === 'watermelon' && now < this.slamBy) && a.canControl()) {
       const from = a.handPos(_w);
-      _aim.copy(t.pos).setY(t.pos.y + (food.profile === 'line' ? 1.0 : 0.8));
+      _aim.copy(t.pos).setY(t.pos.y + (food.profile === 'line' ? 1.0 : 0.8)); if (t.isBug) t.center(_aim); // (1.6)
       const d = from.distanceTo(_aim);
       let speed = food.speed || 25;
       if (a.utensil === 'gold-cream' && g.utensils.works(a, slot.id)) speed *= 0.92;
@@ -933,7 +935,7 @@ export class BotBrain {
 
       const r = RANGE[slot.id] || [0, 30];
       // (0.98) nothing in the way of it? (1 in 8 throws went into a wall); nor at someone just back in, still protected
-      const gets = slot.id === 'peel' || this._gets(now, slot.id, food, from, speed, _aim) && !this._mateInWay(from, _aim, food), inRange = d <= r[1] * 1.15 && gets && now >= (t.spawnShieldUntil || 0); // no minimum: point-blank throws are fine
+      const gets = slot.id === 'peel' || this._gets(now, slot.id, food, from, speed, _aim) && (g.arena?.cakeMode || !this._mateInWay(from, _aim, food)), inRange = d <= r[1] * 1.15 && gets && now >= (t.spawnShieldUntil || 0); // no minimum: point-blank throws are fine
       if (gets) this.blockT = Math.max(0, this.blockT - dt * 2); else if ((this.blockT += dt) > 0.4) this._reroute(now, slot.id, t, Math.max(1, t.pos.distanceTo(a.pos)));
       if (slot.id === 'cheese') {
         if (!a.shieldUp && d > 12 && now > this.nextShotAt) { this.pendingAlt = true; this.nextShotAt = now + 1; }

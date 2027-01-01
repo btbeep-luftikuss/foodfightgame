@@ -14,6 +14,7 @@ const _prev = new THREE.Vector3(), _f = new THREE.Vector3(), _t = new THREE.Vect
 
 const MISS = 2.2, HOMES = 25, AIMED = 2.2; // (0.96) m: food this close to your head is a near miss; how far off homing food is told; a throw that would pass this close is meant for you
 
+const ONE_HIT = new Set(['tomato', 'banana', 'carrot', 'ice', 'soda', 'cheese', 'cookie', 'watermelon', 'pineapple', 'jelly', 'cucumber']); // (1.6: Save the Cake: one direct hit splats a small bug)
 export class Projectiles {
   constructor(game) {
     this.game = game;
@@ -43,6 +44,9 @@ export class Projectiles {
   releaseMesh(food, m) { m.removeFromParent(); m.visible = false; if (m.scale.x !== 1) m.scale.setScalar(1); this.pool[food].push(m); }
 
   launch(o) {
+    // (1.6) Save the Cake: my power-ups may make one throw several, or bigger; each then goes on its way like any other
+    const mode = this.game.arena?.cakeMode ? this.game.arena.cake : null, more = mode && o.u === undefined ? mode.perks.transform(o) : null;
+    if (more) { let first = null; for (const q of more) { const p = this.launch(q); first ||= p; } return first; }
     // a carried utensil may rewrite the throw (split it, speed it up, flatten it ...)
     const U = this.game.utensils;
     if (U && o.u === undefined) {
@@ -80,12 +84,13 @@ export class Projectiles {
       bounces: o.bounces ?? 0, seek: o.seek ?? null, turn: o.turn ?? 0, retarget: o.retarget ?? 0, shootable: !!o.shootable,
       fuse: o.fuse ?? 0, attached: null, stuck: false, stuckAt: 0, speed: o.vel.length(),
       mesh: this.getMesh(o.food),
-      u: o.u || '', x: o.x || {}, turret: o.turret || 0,
+      u: o.u || '', x: o.x || {}, turret: o.turret || 0, big: o.big || 0, bn: o.bn || 0, bomb: o.bomb | 0, px: o.px || 0, home: o.home || 0, pin: o.pin || 0,
     };
     p.mesh.position.copy(p.pos);
-    if (!o.local && !p.turret) this._leave(p);
+    if (!o.local && (!p.turret || o.kp)) this._leave(p);
     this.game.highlights?.onLaunch(p); // (0.36) remembered for the highlight reels
     if (p.u) U?.onLaunch(p);
+    if (p.big) p.mesh.scale.multiplyScalar(p.big); // (1.6: Big Portions)
     this.list.push(p);
     const net = this.game.net;
     if (net && !o.remote && !o.local && (o.owner === this.game.player || (o.owner?.isBot && !o.owner.isRemote && net.isHost))) net.sendThrow(o); // mine, or my bots' (host)
@@ -178,6 +183,7 @@ export class Projectiles {
     if (p.food === 'banana' && this._bananaSteer(p, dt)) return;
     if (p.attached || p.stuck) return this._fuseStep(p, food, dt);
     if (p.seek !== null || p.retarget) this._seekSteer(p, dt);
+    else if (p.home) this._homing(p, dt);
 
     const dist = p.vel.length() * dt; p.flown += dist; // (1.2: how far it has flown: the Cucumber grows with it)
     const n = clamp(Math.ceil(dist / 0.45), 1, 16);
@@ -230,6 +236,19 @@ export class Projectiles {
     p.vel.copy(cur).multiplyScalar(p.speed);
   }
 
+  // (1.6: Smart Cookie) It curves towards a bug that's about where it's going anyway.
+  _homing(p, dt) {
+    const v = p.vel, h = Math.hypot(v.x, v.z); if (h < 5 || p.life < 0.04 || p.phase === 'back') return;
+    if (!p.ht?.alive || (p.htT -= dt) <= 0) {
+      p.htT = 0.15; p.ht = null; let bs = 0.9; // (within about 50 degrees, the straightest and nearest first)
+      for (const b of this.game.arena.cake.targets()) { if (!b.alive || p.hitSet.has(b) || b.state === 'climb') continue; const dx = b.pos.x - p.pos.x, dz = b.pos.z - p.pos.z, d = Math.hypot(dx, dz); if (d > 26 || d < 0.6) continue; const s = Math.acos(clamp((dx * v.x + dz * v.z) / (d * h), -1, 1)) + d * 0.012; if (s < bs) { bs = s; p.ht = b; } }
+    }
+    const b = p.ht; if (!b) return;
+    const dx = b.pos.x - p.pos.x, dz = b.pos.z - p.pos.z, d = Math.hypot(dx, dz) || 1, cross = (v.x * dz - v.z * dx) / (h * d), a = Math.asin(clamp(cross, -1, 1)), t = clamp(a, -1, 1) * Math.min(1, dt * (2.6 + 2.4 * p.home) * (1 + h * 0.03)), c = Math.cos(t), s = Math.sin(t), x = v.x;
+    v.x = x * c - v.z * s; v.z = x * s + v.z * c;
+    if (p.gravity < 0.35) v.y += ((b.pos.y + 0.6 * b.size - p.pos.y) / d * h - v.y) * Math.min(1, dt * 3.5 * p.home); // (what flies straight comes down to it too)
+  }
+
   // Sticky bombs (Pineapple): ride along on a Titan or sit on a surface until the fuse ends.
   _fuseStep(p, food, dt) {
     const game = this.game;
@@ -249,7 +268,7 @@ export class Projectiles {
     const m = p.mesh;
     m.position.copy(p.pos);
     const s = 1 + Math.max(0, 0.6 - p.fuse) * 0.6 + Math.sin(game.time * (30 - p.fuse * 10)) * 0.06;
-    m.scale.setScalar(s);
+    m.scale.setScalar(s * (p.big || 1));
     if (p.fuse <= 0) { m.scale.setScalar(1); game.sfx.food = foodRoot(p.food); this._scaled(p, () => food.detonate(p, game)); game.sfx.food = null; this._end(p); }
   }
 
@@ -353,11 +372,12 @@ export class Projectiles {
 
   // Returns true if the projectile is finished.
   _collide(p, food) {
-    const game = this.game;
+    const game = this.game, cake = game.arena.cakeMode ? game.arena.cake : null;
     const rad = p.radius, all = game.actors; // (0.98: gone through by number: up to 16 times a food a frame, each round trip left rubbish behind)
     // 1) cheese shields block projectiles from the front
     for (let i = 0; i < all.length; i++) {
       const a = all[i];
+      if (cake) break; // (1.6: all friends here: nobody's in the way)
       if (a.panUntil > game.time && a.alive && game.utensils.panHits(a, p)) return true; // (1.2: a Pan knocks it back)
       if (!a.alive || !a.shieldUp || a === p.owner || p.roll || p.u === 'oven-mitt' || p.u === 'knife') continue; // a power throw or a knife slice goes straight through
       if (p.remote && SHOOTER_SHOTS.has(p.food) && !a.isRemote) continue; // (0.48: their game decides shield or body)
@@ -378,6 +398,7 @@ export class Projectiles {
       const qx = a.pos.x - p.pos.x, qz = a.pos.z - p.pos.z;
       if (qx * qx + qz * qz > reach * reach || a.pos.y < yLo || a.pos.y > yHi) continue;
       if (a === p.owner && !(p.selfOk && p.life > p.selfAfter)) continue; // a ricochet can come back at you
+      if (cake && (a === p.owner || !a.jelly)) continue; // (1.6: food goes right through friends; stuck in jelly, it helps them out)
       _a.set(a.pos.x, a.pos.y + 0.5, a.pos.z); _b.set(a.pos.x, a.pos.y + 1.0, a.pos.z);
       _h.set(a.pos.x, a.pos.y + 1.74, a.pos.z);
       const headHit = segPointDist2(_prev, p.pos, _h) < (0.3 + rad) ** 2; // human head (0.22 m) with a little slack
@@ -392,6 +413,7 @@ export class Projectiles {
       if (p.attached || p.stuck) return false;
       if (!food.pierce) return true;
     }
+    if (cake) { const r = this._bugs(p, food, cake, rad); if (r !== null) return r; }
     // 3) the landmark tomato (and utensil delivery boxes, which any food bursts open)
     if (game.utensils.boxes.length) game.utensils.hitBox(_prev, p.pos, rad, p.owner);
     const L = game.world.landmark;
@@ -433,6 +455,54 @@ export class Projectiles {
       return this._impact(p, food, { point, world: true, top, from: _prev.clone() });
     }
     return false;
+  }
+
+  // (1.6) Save the Cake: has it hit a bug? (null: no; else as _collide: is it finished?)
+  _bugs(p, food, cake, rad) {
+    const game = this.game, L = cake.swarm.list, boss = cake.mouse.bug?.alive ? cake.mouse.bug : null, reach = Math.hypot(p.pos.x - _prev.x, p.pos.z - _prev.z) + rad + (boss ? 8 : 5);
+    const kind = p.owner ? 0.3 + Math.min(0.6, 0.012 * Math.hypot(p.pos.x - p.owner.pos.x, p.pos.z - p.owner.pos.z)) + (p.roll ? 0.35 : 0) : 0; // (they're small: near enough counts, more so from far off)
+    for (let i = boss ? -1 : 0; i < L.length; i++) {
+      const b = i < 0 ? boss : L[i];
+      if (!b.alive || b.wait > 0 || b === p.attached || p.hitSet.has(b) || Math.abs(b.pos.x - p.pos.x) > reach || Math.abs(b.pos.z - p.pos.z) > reach) continue;
+      const B = cake.swarm.touch(b, _prev, p.pos, b === boss ? rad : rad + kind); if (!B) continue;
+      p.hitSet.add(b);
+      const pt = p.pos.clone(), mine = game.authFor(p.owner);
+      // a bottle cap in the way: tink. What rolls knocks it off, a power throw goes through, the rest stops there
+      if (b.cap > 0 && cake.swarm.capped(b, p.vel.x, p.vel.z)) {
+        if (p.roll) { if (mine) { cake._cap(b, 999, p.owner); } } else if (p.u === 'oven-mitt' || p.u === 'knife') b.openAt = game.time;
+        else {
+          if (mine) cake._cap(b, (food.dmg || 12) * (p.turret || 1) * (p.u ? p.x.m ?? 1 : 1), p.owner);
+          const back = _prev.clone(); p.pos.copy(back);
+          if (food.pierce) { p.vel.multiplyScalar(-0.4); if (p.phase === 'out') p.phase = 'back'; return false; } // (a banana turns round)
+          this._impact(p, food, { point: back, blockedBy: b, world: false });
+          if (p.bomb) cake.perks.bomb(p);
+          return true;
+        }
+      }
+      const small = !boss && b.K.worth < 5;
+      if (p.roll && small && (p.over = (p.over || 0) + 1) < 9) { // (a rolling food goes right over the small ones)
+        if (mine) { const d = _t.copy(p.vel).setY(0).normalize().clone(); game.hitBy = p.owner; game.dmgScale = (p.u ? p.x.m ?? 1 : 1) * (p.turret || 1); game.damage(b, food.dmg || 40, p.owner, p.food, { dir: d, x: pt.x, y: pt.y, z: pt.z }); game.dmgScale = 1; if (b.alive) b.knock(_c.copy(d).multiplyScalar(9).setY(7)); game.hitBy = null; }
+        game.sfx.play('squish', pt, 0.8); continue;
+      }
+      // small ones are splatted by one good hit of anything thrown; a carrot goes on through the line behind, a cookie and
+      // a jelly cube jump on to the next one
+      const tiny = b.tiny && ONE_HIT.has(p.food);
+      if (tiny && p.food === 'carrot' && (p.over = (p.over || 0) + 1) < 7) {
+        if (mine) { game.hitBy = p.owner; cake.direct = b; game.damage(b, 40, p.owner, 'carrot', { shot: true, head: !!B[3], x: pt.x, y: pt.y, z: pt.z, dir: _t.copy(p.vel).setY(0).normalize().clone() }); cake.direct = null; game.hitBy = null; }
+        game.sfx.play('crunch', pt, 0.7); continue;
+      }
+      cake.direct = tiny ? b : null;
+      const done = this._impact(p, food, { point: pt, actor: b, head: !!B[3], world: false });
+      cake.direct = null;
+      if (tiny && (p.food === 'cookie' || p.food === 'jelly') && !p.bomb && (p.over = (p.over || 0) + 1) < 3) { p.bn++; p.done = false; if (cake.perks.next(p)) return false; p.bn--; }
+      if (p.bomb && !p.stuck && !p.attached) cake.perks.bomb(p);
+      if ((p.x.pc > 0 || p.px > 0) && !p.bomb && !p.attached && !p.stuck) { if (p.px > 0) p.px--; else p.x.pc--; p.done = false; continue; } // (Skewer: on through it)
+      if (p.attached || p.stuck) return false;
+      if (p.bn > 0 && !p.roll && !food.pierce && !p.done && cake.perks.next(p)) return false; // (Bouncy Food: on to another one)
+      if (done || p.bomb) return true;
+      if (!food.pierce) return true;
+    }
+    return null;
   }
 
   reset() {

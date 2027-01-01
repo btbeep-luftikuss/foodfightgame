@@ -103,7 +103,7 @@ export class Items {
 
   // Loose food, e.g. a banana that hit a wall or a splatted Titan's inventory (here only: see share).
   drop(id, count, pos, vel = null, spawner = null) {
-    if (this.game.mode === 'chef' && id !== 'heal') return null; // Chef's Choice: no food anywhere on the map
+    if (this.game.endless && id !== 'heal') return null; // Chef's Choice: no food anywhere on the map
     const p = pos.clone();
     if (!vel) p.y = groundHeight(p.x, p.z, p.y + 0.5);
     const it = { id, count, pos: p, vel: vel ? vel.clone() : null, born: this.game.time, phase: rand(0, 6), visible: true, spawner };
@@ -173,7 +173,7 @@ export class Items {
     this._clear(s);
     s.gen++;
     if (mine) { s.tookAt = this.game.time; s.resent = false; }
-    s.respawnAt = this.game.time + (this.game.mode === 'chef' ? HEAL_RESPAWN : RESPAWN);
+    s.respawnAt = this.game.time + (this.game.endless ? HEAL_RESPAWN : RESPAWN);
   }
   _clear(s) {
     if (s.item) { const k = this.list.indexOf(s.item); if (k >= 0) this.list.splice(k, 1); }
@@ -182,7 +182,7 @@ export class Items {
   // What a food spot holds: online the same on every game (room, round, spot, refill number).
   _fill(i) {
     const g = this.game, s = this.spawners[i];
-    if (g.mode === 'chef') { if (i % 3 === 0) s.item = this.drop('heal', HEAL_HP, s.pos, null, s); } // Chef's Choice: heal crosses on every third
+    if (g.endless) { if (i % 3 === 0) s.item = this.drop('heal', HEAL_HP, s.pos, null, s); } // Chef's Choice: heal crosses on every third
     else {
       const roll = () => { const id = randomFoodId(); return [id, pickupAmmo(id)]; };
       const [id, n] = g.online ? withSeed(`${g.net.roomName}|${g.round.id}|${i}|${s.gen % 26}`, roll) : roll();
@@ -385,7 +385,7 @@ export class Items {
     for (let i = this.traps.length - 1; i >= 0; i--) {
       const t = this.traps[i];
       if (now > t.until) { this._removeTrap(t); continue; }
-      for (const a of game.actors) {
+      for (const a of game.targetsFor(t.owner)) {
         if (!a.alive || a.isRemote || a === t.owner || !a.onGround || game.spared(a, t.owner)) continue; // (1.4.5: your own team slips on it too)
         if (Math.hypot(a.pos.x - t.pos.x, a.pos.z - t.pos.z) < 1.3 && Math.abs(a.pos.y - t.pos.y) < 1) {
           if (a.trip(t.owner)) {

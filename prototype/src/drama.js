@@ -137,7 +137,7 @@ export class Drama {
     if (from === 'drop' && to === 'play') {
       this._num('');
       if (!P.alive || g.pots.active) return;
-      const say = g.arena.rottenMode ? 'Someone is about to turn Rotten' : g.arena.active ? 'Most splats in 4 minutes wins'
+      const say = g.arena.rottenMode ? 'Someone is about to turn Rotten' : g.arena.cakeMode ? 'Hungry bugs are coming: save the cake!' : g.arena.active ? 'Most splats in 4 minutes wins'
         : g.teamSize > 1 ? 'Last team standing wins' : 'Last one standing wins';
       this._say('go', { title: 'FOOD FIGHT!', sub: say, dur: 1.8 });
       this._sound('go');

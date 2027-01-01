@@ -390,8 +390,8 @@ export class Actor {
     this._refreshHeld();
   }
   startEat(dur, done) {
-    if (this.game.mode === 'chef') {
-      if (!this.isBot) this.game.hud.toast("No snacking in Chef's Choice: grab a green heal cross");
+    if (this.game.endless) {
+      if (!this.isBot) this.game.hud.toast(this.game.mode === 'chef' ? "No snacking in Chef's Choice: grab a green heal cross" : 'No snacking here: green crosses heal you');
       return;
     }
     this.eat = { end: this.game.time + dur, done, dmg: 0, t0: this.game.time }; // (0.93: t0, for the bites)
@@ -444,6 +444,7 @@ export class Actor {
     let speed = (it.sprint && !this.heavy() ? 8.5 : 5.6) * (1 - slow); // walk 5.6 m/s, sprint 8.5 m/s
     if (now < this.speedBoostUntil) speed *= 1.35; // Hot Feet
     if (g.arena.rottenMode) speed *= g.arena.rot.speed(this); // (0.79: Gone Rotten: the Rotten are quicker; 0.97: each kind its own)
+    if (g.arena.cakeMode) speed *= g.arena.cake.perks.speed(this); // (1.6: power-ups)
     if (this.shieldUp) speed *= 0.75;
     else if (this.heavy()) speed *= 0.85; // lugging a watermelon
     if (this.eat || this.channel) speed *= 0.5; // eating, or winding up a teleport
@@ -478,7 +479,7 @@ export class Actor {
       }
     }
     // Dash: a quick burst in the move direction on a short cooldown; one per jump in the air.
-    if (control && it.dodge && now >= this.dodgeReadyAt && !this.gliding && (this.onGround || this.airDashes < 1) && spend(COST_DASH)) {
+    if (control && it.dodge && now >= this.dodgeReadyAt && !this.gliding && (this.onGround || this.airDashes < 1) && spend(COST_DASH * (g.arena.cakeMode ? g.arena.cake.perks.dashCool(this) : 1))) {
       const d = _v.set(it.moveX, 0, it.moveZ);
       const leap = this.rotten && g.arena.rottenMode; // (0.97) Gone Rotten: a Rotten Titan's Dash is a pounce, where it looks
       if (d.lengthSq() < 0.01 || (leap && !this.isBot)) forwardOf(this.yaw, d);
@@ -488,7 +489,7 @@ export class Actor {
       else {
         this.vel.x = d.x * DASH_SPEED; this.vel.z = d.z * DASH_SPEED;
         if (!this.onGround) this.vel.y = Math.max(this.vel.y, 2);
-        this.dodgeReadyAt = now + DASH_COOLDOWN; this.knockUntil = now + DASH_TIME; this.dashT = DASH_TIME;
+        this.dodgeReadyAt = now + DASH_COOLDOWN * (g.arena.cakeMode ? g.arena.cake.perks.dashCool(this) : 1); this.knockUntil = now + DASH_TIME; this.dashT = DASH_TIME;
       }
       this.lastDodgeAt = now; this.noiseAt = now;
       for (const e of this.sticky) e.until -= 1; // dashing sheds 1 s of sticky
@@ -595,7 +596,8 @@ export class Actor {
     if (it.alt && ready && food.alt) {
       const readyAt = food.altCd ? this.altReadyAt[slot.id] || 0 : 0;
       if (now < readyAt) { if (!this.isBot) g.hud.toast(`${food.altName || 'Alt'} ready in ${Math.ceil(readyAt - now)} s`); }
-      else if (food.alt(this, g) !== false && food.altCd) { this.altReadyAt[slot.id] = now + food.altCd; if (this === g.player) g.stat('ults'); this.startUlt(slot.id, true); } // (0.89; 0.90: acted out)
+      else if (food.alt(this, g) !== false && food.altCd) { this.altReadyAt[slot.id] = now + food.altCd * (this.soup || 1); // (1.6: soup, quick: Save the Cake's power-ups)
+        if (this === g.player) g.stat('ults'); this.startUlt(slot.id, true); } // (0.89; 0.90: acted out)
     }
     // (0.54) a Legendary Blow Torch or Blender: held, not thrown (legendary.js)
     const L = g.utensils.legend;
@@ -613,16 +615,16 @@ export class Actor {
     } else if (g.utensils.autoCharge?.(this, slot.id)) { // (0.95) the Knife with a carrot: hold, and it charges, lets go by itself when full, and charges again
       if (it.primary) {
         if (!this.charging) { this.charging = true; this.chargeT = 0; this.releaseQueued = false; }
-        this.chargeT += dt;
+        this.chargeT += dt * (this.quick || 1);
         if (this.chargeT >= chargeLen) this._release(food, 1);
       } else if (this.charging) this._release(food, food.charge > 0 ? clamp(this.chargeT / food.charge, 0, 1) : 1); // (let go early: a quick one)
     } else if (g.utensils.rapid(this, slot.id)) { // (0.83) the Knife: hold to rapid-fire (no charging up)
       this.charging = false;
-      if (it.primary) { this._release(food, 0.7); this.recoverUntil = Math.max(this.recoverUntil, now + 0.22); }
+      if (it.primary) { this._release(food, 0.7); this.recoverUntil = Math.max(this.recoverUntil, now + 0.22 / (this.quick || 1)); }
     } else if (chargeLen > 0) {
       if (it.primary && !this.charging && !this.primaryPrev) { this.charging = true; this.chargeT = 0; this.releaseQueued = false; }
       if (this.charging) {
-        this.chargeT += dt;
+        this.chargeT += dt * (this.quick || 1);
         if (g.utensils.whileCharging(this, food, rule)) { this.primaryPrev = it.primary; return; }
         const c = food.charge > 0 ? clamp(this.chargeT / food.charge, 0, 1) : 1;
         if (!it.primary || this.releaseQueued) {
@@ -680,7 +682,7 @@ export class Actor {
     const rec = U.endRelease(this);
     if (this.utensil === 'pan') U.panSwing(this); // (1.2)
     this.charging = false; this.chargeT = 0; this.releaseQueued = false;
-    this.recoverUntil = this.game.time + Math.max(food.recovery * rec, this.uLock || 0); // (a Legendary may need a moment: the Mitt's 2.6 s)
+    this.recoverUntil = this.game.time + Math.max(food.recovery * rec, this.uLock || 0) / (this.quick || 1); // (a Legendary may need a moment: the Mitt's 2.6 s)
     this.noiseAt = this.game.time; // throwing is loud
     this.armT = 0.3;
   }
@@ -746,6 +748,7 @@ export class Actor {
     if (!this.alive) return false;
     if (!A?.active) return true; // (still standing at the end)
     if (A.rottenMode) return !!A.rot.winner && (A.rot.winner === 'fresh') === !this.rotten;
+    if (A.cakeMode) return !!A.cake.result?.won;
     const r = A.ranking?.() || [];
     if (!r[0] || (r[1] && r[1].score === r[0].score)) return false;
     return A.squads ? r[0].team === this.team : r[0].actor === this;

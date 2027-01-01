@@ -157,6 +157,7 @@ export class Abilities {
   // A slow that refreshes instead of stacking up (whirlwinds, spikes).
   slow(a, key, amt, dur) {
     if (a.isRemote || a.isWet()) return;
+    if (a.isBug) { if (this.game.time > (a.slowAt || 0)) { a.slowAt = this.game.time + 0.3; a.addSticky(amt, dur + 0.35); } return; } // (1.6)
     const e = a.sticky.find((s) => s.key === key);
     if (e) e.until = this.game.time + dur; else a.sticky.push({ amt, until: this.game.time + dur, key });
   }
@@ -171,7 +172,7 @@ export class Abilities {
   area(owner, at, r, dmg, foodId, { up = 6, push = 10, minK = 0.4, dy = 3, dir = null, onHit = null } = {}) {
     const g = this.game, point = _ap.copy(at);
     let hits = 0;
-    for (const b of g.actors) {
+    for (const b of g.targetsFor(owner)) {
       if (!this._other(owner, b)) continue;
       const dx = b.pos.x - point.x, dz = b.pos.z - point.z, d = Math.hypot(dx, dz);
       if (d > r + 0.45 || Math.abs(b.pos.y + 0.9 - point.y) > dy + r * 0.25) continue;
@@ -312,7 +313,7 @@ export class Abilities {
     const k = this.stormLook(v, now, dt);
     if (now > v.sndAt) { v.sndAt = now + 0.9; g.sfx.play('storm', v.pos, 0.8); }
     // pull everyone but its owner toward the eye of the storm (my Titans only; the others' games pull theirs)
-    for (const b of g.actors) {
+    for (const b of g.targets) {
       if (!b.alive || b.isRemote || !this._other(v.owner, b) || g.spared(b, v.owner)) continue;
       const dx = v.pos.x - b.pos.x, dz = v.pos.z - b.pos.z, d = Math.hypot(dx, dz);
       if (d > v.r || b.pos.y - v.pos.y > 10 || b.pos.y < v.pos.y - 3) continue;
@@ -320,6 +321,7 @@ export class Abilities {
       const pull = (d < 1.2 ? d / 1.2 : 1) * (4 + 6 * (d / v.r)) * k; // stronger at the rim, easing off in the eye
       b.extVel.x += nx * pull - nz * 4.5 * k; // ... and spun around it
       b.extVel.z += nz * pull + nx * 4.5 * k;
+      if (b.isBug && !g.authFor(v.owner)) continue; // (1.6: online: every game's storms pull the host's bugs; the rest is up to the owner's game)
       this.slow(b, v, 0.35, 0.3);
       const acc = (v.acc.get(b) || 0) + 7 * dt;
       if (acc >= 3.5) { g.damage(b, acc, v.owner, 'storm'); v.acc.set(b, 0); } else v.acc.set(b, acc);
@@ -422,7 +424,7 @@ export class Abilities {
     g.sfx.play('splat', pt, 1.6); g.sfx.play('slosh', pt, 1.2);
     this._rumble(pt, 0.2);
     // everyone caught in the splash is slowed at once
-    for (const b of g.actors) {
+    for (const b of g.targetsFor(owner)) {
       if (!b.alive || b === owner || Math.hypot(b.pos.x - pt.x, b.pos.z - pt.z) > 6.5 || Math.abs(b.pos.y - gy) > 2.5) continue;
       if (this._foe(owner, b)) g.damage(b, 8, owner, 'juice');
       if (!g.spared(b, owner)) b.addSticky(0.3, 2.5);
@@ -467,7 +469,7 @@ export class Abilities {
       g.fx.spray('chunks', _c.copy(sp.p).setY(sp.p.y + 0.4), 6, { speed: 6, up: 6, colors: [col('#f2c230'), col('#d99a1e'), col('#4f9a3a')], size: 0.18, life: 0.6 });
       if (i % 2 === 0) g.sfx.play('spike', sp.p, 0.9);
       // whoever it comes up under flies back
-      for (const b of g.actors) {
+      for (const b of g.targetsFor(L.owner)) {
         if (!this._foe(L.owner, b) || L.hit.has(b)) continue;
         const dx = b.pos.x - sp.p.x, dz = b.pos.z - sp.p.z;
         if (dx * dx + dz * dz > 1.8 * 1.8 || Math.abs(b.pos.y - sp.p.y) > 2.5) continue;
@@ -482,7 +484,7 @@ export class Abilities {
       }
     });
     // spikes that are up hurt (and slow) whoever touches them
-    for (const b of g.actors) {
+    for (const b of g.targetsFor(L.owner)) {
       if (!b.alive || b.isRemote || !this._other(L.owner, b) || g.spared(b, L.owner)) continue;
       for (const sp of L.pts) {
         if (!sp.up || Math.abs(b.pos.y - sp.p.y) > 2.2 || Math.hypot(b.pos.x - sp.p.x, b.pos.z - sp.p.z) > 1.15) continue;
@@ -661,7 +663,7 @@ export class Abilities {
     F.tick -= dt;
     if (F.tick <= 0) {
       F.tick = 0.1;
-      for (const b of g.actors) {
+      for (const b of g.targetsFor(a)) {
         if (!this._other(a, b)) continue;
         _d.subVectors(b.center(_c), from);
         const dist = _d.length();
@@ -705,7 +707,7 @@ export class Abilities {
     const g = this.game, now = g.time;
     if (now > f.until) return false;
     if (Math.random() < dt * 6) g.fx.burst('ember', _c.set(f.pos.x + rand(-f.r, f.r) * 0.6, f.pos.y + 0.4, f.pos.z + rand(-f.r, f.r) * 0.6));
-    for (const b of g.actors) {
+    for (const b of g.targetsFor(f.owner)) {
       if (!b.alive || b.isRemote || b === f.owner) continue;
       if (Math.abs(b.pos.y - f.pos.y) > 1.5 || Math.hypot(b.pos.x - f.pos.x, b.pos.z - f.pos.z) > f.r) continue;
       const acc = (f.acc.get(b) || 0) + 10 * dt;
@@ -806,7 +808,7 @@ export class Abilities {
         else {
           g.fx.spray('blobs', a.center(_c), 3, { speed: 2, up: 1, colors: TOMATO, size: 0.18, life: 0.45 });
           if (Math.random() < dt * 14) g.world.paintSplat(a.pos.x, a.pos.y, a.pos.z, 0.8, 'drip');
-          for (const b of g.actors) {
+          for (const b of g.targets) {
             if (!this._foe(a, b)) continue;
             const dx = b.pos.x - a.pos.x, dz = b.pos.z - a.pos.z;
             if (dx * dx + dz * dz < 1.7 * 1.7 && Math.abs(b.pos.y - a.pos.y) < 1.8) { this.tomatoImpact(a, b); break; }

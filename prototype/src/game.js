@@ -23,7 +23,7 @@ import { TEAMS, teamCount, teamHome, assignTeams, emptiest, cleanSize, sidesLeft
 import { randomSkinId } from './skins.js';
 import { FOODS, FOOD_IDS, FEED_VERB, SHOOTER_DECIDES, lobSpeed, lobDir, randomFoodId, rollAmmo, pickupAmmo } from './foods.js';
 import { UTENSIL_BY_ID } from './utensils.js';
-import { Arena, ARENA_MODES, ROT, ROT_SIDES } from './arena.js';
+import { Arena, ARENA_MODES, CREW, ROT, ROT_SIDES } from './arena.js';
 import { LAST } from './rotten.js';
 import { Sandbox } from './sandbox.js';
 import { CamFX } from './camfx.js';
@@ -66,8 +66,9 @@ const REEL_WAIT = 32; // online: seconds more the next round waits for players w
 const random3 = () => [...FOOD_IDS].sort(() => Math.random() - 0.5).slice(0, 3);
 // (1.3.2) Chef's Choice with 1 to 4 foods: a bot's, never only ones that hardly hurt.
 const SOFT = new Set(['ice', 'cheese']);
-const randomFoods = (n) => { const f = [...FOOD_IDS].sort(() => Math.random() - 0.5), i = f.findIndex((id) => !SOFT.has(id)); f.unshift(...f.splice(i, 1)); return f.slice(0, n); };
-const MODES = ['classic', 'chef', 'pots', 'squads', 'king', 'rotten', 'sandbox']; // (0.79: Gone Rotten) // (0.54: Squads and King of the Utensil: arena.js; 0.55: the Test World, sandbox.js)
+const NOT_CREW = new Set(['carrot', 'cheese']); // (1.6: Save the Cake: what its bots do worst with)
+const randomFoods = (n, not = null) => { const f = FOOD_IDS.filter((id) => !not?.has(id)).sort(() => Math.random() - 0.5), i = f.findIndex((id) => !SOFT.has(id)); f.unshift(...f.splice(i, 1)); return f.slice(0, n); };
+const MODES = ['classic', 'chef', 'pots', 'squads', 'king', 'rotten', 'cake', 'sandbox']; // (0.79: Gone Rotten) // (0.54: Squads and King of the Utensil: arena.js; 0.55: the Test World, sandbox.js)
 const cleanMode = (m) => (MODES.includes(m) ? m : 'classic');
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -275,7 +276,7 @@ export class Game {
         a.team = nT ? botTeams[i - 1] : null;
         if (a.team != null) a.color = TEAMS[a.team].color;
         this._dropIn(a, a.team != null ? teamHome(this.world, nT, a.team) : null);
-        this._kitOut(a, this.mode === 'chef' ? randomFoods(this.net.chefFoods?.length || 3) : random3(), Math.random() < 0.6 && this.mode !== 'king' ? randomUtensilId() : null); // bots bring a loadout too (no utensils in King of the Utensil)
+        this._kitOut(a, this.endless ? randomFoods(this.net.chefFoods?.length || 3, this.mode === 'cake' ? NOT_CREW : null) : random3(), Math.random() < 0.6 && this.mode !== 'king' ? randomUtensilId() : null); // bots bring a loadout too (no utensils in King of the Utensil)
         this.brains.set(a, new BotBrain(a, this));
         bots.push(a);
       }
@@ -296,7 +297,7 @@ export class Game {
   // Foods and a utensil for a Titan dropping into an online round. Classic: a stack of each food
   // (more lies around the map); Chef's Choice: the foods never run out.
   _kitOut(a, foods, utensil) {
-    if (this.mode === 'chef') a.giveLoadout(foods);
+    if (this.endless) a.giveLoadout(foods);
     else { a.inv = [null, null, null, null, null]; a.sel = 0; for (const id of foods) a.give(id, pickupAmmo(id)); }
     if (utensil && UTENSIL_BY_ID[utensil] && this.mode !== 'king') this.utensils.give(a, utensil); // (King of the Utensil: only the Legendaries)
   }
@@ -309,7 +310,7 @@ export class Game {
     if (p.team != null) p.color = TEAMS[p.team].color;
     this._dropIn(p, p.team != null ? teamHome(this.world, teamCount(this.teamSize), p.team) : this.world.playerRegion);
     if (this.pots.active) { this.pots._setHp(p); p.potRole = 'guard'; }
-    this._kitOut(p, this.mode === 'chef' ? (net.chefFoods?.length ? net.chefFoods : random3()) : net.loadout?.length === 3 ? net.loadout : random3(), net.utensil);
+    this._kitOut(p, this.endless ? (net.chefFoods?.length ? net.chefFoods : random3()) : net.loadout?.length === 3 ? net.loadout : random3(), net.utensil);
     this.input.yaw = p.yaw; this.input.pitch = -0.25;
     this.camPivotY = p.pos.y;
     R.joined = true;
@@ -606,9 +607,18 @@ export class Game {
     return out.slice(0, sniffing ? 4 : 6);
   }
 
+  // (1.6) Foods that never run out: Chef's Choice, Save the Cake.
+  get endless() { return this.mode === 'chef' || this.mode === 'cake'; }
+  // (1.6) Everything food can hit: the Titans, and in Save the Cake the bugs too (the list is made once a step).
+  get targets() {
+    if (!this.arena.cakeMode) return this.actors;
+    if (this.targetsAt !== this.time) { this.targetsAt = this.time; this.targetList = [...this.actors, ...this.arena.cake.targets()]; }
+    return this.targetList;
+  }
   // ------------------------------------------------------------------ targeting helpers
   // Cooking Pot Wars: same team (nobody is a teammate in the other modes)
   teammates(a, b) {
+    if (this.arena.cakeMode) return !!a && !!b && a !== b && !a.isBug === !b.isBug; // (1.6: all the Titans together, against all the bugs)
     if (this.arena.rottenMode) return !!a && !!b && a !== b && !!a.rotten === !!b.rotten; // (0.79: Gone Rotten: the Fresh together, the Rotten together)
     return this.teamSize > 1 && !!a && !!b && a !== b && a.team != null && a.team === b.team;
   }
@@ -618,11 +628,14 @@ export class Game {
   // freezes, slows, trips, pushes and burns you like anyone's; only its damage isn't for you (damage(), damageShield()).
   spared(a, by = this.hitBy) {
     if (!by || by === a) return false;
+    if (this.arena.cakeMode && !a.isBug && (!by.isBug || a.jelly)) return true; // (1.6: with so much food about, your friends' does nothing to you)
     return this.time < (a.spawnShieldUntil || 0) || (this.pots.active && this.pots.setup);
   }
+  // (1.6) The same for one Titan's food: online, someone else's does nothing to my copy of a bug (their own game says what it does).
+  targetsFor(by) { return this.arena.cakeMode && this.authFor(by) ? this.targets : this.actors; }
   nearestEnemy(a, range, from = a.pos) {
     let best = null, bd = range;
-    for (const o of this.actors) {
+    for (const o of this.targets) {
       if (o === a || !o.alive || this.teammates(a, o)) continue;
       const d = o.pos.distanceTo(from);
       if (d < bd && hasLineOfSight(_o.copy(from).setY(from.y + 1), o.center(_c))) { bd = d; best = o; }
@@ -634,7 +647,7 @@ export class Game {
     if (a.isBot) return a.botTarget;
     let best = null, bestAng = 0.26;
     const eye = a.headPos(_o);
-    for (const o of this.actors) {
+    for (const o of this.targets) {
       if (o === a || !o.alive || this.teammates(a, o)) continue;
       _d.subVectors(o.center(_c), eye);
       const dist = _d.length();
@@ -669,7 +682,7 @@ export class Game {
         z.group.instanceMatrix.needsUpdate = true;
       }
       if (left <= 0) { this.scene.remove(z.group); z.group.dispose(); this.spikes.splice(i, 1); continue; }
-      for (const a of this.actors) {
+      for (const a of this.targetsFor(z.owner)) {
         if (!a.alive || Math.abs(a.pos.y - z.pos.y) > 1.5 || Math.hypot(a.pos.x - z.pos.x, a.pos.z - z.pos.z) > z.r || this.spared(a, z.owner)) continue;
         const acc = (z.acc.get(a) || 0) + z.dps * dt;
         if (acc >= 4) { this.damage(a, acc, z.owner === a ? null : z.owner, 'pineapple'); z.acc.set(a, 0); } else z.acc.set(a, acc);
@@ -694,6 +707,7 @@ export class Game {
         if (h < 40) place(a.pos.x, gy, a.pos.z, 1.5 * clamp(1 - h / 30, 0.35, 1));
       }
     }
+    if (this.arena.cakeMode) this.arena.cake.swarm.shadows(place); // (1.6)
     const cam = this.camera.position;
     for (const it of this.items.list) if (!it.vel && it.pos.distanceToSquared(cam) < 70 * 70) place(it.pos.x, it.pos.y, it.pos.z, 1.3);
     this.blobs.count = n;
@@ -730,6 +744,7 @@ export class Game {
     if (this.state !== 'play' && this.state !== 'over') return 0;
     if (this.sandbox.active) return 0;
     if (this.arena.active) {
+      if (this.arena.cakeMode) return this.arena.cake.tension();
       if (this.arena.rottenMode) return this.arena.rot.claimed >= ROT.zones - 1 || this.arena.freshLeft() <= 2 ? 2 : 1;
       return this.arena.timeLeft() < 60 ? 2 : 1;
     }
@@ -751,6 +766,7 @@ export class Game {
     const nT = teamCount(this.teamSize);
     const chef = this.mode === 'chef';
     this.actors = this.botActors;
+    if (CREW[this.mode]) this._few(opts.crew);
     this.surface.reset(); this.projectiles.reset(); this.items.reset(); this.fx.clear(); this.abilities.reset();
     this.world.resetRound(); this.camfx.reset(); this.ghosts.clear(); this.feel.reset(); this.drama.reset(); this.streak = null;
     this.actors[0].nemesis = null; // (0.96: last match's; the bots have new names)
@@ -766,6 +782,7 @@ export class Game {
       a.applySkin(a.isBot ? randomSkinId() : this.playerSkin);
       a.name = withPlayer && i === 0 ? 'You' : names[i];
     });
+    if (this.arena.cakeMode) this.arena.cake.begin(); // (1.6: the cake first: the Titans land round it)
     // teams first: each starts together in its own home patch
     assignTeams(this.actors, this.teamSize, withPlayer && opts.myTeam >= 0 && opts.myTeam < nT ? new Map([[this.actors[0], opts.myTeam]]) : new Map());
     this.actors.forEach((a, i) => {
@@ -774,15 +791,16 @@ export class Game {
         p = this.world.randomOpenSpot(a.team != null ? teamHome(this.world, nT, a.team) : withPlayer && i === 0 ? this.world.playerRegion : null, a.team != null ? 4 : 6);
         if (spots.every((s) => s.distanceTo(p) > (a.team != null ? 5 : 22))) break;
       }
+      if (this.arena.cakeMode) p = this.arena.cake.seat(i, this.actors.length);
       spots.push(p);
       a.pos.set(p.x, p.y + 30 + rand(0, 7), p.z);
       a.yaw = Math.atan2(p.x, p.z); // face roughly toward the centre
       a.gliding = true; a.onGround = false;
-      if (!chef) a.give('tomato', 2);
+      if (!this.endless) a.give('tomato', 2);
       else if (!a.isBot && opts.loadout?.length) a.giveLoadout(opts.loadout);
-      else a.giveLoadout(randomFoods(withPlayer && opts.loadout?.length || 3));
+      else a.giveLoadout(randomFoods(withPlayer && opts.loadout?.length || 3, this.mode === 'cake' && a.isBot ? NOT_CREW : null));
       if (!a.isBot && opts.utensil) this.utensils.give(a, opts.utensil);
-      else if (a.isBot && chef && Math.random() < 0.6) this.utensils.give(a, randomUtensilId());
+      else if (a.isBot && this.endless && Math.random() < 0.6) this.utensils.give(a, randomUtensilId());
       if (a.isBot) this.brains.set(a, new BotBrain(a, this)); // skill from the bot difficulty (botLevel)
     });
     this.player = withPlayer ? this.actors[0] : null;
@@ -801,20 +819,34 @@ export class Game {
     this.spectator.reset();
     if (this.mode === 'pots') this.pots.start(); else this.pots.clear();
     this.highlights.start();
+    if (this.arena.cakeMode) this.highlights.stopRecording(); // (1.6: no reel: there's no last splat to show)
     this.onMatchEvent?.('start');
     if (this.mode === 'sandbox' && withPlayer) { this.sandbox.start(); return; }
     if (withPlayer && this.mode === 'squads') this.hud.banner(`Squads · ${TEAMS[this.player.team].name}`, 'Two teams, 4 minutes: the team with the most splats wins. You respawn', 3.4);
     else if (withPlayer && this.mode === 'king') this.hud.banner('King of the Utensil', 'Two Legendary utensils land in the middle. Most splats in 4 minutes wins. You respawn', 3.4);
     else if (withPlayer && this.mode === 'rotten') this.hud.banner('Gone Rotten', `Someone turns Rotten soon. Stay Fresh, claim ${ROT.zones - 1} zones (two are open at a time), then get into the fridge. Caught? You hunt with them`, 4);
+    else if (withPlayer && this.mode === 'cake') this.hud.banner('Save the Cake', 'The bugs are coming for it. Splat them before they carry it off', 3);
     else if (withPlayer && nT && this.mode !== 'pots') this.hud.banner(`${TEAMS[this.player.team].name}`, `${{ 2: 'Duos', 3: 'Trios', 4: 'Quads' }[this.teamSize]}: stick with your team. Last team standing wins`, 3.4);
     else if (withPlayer && this.mode !== 'pots') this.hud.banner(chef ? "Chef's Choice" : 'Drop in!', chef ? `Your ${opts.loadout?.length === 1 ? 'food never runs' : 'foods never run'} out. Food doesn't heal: grab the green crosses` : 'Steer your napkin glider onto the counter', chef ? 2.4 : 1.8);
+  }
+
+  // (1.6) A mode for a few: only so many Titans, the rest stay out of sight. n: how many (left out: the usual).
+  _few(n) {
+    const [lo, hi, usual] = CREW[this.mode]; this.crewSize = clamp(n | 0 || usual, lo, hi);
+    this.actors = this.botActors.slice(0, this.crewSize);
+    for (const a of this.botActors.slice(this.crewSize)) { a.reset(); a.alive = false; a.respawnAt = 0; a.hide(); }
   }
 
   // ------------------------------------------------------------------ combat API used by foods
   // opts.dot: (0.95) fire doing its work: whoever lit it did it (the number, the splat), but it's no blow: no
   // flinch, no sound, nothing knocked loose, no fight for the spectator's camera to turn to.
   damage(target, amount, attacker, foodId, opts = {}) {
+    if (target.isBug) return this.arena.cake.hurt(target, amount, attacker, foodId, opts); // (1.6)
     if (!target.alive || amount <= 0 || this.state === 'over') return 0;
+    if (this.arena.cakeMode && (target.jelly || (attacker && !attacker.isBug))) { // (1.6: no Titan's food hurts a Titan here, not even its own; on a friend stuck in jelly it breaks the jelly)
+      if (target.jelly && attacker && attacker !== target) this.arena.cake.crack(target, attacker, amount);
+      return 0;
+    }
     if (this.teammates(target, attacker) || (this.pots.active && this.pots.setup)) { // never your own team; nobody before the pots are down
       // (1.4.5: online, a teammate's game still hears of my carrot, berry or grape: what else it does to them)
       if (this.online && target.isRemote && opts.shot && !opts.claimed && SHOOTER_DECIDES.has(foodId) && this.authFor(attacker)) this.net.claimHit(target, attacker, foodId, 0);
@@ -883,7 +915,7 @@ export class Game {
       this.drama.dealt(target, amt, foodId, opts);
     }
     if (target === this.player) this.feel.hurt({ attacker, amt, foodId });
-    if (target.hp <= 0) this.kill(target, attacker, foodId);
+    if (target.hp <= 0) { if (this.arena.cakeMode) this.arena.cake.jell(target); else this.kill(target, attacker, foodId); }
     return amt;
   }
 
@@ -929,10 +961,10 @@ export class Game {
     try { this._splash(point, r, dmg, attacker, foodId, opts); } finally { this.hitBy = was; }
   }
   _splash(point, r, dmg, attacker, foodId, { exclude = null, onHit = null } = {}) {
-    for (const a of this.actors) {
+    for (const a of this.targetsFor(attacker)) {
       if (!a.alive || a === exclude) continue;
       const c = a.center(_c);
-      const d = Math.max(0, c.distanceTo(point) - 0.45);
+      const d = Math.max(0, c.distanceTo(point) - (a.boss ? 2.8 : 0.45));
       if (d > r || !hasLineOfSight(_o.copy(point).setY(point.y + 0.3), c)) continue;
       const k = 1 - 0.6 * clamp(d / r, 0, 1);
       if (a === attacker) { onHit?.(a, k); continue; }
@@ -943,10 +975,10 @@ export class Game {
   }
 
   explode(point, r, dmg, owner, foodId, force, ownShake = 1, selfDmg = 0) { // ownShake: how hard it shakes the thrower's own screen; selfDmg: the share of the damage the thrower takes in it (0.83: the Cucumber)
-    for (const a of this.actors) {
+    for (const a of this.targetsFor(owner)) {
       if (!a.alive) continue;
       const c = a.center(_c);
-      const dist = c.distanceTo(point);
+      const dist = Math.max(0, c.distanceTo(point) - (a.boss ? 2.8 : 0));
       if (dist > r + 0.5 || !hasLineOfSight(_o.copy(point).setY(point.y + 0.3), c)) continue;
       const k = 1 - 0.6 * clamp(dist / r, 0, 1);
       if (a !== owner) {
@@ -991,7 +1023,7 @@ export class Game {
       const a = (i / 4) * Math.PI * 2 + rand(-0.3, 0.3);
       this.items.share(null, 'tomato', rollAmmo(), _o.set(L.x, 3, L.z), _v.set(Math.cos(a) * 8, 10, Math.sin(a) * 8)); // (online: the host's)
     }
-    if (attacker === this.player && this.mode !== 'chef') this.hud.toast('Giant Tomato harvested: 4 piles of tomatoes dropped');
+    if (attacker === this.player && !this.endless) this.hud.toast('Giant Tomato harvested: 4 piles of tomatoes dropped');
   }
 
   kill(victim, attacker, foodId) {
@@ -1207,6 +1239,7 @@ export class Game {
     run('tools', () => this.utensils.updateVisual(realDt));
     this._camera(realDt);
     this.camera.updateWorldMatrix(true, false); // (0.98: where it looks now, for the names and numbers over the Titans: they were placed by the last frame's view and swam as you turned)
+    if (this.arena.cakeMode) run('cake', () => this.arena.cake.draw(this.paused ? 0 : realDt)); // (1.6)
     this._preview();
     this._blobShadows();
     const held = this.player?.alive ? this.player.selected()?.id : null;
@@ -1366,13 +1399,13 @@ export class Game {
     _d.set(0, 0, -1).applyQuaternion(cam.quaternion);
     const o = _o.copy(cam.position).addScaledVector(_d, this.camDist * 0.95);
     let t = raycastWorld(o, _d, 320);
-    for (const a of this.actors) {
+    for (const a of this.targets) {
       if (a === p || !a.alive) continue;
       a.center(_c).sub(o);
       const b = _c.dot(_d);
       if (b < 0) continue;
       const d2 = _c.lengthSq() - b * b;
-      if (d2 < 0.8 && b < t) t = b;
+      if (d2 < (a.boss ? 4 : 0.8) && b < t) t = b;
     }
     p.aimDir.copy(_d);
     p.aimPoint.copy(o).addScaledVector(_d, t);

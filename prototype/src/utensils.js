@@ -1248,7 +1248,7 @@ export class Utensils {
       if (t < (z.activeAt || 0)) continue;
 
       // effects on Titans
-      for (const a of g.actors) {
+      for (const a of g.targetsFor(z.owner)) {
         if (!a.alive || a.isRemote) continue;
         const dx = a.pos.x - z.pos.x, dz = a.pos.z - z.pos.z;
         const d = Math.hypot(dx, dz);
@@ -1298,7 +1298,7 @@ export class Utensils {
     a.panUntil = t + PAN.window; a.useT = 0; if (!from) a.noiseAt = t;
     g.sfx.play('whoosh', a === g.player ? null : a.pos, 0.7);
     let hits = 0;
-    for (const b of g.actors) {
+    for (const b of g.targetsFor(a)) {
       if (!b.alive || b === a || g.teammates(a, b) || (from && b.isRemote)) continue;
       _v.subVectors(b.pos, at); const dy = _v.y, d = _v.setY(0).length();
       if (d > PAN.reach || Math.abs(dy) > 2 || (d > 0.8 && _v.dot(f) < d * PAN.cone)) continue;
@@ -1481,7 +1481,7 @@ export class Utensils {
   _deliveries(dt) {
     const g = this.game, t = g.time;
     if (t >= this.nextDrop && g.state !== 'over') {
-      if (this.boxes.length < MAX_BOXES && g.mode !== 'king' && g.mode !== 'sandbox') this._deliver(false); // (King of the Utensil: no utensil but the two Legendaries)
+      if (this.boxes.length < MAX_BOXES && g.mode !== 'king' && g.mode !== 'sandbox' && g.mode !== 'cake') this._deliver(false); // (King of the Utensil: no utensil but the two Legendaries)
       this.nextDrop = t + rand(16, 24);
     }
     for (let i = this.boxes.length - 1; i >= 0; i--) {
@@ -1547,7 +1547,7 @@ export class Utensils {
   reset() {
     const g = this.game;
     this.wipe();
-    if (g.mode !== 'king' && g.mode !== 'sandbox') for (let i = 0; i < 3; i++) this._deliver(true); // a few boxes are already waiting (0.54: none in King of the Utensil)
+    if (g.mode !== 'king' && g.mode !== 'sandbox' && g.mode !== 'cake') for (let i = 0; i < 3; i++) this._deliver(true); // a few boxes are already waiting (0.54: none in King of the Utensil)
     this.nextDrop = g.time + rand(7, 10);
     this.legend.reset();
     this.gone = new Set(); // (online) keys of utensils or boxes someone took before they showed up here

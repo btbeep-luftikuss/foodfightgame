@@ -179,7 +179,7 @@ export class Legends {
       forwardOf(a.yaw, out).multiplyScalar(Math.cos(p)); out.y = Math.sin(p); out.normalize();
       const eye = _e.copy(a.pos).setY(a.pos.y + 1.72);
       let t = raycastWorld(eye, out, 120);
-      for (const b of this.game.actors) { // (or a Titan in the way, as their crosshair finds one)
+      for (const b of this.game.targets) { // (or a Titan in the way, as their crosshair finds one)
         if (b === a || !b.alive) continue;
         b.center(_w).sub(eye);
         const k = _w.dot(out);
@@ -224,7 +224,7 @@ export class Legends {
     const g = this.game, B = BAL.torch, tanH = Math.tan(B.half);
     const reach = Math.min(B.range, raycastWorld(from, dir, B.range) + 0.6);
     a.streamReach = reach;
-    for (const b of g.actors) {
+    for (const b of g.targetsFor(a)) {
       if (!this._mayHit(a, b, true)) continue;
       const c = b.center(_v).sub(from), along = c.dot(dir);
       if (along < 0 || along > reach + 0.5) continue;
@@ -261,7 +261,7 @@ export class Legends {
     const wall = raycastWorld(from, dir, B.range);
     let hit = null, hd = wall;
     _a.copy(from).addScaledVector(dir, wall);
-    for (const b of g.actors) {
+    for (const b of g.targets) {
       if (b === a || !b.alive || g.teammates(a, b)) continue;
       const lo = _v.copy(b.pos).setY(b.pos.y + 0.4), hi = _w.copy(b.pos).setY(b.pos.y + 1.75);
       if (segSegDist2(from, _a, lo, hi) > (0.45 + B.width) ** 2) continue;
@@ -381,7 +381,7 @@ export class Legends {
   }
   _nearestFoe(owner, at, max) {
     let best = null, bd = max * max;
-    for (const b of this.game.actors) {
+    for (const b of this.game.targets) {
       if (!b.alive || b === owner || this.game.teammates(owner, b) || Math.abs(b.pos.y - at.y) > 4) continue;
       const d = (b.pos.x - at.x) ** 2 + (b.pos.z - at.z) ** 2;
       if (d < bd) { bd = d; best = b; }
@@ -517,7 +517,7 @@ export class Legends {
         g.fx.spray('puffs', _v.set(w.x + Math.cos(ang) * w.r, w.y + 0.2, w.z + Math.sin(ang) * w.r), 1, { speed: 1, up: 1.5, colors: [col('#ffffff'), col('#bff3ff')], size: 0.35, life: 0.45, grav: 0, grow: 0.6 });
       }
       // who it catches: on the ground (or barely off it) where the crest passes. Each game freezes its own Titans.
-      for (const b of g.actors) {
+      for (const b of g.targetsFor(w.owner)) {
         if (!b.alive || b.isRemote || b === w.owner || w.hit.has(b)) continue; // (1.4.5: your own team too)
         const d = Math.hypot(b.pos.x - w.x, b.pos.z - w.z);
         if (d < r0 - 0.9 || d > w.r + 0.45) continue;
@@ -559,7 +559,7 @@ export class Legends {
         pos: pt.clone(), vel: new THREE.Vector3(Math.cos(ang) * sp, rand(4.5, 7) - s * 0.6, Math.sin(ang) * sp),
         gravity: 1, radius: Math.max(0.1, (f.radius || 0.3) * (0.6 - s * 0.08)), life: 3, spin: 12, charge: 0.5, // (0.62: no fuse: life is only a fallback)
       });
-      if (q) for (const b of g.actors) q.hitSet.add(b); // (0.62: minis land on the floor and burst there: not on the Titans they fly past, nor in the air)
+      if (q) for (const b of g.targets) q.hitSet.add(b); // (0.62: minis land on the floor and burst there: not on the Titans they fly past, nor in the air)
     }
   }
 }
