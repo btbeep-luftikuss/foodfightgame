@@ -17,7 +17,7 @@ import { utensilIcon } from './utensils.js';
 import { readable } from './hud.js';
 export { readable }; // (main.js: the winner screen's names)
 
-const ENV = new Set(['burner', 'burning', 'tide']);
+const ENV = new Set(['burner', 'burning', 'tide', 'edge']);
 const _p = new THREE.Vector3();
 // Hit-stop (offline): the match holds its breath for a solid hit, longer for a harder one; never for berries,
 // grapes, flames or fire, and not more than four times a second.

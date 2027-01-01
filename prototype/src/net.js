@@ -95,7 +95,7 @@ const MIN_SENT = 6;     // an event leaves the log once it went out this often a
 const BUDGET = 3900;    // bytes of one player's presence (the claude.ai room refuses over 4096)
 // (0.51) The game's version, in every update: players on different copies of the game (one browser still
 // showing an older one) play by different rules, so each is told to reload. Bump it with every release.
-export const NET_VERSION = 90; // (1.6.1: Save the Cake) (1.4.4: which match of the room this is) (1.3.6: green crosses from splats, the Top Chef) (1.3.2: Gone Rotten: several zones at once) (1.2: the Pan's swing) (0.98: the bots and the moves) (0.97: Gone Rotten made over) (0.96: the countdown fixes when the fight starts) (0.95: combos, fire that is someone's, the soap's next circle, the Golden Lunchbox) (0.94: the maps built again) (0.90: super moves acted out, 'aa') (0.88: a more crooked Blender) (0.83: the Cucumber; 0.84: cut into slices; 0.85: charged, the swing)
+export const NET_VERSION = 91; // (1.7: Last Crumb) (1.6.1: Save the Cake) (1.4.4: which match of the room this is) (1.3.6: green crosses from splats, the Top Chef) (1.3.2: Gone Rotten: several zones at once) (1.2: the Pan's swing) (0.98: the bots and the moves) (0.97: Gone Rotten made over) (0.96: the countdown fixes when the fight starts) (0.95: combos, fire that is someone's, the soap's next circle, the Golden Lunchbox) (0.94: the maps built again) (0.90: super moves acted out, 'aa') (0.88: a more crooked Blender) (0.83: the Cucumber; 0.84: cut into slices; 0.85: charged, the swing)
 // What a hit did besides its damage, merged into the claim for it (freezes add up to 3, shoves add up)
 function mergeStatus(a, s) {
   for (const [k, v] of Object.entries(s)) {
@@ -116,7 +116,7 @@ const MAPS_OK = ['kitchen', 'backyard', 'restaurant'], BOTS_OK = ['off', 'easy',
 // (1.6.1) The team size; in a mode for a few how big the crew is (bots fill it up)
 const sizeOf = (v, mode) => (CREW[mode] ? clamp(+v | 0 || CREW[mode][2], CREW[mode][0], CREW[mode][1]) : cleanSize(v, mode));
 const CAKE_EVENTS = new Set(['ke', 'kd', 'kt', 'ks', 'kb', 'kj', 'kp', 'kq']);
-const MODES_OK = ['classic', 'cake', 'chef', 'pots', 'squads', 'king', 'rotten']; // (0.79: Gone Rotten)
+const MODES_OK = ['classic', 'cake', 'crumb', 'chef', 'pots', 'squads', 'king', 'rotten']; // (0.79: Gone Rotten)
 const cleanRS = (rs) => { // eslint-disable-line arrow-body-style
   if (!rs || typeof rs !== 'object') return null;
   const mode = MODES_OK.includes(rs.mode) ? rs.mode : 'classic';
@@ -504,6 +504,7 @@ export class Net {
     const RT = g.arena.rot; // (0.79) Gone Rotten: the zone, its claim, and who the host made an imposter
     msg.rz = this.isHost && g.arena.rottenMode && g.round.id >= 0 && RT ? [g.round.id, RT.roles ? 1 : 0, RT.zones.map((Z) => [Z.id, r2(Z.pos.x), r2(Z.pos.y), r2(Z.pos.z), r2(Z.prog), Z.state | 0]), RT.claimed | 0, RT.idx | 0, RT.doneId | 0, RT.moved | 0, RT.assigned.slice(-6)] : null;
     msg.kz = this.isHost && g.arena.cakeMode ? g.arena.cake.link.snapshot() : null; // (1.6.1) Save the Cake: all of it, as it is now
+    msg.kc = this.isHost && g.arena.crumbMode ? g.arena.crumb.snapshot() : null; // (1.7) Last Crumb: the round, the crumbs, the upgrades
     if (!this.isHost && t > (this.honeyT || 0)) {
       this.honeyT = t + 0.5;
       H.forEach((h, i) => { if (h.owed >= 1) { this.event('hd', i, Math.round(h.owed)); h.sent = (h.sent || 0) + h.owed; h.sentAt = t; h.owed = 0; } });
@@ -689,6 +690,7 @@ export class Net {
       this.hostNext = cleanNext(top[2].nx); // (0.68) the votes, as the host counts them
       const lb = top[2].lb;
       this.hostLobby = Array.isArray(lb) ? { phase: lb[0] === 1 ? 1 : 0, count: num(lb[1], -1, 60, -1), why: num(lb[2], 0, 3) | 0 } : null;
+      if (top[2].kc && this.game.arena.crumbMode) this.game.arena.crumb.read(top[2].kc); // (1.7)
       if (top[2].kz && this.game.arena.cakeMode) this.game.arena.cake.link.read(top[2].kz); // (1.6.1)
       const tm = top[2].tm; // (0.54) Squads: the teams the host split the players into
       this.hostTeams = tm && typeof tm === 'object' && !Array.isArray(tm) ? tm : null;
@@ -901,7 +903,7 @@ export class Net {
     a.team = game.teamSize > 1 && tm >= 0 ? tm : null;
     if (f & FLAG.rotten && game.state === 'play' && game.arena.rottenMode) { if (!a.rotten) a.rotAt = now; a.rotten = true; a.rotKind = (f & FLAG.kind1 ? 1 : 0) | (f & FLAG.kind2 ? 2 : 0); } // (0.79: once Rotten, Rotten for the round)
     a.color = a.rotten ? ROT.color : a.team != null ? TEAMS[a.team].color : a.ownColor || a.color;
-    a.maxHp = game.pots.active ? 75 : a.rotten ? KINDS[a.rotKind].hp : 200 + (game.arena.cakeMode ? 60 * (a.perks?.crust || 0) : 0);
+    a.maxHp = game.pots.active ? 75 : a.rotten ? KINDS[a.rotKind].hp : 200 + (game.arena.cakeMode ? 60 * (a.perks?.crust || 0) : game.arena.crumbMode ? 35 * (a.perks?.crust || 0) : 0);
     if (game.arena.cakeMode || a.jelly) game.arena.cake.link.stuck(a, !!(f & FLAG.jelly) && alive && game.arena.cakeMode); // (1.6.1)
     const carry = num(s[19], -1, TEAMS.length - 1, -1) | 0;
     game.pots.setCarry(a, game.pots.active && a.alive && carry >= 0 ? carry : null);
@@ -921,7 +923,7 @@ export class Net {
       return;
     }
     let a = pr.actor;
-    if (CAKE_EVENTS.has(type)) { if (game.arena.cakeMode) game.arena.cake.link.hear(pr, type, d, peer); return; } // (1.6.1)
+    if (CAKE_EVENTS.has(type)) { if (game.arena.cakeMode) game.arena.cake.link.hear(pr, type, d, peer); else if (game.arena.crumbMode) game.arena.crumb.hear(pr, type, d, peer); return; } // (1.6.1)
     if (type === 'ch') { // (0.68) a chat message (plain text, at most 5 every 4 s from one player)
       const t = cleanChat(d[0]), now = this.game.time;
       pr.chatTimes = (pr.chatTimes || []).filter((x) => now - x < 4);
@@ -950,7 +952,7 @@ export class Net {
         orient: !!o.o, roll: !!o.rl, charge: num(o.c, 0, 1, 1), curve: num(o.cv, -5, 5), bounces: num(o.b, 0, 6) | 0,
         fuse: num(o.fu, 0, 5), seek, turn: num(o.tu, 0, 6), retarget: num(o.rt, 0, 60), shootable: !!o.sh, bruise: num(o.br, 0, 3) | 0, spin: num(o.sp, 0, 30),
         turret: o.tm ? num(o.tm, 1, 4, 1) : 0,
-        ...(game.arena.cakeMode ? { big: num(o.bg, 0, 9), bn: num(o.bn, 0, 12) | 0, px: num(o.px, 0, 9) | 0, home: num(o.hm, 0, 9), pin: o.pn ? 1 : 0, bomb: num(o.bo, 0, 2) | 0, more: num(o.mo, 0, 12) | 0 } : {}),
+        ...(game.arena.perks ? { big: num(o.bg, 0, 9), bn: num(o.bn, 0, 12) | 0, px: num(o.px, 0, 9) | 0, home: num(o.hm, 0, 9), pin: o.pn ? 1 : 0, bomb: num(o.bo, 0, 2) | 0, more: num(o.mo, 0, 12) | 0 } : {}),
       });
       a.armT = 0.3;
     } else if (type === 'p' || type === 'r') {

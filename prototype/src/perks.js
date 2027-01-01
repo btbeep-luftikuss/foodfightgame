@@ -24,7 +24,7 @@ const SHUFFLES = 3; // (the most you can keep)
 const LIKE = { double: 9, pop: 6, big: 6, fast: 6, zest: 6, zap: 6, toast: 6, crit: 6, bounce: 5, ring: 5, candle: 5, icing: 4, meatball: 8, helper: 7, homing: 6, snow: 6, finish: 6, eater: 7, safe: 5, spare: 5, cherry: 5, pierce: 4, mines: 4, tips: 0, party: 2, sweet: 2, luck: 3, arms: 2, far: 2, boots: 1, comet: 1, brave: 2 };
 
 export class Perks {
-  constructor(cake) { this.cake = cake; this.game = cake.game; this.el = null; this.wait = new Map(); this.things = new Things(this); this.reset(); }
+  constructor(cake, defs = PERKS, byId = PERK_BY_ID) { this.cake = cake; this.defs = defs; this.byId = byId; this.game = cake.game; this.el = null; this.wait = new Map(); this.things = new Things(this); this.reset(); }
   reset() {
     this.open = false; this.choice = null; this.mine = false; this.wait.clear(); this.at = 0; this.shuffles = 1; this.odds = null;
     for (const a of this.game.actors || []) if (a.perks) { this.enter(a); a.perks = null; }
@@ -32,14 +32,14 @@ export class Perks {
   }
   // A Titan joins the crew: with nothing yet.
   enter(a) { Object.assign(a, { perks: {}, quick: 1, soup: 1, cherryN: 0, coneN: 0, rowN: 0, rowAt: -9, feastN: 0, feastUntil: 0, zapAt: 0, bombAt: 0, rocketAt: 0, throwAt: -9, spareUsed: 0, stungAt: -9 }); }
-  has(a, id) { return this.level(a, PERK_BY_ID[id]); }
+  has(a, id) { return this.level(a, this.byId[id]); }
   level(a, p) { return (p.team ? this.cake.team[p.id] : a?.perks?.[p.id]) || 0; }
   // All of a Titan's (and the crew's), the rarest first: [upgrade, level].
-  list(a) { return PERKS.map((p) => [p, this.level(a, p)]).filter(([p, n]) => n && p.id !== 'slice').sort((x, y) => y[0].r - x[0].r || y[1] - x[1]); }
+  list(a) { return this.defs.map((p) => [p, this.level(a, p)]).filter(([p, n]) => n && p.id !== 'slice').sort((x, y) => y[0].r - x[0].r || y[1] - x[1]); }
 
   // (carrying on with a run, resume.js: everyone's upgrades as they were, without a word)
   bring(A, each, team, shuffles) {
-    const ok = (o) => Object.entries(o || {}).filter(([id, n]) => PERK_BY_ID[id] && n > 0).map(([id, n]) => [id, Math.min(PERK_BY_ID[id].max, n | 0)]);
+    const ok = (o) => Object.entries(o || {}).filter(([id, n]) => this.byId[id] && n > 0).map(([id, n]) => [id, Math.min(this.byId[id].max, n | 0)]);
     A.forEach((a, i) => { this.enter(a); a.perks = Object.fromEntries(ok(each[i])); if (a.perks.soup) a.soup = SOUP(a.perks.soup); });
     Object.assign(this.cake.team, Object.fromEntries(ok(team))); this.shuffles = clamp(shuffles | 0, 0, SHUFFLES);
     if (this.cake.team.toast) { this.cake.toasters = this.cake.team.toast; this.cake._toastersShow(); }
@@ -63,7 +63,7 @@ export class Perks {
     if (again) g.sfx.play('shuffle', null, 0.9); if (r) g.sfx.play(`rare:${r}`, null, 0.7); else if (!again) g.sfx.play('cards', null, 0.8);
   }
   // What a Titan could be given of a kind: not finished yet, and worth something to it.
-  _pool(a, r) { const has = (id) => this.level(a, PERK_BY_ID[id]); return PERKS.filter((p) => p.r === r && this.level(a, p) < p.max && (!p.of || p.of.every(has)) && (!p.when || p.when(this.cake, has, a))); }
+  _pool(a, r) { const has = (id) => this.level(a, this.byId[id]); return this.defs.filter((p) => p.r === r && this.level(a, p) < p.max && (!p.of || p.of.every(has)) && (!p.when || p.when(this.cake, has, a))); }
   // How likely each kind of hand is: common, rare, epic, super. (It's written under the cards.)
   chances(a) {
     const n = this.cake.wave, boss = isBoss(n), k = a.perks?.luck || 0, sup = this._pool(a, 3).length ? (boss ? 0.35 : 0.16 + 0.03 * k) : 0;
@@ -75,7 +75,7 @@ export class Perks {
   offer(a) {
     const C = this.cake, O = this.chances(a); let r = 0, x = Math.random(); for (let i = 0; i < 4; i++) { if (x < O[i]) { r = i; break; } x -= O[i]; }
     const out = []; for (const q of [r, r - 1, r - 2, r - 3, r + 1, r + 2]) { const L = q >= 0 && q < 4 ? this._pool(a, q) : []; while (out.length < 3 && L.length) out.push(L.splice((Math.random() * L.length) | 0, 1)[0]); }
-    if (C.left() <= 5 && C.lost() >= 2 && !out.some((p) => p.id === 'slice') && Math.random() < (C.left() <= 3 ? 0.75 : 0.4)) out[2] = PERK_BY_ID.slice; // (it's getting tight: cake is on offer too)
+    if (C.left() <= 5 && C.lost() >= 2 && !out.some((p) => p.id === 'slice') && Math.random() < (C.left() <= 3 ? 0.75 : 0.4)) out[2] = this.byId.slice; // (it's getting tight: cake is on offer too)
     return out.sort(() => Math.random() - 0.5);
   }
   // Card k (0 to 2) is mine.
@@ -95,7 +95,7 @@ export class Perks {
   earn(n = 1) { const was = this.shuffles; this.shuffles = Math.min(SHUFFLES, was + n); return this.shuffles > was; }
   // A Titan gets one, or one level more of it (every game hears of every one).
   give(a, id, how = 'picked') {
-    const g = this.game, C = this.cake, p = PERK_BY_ID[id]; if (!p || !a) return;
+    const g = this.game, C = this.cake, p = this.byId[id]; if (!p || !a) return;
     const n = Math.min(p.max, this.level(a, p) + 1);
     if (p.id === 'slice') { if (C.host) C.event('slices', 2); }
     else if (p.team) { C.team[id] = n; if (id === 'toast') { C.toasters = n; C._toastersShow(); g.sfx.play('boing', C.pos, 1); } }
@@ -111,7 +111,7 @@ export class Perks {
   remote(a, id, present = false) { if (!present) this.wait.delete(a); this.give(a, id, present ? 'unwrapped' : 'picked'); } // (1.6.1: theirs, online)
   // A present is opened: one level more of something you have (or something new).
   gift(a) {
-    const g = this.game, up = PERKS.filter((p) => p.r < 3 && p.id !== 'slice' && this.level(a, p) > 0 && this.level(a, p) < p.max), L = up.length ? up : this._pool(a, 0), p = L[(Math.random() * L.length) | 0]; if (!p) return null;
+    const g = this.game, up = this.defs.filter((p) => p.r < 3 && p.id !== 'slice' && this.level(a, p) > 0 && this.level(a, p) < p.max), L = up.length ? up : this._pool(a, 0), p = L[(Math.random() * L.length) | 0]; if (!p) return null;
     this.give(a, p.id, 'unwrapped'); if (g.online) g.net.event('kp', g.round.id, p.id, a.isBot ? g.net._peerOf(a) : undefined, 1);
     return p;
   }
@@ -141,6 +141,8 @@ export class Perks {
   }
   _botPick(a, L) { let best = L[0], bs = -1; for (const p of L) { const s = (p.id === 'slice' ? (this.cake.left() <= 5 ? 10 : 3) : p.r === 3 ? 12 : LIKE[p.id] ?? 3) + rand(0, 4); if (s > bs) { bs = s; best = p; } } return best; }
 
+  _here(a) { return a.alive && !a.left; }
+  _timeLeft() { return this.cake.t; }
   // The cards themselves: over the game, three in a row. Keys 1, 2, 3 (R: three others), a click or a tap.
   _make() {
     const g = this.game, el = this.el = document.createElement('div'); el.className = 'fx-perks'; el.setAttribute('role', 'group'); el.setAttribute('aria-label', 'Pick an upgrade');
@@ -157,7 +159,7 @@ export class Perks {
   }
   _card(p, i) {
     const n = this.level(this.game.player, p) + 1, R = RARITY[p.r], dots = p.max > 1 && p.max < 6 ? `<i class="lv" aria-label="level ${n} of ${p.max}">${Array.from({ length: p.max }, (_, k) => `<s${k < n ? ' class="on"' : ''}></s>`).join('')}</i>` : p.max > 6 && p.id !== 'slice' && n > 1 ? `<i class="lv">Level ${n}</i>` : '';
-    return `<button type="button" data-k="${i}" data-touch-btn class="r${p.r}" style="--i:${i};--c:${R.color}"><kbd>${i + 1}</kbd><em>${R.name}${p.team ? ' · for all' : ''}</em><img alt="" src="${p.icon}"><b>${p.name}</b><span>${p.what(n)}</span>${p.of ? `<u>${p.of.map((id) => PERK_BY_ID[id].name).join(' + ')}</u>` : dots}</button>`;
+    return `<button type="button" data-k="${i}" data-touch-btn class="r${p.r}" style="--i:${i};--c:${R.color}"><kbd>${i + 1}</kbd><em>${R.name}${p.team ? ' · for all' : ''}</em><img alt="" src="${p.icon}"><b>${p.name}</b><span>${p.what(n)}</span>${p.of ? `<u>${p.of.map((id) => this.byId[id].name).join(' + ')}</u>` : dots}</button>`;
   }
   _draw(on, taken = -1) {
     const g = this.game;
@@ -174,10 +176,10 @@ export class Perks {
     }
     if (taken >= 0) { el.classList.add('done'); el.querySelectorAll('.row button').forEach((b, i) => { b.classList.toggle('on', i === taken); b.disabled = true; }); el.querySelector('.shuf').hidden = true; small.textContent = ''; this.offAt = g.time + 0.9; }
     if (!this.mine && !el.hidden) {
-      const names = [...this.wait.keys()].filter((a) => a !== g.player && a.alive && !a.left).map((a) => a.name), t = names.length ? `Waiting for ${names.slice(0, 2).join(' and ')}` : '';
+      const names = [...this.wait.keys()].filter((a) => a !== g.player && this._here(a)).map((a) => a.name), t = names.length ? `Waiting for ${names.slice(0, 2).join(' and ')}` : '';
       if (small.textContent !== t) small.textContent = t;
       if (g.time > (this.offAt || 0)) el.hidden = true;
-    } else if (this.mine && g.online) { const s = Math.max(0, Math.ceil(this.cake.t)), t = s <= 12 && s > 0 ? `Pick one: ${s} s` : s ? 'Pick one!' : '', p = el.querySelector('p'); if (t && p.textContent !== t) p.textContent = t; }
+    } else if (this.mine && g.online) { const s = Math.max(0, Math.ceil(this._timeLeft())), t = s <= 12 && s > 0 ? `Pick one: ${s} s` : s ? 'Pick one!' : '', p = el.querySelector('p'); if (t && p.textContent !== t) p.textContent = t; }
   }
 
   // ---------------------------------------------------------------- what they do

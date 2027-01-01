@@ -428,7 +428,7 @@ export class Actor {
     }
     const tide = g.tide;
     if (tide && Math.hypot(this.pos.x - tide.x, this.pos.z - tide.z) > tide.r) {
-      this.tideAcc += tide.dps * (tide.phase >= tide.phases.length ? 2 : 1) * dt; this.setWet(2); // (0.95: twice as strong once the circle has closed: eating bananas could keep up with it for ever)
+      this.tideAcc += tide.dps * (tide.phase >= tide.phases.length ? 2 : 1) * dt * (g.arena.crumbMode ? g.arena.crumb.soapK(this) : 1); this.setWet(2); // (0.95: twice as strong once the circle has closed: eating bananas could keep up with it for ever)
       if (this.tideAcc >= 3) { g.damage(this, this.tideAcc, null, 'tide'); this.tideAcc = 0; }
       if (Math.random() < dt * 8) g.fx.burst('bubbles', this.center(_v));
     }
@@ -444,7 +444,7 @@ export class Actor {
     let speed = (it.sprint && !this.heavy() ? 8.5 : 5.6) * (1 - slow); // walk 5.6 m/s, sprint 8.5 m/s
     if (now < this.speedBoostUntil) speed *= 1.35; // Hot Feet
     if (g.arena.rottenMode) speed *= g.arena.rot.speed(this); // (0.79: Gone Rotten: the Rotten are quicker; 0.97: each kind its own)
-    if (g.arena.cakeMode) speed *= g.arena.cake.perks.speed(this); // (1.6: power-ups)
+    const PK = g.arena.perks; if (PK) speed *= PK.speed(this); // (1.6: power-ups)
     if (this.shieldUp) speed *= 0.75;
     else if (this.heavy()) speed *= 0.85; // lugging a watermelon
     if (this.eat || this.channel) speed *= 0.5; // eating, or winding up a teleport
@@ -479,7 +479,7 @@ export class Actor {
       }
     }
     // Dash: a quick burst in the move direction on a short cooldown; one per jump in the air.
-    if (control && it.dodge && now >= this.dodgeReadyAt && !this.gliding && (this.onGround || this.airDashes < 1) && spend(COST_DASH * (g.arena.cakeMode ? g.arena.cake.perks.dashCool(this) : 1))) {
+    if (control && it.dodge && now >= this.dodgeReadyAt && !this.gliding && (this.onGround || this.airDashes < 1) && spend(COST_DASH * (PK ? PK.dashCool(this) : 1))) {
       const d = _v.set(it.moveX, 0, it.moveZ);
       const leap = this.rotten && g.arena.rottenMode; // (0.97) Gone Rotten: a Rotten Titan's Dash is a pounce, where it looks
       if (d.lengthSq() < 0.01 || (leap && !this.isBot)) forwardOf(this.yaw, d);
@@ -489,7 +489,7 @@ export class Actor {
       else {
         this.vel.x = d.x * DASH_SPEED; this.vel.z = d.z * DASH_SPEED;
         if (!this.onGround) this.vel.y = Math.max(this.vel.y, 2);
-        this.dodgeReadyAt = now + DASH_COOLDOWN * (g.arena.cakeMode ? g.arena.cake.perks.dashCool(this) : 1); this.knockUntil = now + DASH_TIME; this.dashT = DASH_TIME;
+        this.dodgeReadyAt = now + DASH_COOLDOWN * (PK ? PK.dashCool(this) : 1); this.knockUntil = now + DASH_TIME; this.dashT = DASH_TIME;
       }
       this.lastDodgeAt = now; this.noiseAt = now;
       for (const e of this.sticky) e.until -= 1; // dashing sheds 1 s of sticky
@@ -749,6 +749,7 @@ export class Actor {
     if (!A?.active) return true; // (still standing at the end)
     if (A.rottenMode) return !!A.rot.winner && (A.rot.winner === 'fresh') === !this.rotten;
     if (A.cakeMode) return !!A.cake.result?.won;
+    if (A.crumbMode) return A.crumb.champion === this;
     const r = A.ranking?.() || [];
     if (!r[0] || (r[1] && r[1].score === r[0].score)) return false;
     return A.squads ? r[0].team === this.team : r[0].actor === this;

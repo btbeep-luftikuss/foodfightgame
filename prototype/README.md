@@ -63,6 +63,16 @@ You play one Tiny Titan against 11 bots across the whole Grand Kitchen. You drop
 
 ## Run it
 
+**Version 1.7: Last Crumb, a battle for 2 to 4** (`src/brawl.js`, `src/brawl-perks.js`, `src/arena.js`, `src/perks.js`, `src/net.js`)
+
+- **The mode:** everyone for themselves, in short rounds on the counter. The last one standing takes the crumb; three crumbs win the match. Against bots or online; bots fill the empty seats.
+- **Fair from the start:** everyone gets the same three foods, which never run out, and from the second round on the same utensil (one that works with them). New ones every round. Nothing to pick before a match.
+- **The ring:** the Soap Tide stands round the middle of the counter (a line of foam shows where), closes in after 11 s and is gone to nothing by about 50 s. Falling off the counter is out too. A green cross lands in the middle twice a round.
+- **Upgrades:** everyone who lost the round picks one of three cards (21 upgrades, one shuffle a match); whoever is further behind gets better odds, and the odds are written under the cards. They last till the match is over.
+- **Online:** the host's game runs the rounds and sends them along with everyone's crumbs and upgrades (`kc`). Four play at a time; latecomers come in between rounds with as many upgrades as whoever has the fewest. If the host leaves, the match goes on. `NET_VERSION` 91.
+- **With bots:** rounds took 6 to 52 s and matches 1.6 to 6.3 minutes over 27 matches on all maps, with 2, 3 and 4 players.
+- **Not in it:** carrying on with this mode after a crash (the others can).
+
 **Version 1.6.1: Save the Cake online, and jelly that bounces with a utensil** (`src/cake-net.js`, `src/cake.js`, `src/net.js`, `src/game.js`, `src/utensils.js`)
 
 - **Save the Cake is in the online rooms**, so every mode is. The room votes how big the crew is (just us, 2, 3, 4); bots fill it and make way when a friend drops in. Four play at a time; anyone over that watches and steps in when there's room, and goes first next round.

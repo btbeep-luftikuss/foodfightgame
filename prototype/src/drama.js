@@ -137,7 +137,7 @@ export class Drama {
     if (from === 'drop' && to === 'play') {
       this._num('');
       if (!P.alive || g.pots.active) return;
-      const say = g.arena.rottenMode ? 'Someone is about to turn Rotten' : g.arena.cakeMode ? 'Hungry bugs are coming: save the cake!' : g.arena.active ? 'Most splats in 4 minutes wins'
+      const say = g.arena.rottenMode ? 'Someone is about to turn Rotten' : g.arena.cakeMode ? 'Hungry bugs are coming: save the cake!' : g.arena.crumbMode ? 'Last one standing takes the crumb' : g.arena.active ? 'Most splats in 4 minutes wins'
         : g.teamSize > 1 ? 'Last team standing wins' : 'Last one standing wins';
       this._say('go', { title: 'FOOD FIGHT!', sub: say, dur: 1.8 });
       this._sound('go');
@@ -219,7 +219,7 @@ export class Drama {
 
   // Who, with what, from how far, what they had left, who helped, and one tip.
   _how(P, killer, foodId, own) {
-    const g = this.g, id = String(foodId || 'other'), env = id === 'tide' || id === 'burner' || id === 'roast';
+    const g = this.g, id = String(foodId || 'other'), env = id === 'tide' || id === 'edge' || id === 'burner' || id === 'roast';
     if (killer === P) killer = null;
     own = !!own && !!killer; // (my own blast, or the fire I walked into, right after they hit me)
     const act = Object.hasOwn(ACTS, id) ? ACTS[id] : null;
@@ -229,7 +229,9 @@ export class Drama {
     for (const h of P.hitLog) { if (h.by === killer) hit = h; else if (h.by && h.by !== P && h.by !== killer) by.set(h.by, (by.get(h.by) || 0) + h.amt); }
     const dist = killer && !env && !own ? Math.round(hit ? hit.dist : killer.pos.distanceTo(P.pos)) : null;
     const nm = killer ? `<b style="color:${readable(killer.color)}">${esc(killer.name)}</b>` : '';
-    const how = id === 'tide' ? (killer ? `by the Soap Tide, after ${nm} hit you` : 'by the Soap Tide')
+    const how = id === 'edge' ? (killer ? `off the counter, knocked by ${nm}` : 'off the counter') // (1.7)
+      : id === 'gift' && killer ? `by ${nm}'s Parting Gift` : id === 'thorns' && killer ? `by ${nm}'s Spiky Crust`
+      : id === 'tide' ? (killer ? `by the Soap Tide, after ${nm} hit you` : 'by the Soap Tide')
       : id === 'burner' ? (killer ? `on the burner, after ${nm} hit you` : 'on the hot burner')
       : own ? `${id === 'roast' ? 'by the fire' : what ? `by your own ${what}` : 'by your own food'}, after ${nm} hit you`
       : id === 'roast' ? (killer ? `by ${nm}'s fire` : 'by the fire')

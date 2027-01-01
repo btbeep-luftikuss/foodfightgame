@@ -178,12 +178,14 @@ export class HUD {
     // the top pill: Soap Tide timer (or online status), Titans left, your splats
     const T = game.tide;
     let tt, urgent = false, ico = 'bubble', tip = 'Soap Tide';
-    if ((game.online && game.net) || game.arena?.active) this._scoreboard(game);
+    const few = !!game.arena?.crumbMode; // (1.7: the crumbs say it all there)
+    if (!few && ((game.online && game.net) || game.arena?.active)) this._scoreboard(game);
     if (game.online && game.net && !game.net.connected) { ico = 'online'; tt = game.net.lost ? 'Offline' : 'Reconnecting'; urgent = true; tip = `Room ${game.net.roomName}`; }
     else if (game.state === 'lobby') { const c = game.net?.countdown?.(); ico = 'online'; tt = c != null ? `Starting ${Math.ceil(c)}` : 'Lobby'; tip = `Room ${game.net?.roomName || ''}`; } // (0.68)
     else if (game.mode === 'pots' && game.pots.active && game.state !== 'over') { tt = game.pots.pill(); ico = 'titan'; tip = 'Cooking Pot Wars'; }
     else if (game.sandbox?.active) { tt = 'Test World'; tip = 'T: the test tools'; ico = 'titan'; }
     else if (game.arena?.rottenMode && game.state !== 'over') { tt = game.arena.pill(); urgent = game.arena.rot.state === 2 || (game.state === 'play' && game.arena.freshLeft() <= 2 && game.arena.rot.roles); tip = 'Gone Rotten: the Fresh win in the fridge, the Rotten when nobody Fresh is left'; ico = 'titan'; } // (0.79)
+    else if (game.arena?.crumbMode && game.state !== 'over') { tt = game.arena.pill(); urgent = game.arena.crumb.urgent(); tip = 'Last Crumb: the last one standing wins the round, three rounds win the match'; }
     else if (game.arena?.active && game.state !== 'over') { tt = game.arena.pill(); urgent = game.state === 'play' && game.arena.timeLeft() < 30; tip = 'Time left: most splats wins'; ico = 'titan'; }
     else if (game.state === 'over' && game.arena?.active && !game.online) { tt = 'Full time'; tip = 'The match is over'; }
     else if (game.state === 'over' && !game.online) { tt = 'Match over'; tip = 'The match is over'; }
@@ -193,7 +195,7 @@ export class HUD {
     else if (T.phase >= T.phases.length) { tt = 'Final'; urgent = true; tip = 'Final circle'; }
     else if (T.mode === 'wait') { const s = Math.ceil(T.t); tt = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; tip = 'The Soap Tide moves in'; }
     else { tt = 'Tide!'; urgent = true; tip = 'The Soap Tide is closing in'; }
-    if (!game.online && !game.arena?.active && !$('scoresBtn').hidden) $('scoresBtn').hidden = $('scores').hidden = true;
+    if ((few || (!game.online && !game.arena?.active)) && !($('scoresBtn').hidden && $('scores').hidden)) $('scoresBtn').hidden = $('scores').hidden = true;
     if (this.lastTide !== tt + ico + urgent) {
       this.lastTide = tt + ico + urgent;
       $('tideText').textContent = tt;

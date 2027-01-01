@@ -1489,7 +1489,7 @@ export class Utensils {
   _deliveries(dt) {
     const g = this.game, t = g.time;
     if (t >= this.nextDrop && g.state !== 'over') {
-      if (this.boxes.length < MAX_BOXES && g.mode !== 'king' && g.mode !== 'sandbox' && g.mode !== 'cake') this._deliver(false); // (King of the Utensil: no utensil but the two Legendaries)
+      if (this.boxes.length < MAX_BOXES && g.mode !== 'king' && g.mode !== 'sandbox' && g.mode !== 'cake' && g.mode !== 'crumb') this._deliver(false); // (King of the Utensil: no utensil but the two Legendaries)
       this.nextDrop = t + rand(16, 24);
     }
     for (let i = this.boxes.length - 1; i >= 0; i--) {
@@ -1555,7 +1555,7 @@ export class Utensils {
   reset() {
     const g = this.game;
     this.wipe();
-    if (g.mode !== 'king' && g.mode !== 'sandbox' && g.mode !== 'cake') for (let i = 0; i < 3; i++) this._deliver(true); // a few boxes are already waiting (0.54: none in King of the Utensil)
+    if (g.mode !== 'king' && g.mode !== 'sandbox' && g.mode !== 'cake' && g.mode !== 'crumb') for (let i = 0; i < 3; i++) this._deliver(true); // a few boxes are already waiting (0.54: none in King of the Utensil)
     this.nextDrop = g.time + rand(7, 10);
     this.legend.reset();
     this.gone = new Set(); // (online) keys of utensils or boxes someone took before they showed up here

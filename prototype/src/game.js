@@ -50,7 +50,7 @@ const TIDE_SPEED = 6.5, DROP_BEFORE = 12;
 // (0.95) Final Bite: the last two sides of a last-one-standing match that had at least FINAL_FROM: Titans hit
 // each other this much harder, and the last wait of the soap is this long.
 const FINAL_FROM = 4, FINAL_DMG = 1.2, FINAL_WAIT = 25;
-const ENV = new Set(['burner', 'burning', 'tide']);
+const ENV = new Set(['burner', 'burning', 'tide', 'edge']); // (1.7: edge: off the counter)
 const FIRE = new Set(['burner', 'burning']); // (1.3.6) being on fire and standing on the stove hurt, but never finish anyone: see damage
 // (0.95) What a splat is worth: a snack (a share of your full health over 2 s, bots half as much; 25 damage
 // taken stops it) and all your stamina; an assist: you did 40% of them in the last 10 s and someone else finished.
@@ -68,7 +68,7 @@ const random3 = () => [...FOOD_IDS].sort(() => Math.random() - 0.5).slice(0, 3);
 const SOFT = new Set(['ice', 'cheese']);
 const NOT_CREW = new Set(['carrot', 'cheese']); // (1.6: Save the Cake: what its bots do worst with)
 const randomFoods = (n, not = null) => { const f = FOOD_IDS.filter((id) => !not?.has(id)).sort(() => Math.random() - 0.5), i = f.findIndex((id) => !SOFT.has(id)); f.unshift(...f.splice(i, 1)); return f.slice(0, n); };
-const MODES = ['classic', 'chef', 'pots', 'squads', 'king', 'rotten', 'cake', 'sandbox']; // (0.79: Gone Rotten) // (0.54: Squads and King of the Utensil: arena.js; 0.55: the Test World, sandbox.js)
+const MODES = ['classic', 'chef', 'pots', 'squads', 'king', 'rotten', 'cake', 'crumb', 'sandbox']; // (0.79: Gone Rotten) // (0.54: Squads and King of the Utensil: arena.js; 0.55: the Test World, sandbox.js)
 const cleanMode = (m) => (MODES.includes(m) ? m : 'classic');
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -246,6 +246,7 @@ export class Game {
     this.round = { id, match, state: 'drop', t: 0, started: 0, winner: '', joined: false, fresh: false, idle: 0, playAt: 0, score: [0, 0] };
     this.arena.start(this.mode); // (first: what the resets share goes out as this round's)
     if (this.arena.cakeMode) { this.player.reset(); this.player.alive = false; this.player.hide(); this.arena.cake.begin(); } // (1.6.1)
+    if (this.arena.crumbMode) { this.player.reset(); this.player.alive = false; this.player.hide(); this.arena.crumb.begin(); } // (1.7)
     this._newTide();
     this.surface.reset(); this.projectiles.reset(); this.items.reset(); this.fx.clear(); this.abilities.reset();
     this.world.resetRound(); this.camfx.reset(); this.ghosts.clear(); this.feel.reset(); this.drama.reset(); this.streak = null; this.utensils.reset(); this.slickAt = 0;
@@ -269,7 +270,7 @@ export class Game {
         for (const pr of this.net.proxies.values()) if (pr.ready && pr.actor.team != null && pr.actor.team < nT) counts[pr.actor.team]++;
         for (let t = 0; t < nT; t++) for (let k = counts[t]; k < this.teamSize; k++) botTeams.push(t);
       }
-      const n = CREW[this.mode] ? clamp(rs.team - humans, 0, 3) : rs.bots === 'off' ? 0 : nT ? Math.min(TITANS - 1, botTeams.length) : Math.max(0, Math.min(TITANS - 1, 10 - humans));
+      const n = this.arena.crumbMode ? 0 : CREW[this.mode] ? clamp(rs.team - humans, 0, 3) : rs.bots === 'off' ? 0 : nT ? Math.min(TITANS - 1, botTeams.length) : Math.max(0, Math.min(TITANS - 1, 10 - humans));
       const names = [...BOT_NAMES].sort(() => Math.random() - 0.5);
       if (this.arena.cakeMode) { this.botLevel = this.arena.cake.rules.bots; this.arena.cake.boxes2(); } // (1.6.1)
       for (let i = 1; i <= n; i++) {
@@ -285,6 +286,7 @@ export class Game {
     }
     for (const a of this.botActors.slice(1)) if (!bots.includes(a)) { a.alive = false; a.hide(); }
     this.actors = [this.player, ...bots, ...remotes];
+    if (this.arena.crumbMode) this.arena.crumb.seatAll(); // (1.7: who's in, and the bots)
     this.world.setTide(this.tide.x, this.tide.z, this.tide.r);
     this.items.fillSpawners(this.time);
     const p = this.player;
@@ -311,17 +313,19 @@ export class Game {
     p.applySkin(this.playerSkin);
     p.team = this.myTeam();
     if (p.team != null) p.color = TEAMS[p.team].color;
-    let seat = null; // (1.6.1) Save the Cake: round the cake, each in their own place
+    let seat = this.arena.crumbMode ? this.arena.crumb.seatOf(p) : null; // (1.6.1) Save the Cake: round the cake, each in their own place
     if (this.arena.cakeMode) { const all = [net.myPeer || '', ...net.proxies.keys()].sort(), n = Math.max(2, this.arena.cake.crewNow().length + 1); seat = this.arena.cake.seat(all.indexOf(net.myPeer || ''), n); }
     this._dropIn(p, p.team != null ? teamHome(this.world, teamCount(this.teamSize), p.team) : this.world.playerRegion, seat);
     if (this.pots.active) { this.pots._setHp(p); p.potRole = 'guard'; }
-    this._kitOut(p, this.endless ? (net.chefFoods?.length ? net.chefFoods : random3()) : net.loadout?.length === 3 ? net.loadout : random3(), net.utensil);
+    if (this.arena.crumbMode) this.arena.crumb.kit(p); // (1.7: the same for everyone)
+    else this._kitOut(p, this.endless ? (net.chefFoods?.length ? net.chefFoods : random3()) : net.loadout?.length === 3 ? net.loadout : random3(), net.utensil);
     this.input.yaw = p.yaw; this.input.pitch = -0.25;
     this.camPivotY = p.pos.y;
     R.joined = true;
     const chef = this.mode === 'chef';
-    const what = this.mode === 'cake' ? 'Save the Cake: splat the bugs before they carry it off' : this.mode === 'rotten' ? 'Gone Rotten: claim the zones, get to the fridge' : this.mode === 'king' ? 'King of the Utensil: grab a Legendary in the middle' : this.mode === 'squads' ? `Squads: ${TEAMS[p.team]?.name || ''}, splat the other team` : chef ? "Chef's Choice: your 3 foods never run out" : 'Drop in and grab food';
-    this.hud.banner(`Round ${R.id + 1}`, R.state === 'drop' ? what : this.arena.active ? `Joining: ${what}` : 'Dropping in late: watch out below', 2.4);
+    const what = this.mode === 'crumb' ? 'Last Crumb: win three rounds' : this.mode === 'cake' ? 'Save the Cake: splat the bugs before they carry it off' : this.mode === 'rotten' ? 'Gone Rotten: claim the zones, get to the fridge' : this.mode === 'king' ? 'King of the Utensil: grab a Legendary in the middle' : this.mode === 'squads' ? `Squads: ${TEAMS[p.team]?.name || ''}, splat the other team` : chef ? "Chef's Choice: your 3 foods never run out" : 'Drop in and grab food';
+    if (this.arena.crumbMode) this.hud.banner('Last Crumb', 'Last one standing takes the crumb. Three crumbs win', 2.4);
+    else this.hud.banner(`Round ${R.id + 1}`, R.state === 'drop' ? what : this.arena.active ? `Joining: ${what}` : 'Dropping in late: watch out below', 2.4);
     this.onMatchEvent?.('joined');
   }
   // Online: could I drop into the current round right now? (the loadout card's Ready button)
@@ -334,6 +338,7 @@ export class Game {
       for (const [id, pr] of net.proxies) if (pr.ready && !pr.actor.alive && turn(id) < turn(me)) ahead++;
       return ahead < 4;
     }
+    if (this.arena.crumbMode) return this.arena.crumb.phase === 'drop' && !!this.arena.crumb.entry(this.player); // (1.7: the host says who's in; later ones come in between rounds)
     if (this.arena.active) return this.mode !== 'squads' || this.net.squadTeam() != null; // (Squads, King of the Utensil: join any time, everyone respawns; Squads once the host has put me in a team)
     if (!this.pots.active) return R.t < LATE_JOIN;
     const pot = this.pots.pots[this.myTeam()];
@@ -364,6 +369,7 @@ export class Game {
     if (!p.alive && R.id >= 0 && this.teamOpen()) p.team = this.myTeam(); // (shared, so the host fills the teams around me)
     if (!this.net.ready || p.alive || R.joined || R.id < 0 || R.state === 'over') return;
     if (this.joinableNow()) this._joinRound();
+    else if (this.arena.crumbMode) this.arena.crumb.waiting();
     else if (!R.toldWait) { R.toldWait = true; if (this.arena.cakeMode) this.hud.banner('The crew is full', 'You drop in as soon as there is room. Watch for now.', 3); else this.hud.banner('Round in progress', 'You drop in at the next one. Watch for now.', 3); }
   }
   // (1.6.1) Players in the crew right now (not the bots).
@@ -475,7 +481,7 @@ export class Game {
     const R = this.round, P = this.player, A = this.arena;
     if (!this.online || !P || !R || R.id < 0 || R.state !== 'play' || this.cut?.id === R.id || (this.maxSides < 2 && !A.active && !this.pots.active)) return; // (1.4.1: nobody to play against: nothing to pay)
     const n = this.aliveCount();
-    const place = A.king ? Math.max(1, A.ranking().findIndex((r) => r.actor === P) + 1) : A.active ? 2 : P.alive ? Math.max(2, n) : P.placement || n + 1;
+    const place = A.king || A.crumbMode ? Math.max(1, A.ranking().findIndex((r) => r.actor === P) + 1) : A.active ? 2 : P.alive ? Math.max(2, n) : P.placement || n + 1;
     this.cut = { id: R.id, place, top: this.topChef.rank(P), sides: sidesLeft(this) };
   }
   cutShort() {
@@ -488,6 +494,7 @@ export class Game {
   hostTookOver() {
     if (this.round.state === 'play' && this.cut?.id === this.round.id && this.cut.sides === 1 && this.maxSides > 1 && !this.arena.active) { this.cut = null; this._roundOver(); return true; }
     if (this.arena.cakeMode && this.round.state !== 'over' && !this.arena.cake.result) { this.cut = null; this.arena.cake.takeOver(); return true; } // (1.6.1: Save the Cake goes on as it was)
+    if (this.arena.crumbMode && this.round.state !== 'over') { this.cut = null; this.arena.crumb.takeOver(); return true; } // (1.7)
     this.cutShort();
     Object.assign(this.round, { state: 'over', t: OVER_FOR - 3, winner: '', fresh: true });
     this.state = 'over';
@@ -526,6 +533,7 @@ export class Game {
     const came = id !== this.round.id || match !== this.round.match; // (1.4.1: new here)
     if (came) this.beginRound(id, rs);
     this.round.playAt = playAt; this.round.score = [s0, s1]; // (0.54: the arena clock and the Squads scores)
+    if (!this.arena.crumbMode) { // (1.7: that one closes by its own clock, brawl.js)
     const prevMode = this.tide.mode;
     Object.assign(this.tide, { x: tx, z: tz, r: tr, phase, mode, t, dps: tideDps(phase, mode) }); // (0.44: its damage rate too)
     if (!this._hasTide()) this.tide.to = null;
@@ -541,6 +549,7 @@ export class Game {
       if (this.player?.alive) this.hud.banner('The Soap Tide is rising', 'Follow the blue bubble', 2);
     }
     this.world.setTide(tx, tz, tr);
+    }
     const R = this.round;
     R.t = rt;
     if (st !== R.state) {
@@ -574,7 +583,7 @@ export class Game {
       else this.hud.banner('Round over', `${what} · next round in ${OVER_FOR} s`, 4);
       return;
     }
-    const top = rank[0], draw = rank.length > 1 && top.score === rank[1].score;
+    const top = rank[0], draw = !this.arena.crumbMode && rank.length > 1 && top.score === rank[1].score;
     const win = name ?? (draw ? '' : top?.name || '');
     if (this.net?.isHost) { R.state = 'over'; R.t = 0; R.winner = win; R.fresh = false; }
     this.state = 'over';
@@ -583,6 +592,7 @@ export class Game {
       : win === P?.name && (top?.actor === P || !rank.some((r) => r.actor !== P && r.name === win))); // (0.86: two "Titan"s both won)
     const place = Math.max(1, rank.findIndex((r) => (this.arena.squads ? r.team === P?.team : r.actor === P)) + 1);
     this.onMatchEvent?.('roundOver', { won, placement: won ? 1 : this.arena.squads ? 2 : place, winner: this.arena.squads ? null : top?.actor || null, team: this.arena.squads && win ? win : null, draw: !win }); // (0.70: for the winner screen)
+    if (this.arena.crumbMode) { this.hud.banner(won ? "Chef's Kiss!" : 'Match over', `${won ? 'The last crumb is yours' : `${esc(win || 'Nobody')} took the last crumb`} · next match in ${OVER_FOR} s`, 4); return; } // (1.7)
     const sc = this.arena.squads ? `${rank[0].score}–${rank[1].score}` : `${top?.score ?? 0} splats`;
     if (won) this.hud.banner("Chef's Kiss!", `${this.arena.squads ? `${esc(win)} wins ${sc}` : `You're King of the Utensil · ${sc}`} · next round in ${OVER_FOR} s`, 4);
     else this.hud.banner(win ? 'Round over' : "Time's up", `${win ? `${esc(win)} ${this.arena.squads ? `wins ${sc}` : `is King of the Utensil · ${sc}`}` : 'A draw'} · next round in ${OVER_FOR} s`, 4);
@@ -641,7 +651,7 @@ export class Game {
   }
 
   // (1.6) Foods that never run out: Chef's Choice, Save the Cake.
-  get endless() { return this.mode === 'chef' || this.mode === 'cake'; }
+  get endless() { return this.mode === 'chef' || this.mode === 'cake' || this.mode === 'crumb'; }
   // (1.6) Everything food can hit: the Titans, and in Save the Cake the bugs too (the list is made once a step).
   get targets() {
     if (!this.arena.cakeMode) return this.actors;
@@ -778,6 +788,7 @@ export class Game {
     if (this.sandbox.active) return 0;
     if (this.arena.active) {
       if (this.arena.cakeMode) return this.arena.cake.tension();
+      if (this.arena.crumbMode) return this.arena.crumb.tension();
       if (this.arena.rottenMode) return this.arena.rot.claimed >= ROT.zones - 1 || this.arena.freshLeft() <= 2 ? 2 : 1;
       return this.arena.timeLeft() < 60 ? 2 : 1;
     }
@@ -816,6 +827,7 @@ export class Game {
       a.name = withPlayer && i === 0 ? 'You' : names[i];
     });
     if (this.arena.cakeMode) this.arena.cake.begin(); // (1.6: the cake first: the Titans land round it)
+    if (this.arena.crumbMode) { this.arena.crumb.begin(); this.arena.crumb.seatAll(); } // (1.7)
     // teams first: each starts together in its own home patch
     assignTeams(this.actors, this.teamSize, withPlayer && opts.myTeam >= 0 && opts.myTeam < nT ? new Map([[this.actors[0], opts.myTeam]]) : new Map());
     this.actors.forEach((a, i) => {
@@ -825,14 +837,17 @@ export class Game {
         if (spots.every((s) => s.distanceTo(p) > (a.team != null ? 5 : 22))) break;
       }
       if (this.arena.cakeMode) p = this.arena.cake.seat(i, this.actors.length);
+      if (this.arena.crumbMode) p = this.arena.crumb.seatOf(a);
       spots.push(p);
       a.pos.set(p.x, p.y + 30 + rand(0, 7), p.z);
       a.yaw = Math.atan2(p.x, p.z); // face roughly toward the centre
       a.gliding = true; a.onGround = false;
       if (!this.endless) a.give('tomato', 2);
+      else if (this.arena.crumbMode) this.arena.crumb.kit(a);
       else if (!a.isBot && opts.loadout?.length) a.giveLoadout(opts.loadout);
       else a.giveLoadout(randomFoods(withPlayer && opts.loadout?.length || 3, this.mode === 'cake' && a.isBot ? NOT_CREW : null));
-      if (!a.isBot && opts.utensil) this.utensils.give(a, opts.utensil);
+      if (this.arena.crumbMode) { /* (1.7: none in the first round) */ }
+      else if (!a.isBot && opts.utensil) this.utensils.give(a, opts.utensil);
       else if (a.isBot && this.endless && Math.random() < 0.6) this.utensils.give(a, randomUtensilId());
       if (a.isBot) this.brains.set(a, new BotBrain(a, this)); // skill from the bot difficulty (botLevel)
     });
@@ -858,6 +873,7 @@ export class Game {
     if (withPlayer && this.mode === 'squads') this.hud.banner(`Squads · ${TEAMS[this.player.team].name}`, 'Two teams, 4 minutes: the team with the most splats wins. You respawn', 3.4);
     else if (withPlayer && this.mode === 'king') this.hud.banner('King of the Utensil', 'Two Legendary utensils land in the middle. Most splats in 4 minutes wins. You respawn', 3.4);
     else if (withPlayer && this.mode === 'rotten') this.hud.banner('Gone Rotten', `Someone turns Rotten soon. Stay Fresh, claim ${ROT.zones - 1} zones (two are open at a time), then get into the fridge. Caught? You hunt with them`, 4);
+    else if (withPlayer && this.mode === 'crumb') this.hud.banner('Last Crumb', 'Last one standing takes the crumb. Three crumbs win', 3);
     else if (withPlayer && this.mode === 'cake') this.hud.banner('Save the Cake', 'The bugs are coming for it. Splat them before they carry it off', 3);
     else if (withPlayer && nT && this.mode !== 'pots') this.hud.banner(`${TEAMS[this.player.team].name}`, `${{ 2: 'Duos', 3: 'Trios', 4: 'Quads' }[this.teamSize]}: stick with your team. Last team standing wins`, 3.4);
     else if (withPlayer && this.mode !== 'pots') this.hud.banner(chef ? "Chef's Choice" : 'Drop in!', chef ? `Your ${opts.loadout?.length === 1 ? 'food never runs' : 'foods never run'} out. Food doesn't heal: grab the green crosses` : 'Steer your napkin glider onto the counter', chef ? 2.4 : 1.8);
@@ -876,6 +892,7 @@ export class Game {
   damage(target, amount, attacker, foodId, opts = {}) {
     if (target.isBug) return this.arena.cake.hurt(target, amount, attacker, foodId, opts); // (1.6)
     if (!target.alive || amount <= 0 || this.state === 'over') return 0;
+    const CR = this.arena.crumbMode ? this.arena.crumb : null; if (CR?.quiet()) return 0; // (1.7: nothing hurts between rounds)
     if (this.arena.cakeMode && (target.jelly || (attacker && !attacker.isBug))) { // (1.6: no Titan's food hurts a Titan here, not even its own; on a friend stuck in jelly it breaks the jelly)
       if (target.jelly && attacker && attacker !== target) this.arena.cake.crack(target, attacker, amount);
       return 0;
@@ -903,7 +920,7 @@ export class Game {
     if (amount >= 20 && attacker && !opts.dot && foodId !== 'blueberry' && this.time >= (target.spawnShieldUntil || 0)) target.squashAt = this.time; // (0.95) it squashes them for a moment (actors.js)
     const fin = (this.finalBite && attacker && attacker !== target ? FINAL_DMG : 1) * (attacker?.topChef && attacker !== target ? TOP_DMG : 1); // (0.95: the last two sides: every hit counts for more. 1.3.6: so do the Top Chef's. Theirs to add, online)
     if (target.isRemote) { // online: that player's own game decides; we only show our hit
-      amount *= fin;
+      amount *= fin; if (CR && attacker) { amount = CR.perks.hit(target, attacker, foodId, amount, opts); CR.perks.sting(target, attacker, foodId, amount, opts); } // (1.7)
       logHit(target, attacker, amount, foodId, this.time); // (0.95)
       this.highlights.onDamage(target, attacker, amount, foodId, opts); // (as it showed here, for the highlights)
       const m = attacker && !opts.dot ? modify(target, amount, foodId, { head: !!opts.head, time: this.time }) : null; // (0.95: a combo: only the callout, their game adds the damage)
@@ -915,7 +932,7 @@ export class Game {
       }
       return amount;
     }
-    let amt = amount * fin;
+    let amt = amount * fin; if (CR && attacker) amt = CR.perks.hit(target, attacker, foodId, amt, opts); // (1.7)
     if (this.arena.rottenMode && target === this.arena.rot.last) amt *= LAST.resist; // (0.97: the last one Fresh is tougher)
     if (this.time < (target.spawnShieldUntil || 0) && attacker && attacker !== target) { if (!opts.dot) this.floatText(target, 'PROTECTED', 'immune'); return 0; } // (0.54: just respawned)
     if (attacker && attacker !== target && !opts.dot) this.arena.onHit(target, attacker); // (King of the Utensil: a hit on a helpless holder knocks the Legendary loose)
@@ -948,7 +965,8 @@ export class Game {
       this.drama.dealt(target, amt, foodId, opts);
     }
     if (target === this.player) this.feel.hurt({ attacker, amt, foodId });
-    if (target.hp <= 0) { if (this.arena.cakeMode) this.arena.cake.jell(target); else this.kill(target, attacker, foodId); }
+    if (CR && attacker && amt > 0) { CR.perks.landed(target, attacker, foodId, amt, opts); CR.perks.sting(target, attacker, foodId, amt, opts); } // (1.7)
+    if (target.hp <= 0 && target.alive) { if (this.arena.cakeMode) this.arena.cake.jell(target); else if (!CR?.spare(target)) this.kill(target, attacker, foodId); }
     return amt;
   }
 
@@ -1097,7 +1115,7 @@ export class Game {
     });
     victim.inv = [null, null, null, null, null];
     if (splatsPay(this)) this.items.share(victim, 'heal', HEALER_HP, c, _v.set(rand(-1.5, 1.5), 9, rand(-1.5, 1.5))); // (1.3.6) a green cross: +30 health for whoever gets there first
-    this.utensils.dropFrom(victim);
+    if (!this.arena.crumbMode) this.utensils.dropFrom(victim); // (1.7: everyone has the same there)
     victim.splatOut(killer); // (0.93: flung, tumbling, to a pop)
 
     const food = foodId;
@@ -1204,12 +1222,15 @@ export class Game {
     if (killer) {
       const kName = `<b style="color:${killer.color}">${esc(killer.name)}</b>`;
       if (food === 'burner') html = `${kName} cooked ${vName} on the burner`;
+      else if (food === 'edge') html = `${kName} knocked ${vName} off the counter`;
+      else if (food === 'gift') html = `${kName} blew up with ${vName}`;
       else if (food === 'tide') html = `${kName} sent ${vName} into the Soap Tide`;
       else if (this.arena.rottenMode && this.arena.rot.wasRotten(victim)) html = `${kName} <em>burst</em> ${vName}`; // (0.97)
       else html = `${kName} <em>${Object.hasOwn(FEED_VERB, food) ? FEED_VERB[food] : 'splatted'}</em> ${vName}`;
     } else {
       html = food === 'burner' ? `${vName} got cooked on the burner`
         : food === 'roast' ? `${vName} got too hot and burned out`
+        : food === 'edge' ? `${vName} fell off the counter`
         : food === 'tide' ? `${vName} ${victim === this.player && !this.online ? 'were' : 'was'} washed away by the Soap Tide` : `${vName} splatted out`;
     }
     const mine = victim === this.player || killer === this.player;
@@ -1287,13 +1308,14 @@ export class Game {
   _step(dt, intent) {
     this.time += dt;
     const p = this.player;
+    if (this.arena.crumbMode) intent = this.arena.crumb.gate(p, intent); // (1.7)
     if (p && p.alive && intent) {
       if (intent.sniff) this.sniff();
       if (intent.view) { this.firstPerson = !this.firstPerson; this.hud.toast(this.firstPerson ? 'First person' : 'Third person'); }
       this._playerAim();
       p.update(dt, intent);
     }
-    for (const [a, brain] of this.brains) if (a.alive) { try { a.update(dt, brain.intent(dt)); } catch (e) { if (oops('bot', e) % 20 === 0) this.brains.set(a, new brain.constructor(a, this)); } } // (1.1: a bot that's stuck on something starts thinking afresh)
+    for (const [a, brain] of this.brains) if (a.alive) { try { a.update(dt, this.arena.crumbMode ? this.arena.crumb.gate(a, brain.intent(dt)) : brain.intent(dt)); } catch (e) { if (oops('bot', e) % 20 === 0) this.brains.set(a, new brain.constructor(a, this)); } } // (1.1: a bot that's stuck on something starts thinking afresh)
     if (this.online) {
       if (this.net.isHost) this._hostRound(dt); else this._followRound(dt);
       this._lateJoin();

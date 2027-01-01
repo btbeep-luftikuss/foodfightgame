@@ -45,7 +45,7 @@ export class Projectiles {
 
   launch(o) {
     // (1.6) Save the Cake: my power-ups may make one throw several, or bigger; each then goes on its way like any other
-    const mode = this.game.arena?.cakeMode ? this.game.arena.cake : null, more = mode && (o.u === undefined || o.more) ? mode.perks.transform(o) : null;
+    const perks = this.game.arena?.perks, more = perks && (o.u === undefined || o.more) ? perks.transform(o) : null;
     if (more) { let first = null; for (const q of more) { const p = this.launch(q); first ||= p; } return first; }
     // a carried utensil may rewrite the throw (split it, speed it up, flatten it ...)
     const U = this.game.utensils;

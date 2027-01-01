@@ -433,6 +433,7 @@ export class Spectator {
   // When you're back in.
   _status() {
     const g = this.game, P = g.player;
+    if (g.arena.crumbMode && g.state !== 'over' && P && !P.alive && (P.respawnAt > 0 || g.round?.joined)) return 'You\'re back in the next round'; // (1.7)
     if (P && !P.alive && P.respawnAt > 0 && g.state !== 'over' && (!g.online || g.net?.ready)) return `Back in ${Math.max(1, Math.ceil(P.respawnAt - g.time))} s`; // (0.96: Squads, King, Rotten, Pots: nobody has placed yet)
     if (!g.online || !g.net) return g.state === 'over' ? 'Match over' : `Splatted · you placed #${P?.placement || '?'}`;
     const R = g.round, next = g.nextRoundIn();

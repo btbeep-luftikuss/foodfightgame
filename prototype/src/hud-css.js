@@ -191,6 +191,20 @@ const CSS = `
 @media (max-width: 560px) { #hud.fx-cake .banner, #hud.fx-cake.fx-boss .banner { top: calc(150px + env(safe-area-inset-top, 0px)); } #hud.fx-cake .toast, #hud.fx-cake.fx-boss .toast { top: calc(122px + env(safe-area-inset-top, 0px)); } }
 @media (max-height: 500px) { #hud.fx-cake .banner { top: calc(74px + env(safe-area-inset-top, 0px)); } #hud.fx-cake.fx-boss .banner { top: calc(88px + env(safe-area-inset-top, 0px)); } #hud.fx-cake .toast, #hud.fx-cake.fx-boss .toast { top: calc(84px + env(safe-area-inset-top, 0px)); } }
 
+/* (1.7) Last Crumb: everyone and the crumbs they have, where the cake's slices are in that mode */
+.crumbbar { position: absolute; left: 50%; top: calc(56px + env(safe-area-inset-top, 0px)); transform: translateX(-50%); display: flex; gap: 6px; pointer-events: none; }
+.crumbbar[hidden] { display: none; }
+.crumbbar span { display: grid; justify-items: center; gap: 3px; min-width: 74px; max-width: 120px; padding: 4px 9px 5px; border-radius: 11px; background: rgba(34, 20, 42, 0.76); box-shadow: inset 0 -3px 0 var(--c); }
+.crumbbar span.me { background: rgba(70, 42, 84, 0.92); } .crumbbar span.out { opacity: 0.45; }
+.crumbbar b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 800; font-size: 13px; line-height: 1.1; color: #fff4e2; }
+.crumbbar i { display: flex; gap: 4px; }
+.crumbbar s { width: 12px; height: 12px; border-radius: 50%; background: rgba(255, 255, 255, 0.16); } .crumbbar s.on { background: radial-gradient(circle at 35% 30%, #ffe9a8, #e9a13b 60%, #b46a1c); box-shadow: 0 0 0 1.5px #22142a; }
+@media (max-width: 560px), (max-height: 500px) {
+  .crumbbar, .touchui .crumbbar { top: calc(3px + env(safe-area-inset-top, 0px)); gap: 4px; }
+  .crumbbar span { min-width: 0; padding: 4px 6px 6px; border-radius: 8px; } .crumbbar b { display: none; } .crumbbar s { width: 9px; height: 9px; } .crumbbar i { gap: 3px; }
+  .crumbbar span.me { box-shadow: inset 0 -3px 0 var(--c), 0 0 0 1.5px #fff; }
+}
+
 /* the upgrade cards (r0 to r3: common, rare, epic, super) */
 .fx-perks { position: fixed; z-index: 60; left: 50%; top: 52%; transform: translate(-50%, -50%); display: grid; justify-items: center; gap: 12px; width: max-content; max-width: calc(100vw - 12px); font-family: inherit; }
 .fx-perks[hidden], .fx-perks .shuf[hidden] { display: none; }
@@ -225,7 +239,7 @@ html.calm .fx-perks .row button::after { content: none; }
   .fx-perks .foot { min-height: 34px; gap: 9px; } .fx-perks .shuf { padding: 6px 11px; font-size: 14px; } .fx-perks small { font-size: 12px; }
   .fx-perks .own { gap: 4px; max-width: 340px; } .fx-perks .own span { width: 24px; height: 24px; border-radius: 7px; } .fx-perks .own img { width: 20px; height: 20px; margin: 2px; }
 }
-html.picking :is(#banner, #tip, #toast) { visibility: hidden; }
+html.picking :is(#banner, #tip, #toast, #spec-card) { visibility: hidden; }
 @media (max-height: 540px) { .fx-perks .own { display: none; } }
 
 #hud.spectating .fx-arcs, #hud.spectating .fx-marks, #hud.spectating .fx-call, #hud.spectating .fx-mould, #hud.spectating .fx-edge, #hud.spectating .fx-low, #hud.spectating .fx-eat { display: none !important; }

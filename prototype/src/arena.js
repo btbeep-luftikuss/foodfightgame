@@ -28,8 +28,9 @@ import { LEGENDARY_IDS, UTENSIL_BY_ID, isLegendary } from './utensils.js';
 import { TEAMS, CREW } from './teams.js';
 import { Rot, ROT, ROT_SIDES } from './rotten.js';
 import { Cake } from './cake.js';
+import { Brawl } from './brawl.js';
 
-export const ARENA_MODES = new Set(['squads', 'king', 'rotten', 'cake']);
+export const ARENA_MODES = new Set(['squads', 'king', 'rotten', 'cake', 'crumb']);
 export { CREW };
 export { ROT, ROT_SIDES }; // (Gone Rotten: rotten.js)
 export const MATCH_LEN = 240, OVERTIME = 60, RESPAWN = 4, SPAWN_SHIELD = 2, LEGEND_IDLE = 30;
@@ -45,11 +46,14 @@ export class Arena {
     this.marks = new Map(); // holder -> the beam over them
     this.rot = new Rot(this); // (Gone Rotten)
     this.cake = new Cake(this); // (1.6: Save the Cake)
+    this.crumb = new Brawl(this); // (1.7: Last Crumb)
   }
   get king() { return this.active && this.mode === 'king'; }
   get rottenMode() { return this.active && this.mode === 'rotten'; }
   get squads() { return this.active && this.mode === 'squads'; }
   get cakeMode() { return this.active && this.mode === 'cake'; }
+  get crumbMode() { return this.active && this.mode === 'crumb'; }
+  get perks() { return this.cakeMode ? this.cake.perks : this.crumbMode ? this.crumb.perks : null; } // (the modes with upgrades)
 
   start(mode) {
     this.clear();
@@ -62,6 +66,7 @@ export class Arena {
   clear() {
     this.rot.reset();
     if (this.cake.on) this.cake.reset();
+    if (this.crumb.on) this.crumb.reset();
     for (const m of this.marks.values()) this.game.scene.remove(m);
     this.marks.clear();
     this.active = false; this.mode = null;
@@ -75,11 +80,12 @@ export class Arena {
     const R = g.round;
     return R && R.state !== 'drop' && R.id >= 0 ? Math.max(0, R.t - (R.playAt ?? 0)) : 0;
   }
-  timeLeft() { return this.rottenMode || this.cakeMode ? Infinity : Math.max(0, MATCH_LEN - this.clock()); }
+  timeLeft() { return this.rottenMode || this.cakeMode || this.crumbMode ? Infinity : Math.max(0, MATCH_LEN - this.clock()); }
   pill() {
     if (this.game.state === 'drop') return 'Drop in';
     if (this.rottenMode) return this.rot.pill();
     if (this.cakeMode) return this.cake.pill();
+    if (this.crumbMode) return this.crumb.pill();
     const left = this.timeLeft();
     if (left <= 0) return 'Sudden death';
     const s = Math.ceil(left);
@@ -89,6 +95,7 @@ export class Arena {
   decided() {
     if (this.rottenMode) return !!this.rot.winner;
     if (this.cakeMode) return !!this.cake.result;
+    if (this.crumbMode) return false; // (it says itself)
     const c = this.clock();
     if (c < MATCH_LEN) return false;
     if (c >= MATCH_LEN + OVERTIME) return true;
@@ -98,6 +105,7 @@ export class Arena {
   // Teams (Squads) or Titans (King), best first: [{ team | actor, score, name, color }]
   ranking() {
     const g = this.game;
+    if (this.crumbMode) return this.crumb.ranking();
     if (this.rottenMode || this.cakeMode) return g.actors.filter((a) => a.isBot || a.isRemote || a === g.player).map((a) => ({ actor: a, score: a.kills, name: a.name, color: a.color })).sort((a, b) => b.score - a.score);
     if (this.squads) return [0, 1].map((t) => ({ team: t, score: this.teamScore(t), name: TEAMS[t].name, color: TEAMS[t].color })).sort((a, b) => b.score - a.score);
     return g.actors.filter((a) => a.isBot || a.isRemote || a === g.player).map((a) => ({ actor: a, score: a.kills, name: a.name, color: a.color })).sort((a, b) => b.score - a.score);
@@ -120,6 +128,7 @@ export class Arena {
       if (now >= a.respawnAt) this.respawn(a);
     }
     if (this.rottenMode) this.rot.update(dt);
+    if (this.crumbMode) { this.crumb.update(dt); return; }
     if (this.cakeMode) { this.cake.update(dt); return; } // (it says itself when it's over)
     if (!g.online && g.state === 'play' && !this.over && this.decided()) this.finish();
     if (this.king) this._kingStep();
@@ -128,6 +137,7 @@ export class Arena {
   // A Titan went down (any game: called for Titans this game decides about).
   onKill(victim, killer, mine = null) { // (mine: my splat, for feel.splat)
     const g = this.game;
+    if (this.crumbMode) { this.crumb.onKill(victim, killer, mine); return; }
     if (this.rottenMode) { // (0.97) a caught Fresh gets up Rotten; a burst Rotten is back in a few seconds
       const R = this.rot;
       R.tally(victim, killer);
@@ -150,6 +160,7 @@ export class Arena {
   // (host) someone else's Titan went down: the team count
   onRemoteKill(victim, killer) {
     const g = this.game;
+    if (this.crumbMode) { this.crumb.down(victim, killer); return; }
     if (this.rottenMode) { this.rot.tally(victim, killer); return; }
     if (this.squads && killer && killer !== victim && killer.team != null && (!g.online || g.net?.isHost)) this.score[killer.team] = (this.score[killer.team] || 0) + 1;
   }
@@ -201,7 +212,7 @@ export class Arena {
     this.over = true;
     g.state = 'over'; g.endAt = g.time;
     const rank = this.ranking(), P = g.player;
-    const draw = rank.length > 1 && rank[0].score === rank[1].score;
+    const draw = !this.crumbMode && rank.length > 1 && rank[0].score === rank[1].score;
     g.highlights.onOver();
     let won = false, text, winner = null, team = null;
     if (this.rottenMode) { // (0.79) a side wins
@@ -225,7 +236,7 @@ export class Arena {
     } else {
       winner = draw ? null : rank[0]?.actor || null;
       won = !!P && winner === P;
-      text = draw ? `A draw at ${rank[0]?.score ?? 0} splats.` : `${winner.name} is King of the Utensil, with ${rank[0].score} splat${rank[0].score === 1 ? '' : 's'}.`;
+      text = this.crumbMode ? `${winner?.name || 'Nobody'} took the last crumb, ${rank.map((r) => r.score).join('–')}.` : draw ? `A draw at ${rank[0]?.score ?? 0} splats.` : `${winner.name} is King of the Utensil, with ${rank[0].score} splat${rank[0].score === 1 ? '' : 's'}.`;
     }
     // placements: by score (teams: the winning team's Titans first)
     const order = this.squads ? [...g.actors].sort((x, y) => (rank.findIndex((r) => r.team === x.team) - rank.findIndex((r) => r.team === y.team)) || y.kills - x.kills) : rank.map((r) => r.actor);

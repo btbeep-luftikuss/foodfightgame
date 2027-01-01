@@ -52,10 +52,10 @@ export class Tips {
     const since = now - m.landedAt, sel = P.selected();
     const want = []; // (the most urgent first)
     const T = g.tide, C = g.arena.cakeMode ? g.arena.cake : null;
-    if (C?.perks.mine) return;
+    if (g.arena.perks?.mine) return;
     if (C && g.actors.some((a) => a !== P && a.alive && a.jelly)) want.push('stuck');
     if (C && C.slices.some((s) => s.state === 'carried')) want.push('thief');
-    if (T && !C && T.r < 300 && T.mode === 'shrink' && Math.hypot(P.pos.x - T.x, P.pos.z - T.z) > T.r - 20) want.push('tide');
+    if (T && !C && T.r < 300 && T.mode === 'shrink' && Math.hypot(P.pos.x - T.x, P.pos.z - T.z) > T.r - (g.arena.crumbMode ? 3 : 20)) want.push('tide');
     if (P.hp < P.maxHp * 0.5 && !g.endless && P.inv.some((s) => s?.id === 'banana')) want.push('heal');
     if (P.hp < P.maxHp - 20 && (g.mode === 'classic' || g.endless) && g.items.pickables().some((it) => it.id === 'heal' && it.pos.distanceTo(P.pos) < 25)) want.push('cross'); // (1.3.6)
     if (m.hurt && !m.dashed) want.push('dash');

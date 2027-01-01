@@ -17,7 +17,7 @@ export const TEAM_LABEL = { 1: 'Solo', 2: 'Duos', 3: 'Trios', 4: 'Quads', 6: 'Tw
 export const TEAM_SIZES = [1, 2, 3, 4];
 export const teamCount = (size) => (size > 1 ? Math.floor(12 / size) : 0);
 // (1.6) The modes for a few: how many Titans, from, to, and to begin with. (1.6.1: here, the online rooms need it too)
-export const CREW = { cake: [1, 4, 2] };
+export const CREW = { cake: [1, 4, 2], crumb: [2, 4, 4] }; // (1.7: Last Crumb)
 export const cleanSize = (v, mode) => {
   if (CREW[mode]) return 1; // (no teams)
   if (mode === 'squads') return 6; // two teams, always

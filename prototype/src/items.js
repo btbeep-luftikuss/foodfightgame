@@ -182,6 +182,7 @@ export class Items {
   // What a food spot holds: online the same on every game (room, round, spot, refill number).
   _fill(i) {
     const g = this.game, s = this.spawners[i];
+    if (g.mode === 'crumb') return; // (1.7: none: just the one in the middle, brawl.js)
     if (g.endless) { if (i % 3 === 0) s.item = this.drop('heal', HEAL_HP, s.pos, null, s); } // Chef's Choice: heal crosses on every third
     else {
       const roll = () => { const id = randomFoodId(); return [id, pickupAmmo(id)]; };
