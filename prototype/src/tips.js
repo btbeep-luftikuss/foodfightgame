@@ -11,7 +11,7 @@ const TIPS = {
   heal: ['Hurt? Hold your <b>banana</b> and press <b>Q</b> to eat it: <b>+30 health</b>.', 'Hurt? Hold your <b>banana</b> and tap <b>Eat</b>: <b>+30 health</b>.'],
   cross: ['A <b>green cross</b> is close: walk over it for <b>health</b>.', 'A <b>green cross</b> is close: walk over it for <b>health</b>.'],
   tide: ['The <b>Soap Tide</b> hurts. Follow the <b>blue bubble arrow</b> to safety.', 'The <b>Soap Tide</b> hurts. Follow the <b>blue bubble arrow</b> to safety.'],
-  utensil: ['A <b>utensil</b> is close: walk over it. It changes how your food flies (<b>6-8</b> switch).', 'A <b>utensil</b> is close: walk over it. It changes how your food flies.'],
+  utensil: ['A <b>utensil</b> is close: go to it and press <b>Q</b> to pick it up. It changes how your food flies (<b>6-8</b> switch).', 'A <b>utensil</b> is close: go to it and tap <b>Pick up</b> (the alt button). It changes how your food flies.'],
 };
 TIPS.thief = ['A bug has a <b>slice</b>! Splat it and the slice <b>flies home</b>.', 'A bug has a <b>slice</b>! Splat it and the slice <b>flies home</b>.']; // (1.6)
 TIPS.stuck = ['A friend is stuck in <b>jelly</b>: throw food at them to <b>free them</b>.', 'A friend is stuck in <b>jelly</b>: throw food at them to <b>free them</b>.'];

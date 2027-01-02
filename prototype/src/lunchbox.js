@@ -254,6 +254,7 @@ export class Lunchbox {
     const u = a.uState?.goldUntil;
     return u ? Math.max(0, u - this.game.time) : 0;
   }
+  keeps(s) { return s.goldUntil - this.game.time >= KEEP; } // (2.1: is enough of it left to put it down?)
   // Splatted: does it drop (true), or crumble?
   drops(a, id) {
     const i = a.utensils?.indexOf(id) ?? -1, u = i >= 0 ? a.uStates[i].goldUntil : 0;

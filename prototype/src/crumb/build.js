@@ -14,7 +14,15 @@ import { toast } from './toast.js';
 import { susan } from './susan.js';
 import { sushi } from './sushi.js';
 
-const LOOKS = { toast, susan, sushi };
+export const LOOKS = { toast, susan, sushi };
+
+// The table itself: its solid shapes, its looks and what hides you.
+export function table(W) {
+  const D = DATA[W.mapId], L = LOOKS[W.mapId], K = new Kit(W, D); W.kit = K; W.cover = []; K.sheet = new Sheet(L.sheet || 1024);
+  L.look(K); K.rest();
+  for (const c of D.cover) { const [id, round, x, z, w, d, y, h] = c, hw = round ? w : w / 2, hd = round ? w : d / 2; W.cover.push({ id, x0: x - hw, x1: x + hw, z0: z - hd, z1: z + hd, y0: y, y1: y + h }); }
+  return K;
+}
 
 export function buildCrumb(W) {
   const D = DATA[W.mapId], L = LOOKS[W.mapId], R = W.real, q = W.quality;
@@ -41,9 +49,7 @@ export function buildCrumb(W) {
   const ft = FL && canvasTex(1024, 1024, FL); if (ft) { ft.wrapS = ft.wrapT = THREE.MirroredRepeatWrapping; ft.anisotropy = 8; }
   const low = W._mesh(fl, new THREE.MeshBasicMaterial({ vertexColors: true, fog: !!FL, map: ft || null }), 0, F, 0, far); low.userData.dyn = low.userData.noStain = true;
 
-  const K = new Kit(W, D); W.kit = K; W.cover = []; K.sheet = new Sheet(L.sheet || 1024);
-  L.look(K); K.rest();
-  for (const c of D.cover) { const [id, round, x, z, w, d, y, h] = c, hw = round ? w : w / 2, hd = round ? w : d / 2; W.cover.push({ id, x0: x - hw, x1: x + hw, z0: z - hd, z1: z + hd, y0: y, y1: y + h }); }
+  const K = table(W);
   W._tide();
   W.spawnPoints = D.food.map((f) => new THREE.Vector3(...f.at));
   W.gim = new L.Gimmick(K); W.gim.begin(1, 4);

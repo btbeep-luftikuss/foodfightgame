@@ -374,6 +374,16 @@ export class Actor {
     else if (s.id === 'cheese') s.hp = FOODS.cheese.shieldHp; // the next wheel in the stack is a fresh shield
     this._refreshHeld();
   }
+  // (2.1) All of the food in hand, tossed on the floor in front of you: for a friend, or to have your hand free.
+  dropFood() {
+    const g = this.game, s = this.inv[this.sel]; if (!s) return false;
+    if (s.inf || g.endless) { if (this === g.player) g.hud.toast(`${FOODS[s.id].name} never runs out: nothing to drop`); return false; }
+    const f = forwardOf(this.yaw, new THREE.Vector3()), at = this.center(new THREE.Vector3()).addScaledVector(f, 0.7), far = groundHeight(this.pos.x + f.x * 4, this.pos.z + f.z * 4, this.pos.y + 2) > this.pos.y - 3; // (not over the edge of a small table)
+    const o = g.items.share(this, s.id, s.count, at, f.multiplyScalar(far ? 6 : 1).setY(5)); if (!o) return false;
+    o.noPick = this; o.noPickUntil = g.time + 1.2; if (s.id === 'cheese') o.hp = s.hp;
+    if (this === g.player) g.hud.toast(`${FOODS[s.id].name}${s.count > 1 ? ` ×${s.count}` : ''} dropped`);
+    this.inv[this.sel] = null; this.charging = false; this.chargeT = 0; this.releaseQueued = false; this.shieldUp = false; this._refreshHeld(); g.sfx.play('throw', at, 0.6); return true;
+  }
   select(i) {
     if (i === this.sel) return;
     const prev = this.inv[this.sel];
@@ -512,7 +522,7 @@ export class Actor {
       if ((F.left -= dt) <= 0 || this.onGround) this.padFix = null;
     }
     // (0.31) falling fast, a step can pass right through a ledge's top: land on it, don't get shoved off its side
-    if (W.small && this.pos.y > prevY) { // (2.0) under a roof or a bridge a jump ends at it (the head used to go in, and you were shoved out sideways)
+    if ((W.small || W.prop) && this.pos.y > prevY) { // (2.0) under a roof or a bridge a jump ends at it (the head used to go in, and you were shoved out sideways)
       const lid = ceilingAbove(this.pos.x, this.pos.z, prevY, HEIGHT, RADIUS * 0.7) - HEIGHT;
       if (this.pos.y > lid) { this.pos.y = Math.max(prevY, lid); this.vel.y = Math.min(0, this.vel.y); }
     }
@@ -586,6 +596,8 @@ export class Actor {
         if (this.inv[i]) { this.select(i); break; }
       }
     }
+    if ((it.dropFood || it.dropUt) && !this.eat && !this.channel && this.canControl()) { if (it.dropFood) this.dropFood(); if (it.dropUt) g.utensils.dropHeld(this); } // (2.1)
+    if (it.alt && !g.utensils.grabs(this) && !this.eat && this.canControl()) { const o = g.utensils.reach(this); if (o) { g.utensils.take(this, o); it = { ...it, alt: false }; } } // (2.1: next to a utensil the alt picks it up)
     const slot = this.inv[this.sel];
     const food = slot ? FOODS[slot.id] : null;
     if (slot && slot.id === 'cheese') this.shieldHp = slot.hp;

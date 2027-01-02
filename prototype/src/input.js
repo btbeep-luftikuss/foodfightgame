@@ -69,7 +69,7 @@ export class Input {
     this.yaw = 0; this.pitch = -0.12;
     this.sens = 0.0024;
     this.lmb = false; this.rmbPressed = false;
-    this.pressed = { jump: false, dodge: false, alt: false, sniff: false, view: false, ladle: false, turret: false };
+    this.pressed = { jump: false, dodge: false, alt: false, sniff: false, view: false, ladle: false, turret: false, dropFood: false, dropUt: false };
     this.slot = -1; this.cycle = 0; this.uslot = -1; this.ucycle = 0;
     this.locked = false;
     this.lockFails = 0; // failed lock attempts since the mouse was last locked
@@ -178,12 +178,12 @@ export class Input {
   // from back then went off all at once when it went on.
   forget() {
     const P = this.pressed;
-    P.jump = P.dodge = P.alt = P.sniff = P.view = P.ladle = P.turret = false;
+    P.jump = P.dodge = P.alt = P.sniff = P.view = P.ladle = P.turret = P.dropFood = P.dropUt = false;
     this.slot = -1; this.cycle = 0; this.uslot = -1; this.ucycle = 0;
   }
   // No finger is down any more (another app came up, a card opened): browsers don't always say so.
   letGo() {
-    this.lookF.drop(); this.aimF.drop(); this.btnF.drop(); this.onAimEnd?.();
+    this.lookF.drop(); this.aimF.drop(); this.btnF.drop(); this.onAimEnd?.(); this.onLetGo?.();
     if (this.touch.moveId !== null) { this.touch.moveId = null; this.touch.move.x = this.touch.move.y = 0; this.onStick?.('end'); }
   }
   // A finger whose lifting was never heard of (what it was on went away) isn't there any more.
@@ -211,7 +211,7 @@ export class Input {
       for (const t of e.changedTouches) {
         if (ui(t)) continue;
         const btn = t.target.closest?.('[data-touch-btn]');
-        if (btn) { if (btn.classList.contains('tbtn') && this.btnF.id === null) this.btnF.start(t, e); continue; } // (1.2: slide on from Jump, Dash or the alt to aim)
+        if (btn) { if (btn.classList.contains('tbtn') && btn.id !== 'tAlt' && this.btnF.id === null) this.btnF.start(t, e); continue; } // (1.2: slide on from Jump or Dash to aim; 2.1: not from the alt: that opens its menu)
         if (t.clientX < innerWidth * 0.45 && this.touch.moveId === null) {
           this.touch.moveId = t.identifier; this.touch.moveOrigin = { x: t.clientX, y: t.clientY };
           this.onStick?.('start', t.clientX, t.clientY);
@@ -267,7 +267,7 @@ export class Input {
     const it = {
       moveX: mx, moveZ: mz, sprint,
       jump: this.pressed.jump, dodge: this.pressed.dodge, alt: this.pressed.alt, sniff: this.pressed.sniff, view: this.pressed.view,
-      primary: this.lmb || this.touch.fire, ladle: this.pressed.ladle, turret: this.pressed.turret, slot: this.slot, cycle: this.cycle, uslot: this.uslot, ucycle: this.ucycle,
+      primary: this.lmb || this.touch.fire, ladle: this.pressed.ladle, turret: this.pressed.turret, dropFood: this.pressed.dropFood, dropUt: this.pressed.dropUt, slot: this.slot, cycle: this.cycle, uslot: this.uslot, ucycle: this.ucycle,
     };
     this.forget();
     return it;

@@ -433,10 +433,10 @@ export class Projectiles {
       }
     }
     const gim = game.world.gim; // (2.0) a lever, a bell, a bumper of a small map's: any food works it
-    if (gim && !p.rung && game.arena.crumbMode) {
+    if (gim && !p.rung && (game.arena.crumbMode || game.sandbox.active)) {
       const s = gim.struck(_prev, p.pos, rad);
       if (s) {
-        p.rung = true; if (game.authFor(p.owner)) game.arena.crumb.trigger(s.what, s.arg);
+        p.rung = true; if (game.authFor(p.owner)) game.setOff(s.what, s.arg);
         if (!p.roll) {
           if (p.food === 'banana') { game.items.share(p.owner, 'banana', 1, p.pos); return true; }
           this._impact(p, food, { point: p.pos.clone(), world: true, top: false }); return !(p.stuck || p.attached);

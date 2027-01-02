@@ -187,14 +187,16 @@ class Belt extends Gimmick {
   }
   metres(t) { const a = gone(t, this.way, out); this.v = out.v; return a; }
   rung(i, t) { const L = this.log; for (let n = L.length - 1; n >= 0; n--) if (L[n][0] === 'ring' && L[n][2] === i && L[n][1] <= t) return L[n][1]; return null; }
-  order(t) { const e = this.log.find((q) => q[0] === 'last'); return e && e[1] <= t ? e[1] : null; }
-  allows(what, t, i) { if (i !== 0 && i !== 1) return false; if (what === 'last') return t >= LATE && !this.log.some((e) => e[0] === 'last'); if (what !== 'ring' || t < WAKE || t >= LATE) return false; const a = this.rung(i, t + 0.02); return a == null || t >= a + WARN + STOP + DARK; }
+  // Since when it's time for the Last Order (null: it isn't). In the Test World it comes round every minute, for 20 seconds.
+  late(t) { if (t < LATE) return null; if (!this.run.endless) return LATE; const a = LATE + Math.floor((t - LATE) / 60) * 60; return t < a + 20 ? a : null; }
+  order(t) { const a = this.late(t), e = a == null ? null : this.log.find((q) => q[0] === 'last' && q[1] >= a); return e && e[1] <= t ? e[1] : null; }
+  allows(what, t, i) { if (i !== 0 && i !== 1) return false; const late = this.late(t); if (what === 'last') return late != null && !this.log.some((e) => e[0] === 'last' && e[1] >= late); if (what !== 'ring' || t < WAKE || late != null) return false; const a = this.rung(i, t + 0.02); return a == null || t >= a + WARN + STOP + DARK; }
   ready() { return true; }
   // When the lid of hall i last opened (it shuts again as the belt moves on).
   opened(i, t) { const a = this.rung(i, t); return a != null && t >= a + WARN ? a + WARN : null; }
   place(i, t, v) { const a = this.opened(i, t); return atBelt(HALLS[i].s + (a == null ? 0 : this.metres(t) - this.metres(a)), 0, v); }
   holds(id, t) {
-    const n = PLATES.findIndex((p) => p[0] === id); if (n >= 0) { if (t < START) return true; if (t > DRY) return false; const s = (PLATES[n][1] + this.metres(t)) % LOOP; return HALLS.some((h) => Math.abs(s - h.s) < 2); } // (filled in a tunnel, as it goes through)
+    const n = PLATES.findIndex((p) => p[0] === id); if (n >= 0) { if (t < START) return true; if (this.run.endless ? this.late(t) != null : t > DRY) return false; const s = (PLATES[n][1] + this.metres(t)) % LOOP; return HALLS.some((h) => Math.abs(s - h.s) < 2); } // (filled in a tunnel, as it goes through)
     const i = HALLS.findIndex((h) => h.id === id); if (i >= 0) { const a = this.opened(i, t); return a != null && t < a + 0.6; } if (id === 'spec3') { const a = this.order(t); return a != null && t >= a + WARN; } return true;
   }
   flow(x, y, z, dt, o) { if (y < 0.15 || y > 1.7) return false; const b = onBelt(x, z); if (!b) return false; if (this.at !== this.t || this.dtt !== dt) { this.at = this.t; this.dtt = dt; this.dm = this.metres(this.t) - this.metres(this.t - dt); } if (!this.dm) return false; const { s, v } = b; atBelt(s + this.dm, v, o); o.x -= x; o.z -= z; return true; }
@@ -202,20 +204,20 @@ class Belt extends Gimmick {
   unframe(u, v, o) { return atBelt(u + this.metres(this.t), clamp(v, -2, 2), o); }
   spots(g) { if (!this.home || this.home.g !== g || this.home.n !== g.items.spawners) { const L = []; g.items.spawners.forEach((s) => { const id = s.rule?.id || '', p = PLATES.find((q) => q[0] === id), i = HALLS.findIndex((h) => h.id === id); if (p || i >= 0) L.push({ s, id, p, i }); }); this.home = L; L.g = g; L.n = g.items.spawners; } return this.home; }
   step(dt, t, g) {
-    for (const s of this.switches) s.what = t >= LATE ? 'last' : 'ring'; super.step(dt, t, g); const M = this.metres(t);
+    for (const s of this.switches) s.what = this.late(t) != null ? 'last' : 'ring'; super.step(dt, t, g); const M = this.metres(t);
     for (const q of this.spots(g)) { if (q.p) atBelt(q.p[1] + M, 0, _v); else { this.place(q.i, t, _v); const a = this.opened(q.i, t); if (a != null && t > a + 0.7 && !q.s.item) this.gone[q.i] = true; if (a != null && t < a + 0.3) this.gone[q.i] = false; } q.s.pos.set(_v.x, TOP, _v.z); const it = q.s.item; if (it) it.pos.set(_v.x, it.pos.y, _v.z); }
   }
   play(from, to, g) {
     const at = (s) => s > from && s <= to, fx = g.fx;
     if (at(START)) g.sfx.play('whirr', _v.set(0, 1, 0), 1.3);
-    if (at(WAKE) || at(LATE)) for (const h of this.halls) ring(g, 4, _v.set(h.x, 5.8, 0), 1.2);
+    if (at(WAKE) || at(this.late(to) ?? -1)) for (const h of this.halls) ring(g, 4, _v.set(h.x, 5.8, 0), 1.2);
     for (const [w, t0, i] of this.log) {
       const h = this.halls[i] || this.halls[0]; if (at(t0) || at(t0 + 0.19)) { _v.set(h.x, 6, 0); g.sfx.play('gong:ding', _v, 1.5); fx.spray('blobs', _v, 10, { speed: 5, up: 4, colors: GOLD, size: 0.15, life: 0.7, grav: 0.7 }); }
       if (w === 'last') { if (at(t0 + WARN)) { _v.set(0, 0.6, 0); g.sfx.play('lift', _v, 1.4); ring(g, 8, _v, 1.3); fx.spray('blobs', _v, 24, { speed: 6, up: 8, colors: GOLD, size: 0.2, life: 1, grav: 0.8 }); } continue; }
       if (to > t0 && to < t0 + WARN && Math.floor(from * 9) !== Math.floor(to * 9)) { _v.set(h.x + (Math.random() - 0.5) * 2, TOP + 0.5, (Math.random() - 0.5) * 2); g.sfx.play('tink', _v, 0.6); fx.spray('puffs', _v, 1, { speed: 0.6, up: 1.8, colors: STEAM, size: 0.3, life: 0.8, grav: -0.1, drag: 1, grow: 1.5 }); }
       if (at(t0 + WARN)) { _v.set(h.x, TOP + 0.8, 0); g.sfx.play('clang', _v, 1.1); g.sfx.play('lift', _v, 1.3); ring(g, 7, _v, 1.2); fx.spray('blobs', _v, 20, { speed: 5, up: 6, colors: GOLD, size: 0.18, life: 0.9, grav: 0.8 }); fx.spray('puffs', _v, 6, { speed: 2, up: 2.4, colors: STEAM, size: 0.5, life: 1, grav: -0.1, drag: 1.5, grow: 1.6 }); if (this.stops.includes(t0)) { const L = g.sfx.listener; onBelt(clamp(L.x, -18, 18), L.z < 0 ? -9 : 9); g.sfx.play('thud', _v.set(clamp(L.x, -18, 18), 0.4, L.z < 0 ? -9 : 9), 0.9); } }
       if (this.stops.includes(t0) && to > t0 + WARN + STOP - 0.5 && to < t0 + WARN + STOP && Math.floor(from * 12) !== Math.floor(to * 12)) g.sfx.play('tick', null, 0.5); // (the slats shiver: it goes on)
-      if (at(t0 + WARN + STOP + DARK) && to < LATE) ring(g, 4, _v.set(h.x, 5.8, 0), 1.1);
+      if (at(t0 + WARN + STOP + DARK) && this.late(to) == null) ring(g, 4, _v.set(h.x, 5.8, 0), 1.1);
     }
     if (to > this.hum && to > START) { this.hum = to + 0.42; this.metres(to); const v = this.v / SPEED, L = g.sfx.listener; if (v > 0.02) g.sfx.play(`hum:${Math.round(54 + 44 * v)}`, _v.set(clamp(L.x, -18, 18), 0.4, Math.abs(L.x) > 17 ? clamp(L.z, -9, 9) : L.z < 0 ? -9 : 9), 0.2 + 0.4 * v); }
   }
@@ -223,11 +225,11 @@ class Belt extends Gimmick {
     const M = this.metres(t), stop = this.stops.find((a) => t >= a && t < a + WARN + STOP), sh = stop != null && t > stop + WARN + STOP - 0.5 ? Math.sin(t * 80) * 0.02 : 0; this.slats.offset.x = -(((M + sh) / 2) % 1);
     this.plates.forEach((p, n) => { atBelt(PLATES[n][1] + M, 0, _v); p.position.set(_v.x, TOP, _v.z); });
     this.halls.forEach((h, i) => {
-      const a = this.rung(i, t), s = a == null ? 99 : t - a, up = this.allows(t >= LATE ? 'last' : 'ring', t, i); this.place(i, t, _v); const back = s > WARN + STOP + DARK - 2; if (back) _v.set(h.x, 0, 0); h.plate.visible = back || !this.gone[i] || s < WARN; h.plate.position.set(_v.x, TOP + (s < WARN || back ? 0.16 : 0), _v.z); // (over the running belt until its lid opens)
+      const a = this.rung(i, t), s = a == null ? 99 : t - a, up = this.allows(this.late(t) != null ? 'last' : 'ring', t, i); this.place(i, t, _v); const back = s > WARN + STOP + DARK - 2; if (back) _v.set(h.x, 0, 0); h.plate.visible = back || !this.gone[i] || s < WARN; h.plate.position.set(_v.x, TOP + (s < WARN || back ? 0.16 : 0), _v.z); // (over the running belt until its lid opens)
       const o = ease((s - WARN) / 0.35) * (1 - ease((s - WARN - STOP - 1.4) / 0.5)), q = s < WARN ? Math.sin(t * 58) * 0.05 * (0.4 + s) : 0; h.lid.position.set(h.x + Math.sign(h.x) * o * 1.75, TOP + 0.2 + o * 1.3 + Math.sin(o * Math.PI) * 0.7 + Math.abs(q), q); h.lid.rotation.set(0, 0, -Math.sign(h.x) * o * 2.1 + q);
       const w = s < 1.4 ? Math.sin(s * 34) * 0.3 * (1 - s / 1.4) : 0, lift = up ? 0.12 + 0.05 * Math.sin(t * 5) : 0; h.bell.rotation.set(w * 0.6, 0, w); h.bell.position.y = 5.28 + lift; h.brass.emissiveIntensity = up ? 0.22 + 0.16 * Math.sin(t * 5) : 0; h.brass.color.set(up || s < WARN ? '#ffffff' : '#a8a29a');
     });
-    const lit = [0, 1].map((i) => { const a = this.rung(i, t); return t >= LATE ? (this.allows('last', t, i) ? 8 : 0) : this.allows('ring', t, i) ? 8 : a == null ? Math.floor(7.9 * clamp(t / WAKE, 0, 1)) : t < a + WARN ? 0 : Math.floor(7.9 * clamp((t - a - WARN) / (STOP + DARK), 0, 1)); }), key = lit.join(); if (key !== this.lit) { this.lit = key; for (let n = 0; n < 16; n++) this.lamps.setColorAt(n, _c.set(n % 8 < lit[n >> 3] ? (lit[n >> 3] === 8 ? '#fff0a0' : '#ff9a2e') : '#4a3a2a')); this.lamps.instanceColor.needsUpdate = true; }
+    const lit = [0, 1].map((i) => { const a = this.rung(i, t); return this.late(t) != null ? (this.allows('last', t, i) ? 8 : 0) : this.allows('ring', t, i) ? 8 : a == null ? Math.floor(7.9 * clamp(t / WAKE, 0, 1)) : t < a + WARN ? 0 : Math.floor(7.9 * clamp((t - a - WARN) / (STOP + DARK), 0, 1)); }), key = lit.join(); if (key !== this.lit) { this.lit = key; for (let n = 0; n < 16; n++) this.lamps.setColorAt(n, _c.set(n % 8 < lit[n >> 3] ? (lit[n >> 3] === 8 ? '#fff0a0' : '#ff9a2e') : '#4a3a2a')); this.lamps.instanceColor.needsUpdate = true; }
     const L = this.order(t), u = L == null ? -1 : t - L - WARN; this.last.visible = u > -WARN; this.last.position.y = -0.4 + 0.42 * ease((u + 0.3) / 0.5); this.beam.visible = u > -0.2; this.beam.material.opacity = 0.16 + 0.08 * Math.sin(t * 6); this.beam.scale.x = this.beam.scale.z = 0.4 + 0.6 * ease((u + 0.2) * 2);
     this.paw.rotation.set(0.35 * Math.sin(t * 3.4) - 0.1, this.pawY, 0);
   }
@@ -235,14 +237,14 @@ class Belt extends Gimmick {
     const a = b.a, g = b.game, n = a.inv.reduce((k, s) => k + (s && s.id !== 'peel' ? 1 : 0), 0);
     if (b.order) { const q = b.order; if (now > q.until || b.goalKind === 'tide' || (q.seen && !q.s.item)) b.order = null; else { if (q.s.item) q.seen = true; b.goal = q.s.item ? q.s.item.pos : q.s.pos; b.goalKind = 'item'; return; } } // (on its way to a gold plate)
     if (now < (b.bellAt || 0) || a.charging) return; b.bellAt = now + 0.4; const S = this.spots(g), T = this.t, ring2 = b.skill < 0.42 ? 0.4 : 0.8;
-    if (T >= LATE) { const s3 = g.items.spawners.find((s) => s.rule?.id === 'spec3'); if (this.allows('last', T, 0)) { if (n >= 2 && Math.random() < 0.3 * ring2) for (const s of [...this.switches].sort((p, q) => Math.hypot(p.x - a.pos.x, p.z - a.pos.z) - Math.hypot(q.x - a.pos.x, q.z - a.pos.z))) if (b.aimAt(s, now)) return; } else if (s3 && (s3.item || T < this.order(T) + WARN + 0.5) && Math.hypot(a.pos.x, a.pos.z) < 14) b.order = { s: s3, until: now + 5 }; return; }
+    if (this.late(T) != null) { const s3 = g.items.spawners.find((s) => s.rule?.id === 'spec3'); if (this.allows('last', T, 0)) { if (n >= 2 && Math.random() < 0.3 * ring2) for (const s of [...this.switches].sort((p, q) => Math.hypot(p.x - a.pos.x, p.z - a.pos.z) - Math.hypot(q.x - a.pos.x, q.z - a.pos.z))) if (b.aimAt(s, now)) return; } else if (s3 && (s3.item || T < this.order(T) + WARN + 0.5) && Math.hypot(a.pos.x, a.pos.z) < 14) b.order = { s: s3, until: now + 5 }; return; }
     if (b.goalKind === 'tide' || a.hp < a.maxHp * 0.3) return;
     for (let i = 0; i < 2; i++) { const h = HALLS[i], d = Math.hypot(h.x - a.pos.x, a.pos.z), foe = b.target?.alive ? Math.hypot(h.x - b.target.pos.x, b.target.pos.z) : 99, e = this.rung(i, T), s = S.find((q) => q.i === i).s; if (Math.hypot(h.x, 0) > this.ringAt(T + 3) - 2) continue;
       if (e != null && T < e + WARN + STOP - 0.5) { if (d < 15 && (T < e + WARN + 0.5 || s.item) && b.heard !== e) { b.heard = e; if (Math.random() < (d < foe ? 0.8 : 0.4)) { b.order = { s, until: now + 6 }; return; } } continue; }
       if (n >= 2 && d < 22 && d > 3 && d < foe && this.allows('ring', T + 0.5, i) && Math.random() < 0.35 * ring2 && b.aimAt(this.switches[i], now)) { b.bellAt = now + 4; return; }
     }
   }
-  ringAt(t) { const R = this.K.D.ring; for (let n = 1; n < R.length; n++) if (t < R[n][0]) { const [a, p] = R[n - 1], [b, q] = R[n]; return p + (q - p) * (t - a) / (b - a || 1); } return R[R.length - 1][1]; }
+  ringAt(t) { if (this.run.endless) return 99; const R = this.K.D.ring; for (let n = 1; n < R.length; n++) if (t < R[n][0]) { const [a, p] = R[n - 1], [b, q] = R[n]; return p + (q - p) * (t - a) / (b - a || 1); } return R[R.length - 1][1]; }
 }
 const gold = () => '#e6b73c';
 

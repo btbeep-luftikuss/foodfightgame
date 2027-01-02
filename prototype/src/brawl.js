@@ -132,19 +132,19 @@ export class Brawl {
   }
   weights() { return this.game.world.small?.weights || COMMON; }
   // (2.0) What food spot i holds this time: [food, how much] (items.js asks; online the same in every game of the room). Null: nothing (yet).
-  spotFood(i, s) {
+  spotFood(i, s, now = this.clock(), W = this.weights()) {
     const g = this.game, r = s.rule || {}, G = g.world.gim; if (r.tier === 'utensil') return null;
-    if (this.host && ((r.from && this.clock() < r.from) || (G?.holds && !G.holds(r.id, this.clock())))) return null; // (the host's game says when)
+    if (this.host && ((r.from && now < r.from) || (G?.holds && !G.holds(r.id, now)))) return null; // (the host's game says when)
     if (r.tier === 'heal') return ['heal', 50];
     const roll = () => {
-      const W = this.weights(), L = r.only || Object.keys(W); let k = Math.random() * L.reduce((t, id) => t + (r.only ? W[id] || 3 : W[id]), 0);
+      const L = r.only || Object.keys(W); let k = Math.random() * L.reduce((t, id) => t + (r.only ? W[id] || 3 : W[id]), 0);
       const id = L.find((f) => (k -= r.only ? W[f] || 3 : W[f]) <= 0) || L[0]; return [id, pickupAmmo(id)];
     };
     return g.online ? withSeed(`${g.net.roomName}|${g.round.id}|c${this.bout}|${i}|${s.gen % 26}`, roll) : roll();
   }
   // (the host's game) The boxes with a utensil: always at the same places, back a while after they're opened.
   _boxes() {
-    const g = this.game, now = g.time, U = g.utensils, tools = g.world.small?.tools || TOYS; this.boxAt ||= new Map();
+    const g = this.game, now = g.time, U = g.utensils, tools = (g.world.small || g.world.prop?.small)?.tools || TOYS; this.boxAt ||= new Map();
     g.items.spawners.forEach((s, i) => {
       if (s.rule?.tier !== 'utensil') return; const there = U.boxes.some((b) => b.spot === i);
       if (there) { this.boxAt.set(i, 0); return; }
@@ -336,7 +336,7 @@ export class Brawl {
   // ---------------------------------------------------------------- hits and splats (game.js asks)
   quiet() { return this.phase !== 'fight' && this.phase !== 'drop'; } // (nothing hurts between rounds)
   // Held in place before a round: look about, no more.
-  gate(a, it) { return (this.phase === 'set' || (this.phase === 'drop' && this.keys)) && it ? { ...it, moveX: 0, moveZ: 0, sprint: false, jump: false, dodge: false, primary: false, alt: false, ladle: false } : it; }
+  gate(a, it) { return (this.phase === 'set' || (this.phase === 'drop' && this.keys)) && it ? { ...it, moveX: 0, moveZ: 0, sprint: false, jump: false, dodge: false, primary: false, alt: false, ladle: false, dropFood: false, dropUt: false } : it; }
   // Spare Life: up again at once. (1.9.1: with half your health, two safe seconds and some room; a fall or the soap puts
   // you back on the counter. It was 70 health on the spot: out again before you knew it, and nothing at all after a fall)
   spare(a) {

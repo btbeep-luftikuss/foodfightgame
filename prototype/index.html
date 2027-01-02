@@ -315,7 +315,7 @@ body { background: radial-gradient(120% 90% at 70% 40%, #f7e3bf 0, #dcae7c 55%, 
 .sb-body { display: grid; gap: 10px; } .sb-h { margin: 6px 0 4px; font-weight: 800; font-size: 12px; color: #7cf03a; text-transform: uppercase; letter-spacing: 0.06em; }
 .sb-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
 .sb-row button, .sb-grid button { padding: 6px 10px; border-radius: 10px; border: 2px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.06); color: var(--paper); font: inherit; font-weight: 700; font-size: 12.5px; cursor: pointer; }
-.sb-row button:hover, .sb-grid button:hover { border-color: #7cf03a; }
+.sb-row button:hover, .sb-grid button:hover { border-color: #7cf03a; } .sb-row button[aria-pressed="true"] { border-color: #7cf03a; background: rgba(124,240,58,0.2); }
 .sb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: 5px; }
 .sb-grid button { display: grid; justify-items: center; gap: 2px; padding: 5px 4px; font-size: 11px; font-weight: 600; }
 .sb-grid img { width: 34px; height: 34px; object-fit: contain; display: block; } .sb-grid span { max-width: 100%; overflow-wrap: anywhere; line-height: 1.15; } .sb-grid button.sb-legend { border-color: #19c8d6; }
@@ -936,8 +936,16 @@ h3.sub { margin: 4px 0 0; font-size: 12px; letter-spacing: 0.14em; text-transfor
 .tbtn.roll { width: 54px; height: 54px; right: calc(250px + var(--sr)); bottom: calc(100px + var(--sb)); }
 .tbtn.alt { width: 64px; height: 64px; right: calc(17px + var(--sr)); bottom: calc(191px + var(--sb)); background: var(--glaze); font-size: 10.5px; letter-spacing: 0; } /* (1.7.1: 54 before; the same middle) */
 .tbtn.alt.cd { filter: grayscale(0.7) brightness(0.8); }
-.tbtn.sniffb { width: 48px; height: 48px; right: calc(110px + var(--sr)); bottom: calc(226px + var(--sb)); background: var(--glaze); font-size: 10px; }
-.tbtn.sniffb.potact { background: #f3c89a; line-height: 1.05; } /* (0.57) Cooking Pot Wars: the one action button (ladle, turret, pot) */
+.tbtn.alt.pick { background: #9be86a; } .tbtn.alt.held { border-color: var(--butter); } /* (2.1) a utensil to pick up; its menu is open */
+.tbtn.potact { width: 48px; height: 48px; right: calc(110px + var(--sr)); bottom: calc(226px + var(--sb)); background: #f3c89a; font-size: 10px; } /* (0.57) Cooking Pot Wars: the one action button (ladle, turret, pot) */
+/* (2.1) hold the alt button: three more to drag onto, curving round it (altmenu.js puts them in place) */
+.altmenu { position: fixed; z-index: 6; width: 0; height: 0; pointer-events: none; }
+.altmenu[hidden] { display: none; }
+.am-band { position: absolute; left: -130px; top: -130px; overflow: visible; } .am-band path { stroke: var(--ink-glass); stroke-width: 72; }
+.am-op { position: absolute; box-sizing: border-box; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%; border: 3px solid rgba(34,20,42,0.6); background: rgba(255,244,226,0.92); color: var(--ink); display: grid; justify-items: center; align-content: center; gap: 1px; text-align: center; font-weight: 800; font-size: 8.5px; line-height: 1; text-transform: uppercase; }
+.am-op img { width: 26px; height: 26px; object-fit: contain; } .am-op img:not([src]) { display: none; } .am-op span { max-width: 44px; }
+.am-op.off { opacity: 0.5; } .am-op.sel { background: var(--butter); border-color: #fff; transform: scale(1.16); } .am-op.off.sel { background: #cfc4b8; opacity: 0.85; }
+.am-say { position: absolute; margin: 0; padding: 4px 11px; border-radius: 999px; background: var(--ink-glass); color: var(--paper); font-weight: 800; font-size: 12.5px; white-space: nowrap; }
 
 /* the two plates: a china plate centred on each bottom corner, so only one quarter shows */
 .dial { position: fixed; --R: 116px; --ri: calc(var(--R) * 0.6); width: calc(var(--R) * 2); height: calc(var(--R) * 2); border-radius: 50%; pointer-events: auto; touch-action: none; }
@@ -991,7 +999,7 @@ h3.sub { margin: 4px 0 0; font-size: 12px; letter-spacing: 0.14em; text-transfor
   .touchui .tbtn.jump { width: 58px; height: 58px; right: calc(18px + var(--sr)); bottom: calc(178px + var(--sb)); }
   .touchui .tbtn.roll { width: 50px; height: 50px; right: calc(22px + var(--sr)); bottom: calc(250px + var(--sb)); }
   .touchui .tbtn.alt { width: 60px; height: 60px; right: calc(91px + var(--sr)); bottom: calc(209px + var(--sb)); font-size: 10px; }
-  .touchui .tbtn.sniffb { width: 46px; height: 46px; right: calc(92px + var(--sr)); bottom: calc(282px + var(--sb)); }
+  .touchui .tbtn.potact { width: 46px; height: 46px; right: calc(92px + var(--sr)); bottom: calc(282px + var(--sb)); }
   .touchui .ubrief { right: calc(6px + var(--sr)); bottom: calc(100px + var(--sb)); max-width: 80px; }
   .touchui .vitals { width: min(150px, 38vw); }
   .touchui #hud.longpill .vitals { top: calc(52px + env(safe-area-inset-top, 0px)); } /* (1.3.1: the bar on top covered your health in Gone Rotten) */
@@ -1327,7 +1335,8 @@ body.reeling #hud, body.reeling #touch, body.reeling #end, body.reeling #pause {
   <button data-touch-btn id="tJump" class="tbtn jump" type="button">Jump</button>
   <button data-touch-btn id="tDash" class="tbtn roll" type="button">Dash</button>
   <button data-touch-btn id="tAlt" class="tbtn alt" type="button">Alt</button>
-  <button data-touch-btn id="tSniff" class="tbtn sniffb" type="button">Sniff</button>
+  <div id="altmenu" class="altmenu" aria-hidden="true" hidden></div>
+  <button data-touch-btn id="tPot" class="tbtn potact" type="button" hidden></button>
   <button data-touch-btn id="tLadle" class="tbtn ladle" type="button" hidden>Ladle</button>
   <button data-touch-btn id="tTurret" class="tbtn turretb" type="button" hidden>Turret</button>
 </div>
@@ -1338,7 +1347,7 @@ body.reeling #hud, body.reeling #touch, body.reeling #end, body.reeling #pause {
   <div class="menu-panel">
     <!-- home -->
     <div class="screen" data-screen="home">
-      <p class="eyebrow">Prototype 2.0 · three new maps for Last Crumb</p>
+      <p class="eyebrow">Prototype 2.1 · hold Alt for a menu, maps in the Test World</p>
       <div class="title-row">
         <h1 class="title"><span class="big">Tiny Titans</span><span class="small">Food Fight</span></h1>
         <div class="perks"><button id="gift-chip" class="giftchip" type="button" hidden>🎁 Gift</button><button id="home-level" class="lvchip" type="button" data-go="locker" title="Your level: every coin you earn counts"></button></div>
@@ -1573,6 +1582,7 @@ body.reeling #hud, body.reeling #touch, body.reeling #end, body.reeling #pause {
         <dt><kbd>1</kbd>–<kbd>5</kbd> <kbd>Wheel</kbd></dt><dd>Pick food</dd>
         <dt><kbd>6</kbd>–<kbd>8</kbd> <kbd>R</kbd></dt><dd>Pick utensil (you carry up to 3)</dd>
         <dt><kbd>9</kbd></dt><dd>Food only: put your utensils away and throw just the food (R comes round to it too; on a phone, the open hand on the utensil plate)</dd>
+        <dt><kbd>Q</kbd> at a utensil</dt><dd>Pick it up (right-click does it too)</dd>
         <dt><kbd>B</kbd></dt><dd>Sniff: point at Titans making noise (10 s cooldown)</dd>
         <dt><kbd>V</kbd></dt><dd>Switch first / third person</dd>
         <dt><kbd>G</kbd></dt><dd>Cooking Pot Wars: set your team's pot down (first 30 s), then swing your ladle at enemy pots</dd>
@@ -1586,12 +1596,12 @@ body.reeling #hud, body.reeling #touch, body.reeling #end, body.reeling #pause {
         <dt>Aim stick</dt><dd>Hold it to charge (or to fire blueberries non-stop) and drag to aim; let go to throw</dd>
         <dt>Jump · Dash</dt><dd>Tap Jump again in the air to double jump; Dash for a quick burst</dd>
         <dt>Plates</dt><dd>Turn the food plate (bottom left) or the utensil plate (bottom right) either way like a dial, or tap it to step to the next one; a plate has one place for each thing you carry</dd>
-        <dt>Sniff</dt><dd>Points at Titans making noise; quiet ones stay hidden</dd>
+        <dt>Alt</dt><dd>Tap it for your food's special move. Next to a utensil it turns into Pick up. Hold it and three buttons show around it: drag your finger onto one and let go to drop all the food in your hand, drop the utensil in your hand, or sniff (points at Titans making noise)</dd>
       </dl>
       <h3 class="sub">On the menu today</h3>
       <ul id="legend" class="legend"></ul>
       <h3 class="sub">Support utensils</h3>
-      <p class="foot">Utensils arrive in delivery boxes that parachute into the kitchen (follow the coloured light beams). Walk into a box to open it and carry the utensil, or splat it open with food from range. You carry up to three and switch between them like food; with all three full, a new one swaps out the one in your hand, and knocked-out Titans drop all of theirs. A utensil boosts every food you throw, even the banana peel trap for some, but the food is still the shot, and every boost has a cost.</p>
+      <p class="foot">Utensils arrive in delivery boxes that parachute into the kitchen (follow the coloured light beams). Stand at a box and press Q (on a phone: tap Pick up, the alt button) to take the utensil, or splat it open with food from range. You carry up to three and switch between them like food; with all three full, a new one swaps out the one in your hand, and knocked-out Titans drop all of theirs. A utensil boosts every food you throw, even the banana peel trap for some, but the food is still the shot, and every boost has a cost.</p>
       <ul id="ulegend" class="legend ulegend"></ul>
       <p class="foot">Combos: some foods work together. Hit a frozen Titan to shatter the ice (SHATTER), set fire to one dripping with juice (FLAMBÉ), or hit one that is still flying from a blast (POPPED) for extra damage. A splat gives you some health back over two seconds, unless you get hit, and you earn coins and health for helping with one.</p>
       <p class="foot">The Golden Lunchbox: once in every last-one-standing match it parachutes into the middle with a Legendary utensil inside. Stand in its ring to open it. Everyone sees it coming, and whoever takes it is easy to spot.</p>

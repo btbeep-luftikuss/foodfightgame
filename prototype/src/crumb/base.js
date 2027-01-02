@@ -87,7 +87,8 @@ export class Kit {
 //   flow(x, y, z, dt, out) how far the floor there moves in dt (null: it doesn't)   play(from, to, game) sounds, sparks, blows
 export class Gimmick {
   constructor(K) { this.K = K; this.W = K.W; this.switches = []; this.links = []; }
-  begin(bout, n) { this.run = { bout, n, log: [] }; this.t = -9; this.fresh?.(); this.solid(-9); this.pose(-9, this.run); }
+  // (endless, 2.1: the Test World: no soap, no end, so nothing of it stops for good)
+  begin(bout, n, endless = false) { this.run = { bout, n, log: [], endless }; this.t = -9; this.fresh?.(); this.solid(-9); this.pose(-9, this.run); }
   get log() { return this.run.log; }
   // Something was set off (the host's game says when). In order of time, each once.
   add(e) {

@@ -23,6 +23,7 @@ import { MAPS } from './world.js';
 import { TEAMS, TEAM_LABEL, teamCount, cleanSize } from './teams.js';
 import { Net, OPEN, openName, openOf, roomAvailable, cleanRoom, netPref, setNetPref, VOTE_OPTIONS } from './net.js';
 import { Sandbox } from './sandbox.js';
+import { AltMenu } from './altmenu.js';
 import { colliders, solidAt, groundHeight, raycastWorld, table, __rayOne } from './core.js';
 
 const PUBLIC_URL = 'https://btbeep-luftikuss.github.io/foodfightgame/play/';
@@ -152,14 +153,15 @@ async function boot() {
   const menu = $('menu'), pause = $('pause'), end = $('end'), touch = $('touch');
   let playing = false;
 
-  // (0.57) Cooking Pot Wars on a touch screen: the Sniff button is the one action button, named for what it
-  // would do right now (set the pot down, the ladle, the turret, climb out; else sniff)
+  // (0.57) Cooking Pot Wars on a touch screen: one action button, named for what it would do right now (set the pot
+  // down, the ladle, the turret, climb out). (2.1: only there, and only while there's something to do: you sniff with
+  // the menu over the alt button, altmenu.js)
   const POT_ACT = { place: 'Place pot', ladle: 'Ladle', turret: 'Turret', out: 'Climb out' };
   function potActionLabel() {
-    const b = $('tSniff'), act = playing && game.mode === 'pots' && input.isTouch ? game.pots.touchAction(game.player) : null;
-    const txt = (act && POT_ACT[act]) || 'Sniff';
+    const b = $('tPot'), act = playing && game.mode === 'pots' && input.isTouch ? game.pots.touchAction(game.player) : null;
+    const txt = POT_ACT[act] || '';
     if (b.textContent !== txt) b.textContent = txt;
-    b.classList.toggle('potact', !!act);
+    b.hidden = !act;
   }
   setInterval(potActionLabel, 200);
   // The touch buttons a mode has (0.86: also at each online round's start: a room changes modes between rounds,
@@ -177,7 +179,7 @@ async function boot() {
     menu.hidden = true; end.hidden = true; pause.hidden = true;
     hud.show(true);
     touch.hidden = !input.isTouch;
-    // (0.57) Cooking Pot Wars on a touch screen: one action button does the sniff, the ladle and the turret (potAction)
+    // (0.57) Cooking Pot Wars on a touch screen: one action button does the pot, the ladle and the turret (potActionLabel)
     modeButtons();
     potActionLabel();
     $('sb-open').hidden = game.mode !== 'sandbox'; $('sandbox').hidden = true; // (0.55: the Test World's tools)
@@ -422,9 +424,10 @@ async function boot() {
   $('test-open').addEventListener('click', () => start({ mode: 'sandbox', map: 'test' }));
   const sbPanel = $('sandbox');
   $('sb-body').innerHTML = Sandbox.panelHtml((id) => pic(`ut:${id}`), pic);
+  const sbMaps = () => { const at = game.sandbox.map; $('sb-nomap').hidden = !at; for (const b of sbPanel.querySelectorAll('[data-sbmap]')) b.setAttribute('aria-pressed', b.dataset.sbmap === at); };
   const sbShow = (on) => {
     if (game.mode !== 'sandbox' || !playing) on = false;
-    sbPanel.hidden = !on;
+    sbPanel.hidden = !on; if (on) sbMaps();
     // (0.57) on a touch screen the game's buttons sit where the panel is: they step aside while it's open
     if (input.isTouch) { touch.hidden = on || !playing; if (on) { input.touch.fire = false; input.touch.move.x = input.touch.move.y = 0; } }
     if (on) input.exitLock(); else if (!input.isTouch && playing && pause.hidden && game.mode === 'sandbox') input.requestLock(true);
@@ -439,6 +442,8 @@ async function boot() {
     if (act === 'dummy') S.spawnDummy('still'); else if (act === 'walk') S.spawnDummy('walk'); else if (act === 'bot') S.spawnDummy('bot');
     else if (['wall', 'pillar', 'box', 'steps'].includes(act)) S.build(act);
     else if (act === 'heal') S.healDummies(); else if (act === 'clear') S.clear();
+    else if (act === 'nomap') S.takeMap();
+    else if (b.dataset.sbmap) whileLoading(() => { S.putMap(b.dataset.sbmap); sbShow(false); }, b.dataset.sbmap, 'Test World'); // (2.1)
     else if (b.dataset.food) S.giveFood(b.dataset.food);
     else if (b.dataset.ut) S.giveUtensil(b.dataset.ut);
   });
@@ -1780,12 +1785,12 @@ async function boot() {
   }
   hold('tJump', () => { input.pressed.jump = true; });
   hold('tDash', () => { input.pressed.dodge = true; });
-  hold('tAlt', () => { input.pressed.alt = true; });
-  hold('tSniff', () => { // (0.57: in Cooking Pot Wars it's the one action button: see potActionLabel)
+  const altMenu = new AltMenu(game, $('tAlt'), $('altmenu'), () => playing && !touch.hidden && !game.paused && !!game.player?.alive); // (2.1)
+  input.onLetGo = () => altMenu.close(); game.altMenu = altMenu;
+  hold('tPot', () => { // (0.57: Cooking Pot Wars' one action button: see potActionLabel)
     const act = game.mode === 'pots' ? game.pots.touchAction(game.player) : null;
     if (act === 'place' || act === 'ladle') input.pressed.ladle = true;
     else if (act === 'turret' || act === 'out') input.pressed.turret = true;
-    else input.pressed.sniff = true;
   });
   hold('tLadle', () => { input.pressed.ladle = true; });
   hold('tTurret', () => { input.pressed.turret = true; });
@@ -1872,7 +1877,7 @@ async function boot() {
   renderer.render = (s, c) => { // (the match's scene drawn in lite shading when the tier says so, tiny things skipped)
     if (s !== scene) return render0(s, c);
     game.world.liteBatch?.(lite.level === 2); // (the plain scenery as one shape a square at the matte tiers: world.js)
-    game.world.rideStains?.see(c); game.world.stains?.see(c); // (0.98: only the stains in view: stainview.js)
+    game.world.seeStains(c); // (0.98: only the stains in view: stainview.js)
     if (!lite.level && !lite.cullPx) return render0(s, c);
     lite.begin(s, c, renderer.getDrawingBufferSize(_dbs).y);
     try { render0(s, c); } finally { lite.end(s); }

@@ -110,6 +110,8 @@ export function addCyl(x, z, r, bottom, top, props = {}) {
   return c;
 }
 
+// (2.1) Some of them gone for good (a map taken out of the Test World).
+export function dropColliders(list) { const gone = new Set(list), keep = colliders.filter((c) => !gone.has(c)); clearColliders(); for (const c of keep) { colliders.push(c); gridAdd(c, colliders.length - 1); } }
 export function clearColliders() { colliders.length = 0; for (const c of cells) c.length = 0; outer.length = 0; stamps.length = 0; }
 
 function insideFootprint(c, x, z, pad) {

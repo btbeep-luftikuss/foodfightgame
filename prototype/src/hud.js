@@ -236,7 +236,7 @@ export class HUD {
       const food = a.selectedFood();
       const slot = a.selected();
       const gb = game.utensils.lunch.brief(a), ub = gb || (a.utensil ? game.utensils.brief(a) : null), un = gb ? 'Golden Lunchbox' : ub && UTENSIL_BY_ID[a.utensil].name, uc = gb ? '#ffc21e' : ub && UTENSIL_BY_ID[a.utensil].color; // (0.95: opening the Golden Lunchbox comes first)
-      const touch = this.input.isTouch;
+      const touch = this.input.isTouch, near = game.utensils.reach(a); // (2.1: a utensil to pick up: the alt does it)
       { // one short line over the plates: the food, its alt key, and the utensil only when it needs attention
         let hint = '';
         const cd = food && food.alt ? Math.ceil((a.altReadyAt[slot.id] || 0) - game.time) : 0;
@@ -244,6 +244,7 @@ export class HUD {
           const alt = food.alt ? altShort(slot.id, food) : '';
           hint = `<b>${food.name}</b>` + (alt ? `<span class="alt${cd > 0 ? ' cd' : ''}"><kbd>Q</kbd>${alt}${cd > 0 ? `<i>${cd} s</i>` : ''}</span>` : '');
         } else hint = 'Walk over food to pick it up';
+        if (near) hint = `${food ? `<b>${food.name}</b>` : ''}<span class="alt pick"><kbd>Q</kbd>Pick up ${UTENSIL_BY_ID[near.id].name}</span>`; // (2.1)
         if (this.altCd > 0 && cd <= 0 && this.altCdId === slot?.id) this.sfx?.play('ready'); // the alt is back
         this.altCd = cd; this.altCdId = slot?.id;
         if (ub) hint += `<span class="ub${ub.warn ? ' warn' : ''}" style="--uc:${uc}">${un}: ${ub.text}</span>`;
@@ -259,10 +260,10 @@ export class HUD {
           $('tFireLabel').textContent = !food ? 'Throw' : food.auto ? 'Hold: fire' : food.charge > 0 ? 'Hold: charge' : 'Tap: throw';
         }
         const altCd = food && food.alt ? Math.ceil((a.altReadyAt[slot.id] || 0) - game.time) : 0;
-        const altTxt = (food && food.alt ? ALT_BUTTON[slot.id] || altShort(slot.id, food) : 'Alt') + (altCd > 0 ? ` ${altCd}` : '');
+        const altTxt = near ? 'Pick up' : (food && food.alt ? ALT_BUTTON[slot.id] || altShort(slot.id, food) : 'Alt') + (altCd > 0 ? ` ${altCd}` : '');
         const tAlt = $('tAlt');
         if (tAlt.textContent !== altTxt) tAlt.textContent = altTxt;
-        tog(tAlt, 'cd', altCd > 0);
+        tog(tAlt, 'cd', altCd > 0 && !near); tog(tAlt, 'pick', !!near);
         const br = $('ubrief');
         const bt = ub ? (gb ? `${un}: ${ub.text}` : ub.text) : '';
         if (br.textContent !== bt) br.textContent = bt;
@@ -372,8 +373,6 @@ export class HUD {
     tog(sn, 'ready', left <= 0);
     const sp = left > 0 ? (1 - left / 10).toFixed(2) : '1';
     if (this._sp !== sp) { this._sp = sp; sn.style.setProperty('--p', sp); }
-    const tb = document.getElementById('tSniff');
-    if (tb) tog(tb, 'cooling', left > 0);
   }
 
   _project(pos, cam) {

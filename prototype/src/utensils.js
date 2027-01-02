@@ -105,6 +105,7 @@ export const LEGENDARY_IDS = UTENSILS.filter((u) => u.legendary).map((u) => u.id
 export const isLegendary = (id) => !!UTENSIL_BY_ID[id]?.legendary;
 export const NORMAL_IDS = UTENSIL_IDS.filter((id) => !isLegendary(id)); // (what delivery boxes, loadouts and bots get)
 export const KIT = 3; // utensils a Titan can carry
+const REACH = 3.1; // metres: how near a utensil must be to pick it up (2.1)
 export const FREE = KIT; // (0.71) the hand with no utensil in it: just your food (key 9, the plate's empty place)
 export const utensilHeat = (id) => RULES[id]?.heat || null; // heat limits, for the HUD
 export const randomUtensilId = () => NORMAL_IDS[(Math.random() * NORMAL_IDS.length) | 0];
@@ -1516,8 +1517,8 @@ export class Utensils {
       if (b.gold) continue; // (0.95: its ring, its beam and its opening: lunchbox.js)
       b.ring.material.opacity = 0.55 + Math.sin(t * 4 + b.sway) * 0.3;
       b.beam.material.opacity = 0.16 + Math.sin(t * 2 + b.sway) * 0.06;
-      for (const a of g.actors) { // walk into it to open it
-        if (!a.alive || a.isRemote) continue;
+      for (const a of g.actors) { // walk into it to open it (2.1: bots; you take it with the alt: reach, take)
+        if (!a.alive || a.isRemote || !this.grabs(a)) continue;
         if (a.isBot && a.utensil) continue; // bots keep the first utensil they find
         const dx = a.pos.x - b.pos.x, dz = a.pos.z - b.pos.z;
         if (dx * dx + dz * dz > 2.4 * 2.4 || Math.abs(a.pos.y + 0.9 - (b.y + BOX_H / 2)) > 2.2) continue;
@@ -1658,23 +1659,56 @@ export class Utensils {
         }
         if (!near || a.utensils?.includes(it.id) || a.utensil === it.id) continue;
         const gold = isLegendary(it.id);
+        if (!this.grabs(a) && !(a.uSel === FREE && !gold && a.utensils?.every(Boolean))) continue; // (2.1)
         if (gold && a.utensils?.some(isLegendary)) continue; // (0.54) one Legendary at a time
         if (a.isBot && a.utensil && !gold) continue; // bots keep the first utensil they find (a Legendary they always take)
         if (a.uSel === FREE && !gold && a.utensils?.every(Boolean)) { // (0.71) food only and the kit full: it stays on the floor
           if (a === g.player && t > (this.fullToldAt || 0)) { this.fullToldAt = t + 5; g.hud.toast('Your utensil kit is full: take one in hand (6, 7, 8) to swap it'); }
           continue;
         }
-        this._offFloor(it);
-        this.pickups.splice(i, 1);
-        if (g.online && it.key) { g.net.event('ug', g.round.id, it.key); this.gone.add(it.key); this.took.add(it.key); }
-        const old = this.give(a, it.id);
-        if (old) this.drop(old, a.pos, a); // all slots full: leave the one in hand behind
-        if (gold) this.onLegendTaken?.(a, it); // (King of the Utensil: say who has it)
-        g.sfx.play('pickup', it.pos, a === g.player ? 1.1 : 0.4);
-        g.fx.spray('puffs', _v.copy(it.pos).setY(it.pos.y + 1.4), 8, { speed: 3, up: 2, colors: [col(UTENSIL_BY_ID[it.id].color), col('#ffffff')], size: 0.4, life: 0.4, grav: 0, grow: 1 });
+        this._grab(it, a);
         break;
       }
     }
+  }
+  // Off the floor, into a Titan's kit.
+  _grab(it, a) {
+    const g = this.game, i = this.pickups.indexOf(it); if (i < 0) return;
+    this._offFloor(it);
+    this.pickups.splice(i, 1);
+    if (g.online && it.key) { g.net.event('ug', g.round.id, it.key); this.gone.add(it.key); this.took.add(it.key); }
+    const old = this.give(a, it.id);
+    if (old) this.drop(old, a.pos, a); // all slots full: leave the one in hand behind
+    const k = a.utensils.indexOf(it.id); // (2.1: one put down by hand comes back as it was: as hot, and with as long to go)
+    if (it.was && k >= 0) { if (it.by === a) { a.uStates[k] = it.was; if (a.uSel === k) a.uState = it.was; } if (it.left) a.uStates[k].goldUntil = g.time + it.left; }
+    if (isLegendary(it.id)) this.onLegendTaken?.(a, it); // (King of the Utensil: say who has it)
+    g.sfx.play('pickup', it.pos, a === g.player ? 1.1 : 0.4);
+    g.fx.spray('puffs', _v.copy(it.pos).setY(it.pos.y + 1.4), 8, { speed: 3, up: 2, colors: [col(UTENSIL_BY_ID[it.id].color), col('#ffffff')], size: 0.4, life: 0.4, grav: 0, grow: 1 });
+  }
+
+  // (2.1) You pick a utensil up yourself: next to one (or to a delivery box) the alt does it, and says so. Bots take
+  // what they walk over.
+  grabs(a) { return a.isBot || this.game.brains.has(a); }
+  // What a Titan could pick up right now: the nearest box or loose utensil that would go in their kit.
+  reach(a) {
+    if (!a?.alive || a.isRemote) return null;
+    const K = a.utensils || [], full = a.uSel === FREE && K.length > 0 && K.every(Boolean); let best = null, bd = REACH * REACH;
+    const look = (o, y) => { const dx = a.pos.x - o.pos.x, dz = a.pos.z - o.pos.z, d = dx * dx + dz * dz; if (d < bd && Math.abs(a.pos.y - y) <= 2.4) { bd = d; best = o; } };
+    for (const b of this.boxes) if (!b.falling && !b.gold && !K.includes(b.id) && !full) look(b, b.y);
+    for (const it of this.pickups) if (it.noPick !== a && !K.includes(it.id) && !(isLegendary(it.id) ? K.some(isLegendary) : full)) look(it, it.pos.y);
+    return best;
+  }
+  take(a, o) { if (this.boxes.includes(o)) this.openBox(o, a); else this._grab(o, a); }
+  // Put the one in hand down in front of you.
+  dropHeld(a) {
+    const g = this.game, id = a.utensil, i = a.uSel, me = a === g.player; if (!id || i >= KIT) return false;
+    if (g.arena.king) { g.arena.dropKey(a); return true; }
+    const s = a.uStates[i], left = s.goldUntil ? s.goldUntil - g.time : 0;
+    if (s.goldUntil && !this.lunch.keeps(s)) { if (me) g.hud.toast(`Your ${UTENSIL_BY_ID[id].name} is about to crumble: use it!`); return false; }
+    a.utensils[i] = null; a.uStates[i] = a.uState = Utensils.freshState(); a.utensil = null; a.streamOn = false; a.charging = false; a.chargeT = 0; a.releaseQueued = false;
+    const at = _c.set(a.pos.x - Math.sin(a.yaw) * 1.4, a.pos.y, a.pos.z - Math.cos(a.yaw) * 1.4); if (groundHeight(at.x, at.z, at.y + 1) < a.pos.y - 3) at.copy(a.pos); // (not over an edge)
+    const it = this.drop(id, at, a); it.noPickUntil = g.time + 0.3; it.was = s; it.by = a; it.left = left;
+    g.sfx.play('thud', at, 0.5); if (me) g.hud.toast(`${UTENSIL_BY_ID[id].name} dropped`); return true;
   }
 
   update(dt) {

@@ -795,6 +795,8 @@ export class Game {
 
   aliveCount() { return this.actors.filter((a) => a.alive).length; }
   // (0.89) Something the player did, for the daily challenges (not in the Test World).
+  // (2.1) A gimmick of a small map's is set off: in Last Crumb, or stood in the Test World.
+  setOff(what, arg) { return this.sandbox.active ? this.sandbox.trigger(what, arg) : this.arena.crumb.trigger(what, arg); }
   stat(name, n = 1) { if (!this.sandbox.active && n > 0) this.onStat?.(name, n); }
   // (0.89) A splat by the player: the stats, and splats in a row (each within 5 s of the last: a double, a
   // triple, a quad, a food frenzy) or the Titan who splatted you splatted back (revenge), with bonus coins.
@@ -1310,7 +1312,7 @@ export class Game {
       const intent = this.input.enabled && !reel ? this.input.intent() : null; // (watching a reel: hands off)
       for (let s = 0; s < steps; s++) {
         // edge-triggered presses only count once per frame
-        if (s === 1 && intent) Object.assign(intent, { jump: false, dodge: false, alt: false, sniff: false, view: false, ladle: false, turret: false, slot: -1, cycle: 0, uslot: -1, ucycle: 0 });
+        if (s === 1 && intent) Object.assign(intent, { jump: false, dodge: false, alt: false, sniff: false, view: false, ladle: false, turret: false, dropFood: false, dropUt: false, slot: -1, cycle: 0, uslot: -1, ucycle: 0 });
         this._step(dt, intent);
       }
     }

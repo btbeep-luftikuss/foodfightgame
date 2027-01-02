@@ -183,7 +183,7 @@ export class Items {
   // What a food spot holds: online the same on every game (room, round, spot, refill number).
   _fill(i) {
     const g = this.game, s = this.spawners[i];
-    if (g.mode === 'crumb') { const it = g.arena.crumb.spotFood(i, s); s.item = it && this.drop(it[0], it[1], s.pos, null, s); } // (2.0: brawl.js knows what may lie there)
+    if (g.mode === 'crumb' || s.rule) { const it = s.rule && g.sandbox.active ? g.sandbox.spotFood(i, s) : g.arena.crumb.spotFood(i, s); s.item = it && this.drop(it[0], it[1], s.pos, null, s); } // (2.0: brawl.js knows what may lie there)
     else if (g.endless) { if (i % 3 === 0) s.item = this.drop('heal', HEAL_HP, s.pos, null, s); } // Chef's Choice: heal crosses on every third
     else {
       const roll = () => { const id = randomFoodId(); return [id, pickupAmmo(id)]; };
@@ -354,7 +354,9 @@ export class Items {
       for (const a of game.actors) {
         if (!a.alive || a.isRemote) continue; // (online every game picks up for its own Titans and tells the room)
         const dx = a.pos.x - it.pos.x, dz = a.pos.z - it.pos.z, dy = a.pos.y - it.pos.y;
-        if (dx * dx + dz * dz > 2.3 * 2.3 || Math.abs(dy) > 2.2) continue;
+        const far = dx * dx + dz * dz > 2.3 * 2.3 || Math.abs(dy) > 2.2;
+        if (it.noPick === a) { if (!far || now < it.noPickUntil) continue; it.noPick = null; } // (2.1: whoever put it down steps away first)
+        if (far) continue;
         if (it.id === 'heal') {
           if (a.hp >= (a.maxHp || MAX_HP)) continue;
           const was = a.hp;
@@ -371,6 +373,7 @@ export class Items {
         }
         const got = a.give(it.id, it.count);
         if (!got) continue;
+        if (it.hp) { const q = a.inv.find((s) => s?.id === it.id && s.count === got); if (q) q.hp = Math.min(q.hp, it.hp); } // (2.1: a worn cheese wheel stays worn)
         it.count -= got;
         if (net && it.key) net.event('g', game.round.id, it.key, got, it.count <= 0 ? 1 : 0);
         game.sfx.play('pickup', it.pos, a === game.player ? 1 : 0.4);

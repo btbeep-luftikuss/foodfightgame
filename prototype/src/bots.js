@@ -115,7 +115,7 @@ export class BotBrain {
       const d = o.pos.distanceTo(a.pos);
       const bias = (o === a.lastHitBy && now - a.lastHitAt < 4 ? 15 : 0) + (king && g.arena.held(o).length ? 20 : 0) + (g.utensils.goldBox?.holder === o ? 25 : 0)
         + (1 - o.hp / o.maxHp) * 6 + (o === this.target ? 3 : 0) + (o.isFrozen() || now < o.trippedUntil ? 5 : 0) + (g.teamSize > 1 && this._mates(o, now) ? 8 : 0); // (0.98: finish who's nearly out, stay on who I'm on, jump on who's down, and fight whoever my team fights) // (King of the Utensil: go for whoever holds a Legendary; 0.95: stop whoever is opening the Golden Lunchbox)
-      if (d - bias < bestD && hasLineOfSight(eye, o.headPos(_w)) && !(small && covered(g.world, eye, _w))) { best = o; bestD = d - bias; } // (2.0: nobody sees through cress or a curtain)
+      if (d - bias < bestD && hasLineOfSight(eye, o.headPos(_w)) && !covered(g.world, eye, _w)) { best = o; bestD = d - bias; } // (2.0: nobody sees through cress or a curtain)
     }
     if (best) bestD = best.pos.distanceTo(a.pos); // (0.98: how far they really are)
     const pressD = best && best === a.lastHitBy && now - a.lastHitAt < 3 ? bestD - 12 : bestD; // (... and how close it feels while they're hitting me: no time to eat or shop)
@@ -228,7 +228,7 @@ export class BotBrain {
       this.goal = new THREE.Vector3(hn.h.x, hn.h.y, hn.h.z); this.goalKind = 'honey';
     }
 
-    if (small) { if (this.mark && now > this.markBy) this.mark = null; g.world.gim?.think(this, now, bestD); } // (2.0: the map's gimmick: somewhere to go, or a switch to hit)
+    if (small || (g.world.prop && a.pos.y > -4)) { if (this.mark && now > this.markBy) this.mark = null; g.world.gim?.think(this, now, bestD); } // (2.0: the map's gimmick: somewhere to go, or a switch to hit)
     // heal with a banana when hurt and not under pressure
     const bananaSlot = a.inv.findIndex((s) => s && s.id === 'banana');
     if (a.hp < a.maxHp * 0.7 && bananaSlot >= 0 && !a.eat && !this.leap && (!this.target || pressD > (this.goalKind === 'retreat' ? 10 : 13)) && !g.endless) {

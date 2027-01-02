@@ -7,7 +7,7 @@
 //  - King of the Utensil: every Titan for themselves. Two of the five Legendary utensils (legendary.js)
 //    land in the middle of the map once everyone is down; no other utensil comes into the match. The Titan
 //    with the most splats when the clock runs out wins.
-//      - Pick one up: walk over it (one Legendary at a time). It's yours until you lose it.
+//      - Pick one up: stand next to it and press the alt (one Legendary at a time; bots walk over it). It's yours until you lose it.
 //      - Drop it: press G (the Drop button on a touch screen). It lands at your feet.
 //      - Splatted while holding one: it drops right where you went down.
 //      - Stolen: hit a Titan holding one while they're frozen, tripped, rooted or stunned and it pops out

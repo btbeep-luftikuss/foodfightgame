@@ -63,6 +63,14 @@ You play one Tiny Titan against 11 bots across the whole Grand Kitchen. You drop
 
 ## Run it
 
+**Version 2.1: the Last Crumb maps in the Test World, a menu on the alt button, utensils you pick up yourself** (`src/crumb/visit.js`, `src/altmenu.js`, `src/utensils.js`)
+
+- **Maps in the Test World:** Test tools has a row **Maps**: Toast Launch, The Lazy Susan, Last Plate Sushi. The table is set down in the middle of the box with you on it: its food, its boxes and its gimmick all work, and the gimmick never runs out. Launch pads on the floor bring you back up. "Take map away" clears it; another one swaps it. The kitchen, backyard and restaurant are as big as the box itself, so they can't stand in it.
+- **Hold the alt button (touch):** three buttons curve round it: **Drop food** (all of the one in hand), **Drop utensil** (the one in hand) and **Sniff**. Drag the finger onto one and let go. Let go anywhere else, or just tap, and it's the alt as ever. The separate Sniff button is gone. The fan turns by itself to stay on the screen and off the pause button. Keyboard sniff (B) is unchanged.
+- **What you drop:** food goes on the floor in front of you for anybody; a utensil keeps its heat, and a timed Legendary the time it had left (one about to crumble can't be put down). Foods that never run out can't be dropped.
+- **Pick up:** utensils and delivery boxes are no longer taken by walking into them. Next to one, the alt button turns green and says **Pick up** (on a keyboard: Q or right-click). Bots still take what they walk over.
+- Cooking Pot Wars: the action button (Place pot, Ladle, Turret) only shows while there is something to do.
+
 **Version 2.0: Last Crumb on three small maps, each with its own gimmick** (`src/crumb/`, `src/brawl.js`, `src/resume.js`, `src/p2p.js`)
 
 The first three maps of the plan in `plans/last-crumb-maps/`. Each has places to hide, a run around the outside, spots to shoot from and things to jump on, and one gimmick that anybody can use.
@@ -1322,7 +1330,7 @@ npm run dev          # http://localhost:5173
 |---|---|
 | WASD move, Shift sprint | Drag on the left half to move |
 | Mouse aim; hold the left button to charge, release to throw | Drag on the right half to aim |
-| Right-click or Q: the food's alt action | Alt button |
+| Right-click or Q: the food's alt action; next to a utensil: pick it up | Alt button (next to a utensil: Pick up; hold it: drop food, drop utensil, sniff) |
 | Space jump (again in the air to double jump), C dash | Jump and Dash buttons |
 | 1–5 or mouse wheel: pick food | Turn (either way) or tap the food plate (bottom left) |
 | 6–8 or R: pick utensil (you carry up to 3) | Turn or tap the utensil plate (bottom right) |

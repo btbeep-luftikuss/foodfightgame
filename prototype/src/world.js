@@ -1979,7 +1979,7 @@ export class World {
       [-150, -124, -140, 0, -158], [-40, -124, -40, 0, -158], [140, -124, 150, 0, -156],
       [0, 64, 0, -6, 98], [-92, 104, -40, -6, 104], [92, 104, 40, -6, 104],
     ];
-    steady(36, () => this._padLook(pads));
+    this.padList = pads; steady(36, () => this._padLook(pads));
     for (const [x, z, tx, ty, tz] of pads) this.pads.push({ x, z, target: new THREE.Vector3(tx, ty, tz), pulse: 0 });
   }
   _padLook(pads) {
@@ -2159,12 +2159,10 @@ export class World {
     return new THREE.Vector3(0, 0, 0);
   }
 
-  // Take the whole map down (before building another): meshes, materials, textures, lights. (0.94) Its materials go a
-  // little later: the next map uses most of the same shaders, and those nobody uses are thrown away and compiled again.
-  dispose() {
-    this.real.remove(this.scene);
+  // What these were drawn with, given back.
+  _letGo(...roots) {
     const seen = new Set(), old = [];
-    this.scene.traverse((o) => {
+    for (const r of roots) r.traverse((o) => {
       if (o.geometry && !seen.has(o.geometry)) { seen.add(o.geometry); o.geometry.dispose(); }
       for (const m of [].concat(o.material || [])) {
         if (seen.has(m)) continue;
@@ -2174,6 +2172,11 @@ export class World {
       }
     });
     setTimeout(() => old.forEach((m) => m.dispose()), 4000);
+  }
+  // Take the whole map down (before building another): meshes, materials, textures, lights. (0.94) Its materials go a
+  // little later: the next map uses most of the same shaders, and those nobody uses are thrown away and compiled again.
+  dispose() {
+    this.real.remove(this.scene); this._letGo(this.scene);
     this.sun?.dispose(); // (0.94: with its shadow map: every map played used to leave one on the graphics card)
     clearColliders();
   }
@@ -2181,10 +2184,11 @@ export class World {
   // ------------------------------------------------------------------ food stains (see stains.js)
   // (2.0: what turns has stains of its own, which turn with it: rideStains, at home in its group)
   paintSplat(x, y, z, radius, kind) {
-    this.stains?.paint(x, y, z, radius, kind); const R = this.rideStains; if (!R) return;
+    this.stains?.paint(x, y, z, radius, kind); this.prop?.paintSplat(x, y, z, radius, kind); const R = this.rideStains; if (!R) return; // (prop, 2.1: a map in the Test World)
     const p = R.scene.worldToLocal(_ride.set(x, y, z)); R.paint(p.x, p.y, p.z, radius, kind);
   }
-  clearSplats() { this.stains?.clear(); this.rideStains?.clear(); }
+  clearSplats() { this.stains?.clear(); this.rideStains?.clear(); this.prop?.clearSplats(); }
+  seeStains(c) { this.rideStains?.see(c); this.stains?.see(c); this.prop?.seeStains(c); }
 
   // ------------------------------------------------------------------ optimisation: merge static scenery
   _countMeshes() { let n = 0; this.scene.traverse((o) => { if (o.isMesh) n++; }); return n; }
@@ -2409,7 +2413,7 @@ export class World {
     L.body?.material.emissive.setRGB(L.flash * 0.6, L.flash * 0.1, 0);
     this.tideMesh.material.uniforms.uTime.value = now;
     if (this.motes) { this.motes.rotation.y = Math.sin(now * 0.05) * 0.02; this.motes.position.y = Math.sin(now * 0.3) * 0.8; }
-    this.stains.update(dt); this.rideStains?.update(dt);
+    for (const S of [this.stains, this.rideStains, this.prop?.stains, this.prop?.rideStains]) S?.update(dt);
   }
 
   resetRound() {

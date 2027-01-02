@@ -215,21 +215,22 @@ class Toasters extends Gimmick {
   }
   fresh() { this.stood.clear(); this.linked = null; this.hitAt = new Map(); }
   last(i, t) { const L = this.log; for (let n = L.length - 1; n >= 0; n--) if (L[n][2] === i && L[n][1] <= t) return L[n][1]; return null; }
-  allows(what, t, i) { if (what !== 'toast' || (i !== 0 && i !== 1) || t < FIRST || t > LAST) return false; const a = this.last(i, t + 0.02); return a == null || t >= a + WARN + REST; }
-  way(i, n, t0) { const D = this.T[i]; return n ? D.mid : t0 <= FAR_LAST ? D.far : D.cut; } // (0: the brown slice, 1: the white one)
+  get far() { return this.run?.endless ? Infinity : FAR_LAST; } get end() { return this.run?.endless ? Infinity : LAST; }
+  allows(what, t, i) { if (what !== 'toast' || (i !== 0 && i !== 1) || t < FIRST || t > this.end) return false; const a = this.last(i, t + 0.02); return a == null || t >= a + WARN + REST; }
+  way(i, n, t0) { const D = this.T[i]; return n ? D.mid : t0 <= this.far ? D.far : D.cut; } // (0: the brown slice, 1: the white one)
   // How far its slices stand out at t.
   lift(i, t) { const a = this.last(i, t); if (a == null) return 0; const s = t - a; if (s < WARN) return -0.3 * ease(s / 0.35); if (s < WARN + 0.4) return -0.3 + 2.3 * ease((s - WARN) / 0.4); return 2 * (1 - ease((s - WARN - 0.9) / (REST - 1.1))); }
   solid(t) { this.T.forEach((D, i) => { const y = this.lift(i, t); for (const c of D.col) { c.top = TOP + y; c.bottom = 2.9 + y; } }); }
   // Each slice's way is one the bots may take while the toaster is ready (nav.js).
   _links(t) {
-    const nav = this.W.nav; if (!nav) return; const key = [0, 1].map((i) => { const a = this.last(i, t); return this.allows('toast', t, i) ? (t <= FAR_LAST ? 1 : 2) : a != null && t < a + WARN ? (a <= FAR_LAST ? 1 : 2) : 0; }).join(''); if (key === this.linked && nav === this.nav) return;
+    const nav = this.W.nav; if (!nav?.plan) return; const key = [0, 1].map((i) => { const a = this.last(i, t); return this.allows('toast', t, i) ? (t <= this.far ? 1 : 2) : a != null && t < a + WARN ? (a <= this.far ? 1 : 2) : 0; }).join(''); if (key === this.linked && nav === this.nav) return;
     this.linked = key; this.nav = nav; const L = []; [...key].forEach((c, i) => { if (+c) for (const n of [0, 1]) { const w = n ? this.T[i].mid : +c === 1 ? this.T[i].far : this.T[i].cut; L.push({ x: w.from[0], y: TOP, z: w.from[2], r: 1.1, to: { x: w.to[0], y: w.to[1], z: w.to[2] } }); } }); nav.links(L);
   }
   step(dt, t, g) {
     super.step(dt, t, g); this._links(t);
     for (const a of g.actors) { // whoever stands on a slice a moment sets it off
       if (a.isRemote) continue; const s = a.alive && a.onGround ? this.over(a.pos) : null; if (!s) { this.stood.delete(a); continue; }
-      const n = (this.stood.get(a) || 0) + dt; this.stood.set(a, n); if (n > STAND && this.allows('toast', t, s[0])) g.arena.crumb.trigger('toast', s[0]);
+      const n = (this.stood.get(a) || 0) + dt; this.stood.set(a, n); if (n > STAND && this.allows('toast', t, s[0])) g.setOff('toast', s[0]);
     }
   }
   // Which slice is under p? [toaster, slice]
@@ -242,7 +243,7 @@ class Toasters extends Gimmick {
       if (at(t0 + WARN)) { _v.set(D.x, TOP + 0.5, D.z); g.sfx.play('boing', _v, 1.8); g.sfx.play('toast', _v, 1.6); ring(g, 5, _v, 1.3); for (const n of [0, 1]) { _v.set(D.x, TOP + 0.4, D.slices[n].position.z); fx.spray('chunks', _v, 16, { speed: 6, up: 8, colors: BREAD, size: 0.16, life: 1 }); } fx.burst('dust', _v, 1.2); for (const a of g.actors) this._throw(a, i, t0, g); if (Math.hypot(g.player?.pos.x - D.x, g.player?.pos.z - D.z) < 14) g.feel.shake(0.18); }
       for (const n of [0, 1]) { const L = this.way(i, n, t0), land = t0 + WARN + L.T; if (at(land)) this._lands(L, n, `${this.run.bout}:${t0}:${i}:${n}`, g); }
     }
-    if (at(FAR_LAST)) for (const D of this.T) g.sfx.play('clang', _v.set(D.x, TOP, D.z), 0.7); // (the arrow folds over)
+    if (at(this.far)) for (const D of this.T) g.sfx.play('clang', _v.set(D.x, TOP, D.z), 0.7); // (the arrow folds over)
     if (at(FIRST)) for (const D of this.T) ring(g, 2, _v.set(D.x, TOP, D.z), 1);
   }
   // Up and away: whoever of mine stands on a slice when it pops.
@@ -265,17 +266,17 @@ class Toasters extends Gimmick {
       D.slices.forEach((q, n) => { q.position.y = TOP + y + (warn ? Math.sin(t * 61 + n) * sh * 0.5 : 0); q.position.x = D.x + (warn ? Math.sin(t * 53 + n * 2) * sh : 0); });
       D.knob.position.y = 3.85 + (s > WARN && s < WARN + REST ? clamp(y, 0, 2) * 0.3 : warn ? -0.3 + Math.sin(t * 50) * 0.03 : 0); D.knob.children[0].material.emissiveIntensity = ready ? 0.3 + 0.25 * Math.sin(t * 4) : 0;
       D.coil.material.color.copy(off.coil).lerp(on.coil, warn ? clamp(0.35 + s / WARN, 0, 1) : clamp(1 - (s - WARN) * 0.8, 0, 1) * (t0 == null ? 0 : 1));
-      const u = clamp((t - FAR_LAST) / 0.45, 0, 1); D.arrow.visible = u < 0.5; D.folded.visible = u >= 0.5; D.arrow.scale.x = Math.max(0.02, 1 - u * 2); D.folded.scale.x = Math.max(0.02, u * 2 - 1); // (19.5 s: the arrow folds over into a plate)
-      const cold = t > LAST && s > WARN + 2.2; D.marks.forEach((q, n) => { const L = t0 != null && s < WARN + 2.2 ? this.way(i, n, t0) : null, hot = L && s < WARN + L.T, k = hot ? 0.5 + 0.5 * Math.sin(t * (8 + s * 9)) : 0; q.visible = !cold && (n === 1 || t <= FAR_LAST || (hot && L === D.far)); q.material.opacity = hot ? 0.65 + 0.35 * k : ready ? 0.4 : 0.16; q.scale.setScalar(hot ? 1.04 + 0.1 * k : 1); });
+      const u = clamp((t - this.far) / 0.45, 0, 1); D.arrow.visible = u < 0.5; D.folded.visible = u >= 0.5; D.arrow.scale.x = Math.max(0.02, 1 - u * 2); D.folded.scale.x = Math.max(0.02, u * 2 - 1); // (19.5 s: the arrow folds over into a plate)
+      const cold = t > this.end && s > WARN + 2.2; D.marks.forEach((q, n) => { const L = t0 != null && s < WARN + 2.2 ? this.way(i, n, t0) : null, hot = L && s < WARN + L.T, k = hot ? 0.5 + 0.5 * Math.sin(t * (8 + s * 9)) : 0; q.visible = !cold && (n === 1 || t <= this.far || (hot && L === D.far)); q.material.opacity = hot ? 0.65 + 0.35 * k : ready ? 0.4 : 0.16; q.scale.setScalar(hot ? 1.04 + 0.1 * k : 1); });
       D.fly.forEach((q, n) => { const L = t0 != null && s >= WARN ? this.way(i, n, t0) : null, f = L ? s - WARN : 9; q.visible = !!L && f < L.T; if (!q.visible) return; q.position.set(L.from[0] + L.vx * f, L.from[1] + L.vy * f - 0.5 * G * f * f - 0.3, L.from[2] + L.vz * f); q.rotation.set(0, Math.atan2(-L.vz, L.vx), 0); q.rotateZ(Math.atan2(L.vy - G * f, 60)); });
       const C = warn || s < WARN + 0.2; for (let n = 0; n < 36; n++) { const w = n < 22 ? 0 : 1, L = t0 != null && C ? this.way(i, w, t0) : null, id = i * 36 + n; if (!L) { _m.makeScale(0, 0, 0); } else { dots = true; const N = w ? 14 : 22, f = (((w ? n - 22 : n) + (t * 2.2) % 1) / N) * L.T, z = clamp(s * 4, 0, 1); _m.makeScale(z, z, z).setPosition(L.from[0] + L.vx * f, L.from[1] + L.vy * f - 0.5 * G * f * f + 0.3, L.from[2] + L.vz * f); } this.dots.setMatrixAt(id, _m); }
-      live[i] = t < FIRST ? clamp(t / FIRST, 0, 0.99) * 5 : t > LAST ? 0 : ready ? 5 : warn ? 5 : clamp((s - WARN) / REST, 0, 0.99) * 5;
+      live[i] = t < FIRST ? clamp(t / FIRST, 0, 0.99) * 5 : t > this.end ? 0 : ready ? 5 : warn ? 5 : clamp((s - WARN) / REST, 0, 0.99) * 5;
     });
     this.dots.visible = dots; if (dots) this.dots.instanceMatrix.needsUpdate = true;
     const key = live.map((v) => Math.floor(v)).join(); if (key !== this.lit) { this.lit = key; this.dials.forEach((d, n) => { const v = live[d.i]; this.ticks.setColorAt(n, _c.set(d.n < Math.floor(v) ? (v >= 5 ? '#2fbf5a' : '#ff9a1f') : '#d6c8ae')); }); this.ticks.instanceColor.needsUpdate = true; }
   }
   // How far out it is still dry at t (the soap's plan).
-  ringAt(t) { const R = this.K.D.ring; for (let n = 1; n < R.length; n++) if (t < R[n][0]) { const [a, p] = R[n - 1], [b, q] = R[n]; return p + (q - p) * (t - a) / (b - a || 1); } return R[R.length - 1][1]; }
+  ringAt(t) { if (this.run.endless) return 99; const R = this.K.D.ring; for (let n = 1; n < R.length; n++) if (t < R[n][0]) { const [a, p] = R[n - 1], [b, q] = R[n]; return p + (q - p) * (t - a) / (b - a || 1); } return R[R.length - 1][1]; }
   // (a bot) stands still on the slice until it goes off
   wait(b) { const o = b.ride && this.over(b.a.pos); return !!o && o[0] === b.ride.i && o[1] === b.ride.n; }
   // Where toast is about to come down.
