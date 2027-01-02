@@ -771,6 +771,8 @@ export function makeFoodMesh(id) {
   return grp;
 }
 
+// The most of one food a Titan carries. Last Crumb (2.0): pockets go along from round to round, so they are smaller there.
+export const stackMax = (id, game) => (game?.arena?.crumbMode ? (id === 'blueberry' ? 150 : 30) : FOODS[id].maxStack);
 for (const id of FOOD_IDS) FOODS[id].maxStack = id === 'blueberry' ? 600 : STACK_MAX;
 
 // (0.48) Online, the thrower's game decides whether these hit: they're fast and thin (a carrot flies at

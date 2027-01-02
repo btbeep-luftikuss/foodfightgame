@@ -63,6 +63,26 @@ You play one Tiny Titan against 11 bots across the whole Grand Kitchen. You drop
 
 ## Run it
 
+**Version 2.0: Last Crumb on three small maps, each with its own gimmick** (`src/crumb/`, `src/brawl.js`, `src/resume.js`, `src/p2p.js`)
+
+The first three maps of the plan in `plans/last-crumb-maps/`. Each has places to hide, a run around the outside, spots to shoot from and things to jump on, and one gimmick that anybody can use.
+
+- **Toast Launch:** two counters with a drop between them, each with a giant toaster. Stand on a slice, or hit the lever with food: 1.8 s later it pops. The brown slice throws you over to the other counter, the white one into the middle. Toast that lands on somebody costs them 20 health.
+- **The Lazy Susan:** the middle of the table turns, with everything and everyone on it. Hit a brass bumper: it turns back, and the food under the domes is served.
+- **Last Plate Sushi:** a belt carries plates, food and Titans round. Food on a bell stops it for 4 s and opens that bell's gold plate. After 26 s Last Order comes up in the middle.
+- **Maps:** Mix plays a new small map every round, none of them again before you've seen them all. Or pick the maps yourself, the three big ones too. A card with the map's name covers the building.
+- **3 to 15 crumbs to win** (a slider, 3 at first; it says about how long that takes).
+- **Food like in Classic:** it lies about and comes back. Every map has chances of its own for each food, and a few spots that only ever have certain ones (`src/crumb/data.js`). Eating heals.
+- **You keep your food and utensil** for the next round, also when you were splatted. Everyone starts with the same two foods; whoever has next to nothing left gets tomatoes. In this mode you carry at most 30 of a food (150 blueberries).
+- **Upgrades** stay for the match, up to 10 each. If nobody can take another one, the next round starts at once.
+- **Bots** know the gimmicks: they pull levers, hit bumpers, ring bells, and ride the belt to a gold plate.
+- **Online:** the host's game says when a gimmick goes off. What moves is worked out from the round's clock and the list of what was set off, so it's the same on every screen, and for whoever comes in late. A game that's busy building a map no longer takes the others for gone (`grace` in `p2p.js`).
+- **Carry on with a match** works for Last Crumb now: back to the start of the round you were in, with crumbs, upgrades and food (`Brawl._save`, `load`).
+- **Spectating:** the little map shows just the table on the small maps.
+- **Highlights** show the gimmick as it was. After a match with changing maps they show the last map's plays only.
+- Tested with bots (2, 3 and 4 players, all levels), 2 and 3 games online in one room, a host leaving, and phone sizes. Not tested on a real phone.
+- `NET_VERSION` is 95: everyone in a room needs this version.
+
 **Version 1.9.2: 26 bugs fixed, nothing about how it plays changed**
 
 Each was made to happen in 1.9.1 or read in its code, then checked in this version.
@@ -1337,6 +1357,7 @@ npm run dev          # http://localhost:5173
 | `src/surface.js` | Surface State Grid and zone visuals |
 | `src/bots.js` | Bot AI |
 | `src/game.js` | Match flow, online rounds and loadouts, damage and kills, Soap Tide, camera, aim preview |
+| `src/brawl.js`, `src/brawl-perks.js`, `src/crumb/` | Last Crumb: rounds, crumbs, food, upgrades; its small maps (`data.js`: where everything stands, food chances; `build.js`, `props.js`: the parts; `base.js`: the gimmick's clock; `toast.js`, `susan.js`, `sushi.js`: one file a map) |
 | `src/potwars.js` | Cooking Pot Wars: pots, ladles, turrets, carrying pots home, respawns; online, the host's pots |
 | `src/teams.js` | Teams: sizes, colours, home patches, who goes where, the last team standing, the team bar |
 | `src/spectator.js` | Spectator mode: the cinematic director, overview and follow cameras, minimap, Titan bar and player card |

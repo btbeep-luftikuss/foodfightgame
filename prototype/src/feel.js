@@ -17,7 +17,7 @@ import { utensilIcon } from './utensils.js';
 import { readable } from './hud.js';
 export { readable }; // (main.js: the winner screen's names)
 
-const ENV = new Set(['burner', 'burning', 'tide', 'edge']);
+const ENV = new Set(['burner', 'burning', 'tide', 'edge', 'pop']);
 const _p = new THREE.Vector3();
 // Hit-stop (offline): the match holds its breath for a solid hit, longer for a harder one; never for berries,
 // grapes, flames or fire, and not more than four times a second.
@@ -223,7 +223,7 @@ export class Feel {
   _low(on, dt) {
     const g = this.g;
     let hint = '';
-    if (on && !this.muffled && performance.now() - this.hintAt > HINT_GAP) { this.hintAt = performance.now(); hint = g.endless || (g.mode === 'classic' && g.items.pickables().some((it) => it.id === 'heal' && it.pos.distanceTo(g.player.pos) < 40)) ? 'Low! Grab a green cross' : 'Low! Eat something'; // (1.3.6: Classic: when one is close)
+    if (on && !this.muffled && performance.now() - this.hintAt > HINT_GAP) { this.hintAt = performance.now(); hint = g.endless || ((g.mode === 'classic' || g.mode === 'crumb') && g.items.pickables().some((it) => it.id === 'heal' && it.pos.distanceTo(g.player.pos) < 40)) ? 'Low! Grab a green cross' : 'Low! Eat something'; // (1.3.6: Classic: when one is close)
       }
     g.hud.low(on, hint);
     if (on !== this.muffled) { this.muffled = on; g.music?.muffle?.(on); this.beatT = 0; }

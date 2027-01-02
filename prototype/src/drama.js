@@ -219,7 +219,7 @@ export class Drama {
 
   // Who, with what, from how far, what they had left, who helped, and one tip.
   _how(P, killer, foodId, own) {
-    const g = this.g, id = String(foodId || 'other'), env = id === 'tide' || id === 'edge' || id === 'burner' || id === 'roast';
+    const g = this.g, id = String(foodId || 'other'), env = id === 'tide' || id === 'edge' || id === 'burner' || id === 'roast' || id === 'pop';
     if (killer === P) killer = null;
     own = !!own && !!killer; // (my own blast, or the fire I walked into, right after they hit me)
     const act = Object.hasOwn(ACTS, id) ? ACTS[id] : null;
@@ -230,6 +230,7 @@ export class Drama {
     const dist = killer && !env && !own ? Math.round(hit ? hit.dist : killer.pos.distanceTo(P.pos)) : null;
     const nm = killer ? `<b style="color:${readable(killer.color)}">${esc(killer.name)}</b>` : '';
     const how = id === 'edge' ? (killer ? `off the counter, knocked by ${nm}` : 'off the counter') // (1.7)
+      : id === 'pop' ? (killer ? `by flying toast, after ${nm} hit you` : 'by flying toast') // (2.0)
       : id === 'gift' && killer ? `by ${nm}'s Parting Gift` : id === 'thorns' && killer ? `by ${nm}'s Spiky Crust`
       : id === 'tide' ? (killer ? `by the Soap Tide, after ${nm} hit you` : 'by the Soap Tide')
       : id === 'burner' ? (killer ? `on the burner, after ${nm} hit you` : 'on the hot burner')

@@ -43,6 +43,7 @@ import { Glow, GlowOutput } from './glow.js';
 import { WarmUp } from './warmup.js';
 import { Cinema } from './cinema.js';
 import { Keeper, bringBack, sayIt } from './resume.js';
+import { CRUMB_ALL, POINTS, mapSet, mapWord, cleanPoints, minutes } from './crumb/list.js';
 import { key } from './who.js';
 import { accountScreen } from './accountui.js';
 import { Board } from './board.js';
@@ -126,7 +127,7 @@ async function boot() {
   setFoodShadows(quality.dynamicShadows);
   const hud = new HUD(icons.all, input, sfx);
   let mapId = 'kitchen'; // the arena (see MAPS in world.js), remembered between visits
-  try { const v = localStorage.getItem('tt-map'); if (MAPS[v]) mapId = v; } catch { /* storage blocked */ }
+  try { const v = localStorage.getItem('tt-map'); if (MAPS[v] && !MAPS[v].crumb) mapId = v; } catch { /* storage blocked */ }
   await breath(0.62);
   const game = new Game({ renderer, scene, camera, quality, hud, input, sfx, map: mapId });
   window.__game = game; game.pics = icons; // handy for debugging in the console
@@ -191,12 +192,14 @@ async function boot() {
   // size, map, bot difficulty (online rooms can also have no bots: onlineBots 'off'), your team.
   let botLevel = 'medium', onlineBots = 'medium', selMode = 'classic', teamSize = 1, myTeamPick = -1;
   const crew = { cake: CREW.cake[2], crumb: CREW.crumb[2] }; // (1.6) how many of you, in the modes for a few
+  let crumbMaps = 'mix', crumbPts = POINTS[0]; // (2.0) Last Crumb: its maps (crumb/list.js), how many crumbs win
   let pickedSize = 1, potSize = 3; // the team size picked for Classic and Chef's Choice, and (1.3.2) Cooking Pot Wars' own: a look at that mode put you in Trios everywhere
   try {
     const v = localStorage.getItem('tt-bots'); if (BOT_LEVELS[v]) botLevel = v;
     const o = localStorage.getItem('tt-online-bots'); if (BOT_LEVELS[o] || o === 'off') onlineBots = o;
     const m = localStorage.getItem('tt-mode') || localStorage.getItem('tt-online-mode'); if (MODE_NAME[m]) selMode = m;
     for (const k in crew) { const n = +localStorage.getItem(`tt-crew-${k}`); if (n >= CREW[k][0] && n <= CREW[k][1]) crew[k] = n; }
+    crumbMaps = mapWord(mapSet(localStorage.getItem('tt-crumb-maps'))); crumbPts = cleanPoints(localStorage.getItem('tt-crumb-pts'));
     pickedSize = cleanSize(localStorage.getItem('tt-team')); potSize = cleanSize(localStorage.getItem('tt-team-pots'), 'pots');
     myTeamPick = Number(localStorage.getItem('tt-myteam') ?? -1);
     if (!Number.isInteger(myTeamPick)) myTeamPick = -1;
@@ -222,9 +225,9 @@ async function boot() {
     rotten: 'Two of you turn Rotten and hunt the rest. Stay Fresh: claim the zones (two are open at a time), then get into the fridge. Caught? You get up Rotten: pick a kind, pounce, and hunt your old friends. Food bursts the Rotten, but they come back.',
   };
   MODE_RULES.cake = 'Hungry bugs want your cake. Splat them before they carry its ten slices off. The waves never stop and keep getting harder, with a big boss every fifth one. After each wave you pick an upgrade: stack them, and mix two into a super one. How far can you get?';
-  MODE_RULES.crumb = 'Everyone for themselves, in short rounds on the counter. All of you get the same three foods, new ones every round, and later a utensil too. The soap closes in fast. Last one standing takes the crumb, and everyone who lost picks an upgrade. Three crumbs win.';
+  MODE_RULES.crumb = 'Everyone for themselves, in short rounds, each on another small map with a trick of its own. Food lies about and comes back, and what you hold at the end you keep for the next round. The soap closes in fast. Last one standing takes the crumb, and everyone who lost picks an upgrade.';
   const bots = (n) => `${n} bot${n === 1 ? '' : 's'}`;
-  const CREW_NOTE = { cake: (n) => `${n === 1 ? 'You alone: fewer bugs come.' : `You and ${bots(n - 1)}. More of you, more bugs.`} ${records.best[`cake${n}`] ? `Your best with ${n === 1 ? 'just you' : n}: wave ${records.best[`cake${n}`]}.` : 'Every run starts easy.'}`, crumb: (n) => `You against ${bots(n - 1)}. Short rounds, three wins take the match.` };
+  const CREW_NOTE = { cake: (n) => `${n === 1 ? 'You alone: fewer bugs come.' : `You and ${bots(n - 1)}. More of you, more bugs.`} ${records.best[`cake${n}`] ? `Your best with ${n === 1 ? 'just you' : n}: wave ${records.best[`cake${n}`]}.` : 'Every run starts easy.'}`, crumb: (n) => `You against ${bots(n - 1)}. Short rounds, and the last one standing takes the crumb.` };
   const ownFoods = () => selMode === 'chef' || selMode === 'cake'; // (the modes where you bring foods that never run out)
   const syncLevel = () => {
     const lv = forOnline() ? onlineBots : botLevel;
@@ -239,7 +242,8 @@ async function boot() {
       b.hidden = selMode === 'pots' && b.dataset.team === '1'; // Cooking Pot Wars is a team game
     });
     if (!fixed) $('team-note').textContent = TEAM_NOTE[teamSize];
-    $('map-note').textContent = MAPS[mapId].blurb;
+    const cr = selMode === 'crumb'; // (2.0) Last Crumb: maps of its own, and how many crumbs win
+    $('map-row').hidden = cr; $('crumbmap-row').hidden = $('crumbpts-row').hidden = $('crumbpts-note').hidden = !cr; $('map-note').textContent = cr ? crumbMapNote() : MAPS[mapId].blurb; if (cr) syncPoints();
     const few = CREW[selMode]; // (1.6) a mode for a few: how many; one difficulty for everyone
     const lvl = !few || selMode === 'crumb'; // (1.7: against bots, you choose how good they are)
     $('crew-row').hidden = $('crew-note').hidden = !few; $('bots-row').hidden = $('botlevel-note').hidden = !lvl; $('crew-row').querySelector('b').textContent = selMode === 'crumb' ? 'Players' : 'Crew';
@@ -283,6 +287,18 @@ async function boot() {
     if (selMode === 'pots') { potSize = +b.dataset.team; save('tt-team-pots', potSize); } else { pickedSize = +b.dataset.team; save('tt-team', pickedSize); }
     syncLevel();
   });
+  // (2.0) Last Crumb's maps: Mix (all the small ones), or the ones you tap; and how many crumbs win.
+  const crumbMapNote = () => { const L = mapSet(crumbMaps); return crumbMaps === 'mix' ? 'A new map every round, until you have played them all. Each has a gimmick you can use.' : L.length === 1 ? `Every round here. ${MAPS[L[0]].blurb}.`.replace('..', '.') : `These ${L.length}, taking turns.`; };
+  const syncPoints = () => {
+    const n = crew.crumb; $('crumbpts').value = crumbPts; $('crumbpts-n').textContent = crumbPts; $('crumbpts-note').textContent = `The first with ${crumbPts} crumbs wins. With ${n} players: about ${minutes(crumbPts, n)} minutes.`;
+    for (const b of document.querySelectorAll('#crumbmaps button')) b.setAttribute('aria-pressed', String(b.dataset.cm === 'mix' ? crumbMaps === 'mix' : crumbMaps !== 'mix' && mapSet(crumbMaps).includes(b.dataset.cm)));
+  };
+  $('crumbmaps').innerHTML = `<button type="button" data-cm="mix">🎲 Mix</button>${CRUMB_ALL.map((id) => `<button type="button" data-cm="${id}">${MAPS[id].name.split(',')[0]}</button>`).join('')}`;
+  $('crumbmaps').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-cm]'); if (!b) return; const id = b.dataset.cm, L = crumbMaps === 'mix' ? [] : mapSet(crumbMaps);
+    crumbMaps = id === 'mix' ? 'mix' : mapWord(L.includes(id) ? L.filter((x) => x !== id) : [...L, id]); save('tt-crumb-maps', crumbMaps); syncLevel();
+  });
+  $('crumbpts').addEventListener('input', (e) => { crumbPts = cleanPoints(e.target.value); save('tt-crumb-pts', crumbPts); syncPoints(); });
   // Picking a map rebuilds the kitchen (or the yard) right away: the bots behind the menu move there too.
   $('mappick').addEventListener('click', (e) => {
     const b = e.target.closest('button[data-map]');
@@ -307,14 +323,16 @@ async function boot() {
   }
   function start(opts = matchOpts) {
     sfx.unlock();
+    if (opts.mode === 'crumb') { game.crumbMap = crumbMaps; game.crumbPoints = crumbPts; } // (2.0)
+    const where = opts.map || (opts.mode === 'crumb' ? game.arena.crumb.firstMap(crumbMaps) : mapId); // (0.55: the Test World has its own map)
     const go = () => {
       game.botLevel = botLevel;
-      game.setMap(opts.map || mapId); // (0.55: the Test World has its own map)
+      game.setMap(where);
       matchOpts = opts; keeper.forget();
       game.newMatch(true, opts);
       enterPlay();
     };
-    if ((opts.map || mapId) === game.world.mapId) { loadingFor++; document.documentElement.classList.remove('busy'); go(); } else whileLoading(go, opts.map || mapId, opts.mode === 'sandbox' ? 'Try anything' : MODE_NAME[opts.mode] || 'Food Fight');
+    if (where === game.world.mapId) { loadingFor++; document.documentElement.classList.remove('busy'); go(); } else whileLoading(go, where, opts.mode === 'sandbox' ? 'Try anything' : MODE_NAME[opts.mode] || 'Food Fight');
   }
   async function toMenu() {
     game.highlights.stop(); if (playing && !game.online) keeper.forget(); keeper.leftRoom(); // (1.2: left on purpose; 1.9.2: leaving a room took the saved match against bots with it)
@@ -331,7 +349,7 @@ async function boot() {
   // (1.2) The match goes on after a crash, a reload, a closed tab: a note of it is kept while you play (resume.js), and
   // the menu offers it. Online: the way back to the room.
   const keeper = new Keeper(game, {
-    on: () => playing && !game.online && !!game.player && game.mode !== 'sandbox' && game.mode !== 'crumb' && (game.player.alive || game.player.respawnAt > 0 || game.player.waiting), // (1.4.1: not once you're out: it was offered again, to watch)
+    on: () => playing && !game.online && !!game.player && game.mode !== 'sandbox' && (game.mode === 'crumb' ? !!game.arena.crumb.saved && game.arena.crumb.phase !== 'done' : game.player.alive || game.player.respawnAt > 0 || game.player.waiting), // (1.4.1: not once you're out: it was offered again, to watch)
     opts: () => matchOpts,
     more: () => ({ paid: pay.due ? 0 : 1 }), room: () => (playing && game.online && game.net ? { code: game.net.roomName, nick: game.net.name } : null),
     news: () => { if (!playing) renderCarry(); },
@@ -344,7 +362,7 @@ async function boot() {
     if (found?.gaveUp) { $('menu-error').hidden = false; $('menu-error').textContent = 'That match kept stopping the game, so it was let go. A new one should be fine.'; }
     if (box.hidden) return;
     $('co-title').textContent = S ? (window.__ttSafe ? 'The game stopped, but your match is saved' : 'Your match is still here') : 'You were in an online room';
-    $('co-what').textContent = S ? sayIt(S, MODE_NAME[S.mode] || 'Match', MAP_SHORT[S.map] || S.map) : `Room "${Q.code}"`;
+    $('co-what').textContent = S ? sayIt(S, MODE_NAME[S.mode] || 'Match', MAP_SHORT[S.map] || MAPS[S.map]?.name.split(',')[0] || S.map) : `Room "${Q.code}"`;
     $('co-go').textContent = S ? 'Continue match' : 'Go back in';
   }
   $('co-no').addEventListener('click', () => { keeper.forget(); keeper.leftRoom(); renderCarry(); });
@@ -389,7 +407,7 @@ async function boot() {
   // time (foods still to pick are picked for you).
   const MAP_SHORT = { kitchen: 'Kitchen', backyard: 'Backyard', restaurant: 'Restaurant' };
   function renderQuick() {
-    $('quick-what').textContent = `${MODE_NAME[selMode]} · ${MAP_SHORT[mapId] || MAPS[mapId].name}${CREW[selMode] ? ` · ${crew[selMode] === 1 ? 'Just me' : selMode === 'crumb' ? `${crew[selMode]} players` : `${crew[selMode]} of you`}` : FIXED_TEAMS.has(selMode) ? '' : ` · ${TEAM_LABEL[teamSize]}`}`;
+    $('quick-what').textContent = `${MODE_NAME[selMode]} · ${selMode === 'crumb' ? (crumbMaps === 'mix' ? 'Mix of maps' : mapSet(crumbMaps).length > 1 ? `${mapSet(crumbMaps).length} maps` : MAPS[mapSet(crumbMaps)[0]].name.split(',')[0]) : MAP_SHORT[mapId] || MAPS[mapId].name}${CREW[selMode] ? ` · ${crew[selMode] === 1 ? 'Just me' : selMode === 'crumb' ? `${crew[selMode]} players` : `${crew[selMode]} of you`}` : FIXED_TEAMS.has(selMode) ? '' : ` · ${TEAM_LABEL[teamSize]}`}`;
   }
   const fillUp = (have, n) => [...have, ...[...FOOD_IDS].filter((id) => !have.includes(id)).sort(() => Math.random() - 0.5)].slice(0, n);
   $('quick').addEventListener('click', () => start({ mode: selMode, team: teamSize, myTeam: myTeamPick, potMenu: fillUp(potPick, 5), crew: crew[selMode], ...(ownFoods() ? { loadout: fillUp(chef.pick, chef.n), utensil: chefUtensil || null } : {}) }));
@@ -1031,13 +1049,14 @@ async function boot() {
     $('lo-count').textContent = left > 0 ? `${left} more to pick` : 'all set'; $('lo-chef-row').hidden = L !== chef;
     const head = L === chef ? `Pick ${L.n === 1 ? 'your food' : `${L.n} foods`}: ${L.n === 1 ? 'it never runs' : 'they never run'} out` : 'Pick 3 foods'; if ($('lo-foods-h').textContent !== head) $('lo-foods-h').textContent = head;
     const bots = rs.bots === 'off' ? 'no bots' : `${rs.bots[0].toUpperCase()}${rs.bots.slice(1)} bots`;
-    const mode = rs.mode === 'crumb' ? 'Last Crumb: 2 to 4 players, everyone for themselves, in short rounds; all of you get the same foods, and whoever loses a round picks an upgrade; three rounds win' : rs.mode === 'cake' ? 'Save the Cake: 1 to 4 of you against endless waves of hungry bugs; 1 to 4 foods that never run out, and upgrades after every wave' : rs.mode === 'chef' ? "Chef's Choice: bring 1 to 4 foods that never run out" : rs.mode === 'pots' ? 'Cooking Pot Wars: you start with a stack of each; guard your pot, smash theirs'
+    const mode = rs.mode === 'crumb' ? `Last Crumb: 2 to 4 players, everyone for themselves, in short rounds; whoever loses a round picks an upgrade; the first with ${rs.pts || 3} crumbs wins` : rs.mode === 'cake' ? 'Save the Cake: 1 to 4 of you against endless waves of hungry bugs; 1 to 4 foods that never run out, and upgrades after every wave' : rs.mode === 'chef' ? "Chef's Choice: bring 1 to 4 foods that never run out" : rs.mode === 'pots' ? 'Cooking Pot Wars: you start with a stack of each; guard your pot, smash theirs'
       : rs.mode === 'squads' ? 'Squads: two teams, the most team splats in 4 minutes wins; you respawn'
       : rs.mode === 'king' ? 'King of the Utensil: two Legendary utensils in the middle, no other utensils; the most splats in 4 minutes wins; you respawn'
       : rs.mode === 'rotten' ? 'Gone Rotten: the Rotten hunt everyone and whoever they catch joins them; the Fresh claim zones, two open at a time, and get into the fridge'
       : 'Classic: you start with a stack of each, and find more';
     const size = cleanSize(rs.team, rs.mode), lobby = net.inLobby(), few = CREW[rs.mode], crewed = few ? (rs.team > net.people().length ? rs.mode === 'crumb' ? (rs.bots === 'off' ? 'no bots' : `${rs.team} players, ${rs.bots} bots fill up`) : `${rs.team} in the crew, bots fill up` : few[1] < net.people().length ? `${few[1]} at a time, you take turns` : 'just you') : ''; // (1.6.1)
-    const room = rs.mode === '?' || rs.map === '?'
+    const room = rs.mode === 'crumb' ? `${lobby ? 'Next match: ' : ''}${rs.cmap === 'mix' ? 'a new map every round' : mapSet(rs.cmap).map((id) => MAPS[id].name.split(',')[0]).join(', ')} · ${crewed}. ${mode}.` // (2.0)
+      : rs.mode === '?' || rs.map === '?'
       ? few ? `${lobby ? 'Next match: ' : ''}a surprise map · ${crewed}. ${mode}.` : `${lobby ? 'Next match: ' : ''}${rs.map === '?' ? 'a surprise map' : MAPS[rs.map]?.name || 'The Grand Kitchen'} · ${rs.mode === '?' ? 'a surprise mode' : rs.mode === 'king' || rs.mode === 'rotten' ? MODE_NAME[rs.mode] : TEAM_LABEL[size]} · ${bots}.${rs.mode === '?' ? '' : ` ${mode}.`}`
       : few ? `${lobby ? 'Next match: ' : ''}${MAPS[rs.map]?.name || 'The Grand Kitchen'} · ${crewed}. ${mode}.` : `${lobby ? 'Next match: ' : ''}${MAPS[rs.map]?.name || 'The Grand Kitchen'}${rs.mode === 'king' || rs.mode === 'rotten' ? '' : ` · ${TEAM_LABEL[size]}`} · ${bots}. ${mode}.`;
     if ($('lo-room').innerHTML !== room) $('lo-room').innerHTML = room;
@@ -1046,7 +1065,7 @@ async function boot() {
     $('lo-utensils').parentElement.hidden = rs.mode === 'king'; // (King of the Utensil: only the Legendaries)
     $('lo-potmenu-row').hidden = rs.mode !== 'pots';
     let note;
-    if (lobby) note = net.ready ? 'You are ready: you drop in when the match starts.' : none ? 'Nothing to pick: everyone gets the same foods. Press Ready.' : 'Pick your foods and press Ready.';
+    if (lobby) note = net.ready ? 'You are ready: you drop in when the match starts.' : none ? 'Nothing to pick: everyone starts with the same foods. Press Ready.' : 'Pick your foods and press Ready.';
     else if (!R) note = 'Finding the room…';
     else if (game.player?.alive) note = 'You are in this round: a new pick counts from your next drop.';
     else if (game.joinableNow()) note = game.arena.cakeMode && game.arena.cake.wave > 1 ? `They're at wave ${game.arena.cake.wave}: press Ready to help. You get upgrades to catch up.` : 'A round is starting: press Ready to drop in now.';
@@ -1110,9 +1129,10 @@ async function boot() {
     map: { ...Object.fromEntries(VOTE_OPTIONS.map.filter((id) => id !== '?').map((id) => [id, MAPS[id]?.name.replace(/^The /, '') || id])), '?': '🎲 Surprise me' },
     team: { 1: 'Solo', 2: 'Duos', 3: 'Trios', 4: 'Quads' },
     bots: { off: 'No bots', easy: 'Easy', medium: 'Medium', hard: 'Hard' },
+    cmap: { mix: '🎲 Mix', ...Object.fromEntries(CRUMB_ALL.map((id) => [id, MAPS[id].name.replace(/^The /, '').split(',')[0]])) }, pts: { 3: '3', 5: '5', 7: '7', 10: '10', 15: '15' },
   };
   const CREW_LABEL = { 1: 'Just us', 2: '2', 3: '3', 4: '4' }; // (1.6.1: how big the crew is, in a mode for a few: bots fill it up)
-  const VOTE_TITLE = { mode: 'Mode', map: 'Map', team: 'Teams', bots: 'Bots' };
+  const VOTE_TITLE = { mode: 'Mode', map: 'Map', team: 'Teams', bots: 'Bots', cmap: 'Map', pts: 'Crumbs to win' };
   let chatShown = -1;
   function renderLobby() {
     const net = game.net;
@@ -1139,7 +1159,7 @@ async function boot() {
     }).join('');
     if ($('lo-players').innerHTML !== ph) $('lo-players').innerHTML = ph;
     const fixedTeams = FIXED_TEAMS.has(next.mode), few = CREW[next.mode]; // (1.3.2: no vote on teams there) (a surprise mode: the size you vote for, where it applies)
-    const vh = Object.keys(VOTE_OPTIONS).map((k) => [k, net.options(k)]).filter(([k, o]) => (k !== 'mode' || o.length > 1) && (k !== 'team' || !fixedTeams || few) && (k !== 'bots' || !few || next.mode === 'crumb')).map(([k, opts]) => `<div class="lo-vrow"><span>${few && k === 'team' ? (next.mode === 'crumb' ? 'Players' : 'Crew') : VOTE_TITLE[k]}</span><div>${opts.filter((o) => !few || k !== 'team' || o >= few[0]).map((o) => {
+    const vh = Object.keys(VOTE_OPTIONS).map((k) => [k, net.options(k)]).filter(([k, o]) => (k === 'cmap' || k === 'pts' ? next.mode === 'crumb' : k !== 'map' || next.mode !== 'crumb') && (k !== 'mode' || o.length > 1) && (k !== 'team' || !fixedTeams || few) && (k !== 'bots' || !few || next.mode === 'crumb')).map(([k, opts]) => `<div class="lo-vrow"><span>${few && k === 'team' ? (next.mode === 'crumb' ? 'Players' : 'Crew') : VOTE_TITLE[k]}</span><div>${opts.filter((o) => !few || k !== 'team' || o >= few[0]).map((o) => {
       const n = counts[k][o] || 0, off = k === 'team' && next.mode === 'pots' && o === 1;
       return `<button type="button" data-vk="${k}" data-vv="${o}" aria-pressed="${net.votes[k] === o}" class="${next[k] === o ? 'win' : ''}"${off ? ' disabled' : ''}>${few && k === 'team' ? CREW_LABEL[o] : VOTE_LABEL[k][o]}${n ? `<b>${n}</b>` : ''}</button>`;
     }).join('')}</div></div>`).join('');
@@ -1162,8 +1182,8 @@ async function boot() {
   $('lo-votes').addEventListener('click', (e) => {
     const b = e.target.closest('button[data-vk]'), net = game.net;
     if (!b || b.disabled || !net) return;
-    const k = b.dataset.vk, v = k === 'team' ? +b.dataset.vv : b.dataset.vv;
-    net.votes = { ...net.votes, [k]: net.votes[k] === v ? (k === 'team' ? 0 : '') : v }; // (press your vote again: no vote)
+    const k = b.dataset.vk, v = k === 'team' || k === 'pts' ? +b.dataset.vv : b.dataset.vv;
+    net.votes = { ...net.votes, [k]: net.votes[k] === v ? (k === 'team' || k === 'pts' ? 0 : '') : v }; // (press your vote again: no vote)
     renderLoadout();
   });
   $('lo-start').addEventListener('click', () => { const net = game.net; if (net?.isHost && net.inLobby()) { net.startReq = true; renderLoadout(); } });
@@ -1329,7 +1349,7 @@ async function boot() {
       const connect = async (name) => {
         if (gone()) throw Object.assign(new Error('went elsewhere'), { code: 'gone' });
         net = new Net(game); net.phrases = PHRASES; code = name;
-      await net.connect(lobby, name, nick, { map: mapId, mode: selMode, team: CREW[selMode] ? crew[selMode] : teamSize, bots: onlineBots, loadout: myFoods(stack), chefFoods: myFoods(chef), utensil: chefUtensil || null });
+      await net.connect(lobby, name, nick, { map: mapId, mode: selMode, team: CREW[selMode] ? crew[selMode] : teamSize, bots: onlineBots, cmap: crumbMaps, pts: crumbPts, loadout: myFoods(stack), chefFoods: myFoods(chef), utensil: chefUtensil || null });
       };
       if (pub) await findOpen(connect, OPEN[pub] ? pub : 'any'); else await connect(code);
       // (0.86) gave up waiting and went elsewhere (back to the menu, a match vs bots): don't pull them into the room now
@@ -1671,7 +1691,7 @@ async function boot() {
   const showTouch = () => { if (playing && input.isTouch && victory.hidden && pause.hidden && !game.highlights.playing && !game.spectator.active) touch.hidden = false; };
   game.onMatchEvent = (type, data) => {
     if (type === 'start' || type === 'joined') tips.newMatch(); // (0.89)
-    if (playing && (type === 'over' || type === 'playerDown')) keeper.forget(); // (1.2: nothing left to carry on with)
+    if (playing && (type === 'over' || (type === 'playerDown' && game.mode !== 'crumb'))) keeper.forget(); // (1.2: nothing left to carry on with)
     if (type === 'start') { pay.last = null; pay.rows = []; pay.due = !game.online; pay.kills = game.player?.kills || 0; $('end-coins').textContent = '+0'; $('end-receipt').textContent = ''; hideVictory(); if (game.online) sfx.play('ready', null, 0.7); showTouch(); modeButtons(); }
     if (type === 'joined') { pay.last = null; pay.rows = []; pay.due = true; pay.kills = game.player?.kills || 0; }
     if (type === 'cut') { // (1.3.8) online: the round stopped before its end (the host left): coins for what I did in it
@@ -1852,7 +1872,7 @@ async function boot() {
   renderer.render = (s, c) => { // (the match's scene drawn in lite shading when the tier says so, tiny things skipped)
     if (s !== scene) return render0(s, c);
     game.world.liteBatch?.(lite.level === 2); // (the plain scenery as one shape a square at the matte tiers: world.js)
-    game.world.stains?.see(c); // (0.98: only the stains in view: stainview.js)
+    game.world.rideStains?.see(c); game.world.stains?.see(c); // (0.98: only the stains in view: stainview.js)
     if (!lite.level && !lite.cullPx) return render0(s, c);
     lite.begin(s, c, renderer.getDrawingBufferSize(_dbs).y);
     try { render0(s, c); } finally { lite.end(s); }
@@ -2017,7 +2037,7 @@ async function boot() {
     game.fx.scale = (gfx.particles === 'auto' ? quality.particles : PARTICLES[gfx.particles]) * T.fx;
     // (0.94) the backyard keeps Medium's view on every tier: against its deep blue sky a shorter one cut the house and
     // the trees into white ghosts, and out there it saves next to nothing
-    const open = game.world.mapId === 'backyard', fog = open ? QUALITY.medium.fog : quality.fog.map((v) => v * T.view);
+    const open = game.world.mapId === 'backyard' || !!game.world.small, fog = open ? QUALITY.medium.fog : quality.fog.map((v) => v * T.view);
     camera.far = open ? QUALITY.medium.far : quality.far * T.view; camera.updateProjectionMatrix();
     [scene.fog.near, scene.fog.far] = fog;
     game.world.setAtmosphere(quality.name !== 'Low' && T.extras);

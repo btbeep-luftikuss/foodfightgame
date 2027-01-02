@@ -17,8 +17,9 @@ import { UTENSIL_BY_ID, utensilIcon } from './utensils.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const B = FLOOR_BOUNDS;
-const ASPECT = (B.maxZ - B.minZ) / (B.maxX - B.minX); // the minimap's height / width
+const ASPECT = (FLOOR_BOUNDS.maxZ - FLOOR_BOUNDS.minZ) / (FLOOR_BOUNDS.maxX - FLOOR_BOUNDS.minX); // the minimap's height / width
+let B = FLOOR_BOUNDS; // what the minimap shows: the whole room (2.0: on a small map just its table)
+const around = (w) => { const r = w.small?.soap?.[2]; if (!r) return FLOOR_BOUNDS; const [x, z] = w.small.soap, h = r + 1.5, k = h / ASPECT; return { minX: x - k, maxX: x + k, minZ: z - h, maxZ: z + h }; };
 const SNAP_TOP = 21; // the map picture shows what's below this height: floor, counters, the table
 const FLOOR_TINT = { kitchen: '#cbb497', backyard: '#5c9a3c', restaurant: '#8a5a36' }; // the floor on the map picture, as one flat colour
 const SHOT = { duel: [4.5, 11], chase: [3.5, 7], wide: [4, 8] }; // shortest and longest a shot runs (s)
@@ -509,7 +510,7 @@ export class Spectator {
   // the game canvas just before the frame and copied out at once, so it is never seen there.
   _snapshot() {
     const g = this.game, r = g.renderer, scene = g.scene, world = g.world;
-    this.mapWorld = world; this.mapLeaves = !!world.leaves?.on;
+    this.mapWorld = world; this.mapLeaves = !!world.leaves?.on; B = around(world);
     const out = document.createElement('canvas');
     let pictured = false;
     const hidden = [], buf = r.getDrawingBufferSize(new THREE.Vector2()), size = r.getSize(new THREE.Vector2()), pr = r.getPixelRatio();
@@ -528,7 +529,7 @@ export class Spectator {
       for (const o of scene.children) if (o !== world.scene && !o.isLight) hide(o); // (lights stay: 0.98)
       hide(world.tideMesh); hide(world.shaft); hide(world.motes);
       r.setRenderTarget(null); r.shadowMap.needsUpdate = false;
-      scene.background = new THREE.Color(FLOOR_TINT[world.mapId] || FLOOR_TINT.kitchen);
+      scene.background = new THREE.Color(world.small ? '#57476a' : FLOOR_TINT[world.mapId] || FLOOR_TINT.kitchen);
       r.setViewport(0, 0, w / pr, h / pr); r.setScissor(0, 0, w / pr, h / pr); r.setScissorTest(true);
       r.render(scene, cam);
       out.width = w; out.height = h;

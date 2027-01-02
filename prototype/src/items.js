@@ -62,7 +62,7 @@ export class Items {
     this.drawDist = 110; // metres: floor food further away isn't drawn
     const scene = game.scene;
 
-    this.setSpawners(game.world.spawnPoints);
+    this.setSpawners(game.world.spawnPoints, game.world.small?.food);
     this.gone = new Set(); // (online) keys of food someone took before it showed up here
     this.took = new Set(); // ... and of food my Titans took (if the host still says it's there, it missed that)
 
@@ -99,7 +99,8 @@ export class Items {
     this.fill = {};
   }
 
-  setSpawners(points) { this.spawners = points.map((p) => ({ pos: p.clone(), item: null, respawnAt: 0, gen: 0 })); }
+  // rules (2.0, the small maps): each spot's own { refill, only, tier, from, bots, id }.
+  setSpawners(points, rules = null) { this.spawners = points.map((p, i) => ({ pos: p.clone(), item: null, respawnAt: 0, gen: 0, rule: rules?.[i] || null })); }
 
   // Loose food, e.g. a banana that hit a wall or a splatted Titan's inventory (here only: see share).
   drop(id, count, pos, vel = null, spawner = null) {
@@ -173,7 +174,7 @@ export class Items {
     this._clear(s);
     s.gen++;
     if (mine) { s.tookAt = this.game.time; s.resent = false; }
-    s.respawnAt = this.game.time + (this.game.endless ? HEAL_RESPAWN : RESPAWN);
+    s.respawnAt = this.game.time + (s.rule?.refill || (this.game.endless ? HEAL_RESPAWN : RESPAWN));
   }
   _clear(s) {
     if (s.item) { const k = this.list.indexOf(s.item); if (k >= 0) this.list.splice(k, 1); }
@@ -182,8 +183,8 @@ export class Items {
   // What a food spot holds: online the same on every game (room, round, spot, refill number).
   _fill(i) {
     const g = this.game, s = this.spawners[i];
-    if (g.mode === 'crumb') return; // (1.7: none: just the one in the middle, brawl.js)
-    if (g.endless) { if (i % 3 === 0) s.item = this.drop('heal', HEAL_HP, s.pos, null, s); } // Chef's Choice: heal crosses on every third
+    if (g.mode === 'crumb') { const it = g.arena.crumb.spotFood(i, s); s.item = it && this.drop(it[0], it[1], s.pos, null, s); } // (2.0: brawl.js knows what may lie there)
+    else if (g.endless) { if (i % 3 === 0) s.item = this.drop('heal', HEAL_HP, s.pos, null, s); } // Chef's Choice: heal crosses on every third
     else {
       const roll = () => { const id = randomFoodId(); return [id, pickupAmmo(id)]; };
       const [id, n] = g.online ? withSeed(`${g.net.roomName}|${g.round.id}|${i}|${s.gen % 26}`, roll) : roll();
@@ -345,6 +346,7 @@ export class Items {
           const gy = groundHeight(it.pos.x, it.pos.z, it.pos.y + 0.6);
           if (it.pos.y <= gy) { it.pos.y = gy; it.vel = null; }
         }
+        if (it.pos.y < -12 && game.world.small) { this.list.splice(i, 1); continue; } // (2.0: off a small table it's gone)
       }
       it.visible = it.pos.distanceToSquared(cam) < this.drawDist * this.drawDist; // (0.53: nearer on a slow device's lower tiers)
       if (it.vel || now - it.born < 0.4) continue;

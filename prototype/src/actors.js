@@ -3,9 +3,9 @@
 import * as THREE from 'three';
 import {
   G, FLOOR_Y, STEP, clamp, rand, damp, angleLerp, forwardOf, rightOf,
-  groundHeight, resolveHorizontal,
+  groundHeight, resolveHorizontal, ceilingAbove,
 } from './core.js';
-import { FOODS, makeFoodMesh, BAT_T } from './foods.js';
+import { FOODS, makeFoodMesh, BAT_T, stackMax } from './foods.js';
 import { dress } from './skins.js';
 import { Utensils } from './utensils.js';
 import { makeUtensilMesh, utensilHold } from './utensil-models.js';
@@ -91,7 +91,7 @@ export class Actor {
     this.thrT = 9; this.thrId = null; this.lastArm = 0; this.useT = 9; this.flipT = 9; this.slipT = 9; this.panUntil = -99; this.launchT = 9; this.winT = -1; this.blast = false; this.wasVy = 99; this.turnK = 0; this.wasYaw = 0; this.hipYaw = 0; this.back = false; this.tiltX = 0; this.tiltZ = 0; this.flipA = 0; this.pivK = 0;
     this.placement = 0; this.altReadyAt = {}; this.speedBoostUntil = 0; this.shieldBrokenUntil = 0;
     Utensils.emptyKit(this); this.uRel = null; this.chargeLen = 0; this.releaseQueued = false;
-    this.tdash = null; this.smash = null; this.channel = null; this.extVel.set(0, 0, 0); this.tpAim = null; // ultimate alts (abilities.js)
+    this.tdash = null; this.smash = null; this.channel = null; this.extVel.set(0, 0, 0); this.ride = null; this.tpAim = null; // ultimate alts (abilities.js)
     this.padUntil = 0; // flying a launch pad's arc
     this.launchedAt = -99; this.launchedUntil = -99; this.launchedFood = null; this.comboAt = -99; // (0.95) sent flying by a blast; the last combo on them (combat.js)
     this.squashAt = -9; // (0.95) a solid hit squashed them
@@ -346,14 +346,15 @@ export class Actor {
 
   // ------------------------------------------------------------------ inventory
   give(id, count) {
-    const max = FOODS[id].maxStack;
+    const max = stackMax(id, this.game);
     let left = count;
     for (const s of this.inv) {
       if (s && s.id === id && s.inf) { left = 0; break; } // Chef's Choice: bottomless already
       if (s && s.id === id && s.count < max) { const k = Math.min(left, max - s.count); s.count += k; left -= k; }
       if (!left) break;
     }
-    for (let i = 0; i < 5 && left > 0; i++) {
+    const full = max < FOODS[id].maxStack && this.inv.some((s) => s && s.id === id); // (there: one pocket for each food)
+    for (let i = 0; i < 5 && left > 0 && !full; i++) {
       if (!this.inv[i]) {
         const k = Math.min(left, max);
         this.inv[i] = { id, count: k };
@@ -511,6 +512,10 @@ export class Actor {
       if ((F.left -= dt) <= 0 || this.onGround) this.padFix = null;
     }
     // (0.31) falling fast, a step can pass right through a ledge's top: land on it, don't get shoved off its side
+    if (W.small && this.pos.y > prevY) { // (2.0) under a roof or a bridge a jump ends at it (the head used to go in, and you were shoved out sideways)
+      const lid = ceilingAbove(this.pos.x, this.pos.z, prevY, HEIGHT, RADIUS * 0.7) - HEIGHT;
+      if (this.pos.y > lid) { this.pos.y = Math.max(prevY, lid); this.vel.y = Math.min(0, this.vel.y); }
+    }
     const past = W.leaves?.on && now < this.padUntil && this.vel.y > 0; if (past) W.leaves.past(true); // (1.9.2)
     const n = resolveHorizontal(this.pos, RADIUS, HEIGHT, STEP + Math.max(0, prevY - this.pos.y));
     if (n) {

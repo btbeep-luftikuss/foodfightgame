@@ -122,7 +122,7 @@ export class Highlights {
     // (0.50) every puddle, rink and patch on the floor (soda, ice, melted cheese, a Juice Ball's...)
     const S = game.surface, addZone = S._addZone.bind(S);
     S._addZone = (x, y, z, r, look, now, duration) => {
-      if (this.rec && !this.playing?.emitting) this.events.push({ t: game.time, pud: look, x, y, z, r, end: game.time + duration });
+      if (this.rec && !this.playing?.emitting) { const m = S._rides(x, y, z); this.events.push({ t: game.time, pud: look, x, y, z, r, end: game.time + duration, on: m ? [m.x, m.z] : null }); } // (2.0: on: where on a floor that moves)
       return addZone(x, y, z, r, look, now, duration);
     };
   }
@@ -167,6 +167,8 @@ export class Highlights {
     this.sampleAt = 0; this.pruneAt = g.time + 1; this.lastStep = g.time;
   }
   stopRecording() { this.on = false; }
+  // (2.0) Another table for the next round (Last Crumb): the plays on the last one can't be shown here.
+  newPlace() { if (!this.on || this.playing) return; this.frames = []; this.events = []; this.moments = []; this.lastHit.clear(); this.pending = null; }
 
   // Every simulation step (30 a second): each flight path, then dodges; a frame 15 times a second.
   step() {
@@ -221,7 +223,7 @@ export class Highlights {
       // (0.50) its whole shape (a Rolling Pin flattens it into a disc) and its utensil's coat
       proj.push([p.hl.id, p.food, m.position.x, m.position.y, m.position.z, m.rotation.x, m.rotation.y, m.rotation.z, m.userData.inner?.rotation.x || 0, m.scale.x, m.scale.y, m.scale.z, p.hl.u]);
     }
-    this.frames.push({ t, a: buf, p: proj, tide: [g.tide.x, g.tide.z, g.tide.r] });
+    this.frames.push({ t, a: buf, p: proj, tide: [g.tide.x, g.tide.z, g.tide.r], gim: g.world.gim?.run ? [g.world.gim.run, g.world.gim.t] : null }); // (2.0: gim: a small table's gimmick: its round, and how far into it)
     if (t >= this.pruneAt) this._prune();
   }
 
@@ -593,7 +595,7 @@ class Reel {
     this.saved = {
       time: g.time, fovKick: g.fovKick, fov: g.camera.fov,
       camPos: g.camera.position.clone(), camQ: g.camera.quaternion.clone(),
-      tide: [g.tide.x, g.tide.z, g.tide.r],
+      tide: [g.tide.x, g.tide.z, g.tide.r], gim: g.world.gim?.run ? [g.world.gim.t, g.world.gim.run] : null,
       actors: this._grab(),
       projVis: this.g.projectiles.list.map((p) => [p, p.mesh.visible]),
       hud: !g.hud.el.hidden,
@@ -613,7 +615,7 @@ class Reel {
   _pose() {
     const g = this.g;
     this.posed = {
-      time: g.time, actors: this._grab(),
+      time: g.time, actors: this._grab(), gim: g.world.gim?.run ? [g.world.gim.t, g.world.gim.run] : null,
       proj: g.projectiles.list.map((p) => [p, p.mesh.visible]),
       others: g.actors.filter((a) => !this.hl.idx.has(a)).map((a) => [a, a.root.visible]),
     };
@@ -638,7 +640,7 @@ class Reel {
     this._showWorld(s.world);
     for (const [a, v] of s.others) a.root.visible = v;
     g.time = s.time;
-    g.world.setTide(g.tide.x, g.tide.z, g.tide.r);
+    g.world.setTide(g.tide.x, g.tide.z, g.tide.r); if (s.gim) g.world.gim?.show(...s.gim);
   }
   // (0.50) The live match's utensil zones and puddles, hidden while the replay shows its own.
   _hideWorld() {
@@ -690,7 +692,7 @@ class Reel {
     this._showWorld(s.world);
     g.time = s.time; g.fovKick = s.fovKick;
     g.camera.position.copy(s.camPos); g.camera.quaternion.copy(s.camQ); g.camera.fov = s.fov; g.camera.updateProjectionMatrix();
-    g.world.setTide(...s.tide);
+    g.world.setTide(...s.tide); if (s.gim) g.world.gim?.show(...s.gim);
     g.fx.clear(); g.fx.film(null); g.world.film(null);
     g.hud.show(s.hud);
   }
@@ -1314,7 +1316,7 @@ class Reel {
         let z = this.pg.get(e);
         if (!on) { if (z) { S.dropPuddle(z); this.pg.delete(e); } continue; }
         if (!z) { z = S.puddle(e.x, e.y, e.z, e.r, e.pud, e.t, e.end - e.t); this.pg.set(e, z); }
-        S.posePuddle(z, t);
+        S.posePuddle(z, t); if (e.on && z.mesh && g.world.gim?.unframe) { g.world.gim.unframe(e.on[0], e.on[1], _u); z.mesh.position.x = _u.x; z.mesh.position.z = _u.z; }
       }
     }
     for (const a of shown) if (!this.streams.has(a)) this._endStream(a); // (0.54: a replayed stream that stopped)
@@ -1410,6 +1412,7 @@ class Reel {
       this._coat(m, step);
     }
     for (const [pid, m] of this.ghosts) if (!seen.has(pid)) { this._drop(m); this.ghosts.delete(pid); }
+    if (F.gim) { const A = F.gim, B = N.gim; g.world.gim?.show(B && B[0] === A[0] && B[1] > A[1] ? lerp(A[1], B[1], k) : A[1], A[0]); } // (2.0: the turning table, the belt, the toast, as they were)
     this._world(t, step);
     g.world.setTide(lerp(F.tide[0], N.tide[0], k), lerp(F.tide[1], N.tide[1], k), lerp(F.tide[2], N.tide[2], k));
     // animate at the speed of play (slow motion slows the Titans too)

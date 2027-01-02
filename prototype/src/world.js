@@ -4,6 +4,8 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { G, COUNTER, FLOOR_Y, addBox, addCyl, clearColliders, groundHeight, rand, clamp, withSeed, table } from './core.js';
 import { Stains, setSoap } from './stains.js';
+import { DATA } from './crumb/data.js';
+import { buildCrumb } from './crumb/build.js';
 import { makeEnv, weld as indexed, cloneMat, bakeAO, contactShadows, detailed, juicy, ramp, rbox as softBox } from './look.js';
 import { buildBackyard, BACKYARD_REGIONS } from './map-backyard.js';
 import { buildTestWorld, TEST_REGIONS } from './map-test.js';
@@ -740,10 +742,11 @@ export const MAPS = table({
   kitchen: { name: 'The Grand Kitchen', blurb: 'Counters, a sink and stove, a dining table to hide under and a floor the size of a town.' },
   backyard: { name: 'The Backyard BBQ', blurb: 'A picnic table on the lawn, a smoking grill, a cooler, a kiddie pool and a picnic spread under the open sky.' },
   restaurant: { name: 'Chez Titan, the Restaurant', blurb: 'A candle-lit restaurant: a long buffet with a cake to climb, the bar and its stools, a sizzling kitchen pass, booths, round tables and a grand piano on the stage.' },
+  ...Object.fromEntries(Object.entries(DATA).map(([id, d]) => [id, { name: d.name, blurb: d.line, crumb: true }])), // (2.0: Last Crumb only)
   test: { name: 'The Test World', blurb: 'A huge white box to try things in: spawn dummies, walls and anything else.', hidden: true }, // (0.55: Test World only)
 });
 
-const _gone = new THREE.Matrix4().makeScale(0, 0, 0);
+const _gone = new THREE.Matrix4().makeScale(0, 0, 0), _ride = new THREE.Vector3(), NO_TOMATO = { alive: true, growT: 1, flash: 0 };
 export class World {
   constructor(scene, renderer, quality, mapId = 'kitchen') {
     // Everything the map builds goes into one group, so a map can be taken down and another built.
@@ -769,7 +772,8 @@ export class World {
     contactShadows(this.scene);
     this._mergeStatic();
     // food stains on every surface (built after all colliders exist)
-    this.stains = new Stains(this.scene, this.quality, { minX: -245, maxX: 245, minZ: -178, maxZ: 170, floorY: F, wallTop: F + 110 });
+    this.stains = new Stains(this.scene, this.quality);
+    if (this.riding) this.rideStains = new Stains(this.riding, this.quality, 60000);
   }
 
   // (0.94) What each piece stands on, as a plain outline: a box with rounded edges stands on its four corners. The
@@ -806,6 +810,9 @@ export class World {
     if (this.mapId === 'backyard') {
       this.regions = BACKYARD_REGIONS; this.playerRegion = 'table';
       buildBackyard(this);
+    } else if (MAPS[this.mapId].crumb) { // (2.0: the small maps of Last Crumb: src/crumb)
+      buildCrumb(this);
+      this.camBox = { minX: -75, maxX: 75, minZ: -75, maxZ: 75, maxY: 52 }; return;
     } else if (this.mapId === 'test') {
       this.regions = TEST_REGIONS; this.playerRegion = 'floor';
       buildTestWorld(this);
@@ -2172,8 +2179,12 @@ export class World {
   }
 
   // ------------------------------------------------------------------ food stains (see stains.js)
-  paintSplat(x, y, z, radius, kind) { this.stains?.paint(x, y, z, radius, kind); }
-  clearSplats() { this.stains?.clear(); }
+  // (2.0: what turns has stains of its own, which turn with it: rideStains, at home in its group)
+  paintSplat(x, y, z, radius, kind) {
+    this.stains?.paint(x, y, z, radius, kind); const R = this.rideStains; if (!R) return;
+    const p = R.scene.worldToLocal(_ride.set(x, y, z)); R.paint(p.x, p.y, p.z, radius, kind);
+  }
+  clearSplats() { this.stains?.clear(); this.rideStains?.clear(); }
 
   // ------------------------------------------------------------------ optimisation: merge static scenery
   _countMeshes() { let n = 0; this.scene.traverse((o) => { if (o.isMesh) n++; }); return n; }
@@ -2385,7 +2396,7 @@ export class World {
       this._padArrow(PM.arrow, p, i);
     });
     for (const k in PM) PM[k].instanceMatrix.needsUpdate = true;
-    const L = this.landmark;
+    const L = this.landmark || NO_TOMATO; // (2.0: the small maps have none)
     if (!L.alive && now >= L.regrowAt) { L.alive = true; L.hp = L.maxHp; L.group.visible = true; L.growT = 0; }
     if (L.alive && L.growT < 1) {
       L.growT = Math.min(1, L.growT + dt / 3);
@@ -2395,17 +2406,19 @@ export class World {
       if (L.growT >= 1) this.shadowDirty = true;
     }
     L.flash = Math.max(0, L.flash - dt * 4);
-    L.body.material.emissive.setRGB(L.flash * 0.6, L.flash * 0.1, 0);
+    L.body?.material.emissive.setRGB(L.flash * 0.6, L.flash * 0.1, 0);
     this.tideMesh.material.uniforms.uTime.value = now;
     if (this.motes) { this.motes.rotation.y = Math.sin(now * 0.05) * 0.02; this.motes.position.y = Math.sin(now * 0.3) * 0.8; }
-    this.stains.update(dt);
+    this.stains.update(dt); this.rideStains?.update(dt);
   }
 
   resetRound() {
     this.clearSplats();
     const L = this.landmark;
-    Object.assign(L, { alive: true, hp: L.maxHp, growT: 1 });
-    L.group.visible = true; L.group.scale.setScalar(1); L.group.position.y = L.y; L.collider.enabled = true;
+    if (L) {
+      Object.assign(L, { alive: true, hp: L.maxHp, growT: 1 });
+      L.group.visible = true; L.group.scale.setScalar(1); L.group.position.y = L.y; L.collider.enabled = true;
+    }
     for (const h of this.honeys) h.cap = h.max;
     for (const b of this.burners) b.state = 'off';
     this.clock = 0;
@@ -2440,3 +2453,4 @@ export class World {
     return best ? { h: best, d: bd } : null;
   }
 }
+export { block, wire, handle, ball, post, panel, shape, rbox, leafGeo, orangeGeo, appleGeo, stalkGeo }; // (2.0: the small maps build with them too: crumb/)

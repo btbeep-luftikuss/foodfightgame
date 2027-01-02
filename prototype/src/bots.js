@@ -4,12 +4,13 @@ import * as THREE from 'three';
 import {
   G, FLOOR_Y, FLOOR_BOUNDS, clamp, rand, pick, yawOf, forwardOf, hasLineOfSight, solveLob, groundHeight, raycastWorld, table,
 } from './core.js';
-import { FOODS } from './foods.js';
+import { FOODS, stackMax } from './foods.js';
 import { MAX_HP } from './actors.js';
 import { isLegendary } from './utensils.js';
 import { BAL } from './legendary.js';
 import { nextCircle, RING } from './lunchbox.js';
 import { NavGrid, NAV_JUMP, WALK, JUMP, JUMP2, DROP } from './nav.js';
+import { covered } from './crumb/base.js';
 
 // (0.54) Where a bot wants to be with a Legendary in hand (min, max metres), and how far it fires it.
 const LEG_RANGE = { 'gold-torch': [3, 9, 11], 'gold-blender': [8, 26, 33], 'gold-mitt': [10, 50, 90] };
@@ -37,6 +38,7 @@ export const BOT_LEVELS = table({
 });
 
 // (0.95) Something to throw? (a leftover peel is only a trap: a bot with one used to count itself armed)
+const NO_MARK = new Set(['peel', 'cheese', 'jelly', 'watermelon', 'pineapple']); // (2.0: not spent on a switch)
 const armed = (a) => a.inv.some((s) => s && s.id !== 'peel');
 const foodsOf = (a) => a.inv.reduce((n, s) => n + (s && s.id !== 'peel' ? 1 : 0), 0);
 // (0.95) A habit each, for the whole match (dealt out evenly, kept through a respawn): the Brawler fights close
@@ -105,7 +107,7 @@ export class BotBrain {
     // choose target: whoever hit me recently, else the nearest visible enemy
     let best = null, bestD = this.lv.sight;
     const eye = a.headPos(_v);
-    const king = g.arena?.king, was = this.goalKind, wasGoal = this.goal;
+    const king = g.arena?.king, was = this.goalKind, wasGoal = this.goal, small = g.world.small;
     for (const o of g.actors) {
       if (o === a || !o.alive || g.teammates(a, o)) continue;
       if (now < (o.spawnShieldUntil || 0) && o.pos.distanceToSquared(a.pos) > 64) continue; // (0.98: just back in: nothing hurts them yet)
@@ -113,7 +115,7 @@ export class BotBrain {
       const d = o.pos.distanceTo(a.pos);
       const bias = (o === a.lastHitBy && now - a.lastHitAt < 4 ? 15 : 0) + (king && g.arena.held(o).length ? 20 : 0) + (g.utensils.goldBox?.holder === o ? 25 : 0)
         + (1 - o.hp / o.maxHp) * 6 + (o === this.target ? 3 : 0) + (o.isFrozen() || now < o.trippedUntil ? 5 : 0) + (g.teamSize > 1 && this._mates(o, now) ? 8 : 0); // (0.98: finish who's nearly out, stay on who I'm on, jump on who's down, and fight whoever my team fights) // (King of the Utensil: go for whoever holds a Legendary; 0.95: stop whoever is opening the Golden Lunchbox)
-      if (d - bias < bestD && hasLineOfSight(eye, o.headPos(_w))) { best = o; bestD = d - bias; }
+      if (d - bias < bestD && hasLineOfSight(eye, o.headPos(_w)) && !(small && covered(g.world, eye, _w))) { best = o; bestD = d - bias; } // (2.0: nobody sees through cress or a curtain)
     }
     if (best) bestD = best.pos.distanceTo(a.pos); // (0.98: how far they really are)
     const pressD = best && best === a.lastHitBy && now - a.lastHitAt < 3 ? bestD - 12 : bestD; // (... and how close it feels while they're hitting me: no time to eat or shop)
@@ -144,14 +146,14 @@ export class BotBrain {
       const it = !food ? this._nearestItem(40, safe) : null;
       if (it) { this.goal = it.pos; this.goalKind = 'item'; }
       else if (allHigh) { this.goal = new THREE.Vector3(safe.x, zoneY, safe.z); this.goalKind = 'tideUp'; } // (0.88: the way finds the pad)
-      else { this.goal = new THREE.Vector3(safe.x, a.pos.y, safe.z); this.goalKind = 'tide'; } // may mean jumping off a counter
+      else { this.goal = new THREE.Vector3(safe.x, small ? 0 : a.pos.y, safe.z); this.goalKind = 'tide'; } // may mean jumping off a counter
     } else if (!gold && this._retreat(now, threat, bestD, tide)) {
       this.goal = this.fleeGoal; this.goalKind = 'retreat';
     } else if (g.endless && a.hp < a.maxHp * 0.6 && (!this.target || pressD > 14) && this._nearestItem(90)) {
       this.goal = this._nearestItem(90).pos; this.goalKind = 'item'; // hurt: go get a heal cross
     } else if (food && this._wantsBox(tide)) { // (0.95) the Golden Lunchbox
       this.goal = g.utensils.goldBox.pos; this.goalKind = 'box';
-    } else if (!gold && g.mode === 'classic' && a.hp < a.maxHp - 20 && (!this.target || pressD > 11) && (heal = this._nearestItem(a.hp < a.maxHp * 0.6 ? 38 : 15, null, 'heal'))) {
+    } else if (!gold && (g.mode === 'classic' || small) && a.hp < a.maxHp - 20 && (!this.target || pressD > 11) && (heal = this._nearestItem(a.hp < a.maxHp * 0.6 ? 38 : 15, null, 'heal'))) {
       this.goal = heal.pos; this.goalKind = 'item'; // (1.3.6) a green cross a splatted Titan left
     } else if (food && !gold && a.hp < a.maxHp * 0.75 && (!threat || pressD > 18) && this._mend(now)) { // (0.95: hurt and left alone: honey or a banana first)
     } else if (!food || (!gold && !threat && foodsOf(a) < 3) || (threat && pressD > (scav ? 9 : 12) && foodsOf(a) < (scav ? 3 : 2))) {
@@ -226,6 +228,7 @@ export class BotBrain {
       this.goal = new THREE.Vector3(hn.h.x, hn.h.y, hn.h.z); this.goalKind = 'honey';
     }
 
+    if (small) { if (this.mark && now > this.markBy) this.mark = null; g.world.gim?.think(this, now, bestD); } // (2.0: the map's gimmick: somewhere to go, or a switch to hit)
     // heal with a banana when hurt and not under pressure
     const bananaSlot = a.inv.findIndex((s) => s && s.id === 'banana');
     if (a.hp < a.maxHp * 0.7 && bananaSlot >= 0 && !a.eat && !this.leap && (!this.target || pressD > (this.goalKind === 'retreat' ? 10 : 13)) && !g.endless) {
@@ -275,7 +278,7 @@ export class BotBrain {
     } else if (this.stuckT > 0.75) {
       this.stuckT = 0;
       const P = this.path, nx = P && P[this.pathI];
-      if (nx && nx.how === WALK && g.world.nav) { // (0.88) the way is blocked there (a thin wall the map missed): mark it, find another
+      if (nx && nx.how === WALK && g.world.nav && !g.world.gim?.frame?.(a.pos.x, a.pos.y, a.pos.z, _q)) { // (0.88) the way is blocked there (a thin wall the map missed): mark it, find another
         g.world.nav.block(this.pathI > 0 ? P[this.pathI - 1].node : P.start, nx.node);
         this.path = null; this.planAt = -9;
       } else {
@@ -475,6 +478,7 @@ export class BotBrain {
     for (const t of g.items.traps) if (t.owner !== a) add(t, t.pos, 1.4);
     for (const z of g.spikes) if (z.owner !== a) add(z, z.pos, z.r);
     for (const z of g.utensils.zones) if (z.owner !== a) add(z, z.pos, z.r);
+    for (const z of g.world.gim?.danger() || []) if (flatD(z, a.pos) < z.r + 6) H.push(z); // (2.0)
   }
   // Round them: the way bends past each one, never stops, and gives up on it after a while (so nobody stands waiting by a peel).
   _round(mv, now, dt) {
@@ -570,7 +574,7 @@ export class BotBrain {
     // the waypoints already reached (on their level; a spot on a pad isn't "reached": the pad flings you)
     while (this.pathI < P.length) {
       const w = P[this.pathI], dx = w.x - a.pos.x, dz = w.z - a.pos.z;
-      if (nav.pad[w.node] < 0 && dx * dx + dz * dz < 2.2 && Math.abs(w.y - a.pos.y) < 1.4) this.pathI++;
+      if (nav.pad[w.node] < 0 && dx * dx + dz * dz < (W.small ? 0.7 : 2.2) && Math.abs(w.y - a.pos.y) < 1.4) this.pathI++;
       else if (this.haz.length && w.how === WALK && P[this.pathI + 1]?.how === WALK && dx * dx + dz * dz < 20 && this.haz.some((h) => Math.hypot(h.x - w.x, h.z - w.z) < h.r + 0.55)) this.pathI++; // (0.98: that spot is in a trap: on to the next)
       else break;
     }
@@ -598,7 +602,8 @@ export class BotBrain {
         _w.set(a.pos.x, a.pos.y + 1.85, a.pos.z); if (clear && raycastWorld(_w, _q, len) < len) clear = false; // (0.95: and the head: a mug's handle is open at chest height)
         if (!clear) break;
         let flat = true; // (and no hole or step in between)
-        for (const f of [0.33, 0.66]) if (Math.abs(groundHeight(a.pos.x + _q.x * len * f, a.pos.z + _q.z * len * f, a.pos.y + 0.6) - a.pos.y) > 0.7) { flat = false; break; }
+        if (W.small) { for (let s = 0.5; s < len && flat; s += 0.5) for (const sd of [-1.2, 1.2]) if (groundHeight(a.pos.x + _q.x * s + _r.x * sd, a.pos.z + _q.z * s + _r.z * sd, a.pos.y + 0.6, 0.6, 0) < a.pos.y - 0.7) { flat = false; break; } } // (2.0: along an edge: all the way, both feet)
+        else for (const f of [0.33, 0.66]) if (Math.abs(groundHeight(a.pos.x + _q.x * len * f, a.pos.z + _q.z * len * f, a.pos.y + 0.6) - a.pos.y) > 0.7) { flat = false; break; }
         if (!flat) break;
         k = j;
       }
@@ -691,7 +696,7 @@ export class BotBrain {
     const ok = (x, z) => (!T || Math.hypot(x - T.x, z - T.z) < T.r - 4) && (x - a.pos.x) * ax + (z - a.pos.z) * az > -0.35 * Math.hypot(x - a.pos.x, z - a.pos.z); // (in the circle, and not back through them)
     const hn = g.world.nearestHoney(a.pos);
     if (hn && a.glaze < 60 && hn.h.cap > 30 && hn.d < 40 && ok(hn.h.x, hn.h.z)) return _r.set(hn.h.x, hn.h.y, hn.h.z);
-    if (g.endless || g.mode === 'classic') { const it = this._nearestItem(30, null, 'heal'); if (it && ok(it.pos.x, it.pos.z)) return _r.copy(it.pos); } // (1.3.6)
+    if (g.endless || g.mode === 'classic' || g.world.small) { const it = this._nearestItem(30, null, 'heal'); if (it && ok(it.pos.x, it.pos.z)) return _r.copy(it.pos); } // (1.3.6)
     if (!g.endless && !a.inv.some((s) => s && s.id === 'banana')) { const it = this._nearestItem(30, null, 'banana'); if (it && ok(it.pos.x, it.pos.z)) return _r.copy(it.pos); }
     let best = -9; // cover: somewhere on this level they can't see, the more away from them the better
     const eye = t.headPos(_w), B = FLOOR_BOUNDS;
@@ -748,6 +753,7 @@ export class BotBrain {
     const foe = this.target?.alive && this.game.state !== 'drop' ? this.target : null;
     for (const it of this.game.items.pickables()) {
       if (only ? it.id !== only : it.id === 'heal' && !this.game.endless) continue; // (1.3.6: Classic: a green cross is no food)
+      if (it.spawner?.rule?.bots === 0 || (it.spawner?.rule?.move && !it.slid && this.skill < 0.42) || it.pos.y < -2) continue; // (2.0: a spot they can't get to, or that moves too fast for them)
       if (Math.abs(it.pos.y - a.pos.y) > (this.game.world.nav ? 8 : 3)) continue; // (0.88: up a jump or two: the way there jumps)
       if (insideTide && Math.hypot(it.pos.x - insideTide.x, it.pos.z - insideTide.z) > insideTide.r) continue;
       if (T && Math.hypot(it.pos.x - T.x, it.pos.z - T.z) > T.r - 2) continue; // (0.95: not out in the soap)
@@ -756,7 +762,7 @@ export class BotBrain {
       if (it === this.wantItem) d *= 0.75; // (0.98: not from one to the other and back)
       if (foe && !only) { const e = flatD(it.pos, foe.pos); if (e < 9 && e < flatD(a.pos, foe.pos)) d += (9 - e) * 2; } // (0.98: nor right past whoever is after me)
       if (d >= bd) continue;
-      const wants = it.id === 'heal' ? a.hp < a.maxHp : a.inv.some((s) => !s || (s.id === it.id && s.count < FOODS[it.id].maxStack));
+      const wants = it.id === 'heal' ? a.hp < a.maxHp : (a.inv.some((s) => !s) && !(this.game.arena?.crumbMode && a.inv.some((s) => s?.id === it.id))) || a.inv.some((s) => s && s.id === it.id && s.count < stackMax(it.id, this.game));
       if (wants) { bd = d; best = it; }
     }
     if (!only) this.wantItem = best;
@@ -855,7 +861,7 @@ export class BotBrain {
     // Don't walk off a counter or the table unless the goal (or the target) is down there.
     if (a.onGround && a.pos.y > FLOOR_Y + 2 && mv.lengthSq() > 1e-4) {
       const wantDown = this.navDown || (!this.onPath && (this.goalKind === 'tide' || (this.goal && this.goal.y < a.pos.y - 3))) || (t && t.pos.y < a.pos.y - 3 && !this.goal);
-      if (!wantDown) {
+      if (!wantDown && !g.world.small) {
         _w.copy(mv).normalize();
         const gh = groundHeight(a.pos.x + _w.x * 3, a.pos.z + _w.z * 3, a.pos.y + 0.6);
         if (a.pos.y - gh > 3) { mv.set(-_w.x, 0, -_w.z).add(_q.set(-_w.z * this.strafeDir, 0, _w.x * this.strafeDir)); }
@@ -863,6 +869,9 @@ export class BotBrain {
     }
     if (this._waits()) { const w = now * 1.6 + this.errPhase, r = this.goalKind === 'box' ? 2.05 : 1.4; mv.set(this.goal.x + Math.cos(w) * r - a.pos.x, 0, this.goal.z + Math.sin(w) * r - a.pos.z); if (mv.lengthSq() < 0.15) mv.set(0, 0, 0); it.sprint = false; } // (0.95: in cover, or in the honey: pacing about)
     if (this.leap) this._leapStep(now, t, it, mv); else this._round(mv, now, dt); // (0.98)
+    g.world.gim?.steer?.(this, mv, it); // (2.0: round the dishes that ride by)
+    if (g.world.gim?.wait(this)) { mv.set(0, 0, 0); it.jump = it.dodge = false; this.pendingJump = this.pendingDodge = false; } // (2.0: standing on something that's about to go off)
+    if (g.world.small && !a.gliding && now >= a.padUntil) { if (!a.onGround) this._catchOn(now, it, mv); else if (!this.onPath || now < this.unstickUntil) this._mind(mv, it); else this._sure(mv); } // (2.0: down there is out of the round)
     for (const b of g.world.burners) {
       if (b.state === 'off' || Math.abs(a.pos.y - b.y) > 2) continue;
       _w.set(a.pos.x - b.x, 0, a.pos.z - b.z);
@@ -901,7 +910,8 @@ export class BotBrain {
       const d = from.distanceTo(_aim), sees = hasLineOfSight(from, _q.copy(t.pos).setY(t.pos.y + 1));
       if (stream) it.primary = d <= R[2] && (sees || a.utensil === 'gold-torch' && d < 6) && !(a.utensil === 'gold-blender' && now < (this.beamFrom || 0));
       else if (d <= R[2] && sees && now > this.nextShotAt && now >= a.recoverUntil && !a.charging) { it.primary = !a.primaryPrev; this.nextShotAt = now + 0.3; }
-    } else if (t && food && calm && !(slot.id === 'watermelon' && now < this.slamBy) && a.canControl()) {
+    } else if (this.mark && food && calm && slot.id !== 'peel' && a.canControl()) this._hitMark(now, it, food, slot);
+    else if (t && food && calm && !(slot.id === 'watermelon' && now < this.slamBy) && a.canControl()) {
       const from = a.handPos(_w);
       _aim.copy(t.pos).setY(t.pos.y + (food.profile === 'line' ? 1.0 : 0.8)); if (t.isBug) t.center(_aim); // (1.6)
       const d = from.distanceTo(_aim);
@@ -978,6 +988,53 @@ export class BotBrain {
     // dash to cover long distances quickly
     if (this.goal && !it.dodge && a.onGround && Math.hypot(this.goal.x - a.pos.x, this.goal.z - a.pos.z) > 25 && Math.random() < dt * 0.9) it.dodge = true;
     if (it.dodge && this.haz.length && this._intoTrap(it.moveX, it.moveZ)) it.dodge = false; // (0.98: not onto a peel I know of)
+    if (it.jump && g.world.small && a.onGround && Math.hypot(a.vel.x, a.vel.z) > 9.5) it.jump = false; // (2.0: shoved along: a hop would only carry it on)
+    if (it.dodge && g.world.small) { const l = Math.hypot(it.moveX, it.moveZ) || 1; if (this.saveDash !== now) for (const d of a.onGround && !it.jump ? [2.5, 5, 7.5, 10] : [3, 6, 9, 12, 15]) if (groundHeight(a.pos.x + it.moveX / l * d, a.pos.z + it.moveZ / l * d, a.pos.y + 0.6) < -3) it.dodge = false; } // (2.0: nor over the edge)
     return it;
+  }
+  // (2.0) A small table, and nowhere planned to go: turn along the edge in time, and don't hop about right beside it.
+  _mind(mv, it) {
+    const a = this.a; if (mv.lengthSq() < 1e-4) return; const l = Math.hypot(mv.x, mv.z), ux = mv.x / l, uz = mv.z / l, far = 1.3 + Math.hypot(a.vel.x, a.vel.z) * 0.22;
+    const deep = (x, z, d) => groundHeight(a.pos.x + x * d, a.pos.z + z * d, a.pos.y + 0.6) < a.pos.y - 3, bad = (x, z) => deep(x, z, far) || deep(x, z, far * 0.5);
+    if (it.jump && (deep(ux, uz, 3.4) || deep(ux, uz, 2))) it.jump = false;
+    if (!bad(ux, uz)) return;
+    for (const k of [0.8, 1.6, 2.4, 3.14]) for (const s of [this.strafeDir, -this.strafeDir]) {
+      const c = Math.cos(k * s), n = Math.sin(k * s), x = ux * c - uz * n, z = ux * n + uz * c; if (bad(x, z)) continue;
+      mv.set(x * l, 0, z * l); if (s !== this.strafeDir) { this.strafeDir = s; this.strafeT = 1; } it.jump = false; return;
+    }
+    mv.set(0, 0, 0); it.jump = false;
+  }
+  // (2.0) On a planned way that only walks: is there floor ahead? (shoved across a gap, the old way still led over it)
+  _sure(mv) {
+    const a = this.a, n = this.path?.[this.pathI]; if (!n || n.how !== WALK || mv.lengthSq() < 1e-4) return;
+    const l = Math.hypot(mv.x, mv.z), d = Math.min(l, 1.1 + Math.hypot(a.vel.x, a.vel.z) * 0.12); if (l < 0.5 || groundHeight(a.pos.x + mv.x / l * d, a.pos.z + mv.z / l * d, a.pos.y + 0.6, 0.6, 0.3) > a.pos.y - 3) return;
+    this.path = null; this.planAt = -9; mv.set(0, 0, 0);
+  }
+  // (2.0) In the air: will I come down on something? If not, back to the nearest place to stand, with the jump and the dash still left.
+  _catchOn(now, it, mv) {
+    const a = this.a, N = this.game.world.nav, y = a.pos.y, fall = (a.vel.y + Math.sqrt(Math.max(0, a.vel.y * a.vel.y + 2 * G * (y + 0.4)))) / G, k = fall * 0.8;
+    const x = a.pos.x + a.vel.x * k, z = a.pos.z + a.vel.z * k, ok = (px, pz) => groundHeight(px, pz, y + 0.6) > -3, l = Math.hypot(mv.x, mv.z);
+    if (y > -0.3 && ok(x, z)) { if (!this.onPath && l > 0.1 && !ok(x + mv.x / l * 1.6, z + mv.z / l * 1.6)) { mv.set(0, 0, 0); } it.jump &&= ok(a.pos.x + a.vel.x, a.pos.z + a.vel.z) && ok(a.pos.x + a.vel.x * 1.5, a.pos.z + a.vel.z * 1.5); return; }
+    if (!N) return; const f = clamp(k, 0, 0.6); let i = N.spotAt(a.pos.x + a.vel.x * f, a.pos.z + a.vel.z * f, Math.max(0, y), 8); if (i < 0) return; const p = N.pos(i, _nv), dx = p.x - a.pos.x, dz = p.z - a.pos.z, d = Math.hypot(dx, dz);
+    mv.set(dx, 0, dz); it.jump = false; this.doubleJumpAt = 0; if (Math.random() > 0.3 + this.skill * 0.6) return; // (the less skilled, the later it comes to them)
+    if (a.vel.y < 1.5 && a.airJumps < 1 && y < 4) it.jump = true; else if (d > 1.6 && a.airDashes < 1 && a.vel.y < 0 && y < 1.5) { it.dodge = true; it.moveX = dx / d; it.moveZ = dz / d; this.saveDash = now; }
+  }
+  // (2.0) A switch of the map's to hit (this.mark: { x, y, z, h }, until this.markBy).
+  _hitMark(now, it, food, slot) {
+    const a = this.a, s = this.mark, from = a.handPos(_w), speed = food.speed || 25; _aim.set(s.x, s.y + s.h * 0.55, s.z); const d = from.distanceTo(_aim), T = d / speed;
+    if (food.profile === 'lob') solveLob(from, _aim, speed, G * (food.gravity ?? 1), a.aimDir);
+    else { if (food.profile === 'line' || food.profile === 'spray' || food.profile === 'auto') _aim.y += 0.5 * G * (food.gravity ?? 0.3) * T * T; a.aimDir.subVectors(_aim, from).normalize(); }
+    a.aimPoint.copy(_aim); a.yaw = this.aimYaw = yawOf(a.aimDir.x, a.aimDir.z); a.botTarget = null;
+    if (this.markRec !== a.recoverUntil && a.recoverUntil > now) { this.mark = null; return; } // (thrown)
+    if (a.charging) it.primary = now < this.holdUntil;
+    else if (now >= a.recoverUntil && now >= a.swapLockUntil) { it.primary = true; this.markRec = a.recoverUntil; this.holdUntil = now + Math.max((food.charge || 0) * 1.08, this.game.utensils.botHold(a, food)); }
+  }
+  // (what a map's gimmick asks for) Throw something at switch s, if there's anything that gets there.
+  aimAt(s, now) {
+    const a = this.a; if (this.mark || a.charging || now < a.swapLockUntil) return false; const from = a.handPos(_w), d = Math.hypot(s.x - from.x, s.z - from.z);
+    let i = a.sel, ok = (q) => q && !NO_MARK.has(q.id) && d < (RANGE[q.id]?.[1] || 20) * 1.1; if (!ok(a.inv[i])) i = a.inv.findIndex(ok);
+    if (i < 0) return false; const k = Math.min(0.9, (s.r + 0.2) / (d || 1)); // (the near side of it: a solid thing would be in its own way)
+    if (!hasLineOfSight(from, _q.set(s.x + (from.x - s.x) * k, s.y + s.h * 0.6, s.z + (from.z - s.z) * k))) return false;
+    if (i !== a.sel) a.select(i); this.mark = s; this.markBy = now + 1.6; this.markRec = a.recoverUntil; this.foodLockUntil = now + 1.6; return true;
   }
 }

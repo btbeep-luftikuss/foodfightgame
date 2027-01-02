@@ -12,8 +12,9 @@
 import { colliders, FLOOR_Y, FLOOR_BOUNDS, raycastWorld, groundHeight, STEP } from './core.js';
 import * as THREE from 'three';
 
-const C = 2, X0 = FLOOR_BOUNDS.minX, Z0 = FLOOR_BOUNDS.minZ;
-const NX = Math.ceil((FLOOR_BOUNDS.maxX - X0) / C), NZ = Math.ceil((FLOOR_BOUNDS.maxZ - Z0) / C);
+// (2.0) The square's size and where the plan starts: the small tables of Last Crumb have a plan of their own (world.plan:
+// squares of 1 m, and no floor under the table). Only one map is ever up, so they're set when its plan is made.
+let C = 2, X0 = FLOOR_BOUNDS.minX, Z0 = FLOOR_BOUNDS.minZ, NX = 0, NZ = 0;
 const L = 4;                       // spots per cell at most
 const BODY = 1.95, R = 0.45;       // a Titan's height and radius
 export const NAV_JUMP = 4.4, NAV_JUMP2 = 8.4; // (a jump clears 5 m, a double jump 9.5: a margin)
@@ -33,6 +34,8 @@ const _o = new THREE.Vector3(), _d = new THREE.Vector3(), _p = new THREE.Vector3
 export class NavGrid {
   constructor(world) {
     this.world = world;
+    const P = this.plan = world.plan || null, B = P || FLOOR_BOUNDS; // (2.0)
+    C = P ? P.cell : 2; X0 = B.minX; Z0 = B.minZ; NX = Math.ceil((B.maxX - X0) / C); NZ = Math.ceil((B.maxZ - Z0) / C);
     const N = NX * NZ;
     this.h = new Float32Array(N * L).fill(NaN); // spot heights (NaN: none)
     this.edge = new Uint8Array(N * L * 8 * L);  // 0 not asked yet, 1 open, 2 shut
@@ -56,6 +59,7 @@ export class NavGrid {
       Math.max(0, Math.floor((z0 - pad - Z0) / C)), Math.min(NZ - 1, Math.floor((z1 + pad - Z0) / C))];
   }
   _addShape(i) {
+    if (colliders[i].mover) return; // (2.0: what rides about is not on the plan: walked round when met)
     const [ix0, ix1, iz0, iz1] = this._cellsOf(colliders[i], R + 0.5);
     for (let ix = ix0; ix <= ix1; ix++) for (let iz = iz0; iz <= iz1; iz++) (this.lists[ix + iz * NX] ||= []).push(i);
   }
@@ -63,8 +67,8 @@ export class NavGrid {
   _spots(cell) {
     const cx = X0 + ((cell % NX) + 0.5) * C, cz = Z0 + (Math.floor(cell / NX) + 0.5) * C;
     const list = this.lists[cell] || [];
-    const tops = [FLOOR_Y];
-    for (const i of list) { const c = colliders[i]; if (c.enabled && inside(c, cx, cz, 0.15) && c.top > FLOOR_Y + 0.05) tops.push(c.top); }
+    const tops = this.plan ? [] : [FLOOR_Y]; // (2.0: off a small table there's nothing to stand on)
+    for (const i of list) { const c = colliders[i]; if (c.enabled && !c.noStand && inside(c, cx, cz, 0.15) && c.top > FLOOR_Y + 0.05) tops.push(c.top); }
     tops.sort((a, b) => a - b);
     const out = [];
     for (let k = 0; k < tops.length; k++) {
@@ -75,12 +79,34 @@ export class NavGrid {
         const c = colliders[i];
         if (c.enabled && c.bottom < h + BODY && c.top > h + STEP && inside(c, cx, cz, R)) { room = false; break; }
       }
-      if (room) out.push(h);
+      if (room && !(this.plan && this._narrow(list, cx, cz, h))) out.push(h);
     }
     const base = cell * L;
     for (let k = 0; k < L; k++) this.h[base + k] = k < out.length ? out[out.length > L ? out.length - L + k : k] : NaN;
   }
+  // (2.0) On a small table: right at a drop that ends the round (nothing within reach under one of its four sides).
+  _narrow(list, x, z, h) {
+    for (const [dx, dz] of [[0.55, 0], [-0.55, 0], [0, 0.55], [0, -0.55]]) {
+      let ok = false;
+      for (const i of list) { const c = colliders[i]; if (c.enabled && c.top <= h + STEP && c.top > -5 && inside(c, x + dx, z + dz, 0.05)) { ok = true; break; } }
+      if (!ok) return true;
+    }
+    return false;
+  }
+  // (2.0) Ways of a map's own (toast that throws you over the gap): [{ x, z, y, r, to }], switched on and off by the map.
+  links(list) {
+    this.pad.fill(-1);
+    for (const p of list) {
+      const to = this.spotAt(p.to.x, p.to.z, p.to.y, 3); if (to < 0) continue;
+      const q = Math.ceil(p.r / C), ix = Math.floor((p.x - X0) / C), iz = Math.floor((p.z - Z0) / C);
+      for (let x = Math.max(0, ix - q); x <= Math.min(NX - 1, ix + q); x++) for (let z = Math.max(0, iz - q); z <= Math.min(NZ - 1, iz + q); z++) {
+        if (Math.hypot(X0 + (x + 0.5) * C - p.x, Z0 + (z + 0.5) * C - p.z) > p.r) continue;
+        for (let k = 0; k < L; k++) { const h = this.h[(x + z * NX) * L + k]; if (Math.abs(h - p.y) < 0.8) this.pad[(x + z * NX) * L + k] = to; }
+      }
+    }
+  }
   _pads() {
+    if (this.plan) return; // (2.0: links)
     this.pad.fill(-1);
     for (const p of this.world.pads || []) {
       const to = this.spotAt(p.target.x, p.target.z, p.target.y, 3);
@@ -100,7 +126,7 @@ export class NavGrid {
     let changed = null;
     for (let i = 0; i < colliders.length; i++) {
       if (i >= this.known) { this._addShape(i); (changed ||= []).push(i); continue; }
-      if (colliders[i].enabled !== this.enabled[i]) (changed ||= []).push(i);
+      if (colliders[i].enabled !== this.enabled[i] && !colliders[i].mover) (changed ||= []).push(i);
     }
     this.known = colliders.length;
     this.enabled = colliders.map((c) => c.enabled);

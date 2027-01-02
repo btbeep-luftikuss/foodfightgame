@@ -198,6 +198,10 @@ const CSS = `
 .crumbbar span.me { background: rgba(70, 42, 84, 0.92); } .crumbbar span.out { opacity: 0.45; }
 .crumbbar b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 800; font-size: 13px; line-height: 1.1; color: #fff4e2; }
 .crumbbar i { display: flex; gap: 4px; }
+.crumbbar u { text-decoration: none; font: 800 15px/1 var(--body, inherit); color: #ffe0a3; } .crumbbar u small { font-size: 11px; opacity: 0.7; }
+.crumbmap { position: absolute; inset: 0; z-index: 30; display: grid; place-content: center; justify-items: center; gap: 6px; padding: 24px; text-align: center; background: #2a1833; color: #fff4e2; transition: transform 0.42s cubic-bezier(0.6, 0, 0.8, 0.3); }
+body.mapcard #touch { visibility: hidden; } .crumbmap.up { transform: translateY(-102%); } .calm .crumbmap { transition: opacity 0.3s; } .calm .crumbmap.up { transform: none; opacity: 0; }
+.crumbmap small { font-weight: 800; font-size: 14px; letter-spacing: 0.04em; color: #ffd447; } .crumbmap b { font-family: var(--display); font-weight: 400; font-size: clamp(34px, 9vw, 74px); line-height: 1; } .crumbmap span { font-weight: 700; font-size: clamp(14px, 3.4vw, 19px); max-width: 32em; color: #e6cfe6; }
 .crumbbar s { width: 12px; height: 12px; border-radius: 50%; background: rgba(255, 255, 255, 0.16); } .crumbbar s.on { background: radial-gradient(circle at 35% 30%, #ffe9a8, #e9a13b 60%, #b46a1c); box-shadow: 0 0 0 1.5px #22142a; }
 @media (max-width: 560px), (max-height: 500px) {
   .crumbbar, .touchui .crumbbar { top: calc(3px + env(safe-area-inset-top, 0px)); gap: 4px; }

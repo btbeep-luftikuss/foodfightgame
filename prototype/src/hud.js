@@ -185,7 +185,7 @@ export class HUD {
     else if (game.mode === 'pots' && game.pots.active && game.state !== 'over') { tt = game.pots.pill(); ico = 'titan'; tip = 'Cooking Pot Wars'; }
     else if (game.sandbox?.active) { tt = 'Test World'; tip = 'T: the test tools'; ico = 'titan'; }
     else if (game.arena?.rottenMode && game.state !== 'over') { tt = game.arena.pill(); urgent = game.arena.rot.state === 2 || (game.state === 'play' && game.arena.freshLeft() <= 2 && game.arena.rot.roles); tip = 'Gone Rotten: the Fresh win in the fridge, the Rotten when nobody Fresh is left'; ico = 'titan'; } // (0.79)
-    else if (game.arena?.crumbMode && game.state !== 'over') { tt = game.arena.pill(); urgent = game.arena.crumb.urgent(); tip = 'Last Crumb: the last one standing wins the round, three rounds win the match'; }
+    else if (game.arena?.crumbMode && game.state !== 'over') { tt = game.arena.pill(); urgent = game.arena.crumb.urgent(); tip = `Last Crumb: the last one standing takes the crumb, the first with ${game.arena.crumb.goal} wins`; }
     else if (game.arena?.active && game.state !== 'over') { tt = game.arena.pill(); urgent = game.state === 'play' && game.arena.timeLeft() < 30; tip = 'Time left: most splats wins'; ico = 'titan'; }
     else if (game.state === 'over' && game.arena?.active && !game.online) { tt = 'Full time'; tip = 'The match is over'; }
     else if (game.state === 'over' && !game.online) { tt = 'Match over'; tip = 'The match is over'; }

@@ -372,18 +372,22 @@ class P2PRoom {
       c.pend.clear();
     }
   }
+  // (2.0) Nobody counts as gone for a while: everyone's game stands still while it builds the next map.
+  grace(ms) { this.graceTill = Math.max(this.graceTill || 0, Date.now() + ms); }
   _sweep() {
     const now = Date.now();
+    if (this.sweptAt && now - this.sweptAt > 2500) this.grace(1500); // (it was this game that stood still: first what came in meanwhile)
+    this.sweptAt = now; const wait = now < (this.graceTill || 0);
     if (this.isHub) {
       this._rejoinServer();
       this._broadcast({ t: 'k', ln: 1 }, null);
-      for (const [c, t] of this.heard) if (now - t > STALE_MS) { c.gone(); try { c.close(); } catch { /* already */ } }
+      if (!wait) for (const [c, t] of this.heard) if (now - t > STALE_MS) { c.gone(); try { c.close(); } catch { /* already */ } }
     } else if (this.conn) {
       try { this.conn.send({ t: 'k', id: this.me, lo: this.low ? 1 : 0, ln: 1 }); } catch { /* the check below decides */ }
-      if (now - this.hubSeen > HUB_LOST_MS) { const c = this.conn; try { c.close(); } catch { /* already */ } this._hubGone(c); }
+      if (!wait && now - this.hubSeen > HUB_LOST_MS) { const c = this.conn; try { c.close(); } catch { /* already */ } this._hubGone(c); }
     }
     let gone = false;
-    for (const [id, v] of this.others) if (now - v.seen > STALE_MS) { this.others.delete(id); gone = true; }
+    if (!wait) for (const [id, v] of this.others) if (now - v.seen > STALE_MS) { this.others.delete(id); gone = true; }
     if (gone) this._changed();
   }
   _snapshot() {

@@ -408,13 +408,13 @@ export class FX {
 // ---------------------------------------------------------------------------
 // Sound: everything is synthesized with WebAudio, no files needed.
 // (0.96) How long each sound sounds (s): its voice is free again after that. The rest: 0.6.
-const LEN = { berry: 0.1, hit: 0.15, headshot: 0.3, tick: 0.05, coin: 0.18, throw: 0.25, crunch: 0.15, thud: 0.2, squish: 0.24, slam: 0.32, shield: 0.14, dodge: 0.26, skid: 0.14, charge: 0.14,
+const LEN = { gong: 1.7, hum: 0.95, berry: 0.1, hit: 0.15, headshot: 0.3, tick: 0.05, coin: 0.18, throw: 0.25, crunch: 0.15, thud: 0.2, squish: 0.24, slam: 0.32, shield: 0.14, dodge: 0.26, skid: 0.14, charge: 0.14,
   splat: 0.45, splatout: 0.55, shatter: 0.4, freeze: 0.55, boom: 0.8, fizz: 0.95, sniff: 0.9, slip: 0.65, whirr: 0.4, spike: 0.22, storm: 1, slosh: 0.45, flame: 0.45, tide: 1.45, tpcharge: 1.4, win: 0.9, streak: 0.7,
   boxrise: 1.1, boxburst: 0.7, climb: 0.55, tally: 0.09, levelup: 1.5, stamp: 0.3, fan1: 1, fan2: 1.1, fan3: 1.6, fan4: 2.1, fan5: 2.6, pickup: 0.15, ouch: 0.35, whizz: 0.24, beep: 0.09, heart: 0.42, splatme: 0.6, combo: 0.5, yum: 0.4, count: 0.35, go: 0.75, final: 1.5, growl: 0.6, snarl: 0.6, maul: 0.62, rake: 0.2, chomp: 0.3, gurgle: 0.9, lose: 1.3, lunch: 1.1, crumble: 0.75,
   bug: 0.24, spit: 0.24, popcorn: 0.4, tink: 0.22, buzz: 0.6, stolen: 0.45, home: 0.5, lost: 0.95, lift: 0.4, ting: 0.14, coins: 0.55, skitter: 0.7, toast: 0.2, jelly: 0.7, stomp: 0.3, party: 1.5, fanfare: 1.3, cards: 0.45, perk: 0.8, squeak: 0.6, stampede: 1.1, dizzy: 1.1, tailspin: 0.6,
   hiss: 0.7, grumble: 0.7, roll: 1.1, lay: 0.24, hatch: 0.35, heal: 0.55, curl: 0.8, flop: 0.45, zap: 0.24, treat: 0.6, present: 0.95, bubble: 0.34, freezeall: 1.1, cream: 0.8, magnet: 0.8, shuffle: 0.5, record: 1.6, spare: 0.9, whistle: 0.85, meat: 0.6, rare: 1.1, donut: 0.12 }; // (1.6: the bugs and the cake)
 // Tunes: always at their pitch (every other sound comes out a little different each time).
-const TUNE = new Set(['streak', 'win', 'coin', 'ready', 'headshot', 'boxrise', 'boxburst', 'climb', 'tally', 'levelup', 'stamp', 'fan1', 'fan2', 'fan3', 'fan4', 'fan5', 'splatme', 'combo', 'yum', 'count', 'go', 'final', 'lose', 'lunch', 'beep', 'heart', 'tick', 'charge', 'tpcharge', 'pickup', 'stolen', 'home', 'lost', 'ting', 'coins', 'party', 'fanfare', 'cards', 'perk', 'dizzy', 'heal', 'treat', 'present', 'record', 'spare', 'rare']);
+const TUNE = new Set(['gong', 'hum', 'streak', 'win', 'coin', 'ready', 'headshot', 'boxrise', 'boxburst', 'climb', 'tally', 'levelup', 'stamp', 'fan1', 'fan2', 'fan3', 'fan4', 'fan5', 'splatme', 'combo', 'yum', 'count', 'go', 'final', 'lose', 'lunch', 'beep', 'heart', 'tick', 'charge', 'tpcharge', 'pickup', 'stolen', 'home', 'lost', 'ting', 'coins', 'party', 'fanfare', 'cards', 'perk', 'dizzy', 'heal', 'treat', 'present', 'record', 'spare', 'rare']);
 // Once in a moment, whoever asks (the match and the feel of it may both).
 const ONCE = new Set(['final', 'lose', 'lunch', 'go', 'win', 'crumble']);
 // What a food sounds like when it lands.
@@ -615,6 +615,17 @@ export class Sfx {
         this._tone(o, t, 0.09, { f0: 240, f1: 120, vol: 0.6 });
         for (const [k, v, d] of [[1, 0.3, 0.5], [2.41, 0.2, 0.38], [3.9, 0.12, 0.25], [5.3, 0.07, 0.16]]) this._tone(o, t, d, { type: 'sine', f0: 620 * k, f1: 612 * k, vol: v, attack: 0.002 });
         break;
+      case 'gong': { // (2.0) brass and silver dishes: a bumper, an empty dome (deep), one with somebody in it (dull)
+        const f = arg === 'deep' ? 168 : arg === 'dull' ? 130 : arg === 'ding' ? 1175 : 392, L = arg === 'dull' ? 0.22 : arg === 'deep' ? 1.7 : 0.9;
+        this._noise(o, t, 0.04, { type: 'bandpass', f0: 1800, f1: 900, q: 1, vol: 0.5 });
+        for (const [k, v, d] of [[1, 0.4, 1], [1.51, 0.2, 0.8], [2.76, 0.16, 0.6], [4.07, 0.09, 0.4], [5.43, 0.05, 0.3]]) this._tone(o, t, L * d, { type: 'sine', f0: f * k, f1: f * k * 0.994, vol: v, attack: 0.003 });
+        if (arg === 'dull') this._tone(o, t, 0.16, { f0: 120, f1: 50, vol: 0.6 });
+        break;
+      }
+      case 'hum': { // (2.0) something big turning: soft, and it runs on (it is asked for again before it has faded)
+        const f = +arg || 82; this._tone(o, t, 0.95, { type: 'sine', f0: f, vol: 0.1, attack: 0.3 }); this._tone(o, t, 0.95, { type: 'triangle', f0: f * 2, vol: 0.022, attack: 0.3 });
+        break;
+      }
       case 'whirr':
         this._noise(o, t, 0.35, { type: 'bandpass', f0: 900, f1: 700, q: 6, vol: 0.4 });
         break;

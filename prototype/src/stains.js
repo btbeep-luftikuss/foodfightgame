@@ -76,17 +76,18 @@ function closestOnTri(p, a, b, c, out) {
   return out.copy(a).addScaledVector(_ab, vb * den).addScaledVector(_ac, vc * den);
 }
 
+const _back = new THREE.Matrix4(), SEER = { matrixWorld: new THREE.Matrix4(), matrixWorldInverse: new THREE.Matrix4() };
 export class Stains {
-  constructor(scene, quality) {
-    this.scene = scene;
+  constructor(scene, quality, cap = CAP) {
+    this.scene = scene; this.cap = cap;
     this._collect(scene);
     this.stamp = new Uint32Array(this.count); this.stampN = 0;
     // one ring buffer of stain triangles, one material, one draw call
     const g = new THREE.BufferGeometry();
-    const attr = (n) => new THREE.BufferAttribute(new Float32Array(CAP * n), n).setUsage(THREE.DynamicDrawUsage);
+    const attr = (n) => new THREE.BufferAttribute(new Float32Array(cap * n), n).setUsage(THREE.DynamicDrawUsage);
     for (const [name, n] of ATTRS) g.setAttribute(name, attr(n)); // (splat: when it landed, its picture's centre, how glossy)
     this.geo = g;
-    this.view = new StainView(g, CAP); // (0.98: only those in view are drawn; main.js asks before each draw)
+    this.view = new StainView(g, cap); // (0.98: only those in view are drawn; main.js asks before each draw)
     const art = splatAtlas(THREE, (quality.splatRes || 1536) <= 1024 ? 192 : 256);
     this.atlas = art.map;
     this.time = 0; this.timeU = { value: 0 };
@@ -343,7 +344,7 @@ export class Stains {
   // (0.98) A splat cut out somewhere on the scenery (flat, round, over an edge) and rubbed out before it's ever drawn: practice (see warmup.js), so the browser
   // has the cutting up to speed before the first real one. False: not now (the ring is full of real ones).
   practise(i) {
-    if (this.wrapped || this.head > CAP / 2 || !this.count) return false;
+    if (this.wrapped || this.head > this.cap / 2 || !this.count) return false;
     const { head, used, dirtyFrom, dirtyTo } = this, t = ((i * 7919 + 13) % this.count) * 9;
     this.trying = true; this._paintNow(this.P[t], this.P[t + 1], this.P[t + 2], 1.6 + (i % 4) * 0.5, KINDS[i % KINDS.length]); this.trying = false;
     Object.assign(this, { head, used, dirtyFrom, dirtyTo });
@@ -351,8 +352,8 @@ export class Stains {
   }
 
   _write(count, c, t1, t2, n, S, D, cu, cv, rough, folds = false) {
-    if (count > CAP) return;
-    if (this.head + count > CAP) { this.head = 0; this.wrapped = true; }
+    if (count > this.cap) return;
+    if (this.head + count > this.cap) { this.head = 0; this.wrapped = true; }
     const pos = this.geo.attributes.position.array, nor = this.geo.attributes.normal.array, uv = this.geo.attributes.uv.array, sp = this.geo.attributes.splat.array, fa = this.geo.attributes.sfade.array;
     const g = 1 / GRID, m = 0.5 / GRID * 0.985, mu = cu + g / 2, mv = 1 - (cv + g / 2);
     for (let i = 0; i < count; i++) {
@@ -393,10 +394,16 @@ export class Stains {
     if (!this.trying) this.view.put(this.head, count);
     this.dirtyFrom = Math.min(this.dirtyFrom, this.head); this.dirtyTo = Math.max(this.dirtyTo, this.head + count);
     this.head += count;
-    this.used = this.wrapped ? CAP : Math.max(this.used, this.head);
+    this.used = this.wrapped ? this.cap : Math.max(this.used, this.head);
   }
 
-  see(camera) { this.view.see(camera); }
+  see(camera) {
+    if (!this.scene.userData.rides) return this.view.see(camera);
+    _back.copy(this.scene.matrixWorld).invert(); // (2.0: these turn with what they're on: seen from a camera turned back as far)
+    SEER.isPerspectiveCamera = camera.isPerspectiveCamera; SEER.projectionMatrix = camera.projectionMatrix;
+    SEER.matrixWorld.multiplyMatrices(_back, camera.matrixWorld); SEER.matrixWorldInverse.multiplyMatrices(camera.matrixWorldInverse, this.scene.matrixWorld);
+    this.view.see(SEER);
+  }
 
   update(dt) {
     this.time += dt; this.timeU.value = this.time;

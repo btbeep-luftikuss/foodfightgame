@@ -432,7 +432,18 @@ export class Projectiles {
         }
       }
     }
-    if (L.alive && L.collider.enabled && !p.roll) {
+    const gim = game.world.gim; // (2.0) a lever, a bell, a bumper of a small map's: any food works it
+    if (gim && !p.rung && game.arena.crumbMode) {
+      const s = gim.struck(_prev, p.pos, rad);
+      if (s) {
+        p.rung = true; if (game.authFor(p.owner)) game.arena.crumb.trigger(s.what, s.arg);
+        if (!p.roll) {
+          if (p.food === 'banana') { game.items.share(p.owner, 'banana', 1, p.pos); return true; }
+          this._impact(p, food, { point: p.pos.clone(), world: true, top: false }); return !(p.stuck || p.attached);
+        }
+      }
+    }
+    if (L?.alive && L.collider.enabled && !p.roll) {
       _c.set(L.x, L.y * L.group.scale.y, L.z);
       if (p.pos.distanceTo(_c) < L.r * L.group.scale.x * 0.95 + rad) {
         game.hitLandmark(food.dmg || 20, p.owner, p.pos);
@@ -445,6 +456,7 @@ export class Projectiles {
     // 4) static world
     const s = solidAt(p.pos, rad * 0.5);
     if (s) {
+      gim?.hit?.(p.pos, game); // (2.0: a silver dome rings)
       const top = _prev.y >= s.groundY - 0.05;
       if (!top && p.x.wb > 0) { // Rolling Pin / Spatula: ricochet off the wall
         p.x.wb--;

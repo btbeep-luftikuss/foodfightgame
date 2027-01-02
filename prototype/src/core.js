@@ -65,7 +65,8 @@ export const colliders = [];
 
 // (0.53) A grid on the floor plan, GRID_CELL metres a cell: each cell lists the colliders over it (and
 // GRID_PAD around it), in the order they were made, so a question about one spot (what's solid here, how
-// high is the ground) looks at a handful of colliders instead of all ~350. Colliders never move once made;
+// high is the ground) looks at a handful of colliders instead of all ~350. Colliders never move once made
+// (2.0: but for those made with a `reach`, which stand in every cell they can get to, and go up and down freely);
 // new ones (a pot set down) go into the grid as they come. Anything beyond the floor plan sits in the edge
 // cells (and in `outer`, for rays).
 const GRID_CELL = 8, GRID_PAD = 2;
@@ -78,8 +79,9 @@ const stamps = [];
 const cellX = (x) => Math.min(GW - 1, Math.max(0, Math.floor((x - GX0) / GRID_CELL)));
 const cellZ = (z) => Math.min(GH - 1, Math.max(0, Math.floor((z - GZ0) / GRID_CELL)));
 function gridAdd(c, i) {
-  const x0 = c.type === 'box' ? c.minX : c.x - c.r, x1 = c.type === 'box' ? c.maxX : c.x + c.r;
-  const z0 = c.type === 'box' ? c.minZ : c.z - c.r, z1 = c.type === 'box' ? c.maxZ : c.z + c.r;
+  const R = c.reach; // (2.0) one that moves: [minX, maxX, minZ, maxZ], everywhere it will ever be
+  const x0 = R ? R[0] : c.type === 'box' ? c.minX : c.x - c.r, x1 = R ? R[1] : c.type === 'box' ? c.maxX : c.x + c.r;
+  const z0 = R ? R[2] : c.type === 'box' ? c.minZ : c.z - c.r, z1 = R ? R[3] : c.type === 'box' ? c.maxZ : c.z + c.r;
   for (let gx = cellX(x0 - GRID_PAD); gx <= cellX(x1 + GRID_PAD); gx++) for (let gz = cellZ(z0 - GRID_PAD); gz <= cellZ(z1 + GRID_PAD); gz++) cells[gx + gz * GW].push(i);
   if (x0 < GX0 || z0 < GZ0 || x1 > GX0 + GW * GRID_CELL || z1 > GZ0 + GH * GRID_CELL) outer.push(i);
   stamps.push(0);
@@ -127,6 +129,18 @@ export function groundHeight(x, z, feetY, step = STEP, pad = 0.15) {
     if (insideFootprint(c, x, z, pad)) h = c.top;
   }
   return h;
+}
+
+// (2.0) The lowest thing overhead: how high the head (at y + height) may go under it, for a Titan that was clear of it at
+// y a moment ago. Infinity: open sky. (Walls it only brushes don't count: pad is its width.)
+export function ceilingAbove(x, z, y, height, pad) {
+  let lo = Infinity;
+  const ids = near(x, z, pad);
+  for (let k = 0; k < ids.length; k++) {
+    const c = colliders[ids[k]];
+    if (c.enabled && c.bottom < lo && c.bottom >= y + height - 0.02 && insideFootprint(c, x, z, pad)) lo = c.bottom;
+  }
+  return lo;
 }
 
 // Which collider (if any) provides the ground under a point; used for surface types.

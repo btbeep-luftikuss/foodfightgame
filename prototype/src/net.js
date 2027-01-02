@@ -75,6 +75,7 @@ import { UTENSIL_BY_ID, UTENSIL_IDS } from './utensils.js';
 import { TEAMS, CREW, cleanSize } from './teams.js';
 import { ROT } from './arena.js';
 import { KINDS } from './rotten.js';
+import { CRUMB_ALL, mapSet, mapWord, cleanPoints } from './crumb/list.js';
 import { p2pLobby } from './p2p.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -96,7 +97,7 @@ const MIN_SENT = 6;     // an event leaves the log once it went out this often a
 const BUDGET = 3900;    // bytes of one player's presence (the claude.ai room refuses over 4096)
 // (0.51) The game's version, in every update: players on different copies of the game (one browser still
 // showing an older one) play by different rules, so each is told to reload. Bump it with every release.
-export const NET_VERSION = 94; // (1.9.1: Last Crumb's upgrades) (1.9: the bigger table, skipping a round of bots) (1.8: public rooms) (1.7: Last Crumb) (1.6.1: Save the Cake) (1.4.4: which match of the room this is) (1.3.6: green crosses from splats, the Top Chef) (1.3.2: Gone Rotten: several zones at once) (1.2: the Pan's swing) (0.98: the bots and the moves) (0.97: Gone Rotten made over) (0.96: the countdown fixes when the fight starts) (0.95: combos, fire that is someone's, the soap's next circle, the Golden Lunchbox) (0.94: the maps built again) (0.90: super moves acted out, 'aa') (0.88: a more crooked Blender) (0.83: the Cucumber; 0.84: cut into slices; 0.85: charged, the swing)
+export const NET_VERSION = 95; // (2.0: Last Crumb's small maps) (1.9.1: Last Crumb's upgrades) (1.9: the bigger table, skipping a round of bots) (1.8: public rooms) (1.7: Last Crumb) (1.6.1: Save the Cake) (1.4.4: which match of the room this is) (1.3.6: green crosses from splats, the Top Chef) (1.3.2: Gone Rotten: several zones at once) (1.2: the Pan's swing) (0.98: the bots and the moves) (0.97: Gone Rotten made over) (0.96: the countdown fixes when the fight starts) (0.95: combos, fire that is someone's, the soap's next circle, the Golden Lunchbox) (0.94: the maps built again) (0.90: super moves acted out, 'aa') (0.88: a more crooked Blender) (0.83: the Cucumber; 0.84: cut into slices; 0.85: charged, the swing)
 // What a hit did besides its damage, merged into the claim for it (freezes add up to 3, shoves add up)
 function mergeStatus(a, s) {
   for (const [k, v] of Object.entries(s)) {
@@ -116,16 +117,16 @@ const digest = (keys) => { let h = 0; for (const k of keys) h = (h + hashStr(k))
 const MAPS_OK = ['kitchen', 'backyard', 'restaurant'], BOTS_OK = ['off', 'easy', 'medium', 'hard'];
 // (1.6.1) The team size; in a mode for a few how big the crew is (bots fill it up)
 const sizeOf = (v, mode) => (CREW[mode] ? clamp(+v | 0 || CREW[mode][2], CREW[mode][0], CREW[mode][1]) : cleanSize(v, mode));
-const CAKE_EVENTS = new Set(['ke', 'kd', 'kt', 'ks', 'kb', 'kj', 'kp', 'kq']);
+const CAKE_EVENTS = new Set(['ke', 'kd', 'kt', 'ks', 'kb', 'kj', 'kp', 'kq', 'kg']);
 const MODES_OK = ['classic', 'cake', 'crumb', 'chef', 'pots', 'squads', 'king', 'rotten']; // (0.79: Gone Rotten)
 const cleanRS = (rs) => { // eslint-disable-line arrow-body-style
   if (!rs || typeof rs !== 'object') return null;
   const mode = MODES_OK.includes(rs.mode) ? rs.mode : 'classic';
-  return { map: MAPS_OK.includes(rs.map) ? rs.map : 'kitchen', mode, team: sizeOf(rs.team, mode), bots: BOTS_OK.includes(rs.bots) ? rs.bots : 'medium', since: num(rs.since, 0, 1e15) };
+  return { map: MAPS_OK.includes(rs.map) ? rs.map : 'kitchen', mode, team: sizeOf(rs.team, mode), bots: BOTS_OK.includes(rs.bots) ? rs.bots : 'medium', cmap: mapWord(mapSet(rs.cmap)), pts: cleanPoints(rs.pts), since: num(rs.since, 0, 1e15) }; // (2.0: cmap, pts: Last Crumb's maps and how many crumbs win)
 };
-// (0.68) A player's votes in the lobby: [mode, map, team size, bots] ('' or 0: no vote)
-const cleanVotes = (v) => (Array.isArray(v) ? { mode: MODES_OK.includes(v[0]) || v[0] === '?' ? v[0] : '', map: MAPS_OK.includes(v[1]) || v[1] === '?' ? v[1] : '', team: [1, 2, 3, 4].includes(v[2]) ? v[2] : 0, bots: BOTS_OK.includes(v[3]) ? v[3] : '' } : { mode: '', map: '', team: 0, bots: '' });
-export const VOTE_OPTIONS = { mode: [...MODES_OK, '?'], map: [...MAPS_OK, '?'], team: [1, 2, 3, 4], bots: BOTS_OK }; // ('?': surprise me)
+// (0.68) A player's votes in the lobby: [mode, map, team size, bots, Last Crumb's map, its points] ('' or 0: no vote)
+const cleanVotes = (v) => (Array.isArray(v) ? { mode: MODES_OK.includes(v[0]) || v[0] === '?' ? v[0] : '', map: MAPS_OK.includes(v[1]) || v[1] === '?' ? v[1] : '', team: [1, 2, 3, 4].includes(v[2]) ? v[2] : 0, bots: BOTS_OK.includes(v[3]) ? v[3] : '', cmap: VOTE_OPTIONS.cmap.includes(v[4]) ? v[4] : '', pts: VOTE_OPTIONS.pts.includes(v[5]) ? v[5] : 0 } : { mode: '', map: '', team: 0, bots: '', cmap: '', pts: 0 });
+export const VOTE_OPTIONS = { mode: [...MODES_OK, '?'], map: [...MAPS_OK, '?'], team: [1, 2, 3, 4], bots: BOTS_OK, cmap: ['mix', ...CRUMB_ALL], pts: [3, 5, 7, 10, 15] }; // ('?': surprise me)
 // (0.69) the next settings as voted: like the room settings, but the mode and the map may still be '?'
 // (1.8) Public rooms: anyone who presses Play now. They have names everyone knows (the version is in it, so that only games
 // of the same version meet): open.<version>.<kind>.<number>. You get the lowest number with room.
@@ -135,7 +136,7 @@ export const openOf = (name) => { const m = /^open\.\d+\.(any|cake|crumb)\.(\d{1
 const cleanNext = (rs) => {
   if (!rs || typeof rs !== 'object') return null;
   const mode = MODES_OK.includes(rs.mode) || rs.mode === '?' ? rs.mode : 'classic';
-  return { map: MAPS_OK.includes(rs.map) || rs.map === '?' ? rs.map : 'kitchen', mode, team: mode === '?' ? ([1, 2, 3, 4].includes(+rs.team) ? +rs.team : 1) : sizeOf(rs.team, mode), bots: BOTS_OK.includes(rs.bots) ? rs.bots : 'medium' };
+  return { map: MAPS_OK.includes(rs.map) || rs.map === '?' ? rs.map : 'kitchen', mode, team: mode === '?' ? ([1, 2, 3, 4].includes(+rs.team) ? +rs.team : 1) : sizeOf(rs.team, mode), bots: BOTS_OK.includes(rs.bots) ? rs.bots : 'medium', cmap: mapWord(mapSet(rs.cmap)), pts: cleanPoints(rs.pts) };
 };
 const cleanChat = (s) => String(s || '').replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2060-\u206f]/g, '').replace(/\s+/g, ' ').trim().slice(0, 140);
 const STATES = ['drop', 'play', 'over'];
@@ -203,14 +204,16 @@ function mockLobby() {
         if (bye) peers.delete(peer); else peers.set(peer, { presence: Object.freeze(presence), seen: Date.now() });
         changed();
       };
+      let graceTill = 0, sweptAt = 0;
       setInterval(() => { // drop peers that went silent
-        let gone = false;
-        for (const [p, v] of peers) if (Date.now() - v.seen > 4000) { peers.delete(p); gone = true; }
+        let gone = false; const now = Date.now();
+        if (sweptAt && now - sweptAt > 2500) graceTill = Math.max(graceTill, now + 1500); sweptAt = now; if (now < graceTill) return; // (2.0: as in p2p.js)
+        for (const [p, v] of peers) if (now - v.seen > 4000) { peers.delete(p); gone = true; }
         if (gone) changed();
       }, 1000);
       addEventListener('beforeunload', () => ch.postMessage({ peer: me, bye: true }));
       return {
-        name,
+        name, grace: (ms) => { graceTill = Math.max(graceTill, Date.now() + ms); },
         // as strict as the claude.ai room: plain JSON, a null field removed, at most 4 KiB in all, else refused
         async presence(patch) {
           const next = { ...mine };
@@ -276,13 +279,13 @@ export class Net {
     this.sendT = 0;
     this.name = 'Titan'; this.color = COLORS[0]; this.roomName = 'kitchen';
     this.lastSent = null;
-    this.settings = { map: 'kitchen', mode: 'classic', team: 1, bots: 'medium' }; // what I'd host with
+    this.settings = { map: 'kitchen', mode: 'classic', team: 1, bots: 'medium', cmap: 'mix', pts: 3 }; // what I'd host with
     this.teamPick = -1;           // the team I picked (-1: let the game choose)
     this.loadout = null;          // my 3 foods (picked after joining)
     this.chefFoods = null;        // (1.3.2) and in Chef's Choice: 1 to 4 that never run out
     this.utensil = null;          // ... and my utensil
     this.ready = false;           // I want to play (false: only watching)
-    this.votes = { mode: '', map: '', team: 0, bots: '' }; // (0.68) my votes in the lobby
+    this.votes = { mode: '', map: '', team: 0, bots: '', cmap: '', pts: 0 }; // (0.68) my votes in the lobby
     this.chat = []; this.chatV = 0; this.chatAt = 0; // (0.68) the room's chat as I've seen it (newest last), a change counter, my last message
     this.startReq = false;        // (0.68, host) start the match now
     this.lobbyAt = null;          // (0.68, host) when the countdown ends (game time), or null
@@ -351,7 +354,7 @@ export class Net {
   }
   // how many vote for each option of each setting
   voteCounts() {
-    const c = { mode: {}, map: {}, team: {}, bots: {} };
+    const c = { mode: {}, map: {}, team: {}, bots: {}, cmap: {}, pts: {} };
     for (const p of this.people()) for (const k of Object.keys(c)) if (p.votes[k]) c[k][p.votes[k]] = (c[k][p.votes[k]] || 0) + 1;
     return c;
   }
@@ -526,7 +529,7 @@ export class Net {
     // every field, every time: what isn't mine (any more) goes out as null, which takes it off my presence
     const V = this.votes;
     const msg = { v: NET_VERSION, n: this.name, c: this.color, k: this.game.playerSkin, w: this.ready ? 1 : 0, hl: g.highlights.playing?.live ? 1 : 0, s: this._stateOf(p, this.game.input.pitch), pm: null, rs: null, rd: null, b: null, pw: null, e: [],
-      lv: V.mode || V.map || V.team || V.bots ? [V.mode, V.map, V.team, V.bots] : null, tp: this.teamPick >= 0 ? this.teamPick : null, nx: null, lb: null, // (0.68: my votes, my team pick)
+      lv: V.mode || V.map || V.team || V.bots || V.cmap || V.pts ? [V.mode, V.map, V.team, V.bots, V.cmap, V.pts] : null, tp: this.teamPick >= 0 ? this.teamPick : null, nx: null, lb: null, // (0.68: my votes, my team pick)
       pa: this.rematch && this.rematch[0] === g.round.id && g.round.state === 'over' ? this.rematch : null }; // (0.69: my vote after the round)
     if (g.mode === 'pots') msg.pm = (g.potMenu || []).map((id) => FOOD_IDS.indexOf(id).toString(36)).join(''); // my pick for my pot's menu
     if (this.isHost && g.pots.active) msg.pw = [Math.max(0, g.round.id), ...g.pots.state()]; // Cooking Pot Wars: the pots
@@ -726,6 +729,7 @@ export class Net {
       this.hostNext = cleanNext(top[2].nx); // (0.68) the votes, as the host counts them
       const lb = top[2].lb;
       this.hostLobby = Array.isArray(lb) ? { phase: lb[0] === 1 ? 1 : 0, count: num(lb[1], -1, 60, -1), why: num(lb[2], 0, 3) | 0 } : null;
+      this.hostCrumb = Array.isArray(top[2].kc) && typeof top[2].kc[9] === 'string' ? top[2].kc[9] : ''; // (2.0: the map of the round on now)
       if (top[2].kc && this.game.arena.crumbMode) this.game.arena.crumb.read(top[2].kc); // (1.7)
       if (top[2].kz && this.game.arena.cakeMode) this.game.arena.cake.link.read(top[2].kz); // (1.6.1)
       const tm = top[2].tm; // (0.54) Squads: the teams the host split the players into
@@ -735,7 +739,7 @@ export class Net {
       if (Array.isArray(pw) && pw[0] === this.game.round.id) this.game.pots.applyState(pw.slice(1), num);
       const sp = top[2].sp; // (0.44) the host's food spots (this round's)
       if (Array.isArray(sp) && sp[0] === this.game.round.id && typeof sp[1] === 'string' && sp[1].length <= 400) this.game.items.applySpawners(sp[1]);
-      const L = this.game.world.landmark, lm = top[2].lm; // (0.44) the giant tomato: as the host's (a burst here waits 2 s for the host's)
+      const L = this.game.world.landmark, lm = L ? top[2].lm : null; // (0.44) the giant tomato: as the host's (a burst here waits 2 s for the host's)
       if (L && lm === 0 && L.alive) this.game.burstLandmark(null);
       else if (L && lm === 1 && !L.alive && this.game.time - (L.burstAt ?? -9) > 2) L.regrowAt = 0;
       const hy = top[2].hy, H = this.game.world.honeys; // (0.44) the honey pools

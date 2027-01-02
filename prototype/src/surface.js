@@ -5,6 +5,7 @@ import { soapClip, inSoap } from './stains.js';
 
 const CELL = 1;
 const key = (level, ix, iz) => level * 16777216 + (ix + 2048) * 4096 + (iz + 2048);
+const _f = new THREE.Vector3();
 const levelOf = (y) => (y > -18 ? 0 : 1);
 
 const ZONE_LOOKS = {
@@ -27,9 +28,13 @@ export class Surface {
     this.layer = 0;
   }
 
+  // (2.0) On a floor that moves (a small map's turning disc, its belt) a puddle moves with it: it's kept by its place on that
+  // floor, a level of its own. That place for (x, y, z), or null on a floor that stands still.
+  _rides(x, y, z) { const G = this.host?.world?.gim; return G?.frame && y > -1 && G.frame(x, y, z, _f) ? _f : null; }
+
   // state: 'slick' | 'ice' | 'sticky' ; opts: { slow, visual, owner }
   stamp(x, y, z, radius, state, duration, now, opts = {}) {
-    const level = levelOf(y);
+    const on = this._rides(x, y, z), level = on ? 2 : levelOf(y), wx = x, wz = z; if (on) { x = on.x; z = on.z; }
     const r2 = radius * radius;
     const x0 = Math.floor((x - radius) / CELL), x1 = Math.floor((x + radius) / CELL);
     const z0 = Math.floor((z - radius) / CELL), z1 = Math.floor((z + radius) / CELL);
@@ -40,11 +45,11 @@ export class Surface {
         this.cells.set(key(level, ix, iz), { state, until: now + duration, slow: opts.slow || 0, owner: opts.owner || null, y, map: !!opts.map });
       }
     }
-    if (opts.visual && ZONE_LOOKS[opts.visual]) this._addZone(x, y, z, radius, opts.visual, now, duration);
+    if (opts.visual && ZONE_LOOKS[opts.visual]) { this._addZone(wx, y, wz, radius, opts.visual, now, duration); if (on) { const zn = this.zones[this.zones.length - 1]; zn.rides = true; zn.u = x; zn.v = z; } }
   }
 
   query(x, y, z, now) {
-    const k = key(levelOf(y), Math.floor(x / CELL), Math.floor(z / CELL));
+    const on = this._rides(x, y, z), k = on ? key(2, Math.floor(on.x / CELL), Math.floor(on.z / CELL)) : key(levelOf(y), Math.floor(x / CELL), Math.floor(z / CELL));
     const c = this.cells.get(k);
     if (!c) return null;
     if (c.until < now) { this.cells.delete(k); return null; }
@@ -56,7 +61,7 @@ export class Surface {
   // Remove states in a radius (milk / fire melting ice, etc.). Returns count cleared.
   clear(x, y, z, radius, state) {
     let n = 0;
-    const level = levelOf(y);
+    const on = this._rides(x, y, z), level = on ? 2 : levelOf(y), wx = x, wz = z; if (on) { x = on.x; z = on.z; }
     for (let ix = Math.floor((x - radius) / CELL); ix <= Math.floor((x + radius) / CELL); ix++) {
       for (let iz = Math.floor((z - radius) / CELL); iz <= Math.floor((z + radius) / CELL); iz++) {
         const k = key(level, ix, iz), c = this.cells.get(k);
@@ -64,7 +69,7 @@ export class Surface {
       }
     }
     for (const zn of this.zones) {
-      if (zn.look === state && Math.hypot(zn.x - x, zn.z - z) < radius + zn.r * 0.5) zn.until = Math.min(zn.until, zn.now + 0.4);
+      if (zn.look === state && Math.hypot(zn.x - wx, zn.z - wz) < radius + zn.r * 0.5) zn.until = Math.min(zn.until, zn.now + 0.4);
     }
     return n;
   }
@@ -110,6 +115,7 @@ export class Surface {
         this.zones.splice(i, 1);
         continue;
       }
+      if (zn.rides && this.host?.world?.gim?.unframe) { this.host.world.gim.unframe(zn.u, zn.v, _f); zn.x = zn.mesh.position.x = _f.x; zn.z = zn.mesh.position.z = _f.z; }
       this.posePuddle(zn, now);
     }
     this.sweepT += dt;

@@ -34,6 +34,7 @@ const BY_ID = Object.fromEntries(BRAWL_PERKS.map((p) => [p.id, p]));
 const THROWN = new Set(['tomato', 'banana', 'carrot', 'ice', 'soda', 'grapes', 'grape', 'blueberry', 'berry', 'chili', 'cookie', 'watermelon', 'pineapple', 'jelly', 'cucumber', 'cheese']);
 const SELF = new Set(['thorns', 'gift', 'roast', 'burning', 'burner', 'tide']);
 const tiny = (food, amt) => amt < (food === 'storm' || food === 'flames' ? 4 : 2); // (1.9.1: it was under 4 for all: a banana or cucumber cut up by a utensil did nothing with half the cards)
+const CARDS_MAX = 10; // (2.0: so many each, and no more)
 const FAN = 0.3; // (1.9.1: Double Helping: the extra food flies closer to the first, and hits what you aim at)
 
 export class BrawlPerks extends Perks {
@@ -47,12 +48,14 @@ export class BrawlPerks extends Perks {
   dealt(winner) {
     const g = this.game; this.open = true; this.mine = false; this.at = g.time; this.choice = null; this.wait.clear();
     for (const e of this.cake.roster) {
-      const a = this.cake.actorOf(e.id); if (!a || a === winner) continue;
+      const a = this.cake.actorOf(e.id); if (!a || a === winner || !this._deals(a)) continue;
       this.wait.set(a, a.isBot && !a.isRemote ? g.time + 0.8 + Math.random() * 1.8 : 0);
       if (a === g.player) { this.mine = true; this._hand(); }
     }
   }
   chances(a) { const n = this.cake.bout, behind = clamp(this.cake.behind(a), 0, 3); let epic = this._pool(a, 2).length ? Math.min(0.3, 0.06 + 0.03 * n + 0.05 * behind) : 0, rare = this._pool(a, 1).length ? 0.34 + 0.05 * behind : 0; return [1 - epic - rare, rare, epic, 0]; }
+  any(winner) { return this.cake.roster.some((e) => { const a = this.cake.actorOf(e.id); return a && a !== winner && !a.left && this._deals(a); }); } // (2.0: is there anybody left to pick, with room for another card?)
+  _deals(a) { return this.count(a) < CARDS_MAX && this.offer(a).length > 0; }
   // Has everyone picked? (left: s until the rest are picked for; on your own nobody hurries you)
   done(left) { const g = this.game; let n = 0; for (const [a] of this.wait) if (g.actors.includes(a) && !a.left) n++; return n ? g.online && left <= 0 : g.time - this.at > 1.1; }
   give(a, id, how = 'picked', quiet = false) {

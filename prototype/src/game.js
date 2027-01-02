@@ -50,7 +50,7 @@ const TIDE_SPEED = 6.5, DROP_BEFORE = 12;
 // (0.95) Final Bite: the last two sides of a last-one-standing match that had at least FINAL_FROM: Titans hit
 // each other this much harder, and the last wait of the soap is this long.
 const FINAL_FROM = 4, FINAL_DMG = 1.2, FINAL_WAIT = 25;
-const ENV = new Set(['burner', 'burning', 'tide', 'edge']); // (1.7: edge: off the counter)
+const ENV = new Set(['burner', 'burning', 'tide', 'edge', 'pop']); // (1.7: edge: off the counter)
 const FIRE = new Set(['burner', 'burning']); // (1.3.6) being on fire and standing on the stove hurt, but never finish anyone: see damage
 // (0.95) What a splat is worth: a snack (a share of your full health over 2 s, bots half as much; 25 damage
 // taken stops it) and all your stamina; an assist: you did 40% of them in the last 10 s and someone else finished.
@@ -84,7 +84,7 @@ export class Game {
     this.state = 'menu';
     this.paused = false;
     this.world = new World(scene, renderer, quality, map);
-    this.surface = new Surface(scene);
+    this.surface = new Surface(scene); this.surface.host = this; // (2.0: which floors move: host.world.gim)
     this.fx = new FX(scene, quality);
     this.projectiles = new Projectiles(this);
     this.items = new Items(this);
@@ -237,8 +237,8 @@ export class Game {
     // (1.3.7) Splats count from 0 in every round, like the bots': they went on from the round before, so whoever won the
     // first King of the Utensil started the next one with all those splats.
     for (const a of this.actors) if (a === this.player || (a.isRemote && !a.isBotProxy)) a.kills = 0;
-    if (rs.map) this.setMap(rs.map);
     this.mode = cleanMode(rs.mode);
+    if (rs.map) this.setMap(this.mode === 'crumb' ? this.arena.crumb.firstMap(rs.cmap) : rs.map); // (2.0: Last Crumb has maps of its own)
     this.teamSize = cleanSize(rs.team, this.mode);
     const nT = teamCount(this.teamSize);
     // (1.4.4) which match of the room this is: round numbers start from 0 again after every lobby, so a phone that slept
@@ -325,8 +325,8 @@ export class Game {
     this.camPivotY = p.pos.y;
     R.joined = true;
     const chef = this.mode === 'chef';
-    const what = this.mode === 'crumb' ? 'Last Crumb: win three rounds' : this.mode === 'cake' ? 'Save the Cake: splat the bugs before they carry it off' : this.mode === 'rotten' ? 'Gone Rotten: claim the zones, get to the fridge' : this.mode === 'king' ? 'King of the Utensil: grab a Legendary in the middle' : this.mode === 'squads' ? `Squads: ${TEAMS[p.team]?.name || ''}, splat the other team` : chef ? "Chef's Choice: your 3 foods never run out" : 'Drop in and grab food';
-    if (this.arena.crumbMode) this.hud.banner('Last Crumb', 'Last one standing takes the crumb. Three crumbs win', 2.4);
+    const what = this.mode === 'crumb' ? 'Last Crumb: last one standing takes the crumb' : this.mode === 'cake' ? 'Save the Cake: splat the bugs before they carry it off' : this.mode === 'rotten' ? 'Gone Rotten: claim the zones, get to the fridge' : this.mode === 'king' ? 'King of the Utensil: grab a Legendary in the middle' : this.mode === 'squads' ? `Squads: ${TEAMS[p.team]?.name || ''}, splat the other team` : chef ? "Chef's Choice: your 3 foods never run out" : 'Drop in and grab food';
+    if (this.arena.crumbMode) this.hud.banner('Last Crumb', `Last one standing takes the crumb. First to ${this.arena.crumb.goal} wins`, 2.4);
     else this.hud.banner(`Round ${R.id + 1}`, R.state === 'drop' ? what : this.arena.active ? `Joining: ${what}` : bot ? `Match on: you take over from ${esc(bot.name)}` : 'Dropping in late: watch out below', 2.4);
     this.onMatchEvent?.('joined');
   }
@@ -640,8 +640,9 @@ export class Game {
     this.clearSpikes();
     this.world.dispose();
     this.world = new World(this.scene, this.renderer, this.quality, id);
-    this.items.setSpawners(this.world.spawnPoints);
+    this.items.setSpawners(this.world.spawnPoints, this.world.small?.food);
     this.onMapChange?.(id);
+    if (this.online) this.net?.room?.grace?.(8000); // (2.0: the others are building too)
     return true;
   }
 
@@ -685,7 +686,7 @@ export class Game {
   }
 
   // (1.6) Foods that never run out: Chef's Choice, Save the Cake.
-  get endless() { return this.mode === 'chef' || this.mode === 'cake' || this.mode === 'crumb'; }
+  get endless() { return this.mode === 'chef' || this.mode === 'cake'; } // (2.0: no more in Last Crumb: food lies about there, as in Classic)
   // (1.6) Everything food can hit: the Titans, and in Save the Cake the bugs too (the list is made once a step).
   get targets() {
     if (!this.arena.cakeMode) return this.actors;
@@ -874,11 +875,11 @@ export class Game {
       if (this.arena.cakeMode) p = this.arena.cake.seat(i, this.actors.length);
       if (this.arena.crumbMode) p = this.arena.crumb.seatOf(a);
       spots.push(p);
-      a.pos.set(p.x, p.y + 30 + rand(0, 7), p.z);
+      a.pos.set(p.x, p.y + (this.world.small ? 16 : 30) + rand(0, 7), p.z);
       a.yaw = Math.atan2(p.x, p.z); // face roughly toward the centre
       a.gliding = true; a.onGround = false;
-      if (!this.endless) a.give('tomato', 2);
-      else if (this.arena.crumbMode) this.arena.crumb.kit(a);
+      if (this.arena.crumbMode) this.arena.crumb.kit(a);
+      else if (!this.endless) a.give('tomato', 2);
       else if (!a.isBot && opts.loadout?.length) a.giveLoadout(opts.loadout);
       else a.giveLoadout(randomFoods(withPlayer && opts.loadout?.length || 3, this.mode === 'cake' && a.isBot ? NOT_CREW : null));
       if (this.arena.crumbMode) { /* (1.7: none in the first round) */ }
@@ -907,7 +908,7 @@ export class Game {
     if (withPlayer && this.mode === 'squads') this.hud.banner(`Squads · ${TEAMS[this.player.team].name}`, 'Two teams, 4 minutes: the team with the most splats wins. You respawn', 3.4);
     else if (withPlayer && this.mode === 'king') this.hud.banner('King of the Utensil', 'Two Legendary utensils land in the middle. Most splats in 4 minutes wins. You respawn', 3.4);
     else if (withPlayer && this.mode === 'rotten') this.hud.banner('Gone Rotten', `Someone turns Rotten soon. Stay Fresh, claim ${ROT.zones - 1} zones (two are open at a time), then get into the fridge. Caught? You hunt with them`, 4);
-    else if (withPlayer && this.mode === 'crumb') this.hud.banner('Last Crumb', 'Last one standing takes the crumb. Three crumbs win', 3);
+    else if (withPlayer && this.mode === 'crumb') this.hud.banner('Last Crumb', `Last one standing takes the crumb. First to ${this.arena.crumb.goal} wins`, 3);
     else if (withPlayer && this.mode === 'cake') this.hud.banner('Save the Cake', 'The bugs are coming for it. Splat them before they carry it off', 3);
     else if (withPlayer && nT && this.mode !== 'pots') this.hud.banner(`${TEAMS[this.player.team].name}`, `${{ 2: 'Duos', 3: 'Trios', 4: 'Quads' }[this.teamSize]}: stick with your team. Last team standing wins`, 3.4);
     else if (withPlayer && this.mode !== 'pots') this.hud.banner(chef ? "Chef's Choice" : 'Drop in!', chef ? `Your ${opts.loadout?.length === 1 ? 'food never runs' : 'foods never run'} out. Food doesn't heal: grab the green crosses` : 'Steer your napkin glider onto the counter', chef ? 2.4 : 1.8);
@@ -1086,7 +1087,7 @@ export class Game {
 
   hitLandmark(amount, attacker, point) {
     const L = this.world.landmark;
-    if (!L.alive) return;
+    if (!L?.alive) return;
     L.hp -= amount; L.flash = 1;
     if (L.hp > 0) return;
     this.burstLandmark(attacker);
@@ -1094,7 +1095,7 @@ export class Game {
   // The giant tomato bursts (GDD 2.3 landmark foods). Online the host's says when (see net.js 'lm').
   burstLandmark(attacker) {
     const L = this.world.landmark;
-    if (!L.alive) return;
+    if (!L?.alive) return;
     L.alive = false; L.group.visible = false; L.collider.enabled = false; L.burstAt = this.time;
     L.regrowAt = this.online && !this.net?.isHost ? Infinity : this.time + 40; // (online the host's says when it's back)
     this.world.shadowDirty = true;
@@ -1142,14 +1143,14 @@ export class Game {
       this.sandbox.onKill(victim);
       return;
     }
-    victim.inv.forEach((s) => {
+    if (!this.arena.crumbMode) victim.inv.forEach((s) => { // (2.0: in Last Crumb you keep it for the next round)
       if (!s) return;
       const a = rand(0, Math.PI * 2);
       this.items.share(victim, s.id, s.count, c, _v.set(Math.cos(a) * 5, 8, Math.sin(a) * 5));
     });
-    victim.inv = [null, null, null, null, null];
+    if (!this.arena.crumbMode) victim.inv = [null, null, null, null, null];
     if (splatsPay(this)) this.items.share(victim, 'heal', HEALER_HP, c, _v.set(rand(-1.5, 1.5), 9, rand(-1.5, 1.5))); // (1.3.6) a green cross: +30 health for whoever gets there first
-    if (!this.arena.crumbMode) this.utensils.dropFrom(victim); // (1.7: everyone has the same there)
+    if (!this.arena.crumbMode) this.utensils.dropFrom(victim); // (1.7; 2.0: kept too)
     victim.splatOut(killer); // (0.93: flung, tumbling, to a pop)
 
     const food = foodId;
@@ -1257,6 +1258,7 @@ export class Game {
       const kName = `<b style="color:${killer.color}">${esc(killer.name)}</b>`;
       if (food === 'burner') html = `${kName} cooked ${vName} on the burner`;
       else if (food === 'edge') html = `${kName} knocked ${vName} off the counter`;
+      else if (food === 'pop') html = `${kName} left ${vName} to the flying toast`; // (2.0)
       else if (food === 'gift') html = `${kName} blew up with ${vName}`;
       else if (food === 'tide') html = `${kName} sent ${vName} into the Soap Tide`;
       else if (this.arena.rottenMode && this.arena.rot.wasRotten(victim)) html = `${kName} <em>burst</em> ${vName}`; // (0.97)
@@ -1264,6 +1266,7 @@ export class Game {
     } else {
       html = food === 'burner' ? `${vName} got cooked on the burner`
         : food === 'roast' ? `${vName} got too hot and burned out`
+        : food === 'pop' ? `${vName} got hit by flying toast` // (2.0)
         : food === 'edge' ? `${vName} fell off the counter`
         : food === 'tide' ? `${vName} ${victim === this.player && !this.online ? 'were' : 'was'} washed away by the Soap Tide` : `${vName} splatted out`;
     }

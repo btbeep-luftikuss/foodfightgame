@@ -54,6 +54,7 @@ export function note(g, opts, extra = {}) {
     book: [...R.book].map(([a, s]) => [at(a), plain(s)]).filter((e) => e[0] >= 0),
   };
   if (A.cakeMode && A.cake.saved) S.cake = A.cake.saved; // (1.6: as it was before this wave)
+  if (A.crumbMode && A.crumb.saved) { S.crumb = A.crumb.saved; S.map = S.crumb.map; } // (2.0: as it was when this round began)
   if (P.active) S.pots = {
     setup: P.setup ? left(P.setupUntil) : -1, raid: left(P.raidAllAt), over: !!P.over,
     list: P.pots.map((p) => ({ placed: !!p.placed, p: xyz(p.pos), on: p.alive ? 1 : 0, carried: !!p.carried, by: at(p.carrier), h: r(p.hp), m: p.maxHp, cap: p.captures, menu: p.menu, voted: !!p.voted, spit: left(p.spitAt) })),
@@ -62,7 +63,7 @@ export function note(g, opts, extra = {}) {
 }
 
 // ---- and back
-const good = (S) => S && S.v === V && MAPS[S.map] && Array.isArray(S.who) && S.who.length > (S.mode === 'cake' ? 0 : 1) && (S.mode !== 'cake' || S.cake) && S.tide && Date.now() - S.at < KEEP_FOR && Date.now() >= S.at - 60e3;
+const good = (S) => S && S.v === V && MAPS[S.map] && Array.isArray(S.who) && S.who.length > (S.mode === 'cake' ? 0 : 1) && (S.mode !== 'cake' || S.cake) && (S.mode !== 'crumb' || (S.crumb && MAPS[S.crumb.map])) && S.tide && Date.now() - S.at < KEEP_FOR && Date.now() >= S.at - 60e3;
 export function bringBack(g, S) {
   g.botLevel = BOT_LEVELS[S.level] ? S.level : g.botLevel;
   const me = S.who[0], opts = { ...S.opts, mode: S.mode, team: S.team, myTeam: me.t ?? -1, ...(S.loadout ? { loadout: S.loadout } : {}), ...(S.potMenu ? { potMenu: S.potMenu } : {}) };
@@ -122,6 +123,7 @@ export function bringBack(g, S) {
     if (R.finale) R.fridgeT = 5;
   }
   if (S.cake && A.cakeMode) A.cake.load(S.cake);
+  if (S.crumb && A.crumbMode) A.crumb.load(S.crumb);
   if (S.pots && g.pots.active) {
     const P = g.pots;
     P.setup = setup; P.wasSetup = setup; P.setupUntil = go + Math.max(0, S.pots.setup); P.raidAllAt = go + S.pots.raid; P.menuAt = go;
@@ -147,6 +149,7 @@ export function bringBack(g, S) {
 // What the menu says about it: "Classic · Kitchen · 7 left · 2 splats".
 export function sayIt(S, modeName, mapName) {
   const n = S.who.filter((a) => a.on).length, k = S.who[0].k, left = S.arena && S.mode !== 'rotten' ? Math.max(0, 240 - S.arena.t) : 0;
+  if (S.crumb) return `${modeName} · ${mapName} · round ${S.crumb.n} · you have ${S.crumb.wins[0] || 0} of ${S.crumb.goal}`;
   if (S.cake) return `${modeName} · ${mapName} · wave ${S.cake.n} · ${10 - S.cake.lost} slices`;
   const how = S.mode === 'rotten' ? (S.rot.claimed >= ROT.zones - 1 ? 'the fridge' : `zone ${S.rot.claimed + 1} of ${ROT.zones - 1}`) : S.arena ? `${Math.floor(left / 60)}:${String(Math.floor(left % 60)).padStart(2, '0')} to go` : `${n} left`;
   return `${modeName} · ${mapName} · ${how} · ${k} splat${k === 1 ? '' : 's'}`;

@@ -57,7 +57,7 @@ export class Tips {
     if (C && C.slices.some((s) => s.state === 'carried')) want.push('thief');
     if (T && !C && T.r < 300 && T.mode === 'shrink' && Math.hypot(P.pos.x - T.x, P.pos.z - T.z) > T.r - (g.arena.crumbMode ? 3 : 20)) want.push('tide');
     if (P.hp < P.maxHp * 0.5 && !g.endless && P.inv.some((s) => s?.id === 'banana')) want.push('heal');
-    if (P.hp < P.maxHp - 20 && (g.mode === 'classic' || g.endless) && g.items.pickables().some((it) => it.id === 'heal' && it.pos.distanceTo(P.pos) < 25)) want.push('cross'); // (1.3.6)
+    if (P.hp < P.maxHp - 20 && (g.mode === 'classic' || g.mode === 'crumb' || g.endless) && g.items.pickables().some((it) => it.id === 'heal' && it.pos.distanceTo(P.pos) < 25)) want.push('cross'); // (1.3.6)
     if (m.hurt && !m.dashed) want.push('dash');
     if (!m.threw && since > 2 && sel) want.push('throw');
     if (!C && (!P.inv.some(Boolean) || (since > 14 && P.inv.filter(Boolean).length < 2))) { if (g.items.pickables().some((it) => it.id !== 'heal' && it.pos.distanceTo(P.pos) < 14)) want.push('grab'); }
