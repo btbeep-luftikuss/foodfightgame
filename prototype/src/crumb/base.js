@@ -5,6 +5,23 @@ import { addBox, addCyl, groundHeight, solidAt, clamp } from '../core.js';
 import { canvasTex, chip, turn, paint, mixHex } from '../world.js';
 const MINOR = 1, NO_STAND = 2;
 
+// (2.2) How much bigger than its plan a map is. Its own file works in the plan's metres: everything drawn hangs in a group
+// that is this much bigger, its solid shapes are put down bigger (Kit.solids) and look plan-sized to the gimmick (handle).
+// Whatever comes from or goes to the game (who stands where, food, sounds, sparks, the bots' places) is in real metres.
+export const BIG = 1.5;
+// The soap waits three and a half minutes, then closes, stands small, and shuts (brawl.js too).
+export const WAIT = 210, CLOSE = 40, STAND = 5, LAST = 9;
+// A moment of the plan's round (there the soap waited 11 s and closed in 26) in ours.
+export const later = (t) => (t <= 11 ? t * WAIT / 11 : t <= 37 ? WAIT + (t - 11) * CLOSE / 26 : t - 37 + WAIT + CLOSE);
+// A map's data as the game reads it (world.small): food, seats and soap in real metres, the soap by our clock.
+const made = new Map();
+export function real(id, D) {
+  let R = made.get(id); if (R) return R;
+  const q = (v) => Math.round(v * BIG * 1000) / 1000, all = (L) => L.map((p) => p.map(q));
+  made.set(id, R = { ...D, four: all(D.four), two: all(D.two), soap: D.soap.map(q), ring: D.ring.map(([t, r]) => [Math.round(later(t) * 100) / 100, q(r)]), food: D.food.map((f) => ({ ...f, at: f.at.map(q) })) }); return R;
+}
+const handle = (c) => ({ real: c, get x() { return c.x / BIG; }, set x(v) { c.x = v * BIG; }, get z() { return c.z / BIG; }, set z(v) { c.z = v * BIG; }, get r() { return c.r / BIG; }, get top() { return c.top / BIG; }, set top(v) { c.top = v * BIG; }, get bottom() { return c.bottom / BIG; }, set bottom(v) { c.bottom = v * BIG; } });
+
 // The materials: colours are painted on the corners, so these few do for everything and most of it merges into a few draws.
 function mats(W) {
   const m = W._kit();
@@ -27,8 +44,8 @@ function mats(W) {
 
 // What a map's own file builds with.
 export class Kit {
-  constructor(W, D) {
-    this.W = W; this.D = D; this.m = mats(W); this.parts = new Map(); this.drawn = new Set();
+  constructor(W, D, R) { // (D: its plan; R: the same in real metres)
+    this.W = W; this.D = R; this.plan = D; this.m = mats(W); this.parts = new Map(); this.drawn = new Set();
     const piece = ([id, round, x, z, w, d, y, h, color, flags = 0], floor) => {
       const o = { id, floor, round: !!round, x, z, w: round ? w * 2 : w, d: round ? w * 2 : d, r: round ? w : Math.min(w, d) / 2, color, y: floor ? y - h : y, top: floor ? y : y + h, h, minor: !!(flags & MINOR), noStand: !!(flags & NO_STAND) };
       this.parts.set(id, o);
@@ -41,10 +58,13 @@ export class Kit {
     for (const o of this.parts.values()) {
       const p = { surface: 'plastic', ...(o.noStand ? { noStand: true } : {}), ...own[o.id] };
       if (p.skip) continue;
-      o.col = o.round ? addCyl(o.x, o.z, o.r, o.y, o.top, p) : addBox(o.x - o.w / 2, o.x + o.w / 2, o.z - o.d / 2, o.z + o.d / 2, o.y, o.top, p);
-      o.col.id = o.id;
+      const c = this.solid(o.round, o.x, o.z, o.round ? o.r : o.w, o.d, o.y, o.top, p); c.id = o.id; o.col = handle(c);
     }
+    for (const [id, round, x, z, w, d, y, h] of this.plan.cover) this.solid(round, x, z, w, d, y, y + h, { surface: 'cloth', ...own[id] }).id = id; // (2.2: cress, curtains, leaves: solid too)
   }
+  handle(c) { return handle(c); }
+  // One more solid shape, in the plan's metres: round (w: its radius) or a box.
+  solid(round, x, z, w, d, y, top, p = {}) { const B = BIG; return round ? addCyl(x * B, z * B, w * B, y * B, top * B, p) : addBox((x - w / 2) * B, (x + w / 2) * B, (z - d / 2) * B, (z + d / 2) * B, y * B, top * B, p); }
   o(id) { const o = this.parts.get(id); if (!o) throw new Error(`no piece ${id}`); return o; }
   all(re) { return [...this.parts.values()].filter((o) => re.test(o.id)); }
   done(...ids) { for (const id of ids) this.drawn.add(id); }
@@ -131,6 +151,10 @@ export class Gimmick {
     return null;
   }
   ready(s) { return this.allows(s.what, this.t, s.arg); }
+  // (2.2) A switch, given in the plan's metres.
+  sw(what, arg, x, y, z, r, h) { this.switches.push({ what, arg, x: x * BIG, y: y * BIG, z: z * BIG, r: r * BIG, h: h * BIG }); }
+  // How far out it is still dry at t (the soap's plan).
+  ringAt(t) { if (this.run.endless) return 99 * BIG; const R = this.K.D.ring; for (let n = 1; n < R.length; n++) if (t < R[n][0]) { const [a, p] = R[n - 1], [b, q] = R[n]; return p + (q - p) * (t - a) / (b - a || 1); } return R[R.length - 1][1]; }
   // Bots: (a brain may go for something of the map's: brain.goal, or brain.mark = a switch to throw at)
   think() {} danger() { return null; } wait() { return false; }
 }
@@ -150,17 +174,4 @@ export function standAt(x, z, y = 1, room = 0.7) {
   if (h < -2) return null;
   for (const [dx, dz] of [[room, 0], [-room, 0], [0, room], [0, -room], [0, 0]]) if (Math.abs(groundHeight(x + dx, z + dz, h, 0.5, 0) - h) > 0.5 || solidAt(_d.set(x + dx, h + 1, z + dz))) return null;
   return h;
-}
-// Is there something soft between the two (cress, a curtain)? It stops no food, but nobody sees through it.
-export function covered(W, a, b) {
-  for (const c of W.cover || []) {
-    const inA = a.x > c.x0 && a.x < c.x1 && a.z > c.z0 && a.z < c.z1; if (inA) continue; // (whoever is in it sees out)
-    let t0 = 0, t1 = 1; const dx = b.x - a.x, dy = b.y - a.y, dz = b.z - a.z;
-    for (const [o, d, lo, hi] of [[a.x, dx, c.x0, c.x1], [a.y, dy, c.y0, c.y1], [a.z, dz, c.z0, c.z1]]) {
-      if (Math.abs(d) < 1e-6) { if (o < lo || o > hi) { t0 = 2; break; } continue; }
-      const p = (lo - o) / d, q = (hi - o) / d; t0 = Math.max(t0, Math.min(p, q)); t1 = Math.min(t1, Math.max(p, q));
-    }
-    if (t0 < t1) return true;
-  }
-  return false;
 }

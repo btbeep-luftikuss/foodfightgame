@@ -19,7 +19,8 @@ for (const [id, n] of Object.entries(MAPS)) {
     name: s.name, line: s.tagline, back: s.backdrop,
     floors: s.floors.map((f) => shape(f, f.y, f.thick)),                                  // [id, round?, x, z, w or r, d, top, thick, colour]
     solids: s.solids.map((f) => [...shape(f, f.y, f.h), (f.minor ? 1 : 0) + (f.no_stand ? 2 : 0)]), // [.., foot, height, colour, flags]
-    cover: s.zones.filter((z) => z.soft || /soft/i.test(z.effect || '')).map((z) => shape(z, z.y, z.h || 2)),
+    // (2.2: cress, curtains, leaves: solid. The curtains over a way through hang short, above your head.)
+    cover: s.zones.filter((z) => z.soft || /soft/i.test(z.effect || '')).map((z) => (/^n(or|s)/.test(z.id) ? shape(z, 2.65, 0.95) : shape(z, z.y, z.h || 2))),
     four: s.spawns4, two: s.spawns2,                                                      // [x, z, y]
     food: s.food.map((f) => ({ at: [f.x, f.y, f.z], ...(f.tier !== 'common' ? { tier: f.tier } : {}), refill: f.refill, ...(f.only ? { only: f.only } : {}), ...(f.opens !== undefined ? { from: f.opens } : f.from_s !== undefined ? { from: f.from_s } : {}), ...(f.bots === false ? { bots: 0 } : {}), id: f.id })),
     weights: s.foodWeights, tools: s.utensils, soap: [s.soap.x, s.soap.z, s.soap.start], ring: ring(s.soap),

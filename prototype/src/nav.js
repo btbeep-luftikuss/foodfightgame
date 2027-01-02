@@ -123,6 +123,7 @@ export class NavGrid {
   }
   // A shape appeared (a pot set down) or was switched on or off (the giant tomato burst): its cells again.
   refresh() {
+    this.isles?.clear(); // (2.2)
     let changed = null;
     for (let i = 0; i < colliders.length; i++) {
       if (i >= this.known) { this._addShape(i); (changed ||= []).push(i); continue; }
@@ -171,7 +172,7 @@ export class NavGrid {
   }
   // The spot nearest (x, y, z): in its cell, the surface closest to y (at or below y + 1.5 if there's one);
   // if that cell has none (inside a wall), the nearest cell within `reach` cells that has.
-  spotAt(x, z, y, reach = 2) {
+  spotAt(x, z, y, reach = 2, low = -1e9) { // (low, 2.2: nothing below this)
     const ix0 = Math.floor((x - X0) / C), iz0 = Math.floor((z - Z0) / C);
     let best = -1, bd = Infinity;
     for (let r = 0; r <= reach && best < 0; r++) {
@@ -180,7 +181,7 @@ export class NavGrid {
         const base = (ix + iz * NX) * L;
         for (let k = 0; k < L; k++) {
           const h = this.h[base + k];
-          if (h !== h) continue;
+          if (h !== h || h < low) continue;
           const d = (h > y + 1.5 ? (h - y) * 3 : Math.abs(y - h)) + r * 2 + Math.hypot(X0 + (ix + 0.5) * C - x, Z0 + (iz + 0.5) * C - z) * 0.1;
           if (d < bd) { bd = d; best = base + k; }
         }
@@ -235,6 +236,27 @@ export class NavGrid {
     const key = ((a * 8) + d) * L + (b % L), again = this.tried.has(key);
     this.edge[key] = 2; this.tried.add(key);
     if (!again) this.shut.push(key, (this.world.clock ?? 0) + 25);
+  }
+
+  // (2.2) The squares that can be walked to from square s, if they're no more than a few (a tin out in the gap); else null.
+  _isle(s) {
+    const I = this.isles || (this.isles = new Map()); if (I.has(s)) return I.get(s);
+    const seen = new Set([s]), todo = [s]; let big = false;
+    while (todo.length && !big) { const v = todo.pop(), cell = Math.floor(v / L), ix = cell % NX, iz = Math.floor(cell / NX); for (let d = 0; d < 8; d++) { const jx = ix + DIRS[d][0], jz = iz + DIRS[d][1]; if (jx < 0 || jz < 0 || jx >= NX || jz >= NZ) continue; for (let k = 0; k < L; k++) { const w = (jx + jz * NX) * L + k; if (this.h[w] !== this.h[w] || seen.has(w) || this._move(v, d, w) < 0) continue; seen.add(w); todo.push(w); } } big = seen.size > 60; }
+    const r = big ? null : seen; if (I.size > 4000) I.clear(); for (const v of big ? [s] : seen) I.set(v, r); return r;
+  }
+  // (2.2) On a small table, cut off from the rest of it? Then the best place to jump over to, or null.
+  hop(from, to) {
+    const s = this.spotAt(from.x, from.z, from.y, 2), seen = s < 0 ? null : this._isle(s); if (!seen) return null;
+    const R2 = Math.ceil(7 / C), cx = Math.floor((from.x - X0) / C), cz = Math.floor((from.z - Z0) / C), all = [];
+    for (let x = Math.max(0, cx - R2); x <= Math.min(NX - 1, cx + R2); x++) for (let z = Math.max(0, cz - R2); z <= Math.min(NZ - 1, cz + R2); z++) for (let k = 0; k < L; k++) {
+      const w = (x + z * NX) * L + k, h = this.h[w]; if (h !== h || seen.has(w) || h - from.y > 4 || h < from.y - 8) continue;
+      const px = X0 + (x + 0.5) * C, pz = Z0 + (z + 0.5) * C, dx = px - from.x, dz = pz - from.z, d = Math.hypot(dx, dz); if (d > 7 || d < 1) continue;
+      let rim = 0; for (let e = 0; e < 8; e++) { const [ex, ez] = DIRS[e], l = Math.hypot(ex, ez); if (groundHeight(px + ex / l * 1.1, pz + ez / l * 1.1, h + 0.6) < h - 2) rim++; } if (rim > 3) continue; // (not onto a rim)
+      _o.set(from.x, Math.max(from.y, h) + 1.6, from.z); if (raycastWorld(_o, _d.set(dx / d, 0, dz / d), d) < d) continue;
+      all.push({ w, x: px, y: h, z: pz, c: d * 1.5 + rim * 1.2 + Math.hypot(to.x - px, to.z - pz) });
+    }
+    all.sort((a, b) => a.c - b.c); return all.find((o) => !this._isle(o.w)) || all[0] || null; // (the table itself before another tin)
   }
 
   // The way from `from` to `to` (Vector3s): [{ x, y, z, how }] (how: how you get onto that spot), or null.

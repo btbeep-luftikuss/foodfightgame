@@ -63,6 +63,14 @@ You play one Tiny Titan against 11 bots across the whole Grand Kitchen. You drop
 
 ## Run it
 
+**Version 2.2: bigger Last Crumb maps, everything on them solid, the soap waits 3.5 minutes** (`src/crumb/`, `src/brawl.js`, `src/bots.js`, `src/nav.js`)
+
+- **Maps one and a half times as big:** Toast Launch, The Lazy Susan and Last Plate Sushi, the things on them included. The plans keep their own units (`data.js`); `BIG` in `base.js` is the scale, and only what touches the game is converted (`real`). The disc and the belt turn a little slower for their size. The kitchen, backyard and restaurant got a wider round in this mode too (46 m from the middle, 38 for two; it was 36 and 28), with more food.
+- **Everything is solid:** handles, spouts, pancakes, lids, lanterns, hanging cloth, the cress, the cat: what you see stops you and your food. Cloth over a tunnel is now a short fringe along the top, so you can still walk in and see out. The tables' legs, cupboards and stools are solid in the Test World as well.
+- **The soap:** nothing closes for the first 3.5 minutes. The clock at the top counts down the last 30 seconds ("Soap in 12"), then it takes 40 seconds to close. What a map does near the end (the far toast stops, Last Order) moved along with it. On the three big maps a few more +30 crosses fall in the meantime.
+- **Bots:** they jump over from a tin out in the gap instead of waiting there, look for somebody when it's quiet, check where a hop comes down, and steer back to the counter when something blows them off it, on the big maps too.
+- Measured with bots: a round takes about 45 seconds to 2.5 minutes on the small maps (shorter the more upgrades are about), about a minute on the big ones. Online, everyone in a room needs this version.
+
 **Version 2.1: the Last Crumb maps in the Test World, a menu on the alt button, utensils you pick up yourself** (`src/crumb/visit.js`, `src/altmenu.js`, `src/utensils.js`)
 
 - **Maps in the Test World:** Test tools has a row **Maps**: Toast Launch, The Lazy Susan, Last Plate Sushi. The table is set down in the middle of the box with you on it: its food, its boxes and its gimmick all work, and the gimmick never runs out. Launch pads on the floor bring you back up. "Take map away" clears it; another one swaps it. The kitchen, backyard and restaurant are as big as the box itself, so they can't stand in it.

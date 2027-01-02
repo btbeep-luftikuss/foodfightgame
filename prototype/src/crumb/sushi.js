@@ -1,13 +1,14 @@
 // Last Plate Sushi (2.0): a guest counter all round, the chef's island in the middle, and between them a belt that carries
 // plates, traps and whoever stands on it. Ring an order bell with food: the belt stops, and the lid in that bell's tunnel opens.
 import * as THREE from 'three';
-import { Gimmick, gone } from './base.js';
+import { Gimmick, gone, BIG, later } from './base.js';
 import { mug, pile, carton, bottle, wrap, label, word, sign, litter, sides, disc, oval, PIC, V, TAU } from './props.js';
-import { chip, turn, paint, join, block, wire, ball, shape, closedTube, leafGeo, mixHex, slab, lumpy, F } from '../world.js';
-import { clamp } from '../core.js';
+import { chip, turn, paint, join, block, wire, ball, shape, closedTube, leafGeo, mixHex, slab, lumpy } from '../world.js';
+import { clamp, FLOOR_Y } from '../core.js';
 
 // ---------------------------------------------------------------- the numbers
-const SPEED = 3, START = 5, WAKE = 6, WARN = 1.5, STOP = 4, GO = 0.3, DARK = 8, LATE = 26, DRY = 25, LOOP = 108, TOP = 0.4;
+const F = FLOOR_Y / BIG; // (2.2: in the plan's metres, see base.js)
+const SPEED = 2.4, START = 5, WAKE = 6, WARN = 1.5, STOP = 4, GO = 0.3, DARK = 8, LATE = later(26), DRY = later(25), SOON = 26, LOOP = 108, TOP = 0.4;
 const ease = (u) => { u = clamp(u, 0, 1); return u * u * (3 - 2 * u); };
 // The belt as a line: s metres round from the corner in the north-west, clockwise, v to the outside of its middle (-2..2). Its
 // corners turn about the island's own corners.
@@ -68,7 +69,12 @@ const rice = (w, h, d, n = 90) => { const L = [paint(chip(w - 0.1, h - 0.04, d -
 function look(K) {
   const m = K.m, S = K.sheet, quiet = { cast: false, shade: false }, own = {}, china = '#fbf6ec', gold = '#e6b73c';
   const set = (re, p) => { for (const o of K.all(re)) own[o.id] = { ...own[o.id], ...p }; };
-  set(/^(ctr|join|island|led|chop|leg|be|tb|t[IO]|tR|kb|boat|bow[46]|menu|til2)/, { surface: 'wood' }); set(/^(ps|bs|bow[12]|sd|mug|soy2|soyn2|paw|cad2)/, { surface: 'ceramic' }); set(/^(soy1|soyn1)/, { surface: 'glass' }); set(/^(bell|bp|pot|cad1)/, { surface: 'steel' }); set(/^(nap|til1|lt)/, { surface: 'cardboard' }); K.solids(own);
+  set(/^(ctr|join|island|led|chop|leg|be|tb|t[IO]|tR|kb|boat|bow[46]|menu|til2)/, { surface: 'wood' }); set(/^(ps|bs|bow[12]|sd|mug|soy2|soyn2|paw|cad2)/, { surface: 'ceramic' }); set(/^(soy1|soyn1)/, { surface: 'glass' }); set(/^(bell|bp|pot|cad1)/, { surface: 'steel' }); set(/^(nap|til1|lt)/, { surface: 'cardboard' }); own.paw = own.soyn2 = { skip: true }; K.solids(own);
+  // (2.2) What sticks out of those: the cat's head, ears, feet and arm; the mugs' handles, the knives, the lanterns and their poles.
+  const china2 = { surface: 'ceramic' }, c45 = Math.atan2(-10, -17.4), cat = (x, z, r, y, top) => K.solid(1, 10 + Math.cos(c45) * x + Math.sin(c45) * z, 17.4 - Math.sin(c45) * x + Math.cos(c45) * z, r, 0, y, top, china2);
+  cat(0, 0.08, 1.35, 4.4, 6.7); for (const q of [-1, 1]) { cat(q * 0.95, 0, 0.35, 6.3, 7); cat(q * 0.95, 1.35, 0.5, 0, 0.95); } K.solid(1, 11.35, 16.72, 0.6, 0, 3.2, 6.3, china2); K.solid(1, 11.05, 16.3, 0.55, 0, 5, 6.2, china2);
+  K.solid(1, -27.65, -9.3, 0.55, 0, 0.6, 3.2, china2); K.solid(1, 22.85, 7.05, 0.55, 0, 0.6, 3.2, china2); K.solid(0, -5.6, -5.3, 2.2, 0.7, 3.2, 4.7, { surface: 'wood' });
+  for (const k of [1, -1]) { K.solid(1, 28.2 * k, -14.35 * k, 0.3, 0, 0, 6.9, { surface: 'metal' }); K.solid(0, 28.2 * k, -13.9 * k, 0.3, 1.1, 6.5, 6.9, { surface: 'metal' }); for (const z of [-1.9, 1.9]) K.solid(1, 18 * k, z, 0.35, 0, 2.5, 3.6); }
 
   // the counter: pale wood in a red lacquer frame, panels down to the floor, stools in front of it
   K.done(...K.all(/^(rim|ctr|join|belt|island)/).map((o) => o.id));
@@ -84,18 +90,18 @@ function look(K) {
   for (const k of ['chop0', 'chop2']) { const o = K.o(k); K.on(o, join([-1, 1].flatMap((q) => [paint(chip(2.14, o.h, o.d + 1.5, 0.12, 2), '#c43d2c').translate(q * 1.17, o.h / 2, 0), ...[-2.2, -1.9].map((z) => block(2.18, 0.03, 0.14, 0.01, gold).translate(q * 1.17, o.h, z * Math.sign(o.z))), block(2.18, 0.03, 0.6, 0.01, '#2b2f3a').translate(q * 1.17, o.h, 2.3 * Math.sign(o.z))])), 'kGloss'); }
 
   // the tunnels: tiled roofs, paper screens in wooden frames, curtains over the belt
-  const noren = (x, z, w, h, y, ry, c, dark, pic) => { const n = Math.max(2, Math.round(w / 1.05)), q = w / n, L = [], cell = S.cell(64, 64, (p, W) => { disc(p, W / 2, W / 2, W * 0.49, '#f6f8ff'); PIC[pic](p, W / 2, W / 2, W * 0.66, dark); }), P = []; for (let i = 0; i < n; i++) { const a = (i + 0.5) * q - w / 2, g = new THREE.BoxGeometry(q - 0.05, h, 0.05, 3, 6, 1); paint(shape(g, (v) => { const d = 0.5 - v.y / h; v.z += Math.sin(v.y * 1.7 + i * 1.9) * 0.1 * d + Math.sin(v.x * 3 + i) * 0.03; v.x *= 1 - 0.03 * d; }), (X, Y, Z, k) => mixHex(dark, c, clamp(0.55 + 0.45 * Math.sin(X * 5 + i * 2) + (Y / h) * 0.2, 0, 1), k)); L.push(g.translate(a, h / 2, 0), slab(q - 0.05, 0.09, 0.07, '#f6f8ff').translate(a, 0.3, Math.sin(i * 1.9) * 0.03)); if (i % 2 === (n > 3 ? 1 : 0) || n < 3) for (const s of [0, Math.PI]) P.push(S.lay(new THREE.CircleGeometry(0.4, 22), cell).translate(0, 0, 0.11).rotateY(s).translate(a, h * 0.64, 0)); }
+  const noren = (x, z, w, h, y, ry, c, dark, pic) => { const n = Math.max(2, Math.round(w / 1.05)), q = w / n, L = [], cell = S.cell(64, 64, (p, W) => { disc(p, W / 2, W / 2, W * 0.49, '#f6f8ff'); PIC[pic](p, W / 2, W / 2, W * 0.66, dark); }), P = []; for (let i = 0; i < n; i++) { const a = (i + 0.5) * q - w / 2, g = new THREE.BoxGeometry(q - 0.05, h, 0.05, 3, 6, 1); paint(shape(g, (v) => { const d = 0.5 - v.y / h; v.z += Math.sin(v.y * 1.7 + i * 1.9) * 0.1 * d + Math.sin(v.x * 3 + i) * 0.03; v.x *= 1 - 0.03 * d; }), (X, Y, Z, k) => mixHex(dark, c, clamp(0.55 + 0.45 * Math.sin(X * 5 + i * 2) + (Y / h) * 0.2, 0, 1), k)); L.push(g.translate(a, h / 2, 0), slab(q - 0.05, 0.09, 0.07, '#f6f8ff').translate(a, 0.3, Math.sin(i * 1.9) * 0.03)); if (i % 2 === (n > 3 ? 1 : 0) || n < 3) for (const s of [0, Math.PI]) P.push(S.lay(new THREE.CircleGeometry(Math.min(0.4, h * 0.34), 22), cell).translate(0, 0, 0.11).rotateY(s).translate(a, h * 0.64, 0)); }
     L.push(wire([V(-w / 2 - 0.1, h - 0.04, 0), V(w / 2 + 0.1, h - 0.04, 0)], 0.07, '#8a5a34', 2, 6)); K.put(join(L), 'cloth', x, y, z, { shade: false }).rotation.y = ry; if (P.length) K.put(join(P), S.mat, x, y, z, quiet).rotation.y = ry; };
   HALLS.forEach(({ x }, i) => {
     const r = K.o('tR' + (i + 1)), c = i ? ['#1f5f6b', '#2f7f8d', '#4fa3b0'] : ['#8a241d', '#b9382f', '#d8574a'], T = [paint(chip(r.w, r.h - 0.1, r.d, 0.1, 2), c[0]).translate(0, (r.h - 0.1) / 2, 0)]; for (let k = 0; k < 12; k++) T.push(paint(new THREE.CylinderGeometry(0.2, 0.2, r.w + 0.24, 10, 1, false, 0, Math.PI).rotateZ(Math.PI / 2).rotateX(-Math.PI / 2).scale(1, 0.55, 1).translate(0, r.h - 0.11, (k - 5.5) * 0.82), c[1 + (k % 2)])); for (const q of [-1, 1]) T.push(block(0.34, 0.5, r.d + 0.2, 0.12, c[0], 2).translate(q * (r.w / 2 + 0.02), r.h * 0.4, 0), block(r.w + 0.3, 0.46, 0.3, 0.12, c[0], 2).translate(0, r.h * 0.42, q * (r.d / 2 + 0.03))); K.on(r, join(T), 'satin');
     for (const id of ['tIa', 'tOa', 'tIb', 'tOb']) { const o = K.o(id + (i + 1)), L = [block(0.36, o.h, o.d - 0.1, 0.03, i ? '#e4f4f4' : '#fbeed2').translate(0, o.h / 2, 0)], W = []; for (const y of [0.16, o.h * 0.36, o.h * 0.66, o.h - 0.14]) W.push(block(0.56, 0.2, o.d, 0.05, '#8a5a34').translate(0, y, 0)); for (const z of [-1.4, -0.47, 0.47, 1.4]) W.push(block(0.6, o.h, 0.2, 0.05, '#7a4c2a').translate(0, o.h / 2, z)); K.on(o, join(L), 'matte'); K.on(o, join(W), 'satin'); }
-    for (const z of [-5, 5]) noren(x, z, 3.9, 3.05, 0.5, 0, i ? '#2f9aa0' : '#3a5fa8', i ? '#1d6a70' : '#274278', i ? 'fish' : 'sun');
+    for (const z of [-5, 5]) noren(x, z, 3.9, 0.92, 2.66, 0, i ? '#2f9aa0' : '#3a5fa8', i ? '#1d6a70' : '#274278', i ? 'fish' : 'sun');
     for (const z of [-1.9, 1.9]) K.put(join([wire([V(0, 3.6, 0), V(0, 3.2, 0)], 0.03, '#2b2f3a', 1, 4), turn([[0, 2.5, '#ffd98a'], [0.2, 2.52], [0.34, 2.72, '#fff3c8'], [0.34, 3], [0.2, 3.2, '#ffd98a'], [0, 3.22]], 16)]), 'lamp', x, 0, z, quiet); // small lamps inside
     const b = K.o('bp' + (i + 1)); K.on(b, turn([[0.9, 0, '#2b2f3a'], [0.9, 0.1], [0.3, 0.2], [0.26, b.h - 0.12], [0.8, b.h - 0.04], [0.8, b.h], [0, b.h]], 24), 'satin');
   });
   K.done('bell1', 'bell2');
-  for (const [id, a] of [['nsa1', 1], ['nsb1', 1], ['nsa2', 1], ['nsb2', 1]]) { const c = K.D.cover.find((q) => q[0] === id), i = id.endsWith('2'); noren(c[2], c[3], c[5], c[7], c[6] + 0.02, Math.PI / 2, i ? '#2f9aa0' : '#3a5fa8', i ? '#1d6a70' : '#274278', 'wheat'); }
-  for (const id of ['nuA1', 'nuA2', 'nuB1', 'nuB2']) { const c = K.D.cover.find((q) => q[0] === id), i = id.endsWith('2'); noren(c[2], c[3], c[4], c[7], c[6], 0, i ? '#c9543f' : '#3a5fa8', i ? '#8f3526' : '#274278', i ? 'berry' : 'fish'); }
+  for (const [id, a] of [['nsa1', 1], ['nsb1', 1], ['nsa2', 1], ['nsb2', 1]]) { const c = K.plan.cover.find((q) => q[0] === id), i = id.endsWith('2'); noren(c[2], c[3], c[5], c[7], c[6] + 0.02, Math.PI / 2, i ? '#2f9aa0' : '#3a5fa8', i ? '#1d6a70' : '#274278', 'wheat'); }
+  for (const id of ['nuA1', 'nuA2', 'nuB1', 'nuB2']) { const c = K.plan.cover.find((q) => q[0] === id), i = id.endsWith('2'); noren(c[2], c[3], c[4], c[7], c[6], 0, i ? '#c9543f' : '#3a5fa8', i ? '#8f3526' : '#274278', i ? 'berry' : 'fish'); }
 
   // the two snack houses on the island: a lacquer bento box, a bamboo steamer
   for (const i of [1, 2]) { const bento = i === 1, c = bento ? ['#1a1e28', '#2b3142', gold] : ['#b98d4c', '#dcb877', '#8a6430'];
@@ -149,12 +155,12 @@ function look(K) {
     for (const id of ['bow4', 'bow6']) { const b = K.o(id), s = Math.sign(b.z - o.z); K.put(join([paint(shape(new THREE.BoxGeometry(b.w, b.h, b.d, 3, 5, 3), (v) => { const u = v.y / b.h + 0.5; v.x *= 1 - u * 0.3; v.z = v.z * (1 - u * 0.25) + s * u * u * 0.3; }), (x, y, z, c) => mixHex('#7a4622', '#b87a44', y / b.h + 0.5, c)), block(b.w * 0.74, 0.16, b.d * 0.82, 0.05, gold).translate(0, b.h / 2 - 0.02, s * 0.26)]), 'timberY', b.x, b.y + b.h / 2, b.z); }
     const L = [], Q = []; for (let i = 0; i < 4; i++) { const z = (i - 1.5) * 0.66; Q.push(rice(l.w - 0.1, 0.62, 0.58, 16).translate(0, 0.42, z)); L.push(fish(l.w + 0.06, 0.26, 0.6, ['#ff8a5c', '#e0463c', '#ffb27a', '#f7cf57'][i], ['#ffd9c2', '#ff8f7c', '#ffe6cc', '#ffe9a0'][i]).translate(0, 0.84, z)); } for (let i = 0; i < 6; i++) L.push(paint(ball(0.16, 2), '#ff6a2e').translate(-0.3 + (i % 3) * 0.3, 1.08, (i < 3 ? -0.3 : 0.34))); L.push(...[-0.34, 0.34].map((z) => fish(0.9, 0.22, 0.5, '#e0463c', '#ff8f7c').translate(0, 1.32, z))); K.put(join(Q), 'foodMatte', l.x, l.y, l.z); K.put(join(L), 'food', l.x, l.y, l.z); }
   for (const id of ['lt02', 'lt20']) { const o = K.o(id), L = []; for (let i = 0; i < 9; i++) { const u = i / 8, r = o.r * (0.55 + 0.45 * Math.sin(Math.PI * clamp(u, 0.06, 0.94))); L.push([r * 0.97, 0.12 + u * (o.h - 0.24), i % 2 ? '#ff7a54' : '#ff5a3c'], [r, 0.16 + u * (o.h - 0.24)]); } K.on(o, turn([[0, 0.1, '#2b2f3a'], [o.r * 0.5, 0.1], ...L, [o.r * 0.5, o.h - 0.06, '#2b2f3a'], [0, o.h - 0.06]], 26), 'lamp', { shade: false }); K.put(join([turn([[0.7, 0, '#2b2f3a'], [0.7, 0.14], [0.16, 0.24], [0.13, 6.9], [0, 6.92]], 14), wire([V(0, 6.8, 0), V(0.6 * -Math.sign(o.x) * 0, 6.5, 0)], 0.06, '#2b2f3a', 2, 5)]), 'satin', o.x, 0, o.z + Math.sign(o.z) * 1.15); K.put(wire([V(0, 6.75, Math.sign(o.z) * 1.15), V(0, 6.85, Math.sign(o.z) * 0.5), V(0, 6.1, 0)], 0.07, '#2b2f3a', 10, 6), 'satin', o.x, 0, o.z, quiet); }
-  for (const [id, a, b] of [['wak1', '#2f8f5b', '#1f6a44'], ['wak2', '#5cb84e', '#2f7a30']]) { const [, , x, z, r] = K.D.cover.find((q) => q[0] === id), L = [], sea = id === 'wak1'; K.put(turn([[0, 0.02, '#2b2f3a'], [r * 0.9, 0.02], [r, 0.2, '#2b2f3a'], [r, 0.26, gold], [r * 0.94, 0.26, '#2b2f3a'], [0, 0.14]], 40), 'kGloss', x, 0, z); for (let i = 0; i < (sea ? 90 : 58); i++) { const an = i * 2.39996, R = r * 0.92 * Math.sqrt((i + 0.5) / (sea ? 90 : 58)); L.push((sea ? leafGeo(1.9 + (i % 4) * 0.12, 0.42, 0.3, 0.24, i % 3 ? a : '#49b276', b, 0.3, 7).rotateX(-1.3 + (i % 3) * 0.12) : leafGeo(1.5 + (i % 4) * 0.15, 1.15, 0.26, 0.1, i % 3 ? a : '#86d470', b).rotateX(-1.02 - (i % 3) * 0.14)).rotateY(an * 1.7).translate(Math.cos(an) * R, 0.12, Math.sin(an) * R)); } K.put(join(L), 'leaf', x, 0, z); if (sea) K.put(join(Array.from({ length: 24 }, (_, i) => paint(ball(0.06, 1), '#fff4dc').translate(Math.cos(i * 2.4) * r * 0.8 * Math.sqrt(i / 24), 1.5 + (i % 5) * 0.1, Math.sin(i * 2.4) * r * 0.8 * Math.sqrt(i / 24)))), 'matte', x, 0, z, { cast: false }); }
+  for (const [id, a, b] of [['wak1', '#2f8f5b', '#1f6a44'], ['wak2', '#5cb84e', '#2f7a30']]) { const [, , x, z, r] = K.plan.cover.find((q) => q[0] === id), L = [], sea = id === 'wak1'; K.put(turn([[0, 0.02, '#2b2f3a'], [r * 0.9, 0.02], [r, 0.2, '#2b2f3a'], [r, 0.26, gold], [r * 0.94, 0.26, '#2b2f3a'], [0, 0.14]], 40), 'kGloss', x, 0, z); for (let i = 0; i < (sea ? 90 : 58); i++) { const an = i * 2.39996, R = r * 0.92 * Math.sqrt((i + 0.5) / (sea ? 90 : 58)); L.push((sea ? leafGeo(1.9 + (i % 4) * 0.12, 0.42, 0.3, 0.24, i % 3 ? a : '#49b276', b, 0.3, 7).rotateX(-1.3 + (i % 3) * 0.12) : leafGeo(1.5 + (i % 4) * 0.15, 1.15, 0.26, 0.1, i % 3 ? a : '#86d470', b).rotateX(-1.02 - (i % 3) * 0.14)).rotateY(an * 1.7).translate(Math.cos(an) * R, 0.12, Math.sin(an) * R)); } K.put(join(L), 'leaf', x, 0, z); if (sea) K.put(join(Array.from({ length: 24 }, (_, i) => paint(ball(0.06, 1), '#fff4dc').translate(Math.cos(i * 2.4) * r * 0.8 * Math.sqrt(i / 24), 1.5 + (i % 5) * 0.1, Math.sin(i * 2.4) * r * 0.8 * Math.sqrt(i / 24)))), 'matte', x, 0, z, { cast: false }); }
   litter(K, Array.from({ length: 50 }, (_, i) => [((i * 0.618) % 1 - 0.5) * 50, (i % 2 ? 1 : -1) * (16 + ((i * 0.7549) % 1) * 6)]), 0.03, (i) => paint(new THREE.CapsuleGeometry(0.06, 0.15, 2, 5).rotateZ(Math.PI / 2), i % 6 ? '#fffaf0' : '#2b2f3a').translate(0, 0.05, 0), 'matte');
 }
 
 // ---------------------------------------------------------------- the gimmick
-const _v = new THREE.Vector3(), _w = new THREE.Vector3(), _c = new THREE.Color(), _m = new THREE.Matrix4(), out = {};
+const _v = new THREE.Vector3(), _w = new THREE.Vector3(), _c = new THREE.Color(), _m = new THREE.Matrix4(), out = {}, up = (x, y, z) => _v.set(x * BIG, y * BIG, z * BIG);
 const ring = (g, n, at, v) => { g.sfx.tingN = n; g.sfx.play('ting', at, v); };
 const GOLD = ['#ffd561', '#fff3c4', '#e0a02a'].map((c) => new THREE.Color(c)), STEAM = ['#ffffff', '#eef4f6'].map((c) => new THREE.Color(c));
 
@@ -172,7 +178,7 @@ class Belt extends Gimmick {
     this.halls = HALLS.map((h, i) => {
       const plate = K.group(h.x, TOP, 0, [[dish('#f2c14a', 1.45, '#ffe08a'), 'kMetal']]), lid = K.group(h.x, TOP, 0, [[turn([[1.34, 0.02, gold()], [1.36, 0.14, '#b3261e'], [1.26, 0.5, '#d8342f'], [0.96, 0.92], [0.5, 1.12], [0.42, 1.14, '#e6b73c'], [0.46, 1.36], [0.34, 1.4], [0, 1.4]], 36), 'kGloss']]);
       const own = (m, e) => { const q = K.m[m].clone(); q.userData = { ...K.m[m].userData }; q.emissive = new THREE.Color(e); q.emissiveIntensity = 0; return q; }, brass = own('kMetal', '#ffb02e'), bell = K.group(h.x, 5.3, 0, [[turn([[1.05, 0, '#b9831c'], [1.05, 0.14, '#f2c14a'], [0.92, 0.2], [0.96, 0.24, '#ffdc80'], [0.9, 0.56], [0.66, 0.88], [0.34, 1.02], [0, 1.04]], 36), brass], [turn([[0.12, 1, '#d8342f'], [0.12, 1.14], [0.3, 1.2], [0.32, 1.34], [0.2, 1.46], [0, 1.5]], 20), 'kGloss']]);
-      this.switches.push({ what: 'ring', arg: i, x: h.x, y: 5.1, z: 0, r: 1.05, h: 1.6 }); return { ...h, plate, lid, bell, brass, i };
+      this.sw('ring', i, h.x, 5.1, 0, 1.05, 1.6); return { ...h, plate, lid, bell, brass, i, col: K.solid(1, h.x, 0, 1.3, 0, TOP, TOP + 1.5, { mover: true, minor: true, surface: 'ceramic' }) }; // (2.2: the lid, while it's down)
     });
     K.put(join(HALLS.map((h) => turn([[0.5, 0, '#2b2f3a'], [1.16, 0.06], [1.16, 0.14], [0.9, 0.2]], 30).translate(h.x, 5.1, 0))), 'satin', 0, 0, 0, { shade: false });
     const inst = (g, mat, n) => { const o = new THREE.InstancedMesh(g, mat, n); o.frustumCulled = false; o.userData.dyn = o.userData.noStain = true; W.scene.add(o); return o; };
@@ -188,7 +194,7 @@ class Belt extends Gimmick {
   metres(t) { const a = gone(t, this.way, out); this.v = out.v; return a; }
   rung(i, t) { const L = this.log; for (let n = L.length - 1; n >= 0; n--) if (L[n][0] === 'ring' && L[n][2] === i && L[n][1] <= t) return L[n][1]; return null; }
   // Since when it's time for the Last Order (null: it isn't). In the Test World it comes round every minute, for 20 seconds.
-  late(t) { if (t < LATE) return null; if (!this.run.endless) return LATE; const a = LATE + Math.floor((t - LATE) / 60) * 60; return t < a + 20 ? a : null; }
+  late(t) { if (!this.run.endless) return t < LATE ? null : LATE; if (t < SOON) return null; const a = SOON + Math.floor((t - SOON) / 60) * 60; return t < a + 20 ? a : null; }
   order(t) { const a = this.late(t), e = a == null ? null : this.log.find((q) => q[0] === 'last' && q[1] >= a); return e && e[1] <= t ? e[1] : null; }
   allows(what, t, i) { if (i !== 0 && i !== 1) return false; const late = this.late(t); if (what === 'last') return late != null && !this.log.some((e) => e[0] === 'last' && e[1] >= late); if (what !== 'ring' || t < WAKE || late != null) return false; const a = this.rung(i, t + 0.02); return a == null || t >= a + WARN + STOP + DARK; }
   ready() { return true; }
@@ -199,28 +205,29 @@ class Belt extends Gimmick {
     const n = PLATES.findIndex((p) => p[0] === id); if (n >= 0) { if (t < START) return true; if (this.run.endless ? this.late(t) != null : t > DRY) return false; const s = (PLATES[n][1] + this.metres(t)) % LOOP; return HALLS.some((h) => Math.abs(s - h.s) < 2); } // (filled in a tunnel, as it goes through)
     const i = HALLS.findIndex((h) => h.id === id); if (i >= 0) { const a = this.opened(i, t); return a != null && t < a + 0.6; } if (id === 'spec3') { const a = this.order(t); return a != null && t >= a + WARN; } return true;
   }
-  flow(x, y, z, dt, o) { if (y < 0.15 || y > 1.7) return false; const b = onBelt(x, z); if (!b) return false; if (this.at !== this.t || this.dtt !== dt) { this.at = this.t; this.dtt = dt; this.dm = this.metres(this.t) - this.metres(this.t - dt); } if (!this.dm) return false; const { s, v } = b; atBelt(s + this.dm, v, o); o.x -= x; o.z -= z; return true; }
-  frame(x, y, z, o) { if (y < 0.15 || y > 1.7) return false; const b = onBelt(x, z); if (!b) return false; o.set((((b.s - this.metres(this.t)) % LOOP) + LOOP) % LOOP, 0, b.v); return true; }
-  unframe(u, v, o) { return atBelt(u + this.metres(this.t), clamp(v, -2, 2), o); }
+  flow(X, Y, Z, dt, o) { const x = X / BIG, y = Y / BIG, z = Z / BIG; if (y < 0.15 || y > 1.7) return false; const b = onBelt(x, z); if (!b) return false; if (this.at !== this.t || this.dtt !== dt) { this.at = this.t; this.dtt = dt; this.dm = this.metres(this.t) - this.metres(this.t - dt); } if (!this.dm) return false; const { s, v } = b; atBelt(s + this.dm, v, o); o.x = (o.x - x) * BIG; o.z = (o.z - z) * BIG; return true; }
+  frame(X, Y, Z, o) { const x = X / BIG, y = Y / BIG, z = Z / BIG; if (y < 0.15 || y > 1.7) return false; const b = onBelt(x, z); if (!b) return false; o.set((((b.s - this.metres(this.t)) % LOOP) + LOOP) % LOOP, 0, b.v).multiplyScalar(BIG); return true; }
+  unframe(u, v, o) { return atBelt(u / BIG + this.metres(this.t), clamp(v / BIG, -2, 2), o).multiplyScalar(BIG); }
   spots(g) { if (!this.home || this.home.g !== g || this.home.n !== g.items.spawners) { const L = []; g.items.spawners.forEach((s) => { const id = s.rule?.id || '', p = PLATES.find((q) => q[0] === id), i = HALLS.findIndex((h) => h.id === id); if (p || i >= 0) L.push({ s, id, p, i }); }); this.home = L; L.g = g; L.n = g.items.spawners; } return this.home; }
   step(dt, t, g) {
     for (const s of this.switches) s.what = this.late(t) != null ? 'last' : 'ring'; super.step(dt, t, g); const M = this.metres(t);
-    for (const q of this.spots(g)) { if (q.p) atBelt(q.p[1] + M, 0, _v); else { this.place(q.i, t, _v); const a = this.opened(q.i, t); if (a != null && t > a + 0.7 && !q.s.item) this.gone[q.i] = true; if (a != null && t < a + 0.3) this.gone[q.i] = false; } q.s.pos.set(_v.x, TOP, _v.z); const it = q.s.item; if (it) it.pos.set(_v.x, it.pos.y, _v.z); }
+    for (const q of this.spots(g)) { if (q.p) atBelt(q.p[1] + M, 0, _v); else { this.place(q.i, t, _v); const a = this.opened(q.i, t); if (a != null && t > a + 0.7 && !q.s.item) this.gone[q.i] = true; if (a != null && t < a + 0.3) this.gone[q.i] = false; } q.s.pos.set(_v.x, TOP, _v.z).multiplyScalar(BIG); _v.multiplyScalar(BIG); const it = q.s.item; if (it) it.pos.set(_v.x, it.pos.y, _v.z); }
   }
   play(from, to, g) {
     const at = (s) => s > from && s <= to, fx = g.fx;
     if (at(START)) g.sfx.play('whirr', _v.set(0, 1, 0), 1.3);
-    if (at(WAKE) || at(this.late(to) ?? -1)) for (const h of this.halls) ring(g, 4, _v.set(h.x, 5.8, 0), 1.2);
+    if (at(WAKE) || at(this.late(to) ?? -1)) for (const h of this.halls) ring(g, 4, up(h.x, 5.8, 0), 1.2);
     for (const [w, t0, i] of this.log) {
-      const h = this.halls[i] || this.halls[0]; if (at(t0) || at(t0 + 0.19)) { _v.set(h.x, 6, 0); g.sfx.play('gong:ding', _v, 1.5); fx.spray('blobs', _v, 10, { speed: 5, up: 4, colors: GOLD, size: 0.15, life: 0.7, grav: 0.7 }); }
-      if (w === 'last') { if (at(t0 + WARN)) { _v.set(0, 0.6, 0); g.sfx.play('lift', _v, 1.4); ring(g, 8, _v, 1.3); fx.spray('blobs', _v, 24, { speed: 6, up: 8, colors: GOLD, size: 0.2, life: 1, grav: 0.8 }); } continue; }
-      if (to > t0 && to < t0 + WARN && Math.floor(from * 9) !== Math.floor(to * 9)) { _v.set(h.x + (Math.random() - 0.5) * 2, TOP + 0.5, (Math.random() - 0.5) * 2); g.sfx.play('tink', _v, 0.6); fx.spray('puffs', _v, 1, { speed: 0.6, up: 1.8, colors: STEAM, size: 0.3, life: 0.8, grav: -0.1, drag: 1, grow: 1.5 }); }
-      if (at(t0 + WARN)) { _v.set(h.x, TOP + 0.8, 0); g.sfx.play('clang', _v, 1.1); g.sfx.play('lift', _v, 1.3); ring(g, 7, _v, 1.2); fx.spray('blobs', _v, 20, { speed: 5, up: 6, colors: GOLD, size: 0.18, life: 0.9, grav: 0.8 }); fx.spray('puffs', _v, 6, { speed: 2, up: 2.4, colors: STEAM, size: 0.5, life: 1, grav: -0.1, drag: 1.5, grow: 1.6 }); if (this.stops.includes(t0)) { const L = g.sfx.listener; onBelt(clamp(L.x, -18, 18), L.z < 0 ? -9 : 9); g.sfx.play('thud', _v.set(clamp(L.x, -18, 18), 0.4, L.z < 0 ? -9 : 9), 0.9); } }
+      const h = this.halls[i] || this.halls[0]; if (at(t0) || at(t0 + 0.19)) { up(h.x, 6, 0); g.sfx.play('gong:ding', _v, 1.5); fx.spray('blobs', _v, 10, { speed: 5, up: 4, colors: GOLD, size: 0.15, life: 0.7, grav: 0.7 }); }
+      if (w === 'last') { if (at(t0 + WARN)) { up(0, 0.6, 0); g.sfx.play('lift', _v, 1.4); ring(g, 8, _v, 1.3); fx.spray('blobs', _v, 24, { speed: 6, up: 8, colors: GOLD, size: 0.2, life: 1, grav: 0.8 }); } continue; }
+      if (to > t0 && to < t0 + WARN && Math.floor(from * 9) !== Math.floor(to * 9)) { up(h.x + (Math.random() - 0.5) * 2, TOP + 0.5, (Math.random() - 0.5) * 2); g.sfx.play('tink', _v, 0.6); fx.spray('puffs', _v, 1, { speed: 0.6, up: 1.8, colors: STEAM, size: 0.3, life: 0.8, grav: -0.1, drag: 1, grow: 1.5 }); }
+      if (at(t0 + WARN)) { up(h.x, TOP + 0.8, 0); g.sfx.play('clang', _v, 1.1); g.sfx.play('lift', _v, 1.3); ring(g, 7, _v, 1.2); fx.spray('blobs', _v, 20, { speed: 5, up: 6, colors: GOLD, size: 0.18, life: 0.9, grav: 0.8 }); fx.spray('puffs', _v, 6, { speed: 2, up: 2.4, colors: STEAM, size: 0.5, life: 1, grav: -0.1, drag: 1.5, grow: 1.6 }); if (this.stops.includes(t0)) { const L = g.sfx.listener; g.sfx.play('thud', up(clamp(L.x / BIG, -18, 18), 0.4, L.z < 0 ? -9 : 9), 0.9); } }
       if (this.stops.includes(t0) && to > t0 + WARN + STOP - 0.5 && to < t0 + WARN + STOP && Math.floor(from * 12) !== Math.floor(to * 12)) g.sfx.play('tick', null, 0.5); // (the slats shiver: it goes on)
-      if (at(t0 + WARN + STOP + DARK) && this.late(to) == null) ring(g, 4, _v.set(h.x, 5.8, 0), 1.1);
+      if (at(t0 + WARN + STOP + DARK) && this.late(to) == null) ring(g, 4, up(h.x, 5.8, 0), 1.1);
     }
-    if (to > this.hum && to > START) { this.hum = to + 0.42; this.metres(to); const v = this.v / SPEED, L = g.sfx.listener; if (v > 0.02) g.sfx.play(`hum:${Math.round(54 + 44 * v)}`, _v.set(clamp(L.x, -18, 18), 0.4, Math.abs(L.x) > 17 ? clamp(L.z, -9, 9) : L.z < 0 ? -9 : 9), 0.2 + 0.4 * v); }
+    if (to > this.hum && to > START) { this.hum = to + 0.42; this.metres(to); const v = this.v / SPEED, L = g.sfx.listener; if (v > 0.02) g.sfx.play(`hum:${Math.round(54 + 44 * v)}`, up(clamp(L.x / BIG, -18, 18), 0.4, Math.abs(L.x) > 17 * BIG ? clamp(L.z / BIG, -9, 9) : L.z < 0 ? -9 : 9), 0.2 + 0.4 * v); }
   }
+  solid(t) { this.halls.forEach((h, i) => { const a = this.rung(i, t), s = a == null ? 99 : t - a; h.col.enabled = s < WARN || s > WARN + STOP + 1.9; }); } // (a lid is solid while it's down)
   pose(t) {
     const M = this.metres(t), stop = this.stops.find((a) => t >= a && t < a + WARN + STOP), sh = stop != null && t > stop + WARN + STOP - 0.5 ? Math.sin(t * 80) * 0.02 : 0; this.slats.offset.x = -(((M + sh) / 2) % 1);
     this.plates.forEach((p, n) => { atBelt(PLATES[n][1] + M, 0, _v); p.position.set(_v.x, TOP, _v.z); });
@@ -237,14 +244,13 @@ class Belt extends Gimmick {
     const a = b.a, g = b.game, n = a.inv.reduce((k, s) => k + (s && s.id !== 'peel' ? 1 : 0), 0);
     if (b.order) { const q = b.order; if (now > q.until || b.goalKind === 'tide' || (q.seen && !q.s.item)) b.order = null; else { if (q.s.item) q.seen = true; b.goal = q.s.item ? q.s.item.pos : q.s.pos; b.goalKind = 'item'; return; } } // (on its way to a gold plate)
     if (now < (b.bellAt || 0) || a.charging) return; b.bellAt = now + 0.4; const S = this.spots(g), T = this.t, ring2 = b.skill < 0.42 ? 0.4 : 0.8;
-    if (this.late(T) != null) { const s3 = g.items.spawners.find((s) => s.rule?.id === 'spec3'); if (this.allows('last', T, 0)) { if (n >= 2 && Math.random() < 0.3 * ring2) for (const s of [...this.switches].sort((p, q) => Math.hypot(p.x - a.pos.x, p.z - a.pos.z) - Math.hypot(q.x - a.pos.x, q.z - a.pos.z))) if (b.aimAt(s, now)) return; } else if (s3 && (s3.item || T < this.order(T) + WARN + 0.5) && Math.hypot(a.pos.x, a.pos.z) < 14) b.order = { s: s3, until: now + 5 }; return; }
+    if (this.late(T) != null) { const s3 = g.items.spawners.find((s) => s.rule?.id === 'spec3'); if (this.allows('last', T, 0)) { if (n >= 2 && Math.random() < 0.3 * ring2) for (const s of [...this.switches].sort((p, q) => Math.hypot(p.x - a.pos.x, p.z - a.pos.z) - Math.hypot(q.x - a.pos.x, q.z - a.pos.z))) if (b.aimAt(s, now)) return; } else if (s3 && (s3.item || T < this.order(T) + WARN + 0.5) && Math.hypot(a.pos.x, a.pos.z) < 14 * BIG) b.order = { s: s3, until: now + 6 }; return; }
     if (b.goalKind === 'tide' || a.hp < a.maxHp * 0.3) return;
-    for (let i = 0; i < 2; i++) { const h = HALLS[i], d = Math.hypot(h.x - a.pos.x, a.pos.z), foe = b.target?.alive ? Math.hypot(h.x - b.target.pos.x, b.target.pos.z) : 99, e = this.rung(i, T), s = S.find((q) => q.i === i).s; if (Math.hypot(h.x, 0) > this.ringAt(T + 3) - 2) continue;
-      if (e != null && T < e + WARN + STOP - 0.5) { if (d < 15 && (T < e + WARN + 0.5 || s.item) && b.heard !== e) { b.heard = e; if (Math.random() < (d < foe ? 0.8 : 0.4)) { b.order = { s, until: now + 6 }; return; } } continue; }
-      if (n >= 2 && d < 22 && d > 3 && d < foe && this.allows('ring', T + 0.5, i) && Math.random() < 0.35 * ring2 && b.aimAt(this.switches[i], now)) { b.bellAt = now + 4; return; }
+    for (let i = 0; i < 2; i++) { const hx = HALLS[i].x * BIG, d = Math.hypot(hx - a.pos.x, a.pos.z), foe = b.target?.alive ? Math.hypot(hx - b.target.pos.x, b.target.pos.z) : 99, e = this.rung(i, T), s = S.find((q) => q.i === i).s; if (Math.abs(hx) > this.ringAt(T + 3) - 2) continue;
+      if (e != null && T < e + WARN + STOP - 0.5) { if (d < 15 * BIG && (T < e + WARN + 0.5 || s.item) && b.heard !== e) { b.heard = e; if (Math.random() < (d < foe ? 0.8 : 0.4)) { b.order = { s, until: now + 6 }; return; } } continue; }
+      if (n >= 2 && d < 22 * BIG && d > 3 && d < foe && this.allows('ring', T + 0.5, i) && Math.random() < 0.35 * ring2 && b.aimAt(this.switches[i], now)) { b.bellAt = now + 4; return; }
     }
   }
-  ringAt(t) { if (this.run.endless) return 99; const R = this.K.D.ring; for (let n = 1; n < R.length; n++) if (t < R[n][0]) { const [a, p] = R[n - 1], [b, q] = R[n]; return p + (q - p) * (t - a) / (b - a || 1); } return R[R.length - 1][1]; }
 }
 const gold = () => '#e6b73c';
 

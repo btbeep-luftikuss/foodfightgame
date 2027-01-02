@@ -14,7 +14,7 @@ export const mapWord = (L) => { const S = CRUMB_ALL.filter((id) => L.includes(id
 // A room's map, for a mode: Last Crumb has its own, the others the three big ones.
 export const okMap = (v, mode) => (mode === 'crumb' ? mapWord(mapSet(v)) : BIG.includes(v) ? v : BIG[0]);
 // About how long a match takes, in minutes (measured with bots: how many rounds n players need for so many crumbs).
-const ROUNDS = { 2: [4.1, 7.6, 11.1, 16.5, 25.7], 3: [5, 9.7, 14.6, 22.3, 35.6], 4: [5.8, 11.8, 18, 27.9, 45] }, AT = [3, 5, 7, 10, 15], ROUND = 50;
+const ROUNDS = { 2: [4.1, 7.6, 11.1, 16.5, 25.7], 3: [5, 9.7, 14.6, 22.3, 35.6], 4: [5.8, 11.8, 18, 27.9, 45] }, AT = [3, 5, 7, 10, 15], ROUND = 95; // (2.2: s, with what's between two rounds)
 export function minutes(points, players) {
   const R = ROUNDS[clamp(players, 2, 4)], p = cleanPoints(points); let i = 0; while (i < 3 && AT[i + 1] < p) i++;
   return Math.round((R[i] + (R[i + 1] - R[i]) * (p - AT[i]) / (AT[i + 1] - AT[i])) * ROUND / 60);

@@ -2,7 +2,7 @@
 // stove and fridge, the dining table and the whole floor are playable.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { G, COUNTER, FLOOR_Y, addBox, addCyl, clearColliders, groundHeight, rand, clamp, withSeed, table } from './core.js';
+import { G, COUNTER, FLOOR_Y, addBox, addCyl, clearColliders, setStep, groundHeight, rand, clamp, withSeed, table } from './core.js';
 import { Stains, setSoap } from './stains.js';
 import { DATA } from './crumb/data.js';
 import { buildCrumb } from './crumb/build.js';
@@ -757,7 +757,7 @@ export class World {
     this.mapId = MAPS[mapId] ? mapId : 'kitchen';
     this.renderer = renderer;
     this.quality = quality;
-    clearColliders();
+    clearColliders(); setStep(0.6);
     this.mats = { rim: new THREE.MeshStandardMaterial({ color: '#eef7ff', roughness: 0.15, metalness: 0.1 }) }; // (0.35) glass rims, every map
     this.burners = []; this.waters = []; this.honeys = []; this.pads = [];
     this.slickSpots = []; // permanent slippery patches (the egg white), re-stamped by the game

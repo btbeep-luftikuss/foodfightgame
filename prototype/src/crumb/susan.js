@@ -1,13 +1,15 @@
 // The Lazy Susan (2.0): a round banquet table in an evening dining hall. The glass disc in its middle turns, with dishes, food
 // and whoever stands on it. Hit a brass bumper: it brakes, turns the other way, and what lies loose on it slides out to you.
 import * as THREE from 'three';
-import { Gimmick, standAt, gone } from './base.js';
+import { Gimmick, standAt, gone, BIG } from './base.js';
 import { jar, mug, cubes, bottle, wrap, label, word, sign, litter, crumb, sides, disc, oval, PIC, V, TAU, gingham, bread, orangeGeo } from './props.js';
-import { chip, turn, paint, join, block, wire, ball, shape, closedTube, leafGeo, appleGeo, stalkGeo, mixHex, slab, lumpy, F } from '../world.js';
-import { clamp } from '../core.js';
+import { chip, turn, paint, join, block, wire, ball, shape, closedTube, leafGeo, appleGeo, stalkGeo, mixHex, slab, lumpy } from '../world.js';
+import { STEP, clamp, FLOOR_Y } from '../core.js';
 
 // ---------------------------------------------------------------- the numbers
-const SPEED = 0.25, START = 4, UP = 1, BRAKE = 1.2, WAKE = 6, OUT = 16.5, SLIDE = 0.5, RIM = 15, HUB = 5, TOP = 0.4;
+const F = FLOOR_Y / BIG; // (2.2: in the plan's metres, see base.js)
+const SPEED = 0.2, START = 4, UP = 1, BRAKE = 1.2, WAKE = 6, OUT = 16.5, SLIDE = 0.5, RIM = 15, HUB = 5, TOP = 0.4;
+const RW = RIM * BIG, HW = HUB * BIG; // (in real metres)
 const BELLS = [['se', 1, 1], ['sw', -1, 1], ['nw', -1, -1], ['ne', 1, -1]].map(([s, x, z]) => ({ id: 'bell_' + s, x: 11.9 * x, z: 11.9 * z }));
 const RIDES = /^(cl\d_|cloche_|knob_|pud_|ram_|dip\d)/;
 const ease = (u) => { u = clamp(u, 0, 1); return u * u * (3 - 2 * u); };
@@ -68,15 +70,21 @@ function look(K) {
   const S = K.sheet, china = '#fbf6ec', quiet = { cast: false, shade: false }, own = {}, pre = { surface: 'ceramic' };
   const set = (re, p) => { for (const o of K.all(re)) own[o.id] = { ...own[o.id], ...p }; };
   set(/^(susan|hub|setting|jar_n|lid_nw|spout|tureen|cloche|step_[sn]w|salt|pepper|ram|dip|bowl)/, pre); set(/^(table|rim|napkin_(se|nw)|screen_(se|nw))/, { surface: 'cloth' }); set(/^(napkin|screen)_(sw|ne)/, { surface: 'cardboard' });
-  set(/^(leg|jar_se|step_se|bottle|neck)/, { surface: 'glass' }); set(/^(tray_(se|nw)|bell|jar_ne|bucket|cl\d|cloche|knob)/, { surface: 'steel' }); set(/^(tray_(sw|ne)|basket)/, { surface: 'wood' }); for (const o of K.all(RIDES)) own[o.id] = { ...own[o.id], mover: true, reach: [-RIM, RIM, -RIM, RIM] };
+  set(/^(leg|jar_se|step_se|bottle|neck)/, { surface: 'glass' }); set(/^(tray_(se|nw)|bell|jar_ne|bucket|cl\d|cloche|knob)/, { surface: 'steel' }); set(/^(tray_(sw|ne)|basket)/, { surface: 'wood' }); for (const o of K.all(RIDES)) own[o.id] = { ...own[o.id], mover: true, reach: [-RW, RW, -RW, RW] };
+  for (const o of K.all(/^cl\d_/)) own[o.id] = { skip: true }; // (the walls of a cloche: a row of thin posts of their own, below)
   K.solids(own);
+  // (2.2) What sticks out of those: the tray's handles, the tureen's, the jug's, the teapot's, and the cloth that hangs down.
+  for (const s of [1, -1]) { for (const x of [18.65, 27.35]) K.solid(0, x * s, 9.6 * s, 0.7, 2.2, 3, 3.2, { surface: 'steel' }); for (const x of [-3, 3]) K.solid(0, x, 18.3 * s, 0.7, 1.2, 1.9, 2.2, pre); }
+  K.solid(1, 17.85, 17.25, 0.5, 0, 1.2, 3.6, { surface: 'glass' }); K.solid(0, -19.1, -15, 1.5, 0.5, 1, 3.8, pre); K.solid(1, -14.1, -19.8, 0.3, 0, 0.7, 1.5, pre);
+  for (let i = 0; i < 96; i++) { const a = (i / 96) * TAU; K.solid(1, Math.cos(a) * 30.5, Math.sin(a) * 30.5, 1.1, 0, -9, -2, { surface: 'cloth' }); K.solid(1, Math.cos(a) * 32, Math.sin(a) * 32, 1.15, 0, -17.4, -9, { surface: 'cloth' }); }
 
   // the table: its cloth hanging in folds, a gold braid round the edge, one thick leg, the chairs about it
   { const T = K.o('table'), R = K.o('rim'); K.on(T, turn([[31.15, 1.7, '#e9d8bb'], [30.9, 1.96, '#f4e6cf'], [30.6, 1.99], [0, 1.99]], 96), 'matte', { cast: false }); K.decal(61.4, 61.4, 2048, cloth, 0, -0.004, 0, { round: true });
     const N = 220, fall = new THREE.CylinderGeometry(1, 1, 17, N, 6, true), q = fall.attributes.position; for (let i = 0; i < q.count; i++) { const a = Math.atan2(q.getZ(i), q.getX(i)), d = clamp(0.5 - q.getY(i) / 17, 0, 1), r = 31.1 + d * 1.5 + Math.sin(a * 28) * 0.9 * d ** 0.7 + Math.sin(a * 11 + 1) * 0.5 * d; q.setX(i, Math.cos(a) * r); q.setZ(i, Math.sin(a) * r); } fall.computeVertexNormals();
     paint(fall, (x, y, z, c) => { const a = Math.atan2(z, x), d = 0.5 - y / 17; if (d > 0.93) c.set('#d9a63a'); else mixHex('#c9ae8c', '#f7ead4', 0.5 + 0.5 * Math.sin(a * 28) * Math.min(1, d * 2) - d * 0.15, c); }); K.put(fall, 'cloth', 0, -9.1, 0, { shade: false });
     const rope = new THREE.TorusGeometry(31.15, 0.45, 8, 420).rotateX(Math.PI / 2); paint(rope, (x, y, z, c) => { const a = Math.atan2(z, x), t = Math.atan2(y, Math.hypot(x, z) - 31.15); mixHex('#a86f14', '#ffd561', 0.5 + 0.5 * Math.sin(a * 150 + t * 1), c); }); K.on(R, rope, 'satin', { dy: R.h - 0.45 });
-    K.put(turn([[0, 0, '#4a2218'], [9, 0], [9, 1], [6.5, 2.4, '#6e3626'], [3.4, 7], [2.6, 14], [3.2, 24], [8, 33.4], [0, 33.4]], 28), 'satin', 0, F, 0, quiet);
+    K.put(paint(new THREE.CylinderGeometry(29.5, 29.5, 0.8, 48), '#6e3626'), 'timber', 0, -1.6, 0, { shade: false }); // (the table top under its cloth: it casts the shadow)
+    K.put(turn([[0, 0, '#4a2218'], [9, 0], [9, 1], [6.5, 2.4, '#6e3626'], [3.4, 6], [2.6, 10], [3.2, 16], [8, -2 - F], [0, -2 - F]], 28), 'satin', 0, F, 0, quiet);
     const gold = '#d9a63a', red = ['#7d2440', '#a8324f'], chair = join([paint(chip(17, 2.6, 15, 1.1, 3), red[1]).translate(0, 0, 0), paint(chip(17.6, 1.3, 15.6, 0.5, 2), gold).translate(0, -1.8, 0), ...[[-7.6, -6.6], [7.6, -6.6], [-7.6, 6.6], [7.6, 6.6]].map(([x, z]) => block(1.5, 22, 1.5, 0.4, '#8a5a24').translate(x, -13.4, z)), paint(chip(15, 21, 2, 0.9, 3), red[0]).translate(0, 13.6, 7.2), ...[-8, 8].map((x) => block(1.6, 25, 1.7, 0.6, gold, 2).translate(x, 12.4, 7.2)), paint(chip(17.6, 1.8, 1.8, 0.8, 3), gold).translate(0, 25, 7.2), ...[-4.4, 0, 4.4].flatMap((x) => [5, 11, 17].map((y) => ball(0.42, 1).scale(1, 1, 0.5).translate(x, y + 2, 6.1))).map((g) => paint(g, gold))]);
     for (const [x, z] of [[1, 1], [-1, 1], [-1, -1], [1, -1]]) { const a = Math.atan2(x, z); K.put(chair.clone(), 'satin', Math.sin(a) * 49, -12, Math.cos(a) * 49, quiet).rotation.y = a; }
   }
@@ -165,7 +173,7 @@ function look(K) {
     const t = K.o('basket_top_' + k); K.on(t, join([paint(chip(t.w + 0.1, t.h * 0.8, t.d + 0.1, 0.15, 2), '#b9803f').translate(0, t.h * 0.4, 0), ...[-1, 1].map((s) => wire(Array.from({ length: 21 }, (_, i) => V((i / 20 - 0.5) * t.w, 0.16 + (i % 2) * 0.09, s * (t.d / 2 + 0.05))), 0.13, '#d39c5c', 40, 6))]), 'matte'); K.on(t, paint(chip(t.w - 0.3, 0.09, t.d - 0.3, 0.04, 1), '#fffaf0'), 'satin', { dy: t.h - 0.046, cast: false }); K.decal(t.w - 0.4, t.d - 0.4, 360, gingham('#d8503f', '#f2a79a', 10), t.x, t.top, t.z); }
 
   // salad: soft cover
-  for (const c of K.D.cover) { const [, , x, z, r] = c, L = [], T = []; K.put(turn([[0, 0, '#c98a52'], [r * 0.7, 0], [r * 0.96, 0.44], [r, 0.5, '#a8683a'], [r * 0.92, 0.5], [r * 0.7, 0.2, '#e0b07a']], 40), 'timber', x, 0, z); for (let i = 0; i < 64; i++) { const a = i * 2.39996, R = r * 0.94 * Math.sqrt((i + 0.5) / 64), up = 1.2 + (1 - R / r) * 0.7; L.push(leafGeo(1.5 + (i % 4) * 0.16, 1.1, 0.3, 0.1, ['#7cc24a', '#a4d65e', '#5fa83a', '#c6e27c'][i % 4], ['#3f8a35', '#5f9e36', '#2f7a30', '#8fb84a'][i % 4]).rotateX(-1.05 - (i % 3) * 0.14).rotateY(a * 1.7).translate(Math.cos(a) * R, 0.2 + (i % 5) * 0.06 + (up - 1.2) * 0.5, Math.sin(a) * R)); } for (let i = 0; i < 9; i++) { const a = i * 2.1, R = r * (0.3 + (i % 3) * 0.24); T.push(i % 3 === 2 ? turn([[0.3, 0, '#3f8a35'], [0.3, 0.1], [0.26, 0.1, '#d9efb0'], [0, 0.1, '#eaf7cf']], 14).rotateX(0.7).rotateY(a).translate(Math.cos(a) * R, 1.35, Math.sin(a) * R) : paint(ball(0.26, 2), '#e03a26').translate(Math.cos(a) * R, 1.3 + (i % 2) * 0.2, Math.sin(a) * R)); } K.put(join(L), 'leaf', x, 0, z); K.put(join(T), 'food', x, 0, z); }
+  for (const c of K.plan.cover) { const [, , x, z, r] = c, L = [], T = []; K.put(turn([[0, 0, '#c98a52'], [r * 0.7, 0], [r * 0.96, 0.44], [r, 0.5, '#a8683a'], [r * 0.92, 0.5], [r * 0.7, 0.2, '#e0b07a']], 40), 'timber', x, 0, z); for (let i = 0; i < 64; i++) { const a = i * 2.39996, R = r * 0.94 * Math.sqrt((i + 0.5) / 64), up = 1.2 + (1 - R / r) * 0.7; L.push(leafGeo(1.5 + (i % 4) * 0.16, 1.1, 0.3, 0.1, ['#7cc24a', '#a4d65e', '#5fa83a', '#c6e27c'][i % 4], ['#3f8a35', '#5f9e36', '#2f7a30', '#8fb84a'][i % 4]).rotateX(-1.05 - (i % 3) * 0.14).rotateY(a * 1.7).translate(Math.cos(a) * R, 0.2 + (i % 5) * 0.06 + (up - 1.2) * 0.5, Math.sin(a) * R)); } for (let i = 0; i < 9; i++) { const a = i * 2.1, R = r * (0.3 + (i % 3) * 0.24); T.push(i % 3 === 2 ? turn([[0.3, 0, '#3f8a35'], [0.3, 0.1], [0.26, 0.1, '#d9efb0'], [0, 0.1, '#eaf7cf']], 14).rotateX(0.7).rotateY(a).translate(Math.cos(a) * R, 1.35, Math.sin(a) * R) : paint(ball(0.26, 2), '#e03a26').translate(Math.cos(a) * R, 1.3 + (i % 2) * 0.2, Math.sin(a) * R)); } K.put(join(L), 'leaf', x, 0, z); K.put(join(T), 'food', x, 0, z); }
   // crumbs and petals
   litter(K, Array.from({ length: 60 }, (_, i) => { const a = i * 2.39996, r = 16.2 + ((i * 47) % 140) / 10; return [Math.cos(a) * r, Math.sin(a) * r]; }), 0, crumb, 'matte');
   litter(K, Array.from({ length: 34 }, (_, i) => { const a = (i / 34) * TAU + (i % 5) * 0.09, r = 29.2 + (i % 4) * 0.3; return [Math.cos(a) * r, Math.sin(a) * r]; }), 0.02, (i) => leafGeo(0.55, 0.42, 0.1, 0.04, '#f29cb0', '#d8506e'), 'leaf');
@@ -173,14 +181,14 @@ function look(K) {
 }
 
 // ---------------------------------------------------------------- the gimmick
-const _v = new THREE.Vector3(), _w = new THREE.Vector3(), _c = new THREE.Color(), _m = new THREE.Matrix4(), out = {};
+const _p = new THREE.Vector3(), _v = new THREE.Vector3(), _w = new THREE.Vector3(), _c = new THREE.Color(), _m = new THREE.Matrix4(), out = {};
 const ring = (g, n, at, v) => { g.sfx.tingN = n; g.sfx.play('ting', at, v); };
 const GOLD = ['#ffd561', '#fff3c4', '#e0a02a'].map((c) => new THREE.Color(c));
 
 class Turntable extends Gimmick {
   constructor(K) {
-    super(K); const W = K.W, S = K.sheet, R = this.R = new THREE.Group(); R.userData.rides = R.userData.dyn = true; W.scene.add(R); W.riding = R;
-    this.riders = K.all(RIDES).map((o) => ({ o, col: o.col, x: o.x, z: o.z })); this.domes = ['e', 'w'].map((k) => K.o('cloche_' + k));
+    super(K); const W = K.W, S = K.sheet, Q = this.R = new THREE.Group(), R = new THREE.Group(); Q.userData.rides = Q.userData.dyn = true; K.hang.add(Q); W.riding = Q; Q.add(R); R.scale.setScalar(BIG); // (Q turns, in real metres: the stains on it are its own; R hangs in it, in the plan's)
+    this.riders = K.all(RIDES).filter((o) => o.col).map((o) => ({ o, col: o.col, x: o.x, z: o.z })); this.domes = ['e', 'w'].map((k) => K.o('cloche_' + k));
     const lot = new Map(), add = (mat, x, y, z, ...geos) => { const L = lot.get(mat) || []; lot.set(mat, L); for (const g of geos.flat()) L.push(g.translate(x, y, z)); };
     const on = (id, mat, ...geos) => { const o = K.o(id); add(mat, o.x, o.y, o.z, ...geos); };
     // the glass and its gold lip
@@ -209,7 +217,7 @@ class Turntable extends Gimmick {
     // the four bumpers: brass, an orange cap, a white target all round; they sink when hit
     const own = (m) => { const q = K.m[m].clone(); q.userData = { ...K.m[m].userData }; q.emissive = new THREE.Color('#ff9a2e'); q.emissiveIntensity = 0; return q; }, brass = own('kMetal'), cap = own('kGloss'); this.bm = [brass, cap];
     const eye = S.cell(74, 74, (p, w) => { const q = w / 2; p.fillStyle = '#e8701c'; p.fillRect(-2, -2, w + 4, w + 4); disc(p, q, q, q * 0.94, '#fffaf0'); disc(p, q, q, q * 0.62, '#e8701c'); disc(p, q, q, q * 0.32, '#fffaf0'); });
-    this.bells = BELLS.map((b, i) => { const g = K.group(b.x, 0, b.z, [[turn([[0, -0.9, '#8a5a14'], [0.86, -0.9], [0.86, 0.24, '#e0b04a'], [0.8, 0.3], [0.76, 1.1, '#ffdc80'], [0.9, 1.16], [0.9, 1.3], [0.8, 1.36]], 36), brass], [turn([[0.83, 1.34, '#e8701c'], [0.74, 1.52, '#ff9a3c'], [0.5, 1.66], [0.16, 1.7], [0, 1.7]], 34), cap]]); const t = new THREE.Mesh(join([0, 1, 2, 3, 4, 5].map((k) => S.lay(new THREE.CircleGeometry(0.37, 20), eye).translate(0, 0.7, 0.8).rotateY((k / 6) * TAU))), S.mat); t.userData.dyn = true; g.add(t); this.switches.push({ what: 'turn', arg: i, x: b.x, y: 0, z: b.z, r: 1.1, h: 2 }); return { g, col: K.o(b.id).col }; });
+    this.bells = BELLS.map((b, i) => { const g = K.group(b.x, 0, b.z, [[turn([[0, -0.9, '#8a5a14'], [0.86, -0.9], [0.86, 0.24, '#e0b04a'], [0.8, 0.3], [0.76, 1.1, '#ffdc80'], [0.9, 1.16], [0.9, 1.3], [0.8, 1.36]], 36), brass], [turn([[0.83, 1.34, '#e8701c'], [0.74, 1.52, '#ff9a3c'], [0.5, 1.66], [0.16, 1.7], [0, 1.7]], 34), cap]]); const t = new THREE.Mesh(join([0, 1, 2, 3, 4, 5].map((k) => S.lay(new THREE.CircleGeometry(0.37, 20), eye).translate(0, 0.7, 0.8).rotateY((k / 6) * TAU))), S.mat); t.userData.dyn = true; g.add(t); this.sw('turn', i, b.x, 0, b.z, 1.1, 2); return { g, col: K.o(b.id).col }; });
     K.put(join(BELLS.map((b) => turn([[1.5, 0, '#8a5a14'], [1.5, 0.06, '#e0b04a'], [1.3, 0.1], [1.06, 0.1], [1.06, 0]], 36).translate(b.x, 0, b.z))), 'kMetal', 0, 0, 0, { cast: false, shade: false });
     const inst = (g, m, n) => { const o = new THREE.InstancedMesh(g, m, n); o.frustumCulled = false; o.userData.dyn = o.userData.noStain = true; W.scene.add(o); return o; };
     this.ticks = inst(new THREE.BoxGeometry(0.34, 0.05, 0.2), new THREE.MeshBasicMaterial(), 48); for (let n = 0; n < 48; n++) { const b = BELLS[(n / 12) | 0], a = ((n % 12) / 12) * TAU; _m.makeRotationY(a).setPosition(b.x + Math.sin(a) * 1.28, 0.115, b.z + Math.cos(a) * 1.28); this.ticks.setMatrixAt(n, _m); this.ticks.setColorAt(n, _c.set('#ffffff')); }
@@ -218,6 +226,10 @@ class Turntable extends Gimmick {
     this.lines = inst(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), gold, 20); this.rings = inst(join([new THREE.RingGeometry(0.95, 1.2, 36), new THREE.RingGeometry(0.28, 0.44, 24)]).rotateX(-Math.PI / 2), gold, 20); this.lines.count = this.rings.count = 0; this.lines.renderOrder = this.rings.renderOrder = 3;
     const f = new THREE.Mesh(turn([[0, 0, '#ff7a1c'], [0.2, 0.16, '#ffb02e'], [0.26, 0.4, '#ffe07a'], [0.14, 0.8, '#fff6cf'], [0, 1.15, '#ffffff']], 14), K.m.lamp), q = K.o('cake4'); f.position.set(q.x + 0.03, q.top + 0.18, q.z); f.userData.dyn = f.userData.noStain = true; W.scene.add(f); this.flame = f;
     K.D.food.forEach((d) => { if (/^(ride|prize)_/.test(d.id)) d.move = true; });
+    // (2.2) What's solid of all that rides: the pieces, the cloches' walls, and the silver lids while they're on.
+    const ride = { mover: true, reach: [-RW, RW, -RW, RW], surface: 'steel', minor: true }, post = (x, z, r, y, top) => ({ x, z, col: K.handle(K.solid(1, x, z, r, 0, y, top, { ...ride })) });
+    this.hard = [...this.riders]; for (const o of this.domes) for (const w of [Math.PI / 2, Math.PI * 1.5]) for (let i = -2; i < 3; i++) this.hard.push(post(o.x + Math.sin(w + i * 0.27) * 3.55, o.z + Math.cos(w + i * 0.27) * 3.55, 0.45, TOP, 3.3));
+    for (const l of this.lids) { const p = post(l.x, l.z, 1.5, l.y, l.y + 1.4); l.col = p.col.real; this.hard.push(p); }
     this.loose = []; this.cloche = -1;
   }
   get dir() { return this.run.n === 2 || this.run.bout % 2 ? 1 : -1; } // (every other round the other way; two players: always the same)
@@ -230,18 +242,18 @@ class Turntable extends Gimmick {
   ready() { return true; } // (a resting bumper still stops food: crumb.trigger asks allows)
   holds(id, t) { if (id !== 'prize_s' && id !== 'prize_n') return true; return t >= this.opens && (this.run.n !== 2 || (id === 'prize_s') === (this.run.bout % 2 === 1)); } // (two players: one prize a round)
   turned(x, z, a, out) { const c = Math.cos(a), s = Math.sin(a); return out.set(x * c + z * s, 0, z * c - x * s); }
-  solid(t) { const a = this.angle(t), c = Math.cos(a), s = Math.sin(a); for (const r of this.riders) { r.col.x = r.x * c + r.z * s; r.col.z = r.z * c - r.x * s; } const y = this.sunk(t); for (const b of this.bells) b.col.top = 1.7 - 0.85 * y; for (const q of this.switches) q.h = 1.8 - 0.85 * y; }
+  solid(t) { const a = this.angle(t), c = Math.cos(a), s = Math.sin(a); for (const r of this.hard) { r.col.x = r.x * c + r.z * s; r.col.z = r.z * c - r.x * s; } for (const l of this.lids) l.col.enabled = t < this.opens && this.holds(l.id, this.opens); const y = this.sunk(t); for (const b of this.bells) b.col.top = 1.7 - 0.85 * y; for (const q of this.switches) q.h = (1.8 - 0.85 * y) * BIG; }
   sunk(t) { if (t < WAKE) return 1 - ease((t - WAKE + 0.3) / 0.3); const a = this.last(t); return a == null ? 0 : t < a + this.rest ? ease((t - a) / 0.12) : 1 - ease((t - a - this.rest) / 0.3); }
-  flow(x, y, z, dt, out) { const r = x * x + z * z; if (r > RIM * RIM || r < HUB * HUB || y < -0.5) return false; if (this.at !== this.t || this.dtt !== dt) { this.at = this.t; this.dtt = dt; this.da = this.angle(this.t) - this.angle(this.t - dt); } if (!this.da) return false; this.turned(x, z, this.da, out); out.x -= x; out.z -= z; return true; }
+  flow(x, y, z, dt, out) { const r = x * x + z * z; if (r > RW * RW || r < HW * HW || y < -0.5) return false; if (this.at !== this.t || this.dtt !== dt) { this.at = this.t; this.dtt = dt; this.da = this.angle(this.t) - this.angle(this.t - dt); } if (!this.da) return false; this.turned(x, z, this.da, out); out.x -= x; out.z -= z; return true; }
   // A moving floor of its own for puddles: where a spot of it was before it ever turned.
-  frame(x, y, z, out) { const r = x * x + z * z; if (r > RIM * RIM || r < HUB * HUB) return false; this.turned(x, z, -this.angle(this.t), out); return true; }
+  frame(x, y, z, out) { const r = x * x + z * z; if (r > RW * RW || r < HW * HW) return false; this.turned(x, z, -this.angle(this.t), out); return true; }
   unframe(u, v, out) { return this.turned(u, v, this.angle(this.t), out); }
-  under(x, z) { return this.domes.findIndex((o) => Math.hypot(o.col.x - x, o.col.z - z) < 3.55); }
+  under(x, z) { x /= BIG; z /= BIG; return this.domes.findIndex((o) => Math.hypot(o.col.x - x, o.col.z - z) < 3.55); }
   // Where something at angle... on the disc ends up when it turns: out along its spoke, as far as there's room.
-  lands(x, z, out) { const d = Math.hypot(x, z) || 1; for (let r = OUT; r > RIM + 0.3; r -= 0.2) { const h = standAt(x / d * r, z / d * r, 1, 0.5); if (h != null && h < 0.4) return out.set(x / d * r, 0, z / d * r); } return out.set(x / d * (RIM + 0.4), 0, z / d * (RIM + 0.4)); }
+  lands(x, z, out) { const d = Math.hypot(x, z) || 1; for (let r = OUT * BIG; r > RW + 0.3; r -= 0.2) { const h = standAt(x / d * r, z / d * r, 1, 0.5); if (h != null && h < 0.4) return out.set(x / d * r, 0, z / d * r); } return out.set(x / d * (RW + 0.4), 0, z / d * (RW + 0.4)); }
   // Everything loose that stands on the disc now: [thing, its place]. (Not what's under a cloche, nor ice.)
   things(g, all = false) {
-    const L = [], on = (p, y) => { const r = Math.hypot(p.x, p.z); return r < RIM && r > HUB && (all || y < 2.2) && this.under(p.x, p.z) < 0; };
+    const L = [], on = (p, y) => { const r = Math.hypot(p.x, p.z); return r < RW && r > HW && (all || y < 2.2 * BIG) && this.under(p.x, p.z) < 0; };
     for (const s of this.spots(g)) if (s.s.item && !s.s.item.slid && !s.fixed) L.push([s.s.item, s.s.item.pos]);
     for (const it of g.items.list) if (!it.spawner && !it.vel && on(it.pos, it.pos.y)) L.push([it, it.pos]);
     for (const it of g.items.traps) if (on(it.pos, it.pos.y)) L.push([it, it.pos]); for (const it of g.items.tramps) if (on(it.pos, it.pos.y)) L.push([it, it.pos]);
@@ -254,7 +266,7 @@ class Turntable extends Gimmick {
     super.step(dt, t, g); const a = this.angle(t);
     for (const q of this.spots(g)) { this.turned(q.x, q.z, a, _v); q.s.pos.set(_v.x, q.y, _v.z); const it = q.s.item; if (it && !it.slid) it.pos.set(_v.x, it.pos.y, _v.z); }
     for (let i = this.loose.length - 1; i >= 0; i--) { const L = this.loose[i], u = clamp((t - L.t) / SLIDE, 0, 1), k = 1 - (1 - u) ** 2; L.p.set(L.x + (L.to.x - L.x) * k, L.y * (1 - u * u) + Math.sin(u * Math.PI) * 0.5, L.z + (L.to.z - L.z) * k); this._show(L.it); if (u >= 1) this.loose.splice(i, 1); }
-    const P = g.player, o = P?.alive ? this.under(P.pos.x, P.pos.z) : -1, c = o >= 0 && P.pos.y < 3.1 ? o : -1; if (c !== this.cloche) { this.cloche = c; this.domes.forEach((d, i) => { d.shut[0].visible = d.shut[1].visible = i !== c; d.seen.visible = i === c; }); }
+    const P = g.player, o = P?.alive ? this.under(P.pos.x, P.pos.z) : -1, c = o >= 0 && P.pos.y < 3.1 * BIG ? o : -1; if (c !== this.cloche) { this.cloche = c; this.domes.forEach((d, i) => { d.shut[0].visible = d.shut[1].visible = i !== c; d.seen.visible = i === c; }); }
     this._paths(t, g);
   }
   _show(it) { const m = it.mesh; if (!m) return; m.position.x = it.pos.x; m.position.z = it.pos.z; if (it.meter) { m.position.y = it.pos.y + 0.35; it.meter.position.x = it.pos.x; it.meter.position.z = it.pos.z; } else if (it.until) m.position.y = it.pos.y + 0.05; if (it.ring) { it.ring.position.x = it.pos.x; it.ring.position.z = it.pos.z; } }
@@ -263,25 +275,25 @@ class Turntable extends Gimmick {
     const a = this.last(t), s = a == null ? 9 : t - a; let n = 0; if (s < BRAKE + SLIDE) {
       const turn = s < BRAKE ? this.angle(a + BRAKE) - this.angle(t) : 0, k = clamp(s * 5, 0, 1); this.gold.opacity = s < BRAKE ? 0.7 + 0.3 * Math.sin(t * 22) : 1 - (s - BRAKE) / SLIDE;
       const L = s < BRAKE ? this.things(g).map(([, p]) => { this.turned(p.x, p.z, turn, _v); return [p.x, p.z, this.lands(_v.x, _v.z, new THREE.Vector3())]; }) : this.loose.map((q) => [q.p.x, q.p.z, q.to]);
-      for (const [x, z, to] of L) { if (n >= 20) break; const r0 = Math.min(Math.hypot(x, z), RIM - 0.1), R = Math.hypot(to.x, to.z), ux = to.x / R, uz = to.z / R, len = Math.max(0.01, (R - 1.1 - r0) * k), m = r0 + len / 2; _m.makeRotationY(Math.atan2(ux, uz)); _m.scale(_w.set(0.22, 1, len)); _m.setPosition(ux * m, TOP + 0.05, uz * m); this.lines.setMatrixAt(n, _m); const q = 0.6 + 0.4 * k + (s < BRAKE ? 0.08 * Math.sin(t * 14) : 0); _m.makeScale(q, 1, q).setPosition(to.x, 0.045, to.z); this.rings.setMatrixAt(n, _m); n++; }
+      for (const [X, Z, T2] of L) { if (n >= 20) break; const x = X / BIG, z = Z / BIG, to = { x: T2.x / BIG, z: T2.z / BIG }; const r0 = Math.min(Math.hypot(x, z), RIM - 0.1), R = Math.hypot(to.x, to.z), ux = to.x / R, uz = to.z / R, len = Math.max(0.01, (R - 1.1 - r0) * k), m = r0 + len / 2; _m.makeRotationY(Math.atan2(ux, uz)); _m.scale(_w.set(0.22, 1, len)); _m.setPosition(ux * m, TOP + 0.05, uz * m); this.lines.setMatrixAt(n, _m); const q = 0.6 + 0.4 * k + (s < BRAKE ? 0.08 * Math.sin(t * 14) : 0); _m.makeScale(q, 1, q).setPosition(to.x, 0.045, to.z); this.rings.setMatrixAt(n, _m); n++; }
       if (n) this.lines.instanceMatrix.needsUpdate = this.rings.instanceMatrix.needsUpdate = true;
     } this.lines.count = this.rings.count = n; this.lines.visible = this.rings.visible = n > 0;
   }
   play(from, to, g) {
     const at = (s) => s > from && s <= to, fx = g.fx, mid = _v.set(0, 1, 0);
     if (at(START)) g.sfx.play('whirr', mid, 1.4);
-    if (at(WAKE)) for (const b of BELLS) ring(g, 3, _v.set(b.x, 1, b.z), 1);
-    if (at(this.opens)) for (const l of this.lids) if (this.holds(l.id, this.opens)) { this.turned(l.x, l.z, this.angle(to), _v); _v.y = 4; g.sfx.play('lift', _v, 1.3); ring(g, 6, _v, 1.2); fx.spray('blobs', _v, 14, { speed: 4, up: 3, colors: GOLD, size: 0.16, life: 0.9, grav: 0.3 }); }
+    if (at(WAKE)) for (const b of BELLS) ring(g, 3, _v.set(b.x, 1, b.z).multiplyScalar(BIG), 1);
+    if (at(this.opens)) for (const l of this.lids) if (this.holds(l.id, this.opens)) { this.turned(l.x * BIG, l.z * BIG, this.angle(to), _v); _v.y = 4 * BIG; g.sfx.play('lift', _v, 1.3); ring(g, 6, _v, 1.2); fx.spray('blobs', _v, 14, { speed: 4, up: 3, colors: GOLD, size: 0.16, life: 0.9, grav: 0.3 }); }
     for (const [, t0, i] of this.log) {
-      if (at(t0)) { const b = BELLS[i] || BELLS[0]; _v.set(b.x, 1.5, b.z); g.sfx.play('gong', _v, 1.5); fx.spray('blobs', _v, 20, { speed: 7, up: 4, colors: GOLD, size: 0.16, life: 0.7, grav: 0.8 }); fx.burst('dust', _v, 0.8); }
-      if (to > t0 && to < t0 + BRAKE && Math.floor(from * 11) !== Math.floor(to * 11)) { const o = this.riders[Math.floor(to * 97) % this.riders.length].col; g.sfx.play('tink', _v.set(o.x, 1.5, o.z), 0.5); } // (everything rattles)
-      if (at(t0 + BRAKE)) { g.sfx.play('whoosh', _v.set(0, 1, 0), 1.3); g.sfx.play('clang', _v, 0.6); for (const [it, p] of this.things(g)) { if (it.spawner) it.slid = true; this.loose.push({ it, p, t: t0 + BRAKE, x: p.x, y: Math.max(0, p.y - (it.spawner && p.y < 1 ? 0.4 : 0)), z: p.z, to: this.lands(p.x, p.z, new THREE.Vector3()) }); } }
-      if (at(t0 + this.rest)) for (const b of BELLS) ring(g, 3, _v.set(b.x, 1, b.z), 0.9);
+      if (at(t0)) { const b = BELLS[i] || BELLS[0]; _v.set(b.x, 1.5, b.z).multiplyScalar(BIG); g.sfx.play('gong', _v, 1.5); fx.spray('blobs', _v, 20, { speed: 7, up: 4, colors: GOLD, size: 0.16, life: 0.7, grav: 0.8 }); fx.burst('dust', _v, 0.8); }
+      if (to > t0 && to < t0 + BRAKE && Math.floor(from * 11) !== Math.floor(to * 11)) { const o = this.riders[Math.floor(to * 97) % this.riders.length].col; g.sfx.play('tink', _v.set(o.x, 1.5, o.z).multiplyScalar(BIG), 0.5); } // (everything rattles)
+      if (at(t0 + BRAKE)) { g.sfx.play('whoosh', _v.set(0, 1, 0), 1.3); g.sfx.play('clang', _v, 0.6); for (const [it, p] of this.things(g)) { if (it.spawner) it.slid = true; this.loose.push({ it, p, t: t0 + BRAKE, x: p.x, y: Math.max(0, p.y - (it.spawner && p.y < 1 * BIG ? TOP * BIG : 0)), z: p.z, to: this.lands(p.x, p.z, new THREE.Vector3()) }); } }
+      if (at(t0 + this.rest)) for (const b of BELLS) ring(g, 3, _v.set(b.x, 1, b.z).multiplyScalar(BIG), 0.9);
     }
-    if (to > this.hum && to > START) { this.hum = to + 0.42; const v = (this.angle(to), this.v) / SPEED, L = g.sfx.listener, d = Math.hypot(L.x, L.z) || 1, r = Math.min(RIM, d); g.sfx.play(`hum:${Math.round(82 + 26 * v)}`, _v.set(L.x / d * r, 0.4, L.z / d * r), 0.25 + 0.5 * Math.abs(v)); } // (it hums: higher one way, lower the other)
+    if (to > this.hum && to > START) { this.hum = to + 0.42; const v = (this.angle(to), this.v) / SPEED, L = g.sfx.listener, d = Math.hypot(L.x, L.z) || 1, r = Math.min(RW, d); g.sfx.play(`hum:${Math.round(82 + 26 * v)}`, _v.set(L.x / d * r, 0.4, L.z / d * r), 0.25 + 0.5 * Math.abs(v)); } // (it hums: higher one way, lower the other)
   }
   // Food hit something: a cloche rings, or thuds with somebody in it.
-  hit(p, g) { const i = p.y > TOP && p.y < 4.6 ? this.domes.findIndex((o) => Math.hypot(o.col.x - p.x, o.col.z - p.z) < 4.1) : -1; if (i < 0) return; const o = this.domes[i].col, in_ = g.actors.some((a) => a.alive && a.pos.y < 3.1 && Math.hypot(a.pos.x - o.x, a.pos.z - o.z) < 3.5); g.sfx.play(in_ ? 'gong:dull' : 'gong:deep', p, 1.6); if (!in_) g.fx.burst('dust', p, 0.5); }
+  hit(P, g) { const p = _p.copy(P).divideScalar(BIG), i = p.y > TOP && p.y < 4.6 ? this.domes.findIndex((o) => Math.hypot(o.col.x - p.x, o.col.z - p.z) < 4.1) : -1; if (i < 0) return; const o = this.domes[i].col, in_ = g.actors.some((a) => a.alive && a.pos.y < 3.1 * BIG && Math.hypot(a.pos.x / BIG - o.x, a.pos.z / BIG - o.z) < 3.5); g.sfx.play(in_ ? 'gong:dull' : 'gong:deep', P, 1.6); if (!in_) g.fx.burst('dust', P, 0.5); }
   pose(t) {
     this.R.rotation.y = this.angle(t); this.R.updateMatrixWorld(true);
     const a = this.last(t), s = a == null ? 9 : t - a, n = this.log.filter((e) => e[1] <= t).length, d = this.dir * (n % 2 ? -1 : 1), k = s < BRAKE ? d * (2 * ease(s / BRAKE) - 1) : d; for (const g of this.arrows) g.scale.x = -k || 0.001;
@@ -292,10 +304,10 @@ class Turntable extends Gimmick {
   }
   // (bots) round whatever rides in the way; up onto the dish with the prize on it
   steer(b, mv, it) {
-    const a = b.a, l = Math.hypot(mv.x, mv.z); if (l < 1e-3) return; const ux = mv.x / l, uz = mv.z / l, G = b.goal; if (Math.hypot(a.pos.x, a.pos.z) > RIM + 4) return;
+    const a = b.a, l = Math.hypot(mv.x, mv.z); if (l < 1e-3) return; const ux = mv.x / l, uz = mv.z / l, G = b.goal; if (Math.hypot(a.pos.x, a.pos.z) > RW + 4) return;
     for (const r of this.riders) {
-      const c = r.col; if (c.bottom > a.pos.y + 1.9 || c.top < a.pos.y + 0.6) continue; const dx = c.x - a.pos.x, dz = c.z - a.pos.z, R = c.r + 0.75, d = Math.hypot(dx, dz);
-      if (G && G.y > 2 && /^pud/.test(r.o.id) && Math.hypot(G.x - c.x, G.z - c.z) < 1) { if (d < c.r + 2 && a.onGround) it.jump = true; continue; } // (jump)
+      const c = r.col.real; if (c.bottom > a.pos.y + 1.9 || c.top < a.pos.y + STEP) continue; const dx = c.x - a.pos.x, dz = c.z - a.pos.z, R = c.r + 0.75, d = Math.hypot(dx, dz);
+      if (G && G.y > 2 * BIG && /^pud/.test(r.o.id) && Math.hypot(G.x - c.x, G.z - c.z) < 1) { if (d < c.r + 2 && a.onGround) it.jump = true; continue; } // (jump)
       const f = dx * ux + dz * uz, s = dx * uz - dz * ux; if (f < 0 || f > R + 1.6 || Math.abs(s) > R || (G && Math.hypot(G.x - a.pos.x, G.z - a.pos.z) < f - c.r)) continue;
       const q = s > 0 ? -1 : 1, w = 1 - Math.max(0, f - R) / 1.6; mv.set((ux * (1 - w) + uz * q * w) * l, 0, (uz * (1 - w) - ux * q * w) * l); return; // (along its side)
     }
@@ -303,8 +315,8 @@ class Turntable extends Gimmick {
   // A bot with something to spare hits a bumper when that serves food to where it stands.
   think(b, now) {
     const a = b.a, g = b.game; if (now < (b.bellAt || 0) || b.skill < 0.42 || a.charging || b.mark) return; b.bellAt = now + 0.5; if (!this.allows('turn', this.t + 0.6, 0) || a.inv.reduce((n, s) => n + (s && s.id !== 'peel' ? 1 : 0), 0) < 2 || b.goalKind === 'tide') return;
-    const T = 0.7 + BRAKE, turn = this.angle(this.t) + (this.v || 0) * 1.3 - this.angle(this.t); let good = 0; for (const [it, p] of this.things(g, true)) { if (!it.spawner) continue; this.turned(p.x, p.z, turn, _v); this.lands(_v.x, _v.z, _w); const d = Math.hypot(_w.x - a.pos.x, _w.z - a.pos.z), foe = b.target?.alive ? Math.hypot(_w.x - b.target.pos.x, _w.z - b.target.pos.z) : 99; if (d < 8 && d < foe) good += it.spawner.rule?.tier === 'power' ? 2 : 1; }
-    if (!good || Math.random() > 0.25 * good + b.skill * 0.2) return; const S = this.switches.map((s) => [Math.hypot(s.x - a.pos.x, s.z - a.pos.z), s]).filter(([d]) => d > 2.5 && d < 34).sort((p, q) => p[0] - q[0]); for (const [, s] of S.slice(0, 2)) if (b.aimAt(s, now)) { b.bellAt = now + 15; return; }
+    const T = 0.7 + BRAKE, turn = this.angle(this.t) + (this.v || 0) * 1.3 - this.angle(this.t); let good = 0; for (const [it, p] of this.things(g, true)) { if (!it.spawner) continue; this.turned(p.x, p.z, turn, _v); this.lands(_v.x, _v.z, _w); const d = Math.hypot(_w.x - a.pos.x, _w.z - a.pos.z), foe = b.target?.alive ? Math.hypot(_w.x - b.target.pos.x, _w.z - b.target.pos.z) : 99; if (d < 8 * BIG && d < foe) good += it.spawner.rule?.tier === 'power' ? 2 : 1; }
+    if (!good || Math.random() > 0.25 * good + b.skill * 0.2) return; const S = this.switches.map((s) => [Math.hypot(s.x - a.pos.x, s.z - a.pos.z), s]).filter(([d]) => d > 2.5 && d < 46).sort((p, q) => p[0] - q[0]); for (const [, s] of S.slice(0, 2)) if (b.aimAt(s, now)) { b.bellAt = now + 15; return; }
   }
 }
 

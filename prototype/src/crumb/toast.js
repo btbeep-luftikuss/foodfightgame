@@ -1,17 +1,20 @@
 // Toast Launch (2.0): two kitchen counters with a drop between them, a breakfast plate in the middle, and on each counter a
 // giant toaster that throws whoever stands on its toast over to the other side (the brown slice) or into the middle (the white one).
 import * as THREE from 'three';
-import { Gimmick } from './base.js';
+import { Gimmick, BIG, later } from './base.js';
 import { jar, tin, mug, pile, carton, cubes, halved, croissant, gear, wrap, label, word, sign, inlay, litter, crumb, hoop, sides, disc, oval, PIC, V, TAU, gingham, bread } from './props.js';
-import { chip, turn, paint, join, block, wire, ball, shape, panel, closedTube, leafGeo, mixHex, slab, canvasTex, lumpy, F } from '../world.js';
-import { clamp, G } from '../core.js';
+import { chip, turn, paint, join, block, wire, ball, shape, panel, closedTube, leafGeo, mixHex, slab, canvasTex, lumpy } from '../world.js';
+import { clamp, G as G0, FLOOR_Y } from '../core.js';
 
 // ---------------------------------------------------------------- the numbers
-const WARN = 1.8, REST = 5, FIRST = 5, FAR_LAST = 19.5, LAST = 31, TOP = 5.4, STAND = 0.4;
+const G = G0 / BIG, F = FLOOR_Y / BIG; // (2.2: in the plan's metres, see base.js)
+const WARN = 1.8, REST = 5, FIRST = 5, FAR_LAST = later(19.5), LAST = later(31), TOP = 5.4, STAND = 0.4;
 // The two toasters (0: red, east; 1: mint, west) and where each slice throws: how high over the slice, for how long.
 const arc = (from, to, up) => { const vy = Math.sqrt(2 * G * up), T = vy / G + Math.sqrt(2 * (from[1] + up - to[1]) / G); return { from, to, vy, T, vx: (to[0] - from[0]) / T, vz: (to[2] - from[2]) / T }; };
 const SIDE = [['E', 1, '#ff5a42'], ['W', -1, '#35c9a8']].map(([s, k, glow]) => ({ s, k, glow, x: 18.5 * k, z: 17 * k,
   far: arc([18.5 * k, TOP, 18.8 * k], [-17 * k, 4.2, 15.6 * k], 7.5), mid: arc([18.5 * k, TOP, 15.2 * k], [3.4 * k, 0, 3.2 * k], 2.6), cut: arc([18.5 * k, TOP, 18.8 * k], [3.4 * k, 0, 3.2 * k], 2.6) }));
+const AIR = SIDE[0].far.T + 0.4; // (s: longer than any flight)
+const at = (x, y, z) => _v.set(x * BIG, y * BIG, z * BIG);
 // The ticks of its clock: faster and faster.
 const TICKS = (() => { const L = []; let t = 0, d = 0.34; while (t < WARN - 0.05) { L.push(t); t += d; d = Math.max(0.06, d * 0.84); } return L; })();
 const ease = (u) => { u = clamp(u, 0, 1); return u * u * (3 - 2 * u); };
@@ -46,6 +49,9 @@ function look(K) {
   const set = (re, p) => { for (const o of K.all(re)) own[o.id] = p; };
   set(/^(counter|plate|cup|sugar|mug)/, ceramic); set(/^(rim|paper|carton|cereal)/, card); set(/^(bread|tray|shelf|pepper|bin|post|sheetW)/, wood); set(/^(tin|t[bcf]|rail|lever|coffee|tea1|pot|sheetE|rack|napkin|dial)/, steel); set(/^(honey|jam|berry|glass|shaker|potW)/, glass);
   K.solids(own);
+  // (2.2) What sticks out of those: the slices hanging under a toaster, the bin's handle, pancakes, mug handles, a spout.
+  for (const k of [1, -1]) { K.solid(0, 18.5 * k, 17 * k, 8.6, 5.9, 2.1, 2.9, steel); K.solid(0, 15.5 * k, 0.25 * k, 2, 0.5, 2.85, 3.15, wood); K.solid(1, 14.8 * k, -7.4 * k, 2.45, 0, 0, 4.4); }
+  K.solid(1, 13.95, -20.5, 0.45, 0, 4.7, 6.5, ceramic); K.solid(1, 24, -20.3, 0.45, 0, 4.7, 6.5, ceramic); K.solid(1, 24, -4, 0.6, 0, 4.8, 6.2, steel);
 
   // the two counters: a rounded edge, a stone top, cupboards down to the floor
   for (const { s, k } of SIDE) {
@@ -186,7 +192,7 @@ function toasters(K) {
 }
 
 // ---------------------------------------------------------------- the gimmick
-const _v = new THREE.Vector3(), _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _s = new THREE.Vector3(), _c = new THREE.Color();
+const _v = new THREE.Vector3(), _p = new THREE.Vector3(), _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _s = new THREE.Vector3(), _c = new THREE.Color();
 const SMOKE = ['#f4f1ec', '#d9d3ca', '#c2bab0'].map((c) => new THREE.Color(c)), BREAD = ['#c98a45', '#8a4f1c', '#f0c684', '#e3a65a'].map((c) => new THREE.Color(c));
 
 class Toasters extends Gimmick {
@@ -204,7 +210,7 @@ class Toasters extends Gimmick {
       const marks = [D.far, D.mid].map((L, i) => { const R = i ? 2.2 : 2.6, q = new THREE.Mesh(new THREE.PlaneGeometry(R * 2, R * 2).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: mark, color: D.glow, transparent: true, opacity: 0.4, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -3 })); q.position.set(L.to[0], L.to[1] + 0.03, L.to[2]); q.rotation.y = k > 0 ? 0.5 : Math.PI + 0.5; q.renderOrder = 1; q.userData.dyn = q.userData.noStain = true; W.scene.add(q); return q; });
       const fly = [['#7c4216', '#dfa45c'], ['#d2934a', '#fbe3b4']].map(([p, q]) => { const g = K.group(0, -99, 0, [[bread(p, q, 2.7, 2.7, 0.5).rotateX(-Math.PI / 2), 'foodMatte']]); g.visible = false; return g; });
       this.T.push({ ...D, top: TOP, slices: [far, mid], col: [K.o('toastF' + D.s).col, K.o('toastP' + D.s).col], knob, coil, marks, fly, arrow: a, folded: b });
-      this.switches.push({ what: 'toast', arg: this.T.length - 1, x: 11.9 * k, y: 2.9, z: 17 * k, r: 1.35, h: 1.9 });
+      this.sw('toast', this.T.length - 1, 11.9 * k, 2.9, 17 * k, 1.35, 1.9);
     }
     // the dials: five strokes each that fill up as it gets ready; the dots of the arcs
     const face = join([turn([[1, 0, '#d8ac52'], [1, 0.12], [0.9, 0.14], [0.9, 0.12, '#fff6e0'], [0, 0.12, '#fff6e0']], 30).rotateX(Math.PI / 2)]); this.dials = [];
@@ -224,7 +230,7 @@ class Toasters extends Gimmick {
   // Each slice's way is one the bots may take while the toaster is ready (nav.js).
   _links(t) {
     const nav = this.W.nav; if (!nav?.plan) return; const key = [0, 1].map((i) => { const a = this.last(i, t); return this.allows('toast', t, i) ? (t <= this.far ? 1 : 2) : a != null && t < a + WARN ? (a <= this.far ? 1 : 2) : 0; }).join(''); if (key === this.linked && nav === this.nav) return;
-    this.linked = key; this.nav = nav; const L = []; [...key].forEach((c, i) => { if (+c) for (const n of [0, 1]) { const w = n ? this.T[i].mid : +c === 1 ? this.T[i].far : this.T[i].cut; L.push({ x: w.from[0], y: TOP, z: w.from[2], r: 1.1, to: { x: w.to[0], y: w.to[1], z: w.to[2] } }); } }); nav.links(L);
+    this.linked = key; this.nav = nav; const L = []; [...key].forEach((c, i) => { if (+c) for (const n of [0, 1]) { const w = n ? this.T[i].mid : +c === 1 ? this.T[i].far : this.T[i].cut; L.push({ x: w.from[0] * BIG, y: TOP * BIG, z: w.from[2] * BIG, r: 1.1 * BIG, to: { x: w.to[0] * BIG, y: w.to[1] * BIG, z: w.to[2] * BIG } }); } }); nav.links(L);
   }
   step(dt, t, g) {
     super.step(dt, t, g); this._links(t);
@@ -234,28 +240,28 @@ class Toasters extends Gimmick {
     }
   }
   // Which slice is under p? [toaster, slice]
-  over(p) { for (let i = 0; i < 2; i++) { const D = this.T[i]; if (Math.abs(p.x - D.x) > 4.5) continue; for (const n of [0, 1]) if (Math.abs(p.z - D.slices[n].position.z) < 1.3 && Math.abs(p.y - D.col[n].top) < 0.5) return [i, n]; } return null; }
+  over(q) { const p = _p.copy(q).divideScalar(BIG); for (let i = 0; i < 2; i++) { const D = this.T[i]; if (Math.abs(p.x - D.x) > 4.5) continue; for (const n of [0, 1]) if (Math.abs(p.z - D.slices[n].position.z) < 1.3 && Math.abs(p.y - D.col[n].top) < 0.5) return [i, n]; } return null; }
   play(from, to, g) {
-    const at = (s) => s > from && s <= to, fx = g.fx;
+    const now = (s) => s > from && s <= to, fx = g.fx;
     for (const [, t0, i] of this.log) {
-      if (to < t0 || from > t0 + WARN + 2.2) continue; const D = this.T[i]; _v.set(D.x, TOP + 0.4, D.z);
-      if (to < t0 + WARN) { for (let k = 0; k < TICKS.length; k++) if (at(t0 + TICKS[k])) { g.sfx.play('tick', _v, 1.5); break; } if (Math.floor(from * 9) !== Math.floor(to * 9)) { _v.x += (Math.random() - 0.5) * 7; _v.z += (Math.random() < 0.5 ? -1 : 1) * 1.8 * D.k; fx.spray('puffs', _v, 1, { speed: 0.8, up: 2.4, colors: SMOKE, size: 0.42, life: 1.1, grav: -0.12, drag: 1, grow: 1.6 }); } }
-      if (at(t0 + WARN)) { _v.set(D.x, TOP + 0.5, D.z); g.sfx.play('boing', _v, 1.8); g.sfx.play('toast', _v, 1.6); ring(g, 5, _v, 1.3); for (const n of [0, 1]) { _v.set(D.x, TOP + 0.4, D.slices[n].position.z); fx.spray('chunks', _v, 16, { speed: 6, up: 8, colors: BREAD, size: 0.16, life: 1 }); } fx.burst('dust', _v, 1.2); for (const a of g.actors) this._throw(a, i, t0, g); if (Math.hypot(g.player?.pos.x - D.x, g.player?.pos.z - D.z) < 14) g.feel.shake(0.18); }
-      for (const n of [0, 1]) { const L = this.way(i, n, t0), land = t0 + WARN + L.T; if (at(land)) this._lands(L, n, `${this.run.bout}:${t0}:${i}:${n}`, g); }
+      if (to < t0 || from > t0 + WARN + AIR) continue; const D = this.T[i]; at(D.x, TOP + 0.4, D.z);
+      if (to < t0 + WARN) { for (let k = 0; k < TICKS.length; k++) if (now(t0 + TICKS[k])) { g.sfx.play('tick', _v, 1.5); break; } if (Math.floor(from * 9) !== Math.floor(to * 9)) { _v.x += (Math.random() - 0.5) * 7 * BIG; _v.z += (Math.random() < 0.5 ? -1 : 1) * 1.8 * BIG * D.k; fx.spray('puffs', _v, 1, { speed: 0.8, up: 2.4, colors: SMOKE, size: 0.42, life: 1.1, grav: -0.12, drag: 1, grow: 1.6 }); } }
+      if (now(t0 + WARN)) { at(D.x, TOP + 0.5, D.z); g.sfx.play('boing', _v, 1.8); g.sfx.play('toast', _v, 1.6); ring(g, 5, _v, 1.3); for (const n of [0, 1]) { at(D.x, TOP + 0.4, D.slices[n].position.z); fx.spray('chunks', _v, 16, { speed: 6, up: 8, colors: BREAD, size: 0.16, life: 1 }); } fx.burst('dust', _v, 1.2); for (const a of g.actors) this._throw(a, i, t0, g); if (Math.hypot(g.player?.pos.x - D.x * BIG, g.player?.pos.z - D.z * BIG) < 14 * BIG) g.feel.shake(0.18); }
+      for (const n of [0, 1]) { const L = this.way(i, n, t0), land = t0 + WARN + L.T; if (now(land)) this._lands(L, n, `${this.run.bout}:${t0}:${i}:${n}`, g); }
     }
-    if (at(this.far)) for (const D of this.T) g.sfx.play('clang', _v.set(D.x, TOP, D.z), 0.7); // (the arrow folds over)
-    if (at(FIRST)) for (const D of this.T) ring(g, 2, _v.set(D.x, TOP, D.z), 1);
+    if (now(this.far)) for (const D of this.T) g.sfx.play('clang', at(D.x, TOP, D.z), 0.7); // (the arrow folds over)
+    if (now(FIRST)) for (const D of this.T) ring(g, 2, at(D.x, TOP, D.z), 1);
   }
   // Up and away: whoever of mine stands on a slice when it pops.
   _throw(a, i, t0, g) {
-    if (a.isRemote || !a.alive || !a.onGround) return; const s = this.over(a.pos); if (!s || s[0] !== i) return; const L = this.way(i, s[1], t0), dx = a.pos.x - L.from[0], dz = a.pos.z - L.from[2];
-    a.vel.set(L.vx - dx * 0.7 / L.T, L.vy, L.vz - dz * 0.7 / L.T); a.pos.y += 0.06; a.onGround = false; a.ride = null; a.padFix = null; a.dashT = 0; a.airJumps = a.airDashes = 0; a.padUntil = g.time + L.T + 0.1; a.knockUntil = g.time + L.T + 0.3; a.toasted = `${this.run.bout}:${t0}:${i}:${s[1]}`; if (a === g.player) { g.sfx.play('whoosh', null, 0.8); fxKick(g); }
+    if (a.isRemote || !a.alive || !a.onGround) return; const s = this.over(a.pos); if (!s || s[0] !== i) return; const L = this.way(i, s[1], t0), dx = a.pos.x / BIG - L.from[0], dz = a.pos.z / BIG - L.from[2];
+    a.vel.set(L.vx - dx * 0.7 / L.T, L.vy, L.vz - dz * 0.7 / L.T).multiplyScalar(BIG); a.pos.y += 0.06; a.onGround = false; a.ride = null; a.padFix = null; a.dashT = 0; a.airJumps = a.airDashes = 0; a.padUntil = g.time + L.T + 0.1; a.knockUntil = g.time + L.T + 0.3; a.toasted = `${this.run.bout}:${t0}:${i}:${s[1]}`; if (a === g.player) { g.sfx.play('whoosh', null, 0.8); fxKick(g); }
   }
   // The toast comes down on its mark: a burst of crumbs that hurts a little and pushes (never the one who rode it).
   _lands(L, n, key, g) {
-    const [x, y, z] = L.to, mid = y < 1; _v.set(x, y + 0.3, z); g.fx.spray('chunks', _v, 34, { speed: 9, up: 6, colors: BREAD, size: 0.2, life: 1 }); g.fx.burst('dust', _v, 1.4); g.fx.burst('crumb', _v); g.sfx.play('stomp', _v, 1.3); g.sfx.play('crunch', _v, 1.1);
+    const [x, y, z] = L.to.map((v) => v * BIG), mid = y < 1; _v.set(x, y + 0.3, z); g.fx.spray('chunks', _v, 34, { speed: 9, up: 6, colors: BREAD, size: 0.2, life: 1 }); g.fx.burst('dust', _v, 1.4); g.fx.burst('crumb', _v); g.sfx.play('stomp', _v, 1.3); g.sfx.play('crunch', _v, 1.1);
     for (const a of g.actors) {
-      if (a.isRemote || !a.alive || a.toasted === key || Math.abs(a.pos.y - y) > 1.6) continue; const dx = a.pos.x - x, dz = a.pos.z - z, d = Math.hypot(dx, dz); if (d > 3.2 || g.time < (this.hitAt.get(a) || 0)) continue; this.hitAt.set(a, g.time + 1);
+      if (a.isRemote || !a.alive || a.toasted === key || Math.abs(a.pos.y - y) > 1.6) continue; const dx = a.pos.x - x, dz = a.pos.z - z, d = Math.hypot(dx, dz); if (d > 3.2 * BIG || g.time < (this.hitAt.get(a) || 0)) continue; this.hitAt.set(a, g.time + 1);
       g.damage(a, 20, null, 'pop'); if (!a.alive) continue; const c = Math.hypot(a.pos.x, a.pos.z) || 1, k = mid ? -5.5 / c : 8.5 / (d || 1); a.knock(_v.set((mid ? a.pos.x : dx || 1) * k, 3.4, (mid ? a.pos.z : dz) * k)); _v.set(x, y + 0.3, z);
     }
   }
@@ -267,7 +273,7 @@ class Toasters extends Gimmick {
       D.knob.position.y = 3.85 + (s > WARN && s < WARN + REST ? clamp(y, 0, 2) * 0.3 : warn ? -0.3 + Math.sin(t * 50) * 0.03 : 0); D.knob.children[0].material.emissiveIntensity = ready ? 0.3 + 0.25 * Math.sin(t * 4) : 0;
       D.coil.material.color.copy(off.coil).lerp(on.coil, warn ? clamp(0.35 + s / WARN, 0, 1) : clamp(1 - (s - WARN) * 0.8, 0, 1) * (t0 == null ? 0 : 1));
       const u = clamp((t - this.far) / 0.45, 0, 1); D.arrow.visible = u < 0.5; D.folded.visible = u >= 0.5; D.arrow.scale.x = Math.max(0.02, 1 - u * 2); D.folded.scale.x = Math.max(0.02, u * 2 - 1); // (19.5 s: the arrow folds over into a plate)
-      const cold = t > this.end && s > WARN + 2.2; D.marks.forEach((q, n) => { const L = t0 != null && s < WARN + 2.2 ? this.way(i, n, t0) : null, hot = L && s < WARN + L.T, k = hot ? 0.5 + 0.5 * Math.sin(t * (8 + s * 9)) : 0; q.visible = !cold && (n === 1 || t <= this.far || (hot && L === D.far)); q.material.opacity = hot ? 0.65 + 0.35 * k : ready ? 0.4 : 0.16; q.scale.setScalar(hot ? 1.04 + 0.1 * k : 1); });
+      const cold = t > this.end && s > WARN + AIR; D.marks.forEach((q, n) => { const L = t0 != null && s < WARN + AIR ? this.way(i, n, t0) : null, hot = L && s < WARN + L.T, k = hot ? 0.5 + 0.5 * Math.sin(t * (8 + s * 9)) : 0; q.visible = !cold && (n === 1 || t <= this.far || (hot && L === D.far)); q.material.opacity = hot ? 0.65 + 0.35 * k : ready ? 0.4 : 0.16; q.scale.setScalar(hot ? 1.04 + 0.1 * k : 1); });
       D.fly.forEach((q, n) => { const L = t0 != null && s >= WARN ? this.way(i, n, t0) : null, f = L ? s - WARN : 9; q.visible = !!L && f < L.T; if (!q.visible) return; q.position.set(L.from[0] + L.vx * f, L.from[1] + L.vy * f - 0.5 * G * f * f - 0.3, L.from[2] + L.vz * f); q.rotation.set(0, Math.atan2(-L.vz, L.vx), 0); q.rotateZ(Math.atan2(L.vy - G * f, 60)); });
       const C = warn || s < WARN + 0.2; for (let n = 0; n < 36; n++) { const w = n < 22 ? 0 : 1, L = t0 != null && C ? this.way(i, w, t0) : null, id = i * 36 + n; if (!L) { _m.makeScale(0, 0, 0); } else { dots = true; const N = w ? 14 : 22, f = (((w ? n - 22 : n) + (t * 2.2) % 1) / N) * L.T, z = clamp(s * 4, 0, 1); _m.makeScale(z, z, z).setPosition(L.from[0] + L.vx * f, L.from[1] + L.vy * f - 0.5 * G * f * f + 0.3, L.from[2] + L.vz * f); } this.dots.setMatrixAt(id, _m); }
       live[i] = t < FIRST ? clamp(t / FIRST, 0, 0.99) * 5 : t > this.end ? 0 : ready ? 5 : warn ? 5 : clamp((s - WARN) / REST, 0, 0.99) * 5;
@@ -275,26 +281,24 @@ class Toasters extends Gimmick {
     this.dots.visible = dots; if (dots) this.dots.instanceMatrix.needsUpdate = true;
     const key = live.map((v) => Math.floor(v)).join(); if (key !== this.lit) { this.lit = key; this.dials.forEach((d, n) => { const v = live[d.i]; this.ticks.setColorAt(n, _c.set(d.n < Math.floor(v) ? (v >= 5 ? '#2fbf5a' : '#ff9a1f') : '#d6c8ae')); }); this.ticks.instanceColor.needsUpdate = true; }
   }
-  // How far out it is still dry at t (the soap's plan).
-  ringAt(t) { if (this.run.endless) return 99; const R = this.K.D.ring; for (let n = 1; n < R.length; n++) if (t < R[n][0]) { const [a, p] = R[n - 1], [b, q] = R[n]; return p + (q - p) * (t - a) / (b - a || 1); } return R[R.length - 1][1]; }
   // (a bot) stands still on the slice until it goes off
   wait(b) { const o = b.ride && this.over(b.a.pos); return !!o && o[0] === b.ride.i && o[1] === b.ride.n; }
   // Where toast is about to come down.
-  danger() { const L = []; for (const [, t0, i] of this.log) if (this.t >= t0 && this.t < t0 + WARN + 1.9) for (const n of [0, 1]) { const w = this.way(i, n, t0); if (this.t < t0 + WARN + w.T) L.push({ x: w.to[0], z: w.to[2], r: 3.1 }); } return L; }
+  danger() { const L = []; for (const [, t0, i] of this.log) if (this.t >= t0 && this.t < t0 + WARN + AIR) for (const n of [0, 1]) { const w = this.way(i, n, t0); if (this.t < t0 + WARN + w.T) L.push({ x: w.to[0] * BIG, z: w.to[2] * BIG, r: 3.1 * BIG }); } return L; }
   // A bot with something to throw shoots the lever when somebody stands on the toast: they fly where it knows they will.
   think(b, now, bestD) {
     const a = b.a, g = b.game, R = b.ride; // (and it takes the toast itself: away when it's losing, over to somebody far off)
-    if (R) { const s = this.last(R.i, this.t), on = this.over(a.pos); if (now > R.until || a.toasted !== R.was || b.goalKind === 'tide' || !(this.allows('toast', this.t + 1, R.i) || (s != null && this.t < s + WARN && on))) b.ride = null; else { const c = this.T[R.i].slices[R.n].position; (b.toastGoal ||= new THREE.Vector3()).set(c.x, TOP, c.z); b.goal = b.toastGoal; b.goalKind = 'toast'; return; } }
+    if (R) { const s = this.last(R.i, this.t), on = this.over(a.pos); if (now > R.until || a.toasted !== R.was || b.goalKind === 'tide' || !(this.allows('toast', this.t + 1, R.i) || (s != null && this.t < s + WARN && on))) b.ride = null; else { const c = this.T[R.i].slices[R.n].position; (b.toastGoal ||= new THREE.Vector3()).set(c.x, TOP, c.z).multiplyScalar(BIG); b.goal = b.toastGoal; b.goalKind = 'toast'; return; } }
     if (now < (b.toastAt || 0) || a.charging) return; b.toastAt = now + 0.5;
     if (b.goalKind !== 'tide' && a.onGround && this.t > FIRST - 2) for (let i = 0; i < 2; i++) {
-      const D = this.T[i], d = Math.hypot(a.pos.x - D.x, a.pos.z - D.z); if (d > 15 || !this.allows('toast', this.t + d / 6, i)) continue;
-      const hurt = a.hp < a.maxHp * 0.5 && bestD < 15, far = !(bestD < 24); if (Math.random() > (hurt ? 0.45 : far ? 0.3 : 0.07) * (0.4 + b.skill * 0.6)) continue;
-      const T = b.threat?.pos || b.target?.pos, room = this.ringAt(this.t + 6), ways = [0, 1].filter((n) => { const w = this.way(i, n, this.t + d / 6); return Math.hypot(w.to[0], w.to[2]) < room - 1; }); if (!ways.length) continue;
-      const dist = (n) => { const w = this.way(i, n, this.t + d / 6).to; return T ? Math.hypot(w[0] - T.x, w[2] - T.z) : Math.random(); }; b.ride = { i, n: ways.reduce((p, n) => ((dist(n) > dist(p)) === hurt ? n : p)), until: now + 7, was: a.toasted }; return;
+      const D = this.T[i], d = Math.hypot(a.pos.x - D.x * BIG, a.pos.z - D.z * BIG); if (d > 15 * BIG || !this.allows('toast', this.t + d / 6, i)) continue;
+      const hurt = a.hp < a.maxHp * 0.5 && bestD < 15, far = !(bestD < 28); if (Math.random() > (hurt ? 0.45 : far ? 0.3 : 0.07) * (0.4 + b.skill * 0.6)) continue;
+      const T = b.threat?.pos || b.target?.pos, room = this.ringAt(this.t + 6), ways = [0, 1].filter((n) => { const w = this.way(i, n, this.t + d / 6); return Math.hypot(w.to[0], w.to[2]) * BIG < room - 1; }); if (!ways.length) continue;
+      const dist = (n) => { const w = this.way(i, n, this.t + d / 6).to; return T ? Math.hypot(w[0] * BIG - T.x, w[2] * BIG - T.z) : Math.random(); }; b.ride = { i, n: ways.reduce((p, n) => ((dist(n) > dist(p)) === hurt ? n : p)), until: now + 9, was: a.toasted }; return;
     }
     for (let i = 0; i < 2; i++) {
-      if (!this.allows('toast', this.t, i)) continue; const s = this.switches[i], d = Math.hypot(s.x - a.pos.x, s.z - a.pos.z); if (d > 40 || d < 4) continue;
-      const on = g.actors.some((o) => o !== a && o.alive && this.over(o.pos)?.[0] === i), near = g.actors.some((o) => o !== a && o.alive && Math.hypot(o.pos.x - 3.4 * SIDE[i].k, o.pos.z - 3.2 * SIDE[i].k) < 3);
+      if (!this.allows('toast', this.t, i)) continue; const s = this.switches[i], d = Math.hypot(s.x - a.pos.x, s.z - a.pos.z); if (d > 50 || d < 4) continue;
+      const on = g.actors.some((o) => o !== a && o.alive && this.over(o.pos)?.[0] === i), near = g.actors.some((o) => o !== a && o.alive && Math.hypot(o.pos.x - 3.4 * BIG * SIDE[i].k, o.pos.z - 3.2 * BIG * SIDE[i].k) < 3 * BIG);
       if ((on && Math.random() < 0.3 + b.skill * 0.5) || (near && Math.random() < b.skill * 0.25)) { if (b.aimAt(s, now)) return; }
     }
   }

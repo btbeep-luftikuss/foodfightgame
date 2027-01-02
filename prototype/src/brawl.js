@@ -1,9 +1,9 @@
-// Last Crumb (1.7): a battle for 2 to 4, everyone for themselves, in short rounds on the counter.
+// Last Crumb (1.7): a battle for 2 to 4, everyone for themselves, in rounds on the counter.
 //
 //  - (2.0) Every round on another small map (src/crumb), off whose edge you can fall, each with a gimmick of its own.
 //  - (2.0) Food lies on the map and comes back, as in Classic, each map with its own. In the first round everyone starts
 //    with the same two; what you hold at the end of a round, food and utensil, you have in the next.
-//  - The Soap Tide stands round a small ring and closes in after a few seconds: no round lasts a minute.
+//  - The Soap Tide stands round the table and only closes in after three and a half minutes (2.2; it was 11 seconds).
 //  - The last one standing takes the crumb. As many crumbs as the room chose (3 to 15) take the match.
 //  - Everyone who lost a round picks an upgrade (brawl-perks.js); the further behind, the better the cards.
 //
@@ -19,12 +19,12 @@ import { BotBrain } from './bots.js';
 import { randomSkinId } from './skins.js';
 import { BrawlPerks, BRAWL_PERKS } from './brawl-perks.js';
 import { MAPS } from './world.js';
-import { standAt } from './crumb/base.js';
+import { standAt, BIG, WAIT, CLOSE, STAND, LAST } from './crumb/base.js';
 import { mapSet, cleanPoints } from './crumb/list.js';
 
 const PLACE = { kitchen: [-2, -2], backyard: [0, 0], restaurant: [-4, 3], test: [0, 0] };
 const T_SET = 3, T_NEW = 4.6, T_WON = 2.8, T_CARDS = 14; // (T_NEW: with a new map to look at first)
-const WAIT = 11, CLOSE = 26, SMALL = 4.5, STAND = 5, LAST = 9; // s: the ring waits, closes, stands small, goes
+const SMALL = 4.5; // (m; in crumb/base.js, in s: the ring waits, closes, stands small, goes)
 const END = WAIT + CLOSE + STAND + LAST, LATE = WAIT + CLOSE + STAND;
 const COMMON = { tomato: 16, banana: 14, carrot: 12, blueberry: 10, soda: 9, jelly: 8, grapes: 7, ice: 6, cheese: 5, cucumber: 4, cookie: 3, chili: 3, pineapple: 2, watermelon: 1 }; // (2.0: how often, on the big maps)
 const EASY = ['tomato', 'banana', 'carrot', 'blueberry', 'soda', 'jelly', 'grapes', 'ice']; // what a match may start with
@@ -76,10 +76,10 @@ export class Brawl {
     this.keys = null; if (this.field?.of !== W) { this.field = new Field(W, x, z, 1); this.field.of = W; } this.top = this.field.top;
     const pts = [], rules = [], F = this.field; // (the big maps: food all over the ring, the same in every game of the room)
     withSeed(`crumb:${W.mapId}`, () => {
-      for (let k = 0; k < 900 && pts.length < 15; k++) {
-        const a = Math.random() * 6.283, r = 3 + Math.sqrt(Math.random()) * 28, c = F.cell(x + Math.sin(a) * r, z + Math.cos(a) * r);
+      for (let k = 0; k < 900 && pts.length < 19; k++) {
+        const a = Math.random() * 6.283, r = 3 + Math.sqrt(Math.random()) * 36, c = F.cell(x + Math.sin(a) * r, z + Math.cos(a) * r);
         if (!F.ok(c) || F.cost[c] >= 1.5 || Math.abs(F.h[c] - F.top) > 1.5) continue; const p = new THREE.Vector3(F.x(c), F.h[c], F.z(c));
-        if (pts.some((q) => q.distanceTo(p) < 7)) continue; pts.push(p); rules.push(pts.length === 1 || pts.length === 6 ? { tier: 'utensil', refill: 22 } : pts.length === 3 ? { tier: 'heal', refill: 22 } : { refill: 10 });
+        if (pts.some((q) => q.distanceTo(p) < 7)) continue; pts.push(p); rules.push(pts.length === 1 || pts.length === 6 || pts.length === 17 ? { tier: 'utensil', refill: 22 } : pts.length === 3 ? { tier: 'heal', refill: 22 } : { refill: 10 });
       }
     });
     this.ownSpots = true; g.items.setSpawners(pts, rules);
@@ -183,7 +183,7 @@ export class Brawl {
   }
 
   // ---------------------------------------------------------------- the ring
-  size() { return this.roster.length > 2 || this.game.actors.length > 2 ? 36 : 28; } // (1.9: it was 21 and 17)
+  size() { return this.roster.length > 2 || this.game.actors.length > 2 ? 46 : 38; } // (2.2: bigger again; 1.9: 36 and 28; it was 21 and 17)
   // How big it is f seconds into the fight.
   radius(f) {
     const K = this.keys; if (K) { let i = 0; while (i < K.length - 1 && K[i + 1][0] <= f) i++; const a = K[i], b = K[i + 1]; return b ? lerp(a[1], b[1], (f - a[0]) / (b[0] - a[0])) : a[1]; } // (2.0: a small map's own: [when, how big])
@@ -192,7 +192,7 @@ export class Brawl {
   _ring(f) {
     const g = this.game, T = g.tide, shut = f >= END, r = this.radius(f), to = (T.to ||= { x: 0, z: 0, r: 0 }), early = f < WAIT;
     T.x = this.cx; T.z = this.cz; T.r = r; T.mode = early || (f < LATE && this.radius(f + 0.1) === r) ? 'wait' : 'shrink'; T.t = early ? (WAIT - f > 3 ? 30 : WAIT - f) : 30;
-    T.phase = shut ? T.phases.length : 0; T.dps = f < WAIT + CLOSE ? 11 : 17; to.x = this.cx; to.z = this.cz; to.r = f < WAIT + CLOSE * 0.55 ? Math.max(SMALL, r * 0.72) : f < LATE ? SMALL : 1;
+    T.phase = shut ? T.phases.length : 0; T.dps = f < WAIT + CLOSE ? 11 : 17; to.x = this.cx; to.z = this.cz; const s = this.keys ? SMALL * BIG : SMALL; to.r = f < WAIT + CLOSE * 0.55 ? Math.max(s, r * 0.72) : f < LATE ? s : 1;
     g.world.setTide(T.x, T.z, T.r); this._edge(r, f);
   }
   // Where the soap stands: a line of foam on the counter.
@@ -241,7 +241,7 @@ export class Brawl {
     for (const a of g.actors) if (!a.isRemote && a.alive && a.pos.y < this.top - 7 && !this.spare(a)) g.kill(a, null, 'edge'); // (1.9.1: Spare Life catches a fall too)
     if (!this.host) return;
     this._boxes();
-    if (!this.keys) for (const [i, s] of [14, 27].entries()) if (this.t > s && this.crossN <= i) { this.crossN = i + 1; g.items.share(null, 'heal', 50, _c.set(this.cx + rand(-1.5, 1.5), this.top + 24, this.cz + rand(-1.5, 1.5)), _v.set(0, -5, 0)); g.hud.toast('A green cross lands in the middle'); }
+    if (!this.keys) for (const [i, s] of [30, 75, 120, 165, 205].entries()) if (this.t > s && this.crossN <= i) { this.crossN = i + 1; g.items.share(null, 'heal', 50, _c.set(this.cx + rand(-1.5, 1.5), this.top + 24, this.cz + rand(-1.5, 1.5)), _v.set(0, -5, 0)); g.hud.toast('A green cross lands in the middle'); }
     const up = this.inIt().filter((a) => a.alive || (a.isRemote && !a.isBotProxy && this.t < 3.5 && !this.seen?.has(a))); for (const a of up) if (a.alive) (this.seen ||= new Set()).add(a);
     if (up.length > 1 || this.t < 0.4) { this.soloAt = 0; return; }
     this.soloAt ||= now; if (now - this.soloAt < 0.35) return; // (both at once: nobody's)
@@ -386,7 +386,7 @@ export class Brawl {
   }
 
   // ---------------------------------------------------------------- what it says
-  pill() { return this.phase === 'fight' && this.outside(this.game.player) ? 'Get in!' : this.phase === 'fight' && this.t > WAIT ? (this.t > LATE ? 'No room left!' : 'Soap!') : `Round ${this.bout}`; }
+  pill() { return this.phase === 'fight' && this.outside(this.game.player) ? 'Get in!' : this.phase === 'fight' && this.t > WAIT ? (this.t > LATE ? 'No room left!' : 'Soap!') : this.phase === 'fight' && this.t > WAIT - 30 ? `Soap in ${Math.ceil(WAIT - this.t)}` : `Round ${this.bout}`; }
   urgent() { return this.phase === 'fight' && (this.t > WAIT || this.outside(this.game.player)); }
   tension() { const m = Math.max(0, ...this.roster.map((e) => e.wins)); return this.phase === 'fight' ? (m >= this.goal - 1 || this.t > WAIT + CLOSE * 0.5 ? 2 : 1) : 1; }
   // Under the pill: everyone, with the crumbs they have.
